@@ -1,0 +1,222 @@
+"""Papers vs burden per country: trend per country, ME/CFS shortfall with 90% range, data for the interactive.
+
+Run from the repo root: python3 -I burden_countries/analyse.py
+Inputs: burden_countries/papers_by_country_<date>.csv (fetch.py); expanded/burden_interactive_2021-2025.json
+(the 124 rows, global DALYs and groups of the 120-disease chart); global_burden/model_output_2026-11-26.json
+(ME/CFS and long COVID burden per country); national GBD files in gbd/ when present.
+Output: burden_countries/countries_interactive_2021-2025.json. Checks are printed (see README).
+
+Method, per country and burden view:
+- 120 comparator diseases. Fit log10(papers a year) = a + b x log10(DALYs) by least squares. Papers a year =
+  (5-year count + 0.5) / 5, so diseases with no papers from a small country still have a log (the + 0.5 changes
+  counts above 50 by under 1%).
+- Shortfall = trend / actual, for every disease and the 4 ME/CFS and long COVID groups.
+- 90% range for the groups: 4,000 draws, each with a bootstrap resample of the 120 comparators, a burden drawn
+  from a lognormal fitted to the group's 90% range, and a paper count drawn from Gamma(count + 0.5) (counting noise,
+  which matters for small countries).
+"""
+import csv, glob, json, math, os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from countries import C, HERE, ROOT
+
+SEED = 3208154413   # from a random number generator
+DRAWS = 4000
+PAPERS = sorted(glob.glob(os.path.join(HERE, "papers_by_country_20??-??-??.csv")))[-1]
+BASE = os.path.join(ROOT, "expanded", "burden_interactive_2021-2025.json")
+MODEL = os.path.join(ROOT, "global_burden", "model_output_2026-11-26.json")
+GLOBAL_GBD = ["gbd/IHME-GBD_2023_DATA-08b3fc6f-1.csv", "gbd/IHME-GBD_2023_DATA-ff76c2f3-1.csv"]
+OUT = os.path.join(HERE, "countries_interactive_2021-2025.json")
+MECFS = "All ME/CFS (classic + post-COVID)"
+GROUP_KIND = {"Classic ME/CFS": "m", "All ME/CFS": "m", "Long COVID": "l", "Long COVID + classic ME/CFS": "l"}
+# which national model figure each group uses (CCC, both post-COVID routes averaged; see README)
+MODEL_KEY = {"Non-COVID (classic) ME/CFS": ("A_daly", None), MECFS: ("tot_daly", "both"),
+             "Long COVID, incl. post-COVID ME": ("lc_daly", "both"), "Long COVID + non-COVID ME/CFS": ("mix_daly", "both")}
+Z90 = 1.6449
+
+base = json.load(open(BASE))
+ROWS = [{"label": r["label"], "short": r["short"], "cat": r["cat"], "d": r["d"], "lo": r["lo"], "hi": r["hi"],
+         "kind": (("g" if r["gh"] else "c") if r["kind"] == "c" else GROUP_KIND[r["short"]])} for r in base["rows"]]
+LABELS = [r["label"] for r in ROWS]
+COMP = np.array([r["kind"] in "cg" for r in ROWS])
+CODES = ["WORLD"] + list(C)
+NAMES = {"WORLD": "World (all papers)", **{k: v[0] for k, v in C.items()}}
+
+# ---------- papers
+P, PNA = {c: [0] * len(ROWS) for c in CODES}, {c: [0] * len(ROWS) for c in CODES}
+for r in csv.DictReader(open(PAPERS)):
+    i = LABELS.index(r["disease"])
+    P[r["country_code"]][i] = int(r["papers"])
+    PNA[r["country_code"]][i] = int(r["papers_no_animal"])
+
+
+# ---------- national burden
+def read_gbd(paths):
+    """{(location, cause): {"n": (val, lo, hi), "rate": val}} for DALYs, 2023, all ages, both sexes."""
+    out, meta = {}, {"years": set(), "ages": set(), "sexes": set(), "measures": set()}
+    for p in paths:
+        for r in csv.DictReader(open(p)):
+            meta["years"].add(r["year"]); meta["ages"].add(r["age_name"]); meta["sexes"].add(r["sex_name"])
+            meta["measures"].add(r["measure_name"])
+            if not r["measure_name"].startswith("DALYs") or r["year"] != "2023" or r["age_name"] != "All ages" or r["sex_name"] != "Both":
+                continue
+            k = (r["location_name"], r["cause_name"])
+            if r["metric_name"] == "Number":
+                out.setdefault(k, {})["n"] = (float(r["val"]), float(r["lower"]), float(r["upper"]))
+            elif r["metric_name"] == "Rate":
+                out.setdefault(k, {})["rate"] = float(r["val"])
+    return out, meta
+
+
+def national():
+    """Check the national GBD files against the global ones; return {code: {"d","lo","hi","est"}} or None."""
+    files = [p for p in sorted(glob.glob(os.path.join(ROOT, "gbd", "IHME-GBD_*.csv"))) if os.path.relpath(p, ROOT) not in GLOBAL_GBD]
+    if not files:
+        print("National burden: no national GBD files in gbd/ yet.")
+        return None, None
+    nat, meta = read_gbd(files)
+    glob_, gmeta = read_gbd([os.path.join(ROOT, p) for p in GLOBAL_GBD])
+    print("National files:", [os.path.basename(f) for f in files])
+    print("  years", sorted(meta["years"]), "ages", sorted(meta["ages"]), "sexes", sorted(meta["sexes"]), "measures", sorted(meta["measures"]))
+    sys.path.insert(0, os.path.join(ROOT, "expanded"))
+    from diseases import D as EX
+    causes = {r["label"]: EX[r["label"]]["gbd"] if r["label"] in EX else
+              [base_cause(r["label"])] for r in ROWS if r["kind"] in "cg"}
+    locs = {v[1]: k for k, v in C.items()}
+    have_locs = {l for l, _ in nat}
+    missing_locs = [l for l in locs if l not in have_locs]
+    if missing_locs:
+        print("  MISSING countries:", missing_locs)
+    out, problems = {}, []
+    # population from Number / Rate (any cause), for the scaled ME/CFS estimates
+    pop = {}
+    for (l, c), v in nat.items():
+        if "n" in v and v.get("rate"):
+            pop.setdefault(l, v["n"][0] / v["rate"] * 1e5)
+    wpop = next(v["n"][0] / v["rate"] * 1e5 for (l, c), v in glob_.items() if l == "Global" and v.get("rate"))
+    model = json.load(open(MODEL))
+    mn = model["criteria"]["CCC"]["nat"]
+    for loc, code in locs.items():
+        if loc not in have_locs:
+            continue
+        d, lo, hi, est = [], [], [], []
+        for r in ROWS:
+            if r["kind"] in "cg":
+                v = [nat.get((loc, c), {}).get("n") for c in causes[r["label"]]]
+                if any(x is None for x in v):
+                    problems.append((loc, r["label"])); d.append(None); lo.append(None); hi.append(None); est.append(0); continue
+                d.append(sum(x[0] for x in v)); lo.append(sum(x[1] for x in v)); hi.append(sum(x[2] for x in v)); est.append(0)
+            else:
+                name = C[code][0]
+                key, route = MODEL_KEY[r["label"]]
+                if name in mn:   # the model's own national figure: country's ages, infection history, vaccination
+                    q = mn[name]["2026"][key]
+                    q = q[route] if route else q
+                    med, p5, p95 = q[1], q[0], q[2]
+                    est.append(1)
+                else:            # global estimate x population share (no age adjustment)
+                    s = pop[loc] / wpop
+                    med, p5, p95 = r["d"] * s, r["lo"] * s, r["hi"] * s
+                    est.append(2)
+                d.append(med); lo.append(p5); hi.append(p95)
+        out[code] = {"d": d, "lo": lo, "hi": hi, "est": est}
+    if problems:
+        print("  causes missing in national files:", len(problems), problems[:10])
+    # national sums should not exceed global
+    for r in ROWS:
+        if r["kind"] in "cg":
+            s = sum(out[c]["d"][LABELS.index(r["label"])] or 0 for c in out)
+            if s > r["d"] * 1.001:
+                print("  sum of countries exceeds global for", r["label"], s, r["d"])
+    return out, pop
+
+
+def base_cause(label):
+    """GBD cause of a comparator from analysis/plot_data (the 13 originals)."""
+    for r in csv.DictReader(open(os.path.join(ROOT, "analysis", "plot_data_2021-2025.csv"))):
+        if r["label"] == label:
+            return r["burden_source"].replace("GBD 2023: ", "")
+    raise KeyError(label)
+
+
+# ---------- fits and shortfalls
+def fit(x, y):
+    mx, my = x.mean(), y.mean()
+    b = ((x - mx) * (y - my)).sum() / ((x - mx) ** 2).sum()
+    a = my - b * mx
+    res = y - a - b * x
+    return a, b, 1 - (res ** 2).sum() / ((y - my) ** 2).sum()
+
+
+def analyse(n, d, lo, hi, rng):
+    """n: 5-year counts, d/lo/hi: burden per row. Returns fit, shortfall per row, and ranges + rank for the groups."""
+    n = np.array(n, float); d = np.array(d, float)
+    ok = COMP & np.isfinite(d) & (d > 0)
+    x, y = np.log10(d), np.log10((n + 0.5) / 5)
+    a, b, r2 = fit(x[ok], y[ok])
+    trend = 10 ** (a + b * x)
+    sf = trend / ((n + 0.5) / 5)
+    idx = np.where(ok)[0]
+    B = rng.integers(0, len(idx), size=(DRAWS, len(idx)))
+    xs, ys = x[idx][B], y[idx][B]
+    mx, my = xs.mean(1, keepdims=True), ys.mean(1, keepdims=True)
+    bb = ((xs - mx) * (ys - my)).sum(1) / ((xs - mx) ** 2).sum(1)
+    aa = my[:, 0] - bb * mx[:, 0]
+    groups = {}
+    for i, r in enumerate(ROWS):
+        if r["kind"] in "cg":
+            continue
+        sig = (math.log(hi[i]) - math.log(lo[i])) / (2 * Z90)
+        dd = d[i] * np.exp(rng.normal(0, sig, DRAWS))
+        nn = rng.gamma(n[i] + 0.5, 1.0, DRAWS) / 5
+        s = 10 ** (aa + bb * np.log10(dd)) / nn
+        rank = 1 + int((sf[ok] > sf[i]).sum())
+        groups[r["label"]] = [round(float(sf[i]), 3), round(float(np.percentile(s, 5)), 3),
+                              round(float(np.percentile(s, 95)), 3), rank]
+    return {"a": round(float(a), 4), "b": round(float(b), 4), "r2": round(float(r2), 3),
+            "zeros": int(((n == 0) & ok).sum()), "ncomp": int(ok.sum())}, groups
+
+
+if __name__ == "__main__":
+    rng = np.random.default_rng(SEED)
+    NAT, POP = national()
+    gd, glo, ghi = [r["d"] for r in ROWS], [r["lo"] for r in ROWS], [r["hi"] for r in ROWS]
+    res = {"global": {}, "national": {}}
+    for c in CODES:
+        f, g = analyse(P[c], gd, glo, ghi, rng)
+        res["global"][c] = {"fit": f, "groups": g}
+        if NAT and c in NAT:
+            f, g = analyse(P[c], NAT[c]["d"], NAT[c]["lo"], NAT[c]["hi"], rng)
+            res["national"][c] = {"fit": f, "groups": g}
+    out = {"countries": [[c, NAMES[c]] for c in CODES],
+           "rows": [{k: r[k] for k in ("label", "short", "kind", "cat", "d", "lo", "hi")} for r in ROWS],
+           "n": P, "nat": NAT, "res": res, "seed": SEED, "draws": DRAWS,
+           "pulled": os.path.basename(PAPERS)[18:28]}
+    json.dump(out, open(OUT, "w"), separators=(",", ":"))
+    print(f"wrote {os.path.relpath(OUT, ROOT)} ({os.path.getsize(OUT) // 1024} KB)")
+
+    # ---------- printed checks for the README
+    me = LABELS.index(MECFS)
+    print("\nAll ME/CFS shortfall vs each country's trend (global DALYs):")
+    for c in sorted(CODES, key=lambda c: -res["global"][c]["groups"][MECFS][0]):
+        f, g = res["global"][c]["fit"], res["global"][c]["groups"][MECFS]
+        print(f"  {NAMES[c]:20s} ME/CFS papers {P[c][me]:5d}  shortfall {g[0]:6.1f}x ({g[1]:.1f}-{g[2]:.1f})  rank {g[3]:3d}"
+              f"  slope {f['b']:.2f}  R2 {f['r2']:.2f}  zeros {f['zeros']}")
+    print("\nAnimal filter NOT (animals[mh] NOT humans[mh]): share of papers kept")
+    for c in CODES:
+        t, ta = sum(np.array(P[c])[COMP]), sum(np.array(PNA[c])[COMP])
+        print(f"  {NAMES[c]:20s} 120 diseases {ta / t:.3f}   ME/CFS {PNA[c][me] / max(P[c][me], 1):.3f}   ({P[c][me]} -> {PNA[c][me]})")
+    w, wa = np.array(P["WORLD"], float), np.array(PNA["WORLD"], float)
+    keep = wa / np.maximum(w, 1)
+    print("  largest drops (world):", ", ".join(f"{LABELS[i]} {keep[i]:.2f}" for i in np.argsort(keep)[:12]))
+    # ME/CFS sanity check against the first/last-author table
+    mc = sorted(glob.glob(os.path.join(ROOT, "mecfs_countries", "papers_countries_*.csv")))[-1]
+    fl = {}
+    for r in csv.DictReader(open(mc)):
+        if 2021 <= int(r["year"]) <= 2025:
+            for cc in {r["first"], r["last"]} - {""}:
+                fl[cc] = fl.get(cc, 0) + 1
+    print(f"\nME/CFS 2021-2025: whole count here vs first or last author in {os.path.basename(mc)}")
+    for c in C:
+        print(f"  {NAMES[c]:20s} {P[c][me]:5d}  {fl.get(c, 0):5d}  ratio {P[c][me] / max(fl.get(c, 0), 1):.2f}")
+    print(f"  {'World':20s} {P['WORLD'][me]:5d}")

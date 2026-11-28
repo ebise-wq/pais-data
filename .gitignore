@@ -2,3 +2,4 @@ run.log
 __pycache__/
 clinicaltrials/cache_sponsor/
 mecfs_countries/cache/
+burden_countries/cache/
