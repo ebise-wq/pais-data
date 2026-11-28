@@ -113,7 +113,8 @@ def national():
                 d.append(q[1]); lo.append(q[0]); hi.append(q[2]); est.append(1)
             else:                    # not in the model: no national ME/CFS or long COVID estimate (user's choice)
                 d.append(None); lo.append(None); hi.append(None); est.append(0)
-        out[code] = {"d": d, "lo": lo, "hi": hi, "est": est}
+        r3 = lambda v: None if v is None else float(f"{v:.3g}")   # 3 significant figures keep the page light
+        out[code] = {"d": [r3(v) for v in d], "lo": [r3(v) for v in lo], "hi": [r3(v) for v in hi], "est": est}
     print(f"  national view for {len(out)} of {len(locs)} countries")
     for r in ROWS:   # national sums should not exceed global
         if r["kind"] in "cg" and out:
@@ -144,7 +145,9 @@ def analyse(n, d, lo, hi, rng):
     """n: 5-year counts, d/lo/hi: burden per row. Returns fit, shortfall per row, and ranges + rank for the groups."""
     n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
     ok = COMP & np.isfinite(d) & (d > 0)
-    x, y = np.log10(d), np.log10((n + 0.5) / 5)
+    with np.errstate(divide="ignore"):   # diseases with no burden in a country (0 DALYs) are left out of its fit
+        x = np.log10(d)
+    y = np.log10((n + 0.5) / 5)
     a, b, r2 = fit(x[ok], y[ok])
     trend = 10 ** (a + b * x)
     sf = trend / ((n + 0.5) / 5)
@@ -194,6 +197,13 @@ if __name__ == "__main__":
         f, g = res["global"][c]["fit"], res["global"][c]["groups"][MECFS]
         print(f"  {NAMES[c]:20s} ME/CFS papers {P[c][me]:5d}  shortfall {g[0]:6.1f}x ({g[1]:.1f}-{g[2]:.1f})  rank {g[3]:3d}"
               f"  slope {f['b']:.2f}  R2 {f['r2']:.2f}  zeros {f['zeros']}")
+    if NAT:
+        print("\nAll ME/CFS shortfall vs each country's trend (national DALYs; countries in the ME/CFS model):")
+        for c in sorted(res["national"], key=lambda c: -(res["national"][c]["groups"].get(MECFS) or [0])[0]):
+            f, g = res["national"][c]["fit"], res["national"][c]["groups"].get(MECFS)
+            gg = res["global"][c]["groups"][MECFS]
+            txt = f"shortfall {g[0]:6.1f}x ({g[1]:.1f}-{g[2]:.1f})  rank {g[3]:3d}" if g else "no ME/CFS estimate"
+            print(f"  {NAMES[c]:20s} {txt}   slope {f['b']:.2f}  R2 {f['r2']:.2f}   (global view {gg[0]:.1f}x)")
     print("\nAnimal filter NOT (animals[mh] NOT humans[mh]): share of papers kept")
     for c in CODES:
         t, ta = sum(np.array(P[c])[COMP]), sum(np.array(PNA[c])[COMP])

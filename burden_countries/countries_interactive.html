@@ -42,7 +42,7 @@
 .dl-sq .bpc-legend { font-size: 1rem; }
 </style>
 <div class="bpc" id="bpc">
-  <div class="bpc-card" id="bpc-c1" data-dl="papers-vs-burden-by-country" data-dl-skip=".bpc-bar,.bpc-tip,.bpc-hint" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v1">
+  <div class="bpc-card" id="bpc-c1" data-dl="papers-vs-burden-by-country" data-dl-skip=".bpc-bar,.bpc-tip,.bpc-hint" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v2">
     <div class="bpc-bar">
       <select class="bpc-sel" id="bpc-pick" aria-label="Country"></select>
       <div class="bpc-seg" id="bpc-view" role="group" aria-label="Burden" hidden><button type="button" data-v="global" aria-pressed="true">Global burden</button><button type="button" data-v="national" aria-pressed="false">National burden</button></div>
@@ -53,7 +53,7 @@
     <div class="bpc-plot" id="bpc-sc"></div>
     <!-- page-only:start --><p class="bpc-hint">Tap a dot for details.</p><!-- page-only:end -->
   </div>
-  <div class="bpc-card" id="bpc-c2" data-dl="mecfs-shortfall-by-country" data-dl-skip=".bpc-tip,.bpc-hint" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v1">
+  <div class="bpc-card" id="bpc-c2" data-dl="mecfs-shortfall-by-country" data-dl-skip=".bpc-tip,.bpc-hint" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v2">
     <h3 id="bpc-t2">ME/CFS below each country's trend</h3>
     <p class="bpc-sub" id="bpc-s2"></p>
     <div class="bpc-plot" id="bpc-rk"></div>
@@ -74,7 +74,7 @@
     </ul>
   </details>
   <!-- more:end -->
-  <div class="bpc-foot"><span>Data: burden_countries/countries_interactive_2021-2025.json</span><span>v1</span></div>
+  <div class="bpc-foot"><span>Data: burden_countries/countries_interactive_2021-2025.json</span><span>v2</span></div>
   __CREDIT__
 </div>
 <script>
@@ -87,7 +87,7 @@ const col=k=>k==='c'?C.blue:k==='g'?C.teal:k==='m'?C.coral:C.gold;
 const isComp=r=>r.kind==='c'||r.kind==='g';
 const NS='http://www.w3.org/2000/svg';
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
-const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':String(Math.round(v));
+const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
 const fmtN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
 const fmtX=v=>(v>=10?v.toFixed(0):v.toFixed(1))+'×';
 const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
@@ -124,7 +124,8 @@ function texts(){
   $('bpc-t1').textContent=w?'Papers vs burden, all countries':`Papers vs burden, ${nm}`;
   $('bpc-s1').textContent=(w?'All papers, 2021–2025, per year. ':`Papers with an author in ${nm}, 2021–2025, per year. `)+
     (v==='national'?`Burden in ${nm} (DALYs). `:'Global burden (DALYs). ')+'Log scales.'+
-    (v==='national'&&D.nat[CODE].d[ME]==null?' No national ME/CFS estimate for this country.':'');
+    (v==='national'&&D.nat[CODE].d[ME]==null?' No national ME/CFS estimate for this country.':'')+
+    (VIEW==='national'&&v==='global'?(w?' National burden: pick a country.':` No national burden data for ${nm} yet.`):'');
   $('bpc-s2').textContent=`All ME/CFS. Trend ÷ actual papers, 90% range. ${view()==='national'||VIEW==='national'&&HAS_NAT?'National':'Global'} burden.`;
 }
 // ---------- tooltip

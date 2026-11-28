@@ -227,37 +227,64 @@ All ME/CFS against each country's own trend, 90% range, and its rank among the 1
 - A country's trend is steeper where research follows burden more closely (slope 0.34 Brazil to 0.62 China,
   Finland and Norway). R² is 0.22–0.42; a single trend per country is rough.
 
-## National burden (view 2): waiting for a second download
+## National burden (view 2)
 
-`analyse.py` reads every IHME file in `gbd/` other than the two global ones. It checks it against the global files
-(Global rows must be identical, which shows it is the same GBD release; year, measure, ages, sexes; every needed
-cause for every country; national sums must not exceed the global value). It then fills the "National burden"
-switch, which stays hidden until at least one country is complete. A country needs all 122 causes.
+Each country's papers against its own DALYs (GBD 2023). `analyse.py` reads every IHME file in `gbd/` other than the
+two global ones and checks them against the global files: Global rows must be identical (same GBD release), one
+year (2023), all ages, both sexes, every needed cause for every country, and national sums no larger than the global
+value. A country gets a national view only when it has all 122 causes.
 
-`gbd/IHME-GBD_2023_DATA-21801e9a-1.csv` (downloaded 2026-11-28) passes the checks it can: GBD 2023, 2023, all ages,
-both sexes, DALYs with Number and Rate, and its 948 Global rows equal the global file exactly. It holds 24 of the 25
-countries (and 23 other places, not used) and the same 176 causes as the first global download. Still needed, in
-one more download from the GBD Results tool (https://vizhub.healthdata.org/gbd-results/), GBD 2023, DALYs, Number
-and Rate, all ages, both sexes, 2023:
+Two national downloads (2026-11-28), both GBD 2023, DALYs and deaths, Number, Percent and Rate:
 
-- **Brazil**, with the causes of both global downloads (or all level 3 and 4 causes).
-- **The 37 missing causes for all 25 countries.** They are the causes of the second global download
-  (`IHME-GBD_2023_DATA-ff76c2f3-1.csv`), so selecting that cause list again works: acute hepatitis B; acute
-  hepatitis C; age-related macular degeneration; ascariasis; atopic dermatitis; benign prostatic hyperplasia;
-  cataract; chronic hepatitis B including cirrhosis; chronic hepatitis C including cirrhosis; congenital heart
-  anomalies; Crohn's disease; diabetes mellitus type 1; diabetes mellitus type 2; Down syndrome; endometriosis;
-  gastroesophageal reflux disease; genital herpes; glaucoma; gonococcal infection; hookworm disease; maternal
-  hemorrhage; maternal hypertensive disorders; migraine; neonatal encephalopathy due to birth asphyxia and trauma;
-  neonatal preterm birth; neonatal sepsis and other neonatal infections; neural tube defects; nonalcoholic fatty
-  liver disease including cirrhosis; opioid use disorders; peptic ulcer disease; polycystic ovarian syndrome;
-  sickle cell disorders; syphilis; thalassemias; ulcerative colitis; urolithiasis; uterine fibroids.
+- `gbd/IHME-GBD_2023_DATA-21801e9a-1.csv`: 24 countries (no Brazil) and 23 other places, the 176 causes of the
+  first global download. Its 948 Global rows equal the global file exactly.
+- `gbd/IHME-GBD_2023_DATA-7db2ce7b-1.csv`: all 25 countries (and 7 other places), the 173 causes of the second
+  global download, which hold the other 37 causes used here.
 
-Locations: United States of America, United Kingdom (the country, not England), Germany, China (includes Hong
-Kong and Macao; Taiwan is separate in GBD), Japan, France, Italy, Canada, Australia, Spain, Netherlands, Republic
-of Korea, India, Brazil, Sweden, Switzerland, Belgium, Norway, Denmark, Poland, Israel, Ireland, New Zealand,
-Finland, Austria.
+Together they cover all 122 causes for 24 countries. **Brazil** still lacks the 85 causes of the first download, so
+it has no national view yet: one more download with Brazil only and the cause list of the first national download
+fills it. Brazil is not in the ME/CFS model either, so it would get no ME/CFS point in that view.
 
-All causes used (GBD names): Ischemic heart disease; Stroke; Atrial fibrillation and flutter; Rheumatic heart disease; Aortic aneurysm; Lower extremity peripheral arterial disease; Endocarditis; Pulmonary Arterial Hypertension; Cardiomyopathy and myocarditis; Congenital heart anomalies; Chronic obstructive pulmonary disease; Asthma; Interstitial lung disease and pulmonary sarcoidosis; Alzheimer's disease and other dementias; Migraine; Depressive disorders; Anxiety disorders; Autism spectrum disorders; Attention-deficit/hyperactivity disorder; Eating disorders; Alcohol use disorders; Opioid use disorders; Nonalcoholic fatty liver disease including cirrhosis; Pancreatitis; Peptic ulcer disease; Gastroesophageal reflux disease; Appendicitis; Gallbladder and biliary diseases; Inguinal, femoral, and abdominal hernia; Chronic kidney disease; Urolithiasis; Benign prostatic hyperplasia; Osteoarthritis; Gout; Atopic dermatitis; Acne vulgaris; Urticaria; Alopecia areata; Glaucoma; Cataract; Age-related macular degeneration; Age-related and other hearing loss; Diabetes mellitus type 2; Polycystic ovarian syndrome; Uterine fibroids; Sickle cell disorders; Thalassemias; Down syndrome; Neural tube defects; Tracheal, bronchus, and lung cancer; Breast cancer; Colon and rectum cancer; Stomach cancer; Liver cancer; Pancreatic cancer; Prostate cancer; Cervical cancer; Esophageal cancer; Ovarian cancer; Leukemia; Brain and central nervous system cancer; Bladder cancer; Kidney cancer; Malignant skin melanoma; Multiple myeloma; Non-Hodgkin lymphoma; Thyroid cancer; Mesothelioma; Testicular cancer; Malaria; Tuberculosis; Lower respiratory infections; Diarrheal diseases; Meningitis; Measles; Pertussis; Typhoid and paratyphoid; Dengue; Chronic hepatitis B including cirrhosis; Acute hepatitis B; Chronic hepatitis C including cirrhosis; Acute hepatitis C; Syphilis; Gonococcal infection; Genital herpes; Rabies; Encephalitis; Otitis media; Varicella and herpes zoster; Schistosomiasis; Lymphatic filariasis; Onchocerciasis; Chagas disease; Leishmaniasis; African trypanosomiasis; Cysticercosis; Cystic echinococcosis; Trachoma; Hookworm disease; Ascariasis; Food-borne trematodiases; Scabies; Yellow fever; Leprosy; Neonatal preterm birth; Neonatal encephalopathy due to birth asphyxia and trauma; Neonatal sepsis and other neonatal infections; Maternal hemorrhage; Maternal hypertensive disorders; HIV/AIDS; Schizophrenia; Idiopathic epilepsy; Parkinson's disease; Bipolar disorder; Rheumatoid arthritis; Diabetes mellitus type 1; Psoriasis; Endometriosis; Motor neuron disease; Ulcerative colitis; Multiple sclerosis; Crohn's disease.
+Diseases with no burden in a country (0 DALYs; mostly tropical diseases: lymphatic filariasis, onchocerciasis,
+hookworm, trachoma, yellow fever, African trypanosomiasis and others) cannot go on a log scale and are left out of
+that country's fit: 6 (China, India) to 15 (Finland) of the 120.
+
+### Results (national burden)
+
+All ME/CFS against each country's own trend, for the 19 countries the ME/CFS model covers:
+
+| Country | National burden: shortfall | Rank | Comparators | Global burden: shortfall |
+|---|---|---|---|---|
+| Italy | 24× (16–37) | 2 | 108 | 18× |
+| Finland | 18× (8.8–62) | 3 | 105 | 17× |
+| France | 14× (10.0–23) | 2 | 109 | 13× |
+| Switzerland | 14× (9.2–25) | 2 | 107 | 13× |
+| Denmark | 9.5× (5.9–17) | 5 | 106 | 8.3× |
+| United States | 8.7× (6.8–12) | 3 | 110 | 8.4× |
+| Ireland | 8.4× (4.9–17) | 4 | 106 | 6.9× |
+| Canada | 8.3× (5.9–12) | 5 | 107 | 7.3× |
+| Sweden | 7.3× (5.0–11) | 8 | 106 | 6.3× |
+| Belgium | 7.1× (4.6–12) | 7 | 106 | 6.4× |
+| Spain | 5.4× (4.0–7.7) | 10 | 111 | 4.6× |
+| Germany | 5.3× (3.9–7.3) | 12 | 107 | 4.7× |
+| Netherlands | 5.2× (3.7–7.4) | 12 | 107 | 4.3× |
+| United Kingdom | 4.7× (3.6–6.2) | 10 | 107 | 4.4× |
+| Poland | 4.5× (3.1–6.9) | 13 | 107 | 3.3× |
+| Australia | 4.3× (3.2–5.9) | 9 | 109 | 4.0× |
+| Austria | 3.5× (2.4–5.6) | 18 | 109 | 2.9× |
+| New Zealand | 2.1× (1.4–3.4) | 28 | 108 | 2.0× |
+| Norway | 1.6× (1.1–2.4) | 36 | 107 | 1.4× |
+
+- The order is close to the global view. Norway (1.6×, 90% range 1.1–2.4), New Zealand (2.1×) and Austria (3.5×)
+  are closest to their trend; Italy (24×), Finland (18×), France and Switzerland (14×) furthest below.
+- Shortfalls are a little larger than with global burden for most countries (UK 4.7× against 4.4×, US 8.7× against
+  8.4×). Research follows national burden more closely than global burden (R² 0.32–0.52 against 0.22–0.42), with
+  flatter slopes (0.26–0.39).
+- **Sensitivity.** The flatter slopes come partly from tropical diseases with a tiny national burden (imported cases:
+  0.1 DALYs of leishmaniasis in the US) on which rich countries still publish; these sit far left and pull the line.
+  Fitting without the 30 "mainly low-income regions" diseases gives slopes of 0.33–0.56 and ME/CFS shortfalls
+  10–30% larger (US 10.9×, UK 5.2×, Norway 2.0×, Italy 27×), with almost the same order. The main fit keeps
+  all diseases with any burden, as the global view does.
 
 ME/CFS and long COVID have no GBD estimate. In the national view, their burden is the national figure of the ME/CFS
 model (`../global_burden/`, CCC, both post-COVID routes averaged), which uses each country's age structure,
@@ -271,8 +298,8 @@ are drawn as rings and marked as estimates. All 120 comparator diseases have GBD
 - Whole counting favours countries that collaborate a lot: a paper with authors in 10 countries counts 10 times.
   This matters less here because each country is compared only with itself.
 - Global burden asks how each country divides its research across the world's diseases. Diseases mainly in
-  low-income regions sit low for rich countries partly because their burden is elsewhere; the national view will
-  answer the other question (research against the country's own burden).
+  low-income regions sit low for rich countries partly because their burden is elsewhere; the national view answers
+  the other question (research against the country's own burden).
 - Title searches, burden and groups are those of the 120-disease chart, with the same caveats (`../expanded/`).
 - Papers titled only "long COVID" are not in the ME/CFS count.
 - Small countries have few ME/CFS papers (Finland 3, India 11, Ireland 9, Brazil 9), so one more or fewer

@@ -173,7 +173,7 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ### Research vs disease burden by country, 25 countries
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), against global DALYs for 120 diseases, in 25 countries. Against each country's own trend, ME/CFS sits furthest below in India (38×), Brazil (22×) and China (21×), and closest in Norway (1.4×, 90% range 0.9–2.4), New Zealand (2.0×) and Austria (2.9×). The UK is at 4.4× and the US at 8.4×; all papers together, 10.3×. Small countries have few ME/CFS papers, so their ranges are wide.
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there) for 120 diseases in 25 countries, against global or national burden (GBD 2023). Against each country's own trend, ME/CFS sits furthest below in India (38×), Brazil (22×) and China (21×) with global burden, and closest in Norway (1.4× global, 1.6× national) and New Zealand (2.0×, 2.1×). The UK is at 4.4× (4.7× national), the US at 8.4× (8.7×); all papers together, 10.3×. National ME/CFS burden comes from the ME/CFS model, which covers 19 of the 25 countries.
 
 Page: https://ebise-wq.github.io/pais-data/burden-countries.html
 
@@ -199,7 +199,7 @@ Page: https://ebise-wq.github.io/pais-data/sources.html
 | [`clinicaltrials/nct_ids_2026-11-08.json`](clinicaltrials/nct_ids_2026-11-08.json) | The trial IDs (NCT numbers) selected for each of the 24 diseases. | 24 |
 | [`pubmed/pubs_per_year_long_2026-11-08.csv`](pubmed/pubs_per_year_long_2026-11-08.csv) | Papers per year with the disease in the title, 1996–2026, for 24 diseases, plus publication-date and MeSH counts. | 744 |
 | [`pubmed/queries_2026-11-08.csv`](pubmed/queries_2026-11-08.csv) | The exact PubMed search string for each disease. | 24 |
-| [`gbd/IHME-GBD_2023_DATA-*.csv`](gbd) | GBD 2023 DALYs, both sexes, all ages, level-3 and level-4 causes: global (2 files) and 24 countries (1 file, used by burden_countries/; a second national download is still needed). Cite as in gbd/citation.txt. | 51,057 |
+| [`gbd/IHME-GBD_2023_DATA-*.csv`](gbd) | GBD 2023 DALYs, both sexes, all ages, level-3 and level-4 causes: global (2 files) and national for 25 countries (2 files, used by burden_countries/; Brazil lacks 85 causes). Cite as in gbd/citation.txt. | 79,953 |
 
 Notes: [`clinicaltrials/README.md`](clinicaltrials/README.md), [`pubmed/README.md`](pubmed/README.md), [`gbd/citation.txt`](gbd/citation.txt)
 <!-- catalog:end -->
