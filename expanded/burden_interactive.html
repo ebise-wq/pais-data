@@ -1,6 +1,10 @@
 <!-- Interactive "research vs disease burden" charts for the catalog pages.
      tools/build_catalog.py inserts this into docs/index.html and docs/burden-120.html, replacing
-     __BVR_DATA__ with expanded/burden_interactive_2021-2025.json. The parts between more:start and
+     __BVR_DATA__ with {"bvr": expanded/burden_interactive_2021-2025.json, "ctry": burden_countries/countries_interactive_2021-2025.json}.
+     Trends: ME/CFS, long COVID and the common worldwide diseases are measured against the trend of the common worldwide
+     diseases; mainly low-income ones against the trend of all 120, or of their own group when common worldwide is hidden
+     (expanded/shortfalls.py computes the same and the 90% ranges). The papers chart has a country picker (whole counting
+     by author affiliation) and a global/national burden switch. The parts between more:start and
      more:end, and between page-only:start and page-only:end, are shown on the topic page only. Colours and fonts come from the page's tokens. -->
 <style>
 .bvr { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
@@ -42,13 +46,25 @@
 .bvr-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
 .bvr-notes li { margin-bottom: 0.3rem; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.bvr-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0.35rem 0.6rem; }
+.bvr-ctl .bvr-seg { margin: 0; }
+.bvr-ctl .bvr-seg[hidden] { display: none; }
+.bvr-sel { font: 500 0.95rem var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.3rem 2rem 0.3rem 0.85rem; appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.bvr-sel option { background: #0e2a22; color: var(--ink); }
+.bvr select:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+.bvr-legend .ln2 { width: 20px; height: 0; border-top: 2px dashed #7fb2f0; border-radius: 0; vertical-align: 4px; }
+.bvr-legend .es { background: transparent; border: 2px solid #f2b880; width: 9px; height: 9px; }
 .bvr-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers">
-      <h3>Papers per year vs burden</h3>
-      <p class="bvr-sub">2021–2025 averages. Burden in DALYs. <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
+    <div class="bvr-card" id="bvr-c-papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers">
+      <h3 id="bvr-t-papers">Papers per year vs burden</h3>
+      <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Burden in DALYs.</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
+      <div class="bvr-ctl"><select class="bvr-sel" id="bvr-pick" aria-label="Country"></select><div class="bvr-seg" id="bvr-view" role="group" aria-label="Burden" hidden><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
       <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
       <div class="bvr-legend" id="bvr-lg1"></div>
       <div class="bvr-plot" id="bvr-sc-papers"></div>
@@ -62,10 +78,16 @@
     </div>
   </div>
   <!-- more:start -->
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-skip=".hint,.bvr-tip" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v31">
+    <h3>ME/CFS below each country's trend</h3>
+    <p class="bvr-sub" id="bvr-s-ctry"></p>
+    <div class="bvr-plot" id="bvr-rk-ctry"></div>
+    <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country to show it in the papers chart.</p>
+  </div>
   <div class="bvr-grid">
     <div class="bvr-card" data-dl="papers-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023" data-dl-ver="v29">
       <h3>Largest papers shortfalls</h3>
-      <p class="bvr-sub">Top 20 of 121. Trend ÷ actual. Bars: 90% range.</p>
+      <p class="bvr-sub">Top 20 of 121, all countries. Trend ÷ actual. Bars: 90% range.</p>
       <div class="bvr-legend" id="bvr-lg3"></div>
       <div class="bvr-plot" id="bvr-rk-papers"></div>
     </div>
@@ -88,67 +110,109 @@
   <details class="bvr-det">
     <summary>Caveats</summary>
     <ul class="bvr-notes">
-      <li>The trend is rough: R² 0.39 (papers) and 0.38 (trials). A typical disease sits a factor of 3 (papers) or 4 (trials) off the line.</li>
-      <li>Burden is global. Diseases mainly in low-income regions mostly fall below the trend (fewer papers and trials than their burden predicts), partly because their burden falls where little research is done. Cancers mostly sit above it.</li>
-      <li>“Mainly low-income regions” (teal) are diseases much less common in high-income countries: all neglected tropical diseases, plus malaria, tuberculosis, typhoid, measles, rabies, dengue, yellow fever, meningitis, pertussis, hepatitis B, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, maternal haemorrhage, sickle cell disease and thalassaemia. They stay in the trend fit; the table above shows the result without them.</li>
+      <li>Two trends. ME/CFS, long COVID and the 90 common worldwide diseases are measured against the trend of the common worldwide diseases (solid line). The 30 diseases mainly in low-income regions are measured against the trend of all 120 (dashed blue line), or against their own trend when common worldwide diseases are hidden. Their burden falls mostly where little research is done, so they would pull a shared trend down.</li>
+      <li>The trend is rough: R² 0.43 (papers) and 0.41 (trials) for the common worldwide diseases. A typical disease sits a factor of 3 (papers) or 4 (trials) off the line. Cancers mostly sit above it.</li>
+      <li>“Mainly low-income regions” (blue) are diseases much less common in high-income countries: all neglected tropical diseases, plus malaria, tuberculosis, typhoid, measles, rabies, dengue, yellow fever, meningitis, pertussis, hepatitis B, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, maternal haemorrhage, sickle cell disease and thalassaemia. The table above shows the ME/CFS result against other sets of diseases.</li>
+      <li>Countries: whole counting. A paper counts for every country with at least one author there, from PubMed's affiliation field (search terms tested against OpenAlex; see burden_countries/README.md). Same title searches, 2021–2025. For a country, papers a year = (count + 0.5) / 5, so diseases with no papers (drawn on the “0” line) still count in its trend.</li>
+      <li>National burden: each country's own DALYs (GBD 2023). Diseases with no burden in a country are left out. ME/CFS and long COVID have no GBD estimate: their national burden is the ME/CFS model's national figure (ringed dots), which covers 19 of the 25 countries; China, Japan, South Korea, India, Brazil and Israel get no ME/CFS point. Brazil has no national view yet (85 causes missing).</li>
       <li>Comparator burden is from GBD 2023 (95% interval). ME/CFS and long COVID burden is from the ME/CFS Burden model v11.2, CCC criteria, year 2026 (90% range). Groups are not used to fit the trend.</li>
       <li>Papers titled only “long COVID” are not in the ME/CFS count, so the ME/CFS shortfall is slightly overstated.</li>
-      <li>Shortfall ranges combine burden uncertainty (lognormal fitted to each burden interval) and trend-fit uncertainty (4,000 bootstrap resamples of the 120 comparators). Random seed 2558632273.</li>
+      <li>Shortfall ranges combine burden uncertainty (lognormal fitted to each burden interval), trend-fit uncertainty (4,000 bootstrap resamples of the diseases behind the trend) and counting noise. Random seed 2558632273 (world), 3208154413 (countries). Rankings: each disease against its own trend.</li>
       <li>The linear view shows the same trend (fitted on log values), so it curves. On linear axes a few diseases with very large burden stretch the chart, and most points crowd near zero. The zoom buttons (4×, 8×) show the bottom left of the linear view; dots outside the frame are left out.</li>
-      <li>Trends are refitted here from the rounded counts in the CSV. They match the file's trend columns exactly for papers and within 2% for trials.</li>
       <li>ClinicalTrials.gov only.</li>
     </ul>
   </details>
   <!-- more:end -->
-  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v30</span></div>
+  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v31</span></div>
   __CREDIT__
 </div>
 <script>
 (function(){
-const D=__BVR_DATA__;
-// House colours: ocean and sunset, with a soft teal and gold for the two extra groups.
+const DD=__BVR_DATA__,D=DD.bvr,CT=DD.ctry;
+// House colours: mint and peach, with blue and violet for the two extra groups.
 const C={blue:'#9fd8b5',teal:'#7fb2f0',coral:'#f2b880',gold:'#b48cf0',ink:'#e9efe9',ink2:'#a7bdb2',muted:'#7e978b',grid:'#24463b',bg:'#133329',trend:'#dfe9e3'};
 const ROOT=document.querySelector('.bvr');
 const $=id=>document.getElementById(id);
 const KIND={'Classic ME/CFS':'m','All ME/CFS':'m','Long COVID':'l','Long COVID + classic ME/CFS':'l'};
-const R=D.rows.map(r=>({label:r.label,short:r.short,kind:r.kind==='c'?(r.gh?'g':'c'):KIND[r.short],cat:r.cat,dalys:r.d,lo:r.lo,hi:r.hi,papers:r.papers,trials:r.trials}));
-R.forEach(r=>['papers','trials'].forEach(m=>{const d=r[m];d.trend=d.t;}));
-const comps=R.filter(r=>r.kind==='c'||r.kind==='g');
+const R=D.rows.map((r,i)=>({i,label:r.label,short:r.short,kind:r.kind==='c'?(r.gh?'g':'c'):KIND[r.short],cat:r.cat,dalys:r.d,lo:r.lo,hi:r.hi,papers:r.papers,trials:r.trials}));
 const isComp=r=>r.kind==='c'||r.kind==='g';
 const all=R.find(r=>r.short==='All ME/CFS');
 const col=k=>k==='c'?C.blue:k==='g'?C.teal:k==='m'?C.coral:C.gold;
 const NS='http://www.w3.org/2000/svg';
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
-const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':String(Math.round(v/1e3))+'k';
+const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
 const fmtN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
-const fmtX=v=>(v>=10?v.toFixed(0):String(+v.toPrecision(2)))+'×';
+const fmtX=v=>(v>=10?v.toFixed(0):v.toFixed(1))+'×';
 const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const MECFS='All ME/CFS (classic + post-COVID)';
+const CNAME=Object.fromEntries(CT.countries);
+const HAS_NAT=!!(CT.nat&&Object.keys(CT.nat).length);
 
 const CATS=[['c',C.blue,'Common worldwide'],['g',C.teal,'Mainly low-income regions'],['m',C.coral,'ME/CFS'],['l',C.gold,'Long COVID (+ ME)']];
 const HIDE=new Set();
-let SCALE='log',ZOOM=0;
-// Linear view zoom levels into the bottom left: x (DALYs) and y maxima. All keep ME/CFS and long COVID in view.
-const ZX=[2e8,5e7,2.5e7],ZY={papers:[16000,4000,2000],trials:[750,200,120]};
+let SCALE='log',ZOOM=0,CODE='WORLD',VIEW='global';
+// Linear view zoom levels into the bottom left (world): x (DALYs) and y maxima. Countries scale these to their data.
+const ZX=[2e8,5e7,2.5e7],ZY={papers:[16000,4000,2000],trials:[750,200,120]},ZF=[1.08,1/4,1/8];
 const shown=r=>!HIDE.has(r.kind);
-function legend(id,r2){
+function legend(id,trend){
   const h=$(id);if(!h)return;
   h.innerHTML=CATS.map(([k,c,t])=>`<button type="button" data-k="${k}" aria-pressed="true"><i style="background:${c}"></i>${t}</button>`).join('')+
-    (r2?`<span><i class="ln"></i>Trend, 90% band (R² ${r2})</span>`:'')+(id==='bvr-lg1'?'<span class="hint">Tap a category to hide it</span>':'');
+    (trend?'<span class="bvr-tl" style="display:contents"></span>':'')+(id==='bvr-lg1'?'<span class="hint">Tap a category to hide it</span>':'');
   h.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;HIDE.has(k)?HIDE.delete(k):HIDE.add(k);syncLegends();redrawAll();}));
 }
 function syncLegends(){ROOT.querySelectorAll('.bvr-legend button').forEach(b=>{const off=HIDE.has(b.dataset.k);b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));});}
 function syncScale(){ROOT.querySelectorAll('.bvr-seg button[data-s]').forEach(b=>{const on=b.dataset.s===SCALE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.bvr-zoom').forEach(z=>z.hidden=SCALE!=='lin');
   ROOT.querySelectorAll('.bvr-seg button[data-z]').forEach(b=>{const on=+b.dataset.z===ZOOM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  ROOT.querySelectorAll('.bvr-seg button[data-v]').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.bvr-scl').forEach(e=>e.textContent=SCALE==='log'?'Log scales.':'Linear scales.');}
 ROOT.querySelectorAll('.bvr-seg button[data-s]').forEach(b=>b.addEventListener('click',()=>{SCALE=b.dataset.s;syncScale();redrawAll();}));
 ROOT.querySelectorAll('.bvr-seg button[data-z]').forEach(b=>b.addEventListener('click',()=>{ZOOM=+b.dataset.z;syncScale();redrawAll();}));
+// country picker and burden switch (papers chart)
+const pick=$('bvr-pick');
+if(pick){pick.innerHTML='<option value="WORLD">All countries</option>'+CT.countries.filter(([c])=>c!=='WORLD').map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('');
+  pick.addEventListener('change',()=>{CODE=pick.value;redrawAll();});}
+if($('bvr-view')){$('bvr-view').hidden=!HAS_NAT;
+  $('bvr-view').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{VIEW=b.dataset.v;syncScale();redrawAll();}));}
+function setCode(c){CODE=c;if(pick)pick.value=c;redrawAll();}
 function linTicks(max){const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p,st=(n<1.5?1:n<3.5?2:5)*p,out=[];
   for(let v=0;v<=max*1.0001;v+=st)out.push(v);return out;}
 const fmtTick=v=>v===0?'0':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1000?(+(v/1000).toPrecision(3))+'k':String(+v.toPrecision(3));
 syncScale();
-legend('bvr-lg1',D.fits.papers.r2.toFixed(2));legend('bvr-lg2',D.fits.trials.r2.toFixed(2));legend('bvr-lg3');legend('bvr-lg4');
+legend('bvr-lg1',true);legend('bvr-lg2',true);legend('bvr-lg3');legend('bvr-lg4');
+
+// ---------- the numbers behind one chart: points, the three trends, each point's reference trend and shortfall
+// world: counts a year from the 120-disease table (fit on log10 of the count). A country: 5-year counts, fit on
+// log10((count + 0.5) / 5), burden global or national.
+function fitOf(P){const n=P.length;if(n<3)return null;
+  const X=P.map(p=>Math.log10(p.d)),Y=P.map(p=>Math.log10(p.yv));
+  const mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n,sxx=X.reduce((a,v)=>a+(v-mx)*(v-mx),0);
+  const b=X.reduce((a,v,i)=>a+(v-mx)*(Y[i]-my),0)/sxx,a=my-b*mx,ss=X.reduce((a2,v,i)=>a2+Math.pow(Y[i]-a-b*v,2),0);
+  return {a,b,mx,sxx,n,s2:ss/(n-2),r2:1-ss/Y.reduce((a2,v)=>a2+(v-my)*(v-my),0),t:x=>Math.pow(10,a+b*Math.log10(x))};}
+const ownRef=()=>HIDE.has('c');  // low-income diseases: own trend when common worldwide diseases are hidden
+function ctx(m,world){
+  const ctry=!world&&m==='papers'&&CODE!=='WORLD';
+  const v=ctry&&VIEW==='national'&&HAS_NAT&&CT.nat[CODE]?'national':'global';
+  const nat=v==='national'?CT.nat[CODE]:null;
+  const P=R.map(r=>{const i=r.i;let n,yv,cnt=null;
+    if(ctry){cnt=CT.n[CODE][i];n=cnt/5;yv=(cnt+0.5)/5;}else{n=r[m].n;yv=n;}
+    return {r,n,yv,cnt,d:nat?nat.d[i]:r.dalys,lo:nat?nat.lo[i]:r.lo,hi:nat?nat.hi[i]:r.hi,est:nat?nat.est[i]:0};}).filter(p=>p.d>0);
+  const F={common:fitOf(P.filter(p=>p.r.kind==='c')),all:fitOf(P.filter(p=>isComp(p.r))),own:fitOf(P.filter(p=>p.r.kind==='g'))};
+  const G=ctry?CT.res[v][CODE].groups:null;
+  P.forEach(p=>{p.ref=p.r.kind==='g'?(ownRef()?'own':'all'):'common';p.t=F[p.ref].t(p.d);p.sf=p.t/p.yv;
+    if(!ctry){const o=p.ref==='own'?p.r[m].own:p.r[m];p.p5=o.p5;p.p95=o.p95;p.rk0=p.r[m].rank;}
+    else if(G&&G[p.r.label]){const g=G[p.r.label];p.p5=g[1];p.p95=g[2];}});
+  const comps=P.filter(p=>isComp(p.r));
+  // rank (1 = furthest below its trend): comparators and All ME/CFS among the shown comparators + All ME/CFS;
+  // the other groups among the shown comparators + itself
+  const me=P.find(p=>p.r===all),pool=comps.filter(q=>shown(q.r)).concat(me&&shown(all)?[me]:[]);
+  const inPool=p=>isComp(p.r)||p===me;
+  const rankOf=p=>1+(inPool(p)?pool:pool.filter(q=>q!==me)).filter(q=>q!==p&&q.sf>p.sf).length;
+  const poolSize=p=>inPool(p)?pool.length+(pool.includes(p)?0:1):pool.filter(q=>q!==me).length+1;
+  return {ctry,v,P,F,comps,rankOf,poolSize,me};
+}
+const REFNAME={common:'common worldwide diseases',all:'all 120 diseases',own:'diseases mainly in low-income regions'};
 
 // ---------- tooltip
 function mkTip(host){const t=document.createElement('div');t.className='bvr-tip';host.appendChild(t);return t;}
@@ -159,16 +223,37 @@ function showTip(t,host,x,y,html){
   let tp=y-th-12;if(tp<0)tp=y+16;
   t.style.left=l+'px';t.style.top=tp+'px';
 }
-function tipHtml(r,m){
-  const d=r[m];
+function tipHtml(p,m,X){
+  const r=p.r,unit=m==='papers'?'Papers':'Trials';
+  const est=p.est===1?' <span>(ME/CFS model, national)</span>':'';
+  const cnt=X.ctry?`<span>${unit} 2021–2025:</span> ${p.cnt.toLocaleString('en-US')} <span>(${fmtN(p.n)} a year, trend ${fmtN(p.t)})</span>`
+                  :`<span>${unit} a year:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span>`;
   return `<b>${esc(r.label)}</b>
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
-  <span>Burden:</span> ${fmtD(r.dalys)} DALYs <span>(${fmtD(r.lo)}–${fmtD(r.hi)})</span><br>
-  <span>${m==='papers'?'Papers':'Trials'} a year:</span> ${fmtN(d.n)} <span>(trend ${fmtN(d.trend)})</span><br>
-  <span>Shortfall:</span> ${fmtX(d.sf)} <span>(90% range ${+d.p5.toPrecision(2)}–${+d.p95.toPrecision(2)})</span><br>
-  <span>Rank:</span> ${ord(d.rank)} of ${D.ncomp+1}`;
+  <span>${X.v==='national'?'Burden in '+esc(CNAME[CODE]):'Burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
+  ${cnt}<br>
+  <span>Shortfall:</span> ${fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
+  `<br><span>Against the trend of ${REFNAME[p.ref]}</span><br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}${X.ctry?' in '+esc(CNAME[CODE]):''}`;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.bvr-tip').forEach(t=>t.style.display='none');});
+
+// ---------- titles and legend lines that follow the country, burden and categories shown
+function trendItems(X){const out=[],F=X.F;
+  if(['c','m','l'].some(k=>!HIDE.has(k))&&F.common)out.push({k:'common',t:`Trend: common worldwide (R² ${F.common.r2.toFixed(2)})`});
+  if(!HIDE.has('g')){const f=ownRef()?F.own:F.all;if(f)out.push({k:ownRef()?'own':'all',t:`Trend: ${ownRef()?'low-income regions':'all 120'} (R² ${f.r2.toFixed(2)})`});}
+  return out;}
+function texts(m,X){
+  const lg=$(m==='papers'?'bvr-lg1':'bvr-lg2'),tl=lg&&lg.querySelector('.bvr-tl');
+  if(tl)tl.innerHTML=trendItems(X).map(it=>`<span><i class="${it.k==='common'?'ln':'ln2'}"></i>${it.t}</span>`).join('')+(X.v==='national'?'<span><i class="es"></i>Burden estimated</span>':'');
+  if(m!=='papers')return;
+  const nm=CNAME[CODE],t=$('bvr-t-papers'),s=$('bvr-s-papers');
+  if(t)t.textContent=X.ctry?`Papers per year vs burden, ${nm}`:'Papers per year vs burden';
+  if(s)s.textContent=(X.ctry?`Papers with an author in ${nm}, 2021–2025 averages. `:'2021–2025 averages. ')+
+    (X.v==='national'?`Burden in ${nm} (DALYs).`:'Burden in DALYs (global).')+
+    (X.v==='national'&&!X.me?' No national ME/CFS estimate for this country.':'')+
+    (VIEW==='national'&&X.v==='global'?(X.ctry?` No national burden data for ${nm} yet.`:' National burden: pick a country.'):'');
+}
+const dlx=e=>window.dlExtra?window.dlExtra(e):0;
 
 // ---------- scatter
 function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into another element (square download)
@@ -176,61 +261,78 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(W*0.62):Math.round(Math.max(420,Math.min(560,W*1.1))));  // landscape on desktop
   const M={l:50,r:14,t:12,b:46},fs=opt?15:(W<520?13:14),narrow=W<520;  // a little larger in the square download
   const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${m} per year against disease burden`},host);
-  const LOG=SCALE==='log';
-  const vis=R.filter(shown),xmin=vis.length?Math.min(...vis.map(r=>r.dalys)):1e4;
-  const xd=LOG?[Math.max(1e4,xmin/1.6),3e8]:[0,ZX[ZOOM]],yd=LOG?(m==='papers'?[30,40000]:[0.3,1500]):[0,ZY[m][ZOOM]];
+  const X=ctx(m);if(!opt)texts(m,X);
+  const LOG=SCALE==='log',P=X.P,me=X.me;
+  const vis=P.filter(p=>shown(p.r));
+  // axes. World: fixed ranges as before. A country: decades around its data, and a "0" line for diseases without papers.
+  let xd,yd,y0=null;
+  const nz=vis.filter(p=>p.n>0).map(p=>p.n);
+  if(LOG){
+    if(X.v==='national'){const ds=vis.map(p=>p.d);xd=ds.length?[Math.pow(10,Math.floor(Math.log10(Math.min(...ds)/1.3)*2)/2),Math.pow(10,Math.ceil(Math.log10(Math.max(...ds)*1.3)*2)/2)]:[1,1e7];}
+    else{const xmin=vis.length?Math.min(...vis.map(p=>p.d)):1e4;xd=[Math.max(1e4,xmin/1.6),3e8];}
+    if(!X.ctry)yd=m==='papers'?[30,40000]:[0.3,1500];
+    else{const lo=nz.length?Math.min(...nz):1,hi=nz.length?Math.max(...nz):10,ylo=Math.pow(10,Math.floor(Math.log10(lo)));
+      if(vis.some(p=>p.n===0))y0=ylo/Math.sqrt(10);yd=[y0?y0/1.6:lo/1.6,hi*1.8];}
+  }else{
+    if(!X.ctry){xd=[0,ZX[ZOOM]];yd=[0,ZY[m][ZOOM]];}
+    else{xd=[0,(X.v==='national'?Math.max(...vis.map(p=>p.d),1):ZX[0]/ZF[0])*ZF[ZOOM]];yd=[0,Math.max(...vis.map(p=>p.n),1)*ZF[ZOOM]];}
+  }
   const fx=v=>LOG?Math.log10(v):v,fy=v=>LOG?Math.log10(Math.max(v,1e-9)):v;
+  const yTicks=[];
+  if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(yd[0])));t<=yd[1]*1.0001;t*=10)yTicks.push(t);}else yTicks.push(...linTicks(yd[1]));
+  const yLab=v=>LOG?(v>=1000?(v/1000)+'k':String(+v.toPrecision(2))):fmtTick(v);
   // y numbers start at the left edge (in line with the title); the plot starts just after the widest one
-  const yTicks=LOG?(m==='papers'?[100,1000,10000]:[1,10,100,1000]):linTicks(yd[1]),yLab=v=>LOG?(v>=1000?(v/1000)+'k':String(v)):fmtTick(v);
   {const mc=document.createElement('canvas').getContext('2d');mc.font=fs+'px '+getComputedStyle(host).fontFamily;
-   M.l=Math.ceil(Math.max(...yTicks.map(v=>mc.measureText(yLab(v)).width)))+10;}
+   M.l=Math.ceil(Math.max(...yTicks.map(v=>mc.measureText(yLab(v)).width),y0?mc.measureText('0').width:0))+10;}
   const lx=v=>M.l+(fx(v)-fx(xd[0]))/(fx(xd[1])-fx(xd[0]))*(W-M.l-M.r);
   const ly=v=>H-M.b-(fy(v)-fy(yd[0]))/(fy(yd[1])-fy(yd[0]))*(H-M.t-M.b);
-  // x positions to sample the trend and band: dense near zero, even across the range
-  const xs=[];for(let i=0;i<=80;i++)xs.push(Math.pow(10,4+i/80*(Math.log10(3e8)-4)));
+  const py=p=>(LOG&&p.n===0&&y0)?ly(y0):ly(p.n);
+  // x positions to sample the trends and bands
+  const xs=[],l0=Math.log10(LOG?xd[0]:Math.max(1,xd[1]/1e5)),l1=Math.log10(xd[1]);
+  for(let i=0;i<=80;i++)xs.push(Math.pow(10,l0+i/80*(l1-l0)));
   if(!LOG)for(let i=1;i<=80;i++)xs.push(i/80*xd[1]);
   xs.sort((a,b)=>a-b);
   const cid=(opt?'x':'')+'cp-'+id;
   const clip=el('clipPath',{id:cid},el('defs',{},svg));el('rect',{x:M.l,y:M.t,width:W-M.l-M.r,height:H-M.t-M.b},clip);
-  (LOG?[[1e4,'10k'],[1e5,'100k'],[1e6,'1M'],[1e7,'10M'],[1e8,'100M']].filter(([v])=>v>=xd[0]*0.999):linTicks(xd[1]).map(v=>[v,fmtTick(v)])).forEach(([v,t])=>{
+  const xTicks=[];if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(xd[0])-1e-9));t<=xd[1]*1.0001;t*=10)xTicks.push([t,fmtD(t)]);}else linTicks(xd[1]).forEach(v=>xTicks.push([v,fmtTick(v)]));
+  xTicks.forEach(([v,t])=>{
     el('line',{x1:lx(v),x2:lx(v),y1:M.t,y2:H-M.b,stroke:C.grid},svg);
     el('text',{x:lx(v),y:H-M.b+18,'text-anchor':'middle','font-size':fs,fill:C.muted},svg).textContent=t;});
   yTicks.forEach(v=>{
     el('line',{x1:M.l,x2:W-M.r,y1:ly(v),y2:ly(v),stroke:C.grid},svg);
     el('text',{x:0,y:ly(v)+4.5,'font-size':fs,fill:C.muted},svg).textContent=yLab(v);});
-  el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg).textContent='DALYs per year';
-  // fit, 90% confidence band and 90% prediction range
-  const X=comps.map(r=>Math.log10(r.dalys)),Y=comps.map(r=>Math.log10(r[m].n)),n=X.length;
-  const mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;
-  const sxx=X.reduce((a,v)=>a+(v-mx)*(v-mx),0),b=X.reduce((a,v,i)=>a+(v-mx)*(Y[i]-my),0)/sxx,a0=my-b*mx;
-  const s2=X.reduce((a,v,i)=>a+Math.pow(Y[i]-a0-b*v,2),0)/(n-2),T=1.6576; // t(0.95, 122 df)
-  const tr=v=>Math.pow(10,a0+b*Math.log10(v));
-  const g=el('g',{'clip-path':`url(#${cid})`},svg);
-  const up=[],dn=[],pu=[],pd=[];
-  for(const xv of xs){const x0=Math.log10(xv);
-    const se=Math.sqrt(s2*(1/n+(x0-mx)*(x0-mx)/sxx)),sp=Math.sqrt(s2*(1+1/n+(x0-mx)*(x0-mx)/sxx)),f=a0+b*x0,px=lx(Math.pow(10,x0));
-    up.push(px+','+ly(Math.pow(10,f+T*se)));dn.unshift(px+','+ly(Math.pow(10,f-T*se)));
-    pu.push(px+','+ly(Math.pow(10,f+T*sp)));pd.push(px+','+ly(Math.pow(10,f-T*sp)));}
-  el('polygon',{points:up.concat(dn).join(' '),fill:C.trend,opacity:.16},g);
-  el('polyline',{points:xs.map(v=>lx(v)+','+ly(tr(v))).join(' '),fill:'none',stroke:C.trend,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'},g);
-  // highlight: drop line from All ME/CFS to trend
-  const hx=lx(all.dalys),hy=ly(all[m].n),hty=ly(all[m].trend);
-  const showAll=shown(all)&&(LOG||(all.dalys<=xd[1]&&all[m].n<=yd[1]));
+  if(LOG&&y0){el('line',{x1:M.l,x2:W-M.r,y1:ly(y0),y2:ly(y0),stroke:C.grid,'stroke-dasharray':'2 4'},svg);
+    el('text',{x:0,y:ly(y0)+4.5,'font-size':fs,fill:C.muted},svg).textContent='0';}
+  el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg).textContent=X.v==='national'?`DALYs per year in ${CNAME[CODE]}`:'DALYs per year';
+  // trends with their 90% confidence bands: common worldwide (solid), and the reference for low-income diseases (dashed blue)
+  const g=el('g',{'clip-path':`url(#${cid})`},svg),T=1.66;
+  const drawTrend=(f,color,dash,op)=>{if(!f)return;const up=[],dn=[];
+    for(const xv of xs){const x0=Math.log10(xv),se=Math.sqrt(f.s2*(1/f.n+(x0-f.mx)*(x0-f.mx)/f.sxx)),v0=f.a+f.b*x0,px=lx(xv);
+      up.push(px+','+ly(Math.pow(10,v0+T*se)));dn.unshift(px+','+ly(Math.pow(10,v0-T*se)));}
+    el('polygon',{points:up.concat(dn).join(' '),fill:color,opacity:op},g);
+    el('polyline',{points:xs.map(v=>lx(v)+','+ly(f.t(v))).join(' '),fill:'none',stroke:color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':dash||'none'},g);};
+  const TI=trendItems(X);
+  TI.slice().reverse().forEach(it=>it.k==='common'?drawTrend(X.F.common,C.trend,null,.16):drawTrend(X.F[it.k],C.teal,'6 5',.10));
+  const tr=X.F.common?X.F.common.t:(v=>v);
+  // highlight: drop line from All ME/CFS to its trend
+  const showAll=!!me&&shown(all)&&(LOG||(me.d<=xd[1]&&me.n<=yd[1]));
+  const hx=showAll?lx(me.d):-99,hy=showAll?py(me):0,hty=showAll?ly(me.t):0;
   if(showAll)el('line',{x1:hx,x2:hx,y1:hy-9,y2:hty+3,stroke:C.coral,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
   // points
-  const inView=r=>LOG||(r.dalys<=xd[1]&&r[m].n<=yd[1]); // zoomed linear view: drop dots outside the frame
-  const pts=R.filter(r=>shown(r)&&inView(r)).map(r=>({r,x:lx(r.dalys),y:ly(r[m].n),rad:r===all?7.5:(isComp(r)?4:5.5)}));
-  const boxes=[showAll?{x:hx-3,y:hty,w:6,h:hy-hty}:{x:-99,y:-99,w:0,h:0}];
-  pts.forEach(p=>boxes.push({x:p.x-p.rad-1,y:p.y-p.rad-1,w:2*p.rad+2,h:2*p.rad+2}));
+  const inView=p=>LOG||(p.d<=xd[1]&&p.n<=yd[1]); // zoomed linear view: drop dots outside the frame
+  const pts=vis.filter(inView).map(p=>({p,r:p.r,x:lx(p.d),y:py(p),rad:p===me?7.5:(isComp(p.r)?4:5.5)}));
+  const boxes=[showAll?{x:hx-3,y:Math.min(hty,hy),w:6,h:Math.abs(hy-hty)}:{x:-99,y:-99,w:0,h:0}];
+  pts.forEach(q=>boxes.push({x:q.x-q.rad-1,y:q.y-q.rad-1,w:2*q.rad+2,h:2*q.rad+2}));
   const ptBoxes=boxes.slice(1);
   const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
-  pts.slice().sort((a,b)=>(isComp(a.r)?0:1)-(isComp(b.r)?0:1)).forEach(p=>{
-    el('circle',{cx:p.x,cy:p.y,r:p.rad,fill:col(p.r.kind),'fill-opacity':isComp(p.r)?.8:1,stroke:C.bg,'stroke-width':1},svg);});
-  // annotation: two lines, right of the dashed line, clear of any dot
+  pts.slice().sort((a,b)=>(isComp(a.r)?0:1)-(isComp(b.r)?0:1)).forEach(q=>{const c=col(q.r.kind);
+    if(q.p.est)el('circle',{cx:q.x,cy:q.y,r:q.rad,fill:C.bg,stroke:c,'stroke-width':2.5},svg);  // estimated national burden: ringed
+    else el('circle',{cx:q.x,cy:q.y,r:q.rad,fill:c,'fill-opacity':isComp(q.r)?.8:1,stroke:C.bg,'stroke-width':1},svg);});
+  // annotation: two lines, beside the dashed line, clear of any dot
   const compact=showAll&&(hy-hty)<(2*fs+30);
   if(showAll&&!compact){
   const at=el('text',{'font-size':fs+7,'font-weight':700,class:'halo'},svg);at.style.fill=C.ink;
-  const t1=el('tspan',{},at);t1.textContent=fmtX(all[m].sf);
+  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);
   const t2=el('tspan',{'font-size':fs+1,'font-weight':600},at);t2.textContent='shortfall';
   {const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()),l1=fs+7,l2=fs+3,h=l1+l2+4;let best=null;
    for(const side of ['start','end'])for(const f of [.5,.6,.4,.7,.3,.8,.2]){
@@ -244,69 +346,67 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
    else at.remove();
    svg.appendChild(at);}
   }
-  // labels: All ME/CFS, then the comparators furthest from the trend; capped so the chart stays readable
+  // labels: All ME/CFS, then the comparators furthest from their trend; capped so the chart stays readable
   const trendBoxes=xs.map(v=>({x:lx(v)-4,y:ly(tr(v))-3,w:8,h:6}));
-  const cand=pts.filter(p=>isComp(p.r)).sort((p,q)=>Math.abs(Math.log(q.r[m].sf))-Math.abs(Math.log(p.r[m].sf)));
-  const order=(showAll?[pts.find(p=>p.r===all)]:[]).concat(cand);
+  const cand=pts.filter(q=>isComp(q.r)).sort((a,b)=>Math.abs(Math.log(b.p.sf))-Math.abs(Math.log(a.p.sf)));
+  const mq=pts.find(q=>q.p===me);
+  const order=(showAll&&mq?[mq]:[]).concat(cand);
   let placed=0;const cap=narrow?6:12;
-  order.forEach(p=>{
-    if(p.r!==all&&placed>=cap)return;
-    const t=el('text',{'font-size':fs,'font-weight':isComp(p.r)?400:650},svg);if(p.r===all)t.setAttribute('class','halo');
-    t.textContent=(p.r===all&&compact)?`All ME/CFS: ${fmtX(all[m].sf)} shortfall`:p.r.short;t.style.fill=isComp(p.r)?C.ink2:C.ink;
-    const w=t.getComputedTextLength(),h=fs+2,g0=p.rad+5;
+  order.forEach(q=>{
+    const isMe=q.p===me;if(!isMe&&placed>=cap)return;
+    const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(isMe)t.setAttribute('class','halo');
+    t.textContent=(isMe&&compact)?`All ME/CFS: ${fmtX(me.sf)} shortfall`:q.r.short;t.style.fill=isMe?C.ink:C.ink2;
+    const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
     const ring=[[g0,h*.32,'start'],[-g0,h*.32,'end'],[0,-g0-2,'middle'],[0,g0+h*.8,'middle'],
       [g0-2,-g0+3,'start'],[g0-2,g0+h*.55,'start'],[-g0+2,-g0+3,'end'],[-g0+2,g0+h*.55,'end']];
     let ok=false;
     for(const [dx,dy,an] of ring){
-      const tx=p.x+dx,ty=p.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;
+      const tx=q.x+dx,ty=q.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;
       const b={x:bx-2,y:ty-h*.8,w:w+4,h:h};
       if(b.x<M.l+1||b.x+b.w>W-2||b.y<M.t-4||b.y+b.h>H-M.b-1)continue;
       if(boxes.some(o=>hit(b,o)))continue;
       const fat={x:b.x-7,y:b.y-6,w:b.w+14,h:b.h+12};
-      if(pts.some(q=>q!==p&&hit(fat,{x:q.x-q.rad,y:q.y-q.rad,w:2*q.rad,h:2*q.rad})))continue;
-      if(p.r!==all&&trendBoxes.some(o=>hit(b,o)))continue;
+      if(pts.some(o=>o!==q&&hit(fat,{x:o.x-o.rad,y:o.y-o.rad,w:2*o.rad,h:2*o.rad})))continue;
+      if(!isMe&&trendBoxes.some(o=>hit(b,o)))continue;
       t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);
-      boxes.push(p.r===all?{x:b.x-8,y:b.y-8,w:b.w+16,h:b.h+16}:b);ok=true;break;
+      boxes.push(isMe?{x:b.x-8,y:b.y-8,w:b.w+16,h:b.h+16}:b);ok=true;break;
     }
-    if(!ok&&p.r===all){ // always label All ME/CFS: take the first spot that stays inside the plot
-      for(const [dx,dy,an] of ring){const tx=p.x+dx,ty=p.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;
+    if(!ok&&isMe){ // always label All ME/CFS: take the first spot that stays inside the plot
+      for(const [dx,dy,an] of ring){const tx=q.x+dx,ty=q.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;
         const b={x:bx-2,y:ty-h*.8,w:w+4,h:h};
         if(b.x<M.l+1||b.x+b.w>W-2||b.y<M.t-4||b.y+b.h>H-M.b-1||boxes.slice(-1).some(o=>hit(b,o)))continue;
         t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);boxes.push(b);ok=true;break;}}
-    if(!ok)t.remove();else if(p.r!==all)placed++;
+    if(!ok)t.remove();else if(!isMe)placed++;
   });
   // hit targets
   const tip=mkTip(host);
-  pts.forEach(p=>{
-    const c=el('circle',{cx:p.x,cy:p.y,r:isComp(p.r)?10:16,fill:'transparent','data-hit':1,tabindex:0,'aria-label':p.r.label},svg);
+  pts.forEach(q=>{
+    const c=el('circle',{cx:q.x,cy:q.y,r:isComp(q.r)?10:16,fill:'transparent','data-hit':1,tabindex:0,'aria-label':q.r.label},svg);
     c.style.cursor='pointer';
-    const on=()=>showTip(tip,host,p.x,p.y,tipHtml(p.r,m));
+    const on=()=>showTip(tip,host,q.x,q.y,tipHtml(q.p,m,X));
     c.addEventListener('pointerenter',on);c.addEventListener('pointerdown',on);c.addEventListener('focus',on);
     c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
   });
 }
 
-// ---------- ranking: top 20 of comparators + All ME/CFS, then the other groups
+// ---------- ranking: top 20 of comparators + All ME/CFS, then the other groups (all countries)
 function rank(id,m){
   const host=$(id);host.innerHTML='';
   const W=host.clientWidth,narrow=W<520,fs=host.closest('.dl-sq')?16.5:(narrow?14:14.5);  // larger in the square download
-  const others=R.filter(r=>!isComp(r)&&r!==all&&shown(r)).sort((a,b)=>b[m].sf-a[m].sf);
+  const X=ctx(m,true),me=X.me;
+  const others=X.P.filter(p=>!isComp(p.r)&&p!==me&&shown(p.r)).sort((a,b)=>b.sf-a.sf);
   // the square download (class dl-sq on the card) keeps it to 15 rows in all
   const card=host.closest('.bvr-card'),sq=!!(card&&card.classList.contains('dl-sq')),nTop=sq?Math.max(5,15-others.length):20;
   const sub=card&&card.querySelector('.bvr-sub');if(sub){if(!sub.dataset.full)sub.dataset.full=sub.textContent;sub.textContent=sub.dataset.full.replace('Top 20','Top '+nTop);}
-  const top=comps.concat([all]).filter(shown).sort((a,b)=>b[m].sf-a[m].sf).slice(0,nTop);
-  const list=top.map(r=>({r})).concat(others.length?[{sep:'Other groups'}]:[],others.map(r=>({r})));
+  const top=X.comps.concat([me]).filter(p=>shown(p.r)).sort((a,b)=>b.sf-a.sf).slice(0,nTop);
+  const list=top.map(p=>({p})).concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
   if(!list.length){host.innerHTML='<p class="bvr-sub">All categories are hidden.</p>';return;}
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall, largest ${nTop}`},host);
-  const name=r=>r.short;
   const meas=el('text',{'font-size':fs,'font-weight':650},svg);
   const tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
   const filtered=HIDE.size>0;
   const colMax=Math.round(W*(narrow?(filtered?0.30:0.34):0.34)),rkW=filtered?(narrow?58:66):(narrow?24:28);
-  // rank among what is shown: comparators + All ME/CFS for the top list; comparators + itself for the other groups
-  const poolTop=comps.concat([all]).filter(shown),poolOther=comps.filter(shown);
-  const newRank=r=>1+(isComp(r)||r===all?poolTop:poolOther).filter(c=>c!==r&&c[m].sf>r[m].sf).length;
-  const lines=list.map(o=>{if(o.sep)return [o.sep];const t=name(o.r);if(tw(t)<=colMax)return [t];
+  const lines=list.map(o=>{if(o.sep)return [o.sep];const t=o.p.r.short;if(tw(t)<=colMax)return [t];
     const sp=[...t.matchAll(/ /g)].map(x=>x.index);let best=sp[0];
     sp.forEach(k=>{if(Math.abs(k-t.length/2)<Math.abs(best-t.length/2))best=k;});
     return [t.slice(0,best),t.slice(best+1)];});
@@ -331,22 +431,60 @@ function rank(id,m){
     const y0=ys[i],cy=y0+rh[i]/2;
     if(o.sep){el('line',{x1:0,x2:W,y1:y0+4,y2:y0+4,stroke:C.grid},svg);
       const t=el('text',{x:4,y:cy+8,'font-size':13,fill:C.muted},svg);t.textContent=filtered?'Other groups (rank among shown diseases + itself)':`Other groups (rank among the ${D.ncomp} + itself)`;return;}
-    const r=o.r,d=r[m],c=col(r.kind),grp=!isComp(r);
+    const p=o.p,r=p.r,c=col(r.kind),grp=!isComp(r);
     const ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
     if(filtered){
-      const nr=el('text',{x:narrow?22:26,y:cy+fs*.35,'text-anchor':'end','font-size':14,'font-weight':grp?700:500},svg);nr.textContent=newRank(r);nr.style.fill=grp?C.ink:C.ink2;
-      const or=el('text',{x:rkW-4,y:cy+fs*.35,'text-anchor':'end','font-size':12.5,fill:C.muted},svg);or.textContent='('+d.rank+')';
-    }else{const rk=el('text',{x:rkW-2,y:cy+fs*.35,'text-anchor':'end','font-size':13,fill:C.muted},svg);rk.textContent=d.rank;}
+      const nr=el('text',{x:narrow?22:26,y:cy+fs*.35,'text-anchor':'end','font-size':14,'font-weight':grp?700:500},svg);nr.textContent=X.rankOf(p);nr.style.fill=grp?C.ink:C.ink2;
+      const or=el('text',{x:rkW-4,y:cy+fs*.35,'text-anchor':'end','font-size':12.5,fill:C.muted},svg);or.textContent='('+p.rk0+')';
+    }else{const rk=el('text',{x:rkW-2,y:cy+fs*.35,'text-anchor':'end','font-size':13,fill:C.muted},svg);rk.textContent=p.rk0;}
     ls.forEach((ln,k)=>{const t=el('text',{x:rkW+nameW+6,y:ty0+k*lh,'text-anchor':'end','font-size':fs,'font-weight':grp?650:400},svg);
       t.textContent=ln;t.style.fill=grp?C.ink:C.ink2;});
-    el('line',{x1:x(d.p5),x2:x(Math.min(d.p95,60)),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
-    el('circle',{cx:x(d.sf),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);
+    el('line',{x1:x(p.p5),x2:x(Math.min(p.p95,60)),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
+    el('circle',{cx:x(p.sf),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);
     const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':grp?700:400},svg);
-    v.textContent=fmtX(d.sf);v.style.fill=grp?C.ink:C.ink2;
+    v.textContent=fmtX(p.sf);v.style.fill=grp?C.ink:C.ink2;
     const hr=el('rect',{x:0,y:y0,width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
-    const on=()=>showTip(tip,host,x(d.sf),cy,tipHtml(r,m));
+    const on=()=>showTip(tip,host,x(p.sf),cy,tipHtml(p,m,X));
     hr.addEventListener('pointerenter',on);hr.addEventListener('pointerdown',on);
     hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
+  });
+}
+
+// ---------- ME/CFS shortfall per country, against each country's trend of common worldwide diseases
+function crank(){
+  const host=$('bvr-rk-ctry');if(!host)return;host.innerHTML='';
+  const sq=!!host.closest('.dl-sq'),W=host.clientWidth,narrow=W<520,fs=sq?16:(narrow?14:14.5);
+  const v=VIEW==='national'&&HAS_NAT?'national':'global',RS=CT.res[v];
+  const s=$('bvr-s-ctry');if(s)s.textContent=`All ME/CFS papers, whole counting. Trend of common worldwide diseases ÷ actual, 90% range. ${v==='national'?'National':'Global'} burden.`;
+  const w=all.papers;
+  const list=CT.countries.map(([c])=>c).filter(c=>c!=='WORLD'&&RS[c]&&RS[c].groups[MECFS]).map(c=>({c,g:RS[c].groups[MECFS],n:CT.n[c][all.i]}));
+  if(v==='global')list.push({c:'WORLD',g:[w.sf,w.p5,w.p95,w.rank],n:Math.round(w.n*5)});
+  list.sort((a,b)=>b.g[0]-a.g[0]);
+  const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':'ME/CFS shortfall by country'},host);
+  const nameOf=c=>c==='WORLD'?'All countries':CNAME[c];
+  const meas=el('text',{'font-size':fs,'font-weight':650},svg);
+  const nameW=Math.max(...list.map(o=>{meas.textContent=nameOf(o.c);return meas.getComputedTextLength();}));meas.remove();
+  const valW=narrow?44:52,L=nameW+14,Rr=W-valW-12,top0=28,rh=sq?Math.max(26,Math.min(34,(dlx(host)+26*30)/list.length)):(narrow?27:29);
+  const H=top0+list.length*rh+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const lo=Math.min(1,...list.map(o=>o.g[1])),hi=Math.max(...list.map(o=>o.g[2]));
+  const d0=Math.log10(lo/1.15),d1=Math.log10(Math.min(hi*1.1,500));
+  const x=val=>L+(Math.log10(Math.max(val,Math.pow(10,d0)))-d0)/(d1-d0)*(Rr-L);
+  const cand=[1,2,3,5,10,20,30,50,100,200,300,500].filter(t=>Math.log10(t)>=d0&&Math.log10(t)<=d1);
+  const ticks=(Rr-L)<300?cand.filter(t=>[1,3,10,30,100,300].includes(t)):cand;
+  ticks.forEach(t=>{el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:t===1?C.trend:C.grid,'stroke-width':t===1?1.5:1,opacity:t===1?.6:1},svg);
+    el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:t===1?C.ink2:C.muted},svg).textContent=t+'×';});
+  const tip=mkTip(host);
+  list.forEach((o,i)=>{
+    const cy=top0+i*rh+rh/2,sel=o.c===CODE,wd=o.c==='WORLD';
+    if(sel)el('rect',{x:0,y:cy-rh/2+1,width:W,height:rh-2,rx:6,fill:'rgba(255,255,255,0.07)'},svg);
+    const t=el('text',{x:nameW+4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?650:400},svg);t.textContent=nameOf(o.c);t.style.fill=sel||wd?C.ink:C.ink2;
+    el('line',{x1:x(o.g[1]),x2:x(Math.min(o.g[2],Math.pow(10,d1))),y1:cy,y2:cy,stroke:wd?C.ink:C.coral,'stroke-width':6,opacity:.35,'stroke-linecap':'round'},svg);
+    el('circle',{cx:x(o.g[0]),cy,r:sel?6.5:5,fill:wd?C.ink:C.coral,stroke:C.bg,'stroke-width':1},svg);
+    const vt=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?700:400},svg);vt.textContent=fmtX(o.g[0]);vt.style.fill=sel||wd?C.ink:C.ink2;
+    const hr=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
+    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>Shortfall:</span> ${fmtX(o.g[0])} <span>(90% range ${+o.g[1].toPrecision(2)}–${+o.g[2].toPrecision(2)})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(nameOf(o.c))}`);
+    hr.addEventListener('pointerenter',on);hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
+    hr.addEventListener('click',()=>{setCode(o.c);const c1=$('bvr-c-papers');if(c1&&c1.getBoundingClientRect().top<0)c1.scrollIntoView({behavior:'smooth',block:'start'});});
   });
 }
 
@@ -361,7 +499,7 @@ if($('bvr-tbl'))$('bvr-tbl').innerHTML=
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
 // Square (the default for the scatter plots) redraws the chart at a size that makes the whole image square.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v30',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v31',side:640};
 // the page's background: an ellipse of light from the top left (CSS radial-gradient(120% 80% at 10% 0%, ...))
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
@@ -386,9 +524,12 @@ function exportPng(pid,square){
   const host=$(pid);if(!host||!host.querySelector('svg'))return;
   const card=host.closest('.bvr-card'),title=card.querySelector('h3').textContent,sc=pid.startsWith('bvr-sc'),m=pid.endsWith('papers')?'papers':'trials';
   const S=square?2.5:3,pad=square?28:22,x0=document.createElement('canvas').getContext('2d');
-  const note=sc?(m==='papers'?'Papers a year, 2021–2025, vs global burden (DALYs, GBD 2023)':'Interventional trials a year, 2021–2025, vs global burden (DALYs, GBD 2023)')
-               :'Top 20 of 121. Shortfall = trend ÷ actual. Bars: 90% range.';
-  const items=CATS.filter(([k])=>!HIDE.has(k)).map(([,c,t])=>({c,t}));if(sc)items.push({c:null,t:'Trend, 90% band (R² '+D.fits[m].r2.toFixed(2)+')'});
+  const XC=ctx(m,!sc),nm=CNAME[CODE];
+  const note=sc?(m==='papers'?(XC.ctry?`Papers a year with an author in ${nm} (whole counting), 2021–2025, vs ${XC.v==='national'?'burden in '+nm:'global burden'} (DALYs, GBD 2023)`
+                                       :'Papers a year, 2021–2025, vs global burden (DALYs, GBD 2023)')
+                               :'Interventional trials a year, 2021–2025, vs global burden (DALYs, GBD 2023)')
+               :'Top 20 of 121, all countries. Shortfall = trend ÷ actual. Bars: 90% range.';
+  const items=CATS.filter(([k])=>!HIDE.has(k)).map(([,c,t])=>({c,t}));if(sc)trendItems(XC).forEach(it=>items.push({c:null,dash:it.k!=='common',t:it.t}));
   const cwid=square?EXP.side-2*pad:+host.querySelector('svg').getAttribute('width')+8;
   // wrap the note to the width, then lay out the legend in rows
   const TS=square?28:24,NS=15,NL=20,LS=15,LR=24;  // type sizes in the saved image (title, note, legend)
@@ -409,19 +550,19 @@ function exportPng(pid,square){
     x.font='400 '+NS+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TS+10+NL*(i+1)-5));
     let y=pad+TS+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
     rows.forEach(r=>{let cx=pad;r.forEach(it=>{
-      if(it.c){x.fillStyle=it.c;x.beginPath();x.arc(cx+6,y-5,6,0,7);x.fill();}else{x.fillStyle=C.trend;x.fillRect(cx,y-6,16,2.2);}
+      if(it.c){x.fillStyle=it.c;x.beginPath();x.arc(cx+6,y-5,6,0,7);x.fill();}else if(it.dash){x.fillStyle=C.teal;x.fillRect(cx,y-6,6,2.2);x.fillRect(cx+10,y-6,6,2.2);}else{x.fillStyle=C.trend;x.fillRect(cx,y-6,16,2.2);}
       x.fillStyle=C.ink;x.fillText(it.t,cx+(it.c?18:22),y);cx+=x.measureText(it.t).width+32+(it.c?0:4);});y+=LR;});
     x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);  // the SVG has 8px spare on its left: line its edge up with the title
     // footer: source and version, then the credit
     x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;
-    x.fillText('Data: PubMed, ClinicalTrials.gov, GBD 2023 · '+EXP.ver,pad,ch-50);
+    x.fillText((XC.v==='national'?'Data: PubMed, GBD 2023, ME/CFS burden model · ':'Data: PubMed, ClinicalTrials.gov, GBD 2023 · ')+EXP.ver,pad,ch-50);
     x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
     x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
     const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle=C.blue;x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
     const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
     const hid=CATS.some(([k])=>HIDE.has(k));
     cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
-      a.download=[m,sc?'vs-burden':'shortfalls',sc?(SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:'')):'',hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
+      a.download=[m,sc?'vs-burden':'shortfalls',sc&&XC.ctry?CODE.toLowerCase()+(XC.v==='national'?'-national':''):'',sc?(SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:'')):'',hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');
   };
   img.src=url;
@@ -430,10 +571,10 @@ function exportPng(pid,square){
 window.DL_CUSTOM=Object.assign(window.DL_CUSTOM||{},{'bvr-sc-papers':f=>exportPng('bvr-sc-papers',f==='square'),'bvr-sc-trials':f=>exportPng('bvr-sc-trials',f==='square')});
 
 const JOBS=[['bvr-sc-papers',()=>scatter('bvr-sc-papers','papers')],['bvr-sc-trials',()=>scatter('bvr-sc-trials','trials')],
-  ['bvr-rk-papers',()=>rank('bvr-rk-papers','papers')],['bvr-rk-trials',()=>rank('bvr-rk-trials','trials')]].filter(([id])=>$(id));
+  ['bvr-rk-papers',()=>rank('bvr-rk-papers','papers')],['bvr-rk-trials',()=>rank('bvr-rk-trials','trials')],['bvr-rk-ctry',crank]].filter(([id])=>$(id));
 const drawnW={};
 function redrawAll(){for(const k in drawnW)delete drawnW[k];draw();}
-function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s':'');
+function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'');
   if(w<240||drawnW[id]===k)return;drawnW[id]=k;f();});}
 draw();
 let to;const later=()=>{clearTimeout(to);to=setTimeout(draw,80);};

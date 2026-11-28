@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://viralpersistence.substack.com/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 51,
+  "page_version": 52,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://ebise-wq.github.io/pais-data/",
@@ -26,7 +26,7 @@
       "title": "Research vs disease burden, 120 diseases",
       "folder": "expanded/",
       "readme": "expanded/README.md",
-      "finding": "Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 120 diseases. ME/CFS has 10.3× fewer papers (90% range 7.5–14.5) and 7.7× fewer trials (5.0–11.7) than the trend predicts for its burden. On papers, only neonatal encephalopathy falls further below. The trend is loose (R² 0.39 for papers, 0.38 for trials).",
+      "finding": "Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 120 diseases. ME/CFS is measured against the trend of the 90 common worldwide diseases: 13.6× fewer papers than that trend predicts for its burden (90% range 9.9–18.3), further below than any of the 120 diseases, and 11.4× fewer trials (7.5–16.7). Diseases mainly in low-income regions are measured against the trend of all 120. Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.43 for papers, 0.41 for trials).",
       "charts": [
         {
           "file": "expanded/papers_vs_dalys_expanded.png",
@@ -46,8 +46,8 @@
       "data": [
         {
           "file": "expanded/burden_interactive_2021-2025.json",
-          "about": "Data behind the interactive charts: each disease's shortfall with 90% range and rank, a low-income flag, and the comparator-set table. Computed in a separate session; that code is not in the repo.",
-          "script": null
+          "about": "Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table.",
+          "script": "expanded/shortfalls.py"
         },
         {
           "file": "expanded/burden_vs_research_expanded_2021-2025.csv",
@@ -78,10 +78,38 @@
       ],
       "interactive": {
         "html": "expanded/burden_interactive.html",
-        "data": "expanded/burden_interactive_2021-2025.json",
-        "charts": 4
+        "data": {
+          "bvr": "expanded/burden_interactive_2021-2025.json",
+          "ctry": "burden_countries/countries_interactive_2021-2025.json"
+        },
+        "charts": 5
       },
       "subsections": [
+        {
+          "id": "burden-countries",
+          "title": "By country (25 countries)",
+          "folder": "burden_countries/",
+          "readme": "burden_countries/README.md",
+          "finding": "Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers chart above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–2.9) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 19 of the 25 countries.",
+          "charts": [],
+          "data": [
+            {
+              "file": "burden_countries/papers_by_country_2026-11-28.csv",
+              "about": "PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation) and worldwide, with and without PubMed's animal filter.",
+              "script": "burden_countries/fetch.py"
+            },
+            {
+              "file": "burden_countries/countries_interactive_2021-2025.json",
+              "about": "Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks.",
+              "script": "burden_countries/analyse.py"
+            },
+            {
+              "file": "burden_countries/term_test_2026-11-28.csv",
+              "about": "Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country.",
+              "script": "burden_countries/test_terms.py"
+            }
+          ]
+        },
         {
           "id": "ictrp",
           "title": "Trials in all registries (WHO ICTRP)",
@@ -376,36 +404,6 @@
           ]
         },
         "charts": 1
-      }
-    },
-    {
-      "id": "burden-countries",
-      "title": "Research vs disease burden by country, 25 countries",
-      "folder": "burden_countries/",
-      "readme": "burden_countries/README.md",
-      "finding": "Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there) for 120 diseases in 25 countries, against global or national burden (GBD 2023). Against each country's own trend, ME/CFS sits furthest below in India (38×), Brazil (22×) and China (21×) with global burden, and closest in Norway (1.4× global, 1.6× national) and New Zealand (2.0×, 2.1×). The UK is at 4.4× (4.7× national), the US at 8.4× (8.7×); all papers together, 10.3×. National ME/CFS burden comes from the ME/CFS model, which covers 19 of the 25 countries.",
-      "charts": [],
-      "data": [
-        {
-          "file": "burden_countries/papers_by_country_2026-11-28.csv",
-          "about": "PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation) and worldwide, with and without PubMed's animal filter.",
-          "script": "burden_countries/fetch.py"
-        },
-        {
-          "file": "burden_countries/countries_interactive_2021-2025.json",
-          "about": "Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks.",
-          "script": "burden_countries/analyse.py"
-        },
-        {
-          "file": "burden_countries/term_test_2026-11-28.csv",
-          "about": "Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country.",
-          "script": "burden_countries/test_terms.py"
-        }
-      ],
-      "interactive": {
-        "html": "burden_countries/countries_interactive.html",
-        "data": "burden_countries/countries_interactive_2021-2025.json",
-        "charts": 2
       }
     },
     {

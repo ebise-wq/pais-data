@@ -60,19 +60,33 @@ Code is GPL-3.0 (see [`LICENSE`](LICENSE)).
 
 ### Research vs disease burden, 120 diseases
 
-Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 120 diseases. ME/CFS has 10.3× fewer papers (90% range 7.5–14.5) and 7.7× fewer trials (5.0–11.7) than the trend predicts for its burden. On papers, only neonatal encephalopathy falls further below. The trend is loose (R² 0.39 for papers, 0.38 for trials).
+Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 120 diseases. ME/CFS is measured against the trend of the 90 common worldwide diseases: 13.6× fewer papers than that trend predicts for its burden (90% range 9.9–18.3), further below than any of the 120 diseases, and 11.4× fewer trials (7.5–16.7). Diseases mainly in low-income regions are measured against the trend of all 120. Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.43 for papers, 0.41 for trials).
 
 Page: https://ebise-wq.github.io/pais-data/burden-120.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`expanded/burden_interactive_2021-2025.json`](expanded/burden_interactive_2021-2025.json) | Data behind the interactive charts: each disease's shortfall with 90% range and rank, a low-income flag, and the comparator-set table. Computed in a separate session; that code is not in the repo. | 124 |
+| [`expanded/burden_interactive_2021-2025.json`](expanded/burden_interactive_2021-2025.json) | Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table. | 124 |
 | [`expanded/burden_vs_research_expanded_2021-2025.csv`](expanded/burden_vs_research_expanded_2021-2025.csv) | One row per disease: DALYs, papers and trials per year (raw and cleaned), trend value and shortfall. | 120 |
 | [`expanded/fits_2021-2025.csv`](expanded/fits_2021-2025.csv) | Log-log trend fits for several disease subsets and for the cleaned counts, with the ME/CFS shortfall under each. | 16 |
 | [`expanded/counts_2026-11-11.csv`](expanded/counts_2026-11-11.csv) | Raw papers and trials per year, 2021–2025, for the 111 fetched causes. | 111 |
 | [`expanded/queries_2026-11-11.csv`](expanded/queries_2026-11-11.csv) | The exact PubMed and ClinicalTrials.gov search for each cause. | 111 |
 
 Notes: [`expanded/README.md`](expanded/README.md)
+
+#### By country (25 countries)
+
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers chart above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–2.9) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 19 of the 25 countries.
+
+Page: https://ebise-wq.github.io/pais-data/burden-120.html#burden-countries
+
+| File | What it is | Rows |
+|---|---|---|
+| [`burden_countries/papers_by_country_2026-11-28.csv`](burden_countries/papers_by_country_2026-11-28.csv) | PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation) and worldwide, with and without PubMed's animal filter. | 3,224 |
+| [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 124 |
+| [`burden_countries/term_test_2026-11-28.csv`](burden_countries/term_test_2026-11-28.csv) | Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country. | 25 |
+
+Notes: [`burden_countries/README.md`](burden_countries/README.md)
 
 #### Trials in all registries (WHO ICTRP)
 
@@ -170,20 +184,6 @@ Page: https://ebise-wq.github.io/pais-data/mecfs-countries.html
 | [`mecfs_countries/papers_countries_2026-11-28.csv`](mecfs_countries/papers_countries_2026-11-28.csv) | One row per ME/CFS paper (4,885, 1996–2026): PMID, year added to PubMed, label (country, INT or UNK), first and last author country with the source of each (PubMed text or OpenAlex), number of authors, paper type, and left_out (tcm or animal: not on the chart). | 4,885 |
 
 Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
-
-### Research vs disease burden by country, 25 countries
-
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there) for 120 diseases in 25 countries, against global or national burden (GBD 2023). Against each country's own trend, ME/CFS sits furthest below in India (38×), Brazil (22×) and China (21×) with global burden, and closest in Norway (1.4× global, 1.6× national) and New Zealand (2.0×, 2.1×). The UK is at 4.4× (4.7× national), the US at 8.4× (8.7×); all papers together, 10.3×. National ME/CFS burden comes from the ME/CFS model, which covers 19 of the 25 countries.
-
-Page: https://ebise-wq.github.io/pais-data/burden-countries.html
-
-| File | What it is | Rows |
-|---|---|---|
-| [`burden_countries/papers_by_country_2026-11-28.csv`](burden_countries/papers_by_country_2026-11-28.csv) | PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation) and worldwide, with and without PubMed's animal filter. | 3,224 |
-| [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 124 |
-| [`burden_countries/term_test_2026-11-28.csv`](burden_countries/term_test_2026-11-28.csv) | Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country. | 25 |
-
-Notes: [`burden_countries/README.md`](burden_countries/README.md)
 
 ### Papers and trials per year, 131 diseases
 

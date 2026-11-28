@@ -134,9 +134,16 @@
   `--fragment <scratchpad>/pais-catalog.html` and republish that file to this URL with the
   Artifact tool, passing every chart PNG in `files` under its repo path.
 
-- Papers vs burden by country (`burden_countries/`, v49–51, ids `bpc-`): whole counting by PubMed affiliation for 25
-  countries. The "National burden" switch shows once a country has all 122 causes in the national GBD files in `gbd/` (24 countries since v51; Brazil still lacks 85 causes, see its README). After a new download, re-run
-  `burden_countries/analyse.py` (it checks them against the global files) and rebuild.
+- Two trends (v52, user's request): in the 120-disease charts ME/CFS, long COVID and the 90 common worldwide diseases are
+  measured against the trend of the common worldwide diseases; the 30 "mainly low-income regions" diseases against the
+  trend of all 120, or their own trend when common worldwide is hidden (legend toggles). `expanded/shortfalls.py`
+  computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
+- Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
+  countries. Part of the 120-disease interactive: the papers chart has a country picker and global/national burden
+  switch, and a "ME/CFS below each country's trend" ranking sits below it (topic page). The interactive's data is the
+  map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
+  redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
+  causes). After a new download, re-run `burden_countries/analyse.py` and rebuild.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note

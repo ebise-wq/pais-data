@@ -39,6 +39,7 @@ ROWS = [{"label": r["label"], "short": r["short"], "cat": r["cat"], "d": r["d"],
          "kind": (("g" if r["gh"] else "c") if r["kind"] == "c" else GROUP_KIND[r["short"]])} for r in base["rows"]]
 LABELS = [r["label"] for r in ROWS]
 COMP = np.array([r["kind"] in "cg" for r in ROWS])
+COMMON = np.array([r["kind"] == "c" for r in ROWS])   # common worldwide; "g" = mainly low-income regions
 CODES = ["WORLD"] + list(C)
 NAMES = {"WORLD": "World (all papers)", **{k: v[0] for k, v in C.items()}}
 
@@ -142,16 +143,21 @@ def fit(x, y):
 
 
 def analyse(n, d, lo, hi, rng):
-    """n: 5-year counts, d/lo/hi: burden per row. Returns fit, shortfall per row, and ranges + rank for the groups."""
+    """n: 5-year counts, d/lo/hi: burden per row. The groups (ME/CFS, long COVID) are measured against the trend of
+    the common worldwide diseases, as on the page (see ../expanded/shortfalls.py). Ranks: among the comparators and
+    the group, common diseases against the common trend and mainly low-income ones against the trend of all.
+    Returns the common fit and, per group, [shortfall, p5, p95, rank]."""
     n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
     ok = COMP & np.isfinite(d) & (d > 0)
     with np.errstate(divide="ignore"):   # diseases with no burden in a country (0 DALYs) are left out of its fit
         x = np.log10(d)
     y = np.log10((n + 0.5) / 5)
-    a, b, r2 = fit(x[ok], y[ok])
-    trend = 10 ** (a + b * x)
-    sf = trend / ((n + 0.5) / 5)
-    idx = np.where(ok)[0]
+    okc = ok & COMMON
+    a, b, r2 = fit(x[okc], y[okc])
+    aA, bA, _ = fit(x[ok], y[ok])
+    sf = 10 ** (a + b * x) / ((n + 0.5) / 5)
+    sf_ref = np.where(COMMON, sf, 10 ** (aA + bA * x) / ((n + 0.5) / 5))
+    idx = np.where(okc)[0]
     B = rng.integers(0, len(idx), size=(DRAWS, len(idx)))
     xs, ys = x[idx][B], y[idx][B]
     mx, my = xs.mean(1, keepdims=True), ys.mean(1, keepdims=True)
@@ -165,11 +171,11 @@ def analyse(n, d, lo, hi, rng):
         dd = d[i] * np.exp(rng.normal(0, sig, DRAWS))
         nn = rng.gamma(n[i] + 0.5, 1.0, DRAWS) / 5
         s = 10 ** (aa + bb * np.log10(dd)) / nn
-        rank = 1 + int((sf[ok] > sf[i]).sum())
+        rank = 1 + int((sf_ref[ok] > sf[i]).sum())
         groups[r["label"]] = [round(float(sf[i]), 3), round(float(np.percentile(s, 5)), 3),
                               round(float(np.percentile(s, 95)), 3), rank]
     return {"a": round(float(a), 4), "b": round(float(b), 4), "r2": round(float(r2), 3),
-            "zeros": int(((n == 0) & ok).sum()), "ncomp": int(ok.sum())}, groups
+            "zeros": int(((n == 0) & ok).sum()), "ncomp": int(ok.sum()), "ncommon": int(okc.sum())}, groups
 
 
 if __name__ == "__main__":

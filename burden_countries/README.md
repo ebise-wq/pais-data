@@ -20,8 +20,8 @@ author. The two are compared below.
   cached in `cache/` (not committed).
 - `analyse.py` → `countries_interactive_2021-2025.json`: each country's trend, shortfalls, 90% ranges and
   ranks. Prints the checks used in this README.
-- `countries_interactive.html`: the interactive charts on the site (scatter with a country picker, and the
-  ME/CFS shortfall per country).
+- The charts are part of the 120-disease interactive (`../expanded/burden_interactive.html`): the papers chart has
+  a country picker and a global/national burden switch, and a chart below it ranks the ME/CFS shortfall per country.
 
 Run from the repo root: `python3 -I burden_countries/test_terms.py`, `python3 -I burden_countries/fetch.py`,
 then `python3 -I burden_countries/analyse.py`. Needs numpy.
@@ -153,8 +153,8 @@ not also as human studies. Share of papers kept, 2021–2025:
   colitis models).
 - All ME/CFS: 99% worldwide; 100% in most countries. China 88% (104 → 92) and South Korea 89% (19 → 17): rodent
   "CFS models", as in `../mecfs_countries/`.
-- Effect on the ME/CFS shortfall: 2–6% smaller in most countries (world 10.3× → 10.0×, US 8.4× → 8.1×,
-  UK 4.4× → 4.3×), larger in China (21.3× → 22.3×) and South Korea (13.7× → 14.7×).
+- Effect on the ME/CFS shortfall: 2–6% smaller in most countries (world 13.5× → 13.2×, US 11.0× → 10.7×,
+  UK 5.5× → 5.4×), larger in China (31.0× → 32.5×) and South Korea (19.6× → 20.9×).
 
 **The limit**: the filter only works on papers with MeSH terms. MeSH is added only to MEDLINE journals, and with a
 delay. Of all PubMed records, 68% added in 2021 are MEDLINE-indexed against 57% of those added in 2025, and the
@@ -173,8 +173,10 @@ to 2.7 (Denmark, 16 against 6); US 303 against 251, UK 176 against 145, Germany 
 
 ## Trend and shortfall
 
-Per country, the same method as the 120-disease chart: least squares of log10(papers a year) on log10(DALYs) over
-the 120 comparators; shortfall = trend ÷ actual. Two changes for small countries:
+Per country, the method of the 120-disease chart (`../expanded/shortfalls.py`): least squares of log10(papers a
+year) on log10(DALYs); shortfall = trend ÷ actual. ME/CFS, long COVID and the 90 common worldwide diseases are
+measured against the trend of the common worldwide diseases; the 30 mainly low-income diseases against the trend
+of all 120 (or their own, when common worldwide diseases are hidden on the page). Two changes for small countries:
 
 - Papers a year = (5-year count + 0.5) / 5, so a disease with no papers from that country still has a log. Up to 6
   of 120 diseases have none (Finland, New Zealand), all small tropical diseases. Above 50 papers the + 0.5 changes
@@ -182,7 +184,8 @@ the 120 comparators; shortfall = trend ÷ actual. Two changes for small countrie
 - The 90% range adds counting noise (the ME/CFS count drawn from Gamma(count + 0.5)) to the burden uncertainty and
   the bootstrap of the trend (4,000 draws, seed 3208154413). Finland has 3 ME/CFS papers, so its range is wide.
 
-The world row reproduces the 120-disease chart: 10.3× (7.5–14.5), 2nd of 121.
+The world row here gives 13.5× (10.0–18.7); the chart's "All countries" row uses the
+120-disease table instead (pulled 2026-11-11, no + 0.5): 13.6× (9.9–18.3), 1st of 121.
 
 ## Results (global burden, pulled 2026-11-28)
 
@@ -191,41 +194,42 @@ All ME/CFS against each country's own trend, 90% range, and its rank among the 1
 
 | Country | ME/CFS papers 2021–2025 | Shortfall | Rank |
 |---|---|---|---|
-| India | 11 | 38× (23–74) | 1 |
-| Brazil | 9 | 22× (13–44) | 1 |
-| China | 104 | 21× (13–35) | 4 |
-| Italy | 27 | 18× (11–30) | 4 |
-| Finland | 3 | 17× (7.6–57) | 5 |
-| South Korea | 19 | 14× (8.0–25) | 9 |
-| France | 24 | 13× (8.6–22) | 6 |
-| Switzerland | 14 | 13× (7.9–23) | 3 |
-| Japan | 43 | 11× (6.8–18) | 9 |
-| **World (all papers)** | 1,084 | 10× (7.5–14) | 2 |
-| United States | 303 | 8.4× (5.9–12) | 8 |
-| Denmark | 16 | 8.3× (4.9–15) | 11 |
-| Canada | 53 | 7.3× (4.8–12) | 10 |
-| Ireland | 9 | 6.9× (3.9–15) | 6 |
-| Belgium | 19 | 6.4× (4.1–11) | 11 |
-| Sweden | 28 | 6.3× (3.8–11) | 13 |
-| Israel | 14 | 5.1× (3.0–9.5) | 16 |
-| Germany | 97 | 4.7× (3.3–7.1) | 18 |
-| Spain | 69 | 4.6× (3.1–7.0) | 19 |
-| United Kingdom | 176 | 4.4× (3.1–6.1) | 10 |
-| Netherlands | 63 | 4.3× (2.8–6.8) | 20 |
-| Australia | 93 | 4.0× (2.7–5.9) | 12 |
-| Poland | 36 | 3.3× (2.2–5.6) | 26 |
-| Austria | 27 | 2.9× (1.8–4.9) | 33 |
-| New Zealand | 21 | 2.0× (1.2–3.5) | 33 |
-| Norway | 50 | 1.4× (0.9–2.4) | 50 |
+| India | 11 | 44× (26–85) | 1 |
+| China | 104 | 31× (21–48) | 4 |
+| Brazil | 9 | 27× (15–54) | 1 |
+| Italy | 27 | 25× (17–40) | 2 |
+| Finland | 3 | 22× (10–77) | 4 |
+| South Korea | 19 | 20× (12–34) | 7 |
+| France | 24 | 17× (11–27) | 3 |
+| Japan | 43 | 16× (11–25) | 7 |
+| Switzerland | 14 | 15× (9.4–27) | 2 |
+| **All countries** (120-disease table) | 1,084 | 14× (9.9–18) | 1 |
+| Denmark | 16 | 11× (6.9–20) | 9 |
+| United States | 303 | 11× (8.1–15) | 5 |
+| Canada | 53 | 9.7× (6.6–15) | 9 |
+| Ireland | 9 | 8.9× (5.1–18) | 4 |
+| Sweden | 28 | 8.3× (5.4–13) | 13 |
+| Belgium | 19 | 8.1× (5.1–14) | 9 |
+| Israel | 14 | 7.1× (4.4–13) | 14 |
+| Germany | 97 | 6.5× (4.6–9.6) | 16 |
+| Spain | 69 | 6.4× (4.5–9.4) | 18 |
+| Netherlands | 63 | 5.6× (3.7–8.4) | 16 |
+| United Kingdom | 176 | 5.5× (3.9–7.7) | 9 |
+| Poland | 36 | 5.1× (3.5–7.8) | 23 |
+| Australia | 93 | 4.8× (3.4–7.0) | 11 |
+| Austria | 27 | 4.2× (2.7–6.8) | 26 |
+| New Zealand | 21 | 2.4× (1.5–4.0) | 34 |
+| Norway | 50 | 1.9× (1.2–2.9) | 47 |
 
-- Every country falls short. Norway is closest: its 50 papers are 1.4× below its trend, a range that includes 1×.
-  New Zealand (2.0×), Austria (2.9×) and Poland (3.3×) follow.
-- India (38×), Brazil (22×) and China (21×) are furthest below. Italy (18×), France (13×), Switzerland (13×) and
-  Japan (11×) are the high-income countries furthest below.
-- The world figure (10.3×) is higher than that of most single high-income countries, since many countries
-  publish almost nothing on ME/CFS. The UK (4.4×) and Germany (4.7×) are below the US (8.4×).
-- A country's trend is steeper where research follows burden more closely (slope 0.34 Brazil to 0.62 China,
-  Finland and Norway). R² is 0.22–0.42; a single trend per country is rough.
+- Every country falls short. Norway is closest: its 50 papers are 1.9× below its trend (1.2–2.9).
+  New Zealand (2.4×), Austria (4.2×) and Australia (4.8×) follow.
+- India (44×), China (31×) and Brazil (27×) are furthest below. Italy (25×), Finland (22×), France (17×),
+  Japan (16×) and Switzerland (15×) are the high-income countries furthest below.
+- All countries together (13.6×) are further below than most single high-income countries, since many countries
+  publish almost nothing on ME/CFS. The UK (5.5×) and Germany (6.5×) are below the US (11×).
+- Against the common worldwide diseases the trend slope is 0.36–0.54 and R² 0.24–0.40; a single trend per country is rough.
+- Before 2026-11-28 the trend was fitted over all 120 diseases; shortfalls were about 15–30% smaller (world 10.3×, UK 4.4×,
+  US 8.4×, Norway 1.4×) and the order much the same.
 
 ## National burden (view 2)
 
@@ -255,36 +259,31 @@ All ME/CFS against each country's own trend, for the 19 countries the ME/CFS mod
 
 | Country | National burden: shortfall | Rank | Comparators | Global burden: shortfall |
 |---|---|---|---|---|
-| Italy | 24× (16–37) | 2 | 108 | 18× |
-| Finland | 18× (8.8–62) | 3 | 105 | 17× |
-| France | 14× (10.0–23) | 2 | 109 | 13× |
-| Switzerland | 14× (9.2–25) | 2 | 107 | 13× |
-| Denmark | 9.5× (5.9–17) | 5 | 106 | 8.3× |
-| United States | 8.7× (6.8–12) | 3 | 110 | 8.4× |
-| Ireland | 8.4× (4.9–17) | 4 | 106 | 6.9× |
-| Canada | 8.3× (5.9–12) | 5 | 107 | 7.3× |
-| Sweden | 7.3× (5.0–11) | 8 | 106 | 6.3× |
-| Belgium | 7.1× (4.6–12) | 7 | 106 | 6.4× |
-| Spain | 5.4× (4.0–7.7) | 10 | 111 | 4.6× |
-| Germany | 5.3× (3.9–7.3) | 12 | 107 | 4.7× |
-| Netherlands | 5.2× (3.7–7.4) | 12 | 107 | 4.3× |
-| United Kingdom | 4.7× (3.6–6.2) | 10 | 107 | 4.4× |
-| Poland | 4.5× (3.1–6.9) | 13 | 107 | 3.3× |
-| Australia | 4.3× (3.2–5.9) | 9 | 109 | 4.0× |
-| Austria | 3.5× (2.4–5.6) | 18 | 109 | 2.9× |
-| New Zealand | 2.1× (1.4–3.4) | 28 | 108 | 2.0× |
-| Norway | 1.6× (1.1–2.4) | 36 | 107 | 1.4× |
+| Italy | 27× (18–44) | 1 | 108 | 25× |
+| Finland | 21× (9.7–70) | 2 | 105 | 22× |
+| France | 17× (11–29) | 2 | 109 | 17× |
+| Switzerland | 17× (10–30) | 2 | 107 | 15× |
+| Denmark | 11× (6.8–20) | 4 | 106 | 11× |
+| United States | 11× (8.2–15) | 2 | 110 | 11× |
+| Canada | 9.6× (6.5–14) | 4 | 107 | 9.7× |
+| Ireland | 9.4× (5.4–19) | 2 | 106 | 8.9× |
+| Belgium | 8.5× (5.4–14) | 7 | 106 | 8.1× |
+| Sweden | 8.5× (5.5–14) | 6 | 106 | 8.3× |
+| Spain | 6.7× (4.7–9.9) | 9 | 111 | 6.4× |
+| Germany | 6.3× (4.5–9.0) | 8 | 107 | 6.5× |
+| Netherlands | 5.9× (4.0–9.0) | 7 | 107 | 5.6× |
+| United Kingdom | 5.2× (3.9–7.1) | 5 | 107 | 5.5× |
+| Poland | 5.2× (3.6–7.8) | 12 | 107 | 5.1× |
+| Australia | 4.8× (3.4–7.0) | 7 | 109 | 4.8× |
+| Austria | 4.5× (2.9–7.3) | 16 | 109 | 4.2× |
+| New Zealand | 2.3× (1.5–3.8) | 25 | 108 | 2.4× |
+| Norway | 2.0× (1.3–3.1) | 30 | 107 | 1.9× |
 
-- The order is close to the global view. Norway (1.6×, 90% range 1.1–2.4), New Zealand (2.1×) and Austria (3.5×)
-  are closest to their trend; Italy (24×), Finland (18×), France and Switzerland (14×) furthest below.
-- Shortfalls are a little larger than with global burden for most countries (UK 4.7× against 4.4×, US 8.7× against
-  8.4×). Research follows national burden more closely than global burden (R² 0.32–0.52 against 0.22–0.42), with
-  flatter slopes (0.26–0.39).
-- **Sensitivity.** The flatter slopes come partly from tropical diseases with a tiny national burden (imported cases:
-  0.1 DALYs of leishmaniasis in the US) on which rich countries still publish; these sit far left and pull the line.
-  Fitting without the 30 "mainly low-income regions" diseases gives slopes of 0.33–0.56 and ME/CFS shortfalls
-  10–30% larger (US 10.9×, UK 5.2×, Norway 2.0×, Italy 27×), with almost the same order. The main fit keeps
-  all diseases with any burden, as the global view does.
+- National and global burden give almost the same result: Norway 2.0× (global 1.9×), UK 5.2× (5.5×), US 11× (11×),
+  Italy 27× (25×). Slopes 0.33–0.56, R² 0.32–0.52 against the common worldwide diseases.
+- With one trend over all 120 diseases, national slopes were flatter (0.26–0.39): tropical diseases with a tiny
+  national burden (imported cases: 0.1 DALYs of leishmaniasis in the US), on which rich countries still publish,
+  sat far left and pulled the line. Measuring ME/CFS against the common worldwide diseases removes that pull.
 
 ME/CFS and long COVID have no GBD estimate. In the national view, their burden is the national figure of the ME/CFS
 model (`../global_burden/`, CCC, both post-COVID routes averaged), which uses each country's age structure,

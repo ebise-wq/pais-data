@@ -33,22 +33,55 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
   `All, cleaned counts` rows refit the 120-disease trend on the cleaned counts.
 - `papers_vs_dalys_expanded.png`, `trials_vs_dalys_expanded.png`: static charts, now replaced on the
   catalog site by the interactive charts below.
-- `burden_interactive.html` + `burden_interactive_2021-2025.json`: interactive charts (scatterplots with
-  log/linear switch, with Full / 4× / 8× zoom into the bottom left in the linear view, download buttons on each chart that save it as set up on screen (PNG on the page's green glow; square by default for the scatter plots), shortfall rankings with 90% ranges, comparator-set table) shown on the catalog site
-  (https://ebise-wq.github.io/pais-data/burden-120.html). The JSON was computed in a separate claude.ai
-  session from this table and `../analysis/plot_data_2021-2025.csv`: per-disease shortfall ranges
-  (burden uncertainty plus 4,000 bootstrap resamples of the trend, seed 2558632273), ranks, a
-  "mainly low-income regions" flag, and fits for two extra comparator sets (non-communicable + cancer,
-  13.7× / 12.4×; common worldwide only, 13.6× / 11.4×). The code for that step is not in the repo. Its
-  headline numbers match `fits_2021-2025.csv` (10.3× and 7.7×; slopes and R² identical).
+- `burden_interactive.html` + `burden_interactive_2021-2025.json`: interactive charts on the catalog site
+  (https://ebise-wq.github.io/pais-data/burden-120.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
+  the linear view), category toggles, a country picker and global/national burden switch on the papers chart (data
+  from `../burden_countries/`), the ME/CFS shortfall per country, shortfall rankings with 90% ranges, the
+  comparator-set table, and download buttons. The per-disease counts, burden, groups and "mainly low-income regions"
+  flag in the JSON were assembled in an earlier claude.ai session; since 2026-11-28 the shortfalls, ranges, ranks,
+  fits and comparator-set table are computed by `shortfalls.py` (see "Two trends" below).
+- `shortfalls.py`: rewrites those derived fields of the JSON. `--check` also runs the old method (one trend over
+  all 120, no counting noise): ME/CFS papers 10.30× (7.41–14.65) and trials 7.67× (5.04–11.76), against the
+  published 10.3× (7.5–14.5) and 7.7× (5.0–11.7); the small differences are random draws.
 
 Run from the repo root: `python3 -I expanded/fetch.py`, then `clean_papers.py` and `clean_trials.py`,
-then `python3 -I expanded/analyse.py`.
+then `python3 -I expanded/analyse.py`, then `python3 -I expanded/shortfalls.py`.
 
 ## Check against the old pipeline
 
 The new code reproduces the old MS counts: 16,435 papers 2021–2025 (the same number) and 737 trials
 (734 three days earlier).
+
+## Two trends (since 2026-11-28, at the user's request)
+
+The 30 diseases "mainly in low-income regions" (all neglected tropical diseases, malaria, TB, typhoid, measles,
+rabies, dengue, yellow fever, meningitis, pertussis, hepatitis B, rheumatic heart disease, neonatal sepsis and
+encephalopathy, maternal haemorrhage, sickle cell disease, thalassaemia) mostly sit below a shared trend, partly
+because their burden falls where little research is done. The charts now use:
+
+- ME/CFS, long COVID and the 90 common worldwide diseases: against the trend of the 90 common worldwide diseases.
+- The 30 mainly low-income diseases: against the trend of all 120, or against their own trend when the common
+  worldwide diseases are hidden on the page.
+
+| | Common-worldwide trend: slope, R² | All-120 trend: slope, R² | Own trend of the 30: slope, R² |
+|---|---|---|---|
+| Papers | 0.43, 0.43 | 0.45, 0.39 | 0.27, 0.23 |
+| Trials | 0.47, 0.41 | 0.60, 0.38 | 0.45, 0.42 |
+
+Results (90% ranges add counting noise to burden uncertainty and the bootstrap; seed 2558632273):
+
+| | Papers shortfall | Rank of 121 | Trials shortfall | Rank of 121 |
+|---|---|---|---|---|
+| All ME/CFS | 13.6× (9.9–18.3) | 1 | 11.4× (7.5–16.7) | 10 |
+| Classic ME/CFS | 11.0× (7.4–16.8) | 2 | 12.3× (7.3–21.2) | 10 |
+| Long COVID | 2.3× (1.8–3.0) | 32 | 1.2× (0.9–1.5) | 65 |
+
+- Against the common worldwide diseases, ME/CFS falls further below the trend than any of the 120 diseases on papers
+  (neonatal encephalopathy, 12.3× against the all-120 trend, is next). On trials the 9 diseases further below are
+  all mainly low-income diseases measured against the all-120 trend (lymphatic filariasis 30×, cysticercosis 26×,
+  measles 25×, ...); among the common worldwide diseases none falls further below.
+- Ranks are as before: the 120 and All ME/CFS among those 121, the other groups among the 120 + itself.
+- The tables below are the earlier analysis with one trend over all 120 (10.3× and 7.7×).
 
 ## Results (pulled 2026-11-11, 120 diseases)
 
