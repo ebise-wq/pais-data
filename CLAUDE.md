@@ -141,8 +141,13 @@
   trend of all 120, or their own trend when common worldwide is hidden (legend toggles). `expanded/shortfalls.py`
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
-  countries. Part of the 120-disease interactive: the papers chart has a country picker and global/national burden
-  switch, and a "ME/CFS below each country's trend" ranking sits below it (topic page). The interactive's data is the
+  countries. Part of the 120-disease interactive: the papers chart has a country picker (a small panel, not a
+  native <select>, whose phone list was too big; v54). No burden switch: all countries use global burden, a country its
+  national burden (global if GBD lacks it, e.g. Brazil), with the low-income diseases hidden at first. A "ME/CFS below each
+  country's trend" ranking (national burden; all countries: global) sits below it (topic page).
+- Legend (v54, user's request): tap a category to hide it; ME/CFS and long COVID cycle highlighted -> blended (mint, like
+  common worldwide) -> hidden. All dots are the same size. Trend lines are legend buttons too, shown one at a time
+  (common worldwide by default); the ME/CFS drop line and shortfall label show only with the common trend. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
   causes). National ME/CFS and long COVID burden is the ME/CFS model's country figure (`global_burden/model_output_*.json`,

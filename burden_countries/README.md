@@ -21,7 +21,9 @@ author. The two are compared below.
 - `analyse.py` → `countries_interactive_2021-2025.json`: each country's trend, shortfalls, 90% ranges and
   ranks. Prints the checks used in this README.
 - The charts are part of the 120-disease interactive (`../expanded/burden_interactive.html`): the papers chart has
-  a country picker and a global/national burden switch, and a chart below it ranks the ME/CFS shortfall per country.
+  a country picker (all countries: global burden; a country: national burden, with the diseases mainly in low-income
+  regions hidden at first), and a chart below it ranks the ME/CFS shortfall per country (national burden). The
+  global-burden results per country are in the data file and below, but not on the page.
 
 Run from the repo root: `python3 -I burden_countries/test_terms.py`, `python3 -I burden_countries/fetch.py`,
 then `python3 -I burden_countries/analyse.py`. Needs numpy.
