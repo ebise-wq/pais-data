@@ -1,6 +1,6 @@
 <!-- Interactive "ME/CFS papers by country" stacked area chart for the catalog pages.
      tools/build_catalog.py inserts this, replacing __DATA__ with columns of
-     mecfs_countries/papers_countries_*.csv: {"year", "label", "first", "last", "left_out"}, one entry per paper.
+     mecfs_countries/papers_countries_*.csv: {"year", "label", "left_out"}, one entry per paper.
      label = ISO country code, INT (first and last author in different countries) or UNK. Papers with a
      left_out value (TCM, rat and mouse studies) are skipped. The 8 countries with the most papers in 2021-2025
      get their own band, stacked from the bottom by their 2025 count; the rest are "Other".
@@ -41,13 +41,10 @@
   flex-wrap: wrap; margin-top: 0.8rem; }
 </style>
 <div class="mcc" id="mcc">
-  <div class="mcc-card" data-dl="mecfs-papers-by-country" data-dl-skip=".mcc-bar,.mcc-hint,.mcc-foot,.mcc-tip" data-dl-source="PubMed, OpenAlex; first and last author affiliations" data-dl-ver="v2">
+  <div class="mcc-card" data-dl="mecfs-papers-by-country" data-dl-skip=".mcc-bar,.mcc-hint,.mcc-foot,.mcc-tip" data-dl-source="PubMed, OpenAlex; TCM and rodent studies left out" data-dl-ver="v3">
     <div class="mcc-bar">
       <div class="mcc-seg" role="group" aria-label="Measure" data-k="share">
         <button type="button" data-v="0" aria-pressed="true">Papers</button><button type="button" data-v="1" aria-pressed="false">Share</button>
-      </div>
-      <div class="mcc-seg" role="group" aria-label="Papers with authors in two countries" data-k="split">
-        <button type="button" data-v="0" aria-pressed="true">International</button><button type="button" data-v="1" aria-pressed="false">Split between countries</button>
       </div>
     </div>
     <h3 id="mcc-title">ME/CFS papers by country</h3>
@@ -55,7 +52,7 @@
     <div class="mcc-plot" id="mcc-plot"></div>
     <div class="mcc-leg" id="mcc-leg"></div>
     <!-- page-only:start --><p class="mcc-hint">Tap a country to move it to the bottom of the stack.</p><!-- page-only:end -->
-    <div class="mcc-foot"><span>PubMed (title search, by year added) · countries from PubMed and OpenAlex affiliations</span><span>v2</span></div>
+    <div class="mcc-foot"><span>PubMed (title search, by year added) · countries from PubMed and OpenAlex affiliations · TCM and rat/mouse studies left out</span><span>v3</span></div>
     __CREDIT__
   </div>
 </div>
@@ -94,8 +91,8 @@ const COL = {}; TOP.forEach((c, i) => { COL[c] = PAL[i]; });
 const swatch = (k) => k === "UNK" ? `<i class="mcc-hatch"></i>` : `<i style="background:${COL[k] || NEUTRAL[k]}"></i>`;
 
 // counts[band][yearIndex], plus the countries inside "Other" per year for the tooltip
-function tally(split) {
-  const bands = [...TOP, ...(split ? [] : ["INT"]), "OTH", "UNK"];
+function tally() {
+  const bands = [...TOP, "INT", "OTH", "UNK"];
   const c = {}; bands.forEach((b) => { c[b] = new Array(NY).fill(0); });
   const oth = Array.from({ length: NY }, () => ({}));
   const add = (k, i, w) => {
@@ -106,14 +103,13 @@ function tally(split) {
     if (!KEEP[j]) return;
     const i = y - Y0, l = D.label[j];
     if (l === "UNK") c.UNK[i] += 1;
-    else if (l !== "INT") add(l, i, 1);
-    else if (!split) c.INT[i] += 1;
-    else { add(D.first[j], i, 0.5); add(D.last[j], i, 0.5); }
+    else if (l === "INT") c.INT[i] += 1;
+    else add(l, i, 1);
   });
   return { bands, c, oth };
 }
 
-const S = { share: false, split: false, focus: null };
+const S = { share: false, focus: null };
 const fmtN = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
 
 function legend(bands) {
@@ -130,15 +126,13 @@ function spread(items, top, bottom) {
 
 function draw() {
   const plot = q("#mcc-plot");
-  const T = tally(S.split);
+  const T = tally();
   let order = T.bands.slice();
   if (S.focus && order.includes(S.focus)) order = [S.focus, ...order.filter((b) => b !== S.focus)];
   else S.focus = null;
   legend(T.bands);
   const sub = q("#mcc-sub");
-  if (sub) sub.textContent = (S.share ? "Share of papers" : "Papers per year") + ", 1996–2025, by the country of the first and last author. " +
-    (S.split ? "A paper with authors in two countries counts half for each." : "International: first and last author in different countries.") +
-    " Traditional Chinese medicine and rat or mouse studies are left out.";
+  if (sub) sub.textContent = (S.share ? "Share of papers" : "Papers per year") + ", 1996–2025, by the country of the first and last author.";
   const totals = new Array(NY).fill(0); T.bands.forEach((b) => T.c[b].forEach((v, i) => { totals[i] += v; }));
   const val = (b, i) => S.share ? (totals[i] ? 100 * T.c[b][i] / totals[i] : 0) : T.c[b][i];
   const sq = !!plot.closest(".dl-sq"), LF = sq ? 18 : 15.5, TF = sq ? 15 : 13;

@@ -43,12 +43,12 @@ Run from the repo root: `python3 -I mecfs_countries/fetch.py`, then `python3 -I 
    - `tcm` (154 papers): traditional Chinese, Japanese (Kampo) or Korean medicine, acupuncture, moxibustion,
      acupressure, qigong, tai chi, tuina and similar, or a herbal formula name (Hochu-ekki-to, Xiaoyao San),
      in the title.
-   - `animal` (54 papers): rat or mouse studies. These are "CFS models" made by forced swimming, sleep loss,
-     food restriction or injections, which are not ME/CFS. An animal word in the title, or in a non-review an
+   - `animal` (55 papers): rat or mouse studies. These are "CFS models" made by forced swimming, sleep loss,
+     food restriction or injections, which are not ME/CFS. An animal word in the title ("animal models" counts here), or in a non-review an
      animal word in an abstract that mentions no humans, three animal words with "model" or "induced", or
      "model rats" / "CFS model mice". Papers about the mouse retrovirus XMRV are not animal studies.
 
-   153 of the 208 are from China (130 TCM, 23 animal), 21 from India (all animal), 10 from Korea and 9 from Japan.
+   154 of the 209 are from China (130 TCM, 24 animal), 21 from India (all animal), 10 from Korea and 9 from Japan.
 
 PubMed text comes first because it is what the paper printed. Where both sources give a country, they agree for
 98% of authors (5,507 of 5,624). Most disagreements are papers where OpenAlex lists a co-affiliation first
@@ -58,13 +58,12 @@ PubMed text comes first because it is what the paper printed. Where both sources
 
 A stacked area chart of papers per year, 1996–2025 (2026 is a partial year and is left out), without the
 papers in `left_out`. The 8 countries with the most papers in 2021–2025 get their own band, stacked from the
-bottom by their 2025 count: US, UK, Australia, China, Germany, Spain, Japan, Netherlands. International, Other and
-Unknown sit above them. The rest are "Other"; the tooltip names the largest three in it, so Belgium and Norway
-still show in the years they were big. Switches:
+bottom by their 2025 count: US, UK, Australia, Germany, Spain, Japan, Netherlands, Norway. International, Other
+and Unknown sit above them. The rest are "Other"; the tooltip names the largest three in it, so Belgium still
+shows in the years it was big. China just misses a band: 31 papers in 2021–2025 against Norway's 32, though
+China has 16 in 2025 and Norway 2. One switch:
 
 - **Papers / Share**: counts, or the share of each year's papers.
-- **International / Split between countries**: international papers as their own band, or half a paper to
-  each of the two countries (fractional counting, as used by CWTS Leiden and the Nature Index).
 
 Tap a country to move it to the bottom of the stack, so its trend is easier to read. The 8 colours were
 checked for colour-blind separation against the page green with the dataviz palette validator.
@@ -77,7 +76,7 @@ Without the papers in `left_out`.
 
 | Share of papers | 1996–2005 | 2006–2015 | 2016–2025 | 2021–2025 |
 |---|---|---|---|---|
-| Papers | 1,245 | 1,379 | 1,865 | 1,024 |
+| Papers | 1,245 | 1,379 | 1,864 | 1,023 |
 | US | 31% | 21% | 21% | 22% |
 | UK | 22% | 22% | 18% | 13% |
 | Australia | 4% | 5% | 8% | 7% |
@@ -110,13 +109,13 @@ title and abstract of articles, trials and reviews, without the papers in `left_
 | Japan | 49 | 4% | 2% | 20% | 20% |
 | UK | 259 | 3% | 4% | 11% | 12% |
 | Belgium | 36 | 0% | 11% | 6% | 6% |
-| China | 35 | 0% | 9% | 6% | 6% |
+| China | 34 | 0% | 9% | 6% | 6% |
 | All others | 543 | 8% | 6% | 15% | 21% |
 
 Modern criteria: Canadian Consensus Criteria, International Consensus Criteria, IOM / National Academies 2015 (SEID)
 or NICE 2021. Most abstracts name no definition at all, so these are floors, not the share of studies that used
-one. Of the 45 remaining Chinese research papers with an abstract from 1996–2025, none names modern criteria, 6
-name the 1994 CDC (Fukuda) criteria and 2 mention PEM (one of them a review). The numbers are small: 35 Chinese
+one. Of the 44 remaining Chinese research papers with an abstract from 1996–2025, none names modern criteria, 6
+name the 1994 CDC (Fukuda) criteria and 2 mention PEM (one of them a review). The numbers are small: 34 Chinese
 papers in 2016–2025. The UK and Belgium are also low, which fits their long use of the Oxford and Fukuda criteria.
 
 ## Checks

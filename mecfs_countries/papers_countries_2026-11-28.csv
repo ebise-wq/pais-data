@@ -4490,7 +4490,7 @@ pmid,year,label,first,last,first_source,last_source,n_authors,type,left_out
 40954597,2025,GB,GB,GB,pubmed,pubmed,2,review,
 40950756,2025,IT,IT,IT,pubmed,pubmed,12,article,
 40950577,2025,CN,CN,CN,pubmed,pubmed,9,review,
-40950275,2025,CN,CN,CN,pubmed,pubmed,6,review,
+40950275,2025,CN,CN,CN,pubmed,pubmed,6,review,animal
 40944028,2025,US,US,US,pubmed,openalex,15,article,
 40943482,2025,NZ,NZ,NZ,pubmed,pubmed,8,article,
 40939313,2025,INT,NZ,GB,pubmed,pubmed,4,article,

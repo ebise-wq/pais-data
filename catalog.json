@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://viralpersistence.substack.com/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 47,
+  "page_version": 48,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://ebise-wq.github.io/pais-data/",
@@ -356,7 +356,7 @@
       "title": "ME/CFS papers by country, 1996–2025",
       "folder": "mecfs_countries/",
       "readme": "mecfs_countries/README.md",
-      "finding": "Each ME/CFS paper is labelled by the country of its first and last author, or International when those two are in different countries. Traditional Chinese medicine papers (154) and rat or mouse studies (54) are left out: most diagnose by fatigue alone or study animals; 153 of them are from China. The US and the UK wrote 53% of the remaining papers in 1996–2005 and 38% in 2016–2025. The UK fell most; Germany, Spain and Australia grew. International papers rose from 3% to 7%, partly because older records often lack the last author's affiliation.",
+      "finding": "Each ME/CFS paper is labelled by the country of its first and last author, or International when those two are in different countries. Traditional Chinese medicine papers (154) and rat or mouse studies (55) are left out: most diagnose by fatigue alone or study animals; 154 of them are from China. The US and the UK wrote 53% of the remaining papers in 1996–2005 and 38% in 2016–2025. The UK fell most; Germany, Spain and Australia grew. International papers rose from 3% to 7%, partly because older records often lack the last author's affiliation.",
       "charts": [],
       "data": [
         {
@@ -372,8 +372,6 @@
           "columns": [
             "year",
             "label",
-            "first",
-            "last",
             "left_out"
           ]
         },

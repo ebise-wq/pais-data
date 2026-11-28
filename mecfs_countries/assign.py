@@ -57,7 +57,8 @@ TCM = re.compile(r"traditional Chinese|Chinese (herbal )?medicin|Chinese herb|\b
                  r"Siguan|meridian|point pressure|turtle massage|Kampo|Korean medicine|Japanese herbal|herbal (medicine|therapy)", re.I)
 # herbal formula names: Hochu-ekki-to, Sipjeondaebo-tang, Kuibitang, Xiaoyao San (case-sensitive)
 FORMULA = re.compile(r"\b[A-Za-z]+-(?:[a-z]+-)*(?:tang|to)\b(?!-)|\b[A-Z][a-z]+tang\b|\b[A-Z][a-z]+ (?:San|Tang|Wan)\b")
-ANIMAL = re.compile(r"\b(rats?|mice|mouse|murine|rodents?|animal model|Wistar|Sprague)\b", re.I)
+ANIMAL = re.compile(r"\b(rats?|mice|mouse|murine|rodents?|animal models?|Wistar|Sprague)\b", re.I)
+ANIMAL_ABS = re.compile(r"\b(rats?|mice|mouse|murine|rodents?|animal model|Wistar|Sprague)\b", re.I)   # abstracts: plural "animal models" is often only discussed
 HUMAN = re.compile(r"\b(patients?|participants?|subjects|cases|women|men|adults|children|individuals)\b", re.I)
 MODEL = re.compile(r"\bmodel (rats|mice)\b|\b(CFS|chronic fatigue syndrome)[- ]model (rats|mice|group)\b", re.I)
 VIRUS = re.compile(r"virus|retrovir|XMRV|MLV", re.I)
@@ -70,7 +71,7 @@ def left_out(title, abstract, typ):
         return "animal"
     if typ == "review" or VIRUS.search(title + abstract):
         return ""
-    n = len(ANIMAL.findall(abstract))
+    n = len(ANIMAL_ABS.findall(abstract))
     if (n >= 1 and not HUMAN.search(abstract)) or (n >= 3 and re.search(r"model|induced", abstract, re.I)) \
             or MODEL.search(abstract):
         return "animal"
