@@ -11,7 +11,7 @@
 
 ## Catalog page
 - `docs/index.html` and the catalog section of `README.md` are generated. Do not edit them by hand.
-- The site lives at https://data.howtosolveadisease.org/ (v58; `"site"` in `catalog.json`). Vercel (project `pais-data`,
+- The site lives at https://data.howtosolveadisease.org/ (v56; `"site"` in `catalog.json`). Vercel (project `pais-data`,
   the user's account, where the domain was bought) deploys `main`; `vercel.json` sets `"outputDirectory": "docs"`, so
   only `docs/` is served. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
