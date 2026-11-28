@@ -103,6 +103,8 @@
   shows that small fragment instead, given only the picked parts of the data (slash paths into the JSON).
   The Global ME/CFS burden model (`global_burden/`, data about 380 KB, ids `gme-`, styles under `.gme`)
   uses this: `global_burden/overview.html` shows its two distribution charts (CCC, now).
+  Its Monte Carlo code is in the repo (`global_burden/me_model.py`, inputs from `build_inputs.py`). Countries added
+  later (Japan, South Korea, Israel) draw from their own random generator, so the published numbers don't move.
 - A section can carry `"subsections"` (same fields as a section, minus interactive). They show at the end
   of its topic page; `docs/<subsection id>.html` redirects there.
   The WHO ICTRP analysis is a subsection of the 120-disease section this way.
@@ -143,7 +145,9 @@
   switch, and a "ME/CFS below each country's trend" ranking sits below it (topic page). The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
-  causes). After a new download, re-run `burden_countries/analyse.py` and rebuild.
+  causes). National ME/CFS and long COVID burden is the ME/CFS model's country figure (`global_burden/model_output_*.json`,
+  22 countries; China, India and Brazil get none, at the user's request: no population-share estimates). After a new
+  download or model run, update the path in `burden_countries/analyse.py` if needed, re-run it and rebuild.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note

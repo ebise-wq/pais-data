@@ -1,0 +1,569 @@
+"""ME/CFS and long COVID global burden model, v11 (matches page v11.2).
+Monte Carlo, 300,000 draws, seed 20260821. Reads model_inputs_<date>.json (made by build_inputs.py) and
+writes model_output_<date>.json, which global_burden/burden_interactive.html reads.
+Run from the repo root: python3 -I global_burden/me_model.py   (about 1 minute; needs numpy and scipy)"""
+import json, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(20260821)
+N = 300_000
+
+def logn(lo, hi, size=N, r=None):
+    mu = (np.log(lo) + np.log(hi)) / 2
+    sigma = (np.log(hi) - np.log(lo)) / (2 * 1.6448536)
+    return (rng if r is None else r).lognormal(mu, sigma, size)
+
+INPUTS = json.load(open(os.path.join(HERE, "model_inputs_2026-11-28.json")))
+OUT = os.path.join(HERE, "model_output_2026-11-28.json")
+
+def cl(x, lo=0, hi=1):
+    return np.clip(x, lo, hi)
+
+# ---------- population: UN WPP 2024 medium variant, bands 0-14,15-29,30-44,45-64,65+ ----------
+W = INPUTS["wpp"]
+BANDS = ["0–14", "15–29", "30–44", "45–64", "65+"]
+POP = {y: W[str(y)]["total"] for y in (2026, 2040)}
+UK = np.array(W["UK2024"]["shares"])
+SH = {y: np.array(W[str(y)]["shares"]) for y in (2026, 2040)}
+ADULT = np.array([0.0, 1, 1, 1, 1])  # bands that the adult anchors describe
+
+# ---------- age profiles, relative to 30-44 ----------
+profA = np.stack([logn(0.15, 0.55), logn(0.50, 1.00), np.ones(N), logn(0.80, 1.20), logn(0.25, 0.70)])
+profB = np.stack([logn(0.12, 0.45), logn(0.60, 1.00), np.ones(N), logn(0.90, 1.30), logn(0.40, 0.90)])
+
+def band_rates(prof, adult_rate, year):
+    """Per-band prevalence so that the adult average equals adult_rate (2026 adult mix)."""
+    w = SH[2026] * ADULT
+    adult_mean = (prof * w[:, None]).sum(0) / w.sum()
+    return prof * (adult_rate / adult_mean)  # shape (5, N)
+
+# ---------- classic track ----------
+p_fukuda = logn(0.0020, 0.0070)
+secular = logn(0.95, 1.55)
+drift40 = logn(0.90, 1.30)          # further change in classic prevalence 2026-2040
+
+# ---------- geographic sub-model ----------
+pathogen = logn(0.80, 2.50)
+helm_prev = cl(logn(0.15, 0.35)); helm_rr = logn(0.40, 1.10)
+helminth = helm_prev * helm_rr + (1 - helm_prev)
+M_A = pathogen * helminth * logn(0.90, 0.995) * logn(0.55, 0.90)
+base_health = logn(0.95, 1.35)      # poorer baseline health raises post-infection risk (Subramanian 2022: HR 1.1-1.2)
+harv_dur_B = cl(logn(0.85, 0.99))
+M_B = helminth * cl(logn(0.96, 0.999)) * harv_dur_B * base_health
+tiers = [(0.15, 0.00), (0.32, 0.35), (0.42, 0.80), (0.09, 1.00)]
+g_A = sum(s * M_A ** i for s, i in tiers)
+g_B = sum(s * M_B ** i for s, i in tiers)
+
+# ---------- post-COVID track ----------
+ever_inf = cl(logn(0.85, 0.97))
+exc_iom = logn(0.006, 0.025)        # RECOVER acute group: 1.6% vs 0.6% uninfected; widened upward for Tack 2026 (3.2% CCC, clinician-assessed)
+s_recov = cl(logn(0.70, 1.00))      # acute group enrolled within 30 days: little self-selection
+s_confrm = cl(logn(0.40, 0.90))
+persist = cl(logn(0.55, 0.90))
+q_r = cl(logn(0.05, 0.25))          # RECOVER acute group: index infection before Omicron (enrolment from late 2021)
+# risk relative to an Omicron infection after vaccination (Xie 2024, VA: 10.4 pre-Delta, 7.7 Omicron unvaccinated, 3.5 vaccinated per 100)
+R_pre = logn(1.6, 5.0)              # pre-Omicron, unvaccinated
+R_ou = logn(1.3, 3.5)               # Omicron, unvaccinated
+# world first infections, built from four groups (shares of world population, UN WPP)
+REG = ["China", "India", "Rich countries", "Rest of the world"]
+REG_W = np.array([0.169, 0.178, 0.150, 0.503])
+q_reg = np.stack([cl(logn(0.003, 0.03)),   # China: almost no infection before the Dec 2022 Omicron wave (82% infected Dec-Feb, China CDC)
+                  cl(logn(0.62, 0.90)),    # India: 67.6% had antibodies by July 2021 (ICMR), Delta wave
+                  cl(logn(0.22, 0.38)),    # rich countries: 21.3% infected by mid-Nov 2021 (IHME), plus Delta to mid-Dec
+                  cl(logn(0.55, 0.85))])   # rest: e.g. sub-Saharan Africa 79% by mid-Nov 2021 (IHME)
+v_reg = np.stack([cl(logn(0.80, 0.92)), cl(logn(0.35, 0.70)), cl(logn(0.70, 0.88)), cl(logn(0.20, 0.60))])  # vaccinated before first (Omicron) infection
+e_inact = cl(logn(0.30, 0.90))      # inactivated vaccines (China) vs mRNA, protection against long COVID: judgement
+e_rest = cl(logn(0.60, 1.00))       # mixed vaccine types elsewhere
+e_reg = np.stack([e_inact, e_rest, np.ones(N), e_rest])
+q_g = (REG_W[:, None] * q_reg).sum(0)                      # world: first infection before Omicron
+_om = REG_W[:, None] * (1 - q_reg)
+v_w = (_om * v_reg * e_reg).sum(0) / _om.sum(0)            # world: mRNA-equivalent vaccinated share of Omicron-era first infections
+v_r = cl(logn(0.80, 0.95))          # RECOVER: about 90% fully vaccinated in the Omicron era
+risk_w = q_g * R_pre + (1 - q_g) * (v_w + (1 - v_w) * R_ou)
+risk_r = q_r * R_pre + (1 - q_r) * (v_r + (1 - v_r) * R_ou)
+era = risk_w / risk_r               # variant and vaccination mix, world vs RECOVER
+first_w = risk_w
+
+# ---------- national infection histories (rich countries) ----------
+CTRY = INPUTS["countries"]
+WEST = ["United States", "Germany", "United Kingdom", "France", "Italy", "Spain", "Canada", "Poland", "Australia",
+        "Netherlands", "Belgium", "Sweden", "Greece", "Portugal", "Austria", "Switzerland", "Denmark", "Norway",
+        "Finland", "Ireland", "New Zealand"]
+# Added 2026-11-28. Their draws come from a separate generator, so every number of the 21-country run
+# (v11.2) stays the same.
+NEW = ["Japan", "South Korea", "Israel"]
+rng_new = np.random.default_rng(20260821 + 1)
+# table order: by population
+NAT = ["United States", "Japan", "Germany", "United Kingdom", "France", "Italy", "South Korea", "Spain", "Canada",
+       "Poland", "Australia", "Netherlands", "Belgium", "Sweden", "Greece", "Portugal", "Israel", "Austria",
+       "Switzerland", "Denmark", "Norway", "Finland", "Ireland", "New Zealand"]
+assert sorted(NAT) == sorted(WEST + NEW)
+risk_of = lambda q, v: q * R_pre + (1 - q) * (v + (1 - v) * R_ou)
+CH = {}
+for nm in WEST + NEW:
+    r = rng_new if nm in NEW else None
+    o = CTRY[nm]; p = sum(o["2026"]); c15 = o["c15"] / p
+    if o["ihme"]:                                   # infections per confirmed case from IHME (Barber 2022)
+        mid, lo, hi = o["ihme"]; m0 = mid / 100 / (o["c14"] / p)
+        mult = logn(m0 * lo / mid, m0 * max(hi, lo * 1.05) / mid, r=r)
+    else:
+        mult = logn(1.9, 3.0, r=r)                      # range implied by IHME for other western countries
+    q = cl(c15 * mult / ever_inf, 0, 0.97)
+    v0 = (o["vacc"] or 66.0) / 100                 # fully vaccinated, mid-Jan 2022 (Our World in Data)
+    v = cl(logn(max(v0 - 0.08, 0.2), min(v0 + 0.08, 0.97), r=r))
+    CH[nm] = (q, v, risk_of(q, v))
+risk_uk = CH["United Kingdom"][2]
+lc_hist = risk_w / risk_uk                         # world infection history vs the UK's (long COVID track)
+g_LC = g_B * lc_hist
+n26 = logn(2.2, 3.6)                # infections per ever-infected person by 2026
+n_rec = cl(logn(1.0, 1.5), 1.0, 3)  # infections per RECOVER participant in the counted window
+r_re = cl(logn(0.30, 0.85))         # second infection risk, relative to a first (ONS 2023: 2.4% vs 4.0%)
+decay = cl(logn(0.50, 1.00), 0.3, 0.999)  # each further reinfection, relative to the one before
+
+def geo_sum(m, d):
+    return (1 - d ** m) / (1 - d)
+
+m26 = n26 - 1
+k_rec = risk_r + (n_rec - 1) * r_re
+W26 = risk_w + r_re * geo_sum(m26, decay)
+reinf = (W26 / risk_w) / (k_rec / risk_r)
+# 2040 inputs
+attack = logn(0.12, 0.33)           # infections per person per year from 2024 on, centred on 0.2
+atten = logn(0.60, 1.10)            # variant changes and vaccine updates after 2026
+surv14 = cl(logn(0.45, 0.85))       # 2026 cases still ill in 2040
+persist_new = cl(logn(0.55, 0.85))  # new 2026-2040 cases still ill in 2040
+yllr = logn(0.02, 0.25)
+# another pandemic before 2040 (Marani 2021: ~2% a year for a COVID-scale event, possibly doubling)
+a_pand = logn(0.01, 0.04)
+p_pand = 1 - (1 - a_pand) ** 14
+pand_on = rng.random(N) < p_pand
+pand_inf = cl(logn(0.40, 0.90))     # share of people infected in that pandemic
+pand_rel = logn(0.20, 2.00)         # its ME risk per infection relative to a first SARS-CoV-2 infection
+pand_persist = cl(logn(0.60, 0.90))
+
+# ---------- long COVID overall (ONS anchored) ----------
+lc_uk = logn(0.019, 0.033)          # UK, self-reported long COVID for 12+ weeks, early 2024 (ONS; Pagel)
+LC_SPLIT = np.array([0.192, 0.555, 0.253])   # limited a lot / a little / not at all (ONS winter 2023-24)
+att = np.stack([cl(logn(0.60, 0.95)), cl(logn(0.30, 0.70)), cl(logn(0.15, 0.40))])  # share caused by infection
+DW_LV = np.stack([cl(logn(0.30, 0.40)), cl(logn(0.10, 0.20)), cl(logn(0.02, 0.05))])  # limited a lot / a little / not limited
+_parts0 = LC_SPLIT[:, None] * att; LV_SHARE = _parts0 / _parts0.sum(0)   # attributable cases by limitation
+dw_lc = (LV_SHARE * DW_LV).sum(0)    # average weight across all long COVID
+me_frac = cl(logn(0.15, 0.40))      # share of long COVID that is ME-like
+surv_other = cl(logn(0.10, 0.35))   # other long COVID still ill after 14 years
+surv_lc = me_frac * surv14 + (1 - me_frac) * surv_other
+lc_re2 = logn(0.006, 0.020)         # attributable long COVID per second infection
+lc_first = logn(0.015, 0.050)       # attributable long COVID per first infection (pandemic)
+dur_lc = logn(0.7, 3.0)             # mean years a new case lasts
+pand_persist_lc = cl(logn(0.15, 0.40))
+# change from early 2024 to 2026, split in two
+s24 = cl(logn(0.55, 0.90))          # early-2024 cases still ill in 2026 (UK roughly stable 2023-24)
+att_avg0 = (LC_SPLIT[:, None] * att).sum(0)
+m24 = np.clip(n26 - 1 - attack * 2, 0, None)          # reinfections already had by early 2024
+new24_pp = lc_re2 * decay ** m24 * geo_sum(attack * 2, decay)   # attributable new cases per person, 2024-26
+present = (dur_lc / 2) * (1 - np.exp(-2 / dur_lc))   # share of those still ill in 2026
+new_ratio = new24_pp * present / (lc_uk * att_avg0)  # relative to attributable early-2024 cases
+lc_trend = s24 + new_ratio
+
+def lc_rates(year):
+    uk_mean = (profB * UK[:, None]).sum(0)
+    return profB * (lc_uk / uk_mean)          # per band, before attribution and trend
+
+# ---------- disability weights: two routes ----------
+TIER_AN = np.array([0.22, 0.35, 0.55, 0.71])           # matched to GBD 2010 health states
+MIX = {"ICC": [22, 54, 18, 6], "CCC": [28, 54, 14, 4], "IOM": [32, 52, 12, 4], "Fukuda": [40, 48, 9, 3]}   # DecodeME + EMEA surveys, very severe raised for non-response, mild raised for undiagnosed
+an_noise = logn(0.80, 1.25)                             # judgement error in the matched weights
+sev_shift = logn(0.70, 1.40)                            # uncertainty in the share severe or worse
+
+def dw_routes(name):
+    m = np.array(MIX[name], float)[:, None] / 100 * np.ones(N)
+    m[2:] *= sev_shift
+    m /= m.sum(0)
+    an = np.clip((m * TIER_AN[:, None]).sum(0) * an_noise, 0, 1)
+    sev_share = m[2] + m[3]
+    return an, sev_share
+
+CRIT = {   # Fukuda first: its post-COVID ME (the broadest) sets the ME-like part of long COVID in 2040
+    "Fukuda": dict(rA=(1.00, 1.00), sev=(1.00, 1.25), rB=(1.00, 1.60), dw=(0.25, 0.50)),
+    "ICC":    dict(rA=(0.20, 0.60), sev=(1.00, 1.45), rB=(0.25, 0.60), dw=(0.32, 0.58)),
+    "CCC":    dict(rA=(0.40, 0.80), sev=(1.00, 1.40), rB=(0.50, 0.90), dw=(0.30, 0.56)),
+    "IOM":    dict(rA=(0.60, 1.10), sev=(1.00, 1.35), rB=(1.00, 1.00), dw=(0.28, 0.54)),
+}
+
+def rnd4(v):
+    return [float(f"{x:.4g}") for x in v]
+
+def summ(x):
+    p = np.percentile(x, [5, 50, 95])
+    return [float(p[0]), float(p[1]), float(p[2]), float(x.mean())]
+
+def hist(x, nb=34):
+    top = np.percentile(x, 98.5)
+    edges = np.linspace(0, top, nb + 1)
+    h, _ = np.histogram(x, bins=edges)
+    return {"edges": [round(float(e), 4) for e in edges], "f": [round(float(v) / len(x), 5) for v in h]}
+
+out = {"bands": BANDS, "pop": {str(y): POP[y] for y in POP},
+       "band_pop": {str(y): (SH[y] * POP[y]).tolist() for y in POP}, "criteria": {}}
+sub = rng.choice(N, 50_000, replace=False)
+
+# ---------- second post-COVID ME route: from long COVID ----------
+lc_band26 = lc_rates(2026) * att_avg0 * lc_trend * g_LC
+LC26_all = (lc_band26 * (SH[2026] * POP[2026])[:, None]).sum(0)
+lc_lot26 = LC26_all * LC_SPLIT[0] * att[0] / att_avg0
+lc_lit26 = LC26_all * LC_SPLIT[1] * att[1] / att_avg0
+p_lot = cl(logn(0.52, 0.94))        # 'limited a lot' long COVID meeting IOM criteria, centred on 0.70
+p_lit = cl(logn(0.03, 0.15))        # 'limited a little' long COVID meeting IOM criteria
+me_lc_iom = lc_lot26 * p_lot + lc_lit26 * p_lit
+route_mix = rng.random(N) < 0.5
+
+KEEP_A = {}
+KEEP_PU, KEEP_RATIO, NAT_LC40 = {}, {}, {}
+NAT_LC = {}
+for nm in NAT:
+    o = CTRY[nm]; bp26 = np.array(o["2026"]); bp40 = np.array(o["2040"]); rk = CH[nm][2]
+    L26 = (lc_rates(2026) * att_avg0 * lc_trend * (rk / risk_uk) * bp26[:, None]).sum(0)
+    pop_avg = (bp26.sum() + bp40.sum()) / 2
+    newL = pop_avg * lc_re2 * decay ** m26 * geo_sum(attack * 14, decay) * atten / 14 * cl(dur_lc, 0, 14)
+    pandL = pand_on * bp40.sum() * pand_inf * lc_first * pand_rel * pand_persist_lc
+    NAT_LC[nm] = {2026: L26, 2040: L26 * surv_lc + newL + pandL}
+KEEP_B = {}
+me_lot_share = lc_lot26 * p_lot / me_lc_iom      # share of post-COVID ME among 'limited a lot'
+
+def lc_2040(L26, BF26, BF40, pu_rate, pop_avg, pop40, g):
+    """Long COVID in 2040 = post-COVID ME (broadest, Fukuda) + the rest.
+    The rest: other 2026 long COVID still ill, new non-ME long COVID from reinfections, and a possible pandemic."""
+    other26 = L26 - np.minimum(BF26, L26)
+    new_rate = np.clip(lc_re2 - pu_rate * r_re, 0, None)               # non-ME long COVID per reinfection
+    new = pop_avg * new_rate * decay ** m26 * geo_sum(attack * 14, decay) * atten / 14 * cl(dur_lc, 0, 14) * g
+    pand = pand_on * pop40 * pand_inf * pand_rel * np.clip(lc_first - pu_rate * first_w, 0, None) * pand_persist_lc * g
+    return BF40 + other26 * surv_other + new + pand, (BF40, other26 * surv_other, new, pand)
+
+def lc_burden(L, B, k_me):
+    """Long COVID DALYs: post-COVID ME inside it at the ME/CFS weight, the rest by limitation level."""
+    lv = LV_SHARE * L
+    me_lot = np.minimum(np.minimum(B, L) * me_lot_share, lv[0])
+    me_lit = np.minimum(np.minimum(B, L) - me_lot, lv[1])
+    left = np.stack([lv[0] - me_lot, lv[1] - me_lit, lv[2]])
+    rest = (left * DW_LV).sum(0) * (1 + yllr)
+    return (me_lot + me_lit) * k_me + rest, rest
+for name, c in CRIT.items():
+    rA = cl(logn(*c["rA"])) if c["rA"][0] != c["rA"][1] else np.ones(N)
+    sev = logn(*c["sev"])
+    rB = cl(logn(*c["rB"]), 0, 2) if c["rB"][0] != c["rB"][1] else np.ones(N)
+    dw, sev_share = dw_routes(name)
+
+    # per-infected-adult risk of criteria-level illness, RECOVER-equivalent exposure
+    base = exc_iom * s_recov * s_confrm * rB                 # per RECOVER participant
+    per_unit = base / k_rec                                  # per Omicron first infection
+    rateA = band_rates(profA, p_fukuda, 2026) * rA * sev * g_A * secular
+    rateB26 = band_rates(profB, ever_inf * base * era * reinf * persist, 2026) * g_B
+
+    res = {}
+    keep = {}
+    for y in (2026, 2040):
+        bp = SH[y] * POP[y]
+        if y == 2026:
+            A_b = rateA * bp[:, None]
+            B_b = rateB26 * bp[:, None]
+        else:
+            A_b = rateA * drift40 * bp[:, None]
+            surv = (rateB26 * (SH[2026] * POP[2026])[:, None]).sum(0) * surv14
+            pop_avg = (POP[2026] + POP[2040]) / 2
+            new = pop_avg * per_unit * r_re * decay ** m26 * geo_sum(attack * 14, decay) * atten * persist_new * g_B
+            profile_share = band_rates(profB, 1.0, 2040) * bp[:, None]
+            profile_share = profile_share / profile_share.sum(0)
+            pand = pand_on * POP[2040] * pand_inf * pand_rel * per_unit * first_w * pand_persist * g_B
+            B_b = profile_share * (surv + new + pand)
+            keep["parts"] = (surv, new, pand)
+            res["B_surv"] = summ(surv); res["B_new"] = summ(new); res["B_pand"] = summ(pand)
+            res["pand_if"] = summ(pand[pand_on])
+            nopand = A_b.sum(0) + surv + new
+            res["nopand"] = summ(nopand[~pand_on]); res["withpand"] = summ((nopand + pand)[pand_on])
+        keep[y] = (A_b, B_b)
+        A, B = A_b.sum(0), B_b.sum(0)
+        cases_b = A_b + B_b
+        cases = A + B
+        k = dw * (1 + yllr)
+        daly_b = cases_b * k
+        daly = cases * k
+        res[str(y)] = {
+            "cases": summ(cases), "daly": summ(daly), "A": summ(A), "B": summ(B),
+            "A_daly": summ(A * k), "B_daly": summ(B * k),
+            "share_B": float(np.median(B / cases)),
+            "h_cases": hist(cases / 1e6), "h_daly": hist(daly / 1e6),
+            "band_cases": [summ(cases_b[i]) for i in range(5)],
+            "band_daly": [summ(daly_b[i]) for i in range(5)],
+        }
+        KEEP_B.setdefault(name, {}).setdefault("rec", {})[str(y)] = B
+        if y == 2026:
+            B26, cases26, daly26 = B, cases, daly
+    # ---- the two other routes: scale the RECOVER route per draw ----
+    B_lc26 = me_lc_iom * rB
+    ratio_lc = B_lc26 / B26
+    KEEP_PU[name], KEEP_RATIO[name] = per_unit, ratio_lc
+    k = dw * (1 + yllr)
+    def route_res(ratio, rname):
+        rr = {}
+        for y in (2026, 2040):
+            A_b, B_b = keep[y]
+            B_b = B_b * ratio
+            A, B = A_b.sum(0), B_b.sum(0)
+            KEEP_B.setdefault(name, {}).setdefault(rname, {})[str(y)] = B
+            cases_b = A_b + B_b; cases = A + B
+            rr[str(y)] = {"cases": summ(cases), "daly": summ(cases * k), "A": summ(A), "B": summ(B), "A_daly": summ(A * k), "B_daly": summ(B * k),
+                          "share_B": float(np.median(B / cases)), "h_cases": hist(cases / 1e6), "h_daly": hist(cases * k / 1e6),
+                          "band_cases": [summ(cases_b[i]) for i in range(5)], "band_daly": [summ(cases_b[i] * k) for i in range(5)]}
+        sv, nw, pd = keep["parts"]
+        rr["B_surv"] = summ(sv * ratio); rr["B_new"] = summ(nw * ratio); rr["B_pand"] = summ(pd * ratio)
+        rr["pand_if"] = summ((pd * ratio)[pand_on])
+        return rr
+    res["lcroute"] = route_res(ratio_lc, "lc")
+    res["both"] = route_res(np.sqrt(ratio_lc), "both")          # geometric mean of the two routes, per draw
+    res["lc_ratio"] = summ(ratio_lc)
+    # step-by-step for the long COVID route
+    lot_m, lit_m = float(np.median(lc_lot26)), float(np.median(lc_lit26))
+    pl, pt, rb = float(np.median(p_lot)), float(np.median(p_lit)), float(np.median(rB))
+    iom_m = lot_m * pl + lit_m * pt
+    res["chainLR"] = [["lot", None, lot_m], ["plot", pl, lot_m * pl, [float(x) for x in np.percentile(p_lot, [5, 95])]],
+                      ["lit", pt, iom_m, [float(x) for x in np.percentile(p_lit, [5, 95])], lit_m * pt],
+                      ["crit", rb, iom_m * rb, [float(x) for x in np.percentile(rB, [5, 95])]]]
+    res["lit_m"] = lit_m
+    # ---- 2026 post-COVID sensitivity ----
+    f_ageB = (rateB26 * (SH[2026] * POP[2026])[:, None]).sum(0) / (POP[2026] * ever_inf * base * era * reinf * persist * g_B)
+    steps = [
+        ("World population", None),
+        ("Children and older people less affected", f_ageB),
+        ("People who have had COVID", ever_inf),
+        ("Extra cases after infection (RECOVER)", exc_iom),
+        ("RECOVER volunteers vs all infected", s_recov),
+        ("Self-report vs clinician-confirmed", s_confrm),
+        ("Share meeting the chosen criteria", rB),
+        ("Variant and vaccination mix", era),
+        ("Second and later infections", reinf),
+        ("Still ill in 2026", persist),
+        ("Rich countries to the world", g_B),
+    ]
+    # classic chain
+    A26 = (rateA * (SH[2026] * POP[2026])[:, None]).sum(0)
+    f_ageA = A26 / (POP[2026] * p_fukuda * rA * sev * secular * g_A)
+    stepsA = [("pop", None), ("prev", p_fukuda), ("age", f_ageA), ("crit", rA), ("missed", sev),
+              ("trend", secular), ("world", g_A)]
+    chainA, runA = [], POP[2026]
+    for k_, v in stepsA:
+        if v is None: chainA.append([k_, None, runA]); continue
+        mv = float(np.median(v)); runA *= mv
+        chainA.append([k_, mv, runA, [float(x) for x in np.percentile(v, [5, 95])]])
+    KEYS = ["pop", "age", "inf", "recover", "volunteers", "confirm", "crit", "variant", "reinf", "persist", "world"]
+    Bmed = float(np.median(B26))
+    chain, torn, run = [], [], POP[2026]
+    for lbl, v in steps:
+        if v is None:
+            chain.append([KEYS[len(chain)], None, run]); continue
+        mv = float(np.median(v)); run *= mv
+        chain.append([KEYS[len(chain)], mv, run, [float(x) for x in np.percentile(v, [5, 95])]])
+        if np.ptp(v) > 0:
+            lo, hi = np.percentile(v, [5, 95])
+            torn.append([lbl, Bmed * lo / mv, Bmed * hi / mv])
+    torn.sort(key=lambda t: -(t[2] - t[1]))
+    rows = [[lbl, stats.spearmanr(v[sub], B26[sub]).statistic ** 2] for lbl, v in steps[1:] if np.ptp(v) > 0]
+    tot = sum(r for _, r in rows)
+    var_b = sorted([[k_, round(100 * r / tot, 1)] for k_, r in rows], key=lambda t: -t[1])
+    alts = [
+        ["Central estimate", Bmed],
+        ["First infections only, no reinfection risk", float(np.median(B26 / reinf))],
+        ["No discount for RECOVER volunteers", float(np.median(B26 / s_recov))],
+        ["No discount for self-report", float(np.median(B26 / s_confrm))],
+        ["Everyone still ill in 2026", float(np.median(B26 / persist))],
+        ["No rich-to-world adjustment", float(np.median(B26 / g_B))],
+    ]
+    # variance of total DALYs, 2026
+    allp = {
+        "Broad ME/CFS prevalence in rich countries": p_fukuda, "Share also meeting the chosen criteria": rA,
+        "Rich countries to the world (classic)": g_A, "Disability weight": dw,
+        "RECOVER volunteers vs all infected": s_recov, "Extra cases after infection (RECOVER)": exc_iom,
+        "Post-COVID cases meeting the criteria": rB, "Self-report vs clinician-confirmed": s_confrm,
+        "Variant and vaccination mix": era, "Second and later infections": reinf,
+        "Rise in diagnoses since the 1990s": secular, "Still ill in 2026": persist, "How fast reinfection risk falls": decay,
+        "Early death on top of disability": yllr, "Phone surveys miss the severely ill": sev,
+    }
+    rows = [[k_, stats.spearmanr(v[sub], daly26[sub]).statistic ** 2] for k_, v in allp.items() if np.ptp(v) > 0]
+    tot = sum(r for _, r in rows)
+    var = sorted([[k_, round(100 * r / tot, 1)] for k_, r in rows], key=lambda t: -t[1])[:8]
+
+    first_risk = per_unit * first_w            # per first infection, world mix
+    res.update({
+        "chain": chain, "chainA": chainA, "torn": torn, "var_b": var_b, "alts": alts, "var": var,
+        "per_inf": summ(first_risk), "hic_B": float(np.median(B26 / (POP[2026] * g_B))),
+        "rA": summ(rA), "rB": summ(rB), "dw": summ(dw), "sev_share": summ(sev_share), "sev": summ(sev),
+        "ms_ratio": float(np.median(cases26) / 1.89e6),
+    })
+    res["_B26"] = B26; res["_Blc26"] = B_lc26
+    # national figures
+    k_me = dw * (1 + yllr)
+    nat = {}
+    rA_rich = band_rates(profA, p_fukuda, 2026) * rA * sev * secular
+    for nm in NAT:
+        o = CTRY[nm]; bp26 = np.array(o["2026"]); bp40 = np.array(o["2040"]); rk = CH[nm][2]
+        Wc = rk + r_re * geo_sum(m26, decay)
+        A_ = {2026: (rA_rich * bp26[:, None]).sum(0), 2040: (rA_rich * drift40 * bp40[:, None]).sum(0)}
+        B26c = (band_rates(profB, ever_inf * base * Wc / k_rec * persist, 2026) * bp26[:, None]).sum(0)
+        pop_avg = (bp26.sum() + bp40.sum()) / 2
+        newc = pop_avg * per_unit * r_re * decay ** m26 * geo_sum(attack * 14, decay) * atten * persist_new
+        pandc = pand_on * bp40.sum() * pand_inf * pand_rel * per_unit * first_w * pand_persist
+        L26 = NAT_LC[nm][2026]
+        Blc26c = (L26 * LC_SPLIT[0] * att[0] / att_avg0 * p_lot + L26 * LC_SPLIT[1] * att[1] / att_avg0 * p_lit) * rB
+        ratio_c = Blc26c / B26c
+        rec = {2026: B26c, 2040: B26c * surv14 + newc + pandc}
+        FR = {"rec": 1.0, "lc": ratio_c, "both": np.sqrt(ratio_c)}
+        if name == "Fukuda":
+            NAT_LC40[nm] = {r: lc_2040(L26, B26c * f, rec[2040] * f, per_unit * f, pop_avg, bp40.sum(), 1.0)[0] for r, f in FR.items()}
+        LCy = {2026: {r: L26 for r in FR}, 2040: NAT_LC40[nm]}
+        nat[nm] = {}
+        for y in (2026, 2040):
+            Bs = {r: rec[y] * f for r, f in FR.items()}
+            nat[nm][str(y)] = {"A": rnd4(summ(A_[y])), "A_daly": rnd4(summ(A_[y] * k_me)),
+                               "B": {r: rnd4(summ(b)) for r, b in Bs.items()},
+                               "B_daly": {r: rnd4(summ(b * k_me)) for r, b in Bs.items()},
+                               "tot": {r: rnd4(summ(A_[y] + b)) for r, b in Bs.items()},
+                               "tot_daly": {r: rnd4(summ((A_[y] + b) * k_me)) for r, b in Bs.items()},
+                               "mix": {r: rnd4(summ(A_[y] + LCy[y][r])) for r in Bs}}
+            lcd = {r: lc_burden(LCy[y][r], b, k_me)[0] for r, b in Bs.items()}
+            nat[nm][str(y)]["lc_daly"] = {r: rnd4(summ(v)) for r, v in lcd.items()}
+            nat[nm][str(y)]["mix_daly"] = {r: rnd4(summ(A_[y] * k_me + v)) for r, v in lcd.items()}
+    res["nat"] = nat
+    KEEP_A[name] = ({y: keep[y][0] for y in (2026, 2040)}, dw)
+    out["criteria"][name] = res
+    r6, r4 = res["2026"], res["2040"]
+    print(f"{name:7s} DW {np.median(dw):.2f} ({np.percentile(dw,5):.2f}-{np.percentile(dw,95):.2f}) severe+ {np.median(sev_share)*100:.0f}% 2026 {r6['cases'][1]/1e6:5.1f}M (mean {r6['cases'][3]/1e6:5.1f})  DALY {r6['daly'][1]/1e6:5.1f}M  "
+          f"postCOVID {r6['share_B']*100:.0f}%  | 2040 {r4['cases'][1]/1e6:5.1f}M ({r4['cases'][0]/1e6:.0f}-{r4['cases'][2]/1e6:.0f})"
+          f" surv {res['B_surv'][1]/1e6:.1f} new {res['B_new'][1]/1e6:.1f} pandIf {res['pand_if'][1]/1e6:.1f} mean2040 {r4['cases'][3]/1e6:.1f}  UKcheck {res['hic_B']*100:.2f}%  perinf {res['per_inf'][1]*100:.2f}%")
+
+# ================= LONG COVID OVERALL =================
+att_avg = (LC_SPLIT[:, None] * att).sum(0)
+lc_res = {}
+LC_KEEP = {}
+for y in (2026, 2040):
+    bp = SH[y] * POP[y]
+    base26 = lc_rates(2026) * att_avg * lc_trend * g_LC          # per band, 2026
+    if y == 2026:
+        LC_b = base26 * bp[:, None]
+    else:
+        L26 = (base26 * (SH[2026] * POP[2026])[:, None]).sum(0)
+        pop_avg = (POP[2026] + POP[2040]) / 2
+        share = band_rates(profB, 1.0, 2040) * bp[:, None]; share = share / share.sum(0)
+        FRg = {"rec": 1.0, "lc": KEEP_RATIO["Fukuda"], "both": np.sqrt(KEEP_RATIO["Fukuda"])}
+        LC40R, PARTS = {}, {}
+        for r, f in FRg.items():
+            tot, parts = lc_2040(L26, KEEP_B["Fukuda"][r]["2026"], KEEP_B["Fukuda"][r]["2040"], KEEP_PU["Fukuda"] * f, pop_avg, POP[2040], g_B)
+            LC40R[r] = share * tot; PARTS[r] = parts
+        LC_b = LC40R["both"]
+        meF, oth, new, pand = PARTS["both"]
+        lc_res["surv_me"] = summ(meF); lc_res["surv"] = summ(oth); lc_res["new"] = summ(new); lc_res["pand"] = summ(pand)
+        lc_res["pand_if"] = summ(pand[pand_on])
+        k_ = dw_lc * (1 + yllr)
+        lc_res["parts40"] = {r: {"me": summ(p[0]), "oth": summ(p[1]), "new": summ(p[2]), "pand": summ(p[3]), "pand_if": summ(p[3][pand_on])} for r, p in PARTS.items()}
+        lc_res["2040r"] = {r: {"cases": summ(v.sum(0)), "h_cases": hist(v.sum(0) / 1e6), "band_cases": [summ(v[i]) for i in range(5)]} for r, v in LC40R.items()}
+    LC_KEEP[y] = LC_b
+    LC = LC_b.sum(0)
+    k = dw_lc * (1 + yllr)
+    lc_res[str(y)] = {"cases": summ(LC), "daly": summ(LC * k), "h_cases": hist(LC / 1e6), "h_daly": hist(LC * k / 1e6),
+                      "band_cases": [summ(LC_b[i]) for i in range(5)], "band_daly": [summ(LC_b[i] * k) for i in range(5)]}
+    if y == 2026:
+        LC26 = LC
+        sev_parts = (LC_SPLIT[:, None] * att) / att_avg            # share of attributable cases by limitation
+        lc_res["parts"] = [summ(LC26 * sev_parts[i]) for i in range(3)]
+age_lc = ((lc_rates(2026) * (SH[2026] * POP[2026])[:, None]).sum(0) / POP[2026]) / lc_uk
+stepsLC = [("pop", None), ("uk", lc_uk), ("age", age_lc), ("att", att_avg), ("recov", s24), ("newinf", new_ratio), ("world", g_LC)]
+chainLC, run, run_att = [], POP[2026], None
+for k_, v in stepsLC:
+    if v is None: chainLC.append([k_, None, run]); continue
+    mv = float(np.median(v)); rr = [float(x) for x in np.percentile(v, [5, 95])]
+    if k_ == "recov": run_att = run
+    if k_ == "newinf":
+        add = run_att * mv; run += add
+        chainLC.append([k_, mv, run, rr, add]); continue
+    run *= mv
+    chainLC.append([k_, mv, run, rr])
+lc_res["chain"] = chainLC
+lc_res["dw"] = summ(dw_lc); lc_res["surv_other"] = summ(surv_other)
+lc_res["lc_uk"] = summ(lc_uk); lc_res["lc_trend"] = summ(lc_trend); lc_res["s24"] = summ(s24); lc_res["new_ratio"] = summ(new_ratio); lc_res["new24_pp"] = summ(new24_pp); lc_res["present"] = summ(present); lc_res["lc_re2"] = summ(lc_re2); lc_res["dur_lc"] = summ(dur_lc); lc_res["att_avg"] = summ(att_avg)
+lc_res["att"] = [summ(att[i]) for i in range(3)]
+lc_res["me_share"] = {c: float(np.median(out["criteria"][c]["_B26"] / LC26)) for c in CRIT}
+lc_res["me_share_lc"] = {c: float(np.median(out["criteria"][c]["_Blc26"] / LC26)) for c in CRIT}
+lc_res["me_share_route"] = {c: {r: float(np.median(KEEP_B[c][r]["2026"] / LC26)) for r in ("rec", "lc", "both")} for c in CRIT}
+for c in CRIT:
+    del out["criteria"][c]["_B26"]; del out["criteria"][c]["_Blc26"]
+out["lc"] = lc_res
+lc_res["nat"] = {nm: {"pop": [float(sum(CTRY[nm]["2026"])), float(sum(CTRY[nm]["2040"]))],
+                      "q": rnd4(summ(CH[nm][0])), "v": rnd4(summ(CH[nm][1])), "rel": rnd4(summ(CH[nm][2] / risk_uk)),
+                      "2026": {"cases": rnd4(summ(NAT_LC[nm][2026]))},
+                      "2040r": {r: rnd4(summ(v)) for r, v in NAT_LC40[nm].items()}}
+                 for nm in NAT}
+lc_res["reg"] = {"names": REG, "w": REG_W.tolist(), "q": [rnd4(summ(q_reg[i])) for i in range(4)], "v": [rnd4(summ(v_reg[i])) for i in range(4)]}
+lc_res["dw_lv"] = [summ(DW_LV[i]) for i in range(3)]
+lc_res["lv_share"] = [summ(LV_SHARE[i]) for i in range(3)]
+for c in CRIT:
+    rest = {}
+    for rname, by in KEEP_B[c].items():
+        rest[rname] = {}
+        for y in ("2026", "2040"):
+            LC = (LC_KEEP[2026] if y == "2026" else LC40R[rname]).sum(0); B = by[y]
+            lv = LV_SHARE * LC                                   # long COVID by limitation level
+            me_lot = np.minimum(B * me_lot_share, lv[0]); me_lit = np.minimum(B - me_lot, lv[1])
+            left = np.stack([lv[0] - me_lot, lv[1] - me_lit, lv[2]])
+            rest[rname][y] = {"cases": summ(np.clip(LC - B, 0, None)), "daly": summ((left * DW_LV).sum(0) * (1 + yllr)),
+                              "over": float(np.mean(B > LC))}
+    out["criteria"][c]["lcrest"] = rest
+    # all long COVID burden, with post-COVID ME at the ME/CFS weight; and long COVID + classic ME
+    A_keep, dw_c = KEEP_A[c]; k_me = dw_c * (1 + yllr)
+    lcx, combox = {}, {}
+    for rname, by in KEEP_B[c].items():
+        lcx[rname], combox[rname] = {}, {}
+        for y in (2026, 2040):
+            L_b = LC_KEEP[2026] if y == 2026 else LC40R[rname]; LC = L_b.sum(0); A_b = A_keep[y]; A = A_b.sum(0)
+            ld, _ = lc_burden(LC, by[str(y)], k_me)
+            ld_b = L_b / LC * ld                                  # by age, in proportion to long COVID cases
+            lcx[rname][str(y)] = {"daly": summ(ld), "h_daly": hist(ld / 1e6), "band_daly": [summ(ld_b[i]) for i in range(5)],
+                                  "per_case": summ(ld / LC / (1 + yllr))}
+            cases_b = A_b + L_b; daly_b = A_b * k_me + ld_b
+            cases, daly = cases_b.sum(0), daly_b.sum(0)
+            combox[rname][str(y)] = {"cases": summ(cases), "daly": summ(daly), "A": summ(A), "B": summ(LC),
+                                     "share_B": float(np.median(LC / cases)), "h_cases": hist(cases / 1e6), "h_daly": hist(daly / 1e6),
+                                     "band_cases": [summ(cases_b[i]) for i in range(5)], "band_daly": [summ(daly_b[i]) for i in range(5)]}
+    out["criteria"][c]["lcx"] = lcx
+    out["criteria"][c]["combox"] = combox
+# ================= ALL LONG COVID + CLASSIC ME =================
+for c in CRIT:
+    A_keep, dw_c = KEEP_A[c]
+    combo = {}
+    for y in (2026, 2040):
+        A_b, L_b = A_keep[y], LC_KEEP[y]
+        kA, kL = dw_c * (1 + yllr), dw_lc * (1 + yllr)
+        cases_b = A_b + L_b; daly_b = A_b * kA + L_b * kL
+        cases, daly = cases_b.sum(0), daly_b.sum(0)
+        A, L = A_b.sum(0), L_b.sum(0)
+        combo[str(y)] = {"cases": summ(cases), "daly": summ(daly), "A": summ(A), "B": summ(L),
+                         "share_B": float(np.median(L / cases)), "h_cases": hist(cases / 1e6), "h_daly": hist(daly / 1e6),
+                         "band_cases": [summ(cases_b[i]) for i in range(5)], "band_daly": [summ(daly_b[i]) for i in range(5)]}
+    out["criteria"][c]["combo"] = combo
+    print(f"COMBO {c:7s} 2026 {combo['2026']['cases'][1]/1e6:.1f}M DALY {combo['2026']['daly'][1]/1e6:.1f}M  2040 {combo['2040']['cases'][1]/1e6:.1f}M")
+for c in CRIT:
+    r = out["criteria"][c]
+    print(f"{c:7s} postCOVID ME: RECOVER {r['2026']['B'][1]/1e6:5.1f}M | from LC {r['lcroute']['2026']['B'][1]/1e6:5.1f}M ({r['lcroute']['2026']['B'][0]/1e6:.1f}-{r['lcroute']['2026']['B'][2]/1e6:.1f}) | both {r['both']['2026']['B'][1]/1e6:5.1f}M  total both {r['both']['2026']['cases'][1]/1e6:.1f}M  2040 rec {r['2040']['cases'][1]/1e6:.1f} lc {r['lcroute']['2040']['cases'][1]/1e6:.1f}")
+print(f"LONG COVID 2026 {lc_res['2026']['cases'][1]/1e6:.1f}M ({lc_res['2026']['cases'][0]/1e6:.0f}-{lc_res['2026']['cases'][2]/1e6:.0f})  DALY {lc_res['2026']['daly'][1]/1e6:.1f}M  "
+      f"2040 {lc_res['2040']['cases'][1]/1e6:.1f}M  surv {lc_res['surv'][1]/1e6:.1f} new {lc_res['new'][1]/1e6:.1f}  ME share {lc_res['me_share']}")
+print("chainLC", [(c[0], round(c[1], 3) if c[1] else None, round(c[2] / 1e6, 1)) for c in chainLC])
+
+out["shared"] = {k: summ(v) for k, v in {
+    "p_fukuda": p_fukuda, "secular": secular, "drift40": drift40, "ever_inf": ever_inf, "exc_iom": exc_iom,
+    "s_recov": s_recov, "s_confrm": s_confrm, "persist": persist, "q_g": q_g, "q_r": q_r,
+    "n26": n26, "n_rec": n_rec, "r_re": r_re, "era": era, "decay": decay, "R_pre": R_pre, "R_ou": R_ou, "v_w": v_w, "v_r": v_r, "base_health": base_health, "lc_hist": lc_hist, "gLC": g_LC, "e_inact": e_inact, "e_rest": e_rest, "reinf": reinf, "attack": attack, "atten": atten,
+    "surv14": surv14, "p_lot": p_lot, "p_lit": p_lit, "p_pand": p_pand, "a_pand": a_pand, "pand_inf": pand_inf, "pand_rel": pand_rel, "persist_new": persist_new, "yllr": yllr, "gA": g_A, "gB": g_B,
+    "pathogen": pathogen, "helminth": helminth,
+}.items()}
+out["shared"]["profA"] = [summ(profA[i]) for i in range(5)]
+out["shared"]["profB"] = [summ(profB[i]) for i in range(5)]
+json.dump(out, open(OUT, "w"))
+print("era", [round(v, 2) for v in out["shared"]["era"]], "reinf", [round(v, 2) for v in out["shared"]["reinf"]])

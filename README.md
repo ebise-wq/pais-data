@@ -76,7 +76,7 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 #### By country (25 countries)
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers chart above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–2.9) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 19 of the 25 countries.
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers chart above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 22 of the 25 countries (not China, India or Brazil).
 
 Page: https://ebise-wq.github.io/pais-data/burden-120.html#burden-countries
 
@@ -169,7 +169,8 @@ Page: https://ebise-wq.github.io/pais-data/global-burden.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`global_burden/model_output_2026-11-26.json`](global_burden/model_output_2026-11-26.json) | Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country, with every step's inputs. Computed in a separate session; that code is not in the repo. | 6 |
+| [`global_burden/model_output_2026-11-28.json`](global_burden/model_output_2026-11-28.json) | Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step's inputs. | 6 |
+| [`global_burden/model_inputs_2026-11-28.json`](global_burden/model_inputs_2026-11-28.json) | Model inputs: age bands (UN WPP 2024) for the world and each country, confirmed cases to mid-December 2021 and vaccination in mid-January 2022 (Our World in Data), and IHME's share infected. | 2 |
 
 Notes: [`global_burden/README.md`](global_burden/README.md)
 

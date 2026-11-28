@@ -2,7 +2,7 @@
 
 Run from the repo root: python3 -I burden_countries/analyse.py
 Inputs: burden_countries/papers_by_country_<date>.csv (fetch.py); expanded/burden_interactive_2021-2025.json
-(the 124 rows, global DALYs and groups of the 120-disease chart); global_burden/model_output_2026-11-26.json
+(the 124 rows, global DALYs and groups of the 120-disease chart); global_burden/model_output_2026-11-28.json
 (ME/CFS and long COVID burden per country); national GBD files in gbd/ when present.
 Output: burden_countries/countries_interactive_2021-2025.json. Checks are printed (see README).
 
@@ -24,7 +24,7 @@ SEED = 3208154413   # from a random number generator
 DRAWS = 4000
 PAPERS = sorted(glob.glob(os.path.join(HERE, "papers_by_country_20??-??-??.csv")))[-1]
 BASE = os.path.join(ROOT, "expanded", "burden_interactive_2021-2025.json")
-MODEL = os.path.join(ROOT, "global_burden", "model_output_2026-11-26.json")
+MODEL = os.path.join(ROOT, "global_burden", "model_output_2026-11-28.json")
 GLOBAL_GBD = ["gbd/IHME-GBD_2023_DATA-08b3fc6f-1.csv", "gbd/IHME-GBD_2023_DATA-ff76c2f3-1.csv"]
 OUT = os.path.join(HERE, "countries_interactive_2021-2025.json")
 MECFS = "All ME/CFS (classic + post-COVID)"
