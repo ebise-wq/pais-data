@@ -11,9 +11,16 @@
 
 ## Catalog page
 - `docs/index.html` and the catalog section of `README.md` are generated. Do not edit them by hand.
-- GitHub Pages serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ . Pages sees only
-  `docs/`, so the page loads chart images from raw.githubusercontent.com on `main`. A new chart
-  shows on the page only after it is merged into `main`.
+- The site lives at https://data.howtosolveadisease.org/ (v56; `"site"` in `catalog.json`). Vercel (project `pais-data`,
+  the user's account, where the domain was bought) deploys `main`; `vercel.json` sets `"outputDirectory": "docs"`, so
+  only `docs/` is served. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
+  Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
+  https://www.howtosolveadisease.org/ so links keep working after that switch. (The project also lists
+  viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.)
+- GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
+  page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
+  The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
+  merged into `main`.
 - Every chart and data file must have an entry in `catalog.json` (title, one-line description,
   the script that makes it). Mark superseded items with `"old": true` instead of deleting them.
 - After adding or changing outputs, run `python3 -I tools/build_catalog.py` and commit the result.
@@ -45,14 +52,13 @@
 - Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
   user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
   accent colour.
-- Blog links (v43): the blog is the Substack at `"blog"` in `catalog.json` (https://viralpersistence.substack.com/;
-  siebepersists.substack.com is only the user's profile). "How To Solve A Disease?" under the title links to it, and a
+- Blog links (v43): the blog is the Substack (https://viralpersistence.substack.com/; siebepersists.substack.com is only the
+  user's profile), linked through `"blog"` in `catalog.json` = https://www.howtosolveadisease.org/, which redirects there. "How To Solve A Disease?" under the title links to it, and a
   small "Read the blog →" button with a mint outline (v45, chosen from six options) sits on the same line, right after it (v44, user's request; "Blog →" below 520px
   wide so it stays on that line on phones). Topic pages have "Blog →" at the right of the "← All topics"
   row and the small Substack name links there too; every footer has "Blog: How To Solve A Disease?". Blog links open
   in the same tab (one site with the blog), except in the artifact copy. The user plans to move to their own domain
-  (blog at www.howtosolveadisease.org on Substack, this site at a subdomain on Vercel); then change `"site"` and
-  `"blog"` in `catalog.json` and remake the preview.
+  (blog at www.howtosolveadisease.org on Substack, this site at data.howtosolveadisease.org on Vercel; done in v56).
 - Under the overview header: "By Siebe Rozendal" with links to X and LinkedIn (from `"author"` in `catalog.json`)
   and "Last updated" (the build date).
 - Contents (v19): one slim bar under the header, sticky while scrolling and collapsed by default, in
@@ -123,7 +129,7 @@
   long COVID labelled, no title text. Small previews in Signal, WhatsApp and iMessage crop the middle
   630 × 630 square, so labels and axis names stay inside it; only dots reach past it.
   Remake it with `python3 -I tools/make_preview.py` if the title, tagline or data change. It works only once
-  merged into `main`, since the tags use the Pages URL.
+  merged into `main`, since the tags use the site URL.
 - Search engines (v43): every page has a canonical URL and og:url (from `"site"`), topic pages a description cut
   from their finding (155 characters), and JSON-LD: the overview a WebSite (author a Person whose `sameAs` lists
   the blog, X and LinkedIn), topic pages with data files a Dataset with each CSV as a DataDownload (for Google

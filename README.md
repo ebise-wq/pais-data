@@ -62,7 +62,7 @@ Code is GPL-3.0 (see [`LICENSE`](LICENSE)).
 
 Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 120 diseases. ME/CFS is measured against the trend of the 90 common worldwide diseases: 13.6× fewer papers than that trend predicts for its burden (90% range 9.9–18.3), further below than any of the 120 diseases, and 11.4× fewer trials (7.5–16.7). Diseases mainly in low-income regions are measured against the trend of all 120. Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.43 for papers, 0.41 for trials).
 
-Page: https://ebise-wq.github.io/pais-data/burden-120.html
+Page: https://data.howtosolveadisease.org/burden-120.html
 
 | File | What it is | Rows |
 |---|---|---|
@@ -78,7 +78,7 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers chart above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 22 of the 25 countries (not China, India or Brazil).
 
-Page: https://ebise-wq.github.io/pais-data/burden-120.html#burden-countries
+Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 
 | File | What it is | Rows |
 |---|---|---|
@@ -92,7 +92,7 @@ Notes: [`burden_countries/README.md`](burden_countries/README.md)
 
 ClinicalTrials.gov misses trials registered elsewhere. All registries hold 2.5× as many ME/CFS trials (1.8× without the two Chinese registries), against a median of 1.9× for 18 comparison diseases. Adjusted for this, the ME/CFS trial shortfall is about 6–8×. 29% of ME/CFS trials are not mainly in ME/CFS patients, between MS (17%) and RA (38%).
 
-Page: https://ebise-wq.github.io/pais-data/burden-120.html#ictrp
+Page: https://data.howtosolveadisease.org/burden-120.html#ictrp
 
 | File | What it is | Rows |
 |---|---|---|
@@ -107,7 +107,7 @@ Notes: [`expanded/ictrp/README.md`](expanded/ictrp/README.md)
 
 Long COVID trial starts peaked at 155 in 2023 and fell to 70 in 2025. ME/CFS stayed at 8–12 a year. Drug or biologic trials only: long COVID went from 47 in 2023 to 23 in 2025, and ME/CFS had 1–6 a year. In 2021–2025, 23% of long COVID drug trials had a commercial lead sponsor (32 of 141), and 8% of ME/CFS drug trials (1 of 13), against a median of 35% for 24 diseases with 10–30M DALYs.
 
-Page: https://ebise-wq.github.io/pais-data/trials.html
+Page: https://data.howtosolveadisease.org/trials.html
 
 <a href="analysis/drug_trials_per_year.png"><img src="analysis/drug_trials_per_year.png" width="260" alt="Long COVID and ME/CFS trials per year"></a> <a href="analysis/sponsor_comparison.png"><img src="analysis/sponsor_comparison.png" width="260" alt="Commercial drug trials vs similar-burden diseases"></a>
 
@@ -130,7 +130,7 @@ Notes: [`analysis/README.md`](analysis/README.md), [`analysis/sponsor_README.md`
 
 After adjusting for burden, the share of patients who are women shows no detectable link with research volume across 120 diseases: 0.94× papers per +10 percentage points female (95% CI 0.79–1.11) and 0.99× trials (0.81–1.21). The female shares are hand-coded approximations.
 
-Page: https://ebise-wq.github.io/pais-data/sex.html
+Page: https://data.howtosolveadisease.org/sex.html
 
 <a href="sex/sex_scatter.png"><img src="sex/sex_scatter.png" width="260" alt="Research vs burden, by sex"></a> <a href="sex/sex_groups.png"><img src="sex/sex_groups.png" width="260" alt="Research by sex group"></a>
 
@@ -145,7 +145,7 @@ Notes: [`sex/README.md`](sex/README.md)
 
 Government biomedical R&D budgets set against medical papers and citations, 19 countries. The US spends 32 bn PPS; China's budget is a guess (about 14 bn). Papers grow more slowly than budgets (log-log slope 0.76). Portugal publishes most per unit of budget, Japan and the US least. Seven budgets are estimates, so this is a rough signal, not an efficiency ranking.
 
-Page: https://ebise-wq.github.io/pais-data/funding.html
+Page: https://data.howtosolveadisease.org/funding.html
 
 | File | What it is | Rows |
 |---|---|---|
@@ -157,7 +157,7 @@ Notes: [`funding/README.md`](funding/README.md)
 
 An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about half of PAIS patients (0.52% of 1.06% of the population) but about 80% of the PAIS disease burden, because ME is much more disabling than most PAIS without ME. A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: these numbers are not grounded in hard data. They're my guesses of absolute and relative prevalence in The Netherlands based on reading the literature.
 
-Page: https://ebise-wq.github.io/pais-data/pais-burden.html
+Page: https://data.howtosolveadisease.org/pais-burden.html
 
 Notes: [`pais/README.md`](pais/README.md)
 
@@ -165,7 +165,7 @@ Notes: [`pais/README.md`](pais/README.md)
 
 A model of how many people worldwide have ME/CFS and how much disease burden it causes, since nobody has counted it. With the Canadian Consensus Criteria, about 45 million people have ME/CFS now (90% range 27–77 million), about half of them post-COVID. That is 17.5 million DALYs a year (9.9–31.7 million), the ME/CFS burden used in the research-vs-burden charts. Strict ICC gives 27 million people, broad Fukuda 80 million. The two routes for post-COVID ME differ 2.4-fold.
 
-Page: https://ebise-wq.github.io/pais-data/global-burden.html
+Page: https://data.howtosolveadisease.org/global-burden.html
 
 | File | What it is | Rows |
 |---|---|---|
@@ -178,7 +178,7 @@ Notes: [`global_burden/README.md`](global_burden/README.md)
 
 Each ME/CFS paper is labelled by the country of its first and last author, or International when those two are in different countries. Traditional Chinese medicine papers (154) and rat or mouse studies (55) are left out: most diagnose by fatigue alone or study animals; 154 of them are from China. The US and the UK wrote 53% of the remaining papers in 1996–2005 and 38% in 2016–2025. The UK fell most; Germany, Spain and Australia grew. International papers rose from 3% to 7%, partly because older records often lack the last author's affiliation.
 
-Page: https://ebise-wq.github.io/pais-data/mecfs-countries.html
+Page: https://data.howtosolveadisease.org/mecfs-countries.html
 
 | File | What it is | Rows |
 |---|---|---|
@@ -190,7 +190,7 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 120 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.
 
-Page: https://ebise-wq.github.io/pais-data/sources.html
+Page: https://data.howtosolveadisease.org/sources.html
 
 | File | What it is | Rows |
 |---|---|---|

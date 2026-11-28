@@ -6,7 +6,7 @@ figures for 24 rich countries.
 
 The model was built as a stand-alone page in a separate session (v11.2) and then moved into the
 catalog. Its code was added to the repo on 2026-11-28, together with Japan, South Korea and Israel.
-Page: https://ebise-wq.github.io/pais-data/global-burden.html
+Page: https://data.howtosolveadisease.org/global-burden.html
 
 The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) comes from this model
 (v11.2, CCC, 2026).

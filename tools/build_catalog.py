@@ -41,7 +41,7 @@ TREE = f"https://github.com/{REPO}/tree/{BRANCH}/"
 SITE = CAT["site"]
 # File types that count as outputs. Anything with these extensions must be in the catalog.
 OUTPUT_EXT = (".png", ".svg", ".csv", ".json", ".gz", ".txt")
-NOT_OUTPUTS = {"catalog.json", "LICENSE"}
+NOT_OUTPUTS = {"catalog.json", "LICENSE", "vercel.json"}
 NOT_OUTPUT_DIRS = ("tools/", "docs/", ".claude/", ".github/")
 
 
@@ -545,7 +545,13 @@ def topic_ld(s):
 # the Substack name is joined with no-break spaces: the line breaks after "Data & Graphs ·", not inside it.
 OG_TITLE = CAT["title"] + " · " + CAT["subtitle"].replace(" ", "\u00a0")
 
-HEAD = f"""<title>{e(CAT['title'] + ' · ' + CAT['subtitle'])}</title>
+# The old GitHub Pages address (still served from docs/) sends visitors on to the site's own domain, keeping
+# the page and #anchor. Pages cannot send a server redirect; this plus the canonical tags tells Google it moved.
+OLD_HOST = f"{REPO.split('/')[0]}.github.io"
+MOVE_JS = ("" if OLD_HOST in SITE else
+           f'<script>if(location.hostname==="{OLD_HOST}")location.replace("{SITE}"+location.pathname.replace(/^\\/{REPO.split("/")[1]}\\/?/,"")+location.search+location.hash);</script>\n')
+
+HEAD = MOVE_JS + f"""<title>{e(CAT['title'] + ' · ' + CAT['subtitle'])}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{e(CAT['tagline'])}">
 <meta property="og:type" content="website">
