@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://viralpersistence.substack.com/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 49,
+  "page_version": 50,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://ebise-wq.github.io/pais-data/",
@@ -452,7 +452,7 @@
         },
         {
           "file": "gbd/IHME-GBD_2023_DATA-*.csv",
-          "about": "GBD 2023 DALYs, global, both sexes, all ages, level-3 and level-4 causes (2 files). Cite as in gbd/citation.txt.",
+          "about": "GBD 2023 DALYs, both sexes, all ages, level-3 and level-4 causes: global (2 files) and 24 countries (1 file, used by burden_countries/; a second national download is still needed). Cite as in gbd/citation.txt.",
           "script": null
         }
       ],

@@ -353,7 +353,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
       <li>Papers: the same title searches as the 120-disease chart, 2021–2025, by date added to PubMed. Each dot is one disease. The line is that country's own trend across the 120 diseases, with its 90% band.</li>
       <li>Shortfall = trend ÷ actual papers. Above 1×: fewer ME/CFS papers than the country publishes on diseases of similar burden. The range combines the uncertainty of ME/CFS burden, of the trend (bootstrap) and counting noise, which is large for small countries with few ME/CFS papers.</li>
       <li>Global burden: every country is compared with world DALYs, as in the 120-disease chart. This asks how a country divides its research across the world's diseases.</li>
-      <li id="bpc-natnote">National burden: each country's own DALYs (GBD 2023). ME/CFS and long COVID have no GBD estimate; their national burden comes from the ME/CFS burden model (ringed dots, estimates).</li>
+      <li id="bpc-natnote">National burden: each country's own DALYs (GBD 2023). ME/CFS and long COVID have no GBD estimate; their national burden is the ME/CFS burden model's national figure, which uses each country's ages, infection history and vaccination (ringed dots, estimates). The model does not cover China, Japan, South Korea, India, Brazil or Israel, so they have no ME/CFS or long COVID point in this view.</li>
       <li>A country with 0 papers on a disease is drawn on the “0” line; the trend uses papers + 0.5 so these still count.</li>
       <li>Papers titled only “long COVID” are not in the ME/CFS count.</li>
     </ul>
@@ -408,7 +408,8 @@ function texts(){
   const v=view(),nm=NAME[CODE],w=CODE==='WORLD';
   $('bpc-t1').textContent=w?'Papers vs burden, all countries':`Papers vs burden, ${nm}`;
   $('bpc-s1').textContent=(w?'All papers, 2021–2025, per year. ':`Papers with an author in ${nm}, 2021–2025, per year. `)+
-    (v==='national'?`Burden in ${nm} (DALYs). `:'Global burden (DALYs). ')+'Log scales.';
+    (v==='national'?`Burden in ${nm} (DALYs). `:'Global burden (DALYs). ')+'Log scales.'+
+    (v==='national'&&D.nat[CODE].d[ME]==null?' No national ME/CFS estimate for this country.':'');
   $('bpc-s2').textContent=`All ME/CFS. Trend ÷ actual papers, 90% range. ${view()==='national'||VIEW==='national'&&HAS_NAT?'National':'Global'} burden.`;
 }
 // ---------- tooltip
@@ -460,9 +461,10 @@ function scatter(){
   el('polygon',{points:up.concat(dn).join(' '),fill:C.trend,opacity:.16},g);
   el('polyline',{points:xs.map(x=>lx(x)+','+ly(tr(x))).join(' '),fill:'none',stroke:C.trend,'stroke-width':2,'stroke-linecap':'round'},g);
   // ME/CFS: dashed line down to the trend
-  const sf=D.res[v][CODE].groups[MECFS];
-  const hx=lx(me.d),hy=py(me),hty=ly(tr(me.d));
-  el('line',{x1:hx,x2:hx,y1:hy-9,y2:hty+3,stroke:C.coral,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
+  // ME/CFS has no national estimate for countries the ME/CFS model does not cover: then no drop line or label
+  const sf=me?D.res[v][CODE].groups[MECFS]:null;
+  const hx=me?lx(me.d):-99,hy=me?py(me):0,hty=me?ly(tr(me.d)):0;
+  if(me)el('line',{x1:hx,x2:hx,y1:hy-9,y2:hty+3,stroke:C.coral,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
   const pts=P.map(p=>({p,x:lx(p.d),y:py(p),rad:p===me?7.5:(isComp(p.r)?4:5.5)}));
   pts.slice().sort((a,b)=>(isComp(a.p.r)?0:1)-(isComp(b.p.r)?0:1)).forEach(q=>{
     const c=col(q.p.r.kind);
@@ -472,7 +474,7 @@ function scatter(){
   boxes.push(...ptBoxes);
   const hit=(a,c)=>a.x<c.x+c.w&&a.x+a.w>c.x&&a.y<c.y+c.h&&a.y+a.h>c.y;
   // annotation: the shortfall, beside the dashed line
-  const room=hy-hty>=2*fs+30;
+  const room=!!me&&hy-hty>=2*fs+30;
   if(room){const at=el('text',{'font-size':fs+7,'font-weight':700,class:'halo'},svg);at.style.fill=C.ink;
     const t1=el('tspan',{},at);t1.textContent=fmtX(sf[0]);const t2=el('tspan',{'font-size':fs+1,'font-weight':600},at);t2.textContent='shortfall';
     const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()),l1=fs+7,l2=fs+3,h=l1+l2+4;let best=null;
@@ -486,7 +488,7 @@ function scatter(){
   // labels: All ME/CFS, then the comparators furthest from the trend
   const trendBoxes=xs.map(x=>({x:lx(x)-4,y:ly(tr(x))-3,w:8,h:6}));
   const res=q=>Math.abs(Math.log10((q.p.n+0.5)/5)-Math.log10(tr(q.p.d)));
-  const order=[pts.find(q=>q.p===me)].concat(pts.filter(q=>isComp(q.p.r)).sort((a,b)=>res(b)-res(a)));
+  const order=(me?[pts.find(q=>q.p===me)]:[]).concat(pts.filter(q=>isComp(q.p.r)).sort((a,b)=>res(b)-res(a)));
   let placed=0;const cap=sq?8:(narrow?6:12);
   order.forEach(q=>{
     const isMe=q.p===me;if(!isMe&&placed>=cap)return;
@@ -523,7 +525,7 @@ function rank(){
   const host=$('bpc-rk');host.innerHTML='';
   const sq=!!host.closest('.dl-sq'),W=host.clientWidth,narrow=W<520,fs=sq?16:(narrow?14:14.5);
   const v=VIEW==='national'&&HAS_NAT?'national':'global',RS=D.res[v];
-  const list=D.countries.map(([c])=>c).filter(c=>RS[c]).map(c=>({c,g:RS[c].groups[MECFS]})).sort((a,b)=>b.g[0]-a.g[0]);
+  const list=D.countries.map(([c])=>c).filter(c=>RS[c]&&RS[c].groups[MECFS]).map(c=>({c,g:RS[c].groups[MECFS]})).sort((a,b)=>b.g[0]-a.g[0]);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':'ME/CFS shortfall by country'},host);
   const meas=el('text',{'font-size':fs,'font-weight':650},svg);
   const nameOf=c=>c==='WORLD'?'World':NAME[c];
@@ -606,7 +608,7 @@ addEventListener('resize',later);addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://viralpersistence.substack.com/">How To Solve A Disease?</a></span>
-  <span class="ver">v49 · built 2026-11-28</span>
+  <span class="ver">v50 · built 2026-11-28</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

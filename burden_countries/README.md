@@ -159,7 +159,8 @@ not also as human studies. Share of papers kept, 2021–2025:
 **The limit**: the filter only works on papers with MeSH terms. MeSH is added only to MEDLINE journals, and with a
 delay. Of all PubMed records, 68% added in 2021 are MEDLINE-indexed against 57% of those added in 2025, and the
 share with neither `animals[mh]` nor `humans[mh]` rose from 40% to 49%. Papers without MeSH are always kept, so
-the filter removes fewer animal papers in recent years and in non-MEDLINE journals. The main counts do not use it,
+the filter removes fewer animal papers in recent years and in non-MEDLINE journals. The main counts do not use it
+(user's decision, 2026-11-28),
 like the 120-disease chart.
 
 ## Check: ME/CFS against `../mecfs_countries/`
@@ -226,36 +227,44 @@ All ME/CFS against each country's own trend, 90% range, and its rank among the 1
 - A country's trend is steeper where research follows burden more closely (slope 0.34 Brazil to 0.62 China,
   Finland and Norway). R² is 0.22–0.42; a single trend per country is rough.
 
-## National burden (view 2): not yet
+## National burden (view 2): waiting for a second download
 
-The national GBD files are not in `gbd/` yet. `analyse.py` reads any IHME file in `gbd/` other than the two global
-ones, checks it against the global files (round, year, measure, ages, sexes, every needed cause for every country;
-national sums must not exceed the global value) and then fills the "National burden" switch, which stays hidden
-until then. Download from the GBD Results tool (https://vizhub.healthdata.org/gbd-results/):
+`analyse.py` reads every IHME file in `gbd/` other than the two global ones. It checks it against the global files
+(Global rows must be identical, which shows it is the same GBD release; year, measure, ages, sexes; every needed
+cause for every country; national sums must not exceed the global value). It then fills the "National burden"
+switch, which stays hidden until at least one country is complete. A country needs all 122 causes.
 
-- GBD round: GBD 2023 (as `citation.txt`). Estimate: cause of death or injury.
-- Measure: DALYs. Metric: **Number and Rate** (the rate gives each country's population, used below).
-- Causes: all level 3 and level 4 causes (simplest), or at least the 122 listed below.
-- Locations: the 25 countries: United States of America, United Kingdom (the country, not England), Germany, China
-  (includes Hong Kong and Macao), Japan, France, Italy, Canada, Australia, Spain, Netherlands, Republic of Korea,
-  India, Brazil, Sweden, Switzerland, Belgium, Norway, Denmark, Poland, Israel, Ireland, New Zealand, Finland,
-  Austria.
-- Age: All ages. Sex: Both. Year: 2023.
+`gbd/IHME-GBD_2023_DATA-21801e9a-1.csv` (downloaded 2026-11-28) passes the checks it can: GBD 2023, 2023, all ages,
+both sexes, DALYs with Number and Rate, and its 948 Global rows equal the global file exactly. It holds 24 of the 25
+countries (and 23 other places, not used) and the same 176 causes as the first global download. Still needed, in
+one more download from the GBD Results tool (https://vizhub.healthdata.org/gbd-results/), GBD 2023, DALYs, Number
+and Rate, all ages, both sexes, 2023:
 
-Causes used (GBD names): Ischemic heart disease; Stroke; Atrial fibrillation and flutter; Rheumatic heart disease; Aortic aneurysm; Lower extremity peripheral arterial disease; Endocarditis; Pulmonary Arterial Hypertension; Cardiomyopathy and myocarditis; Congenital heart anomalies; Chronic obstructive pulmonary disease; Asthma; Interstitial lung disease and pulmonary sarcoidosis; Alzheimer's disease and other dementias; Migraine; Depressive disorders; Anxiety disorders; Autism spectrum disorders; Attention-deficit/hyperactivity disorder; Eating disorders; Alcohol use disorders; Opioid use disorders; Nonalcoholic fatty liver disease including cirrhosis; Pancreatitis; Peptic ulcer disease; Gastroesophageal reflux disease; Appendicitis; Gallbladder and biliary diseases; Inguinal, femoral, and abdominal hernia; Chronic kidney disease; Urolithiasis; Benign prostatic hyperplasia; Osteoarthritis; Gout; Atopic dermatitis; Acne vulgaris; Urticaria; Alopecia areata; Glaucoma; Cataract; Age-related macular degeneration; Age-related and other hearing loss; Diabetes mellitus type 2; Polycystic ovarian syndrome; Uterine fibroids; Sickle cell disorders; Thalassemias; Down syndrome; Neural tube defects; Tracheal, bronchus, and lung cancer; Breast cancer; Colon and rectum cancer; Stomach cancer; Liver cancer; Pancreatic cancer; Prostate cancer; Cervical cancer; Esophageal cancer; Ovarian cancer; Leukemia; Brain and central nervous system cancer; Bladder cancer; Kidney cancer; Malignant skin melanoma; Multiple myeloma; Non-Hodgkin lymphoma; Thyroid cancer; Mesothelioma; Testicular cancer; Malaria; Tuberculosis; Lower respiratory infections; Diarrheal diseases; Meningitis; Measles; Pertussis; Typhoid and paratyphoid; Dengue; Chronic hepatitis B including cirrhosis; Acute hepatitis B; Chronic hepatitis C including cirrhosis; Acute hepatitis C; Syphilis; Gonococcal infection; Genital herpes; Rabies; Encephalitis; Otitis media; Varicella and herpes zoster; Schistosomiasis; Lymphatic filariasis; Onchocerciasis; Chagas disease; Leishmaniasis; African trypanosomiasis; Cysticercosis; Cystic echinococcosis; Trachoma; Hookworm disease; Ascariasis; Food-borne trematodiases; Scabies; Yellow fever; Leprosy; Neonatal preterm birth; Neonatal encephalopathy due to birth asphyxia and trauma; Neonatal sepsis and other neonatal infections; Maternal hemorrhage; Maternal hypertensive disorders; HIV/AIDS; Schizophrenia; Idiopathic epilepsy; Parkinson's disease; Bipolar disorder; Rheumatoid arthritis; Diabetes mellitus type 1; Psoriasis; Endometriosis; Motor neuron disease; Ulcerative colitis; Multiple sclerosis; Crohn's disease.
+- **Brazil**, with the causes of both global downloads (or all level 3 and 4 causes).
+- **The 37 missing causes for all 25 countries.** They are the causes of the second global download
+  (`IHME-GBD_2023_DATA-ff76c2f3-1.csv`), so selecting that cause list again works: acute hepatitis B; acute
+  hepatitis C; age-related macular degeneration; ascariasis; atopic dermatitis; benign prostatic hyperplasia;
+  cataract; chronic hepatitis B including cirrhosis; chronic hepatitis C including cirrhosis; congenital heart
+  anomalies; Crohn's disease; diabetes mellitus type 1; diabetes mellitus type 2; Down syndrome; endometriosis;
+  gastroesophageal reflux disease; genital herpes; glaucoma; gonococcal infection; hookworm disease; maternal
+  hemorrhage; maternal hypertensive disorders; migraine; neonatal encephalopathy due to birth asphyxia and trauma;
+  neonatal preterm birth; neonatal sepsis and other neonatal infections; neural tube defects; nonalcoholic fatty
+  liver disease including cirrhosis; opioid use disorders; peptic ulcer disease; polycystic ovarian syndrome;
+  sickle cell disorders; syphilis; thalassemias; ulcerative colitis; urolithiasis; uterine fibroids.
 
-ME/CFS and long COVID have no GBD estimate. Their national burden comes from the global ME/CFS model
-(`../global_burden/`, CCC, both post-COVID routes averaged), drawn as ringed dots and marked as estimates:
+Locations: United States of America, United Kingdom (the country, not England), Germany, China (includes Hong
+Kong and Macao; Taiwan is separate in GBD), Japan, France, Italy, Canada, Australia, Spain, Netherlands, Republic
+of Korea, India, Brazil, Sweden, Switzerland, Belgium, Norway, Denmark, Poland, Israel, Ireland, New Zealand,
+Finland, Austria.
 
-- For the 19 of the 25 countries the model covers, its own national figure, which uses each country's age
-  structure, infection history before Omicron and vaccination.
-- For the other 6 (China, Japan, South Korea, India, Brazil, Israel): the global figure times the country's share
-  of world population, with no age adjustment.
+All causes used (GBD names): Ischemic heart disease; Stroke; Atrial fibrillation and flutter; Rheumatic heart disease; Aortic aneurysm; Lower extremity peripheral arterial disease; Endocarditis; Pulmonary Arterial Hypertension; Cardiomyopathy and myocarditis; Congenital heart anomalies; Chronic obstructive pulmonary disease; Asthma; Interstitial lung disease and pulmonary sarcoidosis; Alzheimer's disease and other dementias; Migraine; Depressive disorders; Anxiety disorders; Autism spectrum disorders; Attention-deficit/hyperactivity disorder; Eating disorders; Alcohol use disorders; Opioid use disorders; Nonalcoholic fatty liver disease including cirrhosis; Pancreatitis; Peptic ulcer disease; Gastroesophageal reflux disease; Appendicitis; Gallbladder and biliary diseases; Inguinal, femoral, and abdominal hernia; Chronic kidney disease; Urolithiasis; Benign prostatic hyperplasia; Osteoarthritis; Gout; Atopic dermatitis; Acne vulgaris; Urticaria; Alopecia areata; Glaucoma; Cataract; Age-related macular degeneration; Age-related and other hearing loss; Diabetes mellitus type 2; Polycystic ovarian syndrome; Uterine fibroids; Sickle cell disorders; Thalassemias; Down syndrome; Neural tube defects; Tracheal, bronchus, and lung cancer; Breast cancer; Colon and rectum cancer; Stomach cancer; Liver cancer; Pancreatic cancer; Prostate cancer; Cervical cancer; Esophageal cancer; Ovarian cancer; Leukemia; Brain and central nervous system cancer; Bladder cancer; Kidney cancer; Malignant skin melanoma; Multiple myeloma; Non-Hodgkin lymphoma; Thyroid cancer; Mesothelioma; Testicular cancer; Malaria; Tuberculosis; Lower respiratory infections; Diarrheal diseases; Meningitis; Measles; Pertussis; Typhoid and paratyphoid; Dengue; Chronic hepatitis B including cirrhosis; Acute hepatitis B; Chronic hepatitis C including cirrhosis; Acute hepatitis C; Syphilis; Gonococcal infection; Genital herpes; Rabies; Encephalitis; Otitis media; Varicella and herpes zoster; Schistosomiasis; Lymphatic filariasis; Onchocerciasis; Chagas disease; Leishmaniasis; African trypanosomiasis; Cysticercosis; Cystic echinococcosis; Trachoma; Hookworm disease; Ascariasis; Food-borne trematodiases; Scabies; Yellow fever; Leprosy; Neonatal preterm birth; Neonatal encephalopathy due to birth asphyxia and trauma; Neonatal sepsis and other neonatal infections; Maternal hemorrhage; Maternal hypertensive disorders; HIV/AIDS; Schizophrenia; Idiopathic epilepsy; Parkinson's disease; Bipolar disorder; Rheumatoid arthritis; Diabetes mellitus type 1; Psoriasis; Endometriosis; Motor neuron disease; Ulcerative colitis; Multiple sclerosis; Crohn's disease.
 
-The two methods agree closely for ME/CFS: for the 19 countries the model's figure is 0.87–1.14 times the
-population share (New Zealand and Australia lowest, Poland highest). For long COVID they differ more (0.63–1.14),
-because countries that kept COVID out until Omicron get fewer cases per person. All 120 comparator diseases have
-GBD estimates, so no other disease needs this.
+ME/CFS and long COVID have no GBD estimate. In the national view, their burden is the national figure of the ME/CFS
+model (`../global_burden/`, CCC, both post-COVID routes averaged), which uses each country's age structure,
+infection history before Omicron and vaccination. It covers 19 of the 25 countries. China, Japan, South Korea,
+India, Brazil and Israel are not in the model and get no ME/CFS or long COVID point in the national view (no
+population-share estimate, at the user's request), so they are left off the national ME/CFS ranking. The points
+are drawn as rings and marked as estimates. All 120 comparator diseases have GBD estimates.
 
 ## Caveats
 

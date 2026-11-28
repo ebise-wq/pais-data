@@ -134,8 +134,8 @@
   `--fragment <scratchpad>/pais-catalog.html` and republish that file to this URL with the
   Artifact tool, passing every chart PNG in `files` under its repo path.
 
-- Papers vs burden by country (`burden_countries/`, v49, ids `bpc-`): whole counting by PubMed affiliation for 25
-  countries. The "National burden" switch stays hidden until national GBD files are in `gbd/`; then re-run
+- Papers vs burden by country (`burden_countries/`, v49–50, ids `bpc-`): whole counting by PubMed affiliation for 25
+  countries. The "National burden" switch stays hidden until a country has all 122 causes in the national GBD files in `gbd/` (the first national download lacks Brazil and 37 causes; see its README); then re-run
   `burden_countries/analyse.py` (it checks them against the global files) and rebuild.
 
 ## Credit and licence (v42)

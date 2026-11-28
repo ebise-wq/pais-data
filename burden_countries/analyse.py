@@ -69,15 +69,20 @@ def read_gbd(paths):
 
 
 def national():
-    """Check the national GBD files against the global ones; return {code: {"d","lo","hi","est"}} or None."""
+    """Check the national GBD files against the global ones. Returns {code: {"d","lo","hi","est"}} for countries
+    with every needed cause, or None. est: 1 = ME/CFS model's national figure; groups the model does not cover have
+    no point (None)."""
     files = [p for p in sorted(glob.glob(os.path.join(ROOT, "gbd", "IHME-GBD_*.csv"))) if os.path.relpath(p, ROOT) not in GLOBAL_GBD]
     if not files:
         print("National burden: no national GBD files in gbd/ yet.")
-        return None, None
+        return None
     nat, meta = read_gbd(files)
-    glob_, gmeta = read_gbd([os.path.join(ROOT, p) for p in GLOBAL_GBD])
+    glob_, _ = read_gbd([os.path.join(ROOT, p) for p in GLOBAL_GBD])
     print("National files:", [os.path.basename(f) for f in files])
     print("  years", sorted(meta["years"]), "ages", sorted(meta["ages"]), "sexes", sorted(meta["sexes"]), "measures", sorted(meta["measures"]))
+    # same GBD release: any Global rows in the national files must equal the global files
+    diff = [k for k, v in nat.items() if k[0] == "Global" and k in glob_ and "n" in v and abs(v["n"][0] - glob_[k]["n"][0]) > 1e-6 * glob_[k]["n"][0]]
+    print("  Global rows that differ from the global files:", len(diff))
     sys.path.insert(0, os.path.join(ROOT, "expanded"))
     from diseases import D as EX
     causes = {r["label"]: EX[r["label"]]["gbd"] if r["label"] in EX else
@@ -87,48 +92,35 @@ def national():
     missing_locs = [l for l in locs if l not in have_locs]
     if missing_locs:
         print("  MISSING countries:", missing_locs)
-    out, problems = {}, []
-    # population from Number / Rate (any cause), for the scaled ME/CFS estimates
-    pop = {}
-    for (l, c), v in nat.items():
-        if "n" in v and v.get("rate"):
-            pop.setdefault(l, v["n"][0] / v["rate"] * 1e5)
-    wpop = next(v["n"][0] / v["rate"] * 1e5 for (l, c), v in glob_.items() if l == "Global" and v.get("rate"))
-    model = json.load(open(MODEL))
-    mn = model["criteria"]["CCC"]["nat"]
+    need = sorted({c for v in causes.values() for c in v})
+    missing_causes = sorted({c for c in need for l in locs if l in have_locs and "n" not in nat.get((l, c), {})})
+    if missing_causes:
+        print(f"  MISSING causes ({len(missing_causes)} of {len(need)}):", "; ".join(missing_causes))
+    mn = json.load(open(MODEL))["criteria"]["CCC"]["nat"]
+    out = {}
     for loc, code in locs.items():
-        if loc not in have_locs:
-            continue
+        if loc not in have_locs or any("n" not in nat.get((loc, c), {}) for c in need):
+            continue   # a country's national view needs every cause
         d, lo, hi, est = [], [], [], []
         for r in ROWS:
             if r["kind"] in "cg":
-                v = [nat.get((loc, c), {}).get("n") for c in causes[r["label"]]]
-                if any(x is None for x in v):
-                    problems.append((loc, r["label"])); d.append(None); lo.append(None); hi.append(None); est.append(0); continue
+                v = [nat[(loc, c)]["n"] for c in causes[r["label"]]]
                 d.append(sum(x[0] for x in v)); lo.append(sum(x[1] for x in v)); hi.append(sum(x[2] for x in v)); est.append(0)
-            else:
-                name = C[code][0]
+            elif C[code][0] in mn:   # the ME/CFS model's own national figure: the country's ages, infection history, vaccination
                 key, route = MODEL_KEY[r["label"]]
-                if name in mn:   # the model's own national figure: country's ages, infection history, vaccination
-                    q = mn[name]["2026"][key]
-                    q = q[route] if route else q
-                    med, p5, p95 = q[1], q[0], q[2]
-                    est.append(1)
-                else:            # global estimate x population share (no age adjustment)
-                    s = pop[loc] / wpop
-                    med, p5, p95 = r["d"] * s, r["lo"] * s, r["hi"] * s
-                    est.append(2)
-                d.append(med); lo.append(p5); hi.append(p95)
+                q = mn[C[code][0]]["2026"][key]
+                q = q[route] if route else q
+                d.append(q[1]); lo.append(q[0]); hi.append(q[2]); est.append(1)
+            else:                    # not in the model: no national ME/CFS or long COVID estimate (user's choice)
+                d.append(None); lo.append(None); hi.append(None); est.append(0)
         out[code] = {"d": d, "lo": lo, "hi": hi, "est": est}
-    if problems:
-        print("  causes missing in national files:", len(problems), problems[:10])
-    # national sums should not exceed global
-    for r in ROWS:
-        if r["kind"] in "cg":
-            s = sum(out[c]["d"][LABELS.index(r["label"])] or 0 for c in out)
-            if s > r["d"] * 1.001:
-                print("  sum of countries exceeds global for", r["label"], s, r["d"])
-    return out, pop
+    print(f"  national view for {len(out)} of {len(locs)} countries")
+    for r in ROWS:   # national sums should not exceed global
+        if r["kind"] in "cg" and out:
+            t = sum(out[c]["d"][LABELS.index(r["label"])] for c in out)
+            if t > r["d"] * 1.001:
+                print("  sum of countries exceeds global for", r["label"], t, r["d"])
+    return out or None
 
 
 def base_cause(label):
@@ -150,7 +142,7 @@ def fit(x, y):
 
 def analyse(n, d, lo, hi, rng):
     """n: 5-year counts, d/lo/hi: burden per row. Returns fit, shortfall per row, and ranges + rank for the groups."""
-    n = np.array(n, float); d = np.array(d, float)
+    n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
     ok = COMP & np.isfinite(d) & (d > 0)
     x, y = np.log10(d), np.log10((n + 0.5) / 5)
     a, b, r2 = fit(x[ok], y[ok])
@@ -164,7 +156,7 @@ def analyse(n, d, lo, hi, rng):
     aa = my[:, 0] - bb * mx[:, 0]
     groups = {}
     for i, r in enumerate(ROWS):
-        if r["kind"] in "cg":
+        if r["kind"] in "cg" or not np.isfinite(d[i]):
             continue
         sig = (math.log(hi[i]) - math.log(lo[i])) / (2 * Z90)
         dd = d[i] * np.exp(rng.normal(0, sig, DRAWS))
@@ -179,7 +171,7 @@ def analyse(n, d, lo, hi, rng):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(SEED)
-    NAT, POP = national()
+    NAT = national()
     gd, glo, ghi = [r["d"] for r in ROWS], [r["lo"] for r in ROWS], [r["hi"] for r in ROWS]
     res = {"global": {}, "national": {}}
     for c in CODES:

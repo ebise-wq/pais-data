@@ -1952,7 +1952,8 @@ function texts(){
   const v=view(),nm=NAME[CODE],w=CODE==='WORLD';
   $('bpc-t1').textContent=w?'Papers vs burden, all countries':`Papers vs burden, ${nm}`;
   $('bpc-s1').textContent=(w?'All papers, 2021–2025, per year. ':`Papers with an author in ${nm}, 2021–2025, per year. `)+
-    (v==='national'?`Burden in ${nm} (DALYs). `:'Global burden (DALYs). ')+'Log scales.';
+    (v==='national'?`Burden in ${nm} (DALYs). `:'Global burden (DALYs). ')+'Log scales.'+
+    (v==='national'&&D.nat[CODE].d[ME]==null?' No national ME/CFS estimate for this country.':'');
   $('bpc-s2').textContent=`All ME/CFS. Trend ÷ actual papers, 90% range. ${view()==='national'||VIEW==='national'&&HAS_NAT?'National':'Global'} burden.`;
 }
 // ---------- tooltip
@@ -2004,9 +2005,10 @@ function scatter(){
   el('polygon',{points:up.concat(dn).join(' '),fill:C.trend,opacity:.16},g);
   el('polyline',{points:xs.map(x=>lx(x)+','+ly(tr(x))).join(' '),fill:'none',stroke:C.trend,'stroke-width':2,'stroke-linecap':'round'},g);
   // ME/CFS: dashed line down to the trend
-  const sf=D.res[v][CODE].groups[MECFS];
-  const hx=lx(me.d),hy=py(me),hty=ly(tr(me.d));
-  el('line',{x1:hx,x2:hx,y1:hy-9,y2:hty+3,stroke:C.coral,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
+  // ME/CFS has no national estimate for countries the ME/CFS model does not cover: then no drop line or label
+  const sf=me?D.res[v][CODE].groups[MECFS]:null;
+  const hx=me?lx(me.d):-99,hy=me?py(me):0,hty=me?ly(tr(me.d)):0;
+  if(me)el('line',{x1:hx,x2:hx,y1:hy-9,y2:hty+3,stroke:C.coral,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
   const pts=P.map(p=>({p,x:lx(p.d),y:py(p),rad:p===me?7.5:(isComp(p.r)?4:5.5)}));
   pts.slice().sort((a,b)=>(isComp(a.p.r)?0:1)-(isComp(b.p.r)?0:1)).forEach(q=>{
     const c=col(q.p.r.kind);
@@ -2016,7 +2018,7 @@ function scatter(){
   boxes.push(...ptBoxes);
   const hit=(a,c)=>a.x<c.x+c.w&&a.x+a.w>c.x&&a.y<c.y+c.h&&a.y+a.h>c.y;
   // annotation: the shortfall, beside the dashed line
-  const room=hy-hty>=2*fs+30;
+  const room=!!me&&hy-hty>=2*fs+30;
   if(room){const at=el('text',{'font-size':fs+7,'font-weight':700,class:'halo'},svg);at.style.fill=C.ink;
     const t1=el('tspan',{},at);t1.textContent=fmtX(sf[0]);const t2=el('tspan',{'font-size':fs+1,'font-weight':600},at);t2.textContent='shortfall';
     const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()),l1=fs+7,l2=fs+3,h=l1+l2+4;let best=null;
@@ -2030,7 +2032,7 @@ function scatter(){
   // labels: All ME/CFS, then the comparators furthest from the trend
   const trendBoxes=xs.map(x=>({x:lx(x)-4,y:ly(tr(x))-3,w:8,h:6}));
   const res=q=>Math.abs(Math.log10((q.p.n+0.5)/5)-Math.log10(tr(q.p.d)));
-  const order=[pts.find(q=>q.p===me)].concat(pts.filter(q=>isComp(q.p.r)).sort((a,b)=>res(b)-res(a)));
+  const order=(me?[pts.find(q=>q.p===me)]:[]).concat(pts.filter(q=>isComp(q.p.r)).sort((a,b)=>res(b)-res(a)));
   let placed=0;const cap=sq?8:(narrow?6:12);
   order.forEach(q=>{
     const isMe=q.p===me;if(!isMe&&placed>=cap)return;
@@ -2067,7 +2069,7 @@ function rank(){
   const host=$('bpc-rk');host.innerHTML='';
   const sq=!!host.closest('.dl-sq'),W=host.clientWidth,narrow=W<520,fs=sq?16:(narrow?14:14.5);
   const v=VIEW==='national'&&HAS_NAT?'national':'global',RS=D.res[v];
-  const list=D.countries.map(([c])=>c).filter(c=>RS[c]).map(c=>({c,g:RS[c].groups[MECFS]})).sort((a,b)=>b.g[0]-a.g[0]);
+  const list=D.countries.map(([c])=>c).filter(c=>RS[c]&&RS[c].groups[MECFS]).map(c=>({c,g:RS[c].groups[MECFS]})).sort((a,b)=>b.g[0]-a.g[0]);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':'ME/CFS shortfall by country'},host);
   const meas=el('text',{'font-size':fs,'font-weight':650},svg);
   const nameOf=c=>c==='WORLD'?'World':NAME[c];
@@ -2362,9 +2364,9 @@ render();
     <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
-  <span class="stats">23 charts · 33 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
+  <span class="stats">23 charts · 34 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://viralpersistence.substack.com/">How To Solve A Disease?</a></span>
-  <span class="ver">v49 · built 2026-11-28</span>
+  <span class="ver">v50 · built 2026-11-28</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
