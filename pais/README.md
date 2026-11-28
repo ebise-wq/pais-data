@@ -4,7 +4,7 @@ Question: what share of people with a post-acute infection syndrome (PAIS) have 
 of the PAIS disease burden does ME account for?
 
 This is an illustrative model, not a measurement. It was first made as a stand-alone page and then
-moved into the catalog. Page: https://ebise-wq.github.io/pais-data/pais-burden.html
+moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.html
 
 ## Files
 
