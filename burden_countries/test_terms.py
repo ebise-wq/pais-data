@@ -5,14 +5,16 @@
 2. Ask PubMed which sampled papers each filter matches (the real [ad] search, not a copy of it).
 3. Compare with OpenAlex, which links each author to institutions with a country code (ROR registry):
    a separate source that does not read the address text the way PubMed does.
-4. For papers where the two disagree, write the affiliation strings to cache/disagreements.txt for reading.
+4. Where the filter matches a paper that OpenAlex does not place in the country, check whether a PubMed address
+   ends with the country (precision_target_checked): OpenAlex misses many real addresses.
+5. Write the affiliation strings of the remaining disagreements to cache/disagreements.txt for reading.
 
 Run from the repo root: python3 -I burden_countries/test_terms.py
 Writes burden_countries/term_test_<date>.csv (one row per country). Caches in burden_countries/cache/.
 """
-import collections, csv, datetime, json, os, random, re, sys, time, urllib.parse, urllib.request
+import csv, datetime, html, json, os, random, re, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from countries import C, diseases, HERE
+from countries import C, STATES, diseases, HERE
 
 CACHE = os.path.join(HERE, "cache")
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
@@ -168,6 +170,22 @@ def pubmed_matches(pmids):
     return out
 
 
+# For papers the filter matches but OpenAlex does not place in the country: a PubMed address that ends with the
+# country (addresses end with the country, so "Denmark Hill, London" or "Beth Israel ..., Boston" do not count).
+END = {"US": "USA|United States(?: of America)?|U\\.S\\.A|" + "|".join(STATES), "GB": "UK|U\\.K|United Kingdom|England|Scotland|Wales|Northern Ireland|GBR",
+       "DE": "Germany|Deutschland", "CN": "China|Hong Kong|Macau|Macao", "JP": "Japan|JPN", "FR": "France", "IT": "Italy|Italia",
+       "CA": "Canada", "AU": "Australia", "ES": "Spain|España|Espana", "NL": "Netherlands", "KR": "Korea", "IN": "India|IND",
+       "BR": "Brazil|Brasil", "SE": "Sweden", "CH": "Switzerland|Suisse|Schweiz", "BE": "Belgium|Belgique", "NO": "Norway",
+       "DK": "Denmark", "PL": "Poland|Polska", "IL": "Israel", "IE": "Ireland", "NZ": "New Zealand", "FI": "Finland",
+       "AT": "Austria|Österreich"}
+
+
+def address_ends(aff, code):
+    s = re.sub(r"(Electronic address:)?\s*\S+@\S+", "", html.unescape(aff))
+    pat = re.compile(r"(?:^|[\s,(])(?:" + END[code] + r")\)?\W*\d*$", 0 if code in ("GB", "IN", "JP") else re.I)
+    return any(pat.search(part.strip(" .,")) for part in re.split(r";\s*", s))
+
+
 def oa_countries(rec):
     """Countries of a paper in OpenAlex: institution countries of all authors (GB as GB, HK/MO folded into CN)."""
     s = set()
@@ -197,18 +215,20 @@ if __name__ == "__main__":
         tg = truth & Gs
         rec = len(tg & M[code]) / len(tg) if tg else float("nan")
         # precision: targeted sample (papers the filter matched)
-        tt = [p for p in T[code] if p in ok]
+        tt = [p for p in T[code] if p in ok and p in M[code]]   # samples drawn before a filter change: only what it still matches
         prec = sum(p in truth for p in tt) / len(tt) if tt else float("nan")
+        checked = [p for p in tt if p in truth or any(address_ends(x, code) for a in A.get(p, []) for x in a)]
+        prec_c = len(checked) / len(tt) if tt else float("nan")
         # general sample precision too
         mg = M[code] & Gs
         prec_g = len(mg & truth) / len(mg) if mg else float("nan")
         rows.append({"code": code, "country": name, "general_openalex_n": len(tg), "recall": round(rec, 3),
                      "general_filter_n": len(mg), "precision_general": round(prec_g, 3),
-                     "target_n": len(tt), "precision_target": round(prec, 3),
+                     "target_n": len(tt), "precision_target": round(prec, 3), "precision_target_checked": round(prec_c, 3),
                      "filter_vs_openalex_ratio": round(len(mg) / len(tg), 3) if tg else ""})
         for p in sorted((tg - M[code]))[:15]:
             dis.append((code, "missed", p))
-        for p in [p for p in tt if p not in truth][:15]:
+        for p in [p for p in tt if p not in checked][:15]:
             dis.append((code, "extra", p))
     today = datetime.date.today().isoformat()
     with open(os.path.join(HERE, f"term_test_{today}.csv"), "w", newline="") as f:

@@ -50,7 +50,12 @@ C = {
  # only if it also has a mainland, Hong Kong or Macao word.
  "CN": ("China", "China",
         "((" + ad("China", "Hong Kong", "Macau", "Macao") + " NOT Taiwan[ad]) OR (Taiwan[ad] AND " + ad(*MAINLAND) + "))"),
- "JP": ("Japan", "Japan", ad("Japan", "JPN")),
+ # "China-Japan Friendship Hospital" (Beijing, a national centre for lung disease) and similar are in China
+ "JP": ("Japan", "Japan",
+        '((' + ad("Japan", "JPN") + " NOT " + ad("China-Japan", "Sino-Japanese") + ") OR (" + ad("Japan", "JPN") + " AND "
+        + ad("China-Japan", "Sino-Japanese") + " AND " + ad("Tokyo", "Osaka", "Kyoto", "Nagoya", "Fukuoka", "Sapporo", "Kobe",
+        "Yokohama", "Sendai", "Chiba", "Hiroshima", "Okayama", "Kanagawa", "Saitama", "Niigata", "Kumamoto", "Nagasaki",
+        "Kagoshima", "Tsukuba", "Hokkaido", "Kyushu", "Shizuoka", "Kanazawa", "Gunma", "Tochigi", "Ibaraki") + "))"),
  "FR": ("France", "France", ad("France")),
  "IT": ("Italy", "Italy", ad("Italy", "Italia")),
  "CA": ("Canada", "Canada", ad("Canada")),
