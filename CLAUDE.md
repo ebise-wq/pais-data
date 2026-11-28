@@ -103,6 +103,8 @@
   shows that small fragment instead, given only the picked parts of the data (slash paths into the JSON).
   The Global ME/CFS burden model (`global_burden/`, data about 380 KB, ids `gme-`, styles under `.gme`)
   uses this: `global_burden/overview.html` shows its two distribution charts (CCC, now).
+  Its Monte Carlo code is in the repo (`global_burden/me_model.py`, inputs from `build_inputs.py`). Countries added
+  later (Japan, South Korea, Israel) draw from their own random generator, so the published numbers don't move.
 - A section can carry `"subsections"` (same fields as a section, minus interactive). They show at the end
   of its topic page; `docs/<subsection id>.html` redirects there.
   The WHO ICTRP analysis is a subsection of the 120-disease section this way.

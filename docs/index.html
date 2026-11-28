@@ -1525,7 +1525,7 @@ setTab(location.hash==="#pme-symptoms"?2:1);
     </header>
 <!-- Overview snapshot of the Global ME/CFS burden model: the two distribution cards (people and DALYs,
      CCC, both post-COVID routes, now, medians). tools/build_catalog.py puts a small extract of
-     global_burden/model_output_2026-11-26.json in place of the data placeholder (the paths are in
+     global_burden/model_output_2026-11-28.json in place of the data placeholder (the paths are in
      catalog.json under "overview": "pick"), so the overview does not load the whole 380 KB model.
      The bars are drawn the same way as drawHist() in burden_interactive.html (no reference diseases).
      Ids and classes start with gmo-. -->
@@ -1558,7 +1558,7 @@ setTab(location.hash==="#pme-symptoms"?2:1);
 </div>
 <script>
 (function () {
-  const D = {"cases":[26984016.033445153,45052611.66319111,76881092.74831413,47623022.86395986],"daly":[9905600.607442169,17498943.265355013,31749527.27465508,18745894.8387555],"h_cases":{"edges":[0.0,2.7016,5.4032,8.1048,10.8064,13.508,16.2096,18.9112,21.6128,24.3144,27.016,29.7176,32.4192,35.1208,37.8224,40.524,43.2256,45.9272,48.6288,51.3304,54.032,56.7336,59.4351,62.1367,64.8383,67.5399,70.2415,72.9431,75.6447,78.3463,81.0479,83.7495,86.4511,89.1527,91.8543],"f":[0.0,0.0,0.0,0.0,4e-05,0.00043,0.00197,0.00638,0.01476,0.02677,0.04126,0.05501,0.06724,0.07538,0.07992,0.07913,0.07571,0.07101,0.0632,0.05657,0.04928,0.04153,0.03564,0.02959,0.02437,0.01988,0.0165,0.0133,0.01076,0.00871,0.00707,0.00569,0.00435,0.00357]},"h_daly":{"edges":[0.0,1.1374,2.2748,3.4123,4.5497,5.6871,6.8245,7.9619,9.0994,10.2368,11.3742,12.5116,13.649,14.7865,15.9239,17.0613,18.1987,19.3361,20.4736,21.611,22.7484,23.8858,25.0232,26.1607,27.2981,28.4355,29.5729,30.7103,31.8477,32.9852,34.1226,35.26,36.3974,37.5348,38.6723],"f":[0.0,0.0,0.0,3e-05,0.00046,0.00254,0.00817,0.01809,0.03156,0.04614,0.06032,0.07026,0.07679,0.07904,0.0776,0.0727,0.06687,0.05975,0.05236,0.0461,0.03932,0.03317,0.02747,0.02294,0.01963,0.01585,0.01295,0.01086,0.00875,0.00733,0.00597,0.00462,0.004,0.00339]}};
+  const D = {"cases":[26984016.033445153,45052611.66319111,76881092.74831413,47623022.86395986],"daly":[9905600.607442169,17498943.265355013,31749527.274655078,18745894.8387555],"h_cases":{"edges":[0.0,2.7016,5.4032,8.1048,10.8064,13.508,16.2096,18.9112,21.6128,24.3144,27.016,29.7176,32.4192,35.1208,37.8224,40.524,43.2256,45.9272,48.6288,51.3304,54.032,56.7336,59.4351,62.1367,64.8383,67.5399,70.2415,72.9431,75.6447,78.3463,81.0479,83.7495,86.4511,89.1527,91.8543],"f":[0.0,0.0,0.0,0.0,4e-05,0.00043,0.00197,0.00638,0.01476,0.02677,0.04126,0.05501,0.06724,0.07538,0.07992,0.07913,0.07571,0.07101,0.0632,0.05657,0.04928,0.04153,0.03564,0.02959,0.02437,0.01988,0.0165,0.0133,0.01076,0.00871,0.00707,0.00569,0.00435,0.00357]},"h_daly":{"edges":[0.0,1.1374,2.2748,3.4123,4.5497,5.6871,6.8245,7.9619,9.0994,10.2368,11.3742,12.5116,13.649,14.7865,15.9239,17.0613,18.1987,19.3361,20.4736,21.611,22.7484,23.8858,25.0232,26.1607,27.2981,28.4355,29.5729,30.7103,31.8477,32.9852,34.1226,35.26,36.3974,37.5348,38.6723],"f":[0.0,0.0,0.0,3e-05,0.00046,0.00254,0.00817,0.01809,0.03156,0.04614,0.06032,0.07026,0.07679,0.07904,0.0776,0.0727,0.06687,0.05975,0.05236,0.0461,0.03932,0.03317,0.02747,0.02294,0.01963,0.01585,0.01295,0.01086,0.00875,0.00733,0.00597,0.00462,0.004,0.00339]}};
   const $ = id => document.getElementById("gmo-" + id);
   const fmt1 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 2 : 1);
   const M = v => fmt1(v / 1e6) + "M";
@@ -2090,9 +2090,9 @@ render();
     <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
-  <span class="stats">21 charts · 30 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
+  <span class="stats">21 charts · 31 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://viralpersistence.substack.com/">How To Solve A Disease?</a></span>
-  <span class="ver">v48 · built 2026-11-28</span>
+  <span class="ver">v49 · built 2026-11-28</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

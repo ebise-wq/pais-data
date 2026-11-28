@@ -155,7 +155,8 @@ Page: https://ebise-wq.github.io/pais-data/global-burden.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`global_burden/model_output_2026-11-26.json`](global_burden/model_output_2026-11-26.json) | Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country, with every step's inputs. Computed in a separate session; that code is not in the repo. | 6 |
+| [`global_burden/model_output_2026-11-28.json`](global_burden/model_output_2026-11-28.json) | Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step's inputs. | 6 |
+| [`global_burden/model_inputs_2026-11-28.json`](global_burden/model_inputs_2026-11-28.json) | Model inputs: age bands (UN WPP 2024) for the world and each country, confirmed cases to mid-December 2021 and vaccination in mid-January 2022 (Our World in Data), and IHME's share infected. | 2 |
 
 Notes: [`global_burden/README.md`](global_burden/README.md)
 

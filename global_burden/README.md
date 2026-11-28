@@ -2,10 +2,10 @@
 
 Question: how many people worldwide have ME/CFS, and how much disease burden (DALYs) does it cause?
 Nobody has counted this, so it is a model. It also estimates all long COVID, a 2040 projection and
-figures for 21 rich countries.
+figures for 24 rich countries.
 
 The model was built as a stand-alone page in a separate session (v11.2) and then moved into the
-catalog. The Monte Carlo code that made the numbers is not in the repo; only its output is.
+catalog. Its code was added to the repo on 2026-11-28, together with Japan, South Korea and Israel.
 Page: https://ebise-wq.github.io/pais-data/global-burden.html
 
 The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) comes from this model
@@ -19,8 +19,16 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
   are in this file.
 - `overview.html`: the snapshot on the catalog overview: the two distribution charts (people and
   DALYs, CCC, both routes, now). The build gives it only those four parts of the model output.
-- `model_output_2026-11-26.json`: the model output the page reads: ranges for people and DALYs by
+- `model_output_2026-11-28.json`: the model output the page reads: ranges for people and DALYs by
   criteria, post-COVID route, age group, year and country, and the inputs of each step.
+- `me_model.py`: the Monte Carlo model. Reads the inputs file and writes the output file. Run it from
+  the repo root with `python3 -I global_burden/me_model.py` (about 1 minute; needs numpy and scipy).
+- `build_inputs.py` (with `rda_reader.py`, a small reader for R `.rda` files): makes
+  `model_inputs_2026-11-28.json` from UN WPP 2024 age bands and Our World in Data cases and
+  vaccination. Its docstring gives the git commands that fetch the source data.
+- `model_inputs_2026-11-28.json`: world and UK age bands, and per country: age bands for 2026 and
+  2040, confirmed cases in mid-November and mid-December 2021, share fully vaccinated in mid-January
+  2022 and IHME's share infected by 14 November 2021 (Barber 2022) where the model uses it.
 
 ## Method
 
@@ -62,6 +70,36 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
 - 2040 (CCC): 48.7M people (26.8–92.7M), 18.9M DALYs (9.9–37.9M), with a 25% chance of another
   pandemic built in.
 - Compared with multiple sclerosis (1.9M people, 1.1M DALYs): 24× as many people and 16× the DALYs.
+
+## National figures
+
+The same rates as for rich countries in general, with each country's ages, its share of first
+infections before Omicron and its vaccination when Omicron came. Classic ME/CFS is assumed equally
+common in all of them.
+
+Added on 2026-11-28 (CCC, both routes, now, medians with 90% ranges). The UK, for comparison, has
+390,000 (240,000–646,000), 0.56%.
+
+| Country | People with ME/CFS | Share of people | All long COVID | Infections before Omicron | Long COVID risk vs UK |
+|---|---|---|---|---|---|
+| Japan | 580,000 (348,000–992,000) | 0.48% | 837,000 | 5.5% | 0.67× |
+| South Korea | 255,000 (152,000–440,000) | 0.49% | 350,000 | 2.6% | 0.63× |
+| Israel | 49,000 (30,000–81,000) | 0.50% | 83,000 | 27% | 0.93× |
+
+- Japan and South Korea kept COVID out until Omicron and were well vaccinated by then, so they look
+  like Australia and New Zealand. Israel had large waves before Omicron. Its young population keeps
+  the share of people with ME/CFS below the UK's.
+- For these three, infections per confirmed case come from IHME (Japan 5.0% infected by
+  14 November 2021, South Korea 1.8%, Israel 24.3%). IHME also gives a figure for the 10 earlier
+  countries that use the 1.9–3.0 multiplier (UK, Ireland, Netherlands, Switzerland, Italy, Spain,
+  Portugal, Greece, Sweden, Norway). They were left as they were so the published numbers stay the
+  same.
+- The new countries' random draws come from a separate generator (seed 20260822), so every other
+  number is the same as in v11.2. Rerunning the code gives the same output, except in the last
+  digits and in two counts of rare draws that the page doesn't show.
+- Local data do not contradict the equal classic ME/CFS assumption: a meta-analysis of population
+  studies gave 0.77% in Korea and 0.76% in Japan with the Fukuda definition (Lim 2021), mostly
+  from questionnaires. Korean insurance claims show only 0.058% with a doctor's diagnosis.
 
 ## Caveats
 

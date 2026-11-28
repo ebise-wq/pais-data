@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://viralpersistence.substack.com/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 48,
+  "page_version": 49,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://ebise-wq.github.io/pais-data/",
@@ -331,14 +331,19 @@
       "charts": [],
       "data": [
         {
-          "file": "global_burden/model_output_2026-11-26.json",
-          "about": "Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country, with every step's inputs. Computed in a separate session; that code is not in the repo.",
-          "script": null
+          "file": "global_burden/model_output_2026-11-28.json",
+          "about": "Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step's inputs.",
+          "script": "global_burden/me_model.py"
+        },
+        {
+          "file": "global_burden/model_inputs_2026-11-28.json",
+          "about": "Model inputs: age bands (UN WPP 2024) for the world and each country, confirmed cases to mid-December 2021 and vaccination in mid-January 2022 (Our World in Data), and IHME's share infected.",
+          "script": "global_burden/build_inputs.py"
         }
       ],
       "interactive": {
         "html": "global_burden/burden_interactive.html",
-        "data": "global_burden/model_output_2026-11-26.json",
+        "data": "global_burden/model_output_2026-11-28.json",
         "charts": 4,
         "overview": {
           "html": "global_burden/overview.html",
