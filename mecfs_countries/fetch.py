@@ -3,8 +3,8 @@ last author affiliations.
 
 Three steps, each cached in mecfs_countries/cache/ (git-ignored), so a rerun only fetches what is missing:
   1. PubMed esearch, one call per year of [edat] (date added to PubMed), 1996-2026 -> PMIDs by year.
-  2. PubMed efetch XML in batches of 200 -> title, journal, publication types, author names and the
-     affiliation strings of the first and last author.
+  2. PubMed efetch XML in batches of 200 -> title, abstract, language, journal, publication types,
+     author names and the affiliation strings of the first and last author.
   3. OpenAlex /works filtered by PMID, 50 per call -> the first and last authorship with institution
      country codes (ROR-based).
 
@@ -92,6 +92,8 @@ def pubmed_records(pmids):
                 "n_authors": len(authors),
                 "first": author(authors[0]) if authors else None,
                 "last": author(authors[-1]) if len(authors) > 1 else None,
+                "abstract": " ".join(text(t) for t in a.findall("Abstract/AbstractText")),
+                "lang": [text(l) for l in a.findall("Language")],
                 "doi": next((text(x) for x in art.findall("PubmedData/ArticleIdList/ArticleId") if x.get("IdType") == "doi"), ""),
             }
         print(f"  PubMed {min(i + 200, len(todo))}/{len(todo)}")

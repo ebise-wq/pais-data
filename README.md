@@ -161,13 +161,13 @@ Notes: [`global_burden/README.md`](global_burden/README.md)
 
 ### ME/CFS papers by country, 1996–2025
 
-Each ME/CFS paper is labelled by the country of its first and last author, or International when those two are in different countries. The US and the UK wrote 52% of papers in 1996–2005 and 36% in 2016–2025. The UK's share fell most, to 12% in 2021–2025. China went from almost none to 8% in 2021–2025, and Germany, Spain and Australia grew. International papers rose from 3% to 7%, partly because older records often lack the last author's affiliation.
+Each ME/CFS paper is labelled by the country of its first and last author, or International when those two are in different countries. Traditional Chinese medicine papers (154) and rat or mouse studies (54) are left out: most diagnose by fatigue alone or study animals; 153 of them are from China. The US and the UK wrote 53% of the remaining papers in 1996–2005 and 38% in 2016–2025. The UK fell most; Germany, Spain and Australia grew. International papers rose from 3% to 7%, partly because older records often lack the last author's affiliation.
 
 Page: https://ebise-wq.github.io/pais-data/mecfs-countries.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`mecfs_countries/papers_countries_2026-11-28.csv`](mecfs_countries/papers_countries_2026-11-28.csv) | One row per ME/CFS paper (4,885, 1996–2026): PMID, year added to PubMed, label (country, INT or UNK), first and last author country with the source of each (PubMed text or OpenAlex), number of authors and paper type. | 4,885 |
+| [`mecfs_countries/papers_countries_2026-11-28.csv`](mecfs_countries/papers_countries_2026-11-28.csv) | One row per ME/CFS paper (4,885, 1996–2026): PMID, year added to PubMed, label (country, INT or UNK), first and last author country with the source of each (PubMed text or OpenAlex), number of authors, paper type, and left_out (tcm or animal: not on the chart). | 4,885 |
 
 Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 

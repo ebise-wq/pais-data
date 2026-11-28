@@ -10,9 +10,18 @@ Hong Kong and Macao count as China (PubMed writes "Hong Kong, China"). Taiwan is
 Paper label: both authors in one country -> that country; two countries -> INT (international);
 one author, or only one of the two with a known country -> that country; neither -> UNK.
 
+Left out of the chart (column left_out, the rows stay in the table), for every country alike:
+  tcm     traditional Chinese, Japanese (Kampo) or Korean medicine, acupuncture, moxibustion, qigong, tai chi
+          and similar, named in the title;
+  animal  rat or mouse studies ("CFS models" made by forced swimming, sleep loss and so on): an animal word
+          in the title; or, in a non-review, an animal word in an abstract with no humans in it, three animal words
+          with "model" or "induced", or "model rats" / "CFS model mice".
+          Papers about the mouse retrovirus XMRV are not animal studies.
+Many of these papers diagnose by fatigue alone or study animals, so they say little about ME/CFS.
+
 Run from the repo root: python3 -I mecfs_countries/assign.py
 """
-import csv, datetime, json, os, sys
+import csv, datetime, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -40,6 +49,32 @@ def from_openalex(a):
         if cc:
             return norm(cc)
     return norm(a["countries"][0]) if a["countries"] else None
+
+
+TCM = re.compile(r"traditional Chinese|Chinese (herbal )?medicin|Chinese herb|\bTCM\b|acupunct|moxibust|acupoint|acupressure|"
+                 r"decoction|\brecipe\b|qigong|qi ?gong|\bqi\b|tai ?chi|baduanjin|tuina|cupping|catgut|gua sha|bian-stone|"
+                 r"syndrome differentiation|yang deficiency|qi deficiency|qi-blood|liver-spleen|five elements|nine turn|"
+                 r"Siguan|meridian|point pressure|turtle massage|Kampo|Korean medicine|Japanese herbal|herbal (medicine|therapy)", re.I)
+# herbal formula names: Hochu-ekki-to, Sipjeondaebo-tang, Kuibitang, Xiaoyao San (case-sensitive)
+FORMULA = re.compile(r"\b[A-Za-z]+-(?:[a-z]+-)*(?:tang|to)\b(?!-)|\b[A-Z][a-z]+tang\b|\b[A-Z][a-z]+ (?:San|Tang|Wan)\b")
+ANIMAL = re.compile(r"\b(rats?|mice|mouse|murine|rodents?|animal model|Wistar|Sprague)\b", re.I)
+HUMAN = re.compile(r"\b(patients?|participants?|subjects|cases|women|men|adults|children|individuals)\b", re.I)
+MODEL = re.compile(r"\bmodel (rats|mice)\b|\b(CFS|chronic fatigue syndrome)[- ]model (rats|mice|group)\b", re.I)
+VIRUS = re.compile(r"virus|retrovir|XMRV|MLV", re.I)
+
+
+def left_out(title, abstract, typ):
+    if TCM.search(title) or FORMULA.search(title):
+        return "tcm"
+    if ANIMAL.search(title) and not VIRUS.search(title):
+        return "animal"
+    if typ == "review" or VIRUS.search(title + abstract):
+        return ""
+    n = len(ANIMAL.findall(abstract))
+    if (n >= 1 and not HUMAN.search(abstract)) or (n >= 3 and re.search(r"model|induced", abstract, re.I)) \
+            or MODEL.search(abstract):
+        return "animal"
+    return ""
 
 
 def ptype(types):
@@ -79,9 +114,10 @@ def main():
                 out[pos + "_source"] = src
             f, l = out["first"], out["last"]
             out["label"] = ("INT" if f and l and f != l else f or l or "UNK")
+            out["left_out"] = left_out(r.get("title", ""), r.get("abstract", ""), out["type"])
             rows.append(out)
     path = os.path.join(HERE, f"papers_countries_{pulled}.csv")
-    cols = ["pmid", "year", "label", "first", "last", "first_source", "last_source", "n_authors", "type"]
+    cols = ["pmid", "year", "label", "first", "last", "first_source", "last_source", "n_authors", "type", "left_out"]
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, cols)
         w.writeheader()
