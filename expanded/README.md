@@ -37,7 +37,8 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
   (https://data.howtosolveadisease.org/burden-120.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
   the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden), trend lines shown one at a time, a country picker on the papers chart (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
   from `../burden_countries/`), the ME/CFS shortfall per country, shortfall rankings with 90% ranges, the
-  comparator-set table, and download buttons. The per-disease counts, burden, groups and "mainly low-income regions"
+  comparator-set table, and download buttons (the papers and trials shortfall rankings are one list with a
+  Papers / Trials switch). The per-disease counts, burden, groups and "mainly low-income regions"
   flag in the JSON were assembled in an earlier claude.ai session; since 2026-11-28 the shortfalls, ranges, ranks,
   fits and comparator-set table are computed by `shortfalls.py` (see "Two trends" below).
 - `shortfalls.py`: rewrites those derived fields of the JSON. `--check` also runs the old method (one trend over
