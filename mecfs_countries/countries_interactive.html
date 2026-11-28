@@ -1,0 +1,224 @@
+<!-- Interactive "ME/CFS papers by country" stacked area chart for the catalog pages.
+     tools/build_catalog.py inserts this, replacing __DATA__ with columns of
+     mecfs_countries/papers_countries_*.csv: {"year": [...], "label": [...], "first": [...], "last": [...]}.
+     One entry per paper. label = ISO country code, INT (first and last author in different countries) or UNK.
+     The 8 countries with the most papers 1996-2025 get their own band; the rest are "Other".
+     Colours: 8 categorical hues checked for colour-blind separation on the page green (dataviz validator),
+     International and Other in neutral greens, Unknown hatched. Classes and ids start with mcc-. -->
+<style>
+.mcc { font-family: var(--f-body); min-width: 0; }
+.mcc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1rem 0.9rem; min-width: 0; }
+.mcc-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.7rem; }
+.mcc-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); }
+.mcc-seg button { font: 500 0.9rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px;
+  padding: 0.3rem 0.85rem; cursor: pointer; }
+.mcc-seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.mcc-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0.1rem 0 0.15rem; }
+.mcc-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.5rem; }
+.mcc-plot { position: relative; width: 100%; min-height: 280px; }
+.mcc svg { display: block; max-width: 100%; overflow: visible; }
+.mcc svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.mcc svg text.lab { fill: var(--ink); font-weight: 500; }
+.mcc-tip { position: absolute; pointer-events: none; background: #0c2620; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.5rem 0.7rem; font-size: 0.88rem; line-height: 1.45; color: var(--ink); min-width: 190px; z-index: 5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); display: none; font-variant-numeric: tabular-nums; }
+.mcc-tip b { display: block; margin-bottom: 0.15rem; }
+.mcc-tip div { display: flex; justify-content: space-between; gap: 1rem; }
+.mcc-tip div.on { font-weight: 600; }
+.mcc-tip small { display: block; color: var(--faint); font-size: 0.8rem; margin: -0.1rem 0 0.1rem 15px; }
+.mcc-tip i, .mcc-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; flex: none; }
+.mcc-leg { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+.mcc-leg button { font: 400 0.88rem var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 999px; padding: 0.25rem 0.7rem; cursor: pointer; display: inline-flex; align-items: center; }
+.mcc-leg button[aria-pressed="true"] { background: var(--raise); border-color: var(--muted); }
+.mcc-leg.focus button[aria-pressed="false"] { color: var(--faint); }
+.dl-sq .mcc-leg { display: none; }   /* the square image labels every band directly */
+.mcc-hatch { background: repeating-linear-gradient(135deg, var(--faint) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--faint); }
+.mcc button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+.mcc-hint { font-size: 0.85rem; color: var(--faint); margin: 0.5rem 0 0; }
+.mcc-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem;
+  flex-wrap: wrap; margin-top: 0.8rem; }
+</style>
+<div class="mcc" id="mcc">
+  <div class="mcc-card" data-dl="mecfs-papers-by-country" data-dl-skip=".mcc-bar,.mcc-hint,.mcc-foot,.mcc-tip" data-dl-source="PubMed, OpenAlex; first and last author affiliations" data-dl-ver="v1">
+    <div class="mcc-bar">
+      <div class="mcc-seg" role="group" aria-label="Measure" data-k="share">
+        <button type="button" data-v="0" aria-pressed="true">Papers</button><button type="button" data-v="1" aria-pressed="false">Share</button>
+      </div>
+      <div class="mcc-seg" role="group" aria-label="Papers with authors in two countries" data-k="split">
+        <button type="button" data-v="0" aria-pressed="true">International</button><button type="button" data-v="1" aria-pressed="false">Split between countries</button>
+      </div>
+    </div>
+    <h3 id="mcc-title">ME/CFS papers by country</h3>
+    <!-- page-only:start --><p class="mcc-sub" id="mcc-sub"></p><!-- page-only:end -->
+    <div class="mcc-plot" id="mcc-plot"></div>
+    <div class="mcc-leg" id="mcc-leg"></div>
+    <!-- page-only:start --><p class="mcc-hint">Tap a country to move it to the bottom of the stack.</p><!-- page-only:end -->
+    <div class="mcc-foot"><span>PubMed (title search, by year added) · countries from PubMed and OpenAlex affiliations</span><span>v1</span></div>
+    __CREDIT__
+  </div>
+</div>
+<script>
+(function () {
+const root = document.getElementById("mcc");
+if (!root) return;
+const D = __DATA__;
+const q = (s) => root.querySelector(s);
+const Y0 = 1996, Y1 = 2025;  // 2026 is a partial year
+const NY = Y1 - Y0 + 1;
+const NAME = { US: "US", GB: "UK", AU: "Australia", NL: "Netherlands", CN: "China", BE: "Belgium", JP: "Japan", DE: "Germany",
+  ES: "Spain", NO: "Norway", CA: "Canada", IT: "Italy", SE: "Sweden", FR: "France", NZ: "New Zealand", IL: "Israel", KR: "South Korea",
+  IN: "India", PL: "Poland", IE: "Ireland", TW: "Taiwan", AT: "Austria", RU: "Russia", ZA: "South Africa", CH: "Switzerland",
+  DK: "Denmark", FI: "Finland", BR: "Brazil", IR: "Iran", TR: "Turkey", RS: "Serbia", MX: "Mexico", LV: "Latvia", HU: "Hungary",
+  PT: "Portugal", GR: "Greece", CZ: "Czechia", IS: "Iceland", SG: "Singapore", EG: "Egypt", SA: "Saudi Arabia", PK: "Pakistan",
+  INT: "International", OTH: "Other", UNK: "Unknown" };
+const nm = (c) => NAME[c] || c;
+// colour-blind-checked order (dataviz validator, dark surface #0e2a22): slot i goes to the i-th largest country
+const PAL = ["#5d94da", "#c46b90", "#82aa57", "#9970c4", "#d2833b", "#2fa3ad", "#b3953a", "#2d9570"];
+const NEUTRAL = { INT: "#a7bdb2", OTH: "#5b7a6d", UNK: "url(#mcc-hatch)" };
+// the 8 countries with most papers (full count, 1996-2025) keep their colour in every view
+const tot = {};
+D.year.forEach((y, i) => { const l = D.label[i]; if (y >= Y0 && y <= Y1 && l !== "INT" && l !== "UNK") tot[l] = (tot[l] || 0) + 1; });
+const TOP = Object.keys(tot).sort((a, b) => tot[b] - tot[a]).slice(0, 8);
+const COL = {}; TOP.forEach((c, i) => { COL[c] = PAL[i]; });
+const swatch = (k) => k === "UNK" ? `<i class="mcc-hatch"></i>` : `<i style="background:${COL[k] || NEUTRAL[k]}"></i>`;
+
+// counts[band][yearIndex], plus the countries inside "Other" per year for the tooltip
+function tally(split) {
+  const bands = [...TOP, ...(split ? [] : ["INT"]), "OTH", "UNK"];
+  const c = {}; bands.forEach((b) => { c[b] = new Array(NY).fill(0); });
+  const oth = Array.from({ length: NY }, () => ({}));
+  const add = (k, i, w) => {
+    if (TOP.includes(k)) c[k][i] += w;
+    else { c.OTH[i] += w; oth[i][k] = (oth[i][k] || 0) + w; }
+  };
+  D.year.forEach((y, j) => {
+    if (y < Y0 || y > Y1) return;
+    const i = y - Y0, l = D.label[j];
+    if (l === "UNK") c.UNK[i] += 1;
+    else if (l !== "INT") add(l, i, 1);
+    else if (!split) c.INT[i] += 1;
+    else { add(D.first[j], i, 0.5); add(D.last[j], i, 0.5); }
+  });
+  return { bands, c, oth };
+}
+
+const S = { share: false, split: false, focus: null };
+const fmtN = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
+
+function legend(bands) {
+  const L = q("#mcc-leg");
+  L.classList.toggle("focus", !!S.focus);
+  L.innerHTML = bands.map((b) => `<button type="button" data-b="${b}" aria-pressed="${S.focus === b}">${swatch(b)}${nm(b)}</button>`).join("");
+}
+
+function spread(items, top, bottom) {
+  items.sort((a, b) => a.want - b.want);
+  let y = top; items.forEach((it) => { it.y = Math.max(it.want, y); y = it.y + it.h; });
+  if (y > bottom) { let yy = bottom; for (let i = items.length - 1; i >= 0; i--) { items[i].y = Math.min(items[i].y, yy - items[i].h); yy = items[i].y; } }
+}
+
+function draw() {
+  const plot = q("#mcc-plot");
+  const T = tally(S.split);
+  let order = T.bands.slice();
+  if (S.focus && order.includes(S.focus)) order = [S.focus, ...order.filter((b) => b !== S.focus)];
+  else S.focus = null;
+  legend(T.bands);
+  const sub = q("#mcc-sub");
+  if (sub) sub.textContent = (S.share ? "Share of papers" : "Papers per year") + ", 1996–2025, by the country of the first and last author. " +
+    (S.split ? "A paper with authors in two countries counts half for each." : "International: first and last author in different countries.");
+  const totals = new Array(NY).fill(0); T.bands.forEach((b) => T.c[b].forEach((v, i) => { totals[i] += v; }));
+  const val = (b, i) => S.share ? (totals[i] ? 100 * T.c[b][i] / totals[i] : 0) : T.c[b][i];
+  const sq = !!plot.closest(".dl-sq"), LF = sq ? 16 : 13.5, TF = sq ? 15 : 12.5;
+  const W = plot.clientWidth || 640;
+  const H = Math.round(Math.min(480, Math.max(320, W * 0.62))) + (window.dlExtra ? window.dlExtra(plot) : 0);
+  const mc = (draw.mc = draw.mc || document.createElement("canvas").getContext("2d"));
+  const ff = getComputedStyle(plot).fontFamily;
+  const showLab = W >= 520 || sq;
+  mc.font = "500 " + LF + "px " + ff;
+  const labW = showLab ? Math.max(...T.bands.map((b) => mc.measureText(nm(b)).width)) + 22 : 0;
+  const M = { l: 40, r: showLab ? Math.min(W * 0.32, 10 + Math.ceil(labW)) : 8, t: 8, b: sq ? 34 : 30 };
+  const hi = S.share ? 100 : Math.max(...totals);
+  let ticks = [], top;
+  if (S.share) { top = 100; ticks = [0, 25, 50, 75, 100]; }
+  else {
+    const raw = hi / 4, mag = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map((x) => x * mag).find((x) => x >= raw);
+    top = Math.ceil(hi / st) * st; for (let v = 0; v <= top + 1e-9; v += st) ticks.push(v);
+  }
+  const tl = (t) => S.share ? t + "%" : String(t);
+  mc.font = TF + "px " + ff;
+  M.l = Math.ceil(Math.max(...ticks.map((t) => mc.measureText(tl(t)).width))) + 10;
+  const X = (y) => M.l + (y - Y0) / (Y1 - Y0) * (W - M.l - M.r);
+  const Y = (v) => H - M.b - (v / top) * (H - M.t - M.b);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ME/CFS papers per year by country, stacked">`;
+  s += `<defs><pattern id="mcc-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+    `<rect width="6" height="6" fill="rgba(255,255,255,0.03)"/><line x1="0" y1="0" x2="0" y2="6" stroke="#7e978b" stroke-width="1.6"/></pattern></defs>`;
+  ticks.forEach((t) => { s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="0" y="${Y(t) + 4}" font-size="${TF}">${tl(t)}</text>`; });
+  for (let y = 2000; y <= Y1; y += W < 560 && !sq ? 10 : 5) s += `<text x="${X(y)}" y="${H - M.b + TF + 7}" text-anchor="middle" font-size="${TF}">${y}</text>`;
+  const base = new Array(NY).fill(0), mids = {};
+  order.forEach((b) => {
+    const lo = base.slice(), up = base.map((v, i) => v + val(b, i));
+    let d = "";
+    for (let i = 0; i < NY; i++) d += `${i ? "L" : "M"}${X(Y0 + i).toFixed(1)},${Y(up[i]).toFixed(1)}`;
+    for (let i = NY - 1; i >= 0; i--) d += `L${X(Y0 + i).toFixed(1)},${Y(lo[i]).toFixed(1)}`;
+    const dim = S.focus && b !== S.focus;
+    s += `<path d="${d}Z" fill="${COL[b] || NEUTRAL[b]}" fill-opacity="${dim ? 0.35 : 0.92}" stroke="#0e2a22" stroke-width="1.5" stroke-linejoin="round"/>`;
+    mids[b] = (Y(lo[NY - 1]) + Y(up[NY - 1])) / 2;
+    up.forEach((v, i) => { base[i] = v; });
+  });
+  if (showLab) {
+    const labs = order.map((b) => ({ b, want: mids[b] - LF * 0.6, h: LF + 3 }));
+    spread(labs, M.t, H - M.b + 6);
+    labs.forEach((L) => {
+      const x = W - M.r + 8, c = COL[L.b] || NEUTRAL[L.b];
+      s += L.b === "UNK" ? `<rect x="${x}" y="${L.y + LF * 0.18}" width="${LF * 0.62}" height="${LF * 0.62}" rx="2" fill="url(#mcc-hatch)" stroke="#7e978b"/>`
+        : `<rect x="${x}" y="${L.y + LF * 0.18}" width="${LF * 0.62}" height="${LF * 0.62}" rx="2" fill="${c}"/>`;
+      s += `<text class="lab" x="${x + LF * 0.62 + 6}" y="${L.y + LF * 0.78}" font-size="${LF}"${S.focus && L.b !== S.focus ? ' style="fill:var(--faint)"' : ""}>${nm(L.b)}</text>`;
+    });
+  }
+  s += `<line id="mcc-cross" x1="0" x2="0" y1="${M.t}" y2="${H - M.b}" stroke="var(--ink)" stroke-dasharray="3 3" visibility="hidden"/></svg>`;
+  plot.innerHTML = s + `<div class="mcc-tip"></div>`;
+  const svg = plot.querySelector("svg"), tip = plot.querySelector(".mcc-tip"), cross = svg.querySelector("#mcc-cross");
+  const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); };
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect(), x = ev.clientX - r.left;
+    const yr = Math.round(Y0 + (x - M.l) / (W - M.l - M.r) * (Y1 - Y0));
+    if (yr < Y0 || yr > Y1) return hide();
+    const i = yr - Y0;
+    cross.setAttribute("x1", X(yr)); cross.setAttribute("x2", X(yr)); cross.setAttribute("visibility", "visible");
+    const f = (b) => S.share ? Math.round(val(b, i)) + "%" : fmtN(T.c[b][i]);
+    const othTop = Object.entries(T.oth[i]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${nm(k)} ${fmtN(v)}`).join(", ");
+    tip.innerHTML = `<b>${yr} · ${fmtN(totals[i])} papers</b>` + order.slice().reverse().map((b) =>
+      `<div class="${S.focus === b ? "on" : ""}"><span>${swatch(b)}${nm(b)}</span><span>${f(b)}</span></div>` +
+      (b === "OTH" && othTop ? `<small>${othTop}</small>` : "")).join("");
+    tip.style.display = "block";
+    const w = tip.offsetWidth;
+    const left = X(yr) + 14 + w > W ? X(yr) - 14 - w : X(yr) + 14;
+    tip.style.left = Math.max(0, Math.min(W - w, left)) + "px";
+    tip.style.top = M.t + 4 + "px";
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("click", move);
+  svg.addEventListener("pointerleave", hide);
+}
+
+function render() {
+  root.querySelectorAll(".mcc-seg").forEach((g) => g.querySelectorAll("button").forEach((b) => {
+    b.setAttribute("aria-pressed", (b.dataset.v === "1") === S[g.dataset.k]);
+  }));
+  draw();
+}
+root.addEventListener("click", (ev) => {
+  const b = ev.target.closest(".mcc-seg button");
+  if (b) { S[b.parentNode.dataset.k] = b.dataset.v === "1"; return render(); }
+  const l = ev.target.closest(".mcc-leg button");
+  if (l) { S.focus = S.focus === l.dataset.b ? null : l.dataset.b; render(); }
+});
+let lastW = 0;
+new ResizeObserver(() => { const w = q("#mcc-plot").clientWidth; if (Math.abs(w - lastW) > 4) { lastW = w; draw(); } }).observe(q("#mcc-plot"));
+let lastX = 0;  // the square download changes the height only: redraw when its extra height changes
+addEventListener("resize", () => { const x = window.dlExtra ? window.dlExtra(q("#mcc-plot")) : 0; if (x !== lastX) { lastX = x; draw(); } });
+render();
+})();
+</script>

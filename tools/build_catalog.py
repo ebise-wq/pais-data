@@ -3,7 +3,8 @@ catalog section of README.md from catalog.json.
 
 A section can carry "interactive": {"html": fragment, "data": json or csv (optional), "charts": n, "more": text}. The
 fragment is inserted with its data (placeholder __DATA__ or __BVR_DATA__; a CSV becomes a list of row objects;
-"data" can also be {"name": path, ...}, which becomes an object of those); the part between <!-- more:start --> and <!-- more:end --> shows on the
+"data" can also be {"name": path, ...}, which becomes an object of those; a path can be {"file": csv, "columns": [...]}, which
+becomes an object of column arrays, smaller than row objects for long tables); the part between <!-- more:start --> and <!-- more:end --> shows on the
 topic page only, replaced on the overview by a link to it. Parts between <!-- page-only:start --> and
 <!-- page-only:end --> also show on the topic page only, with nothing in their place. With "overview": false the
 whole fragment shows on the topic page only, and the overview gets a link line (its text from "more"); with
@@ -145,8 +146,13 @@ def units(s):
 
 
 def data_paths(spec):
+    """The files behind an interactive's "data": a path, {"file", "columns"} or {"name": either of those}."""
     d = spec.get("data")
-    return [] if not d else list(d.values()) if isinstance(d, dict) else [d]
+    if not d:
+        return []
+    if isinstance(d, str) or "file" in d:
+        d = {"": d}
+    return [v if isinstance(v, str) else v["file"] for v in d.values()]
 
 
 for s in (u for sec in sections for u in units(sec)):
@@ -336,12 +342,20 @@ def load_data(path):
         return [{k: cell(v) for k, v in r.items()} for r in csv.DictReader(f)]
 
 
+def load_spec(v):
+    """A data path, or {"file": csv, "columns": [...]} -> {column: [values, ...]} (one array per column)."""
+    if isinstance(v, dict):
+        rows = load_data(v["file"])
+        return {c: [r[c] for r in rows] for c in v["columns"]}
+    return load_data(v)
+
+
 def interactive_html(s, full):
     spec = s["interactive"]
     frag = fill_credit(open(spec["html"]).read())
     if spec.get("data"):  # optional: some fragments hold their own numbers
         d = spec["data"]
-        d = {k: load_data(v) for k, v in d.items()} if isinstance(d, dict) else load_data(d)
+        d = {k: load_spec(v) for k, v in d.items()} if isinstance(d, dict) and "file" not in d else load_spec(d)
         data = json.dumps(d, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
         frag = frag.replace("__BVR_DATA__", data).replace("__DATA__", data)
     if not full:  # the overview: the charts only; the title links to the topic page for the rest

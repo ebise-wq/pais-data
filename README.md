@@ -159,6 +159,18 @@ Page: https://ebise-wq.github.io/pais-data/global-burden.html
 
 Notes: [`global_burden/README.md`](global_burden/README.md)
 
+### ME/CFS papers by country, 1996–2025
+
+Each ME/CFS paper is labelled by the country of its first and last author, or International when those two are in different countries. The US and the UK wrote 52% of papers in 1996–2005 and 36% in 2016–2025. The UK's share fell most, to 12% in 2021–2025. China went from almost none to 8% in 2021–2025, and Germany, Spain and Australia grew. International papers rose from 3% to 7%, partly because older records often lack the last author's affiliation.
+
+Page: https://ebise-wq.github.io/pais-data/mecfs-countries.html
+
+| File | What it is | Rows |
+|---|---|---|
+| [`mecfs_countries/papers_countries_2026-11-28.csv`](mecfs_countries/papers_countries_2026-11-28.csv) | One row per ME/CFS paper (4,885, 1996–2026): PMID, year added to PubMed, label (country, INT or UNK), first and last author country with the source of each (PubMed text or OpenAlex), number of authors and paper type. | 4,885 |
+
+Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
+
 ### Papers and trials per year, 131 diseases
 
 ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 120 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.
