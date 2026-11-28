@@ -375,7 +375,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
     </div>
   </div>
   
-  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v34</span></div>
+  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v35</span></div>
   <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
 </div>
 <script>
@@ -447,8 +447,16 @@ ROOT.querySelectorAll('.bvr-seg button[data-z]').forEach(b=>b.addEventListener('
 // list order: furthest below the trend first, or furthest above (the most researched for their burden)
 ROOT.querySelectorAll('.bvr-ord').forEach(g=>{const card=g.closest('.bvr-card');card.dataset.o='below';
   const sync=()=>g.querySelectorAll('button').forEach(b=>{const on=b.dataset.o===card.dataset.o;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});sync();
-  g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{card.dataset.o=b.dataset.o;sync();
-    const h=card.querySelector('h3[data-below]');if(h)h.textContent=h.dataset[card.dataset.o];redrawAll();})));});
+  g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{card.dataset.o=b.dataset.o;sync();rkTitles();redrawAll();})));});
+// one list for papers and trials
+const rkCard=$('bvr-c-rk');
+function rkTitles(){const c=$('bvr-c-ctry'),h=c&&c.querySelector('h3[data-below]');if(h)h.textContent=h.dataset[c.dataset.o];
+  if(!rkCard)return;const m=rkCard.dataset.m,ab=rkCard.dataset.o==='above',t=$('bvr-t-rk');
+  if(t)t.textContent=ab?`${m==='papers'?'Papers':'Trials'} furthest above the trend`:`Largest ${m} shortfalls`;
+  rkCard.dataset.dl=ab?`${m}-above-trend`:`${m}-shortfalls`;
+  rkCard.querySelectorAll('.bvr-met button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
+if(rkCard)rkCard.querySelectorAll('.bvr-met button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{rkCard.dataset.m=b.dataset.m;rkTitles();redrawAll();})));
+rkTitles();
 // country picker (papers chart): a small panel instead of the phone's full-screen list. All countries: global
 // burden. Picking a country switches to its national burden (when GBD has it); the burden switch can set it back to
 // global. In a national view the low-income diseases are hidden at first.
@@ -484,7 +492,7 @@ function logTicks(d0,d1,px,minGap){
   return [1];}
 const fmtTick=v=>v===0?'0':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1000?(+(v/1000).toPrecision(3))+'k':String(+v.toPrecision(3));
 syncScale();
-legend('bvr-lg1',true);legend('bvr-lg2',true);legend('bvr-lg3');legend('bvr-lg4');syncLegends();
+legend('bvr-lg1',true);legend('bvr-lg2',true);legend('bvr-lg3');syncLegends();
 
 // ---------- the numbers behind one chart: points, the three trends, each point's reference trend and shortfall
 // world: counts a year from the 120-disease table (fit on log10 of the count). A country: 5-year counts, fit on
@@ -812,7 +820,7 @@ function table(){const t=$('bvr-tbl');if(!t)return;
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
 // Square (the default for the scatter plots) redraws the chart at a size that makes the whole image square.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v34',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v35',side:640};
 // the page's background: an ellipse of light from the top left (CSS radial-gradient(120% 80% at 10% 0%, ...))
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
@@ -884,7 +892,7 @@ function exportPng(pid,square){
 window.DL_CUSTOM=Object.assign(window.DL_CUSTOM||{},{'bvr-sc-papers':f=>exportPng('bvr-sc-papers',f==='square'),'bvr-sc-trials':f=>exportPng('bvr-sc-trials',f==='square')});
 
 const JOBS=[['bvr-sc-papers',()=>scatter('bvr-sc-papers','papers')],['bvr-sc-trials',()=>scatter('bvr-sc-trials','trials')],
-  ['bvr-rk-papers',()=>rank('bvr-rk-papers','papers')],['bvr-rk-trials',()=>rank('bvr-rk-trials','trials')],['bvr-rk-ctry',crank]].filter(([id])=>$(id));
+  ['bvr-rk',()=>rank('bvr-rk',rkCard?rkCard.dataset.m:'papers')],['bvr-rk-ctry',crank]].filter(([id])=>$(id));
 const drawnW={};
 function redrawAll(){for(const k in drawnW)delete drawnW[k];draw();table();}
 function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'');
@@ -2296,7 +2304,7 @@ render();
     <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
-  <span class="stats">22 charts · 36 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
+  <span class="stats">21 charts · 36 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
   <span class="ver">v57 · built 2026-11-28</span>
 </footer>

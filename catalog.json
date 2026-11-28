@@ -82,7 +82,7 @@
           "bvr": "expanded/burden_interactive_2021-2025.json",
           "ctry": "burden_countries/countries_interactive_2021-2025.json"
         },
-        "charts": 5
+        "charts": 4
       },
       "subsections": [
         {
