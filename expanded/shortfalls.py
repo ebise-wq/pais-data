@@ -7,8 +7,10 @@ derived fields are replaced).
 Which trend each row is measured against (log10 count on log10 DALYs, least squares):
 - ME/CFS and long COVID groups and the 90 "common worldwide" diseases: the trend of the 90 common worldwide
   diseases ("common" fit).
-- The 30 "mainly low-income regions" diseases: the trend of all 120 ("all" fit) while common worldwide diseases
-  are shown, and the trend of the 30 alone ("own" fit, field `own`) when they are hidden on the page.
+- The 30 "mainly low-income regions" diseases: the trend of all 120 ("all" fit).
+These are the default fields (t, sf, p5, p95, rank). On the page every row is measured against the trend the reader
+selects, so `ref` holds [trend, shortfall, p5, p95] against each of the three fits for every row ("own" = the 30
+low-income diseases alone).
 
 90% ranges: 4,000 draws, each with a bootstrap resample of the diseases behind the trend, every row's burden drawn
 from a lognormal fitted to its interval (GBD 95% UI; ME/CFS model 90% range), and its count drawn from
@@ -119,10 +121,9 @@ if __name__ == "__main__":
             ref = res[ref_of(i)]
             r[metric] = {"n": r[metric]["n"], "t": round(float(ref["t"][i]), 1), "sf": round(float(ref["sf"][i]), 3),
                          "p5": round(float(ref["p5"][i]), 3), "p95": round(float(ref["p95"][i]), 3), "rank": rk[i]}
-            if low[i]:
-                o = res["own"]
-                r[metric]["own"] = {"t": round(float(o["t"][i]), 1), "sf": round(float(o["sf"][i]), 3),
-                                    "p5": round(float(o["p5"][i]), 3), "p95": round(float(o["p95"][i]), 3)}
+            # against each trend, for the page's trend switch: [trend, shortfall, p5, p95]
+            r[metric]["ref"] = {k: [round(float(o["t"][i]), 1), round(float(o["sf"][i]), 3), round(float(o["p5"][i]), 3),
+                                    round(float(o["p95"][i]), 3)] for k, o in res.items()}
         g = r = R[me][metric]
         print(f"{metric}: All ME/CFS {g['sf']:.1f}x ({g['p5']:.1f}-{g['p95']:.1f}), rank {g['rank']} of 121; "
               f"common fit slope {fits[metric]['common']['b']}, R2 {fits[metric]['common']['r2']}")

@@ -143,39 +143,50 @@ def fit(x, y):
 
 
 def analyse(n, d, lo, hi, rng):
-    """n: 5-year counts, d/lo/hi: burden per row. The groups (ME/CFS, long COVID) are measured against the trend of
-    the common worldwide diseases, as on the page (see ../expanded/shortfalls.py). Ranks: among the comparators and
-    the group, common diseases against the common trend and mainly low-income ones against the trend of all.
-    Returns the common fit and, per group, [shortfall, p5, p95, rank]."""
+    """n: 5-year counts, d/lo/hi: burden per row. Returns the common fit and, per group (ME/CFS, long COVID):
+    - groups[label] = [shortfall, p5, p95, rank] against the trend of the common worldwide diseases (the default on the
+      page; rank among the comparators, common ones against the common trend and low-income ones against all 120);
+    - refs[label] = {"common"|"all"|"own": [shortfall, p5, p95, rank]}: against each trend the reader can select, with
+      every comparator measured against that same trend for the rank ("own" = the low-income diseases alone)."""
     n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
     ok = COMP & np.isfinite(d) & (d > 0)
     with np.errstate(divide="ignore"):   # diseases with no burden in a country (0 DALYs) are left out of its fit
         x = np.log10(d)
     y = np.log10((n + 0.5) / 5)
-    okc = ok & COMMON
-    a, b, r2 = fit(x[okc], y[okc])
-    aA, bA, _ = fit(x[ok], y[ok])
-    sf = 10 ** (a + b * x) / ((n + 0.5) / 5)
-    sf_ref = np.where(COMMON, sf, 10 ** (aA + bA * x) / ((n + 0.5) / 5))
-    idx = np.where(okc)[0]
-    B = rng.integers(0, len(idx), size=(DRAWS, len(idx)))
-    xs, ys = x[idx][B], y[idx][B]
-    mx, my = xs.mean(1, keepdims=True), ys.mean(1, keepdims=True)
-    bb = ((xs - mx) * (ys - my)).sum(1) / ((xs - mx) ** 2).sum(1)
-    aa = my[:, 0] - bb * mx[:, 0]
-    groups = {}
+    masks = {"common": ok & COMMON, "all": ok, "own": ok & ~COMMON}
+    fits, sfs, boot = {}, {}, {}
+    for k, m in masks.items():
+        if m.sum() < 3:
+            continue
+        a, b, r2 = fit(x[m], y[m])
+        fits[k] = (a, b, r2)
+        sfs[k] = 10 ** (a + b * x) / ((n + 0.5) / 5)
+        idx = np.where(m)[0]
+        B = rng.integers(0, len(idx), size=(DRAWS, len(idx)))
+        xs, ys = x[idx][B], y[idx][B]
+        mx, my = xs.mean(1, keepdims=True), ys.mean(1, keepdims=True)
+        bb = ((xs - mx) * (ys - my)).sum(1) / ((xs - mx) ** 2).sum(1)
+        boot[k] = (my[:, 0] - bb * mx[:, 0], bb)
+    sf_mixed = np.where(COMMON, sfs["common"], sfs["all"])
+    groups, refs = {}, {}
     for i, r in enumerate(ROWS):
         if r["kind"] in "cg" or not np.isfinite(d[i]):
             continue
         sig = (math.log(hi[i]) - math.log(lo[i])) / (2 * Z90)
         dd = d[i] * np.exp(rng.normal(0, sig, DRAWS))
         nn = rng.gamma(n[i] + 0.5, 1.0, DRAWS) / 5
-        s = 10 ** (aa + bb * np.log10(dd)) / nn
-        rank = 1 + int((sf_ref[ok] > sf[i]).sum())
-        groups[r["label"]] = [round(float(sf[i]), 3), round(float(np.percentile(s, 5)), 3),
-                              round(float(np.percentile(s, 95)), 3), rank]
+        refs[r["label"]] = {}
+        for k in fits:
+            aa, bb = boot[k]
+            sd = 10 ** (aa + bb * np.log10(dd)) / nn
+            rank = 1 + int((sfs[k][ok] > sfs[k][i]).sum())
+            refs[r["label"]][k] = [round(float(sfs[k][i]), 3), round(float(np.percentile(sd, 5)), 3),
+                                   round(float(np.percentile(sd, 95)), 3), rank]
+        c = refs[r["label"]]["common"]
+        groups[r["label"]] = c[:3] + [1 + int((sf_mixed[ok] > sfs["common"][i]).sum())]
+    a, b, r2 = fits["common"]
     return {"a": round(float(a), 4), "b": round(float(b), 4), "r2": round(float(r2), 3),
-            "zeros": int(((n == 0) & ok).sum()), "ncomp": int(ok.sum()), "ncommon": int(okc.sum())}, groups
+            "zeros": int(((n == 0) & ok).sum()), "ncomp": int(ok.sum()), "ncommon": int(masks["common"].sum())}, groups, refs
 
 
 if __name__ == "__main__":
@@ -184,11 +195,11 @@ if __name__ == "__main__":
     gd, glo, ghi = [r["d"] for r in ROWS], [r["lo"] for r in ROWS], [r["hi"] for r in ROWS]
     res = {"global": {}, "national": {}}
     for c in CODES:
-        f, g = analyse(P[c], gd, glo, ghi, rng)
-        res["global"][c] = {"fit": f, "groups": g}
+        f, g, rf = analyse(P[c], gd, glo, ghi, rng)
+        res["global"][c] = {"fit": f, "groups": g, "refs": rf}
         if NAT and c in NAT:
-            f, g = analyse(P[c], NAT[c]["d"], NAT[c]["lo"], NAT[c]["hi"], rng)
-            res["national"][c] = {"fit": f, "groups": g}
+            f, g, rf = analyse(P[c], NAT[c]["d"], NAT[c]["lo"], NAT[c]["hi"], rng)
+            res["national"][c] = {"fit": f, "groups": g, "refs": rf}
     out = {"countries": [[c, NAMES[c]] for c in CODES],
            "rows": [{k: r[k] for k in ("label", "short", "kind", "cat", "d", "lo", "hi")} for r in ROWS],
            "n": P, "nat": NAT, "res": res, "seed": SEED, "draws": DRAWS,

@@ -178,7 +178,9 @@ to 2.7 (Denmark, 16 against 6); US 303 against 251, UK 176 against 145, Germany 
 Per country, the method of the 120-disease chart (`../expanded/shortfalls.py`): least squares of log10(papers a
 year) on log10(DALYs); shortfall = trend ÷ actual. ME/CFS, long COVID and the 90 common worldwide diseases are
 measured against the trend of the common worldwide diseases; the 30 mainly low-income diseases against the trend
-of all 120 (or their own, when common worldwide diseases are hidden on the page). Two changes for small countries:
+of all 120. These are the numbers in this README. On the page, every disease is measured against the trend the
+reader selects (common worldwide, all 120, or the low-income diseases alone), so the data file also holds each
+group's shortfall, range and rank against all three (`refs`). Two changes for small countries:
 
 - Papers a year = (5-year count + 0.5) / 5, so a disease with no papers from that country still has a log. Up to 6
   of 120 diseases have none (Finland, New Zealand), all small tropical diseases. Above 50 papers the + 0.5 changes
@@ -186,7 +188,7 @@ of all 120 (or their own, when common worldwide diseases are hidden on the page)
 - The 90% range adds counting noise (the ME/CFS count drawn from Gamma(count + 0.5)) to the burden uncertainty and
   the bootstrap of the trend (4,000 draws, seed 3208154413). Finland has 3 ME/CFS papers, so its range is wide.
 
-The world row here gives 13.5× (10.0–18.7); the chart's "All countries" row uses the
+The world row here gives 13.5× (10.0–18.6); the chart's "All countries" row uses the
 120-disease table instead (pulled 2026-11-11, no + 0.5): 13.6× (9.9–18.3), 1st of 121.
 
 ## Results (global burden, pulled 2026-11-28)
@@ -196,31 +198,31 @@ All ME/CFS against each country's own trend, 90% range, and its rank among the 1
 
 | Country | ME/CFS papers 2021–2025 | Shortfall | Rank |
 |---|---|---|---|
-| India | 11 | 44× (26–84) | 1 |
+| India | 11 | 44× (26–82) | 1 |
 | China | 104 | 31× (21–48) | 4 |
-| Brazil | 9 | 27× (15–55) | 1 |
+| Brazil | 9 | 27× (15–54) | 1 |
 | Italy | 27 | 25× (17–40) | 2 |
-| Finland | 3 | 22× (10–77) | 4 |
-| South Korea | 19 | 20× (12–35) | 7 |
+| Finland | 3 | 22× (9.9–75) | 4 |
+| South Korea | 19 | 20× (12–34) | 7 |
 | France | 24 | 17× (11–27) | 3 |
-| Japan | 43 | 16× (11–25) | 7 |
-| Switzerland | 14 | 15× (9.3–27) | 2 |
+| Japan | 43 | 16× (11–26) | 7 |
+| Switzerland | 14 | 15× (9.5–27) | 2 |
 | **All countries** (120-disease table) | 1,084 | 14× (9.9–18) | 1 |
-| Denmark | 16 | 11× (7.0–21) | 9 |
+| Denmark | 16 | 11× (6.9–21) | 9 |
 | United States | 303 | 11× (8.1–15) | 5 |
-| Canada | 53 | 9.7× (6.6–15) | 9 |
-| Ireland | 9 | 8.9× (5.2–18) | 4 |
-| Sweden | 28 | 8.3× (5.5–14) | 13 |
-| Belgium | 19 | 8.1× (5.1–14) | 9 |
-| Israel | 14 | 7.1× (4.3–13) | 14 |
-| Germany | 97 | 6.5× (4.6–9.6) | 16 |
-| Spain | 69 | 6.4× (4.5–9.4) | 18 |
-| Netherlands | 63 | 5.6× (3.7–8.7) | 16 |
-| United Kingdom | 176 | 5.5× (3.9–7.7) | 9 |
-| Poland | 36 | 5.1× (3.5–7.9) | 23 |
-| Australia | 93 | 4.8× (3.5–7.0) | 11 |
+| Canada | 53 | 9.7× (6.7–15) | 9 |
+| Ireland | 9 | 8.9× (5.1–17) | 4 |
+| Sweden | 28 | 8.3× (5.4–14) | 13 |
+| Belgium | 19 | 8.1× (5.2–14) | 9 |
+| Israel | 14 | 7.1× (4.4–13) | 14 |
+| Germany | 97 | 6.5× (4.6–9.5) | 16 |
+| Spain | 69 | 6.4× (4.5–9.5) | 18 |
+| Netherlands | 63 | 5.6× (3.7–8.6) | 16 |
+| United Kingdom | 176 | 5.5× (4.0–7.7) | 9 |
+| Poland | 36 | 5.1× (3.4–7.8) | 23 |
+| Australia | 93 | 4.8× (3.4–6.9) | 11 |
 | Austria | 27 | 4.2× (2.7–6.8) | 26 |
-| New Zealand | 21 | 2.4× (1.6–4.0) | 34 |
+| New Zealand | 21 | 2.4× (1.5–4.0) | 34 |
 | Norway | 50 | 1.9× (1.2–3.0) | 47 |
 
 - Every country falls short. Norway is closest: its 50 papers are 1.9× below its trend (1.2–3.0).
@@ -262,26 +264,26 @@ All ME/CFS against each country's own trend, for the 22 countries the ME/CFS mod
 | Country | National burden: shortfall | Rank | Comparators | Global burden: shortfall |
 |---|---|---|---|---|
 | Italy | 27× (18–43) | 1 | 108 | 25× |
-| South Korea | 23× (14–40) | 2 | 112 | 20× |
-| Finland | 21× (10.0–71) | 2 | 105 | 22× |
-| France | 17× (11–29) | 2 | 109 | 17× |
-| Switzerland | 17× (10–30) | 2 | 107 | 15× |
+| South Korea | 23× (14–41) | 2 | 112 | 20× |
+| Finland | 21× (9.6–70) | 2 | 105 | 22× |
+| France | 17× (11–28) | 2 | 109 | 17× |
+| Switzerland | 17× (10–29) | 2 | 107 | 15× |
 | Japan | 16× (11–24) | 5 | 110 | 16× |
-| Denmark | 11× (6.8–20) | 4 | 106 | 11× |
+| Denmark | 11× (6.7–20) | 4 | 106 | 11× |
 | United States | 11× (8.2–15) | 2 | 110 | 11× |
-| Canada | 9.6× (6.6–15) | 4 | 107 | 9.7× |
-| Ireland | 9.4× (5.3–19) | 2 | 106 | 8.9× |
-| Israel | 8.8× (5.5–16) | 5 | 109 | 7.1× |
+| Canada | 9.6× (6.5–14) | 4 | 107 | 9.7× |
+| Ireland | 9.4× (5.5–19) | 2 | 106 | 8.9× |
+| Israel | 8.8× (5.4–16) | 5 | 109 | 7.1× |
 | Belgium | 8.5× (5.4–14) | 7 | 106 | 8.1× |
 | Sweden | 8.5× (5.5–14) | 6 | 106 | 8.3× |
-| Spain | 6.7× (4.7–9.9) | 9 | 111 | 6.4× |
-| Germany | 6.3× (4.5–9.0) | 8 | 107 | 6.5× |
-| Netherlands | 5.9× (4.0–8.9) | 7 | 107 | 5.6× |
-| United Kingdom | 5.2× (3.9–7.1) | 5 | 107 | 5.5× |
-| Poland | 5.2× (3.6–7.9) | 12 | 107 | 5.1× |
+| Spain | 6.7× (4.7–10.0) | 9 | 111 | 6.4× |
+| Germany | 6.3× (4.4–9.0) | 8 | 107 | 6.5× |
+| Netherlands | 5.9× (4.0–9.0) | 7 | 107 | 5.6× |
+| United Kingdom | 5.2× (3.9–7.2) | 5 | 107 | 5.5× |
+| Poland | 5.2× (3.5–7.6) | 12 | 107 | 5.1× |
 | Australia | 4.8× (3.4–6.8) | 7 | 109 | 4.8× |
-| Austria | 4.5× (2.8–7.4) | 16 | 109 | 4.2× |
-| New Zealand | 2.3× (1.5–3.8) | 25 | 108 | 2.4× |
+| Austria | 4.5× (2.9–7.3) | 16 | 109 | 4.2× |
+| New Zealand | 2.3× (1.5–3.9) | 25 | 108 | 2.4× |
 | Norway | 2.0× (1.3–3.1) | 30 | 107 | 1.9× |
 
 - National and global burden give almost the same result: Norway 2.0× (global 1.9×), UK 5.2× (5.5×), US 11× (11×),

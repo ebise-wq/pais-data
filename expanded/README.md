@@ -60,8 +60,12 @@ encephalopathy, maternal haemorrhage, sickle cell disease, thalassaemia) mostly 
 because their burden falls where little research is done. The charts now use:
 
 - ME/CFS, long COVID and the 90 common worldwide diseases: against the trend of the 90 common worldwide diseases.
-- The 30 mainly low-income diseases: against the trend of all 120, or against their own trend when the common
-  worldwide diseases are hidden on the page.
+- The 30 mainly low-income diseases: against the trend of all 120.
+
+These defaults are the numbers below. On the page (since v56, at the user's request) the reader picks the trend in the
+legend, and every disease, ME/CFS included, is measured against that one trend, so the lists always compare like with
+like: against all 120, ME/CFS papers are 10.3× (7.4–14.2) below. `shortfalls.py` writes each row's shortfall and
+range against all three trends (`ref`). The lists can also be sorted the other way, furthest above the trend first.
 
 | | Common-worldwide trend: slope, R² | All-120 trend: slope, R² | Own trend of the 30: slope, R² |
 |---|---|---|---|

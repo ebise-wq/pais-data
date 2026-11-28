@@ -149,7 +149,11 @@
   of the same switch (national: all countries row global).
 - Legend (v54, user's request): tap a category to hide it; ME/CFS and long COVID cycle highlighted -> blended (mint, like
   common worldwide) -> hidden. All dots are the same size. Trend lines are legend buttons too, shown one at a time
-  (common worldwide by default); the ME/CFS drop line and shortfall label show only with the common trend. The interactive's data is the
+  (common worldwide by default). Selected trend = reference (v56, user's request): every shortfall, range and rank on
+  the page (charts, lists, data table, country ranking) uses the trend selected last, for all diseases alike; the ME/CFS
+  drop line and shortfall label go to it and show while its line is shown. Lists have "Furthest below / Furthest above"
+  (country list: "Closest first"). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
+  `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
   causes). National ME/CFS and long COVID burden is the ME/CFS model's country figure (`global_burden/model_output_*.json`,
