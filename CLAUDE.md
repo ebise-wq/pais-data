@@ -11,7 +11,7 @@
 
 ## Catalog page
 - `docs/index.html` and the catalog section of `README.md` are generated. Do not edit them by hand.
-- The site lives at https://data.howtosolveadisease.org/ (v56; `"site"` in `catalog.json`). Vercel (project `pais-data`,
+- The site lives at https://data.howtosolveadisease.org/ (v58; `"site"` in `catalog.json`). Vercel (project `pais-data`,
   the user's account, where the domain was bought) deploys `main`; `vercel.json` sets `"outputDirectory": "docs"`, so
   only `docs/` is served. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
@@ -104,6 +104,13 @@
   in the square image only (user's request): the shortfall rankings show the top 12 plus the 3 other
   groups, the funding bars the largest 15 ("Largest 15 of N shown."); both check for `dl-sq` on their card. Downloads do nothing in
   the claude.ai artifact copy (the viewer blocks them); the buttons are hidden on the overview anyway.
+- Sticky titles (v58, user's request): when a chart is taller than 90% of the screen, its title stays at the top of the
+  screen while scrolling through it. One fixed bar (`.stick-t`, page script) sits over the chart in view, under the sticky
+  contents bar on the overview. PNG charts use their catalog title (shown once the top 8% of the image, where the drawn title
+  is, has scrolled off); interactive charts (`[data-dl]`) their first heading or `data-dl-title` / `data-dl-title-from`.
+- Download footer: when the credit row is wider than the chart ("As on screen" on a phone), "CC BY 4.0" moves to its own
+  line (v58). The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
+- Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
 - An interactive with `"overview": false` shows on its topic page only; the overview gets a link line
   (text from `"more"`). With `"overview": {"html": ..., "pick": {"name": "a/b/c", ...}}` the overview
   shows that small fragment instead, given only the picked parts of the data (slash paths into the JSON).
@@ -157,8 +164,8 @@
   common worldwide) -> hidden. All dots are the same size. Trend lines are legend buttons too, shown one at a time
   (common worldwide by default). Selected trend = reference (v56, user's request): every shortfall, range and rank on
   the page (charts, lists, data table, country ranking) uses the trend selected last, for all diseases alike; the ME/CFS
-  drop line and shortfall label go to it and show while its line is shown. Lists have "Furthest below / Furthest above"
-  (country list: "Closest first"); the papers and trials shortfall lists are one card with a Papers / Trials switch (v57). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
+  drop line and shortfall label go to it and show while its line is shown. Lists flip their order with a small arrow button
+  above the numbers (↓ largest first, ↑ smallest first; v58, replacing a "Furthest below" switch); the papers and trials shortfall lists are one card with a Papers / Trials switch (v57). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
