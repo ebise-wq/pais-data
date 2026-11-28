@@ -34,12 +34,15 @@ MAINLAND = ["People's Republic of China", "PR China", "P.R. China", "Beijing", "
             "Liaoning", "Jilin", "Heilongjiang", "Shaanxi", "Shanxi", "Yunnan", "Guangxi", "Guizhou", "Jiangxi",
             "Gansu", "Xinjiang", "Inner Mongolia", "Hainan", "Ningxia", "Qinghai", "Tibet", "Hong Kong", "Macau", "Macao"]
 
+# Three-letter codes (Cureus writes "Sapporo, JPN") are used only for GB, JP and IN, where samples of the extra hits
+# were all genuine. Others pick up email domains ([ad] also searches emails: aut.ac.ir, deu.edu.tr, che.utexas.edu),
+# CNRS "IRL" unit numbers or the town of Bra; CAN and NOR are PubMed stopwords.
 # code -> (name on the chart, GBD location name, PubMed affiliation filter)
 C = {
  "US": ("United States", "United States of America",
         "(" + ad("USA", "United States", "U.S.A") + " OR " + ad(*STATES) + ")"),
  "GB": ("United Kingdom", "United Kingdom",
-        "(" + ad("UK", "U.K", "United Kingdom", "Scotland", "Northern Ireland")
+        "(" + ad("UK", "U.K", "United Kingdom", "GBR", "Scotland", "Northern Ireland")
         + ' OR (England[ad] NOT "New England"[ad]) OR (Wales[ad] NOT "New South Wales"[ad]))'),
  "DE": ("Germany", "Germany", ad("Germany", "Deutschland")),
  # China includes Hong Kong and Macao (as GBD's China does). "China" also appears in Taiwanese addresses
@@ -47,7 +50,7 @@ C = {
  # only if it also has a mainland, Hong Kong or Macao word.
  "CN": ("China", "China",
         "((" + ad("China", "Hong Kong", "Macau", "Macao") + " NOT Taiwan[ad]) OR (Taiwan[ad] AND " + ad(*MAINLAND) + "))"),
- "JP": ("Japan", "Japan", ad("Japan")),
+ "JP": ("Japan", "Japan", ad("Japan", "JPN")),
  "FR": ("France", "France", ad("France")),
  "IT": ("Italy", "Italy", ad("Italy", "Italia")),
  "CA": ("Canada", "Canada", ad("Canada")),
@@ -55,13 +58,16 @@ C = {
  "ES": ("Spain", "Spain", ad("Spain", "España", "Espana")),
  "NL": ("Netherlands", "Netherlands", ad("Netherlands")),
  "KR": ("South Korea", "Republic of Korea", ad("Korea")),
- "IN": ("India", "India", ad("India")),
+ "IN": ("India", "India", ad("India", "IND")),
  "BR": ("Brazil", "Brazil", ad("Brazil", "Brasil")),
  "SE": ("Sweden", "Sweden", ad("Sweden")),
  "CH": ("Switzerland", "Switzerland", ad("Switzerland", "Suisse", "Schweiz")),
  "BE": ("Belgium", "Belgium", ad("Belgium", "Belgique")),
  "NO": ("Norway", "Norway", ad("Norway")),
- "DK": ("Denmark", "Denmark", ad("Denmark")),
+ # "Denmark Hill" is King's College Hospital and King's College London's IoPPN, London
+ "DK": ("Denmark", "Denmark",
+        '((Denmark[ad] NOT "Denmark Hill"[ad]) OR (Denmark[ad] AND ' + ad("Copenhagen", "Aarhus", "Odense", "Aalborg",
+        "Lyngby", "Roskilde", "Herlev", "Glostrup", "Hvidovre", "Gentofte", "Esbjerg", "Vejle") + "))"),
  "PL": ("Poland", "Poland", ad("Poland", "Polska")),
  # "Beth Israel" hospitals are in Boston and New York
  "IL": ("Israel", "Israel",
@@ -71,7 +77,11 @@ C = {
  "IE": ("Ireland", "Ireland",
         '((Ireland[ad] NOT "Northern Ireland"[ad]) OR ("Northern Ireland"[ad] AND '
         + ad("Dublin", "Cork", "Galway", "Limerick", "Maynooth", "Republic of Ireland", "Sligo", "Waterford") + "))"),
- "NZ": ("New Zealand", "New Zealand", ad("New Zealand")),
+ # trial groups named "Australian and New Zealand ..." mostly give an Australian address
+ "NZ": ("New Zealand", "New Zealand",
+        '(("New Zealand"[ad] NOT ' + ad("Australian and New Zealand", "Australia and New Zealand") + ') OR ("New Zealand"[ad] AND '
+        + ad("Auckland", "Wellington", "Christchurch", "Dunedin", "Otago", "Hamilton", "Palmerston North", "Waikato",
+             "Canterbury", "Massey", "Aotearoa", "Tauranga", "Nelson", "Whangarei") + "))"),
  "FI": ("Finland", "Finland", ad("Finland")),
  "AT": ("Austria", "Austria", ad("Austria", "Österreich")),
 }
