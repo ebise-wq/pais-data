@@ -206,6 +206,10 @@ if __name__ == "__main__":
     for c in CODES:
         t, ta = sum(np.array(P[c])[COMP]), sum(np.array(PNA[c])[COMP])
         print(f"  {NAMES[c]:20s} 120 diseases {ta / t:.3f}   ME/CFS {PNA[c][me] / max(P[c][me], 1):.3f}   ({P[c][me]} -> {PNA[c][me]})")
+    print("  All ME/CFS shortfall (global DALYs) with the animal filter, against without:")
+    for c in CODES:
+        g = analyse(PNA[c], gd, glo, ghi, rng)[1][MECFS]
+        print(f"    {NAMES[c]:20s} {g[0]:6.1f}x  (without filter {res['global'][c]['groups'][MECFS][0]:.1f}x)")
     w, wa = np.array(P["WORLD"], float), np.array(PNA["WORLD"], float)
     keep = wa / np.maximum(w, 1)
     print("  largest drops (world):", ", ".join(f"{LABELS[i]} {keep[i]:.2f}" for i in np.argsort(keep)[:12]))

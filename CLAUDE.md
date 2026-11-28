@@ -134,6 +134,10 @@
   `--fragment <scratchpad>/pais-catalog.html` and republish that file to this URL with the
   Artifact tool, passing every chart PNG in `files` under its repo path.
 
+- Papers vs burden by country (`burden_countries/`, v49, ids `bpc-`): whole counting by PubMed affiliation for 25
+  countries. The "National burden" switch stays hidden until national GBD files are in `gbd/`; then re-run
+  `burden_countries/analyse.py` (it checks them against the global files) and rebuild.
+
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms

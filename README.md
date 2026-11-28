@@ -171,6 +171,20 @@ Page: https://ebise-wq.github.io/pais-data/mecfs-countries.html
 
 Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
+### Research vs disease burden by country, 25 countries
+
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), against global DALYs for 120 diseases, in 25 countries. Against each country's own trend, ME/CFS sits furthest below in India (38×), Brazil (22×) and China (21×), and closest in Norway (1.4×, 90% range 0.9–2.4), New Zealand (2.0×) and Austria (2.9×). The UK is at 4.4× and the US at 8.4×; all papers together, 10.3×. Small countries have few ME/CFS papers, so their ranges are wide.
+
+Page: https://ebise-wq.github.io/pais-data/burden-countries.html
+
+| File | What it is | Rows |
+|---|---|---|
+| [`burden_countries/papers_by_country_2026-11-28.csv`](burden_countries/papers_by_country_2026-11-28.csv) | PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation) and worldwide, with and without PubMed's animal filter. | 3,224 |
+| [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 124 |
+| [`burden_countries/term_test_2026-11-28.csv`](burden_countries/term_test_2026-11-28.csv) | Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country. | 25 |
+
+Notes: [`burden_countries/README.md`](burden_countries/README.md)
+
 ### Papers and trials per year, 131 diseases
 
 ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 120 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.

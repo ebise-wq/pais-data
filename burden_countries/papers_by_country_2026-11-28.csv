@@ -1,0 +1,3225 @@
+disease,group,country_code,country,papers,papers_no_animal
+Ischemic heart disease,NCD,WORLD,World,34702,33237
+Ischemic heart disease,NCD,US,United States,6575,6354
+Ischemic heart disease,NCD,GB,United Kingdom,2511,2471
+Ischemic heart disease,NCD,DE,Germany,1558,1502
+Ischemic heart disease,NCD,CN,China,10232,9355
+Ischemic heart disease,NCD,JP,Japan,1619,1571
+Ischemic heart disease,NCD,FR,France,872,843
+Ischemic heart disease,NCD,IT,Italy,2016,1996
+Ischemic heart disease,NCD,CA,Canada,1244,1208
+Ischemic heart disease,NCD,AU,Australia,1023,1000
+Ischemic heart disease,NCD,ES,Spain,1095,1063
+Ischemic heart disease,NCD,NL,Netherlands,1048,1041
+Ischemic heart disease,NCD,KR,South Korea,989,973
+Ischemic heart disease,NCD,IN,India,1115,1078
+Ischemic heart disease,NCD,BR,Brazil,510,485
+Ischemic heart disease,NCD,SE,Sweden,805,791
+Ischemic heart disease,NCD,CH,Switzerland,621,606
+Ischemic heart disease,NCD,BE,Belgium,353,348
+Ischemic heart disease,NCD,NO,Norway,353,349
+Ischemic heart disease,NCD,DK,Denmark,719,711
+Ischemic heart disease,NCD,PL,Poland,920,915
+Ischemic heart disease,NCD,IL,Israel,333,328
+Ischemic heart disease,NCD,IE,Ireland,242,238
+Ischemic heart disease,NCD,NZ,New Zealand,201,196
+Ischemic heart disease,NCD,FI,Finland,319,316
+Ischemic heart disease,NCD,AT,Austria,395,381
+Stroke,NCD,WORLD,World,59550,56164
+Stroke,NCD,US,United States,12542,11968
+Stroke,NCD,GB,United Kingdom,4089,4006
+Stroke,NCD,DE,Germany,3355,3209
+Stroke,NCD,CN,China,19609,17473
+Stroke,NCD,JP,Japan,2971,2818
+Stroke,NCD,FR,France,1630,1586
+Stroke,NCD,IT,Italy,2329,2299
+Stroke,NCD,CA,Canada,2739,2651
+Stroke,NCD,AU,Australia,2378,2332
+Stroke,NCD,ES,Spain,1652,1607
+Stroke,NCD,NL,Netherlands,1367,1348
+Stroke,NCD,KR,South Korea,2214,2120
+Stroke,NCD,IN,India,1640,1592
+Stroke,NCD,BR,Brazil,1046,1015
+Stroke,NCD,SE,Sweden,1090,1063
+Stroke,NCD,CH,Switzerland,1498,1463
+Stroke,NCD,BE,Belgium,652,642
+Stroke,NCD,NO,Norway,486,483
+Stroke,NCD,DK,Denmark,835,822
+Stroke,NCD,PL,Poland,706,691
+Stroke,NCD,IL,Israel,337,330
+Stroke,NCD,IE,Ireland,417,414
+Stroke,NCD,NZ,New Zealand,345,339
+Stroke,NCD,FI,Finland,450,440
+Stroke,NCD,AT,Austria,586,575
+Atrial fibrillation,NCD,WORLD,World,20388,20104
+Atrial fibrillation,NCD,US,United States,4950,4884
+Atrial fibrillation,NCD,GB,United Kingdom,2296,2280
+Atrial fibrillation,NCD,DE,Germany,1556,1544
+Atrial fibrillation,NCD,CN,China,4007,3867
+Atrial fibrillation,NCD,JP,Japan,1593,1580
+Atrial fibrillation,NCD,FR,France,694,686
+Atrial fibrillation,NCD,IT,Italy,1544,1539
+Atrial fibrillation,NCD,CA,Canada,1115,1101
+Atrial fibrillation,NCD,AU,Australia,753,747
+Atrial fibrillation,NCD,ES,Spain,756,750
+Atrial fibrillation,NCD,NL,Netherlands,999,990
+Atrial fibrillation,NCD,KR,South Korea,735,733
+Atrial fibrillation,NCD,IN,India,274,274
+Atrial fibrillation,NCD,BR,Brazil,250,249
+Atrial fibrillation,NCD,SE,Sweden,502,500
+Atrial fibrillation,NCD,CH,Switzerland,468,464
+Atrial fibrillation,NCD,BE,Belgium,493,486
+Atrial fibrillation,NCD,NO,Norway,191,190
+Atrial fibrillation,NCD,DK,Denmark,1219,1207
+Atrial fibrillation,NCD,PL,Poland,556,554
+Atrial fibrillation,NCD,IL,Israel,185,180
+Atrial fibrillation,NCD,IE,Ireland,121,120
+Atrial fibrillation,NCD,NZ,New Zealand,76,76
+Atrial fibrillation,NCD,FI,Finland,188,188
+Atrial fibrillation,NCD,AT,Austria,245,243
+Rheumatic heart disease,NCD,WORLD,World,1021,1015
+Rheumatic heart disease,NCD,US,United States,216,216
+Rheumatic heart disease,NCD,GB,United Kingdom,59,59
+Rheumatic heart disease,NCD,DE,Germany,13,13
+Rheumatic heart disease,NCD,CN,China,124,122
+Rheumatic heart disease,NCD,JP,Japan,3,3
+Rheumatic heart disease,NCD,FR,France,19,19
+Rheumatic heart disease,NCD,IT,Italy,18,18
+Rheumatic heart disease,NCD,CA,Canada,26,26
+Rheumatic heart disease,NCD,AU,Australia,162,158
+Rheumatic heart disease,NCD,ES,Spain,3,3
+Rheumatic heart disease,NCD,NL,Netherlands,12,12
+Rheumatic heart disease,NCD,KR,South Korea,13,13
+Rheumatic heart disease,NCD,IN,India,145,145
+Rheumatic heart disease,NCD,BR,Brazil,60,60
+Rheumatic heart disease,NCD,SE,Sweden,7,7
+Rheumatic heart disease,NCD,CH,Switzerland,14,14
+Rheumatic heart disease,NCD,BE,Belgium,8,8
+Rheumatic heart disease,NCD,NO,Norway,4,4
+Rheumatic heart disease,NCD,DK,Denmark,8,7
+Rheumatic heart disease,NCD,PL,Poland,4,4
+Rheumatic heart disease,NCD,IL,Israel,3,3
+Rheumatic heart disease,NCD,IE,Ireland,8,8
+Rheumatic heart disease,NCD,NZ,New Zealand,76,76
+Rheumatic heart disease,NCD,FI,Finland,4,4
+Rheumatic heart disease,NCD,AT,Austria,1,1
+Aortic aneurysm,NCD,WORLD,World,9978,9654
+Aortic aneurysm,NCD,US,United States,2087,1995
+Aortic aneurysm,NCD,GB,United Kingdom,725,710
+Aortic aneurysm,NCD,DE,Germany,613,598
+Aortic aneurysm,NCD,CN,China,2854,2681
+Aortic aneurysm,NCD,JP,Japan,995,956
+Aortic aneurysm,NCD,FR,France,281,275
+Aortic aneurysm,NCD,IT,Italy,547,547
+Aortic aneurysm,NCD,CA,Canada,264,261
+Aortic aneurysm,NCD,AU,Australia,195,188
+Aortic aneurysm,NCD,ES,Spain,189,182
+Aortic aneurysm,NCD,NL,Netherlands,341,339
+Aortic aneurysm,NCD,KR,South Korea,151,149
+Aortic aneurysm,NCD,IN,India,139,139
+Aortic aneurysm,NCD,BR,Brazil,94,90
+Aortic aneurysm,NCD,SE,Sweden,248,244
+Aortic aneurysm,NCD,CH,Switzerland,159,158
+Aortic aneurysm,NCD,BE,Belgium,104,104
+Aortic aneurysm,NCD,NO,Norway,56,56
+Aortic aneurysm,NCD,DK,Denmark,145,143
+Aortic aneurysm,NCD,PL,Poland,116,116
+Aortic aneurysm,NCD,IL,Israel,44,43
+Aortic aneurysm,NCD,IE,Ireland,39,39
+Aortic aneurysm,NCD,NZ,New Zealand,55,54
+Aortic aneurysm,NCD,FI,Finland,85,85
+Aortic aneurysm,NCD,AT,Austria,96,94
+Peripheral arterial disease,NCD,WORLD,World,4284,4244
+Peripheral arterial disease,NCD,US,United States,1268,1249
+Peripheral arterial disease,NCD,GB,United Kingdom,425,424
+Peripheral arterial disease,NCD,DE,Germany,273,271
+Peripheral arterial disease,NCD,CN,China,425,412
+Peripheral arterial disease,NCD,JP,Japan,338,337
+Peripheral arterial disease,NCD,FR,France,137,135
+Peripheral arterial disease,NCD,IT,Italy,247,247
+Peripheral arterial disease,NCD,CA,Canada,164,164
+Peripheral arterial disease,NCD,AU,Australia,152,151
+Peripheral arterial disease,NCD,ES,Spain,88,86
+Peripheral arterial disease,NCD,NL,Netherlands,157,156
+Peripheral arterial disease,NCD,KR,South Korea,66,65
+Peripheral arterial disease,NCD,IN,India,82,82
+Peripheral arterial disease,NCD,BR,Brazil,110,110
+Peripheral arterial disease,NCD,SE,Sweden,109,108
+Peripheral arterial disease,NCD,CH,Switzerland,94,94
+Peripheral arterial disease,NCD,BE,Belgium,47,47
+Peripheral arterial disease,NCD,NO,Norway,15,15
+Peripheral arterial disease,NCD,DK,Denmark,79,79
+Peripheral arterial disease,NCD,PL,Poland,54,53
+Peripheral arterial disease,NCD,IL,Israel,25,25
+Peripheral arterial disease,NCD,IE,Ireland,36,35
+Peripheral arterial disease,NCD,NZ,New Zealand,12,12
+Peripheral arterial disease,NCD,FI,Finland,51,51
+Peripheral arterial disease,NCD,AT,Austria,100,100
+Endocarditis,NCD,WORLD,World,5036,4997
+Endocarditis,NCD,US,United States,1436,1421
+Endocarditis,NCD,GB,United Kingdom,285,282
+Endocarditis,NCD,DE,Germany,245,240
+Endocarditis,NCD,CN,China,323,323
+Endocarditis,NCD,JP,Japan,365,361
+Endocarditis,NCD,FR,France,269,267
+Endocarditis,NCD,IT,Italy,321,321
+Endocarditis,NCD,CA,Canada,121,120
+Endocarditis,NCD,AU,Australia,112,111
+Endocarditis,NCD,ES,Spain,313,308
+Endocarditis,NCD,NL,Netherlands,103,102
+Endocarditis,NCD,KR,South Korea,59,57
+Endocarditis,NCD,IN,India,155,155
+Endocarditis,NCD,BR,Brazil,85,84
+Endocarditis,NCD,SE,Sweden,70,70
+Endocarditis,NCD,CH,Switzerland,130,126
+Endocarditis,NCD,BE,Belgium,87,85
+Endocarditis,NCD,NO,Norway,12,12
+Endocarditis,NCD,DK,Denmark,98,96
+Endocarditis,NCD,PL,Poland,77,76
+Endocarditis,NCD,IL,Israel,39,39
+Endocarditis,NCD,IE,Ireland,38,38
+Endocarditis,NCD,NZ,New Zealand,9,9
+Endocarditis,NCD,FI,Finland,13,13
+Endocarditis,NCD,AT,Austria,30,30
+Pulmonary arterial hypertension,NCD,WORLD,World,3225,2997
+Pulmonary arterial hypertension,NCD,US,United States,935,899
+Pulmonary arterial hypertension,NCD,GB,United Kingdom,283,275
+Pulmonary arterial hypertension,NCD,DE,Germany,246,239
+Pulmonary arterial hypertension,NCD,CN,China,866,742
+Pulmonary arterial hypertension,NCD,JP,Japan,196,184
+Pulmonary arterial hypertension,NCD,FR,France,203,199
+Pulmonary arterial hypertension,NCD,IT,Italy,191,188
+Pulmonary arterial hypertension,NCD,CA,Canada,147,139
+Pulmonary arterial hypertension,NCD,AU,Australia,51,50
+Pulmonary arterial hypertension,NCD,ES,Spain,98,96
+Pulmonary arterial hypertension,NCD,NL,Netherlands,115,113
+Pulmonary arterial hypertension,NCD,KR,South Korea,41,37
+Pulmonary arterial hypertension,NCD,IN,India,54,54
+Pulmonary arterial hypertension,NCD,BR,Brazil,88,67
+Pulmonary arterial hypertension,NCD,SE,Sweden,60,60
+Pulmonary arterial hypertension,NCD,CH,Switzerland,93,91
+Pulmonary arterial hypertension,NCD,BE,Belgium,69,68
+Pulmonary arterial hypertension,NCD,NO,Norway,6,6
+Pulmonary arterial hypertension,NCD,DK,Denmark,15,15
+Pulmonary arterial hypertension,NCD,PL,Poland,93,90
+Pulmonary arterial hypertension,NCD,IL,Israel,11,11
+Pulmonary arterial hypertension,NCD,IE,Ireland,28,28
+Pulmonary arterial hypertension,NCD,NZ,New Zealand,7,7
+Pulmonary arterial hypertension,NCD,FI,Finland,6,5
+Pulmonary arterial hypertension,NCD,AT,Austria,51,51
+Cardiomyopathy & myocarditis,NCD,WORLD,World,17773,16505
+Cardiomyopathy & myocarditis,NCD,US,United States,5022,4782
+Cardiomyopathy & myocarditis,NCD,GB,United Kingdom,1506,1440
+Cardiomyopathy & myocarditis,NCD,DE,Germany,956,896
+Cardiomyopathy & myocarditis,NCD,CN,China,3846,3189
+Cardiomyopathy & myocarditis,NCD,JP,Japan,1092,1044
+Cardiomyopathy & myocarditis,NCD,FR,France,561,537
+Cardiomyopathy & myocarditis,NCD,IT,Italy,1619,1574
+Cardiomyopathy & myocarditis,NCD,CA,Canada,711,669
+Cardiomyopathy & myocarditis,NCD,AU,Australia,442,422
+Cardiomyopathy & myocarditis,NCD,ES,Spain,666,657
+Cardiomyopathy & myocarditis,NCD,NL,Netherlands,651,624
+Cardiomyopathy & myocarditis,NCD,KR,South Korea,288,268
+Cardiomyopathy & myocarditis,NCD,IN,India,527,498
+Cardiomyopathy & myocarditis,NCD,BR,Brazil,322,299
+Cardiomyopathy & myocarditis,NCD,SE,Sweden,204,193
+Cardiomyopathy & myocarditis,NCD,CH,Switzerland,342,317
+Cardiomyopathy & myocarditis,NCD,BE,Belgium,223,214
+Cardiomyopathy & myocarditis,NCD,NO,Norway,89,82
+Cardiomyopathy & myocarditis,NCD,DK,Denmark,206,197
+Cardiomyopathy & myocarditis,NCD,PL,Poland,338,328
+Cardiomyopathy & myocarditis,NCD,IL,Israel,178,174
+Cardiomyopathy & myocarditis,NCD,IE,Ireland,83,78
+Cardiomyopathy & myocarditis,NCD,NZ,New Zealand,35,28
+Cardiomyopathy & myocarditis,NCD,FI,Finland,70,65
+Cardiomyopathy & myocarditis,NCD,AT,Austria,148,144
+Congenital heart disease,NCD,WORLD,World,10731,10666
+Congenital heart disease,NCD,US,United States,3583,3553
+Congenital heart disease,NCD,GB,United Kingdom,692,692
+Congenital heart disease,NCD,DE,Germany,633,630
+Congenital heart disease,NCD,CN,China,1346,1331
+Congenital heart disease,NCD,JP,Japan,671,665
+Congenital heart disease,NCD,FR,France,282,278
+Congenital heart disease,NCD,IT,Italy,496,494
+Congenital heart disease,NCD,CA,Canada,670,669
+Congenital heart disease,NCD,AU,Australia,272,271
+Congenital heart disease,NCD,ES,Spain,237,237
+Congenital heart disease,NCD,NL,Netherlands,352,350
+Congenital heart disease,NCD,KR,South Korea,190,187
+Congenital heart disease,NCD,IN,India,497,497
+Congenital heart disease,NCD,BR,Brazil,133,133
+Congenital heart disease,NCD,SE,Sweden,190,190
+Congenital heart disease,NCD,CH,Switzerland,218,217
+Congenital heart disease,NCD,BE,Belgium,218,215
+Congenital heart disease,NCD,NO,Norway,70,70
+Congenital heart disease,NCD,DK,Denmark,134,134
+Congenital heart disease,NCD,PL,Poland,174,172
+Congenital heart disease,NCD,IL,Israel,53,53
+Congenital heart disease,NCD,IE,Ireland,75,75
+Congenital heart disease,NCD,NZ,New Zealand,60,60
+Congenital heart disease,NCD,FI,Finland,45,45
+Congenital heart disease,NCD,AT,Austria,99,99
+COPD,NCD,WORLD,World,15774,15404
+COPD,NCD,US,United States,2879,2848
+COPD,NCD,GB,United Kingdom,1682,1672
+COPD,NCD,DE,Germany,708,704
+COPD,NCD,CN,China,4296,4060
+COPD,NCD,JP,Japan,702,677
+COPD,NCD,FR,France,455,447
+COPD,NCD,IT,Italy,715,705
+COPD,NCD,CA,Canada,861,855
+COPD,NCD,AU,Australia,628,620
+COPD,NCD,ES,Spain,842,838
+COPD,NCD,NL,Netherlands,619,614
+COPD,NCD,KR,South Korea,528,507
+COPD,NCD,IN,India,512,504
+COPD,NCD,BR,Brazil,333,318
+COPD,NCD,SE,Sweden,412,411
+COPD,NCD,CH,Switzerland,244,241
+COPD,NCD,BE,Belgium,305,303
+COPD,NCD,NO,Norway,114,114
+COPD,NCD,DK,Denmark,340,340
+COPD,NCD,PL,Poland,145,144
+COPD,NCD,IL,Israel,66,66
+COPD,NCD,IE,Ireland,95,93
+COPD,NCD,NZ,New Zealand,61,60
+COPD,NCD,FI,Finland,52,52
+COPD,NCD,AT,Austria,142,139
+Asthma,NCD,WORLD,World,18950,17768
+Asthma,NCD,US,United States,4589,4453
+Asthma,NCD,GB,United Kingdom,2259,2232
+Asthma,NCD,DE,Germany,738,698
+Asthma,NCD,CN,China,3791,3155
+Asthma,NCD,JP,Japan,797,755
+Asthma,NCD,FR,France,730,714
+Asthma,NCD,IT,Italy,1188,1174
+Asthma,NCD,CA,Canada,895,849
+Asthma,NCD,AU,Australia,945,919
+Asthma,NCD,ES,Spain,953,943
+Asthma,NCD,NL,Netherlands,634,626
+Asthma,NCD,KR,South Korea,716,650
+Asthma,NCD,IN,India,559,536
+Asthma,NCD,BR,Brazil,444,417
+Asthma,NCD,SE,Sweden,688,673
+Asthma,NCD,CH,Switzerland,318,308
+Asthma,NCD,BE,Belgium,399,387
+Asthma,NCD,NO,Norway,130,130
+Asthma,NCD,DK,Denmark,428,423
+Asthma,NCD,PL,Poland,425,411
+Asthma,NCD,IL,Israel,71,69
+Asthma,NCD,IE,Ireland,127,126
+Asthma,NCD,NZ,New Zealand,169,169
+Asthma,NCD,FI,Finland,288,284
+Asthma,NCD,AT,Austria,136,133
+Interstitial lung disease & sarcoidosis,NCD,WORLD,World,13704,12824
+Interstitial lung disease & sarcoidosis,NCD,US,United States,3176,3087
+Interstitial lung disease & sarcoidosis,NCD,GB,United Kingdom,1020,1007
+Interstitial lung disease & sarcoidosis,NCD,DE,Germany,671,651
+Interstitial lung disease & sarcoidosis,NCD,CN,China,3484,2870
+Interstitial lung disease & sarcoidosis,NCD,JP,Japan,1599,1553
+Interstitial lung disease & sarcoidosis,NCD,FR,France,614,602
+Interstitial lung disease & sarcoidosis,NCD,IT,Italy,870,860
+Interstitial lung disease & sarcoidosis,NCD,CA,Canada,519,501
+Interstitial lung disease & sarcoidosis,NCD,AU,Australia,375,367
+Interstitial lung disease & sarcoidosis,NCD,ES,Spain,482,477
+Interstitial lung disease & sarcoidosis,NCD,NL,Netherlands,376,371
+Interstitial lung disease & sarcoidosis,NCD,KR,South Korea,434,414
+Interstitial lung disease & sarcoidosis,NCD,IN,India,452,433
+Interstitial lung disease & sarcoidosis,NCD,BR,Brazil,158,155
+Interstitial lung disease & sarcoidosis,NCD,SE,Sweden,139,137
+Interstitial lung disease & sarcoidosis,NCD,CH,Switzerland,214,212
+Interstitial lung disease & sarcoidosis,NCD,BE,Belgium,207,202
+Interstitial lung disease & sarcoidosis,NCD,NO,Norway,82,82
+Interstitial lung disease & sarcoidosis,NCD,DK,Denmark,142,139
+Interstitial lung disease & sarcoidosis,NCD,PL,Poland,152,148
+Interstitial lung disease & sarcoidosis,NCD,IL,Israel,75,72
+Interstitial lung disease & sarcoidosis,NCD,IE,Ireland,103,102
+Interstitial lung disease & sarcoidosis,NCD,NZ,New Zealand,27,27
+Interstitial lung disease & sarcoidosis,NCD,FI,Finland,68,66
+Interstitial lung disease & sarcoidosis,NCD,AT,Austria,81,80
+Alzheimer's & other dementias,NCD,WORLD,World,54777,51155
+Alzheimer's & other dementias,NCD,US,United States,17192,16385
+Alzheimer's & other dementias,NCD,GB,United Kingdom,6428,6297
+Alzheimer's & other dementias,NCD,DE,Germany,2784,2662
+Alzheimer's & other dementias,NCD,CN,China,11148,9736
+Alzheimer's & other dementias,NCD,JP,Japan,2209,2082
+Alzheimer's & other dementias,NCD,FR,France,1711,1642
+Alzheimer's & other dementias,NCD,IT,Italy,2688,2586
+Alzheimer's & other dementias,NCD,CA,Canada,2706,2578
+Alzheimer's & other dementias,NCD,AU,Australia,2904,2834
+Alzheimer's & other dementias,NCD,ES,Spain,2284,2174
+Alzheimer's & other dementias,NCD,NL,Netherlands,2073,2028
+Alzheimer's & other dementias,NCD,KR,South Korea,2116,1952
+Alzheimer's & other dementias,NCD,IN,India,2531,2323
+Alzheimer's & other dementias,NCD,BR,Brazil,1069,1001
+Alzheimer's & other dementias,NCD,SE,Sweden,2215,2175
+Alzheimer's & other dementias,NCD,CH,Switzerland,959,927
+Alzheimer's & other dementias,NCD,BE,Belgium,770,738
+Alzheimer's & other dementias,NCD,NO,Norway,786,769
+Alzheimer's & other dementias,NCD,DK,Denmark,699,681
+Alzheimer's & other dementias,NCD,PL,Poland,503,468
+Alzheimer's & other dementias,NCD,IL,Israel,386,351
+Alzheimer's & other dementias,NCD,IE,Ireland,597,586
+Alzheimer's & other dementias,NCD,NZ,New Zealand,234,228
+Alzheimer's & other dementias,NCD,FI,Finland,452,437
+Alzheimer's & other dementias,NCD,AT,Austria,369,350
+Migraine,NCD,WORLD,World,7220,6949
+Migraine,NCD,US,United States,1924,1864
+Migraine,NCD,GB,United Kingdom,564,556
+Migraine,NCD,DE,Germany,448,444
+Migraine,NCD,CN,China,1171,1059
+Migraine,NCD,JP,Japan,242,239
+Migraine,NCD,FR,France,142,130
+Migraine,NCD,IT,Italy,798,779
+Migraine,NCD,CA,Canada,186,180
+Migraine,NCD,AU,Australia,200,198
+Migraine,NCD,ES,Spain,391,389
+Migraine,NCD,NL,Netherlands,211,204
+Migraine,NCD,KR,South Korea,186,184
+Migraine,NCD,IN,India,278,273
+Migraine,NCD,BR,Brazil,162,156
+Migraine,NCD,SE,Sweden,77,72
+Migraine,NCD,CH,Switzerland,153,152
+Migraine,NCD,BE,Belgium,81,81
+Migraine,NCD,NO,Norway,81,81
+Migraine,NCD,DK,Denmark,403,380
+Migraine,NCD,PL,Poland,135,133
+Migraine,NCD,IL,Israel,72,72
+Migraine,NCD,IE,Ireland,40,40
+Migraine,NCD,NZ,New Zealand,30,30
+Migraine,NCD,FI,Finland,44,38
+Migraine,NCD,AT,Austria,87,85
+Depressive disorders,NCD,WORLD,World,59256,56450
+Depressive disorders,NCD,US,United States,14311,14050
+Depressive disorders,NCD,GB,United Kingdom,4471,4428
+Depressive disorders,NCD,DE,Germany,3010,2947
+Depressive disorders,NCD,CN,China,17760,16007
+Depressive disorders,NCD,JP,Japan,1774,1668
+Depressive disorders,NCD,FR,France,979,938
+Depressive disorders,NCD,IT,Italy,1746,1715
+Depressive disorders,NCD,CA,Canada,3095,3026
+Depressive disorders,NCD,AU,Australia,2545,2523
+Depressive disorders,NCD,ES,Spain,1559,1530
+Depressive disorders,NCD,NL,Netherlands,1708,1691
+Depressive disorders,NCD,KR,South Korea,2207,2132
+Depressive disorders,NCD,IN,India,1534,1473
+Depressive disorders,NCD,BR,Brazil,1471,1342
+Depressive disorders,NCD,SE,Sweden,1111,1096
+Depressive disorders,NCD,CH,Switzerland,826,812
+Depressive disorders,NCD,BE,Belgium,576,573
+Depressive disorders,NCD,NO,Norway,672,668
+Depressive disorders,NCD,DK,Denmark,793,778
+Depressive disorders,NCD,PL,Poland,880,840
+Depressive disorders,NCD,IL,Israel,530,515
+Depressive disorders,NCD,IE,Ireland,408,403
+Depressive disorders,NCD,NZ,New Zealand,229,226
+Depressive disorders,NCD,FI,Finland,430,425
+Depressive disorders,NCD,AT,Austria,405,399
+Anxiety disorders,NCD,WORLD,World,4447,4417
+Anxiety disorders,NCD,US,United States,1104,1100
+Anxiety disorders,NCD,GB,United Kingdom,378,374
+Anxiety disorders,NCD,DE,Germany,412,408
+Anxiety disorders,NCD,CN,China,859,847
+Anxiety disorders,NCD,JP,Japan,110,109
+Anxiety disorders,NCD,FR,France,72,70
+Anxiety disorders,NCD,IT,Italy,147,147
+Anxiety disorders,NCD,CA,Canada,277,277
+Anxiety disorders,NCD,AU,Australia,301,301
+Anxiety disorders,NCD,ES,Spain,100,100
+Anxiety disorders,NCD,NL,Netherlands,204,204
+Anxiety disorders,NCD,KR,South Korea,151,150
+Anxiety disorders,NCD,IN,India,94,94
+Anxiety disorders,NCD,BR,Brazil,97,96
+Anxiety disorders,NCD,SE,Sweden,112,112
+Anxiety disorders,NCD,CH,Switzerland,79,78
+Anxiety disorders,NCD,BE,Belgium,32,32
+Anxiety disorders,NCD,NO,Norway,80,80
+Anxiety disorders,NCD,DK,Denmark,52,52
+Anxiety disorders,NCD,PL,Poland,60,59
+Anxiety disorders,NCD,IL,Israel,73,73
+Anxiety disorders,NCD,IE,Ireland,32,32
+Anxiety disorders,NCD,NZ,New Zealand,19,19
+Anxiety disorders,NCD,FI,Finland,38,38
+Anxiety disorders,NCD,AT,Austria,29,29
+Autism,NCD,WORLD,World,19789,19003
+Autism,NCD,US,United States,6728,6561
+Autism,NCD,GB,United Kingdom,2513,2472
+Autism,NCD,DE,Germany,572,537
+Autism,NCD,CN,China,2710,2479
+Autism,NCD,JP,Japan,635,587
+Autism,NCD,FR,France,529,492
+Autism,NCD,IT,Italy,1160,1106
+Autism,NCD,CA,Canada,1137,1094
+Autism,NCD,AU,Australia,1190,1177
+Autism,NCD,ES,Spain,579,565
+Autism,NCD,NL,Netherlands,537,527
+Autism,NCD,KR,South Korea,320,300
+Autism,NCD,IN,India,555,525
+Autism,NCD,BR,Brazil,400,381
+Autism,NCD,SE,Sweden,415,407
+Autism,NCD,CH,Switzerland,306,295
+Autism,NCD,BE,Belgium,225,219
+Autism,NCD,NO,Norway,189,188
+Autism,NCD,DK,Denmark,184,175
+Autism,NCD,PL,Poland,233,221
+Autism,NCD,IL,Israel,400,384
+Autism,NCD,IE,Ireland,232,224
+Autism,NCD,NZ,New Zealand,130,125
+Autism,NCD,FI,Finland,84,83
+Autism,NCD,AT,Austria,120,112
+ADHD,NCD,WORLD,World,8387,8265
+ADHD,NCD,US,United States,2492,2477
+ADHD,NCD,GB,United Kingdom,952,944
+ADHD,NCD,DE,Germany,524,515
+ADHD,NCD,CN,China,1076,1041
+ADHD,NCD,JP,Japan,261,252
+ADHD,NCD,FR,France,214,207
+ADHD,NCD,IT,Italy,338,337
+ADHD,NCD,CA,Canada,483,479
+ADHD,NCD,AU,Australia,421,421
+ADHD,NCD,ES,Spain,372,368
+ADHD,NCD,NL,Netherlands,401,399
+ADHD,NCD,KR,South Korea,225,215
+ADHD,NCD,IN,India,190,188
+ADHD,NCD,BR,Brazil,194,187
+ADHD,NCD,SE,Sweden,397,395
+ADHD,NCD,CH,Switzerland,185,184
+ADHD,NCD,BE,Belgium,94,94
+ADHD,NCD,NO,Norway,254,252
+ADHD,NCD,DK,Denmark,218,216
+ADHD,NCD,PL,Poland,78,76
+ADHD,NCD,IL,Israel,217,216
+ADHD,NCD,IE,Ireland,103,103
+ADHD,NCD,NZ,New Zealand,46,44
+ADHD,NCD,FI,Finland,80,79
+ADHD,NCD,AT,Austria,40,40
+Eating disorders,NCD,WORLD,World,6840,6821
+Eating disorders,NCD,US,United States,2150,2144
+Eating disorders,NCD,GB,United Kingdom,935,934
+Eating disorders,NCD,DE,Germany,590,585
+Eating disorders,NCD,CN,China,220,218
+Eating disorders,NCD,JP,Japan,174,174
+Eating disorders,NCD,FR,France,277,276
+Eating disorders,NCD,IT,Italy,702,698
+Eating disorders,NCD,CA,Canada,485,485
+Eating disorders,NCD,AU,Australia,744,742
+Eating disorders,NCD,ES,Spain,314,314
+Eating disorders,NCD,NL,Netherlands,210,209
+Eating disorders,NCD,KR,South Korea,43,43
+Eating disorders,NCD,IN,India,49,49
+Eating disorders,NCD,BR,Brazil,90,89
+Eating disorders,NCD,SE,Sweden,275,274
+Eating disorders,NCD,CH,Switzerland,112,111
+Eating disorders,NCD,BE,Belgium,67,67
+Eating disorders,NCD,NO,Norway,154,154
+Eating disorders,NCD,DK,Denmark,195,195
+Eating disorders,NCD,PL,Poland,118,117
+Eating disorders,NCD,IL,Israel,89,88
+Eating disorders,NCD,IE,Ireland,54,54
+Eating disorders,NCD,NZ,New Zealand,54,54
+Eating disorders,NCD,FI,Finland,49,49
+Eating disorders,NCD,AT,Austria,92,92
+Alcohol use disorders,NCD,WORLD,World,3821,3733
+Alcohol use disorders,NCD,US,United States,1758,1713
+Alcohol use disorders,NCD,GB,United Kingdom,201,199
+Alcohol use disorders,NCD,DE,Germany,251,248
+Alcohol use disorders,NCD,CN,China,268,249
+Alcohol use disorders,NCD,JP,Japan,74,74
+Alcohol use disorders,NCD,FR,France,143,142
+Alcohol use disorders,NCD,IT,Italy,118,113
+Alcohol use disorders,NCD,CA,Canada,176,175
+Alcohol use disorders,NCD,AU,Australia,123,123
+Alcohol use disorders,NCD,ES,Spain,116,113
+Alcohol use disorders,NCD,NL,Netherlands,86,85
+Alcohol use disorders,NCD,KR,South Korea,61,58
+Alcohol use disorders,NCD,IN,India,244,242
+Alcohol use disorders,NCD,BR,Brazil,71,67
+Alcohol use disorders,NCD,SE,Sweden,140,137
+Alcohol use disorders,NCD,CH,Switzerland,55,55
+Alcohol use disorders,NCD,BE,Belgium,77,77
+Alcohol use disorders,NCD,NO,Norway,33,33
+Alcohol use disorders,NCD,DK,Denmark,87,86
+Alcohol use disorders,NCD,PL,Poland,71,70
+Alcohol use disorders,NCD,IL,Israel,18,18
+Alcohol use disorders,NCD,IE,Ireland,18,18
+Alcohol use disorders,NCD,NZ,New Zealand,10,10
+Alcohol use disorders,NCD,FI,Finland,27,27
+Alcohol use disorders,NCD,AT,Austria,26,23
+Opioid use disorders,NCD,WORLD,World,5032,4883
+Opioid use disorders,NCD,US,United States,3686,3587
+Opioid use disorders,NCD,GB,United Kingdom,173,163
+Opioid use disorders,NCD,DE,Germany,50,49
+Opioid use disorders,NCD,CN,China,181,158
+Opioid use disorders,NCD,JP,Japan,5,5
+Opioid use disorders,NCD,FR,France,52,45
+Opioid use disorders,NCD,IT,Italy,51,40
+Opioid use disorders,NCD,CA,Canada,261,252
+Opioid use disorders,NCD,AU,Australia,113,113
+Opioid use disorders,NCD,ES,Spain,47,45
+Opioid use disorders,NCD,NL,Netherlands,28,27
+Opioid use disorders,NCD,KR,South Korea,12,12
+Opioid use disorders,NCD,IN,India,103,102
+Opioid use disorders,NCD,BR,Brazil,23,22
+Opioid use disorders,NCD,SE,Sweden,27,27
+Opioid use disorders,NCD,CH,Switzerland,35,34
+Opioid use disorders,NCD,BE,Belgium,5,5
+Opioid use disorders,NCD,NO,Norway,44,41
+Opioid use disorders,NCD,DK,Denmark,11,11
+Opioid use disorders,NCD,PL,Poland,14,14
+Opioid use disorders,NCD,IL,Israel,17,17
+Opioid use disorders,NCD,IE,Ireland,17,17
+Opioid use disorders,NCD,NZ,New Zealand,6,6
+Opioid use disorders,NCD,FI,Finland,2,2
+Opioid use disorders,NCD,AT,Austria,9,9
+Fatty liver disease (NAFLD/MASLD),NCD,WORLD,World,21910,19271
+Fatty liver disease (NAFLD/MASLD),NCD,US,United States,4409,4007
+Fatty liver disease (NAFLD/MASLD),NCD,GB,United Kingdom,1222,1161
+Fatty liver disease (NAFLD/MASLD),NCD,DE,Germany,845,781
+Fatty liver disease (NAFLD/MASLD),NCD,CN,China,8513,7039
+Fatty liver disease (NAFLD/MASLD),NCD,JP,Japan,1177,993
+Fatty liver disease (NAFLD/MASLD),NCD,FR,France,524,485
+Fatty liver disease (NAFLD/MASLD),NCD,IT,Italy,1310,1268
+Fatty liver disease (NAFLD/MASLD),NCD,CA,Canada,463,421
+Fatty liver disease (NAFLD/MASLD),NCD,AU,Australia,525,486
+Fatty liver disease (NAFLD/MASLD),NCD,ES,Spain,790,721
+Fatty liver disease (NAFLD/MASLD),NCD,NL,Netherlands,333,304
+Fatty liver disease (NAFLD/MASLD),NCD,KR,South Korea,1278,1155
+Fatty liver disease (NAFLD/MASLD),NCD,IN,India,765,721
+Fatty liver disease (NAFLD/MASLD),NCD,BR,Brazil,336,285
+Fatty liver disease (NAFLD/MASLD),NCD,SE,Sweden,378,360
+Fatty liver disease (NAFLD/MASLD),NCD,CH,Switzerland,258,238
+Fatty liver disease (NAFLD/MASLD),NCD,BE,Belgium,269,253
+Fatty liver disease (NAFLD/MASLD),NCD,NO,Norway,37,32
+Fatty liver disease (NAFLD/MASLD),NCD,DK,Denmark,315,288
+Fatty liver disease (NAFLD/MASLD),NCD,PL,Poland,217,197
+Fatty liver disease (NAFLD/MASLD),NCD,IL,Israel,149,137
+Fatty liver disease (NAFLD/MASLD),NCD,IE,Ireland,59,51
+Fatty liver disease (NAFLD/MASLD),NCD,NZ,New Zealand,16,13
+Fatty liver disease (NAFLD/MASLD),NCD,FI,Finland,126,116
+Fatty liver disease (NAFLD/MASLD),NCD,AT,Austria,196,180
+Pancreatitis,NCD,WORLD,World,8352,7731
+Pancreatitis,NCD,US,United States,1690,1595
+Pancreatitis,NCD,GB,United Kingdom,342,315
+Pancreatitis,NCD,DE,Germany,285,261
+Pancreatitis,NCD,CN,China,2791,2432
+Pancreatitis,NCD,JP,Japan,527,504
+Pancreatitis,NCD,FR,France,113,108
+Pancreatitis,NCD,IT,Italy,259,255
+Pancreatitis,NCD,CA,Canada,108,101
+Pancreatitis,NCD,AU,Australia,125,120
+Pancreatitis,NCD,ES,Spain,213,207
+Pancreatitis,NCD,NL,Netherlands,116,115
+Pancreatitis,NCD,KR,South Korea,146,135
+Pancreatitis,NCD,IN,India,649,637
+Pancreatitis,NCD,BR,Brazil,39,33
+Pancreatitis,NCD,SE,Sweden,80,78
+Pancreatitis,NCD,CH,Switzerland,44,37
+Pancreatitis,NCD,BE,Belgium,47,44
+Pancreatitis,NCD,NO,Norway,32,32
+Pancreatitis,NCD,DK,Denmark,115,112
+Pancreatitis,NCD,PL,Poland,126,115
+Pancreatitis,NCD,IL,Israel,49,43
+Pancreatitis,NCD,IE,Ireland,24,23
+Pancreatitis,NCD,NZ,New Zealand,115,113
+Pancreatitis,NCD,FI,Finland,46,46
+Pancreatitis,NCD,AT,Austria,31,30
+Peptic ulcer disease,NCD,WORLD,World,1439,1169
+Peptic ulcer disease,NCD,US,United States,158,149
+Peptic ulcer disease,NCD,GB,United Kingdom,54,50
+Peptic ulcer disease,NCD,DE,Germany,32,25
+Peptic ulcer disease,NCD,CN,China,382,289
+Peptic ulcer disease,NCD,JP,Japan,101,97
+Peptic ulcer disease,NCD,FR,France,7,6
+Peptic ulcer disease,NCD,IT,Italy,38,33
+Peptic ulcer disease,NCD,CA,Canada,16,11
+Peptic ulcer disease,NCD,AU,Australia,24,24
+Peptic ulcer disease,NCD,ES,Spain,34,28
+Peptic ulcer disease,NCD,NL,Netherlands,10,8
+Peptic ulcer disease,NCD,KR,South Korea,64,59
+Peptic ulcer disease,NCD,IN,India,65,54
+Peptic ulcer disease,NCD,BR,Brazil,39,21
+Peptic ulcer disease,NCD,SE,Sweden,11,9
+Peptic ulcer disease,NCD,CH,Switzerland,3,3
+Peptic ulcer disease,NCD,BE,Belgium,5,3
+Peptic ulcer disease,NCD,NO,Norway,4,4
+Peptic ulcer disease,NCD,DK,Denmark,25,21
+Peptic ulcer disease,NCD,PL,Poland,5,3
+Peptic ulcer disease,NCD,IL,Israel,3,3
+Peptic ulcer disease,NCD,IE,Ireland,3,3
+Peptic ulcer disease,NCD,NZ,New Zealand,6,6
+Peptic ulcer disease,NCD,FI,Finland,2,2
+Peptic ulcer disease,NCD,AT,Austria,2,1
+GERD,NCD,WORLD,World,2349,2308
+GERD,NCD,US,United States,539,530
+GERD,NCD,GB,United Kingdom,141,139
+GERD,NCD,DE,Germany,41,41
+GERD,NCD,CN,China,547,528
+GERD,NCD,JP,Japan,162,161
+GERD,NCD,FR,France,66,66
+GERD,NCD,IT,Italy,180,177
+GERD,NCD,CA,Canada,45,45
+GERD,NCD,AU,Australia,80,80
+GERD,NCD,ES,Spain,42,42
+GERD,NCD,NL,Netherlands,24,24
+GERD,NCD,KR,South Korea,100,98
+GERD,NCD,IN,India,84,83
+GERD,NCD,BR,Brazil,57,56
+GERD,NCD,SE,Sweden,44,43
+GERD,NCD,CH,Switzerland,24,24
+GERD,NCD,BE,Belgium,35,34
+GERD,NCD,NO,Norway,22,22
+GERD,NCD,DK,Denmark,9,9
+GERD,NCD,PL,Poland,33,33
+GERD,NCD,IL,Israel,20,20
+GERD,NCD,IE,Ireland,8,8
+GERD,NCD,NZ,New Zealand,5,5
+GERD,NCD,FI,Finland,7,7
+GERD,NCD,AT,Austria,16,16
+Appendicitis,NCD,WORLD,World,3295,3291
+Appendicitis,NCD,US,United States,629,627
+Appendicitis,NCD,GB,United Kingdom,206,206
+Appendicitis,NCD,DE,Germany,85,85
+Appendicitis,NCD,CN,China,390,388
+Appendicitis,NCD,JP,Japan,126,126
+Appendicitis,NCD,FR,France,43,42
+Appendicitis,NCD,IT,Italy,113,112
+Appendicitis,NCD,CA,Canada,72,72
+Appendicitis,NCD,AU,Australia,82,81
+Appendicitis,NCD,ES,Spain,102,102
+Appendicitis,NCD,NL,Netherlands,51,51
+Appendicitis,NCD,KR,South Korea,67,67
+Appendicitis,NCD,IN,India,115,115
+Appendicitis,NCD,BR,Brazil,28,28
+Appendicitis,NCD,SE,Sweden,50,50
+Appendicitis,NCD,CH,Switzerland,26,26
+Appendicitis,NCD,BE,Belgium,12,12
+Appendicitis,NCD,NO,Norway,6,6
+Appendicitis,NCD,DK,Denmark,33,33
+Appendicitis,NCD,PL,Poland,10,10
+Appendicitis,NCD,IL,Israel,52,52
+Appendicitis,NCD,IE,Ireland,32,32
+Appendicitis,NCD,NZ,New Zealand,22,22
+Appendicitis,NCD,FI,Finland,47,47
+Appendicitis,NCD,AT,Austria,9,9
+Gallstones & biliary disease,NCD,WORLD,World,3487,3438
+Gallstones & biliary disease,NCD,US,United States,669,666
+Gallstones & biliary disease,NCD,GB,United Kingdom,191,186
+Gallstones & biliary disease,NCD,DE,Germany,52,52
+Gallstones & biliary disease,NCD,CN,China,801,775
+Gallstones & biliary disease,NCD,JP,Japan,281,279
+Gallstones & biliary disease,NCD,FR,France,51,49
+Gallstones & biliary disease,NCD,IT,Italy,132,131
+Gallstones & biliary disease,NCD,CA,Canada,49,49
+Gallstones & biliary disease,NCD,AU,Australia,84,84
+Gallstones & biliary disease,NCD,ES,Spain,107,107
+Gallstones & biliary disease,NCD,NL,Netherlands,29,29
+Gallstones & biliary disease,NCD,KR,South Korea,89,88
+Gallstones & biliary disease,NCD,IN,India,163,163
+Gallstones & biliary disease,NCD,BR,Brazil,39,38
+Gallstones & biliary disease,NCD,SE,Sweden,34,34
+Gallstones & biliary disease,NCD,CH,Switzerland,17,17
+Gallstones & biliary disease,NCD,BE,Belgium,10,10
+Gallstones & biliary disease,NCD,NO,Norway,8,8
+Gallstones & biliary disease,NCD,DK,Denmark,12,12
+Gallstones & biliary disease,NCD,PL,Poland,27,27
+Gallstones & biliary disease,NCD,IL,Israel,25,25
+Gallstones & biliary disease,NCD,IE,Ireland,21,21
+Gallstones & biliary disease,NCD,NZ,New Zealand,13,13
+Gallstones & biliary disease,NCD,FI,Finland,9,9
+Gallstones & biliary disease,NCD,AT,Austria,8,7
+Abdominal hernia,NCD,WORLD,World,3932,3896
+Abdominal hernia,NCD,US,United States,896,890
+Abdominal hernia,NCD,GB,United Kingdom,224,224
+Abdominal hernia,NCD,DE,Germany,160,160
+Abdominal hernia,NCD,CN,China,426,419
+Abdominal hernia,NCD,JP,Japan,247,245
+Abdominal hernia,NCD,FR,France,89,86
+Abdominal hernia,NCD,IT,Italy,168,165
+Abdominal hernia,NCD,CA,Canada,50,50
+Abdominal hernia,NCD,AU,Australia,97,97
+Abdominal hernia,NCD,ES,Spain,154,154
+Abdominal hernia,NCD,NL,Netherlands,87,87
+Abdominal hernia,NCD,KR,South Korea,63,62
+Abdominal hernia,NCD,IN,India,269,268
+Abdominal hernia,NCD,BR,Brazil,130,126
+Abdominal hernia,NCD,SE,Sweden,82,82
+Abdominal hernia,NCD,CH,Switzerland,73,72
+Abdominal hernia,NCD,BE,Belgium,68,67
+Abdominal hernia,NCD,NO,Norway,13,13
+Abdominal hernia,NCD,DK,Denmark,122,121
+Abdominal hernia,NCD,PL,Poland,29,27
+Abdominal hernia,NCD,IL,Israel,32,32
+Abdominal hernia,NCD,IE,Ireland,15,15
+Abdominal hernia,NCD,NZ,New Zealand,13,13
+Abdominal hernia,NCD,FI,Finland,22,22
+Abdominal hernia,NCD,AT,Austria,21,21
+Chronic kidney disease,NCD,WORLD,World,37440,35767
+Chronic kidney disease,NCD,US,United States,6919,6701
+Chronic kidney disease,NCD,GB,United Kingdom,2382,2324
+Chronic kidney disease,NCD,DE,Germany,1403,1353
+Chronic kidney disease,NCD,CN,China,9956,9094
+Chronic kidney disease,NCD,JP,Japan,2771,2641
+Chronic kidney disease,NCD,FR,France,1087,1062
+Chronic kidney disease,NCD,IT,Italy,1572,1558
+Chronic kidney disease,NCD,CA,Canada,1427,1395
+Chronic kidney disease,NCD,AU,Australia,1419,1391
+Chronic kidney disease,NCD,ES,Spain,1151,1131
+Chronic kidney disease,NCD,NL,Netherlands,828,809
+Chronic kidney disease,NCD,KR,South Korea,1341,1297
+Chronic kidney disease,NCD,IN,India,1432,1377
+Chronic kidney disease,NCD,BR,Brazil,1003,972
+Chronic kidney disease,NCD,SE,Sweden,734,713
+Chronic kidney disease,NCD,CH,Switzerland,423,407
+Chronic kidney disease,NCD,BE,Belgium,442,422
+Chronic kidney disease,NCD,NO,Norway,102,101
+Chronic kidney disease,NCD,DK,Denmark,495,484
+Chronic kidney disease,NCD,PL,Poland,572,566
+Chronic kidney disease,NCD,IL,Israel,200,190
+Chronic kidney disease,NCD,IE,Ireland,157,155
+Chronic kidney disease,NCD,NZ,New Zealand,158,157
+Chronic kidney disease,NCD,FI,Finland,116,116
+Chronic kidney disease,NCD,AT,Austria,297,292
+Kidney stones,NCD,WORLD,World,3965,3838
+Kidney stones,NCD,US,United States,782,758
+Kidney stones,NCD,GB,United Kingdom,288,285
+Kidney stones,NCD,DE,Germany,143,140
+Kidney stones,NCD,CN,China,1154,1116
+Kidney stones,NCD,JP,Japan,110,105
+Kidney stones,NCD,FR,France,160,156
+Kidney stones,NCD,IT,Italy,233,232
+Kidney stones,NCD,CA,Canada,149,147
+Kidney stones,NCD,AU,Australia,39,38
+Kidney stones,NCD,ES,Spain,115,115
+Kidney stones,NCD,NL,Netherlands,73,73
+Kidney stones,NCD,KR,South Korea,88,83
+Kidney stones,NCD,IN,India,210,197
+Kidney stones,NCD,BR,Brazil,62,61
+Kidney stones,NCD,SE,Sweden,24,24
+Kidney stones,NCD,CH,Switzerland,82,79
+Kidney stones,NCD,BE,Belgium,59,58
+Kidney stones,NCD,NO,Norway,43,43
+Kidney stones,NCD,DK,Denmark,24,24
+Kidney stones,NCD,PL,Poland,48,47
+Kidney stones,NCD,IL,Israel,42,40
+Kidney stones,NCD,IE,Ireland,27,27
+Kidney stones,NCD,NZ,New Zealand,6,6
+Kidney stones,NCD,FI,Finland,3,3
+Kidney stones,NCD,AT,Austria,81,81
+Benign prostatic hyperplasia,NCD,WORLD,World,2148,2052
+Benign prostatic hyperplasia,NCD,US,United States,427,418
+Benign prostatic hyperplasia,NCD,GB,United Kingdom,111,108
+Benign prostatic hyperplasia,NCD,DE,Germany,93,92
+Benign prostatic hyperplasia,NCD,CN,China,598,571
+Benign prostatic hyperplasia,NCD,JP,Japan,70,68
+Benign prostatic hyperplasia,NCD,FR,France,84,84
+Benign prostatic hyperplasia,NCD,IT,Italy,179,174
+Benign prostatic hyperplasia,NCD,CA,Canada,128,128
+Benign prostatic hyperplasia,NCD,AU,Australia,37,36
+Benign prostatic hyperplasia,NCD,ES,Spain,47,45
+Benign prostatic hyperplasia,NCD,NL,Netherlands,25,25
+Benign prostatic hyperplasia,NCD,KR,South Korea,130,120
+Benign prostatic hyperplasia,NCD,IN,India,67,63
+Benign prostatic hyperplasia,NCD,BR,Brazil,26,26
+Benign prostatic hyperplasia,NCD,SE,Sweden,8,8
+Benign prostatic hyperplasia,NCD,CH,Switzerland,46,46
+Benign prostatic hyperplasia,NCD,BE,Belgium,11,9
+Benign prostatic hyperplasia,NCD,NO,Norway,9,9
+Benign prostatic hyperplasia,NCD,DK,Denmark,10,10
+Benign prostatic hyperplasia,NCD,PL,Poland,29,25
+Benign prostatic hyperplasia,NCD,IL,Israel,11,11
+Benign prostatic hyperplasia,NCD,IE,Ireland,4,4
+Benign prostatic hyperplasia,NCD,NZ,New Zealand,10,10
+Benign prostatic hyperplasia,NCD,FI,Finland,12,12
+Benign prostatic hyperplasia,NCD,AT,Austria,25,25
+Osteoarthritis,NCD,WORLD,World,18629,16892
+Osteoarthritis,NCD,US,United States,3246,2975
+Osteoarthritis,NCD,GB,United Kingdom,1311,1246
+Osteoarthritis,NCD,DE,Germany,743,688
+Osteoarthritis,NCD,CN,China,6514,5525
+Osteoarthritis,NCD,JP,Japan,954,882
+Osteoarthritis,NCD,FR,France,496,472
+Osteoarthritis,NCD,IT,Italy,750,708
+Osteoarthritis,NCD,CA,Canada,666,623
+Osteoarthritis,NCD,AU,Australia,1055,1021
+Osteoarthritis,NCD,ES,Spain,463,432
+Osteoarthritis,NCD,NL,Netherlands,660,632
+Osteoarthritis,NCD,KR,South Korea,659,583
+Osteoarthritis,NCD,IN,India,583,562
+Osteoarthritis,NCD,BR,Brazil,349,324
+Osteoarthritis,NCD,SE,Sweden,334,322
+Osteoarthritis,NCD,CH,Switzerland,337,322
+Osteoarthritis,NCD,BE,Belgium,286,275
+Osteoarthritis,NCD,NO,Norway,210,206
+Osteoarthritis,NCD,DK,Denmark,378,369
+Osteoarthritis,NCD,PL,Poland,140,135
+Osteoarthritis,NCD,IL,Israel,59,48
+Osteoarthritis,NCD,IE,Ireland,96,94
+Osteoarthritis,NCD,NZ,New Zealand,116,112
+Osteoarthritis,NCD,FI,Finland,205,191
+Osteoarthritis,NCD,AT,Austria,180,174
+Gout,NCD,WORLD,World,2745,2551
+Gout,NCD,US,United States,513,498
+Gout,NCD,GB,United Kingdom,140,135
+Gout,NCD,DE,Germany,52,49
+Gout,NCD,CN,China,1221,1073
+Gout,NCD,JP,Japan,54,53
+Gout,NCD,FR,France,64,63
+Gout,NCD,IT,Italy,58,57
+Gout,NCD,CA,Canada,67,66
+Gout,NCD,AU,Australia,81,80
+Gout,NCD,ES,Spain,65,62
+Gout,NCD,NL,Netherlands,52,51
+Gout,NCD,KR,South Korea,151,144
+Gout,NCD,IN,India,52,51
+Gout,NCD,BR,Brazil,30,21
+Gout,NCD,SE,Sweden,31,31
+Gout,NCD,CH,Switzerland,20,20
+Gout,NCD,BE,Belgium,16,16
+Gout,NCD,NO,Norway,22,22
+Gout,NCD,DK,Denmark,23,23
+Gout,NCD,PL,Poland,12,12
+Gout,NCD,IL,Israel,13,13
+Gout,NCD,IE,Ireland,8,8
+Gout,NCD,NZ,New Zealand,189,189
+Gout,NCD,FI,Finland,4,4
+Gout,NCD,AT,Austria,8,8
+Atopic dermatitis,NCD,WORLD,World,8484,8023
+Atopic dermatitis,NCD,US,United States,2083,2014
+Atopic dermatitis,NCD,GB,United Kingdom,686,674
+Atopic dermatitis,NCD,DE,Germany,770,757
+Atopic dermatitis,NCD,CN,China,1433,1279
+Atopic dermatitis,NCD,JP,Japan,676,628
+Atopic dermatitis,NCD,FR,France,368,359
+Atopic dermatitis,NCD,IT,Italy,591,588
+Atopic dermatitis,NCD,CA,Canada,445,445
+Atopic dermatitis,NCD,AU,Australia,203,193
+Atopic dermatitis,NCD,ES,Spain,370,362
+Atopic dermatitis,NCD,NL,Netherlands,347,343
+Atopic dermatitis,NCD,KR,South Korea,674,566
+Atopic dermatitis,NCD,IN,India,164,152
+Atopic dermatitis,NCD,BR,Brazil,174,157
+Atopic dermatitis,NCD,SE,Sweden,152,149
+Atopic dermatitis,NCD,CH,Switzerland,237,227
+Atopic dermatitis,NCD,BE,Belgium,82,79
+Atopic dermatitis,NCD,NO,Norway,49,47
+Atopic dermatitis,NCD,DK,Denmark,417,415
+Atopic dermatitis,NCD,PL,Poland,225,222
+Atopic dermatitis,NCD,IL,Israel,96,96
+Atopic dermatitis,NCD,IE,Ireland,119,118
+Atopic dermatitis,NCD,NZ,New Zealand,37,27
+Atopic dermatitis,NCD,FI,Finland,65,65
+Atopic dermatitis,NCD,AT,Austria,79,78
+Acne,NCD,WORLD,World,2766,2713
+Acne,NCD,US,United States,572,570
+Acne,NCD,GB,United Kingdom,131,129
+Acne,NCD,DE,Germany,78,77
+Acne,NCD,CN,China,535,511
+Acne,NCD,JP,Japan,57,55
+Acne,NCD,FR,France,116,115
+Acne,NCD,IT,Italy,124,124
+Acne,NCD,CA,Canada,86,86
+Acne,NCD,AU,Australia,43,40
+Acne,NCD,ES,Spain,53,53
+Acne,NCD,NL,Netherlands,20,20
+Acne,NCD,KR,South Korea,100,97
+Acne,NCD,IN,India,173,165
+Acne,NCD,BR,Brazil,45,44
+Acne,NCD,SE,Sweden,8,8
+Acne,NCD,CH,Switzerland,39,39
+Acne,NCD,BE,Belgium,7,7
+Acne,NCD,NO,Norway,3,3
+Acne,NCD,DK,Denmark,24,24
+Acne,NCD,PL,Poland,85,84
+Acne,NCD,IL,Israel,21,20
+Acne,NCD,IE,Ireland,14,14
+Acne,NCD,NZ,New Zealand,5,5
+Acne,NCD,FI,Finland,11,11
+Acne,NCD,AT,Austria,1,1
+Urticaria,NCD,WORLD,World,1869,1846
+Urticaria,NCD,US,United States,303,301
+Urticaria,NCD,GB,United Kingdom,105,103
+Urticaria,NCD,DE,Germany,282,281
+Urticaria,NCD,CN,China,313,300
+Urticaria,NCD,JP,Japan,100,98
+Urticaria,NCD,FR,France,64,64
+Urticaria,NCD,IT,Italy,140,140
+Urticaria,NCD,CA,Canada,91,91
+Urticaria,NCD,AU,Australia,25,25
+Urticaria,NCD,ES,Spain,184,184
+Urticaria,NCD,NL,Netherlands,29,29
+Urticaria,NCD,KR,South Korea,57,56
+Urticaria,NCD,IN,India,128,128
+Urticaria,NCD,BR,Brazil,71,70
+Urticaria,NCD,SE,Sweden,14,14
+Urticaria,NCD,CH,Switzerland,61,59
+Urticaria,NCD,BE,Belgium,20,20
+Urticaria,NCD,NO,Norway,5,5
+Urticaria,NCD,DK,Denmark,72,72
+Urticaria,NCD,PL,Poland,71,71
+Urticaria,NCD,IL,Israel,44,44
+Urticaria,NCD,IE,Ireland,30,30
+Urticaria,NCD,NZ,New Zealand,3,3
+Urticaria,NCD,FI,Finland,5,5
+Urticaria,NCD,AT,Austria,55,55
+Alopecia areata,NCD,WORLD,World,1577,1549
+Alopecia areata,NCD,US,United States,441,431
+Alopecia areata,NCD,GB,United Kingdom,101,99
+Alopecia areata,NCD,DE,Germany,48,48
+Alopecia areata,NCD,CN,China,241,231
+Alopecia areata,NCD,JP,Japan,83,81
+Alopecia areata,NCD,FR,France,46,46
+Alopecia areata,NCD,IT,Italy,108,108
+Alopecia areata,NCD,CA,Canada,72,70
+Alopecia areata,NCD,AU,Australia,71,71
+Alopecia areata,NCD,ES,Spain,83,83
+Alopecia areata,NCD,NL,Netherlands,5,5
+Alopecia areata,NCD,KR,South Korea,88,83
+Alopecia areata,NCD,IN,India,73,72
+Alopecia areata,NCD,BR,Brazil,36,36
+Alopecia areata,NCD,SE,Sweden,6,6
+Alopecia areata,NCD,CH,Switzerland,18,18
+Alopecia areata,NCD,BE,Belgium,10,10
+Alopecia areata,NCD,NO,Norway,2,2
+Alopecia areata,NCD,DK,Denmark,15,15
+Alopecia areata,NCD,PL,Poland,43,43
+Alopecia areata,NCD,IL,Israel,22,22
+Alopecia areata,NCD,IE,Ireland,15,15
+Alopecia areata,NCD,NZ,New Zealand,1,1
+Alopecia areata,NCD,FI,Finland,2,2
+Alopecia areata,NCD,AT,Austria,1,1
+Glaucoma,NCD,WORLD,World,9642,9239
+Glaucoma,NCD,US,United States,2629,2481
+Glaucoma,NCD,GB,United Kingdom,712,696
+Glaucoma,NCD,DE,Germany,475,452
+Glaucoma,NCD,CN,China,1580,1463
+Glaucoma,NCD,JP,Japan,538,523
+Glaucoma,NCD,FR,France,181,176
+Glaucoma,NCD,IT,Italy,362,352
+Glaucoma,NCD,CA,Canada,254,236
+Glaucoma,NCD,AU,Australia,355,339
+Glaucoma,NCD,ES,Spain,281,267
+Glaucoma,NCD,NL,Netherlands,137,133
+Glaucoma,NCD,KR,South Korea,514,496
+Glaucoma,NCD,IN,India,831,816
+Glaucoma,NCD,BR,Brazil,186,177
+Glaucoma,NCD,SE,Sweden,106,98
+Glaucoma,NCD,CH,Switzerland,190,188
+Glaucoma,NCD,BE,Belgium,88,85
+Glaucoma,NCD,NO,Norway,18,18
+Glaucoma,NCD,DK,Denmark,74,68
+Glaucoma,NCD,PL,Poland,109,106
+Glaucoma,NCD,IL,Israel,102,98
+Glaucoma,NCD,IE,Ireland,46,46
+Glaucoma,NCD,NZ,New Zealand,25,25
+Glaucoma,NCD,FI,Finland,42,42
+Glaucoma,NCD,AT,Austria,65,65
+Cataract,NCD,WORLD,World,5542,5375
+Cataract,NCD,US,United States,1038,991
+Cataract,NCD,GB,United Kingdom,458,454
+Cataract,NCD,DE,Germany,231,224
+Cataract,NCD,CN,China,1272,1218
+Cataract,NCD,JP,Japan,222,209
+Cataract,NCD,FR,France,121,117
+Cataract,NCD,IT,Italy,183,180
+Cataract,NCD,CA,Canada,130,125
+Cataract,NCD,AU,Australia,151,148
+Cataract,NCD,ES,Spain,145,143
+Cataract,NCD,NL,Netherlands,65,64
+Cataract,NCD,KR,South Korea,168,163
+Cataract,NCD,IN,India,641,632
+Cataract,NCD,BR,Brazil,87,85
+Cataract,NCD,SE,Sweden,55,55
+Cataract,NCD,CH,Switzerland,81,78
+Cataract,NCD,BE,Belgium,47,46
+Cataract,NCD,NO,Norway,19,19
+Cataract,NCD,DK,Denmark,47,46
+Cataract,NCD,PL,Poland,101,101
+Cataract,NCD,IL,Israel,78,74
+Cataract,NCD,IE,Ireland,26,26
+Cataract,NCD,NZ,New Zealand,34,31
+Cataract,NCD,FI,Finland,38,37
+Cataract,NCD,AT,Austria,76,73
+Macular degeneration,NCD,WORLD,World,5104,4984
+Macular degeneration,NCD,US,United States,1636,1588
+Macular degeneration,NCD,GB,United Kingdom,550,536
+Macular degeneration,NCD,DE,Germany,489,481
+Macular degeneration,NCD,CN,China,762,733
+Macular degeneration,NCD,JP,Japan,290,281
+Macular degeneration,NCD,FR,France,253,251
+Macular degeneration,NCD,IT,Italy,445,442
+Macular degeneration,NCD,CA,Canada,137,132
+Macular degeneration,NCD,AU,Australia,292,291
+Macular degeneration,NCD,ES,Spain,163,159
+Macular degeneration,NCD,NL,Netherlands,95,95
+Macular degeneration,NCD,KR,South Korea,241,236
+Macular degeneration,NCD,IN,India,168,165
+Macular degeneration,NCD,BR,Brazil,52,49
+Macular degeneration,NCD,SE,Sweden,51,51
+Macular degeneration,NCD,CH,Switzerland,340,338
+Macular degeneration,NCD,BE,Belgium,15,14
+Macular degeneration,NCD,NO,Norway,26,25
+Macular degeneration,NCD,DK,Denmark,70,69
+Macular degeneration,NCD,PL,Poland,106,104
+Macular degeneration,NCD,IL,Israel,106,106
+Macular degeneration,NCD,IE,Ireland,39,37
+Macular degeneration,NCD,NZ,New Zealand,11,11
+Macular degeneration,NCD,FI,Finland,67,65
+Macular degeneration,NCD,AT,Austria,134,134
+Hearing loss,NCD,WORLD,World,8048,7608
+Hearing loss,NCD,US,United States,1988,1862
+Hearing loss,NCD,GB,United Kingdom,483,469
+Hearing loss,NCD,DE,Germany,350,331
+Hearing loss,NCD,CN,China,1956,1765
+Hearing loss,NCD,JP,Japan,319,287
+Hearing loss,NCD,FR,France,169,163
+Hearing loss,NCD,IT,Italy,248,243
+Hearing loss,NCD,CA,Canada,260,248
+Hearing loss,NCD,AU,Australia,357,347
+Hearing loss,NCD,ES,Spain,165,157
+Hearing loss,NCD,NL,Netherlands,195,189
+Hearing loss,NCD,KR,South Korea,402,366
+Hearing loss,NCD,IN,India,306,306
+Hearing loss,NCD,BR,Brazil,132,130
+Hearing loss,NCD,SE,Sweden,124,122
+Hearing loss,NCD,CH,Switzerland,102,99
+Hearing loss,NCD,BE,Belgium,99,95
+Hearing loss,NCD,NO,Norway,35,35
+Hearing loss,NCD,DK,Denmark,81,80
+Hearing loss,NCD,PL,Poland,82,81
+Hearing loss,NCD,IL,Israel,102,100
+Hearing loss,NCD,IE,Ireland,37,37
+Hearing loss,NCD,NZ,New Zealand,41,37
+Hearing loss,NCD,FI,Finland,35,32
+Hearing loss,NCD,AT,Austria,83,81
+Type 2 diabetes,NCD,WORLD,World,36178,34623
+Type 2 diabetes,NCD,US,United States,6417,6256
+Type 2 diabetes,NCD,GB,United Kingdom,3163,3148
+Type 2 diabetes,NCD,DE,Germany,1197,1170
+Type 2 diabetes,NCD,CN,China,10152,9281
+Type 2 diabetes,NCD,JP,Japan,1716,1634
+Type 2 diabetes,NCD,FR,France,697,672
+Type 2 diabetes,NCD,IT,Italy,1356,1348
+Type 2 diabetes,NCD,CA,Canada,1243,1213
+Type 2 diabetes,NCD,AU,Australia,1515,1484
+Type 2 diabetes,NCD,ES,Spain,1013,991
+Type 2 diabetes,NCD,NL,Netherlands,812,807
+Type 2 diabetes,NCD,KR,South Korea,1200,1158
+Type 2 diabetes,NCD,IN,India,2100,2032
+Type 2 diabetes,NCD,BR,Brazil,661,637
+Type 2 diabetes,NCD,SE,Sweden,838,824
+Type 2 diabetes,NCD,CH,Switzerland,321,313
+Type 2 diabetes,NCD,BE,Belgium,267,263
+Type 2 diabetes,NCD,NO,Norway,213,212
+Type 2 diabetes,NCD,DK,Denmark,1181,1176
+Type 2 diabetes,NCD,PL,Poland,345,330
+Type 2 diabetes,NCD,IL,Israel,258,250
+Type 2 diabetes,NCD,IE,Ireland,229,222
+Type 2 diabetes,NCD,NZ,New Zealand,165,163
+Type 2 diabetes,NCD,FI,Finland,309,305
+Type 2 diabetes,NCD,AT,Austria,223,217
+Polycystic ovary syndrome,NCD,WORLD,World,6753,6402
+Polycystic ovary syndrome,NCD,US,United States,748,725
+Polycystic ovary syndrome,NCD,GB,United Kingdom,314,306
+Polycystic ovary syndrome,NCD,DE,Germany,88,87
+Polycystic ovary syndrome,NCD,CN,China,2353,2199
+Polycystic ovary syndrome,NCD,JP,Japan,49,44
+Polycystic ovary syndrome,NCD,FR,France,68,61
+Polycystic ovary syndrome,NCD,IT,Italy,239,234
+Polycystic ovary syndrome,NCD,CA,Canada,134,131
+Polycystic ovary syndrome,NCD,AU,Australia,250,244
+Polycystic ovary syndrome,NCD,ES,Spain,92,90
+Polycystic ovary syndrome,NCD,NL,Netherlands,74,72
+Polycystic ovary syndrome,NCD,KR,South Korea,80,78
+Polycystic ovary syndrome,NCD,IN,India,642,604
+Polycystic ovary syndrome,NCD,BR,Brazil,113,110
+Polycystic ovary syndrome,NCD,SE,Sweden,112,108
+Polycystic ovary syndrome,NCD,CH,Switzerland,36,36
+Polycystic ovary syndrome,NCD,BE,Belgium,52,51
+Polycystic ovary syndrome,NCD,NO,Norway,40,40
+Polycystic ovary syndrome,NCD,DK,Denmark,38,38
+Polycystic ovary syndrome,NCD,PL,Poland,203,199
+Polycystic ovary syndrome,NCD,IL,Israel,22,22
+Polycystic ovary syndrome,NCD,IE,Ireland,65,65
+Polycystic ovary syndrome,NCD,NZ,New Zealand,32,27
+Polycystic ovary syndrome,NCD,FI,Finland,84,82
+Polycystic ovary syndrome,NCD,AT,Austria,39,38
+Uterine fibroids,NCD,WORLD,World,1741,1730
+Uterine fibroids,NCD,US,United States,459,455
+Uterine fibroids,NCD,GB,United Kingdom,81,81
+Uterine fibroids,NCD,DE,Germany,62,62
+Uterine fibroids,NCD,CN,China,436,431
+Uterine fibroids,NCD,JP,Japan,72,72
+Uterine fibroids,NCD,FR,France,28,28
+Uterine fibroids,NCD,IT,Italy,101,101
+Uterine fibroids,NCD,CA,Canada,33,33
+Uterine fibroids,NCD,AU,Australia,30,30
+Uterine fibroids,NCD,ES,Spain,51,50
+Uterine fibroids,NCD,NL,Netherlands,37,37
+Uterine fibroids,NCD,KR,South Korea,48,48
+Uterine fibroids,NCD,IN,India,76,75
+Uterine fibroids,NCD,BR,Brazil,18,18
+Uterine fibroids,NCD,SE,Sweden,13,13
+Uterine fibroids,NCD,CH,Switzerland,26,26
+Uterine fibroids,NCD,BE,Belgium,16,16
+Uterine fibroids,NCD,NO,Norway,4,4
+Uterine fibroids,NCD,DK,Denmark,5,5
+Uterine fibroids,NCD,PL,Poland,55,55
+Uterine fibroids,NCD,IL,Israel,8,8
+Uterine fibroids,NCD,IE,Ireland,5,5
+Uterine fibroids,NCD,NZ,New Zealand,6,6
+Uterine fibroids,NCD,FI,Finland,25,25
+Uterine fibroids,NCD,AT,Austria,5,5
+Sickle cell disease,NCD,WORLD,World,5568,5505
+Sickle cell disease,NCD,US,United States,2664,2616
+Sickle cell disease,NCD,GB,United Kingdom,383,379
+Sickle cell disease,NCD,DE,Germany,81,80
+Sickle cell disease,NCD,CN,China,24,24
+Sickle cell disease,NCD,JP,Japan,23,23
+Sickle cell disease,NCD,FR,France,415,410
+Sickle cell disease,NCD,IT,Italy,155,154
+Sickle cell disease,NCD,CA,Canada,205,205
+Sickle cell disease,NCD,AU,Australia,31,31
+Sickle cell disease,NCD,ES,Spain,60,60
+Sickle cell disease,NCD,NL,Netherlands,99,99
+Sickle cell disease,NCD,KR,South Korea,7,7
+Sickle cell disease,NCD,IN,India,317,316
+Sickle cell disease,NCD,BR,Brazil,285,280
+Sickle cell disease,NCD,SE,Sweden,13,13
+Sickle cell disease,NCD,CH,Switzerland,70,66
+Sickle cell disease,NCD,BE,Belgium,58,58
+Sickle cell disease,NCD,NO,Norway,19,19
+Sickle cell disease,NCD,DK,Denmark,25,24
+Sickle cell disease,NCD,PL,Poland,1,1
+Sickle cell disease,NCD,IL,Israel,9,9
+Sickle cell disease,NCD,IE,Ireland,23,22
+Sickle cell disease,NCD,NZ,New Zealand,2,2
+Sickle cell disease,NCD,FI,Finland,3,3
+Sickle cell disease,NCD,AT,Austria,11,11
+Thalassemia,NCD,WORLD,World,3185,3120
+Thalassemia,NCD,US,United States,348,330
+Thalassemia,NCD,GB,United Kingdom,170,170
+Thalassemia,NCD,DE,Germany,53,49
+Thalassemia,NCD,CN,China,696,683
+Thalassemia,NCD,JP,Japan,50,46
+Thalassemia,NCD,FR,France,65,61
+Thalassemia,NCD,IT,Italy,342,336
+Thalassemia,NCD,CA,Canada,62,59
+Thalassemia,NCD,AU,Australia,46,42
+Thalassemia,NCD,ES,Spain,42,40
+Thalassemia,NCD,NL,Netherlands,33,33
+Thalassemia,NCD,KR,South Korea,19,17
+Thalassemia,NCD,IN,India,311,310
+Thalassemia,NCD,BR,Brazil,23,19
+Thalassemia,NCD,SE,Sweden,13,12
+Thalassemia,NCD,CH,Switzerland,25,23
+Thalassemia,NCD,BE,Belgium,7,7
+Thalassemia,NCD,NO,Norway,5,5
+Thalassemia,NCD,DK,Denmark,17,17
+Thalassemia,NCD,PL,Poland,5,4
+Thalassemia,NCD,IL,Israel,12,12
+Thalassemia,NCD,IE,Ireland,4,4
+Thalassemia,NCD,NZ,New Zealand,5,5
+Thalassemia,NCD,FI,Finland,1,1
+Thalassemia,NCD,AT,Austria,11,11
+Down syndrome,NCD,WORLD,World,3334,3246
+Down syndrome,NCD,US,United States,1314,1275
+Down syndrome,NCD,GB,United Kingdom,312,306
+Down syndrome,NCD,DE,Germany,97,95
+Down syndrome,NCD,CN,China,186,181
+Down syndrome,NCD,JP,Japan,160,157
+Down syndrome,NCD,FR,France,142,131
+Down syndrome,NCD,IT,Italy,243,226
+Down syndrome,NCD,CA,Canada,131,127
+Down syndrome,NCD,AU,Australia,96,95
+Down syndrome,NCD,ES,Spain,251,241
+Down syndrome,NCD,NL,Netherlands,71,70
+Down syndrome,NCD,KR,South Korea,18,17
+Down syndrome,NCD,IN,India,124,123
+Down syndrome,NCD,BR,Brazil,157,154
+Down syndrome,NCD,SE,Sweden,62,62
+Down syndrome,NCD,CH,Switzerland,42,40
+Down syndrome,NCD,BE,Belgium,43,41
+Down syndrome,NCD,NO,Norway,29,29
+Down syndrome,NCD,DK,Denmark,25,23
+Down syndrome,NCD,PL,Poland,50,49
+Down syndrome,NCD,IL,Israel,31,31
+Down syndrome,NCD,IE,Ireland,44,43
+Down syndrome,NCD,NZ,New Zealand,9,8
+Down syndrome,NCD,FI,Finland,11,11
+Down syndrome,NCD,AT,Austria,17,15
+Neural tube defects,NCD,WORLD,World,1510,1452
+Neural tube defects,NCD,US,United States,636,618
+Neural tube defects,NCD,GB,United Kingdom,86,80
+Neural tube defects,NCD,DE,Germany,31,30
+Neural tube defects,NCD,CN,China,150,121
+Neural tube defects,NCD,JP,Japan,36,36
+Neural tube defects,NCD,FR,France,39,38
+Neural tube defects,NCD,IT,Italy,34,34
+Neural tube defects,NCD,CA,Canada,48,48
+Neural tube defects,NCD,AU,Australia,15,13
+Neural tube defects,NCD,ES,Spain,36,32
+Neural tube defects,NCD,NL,Netherlands,19,19
+Neural tube defects,NCD,KR,South Korea,23,22
+Neural tube defects,NCD,IN,India,71,70
+Neural tube defects,NCD,BR,Brazil,91,90
+Neural tube defects,NCD,SE,Sweden,30,30
+Neural tube defects,NCD,CH,Switzerland,40,40
+Neural tube defects,NCD,BE,Belgium,33,30
+Neural tube defects,NCD,NO,Norway,9,9
+Neural tube defects,NCD,DK,Denmark,6,6
+Neural tube defects,NCD,PL,Poland,25,25
+Neural tube defects,NCD,IL,Israel,7,7
+Neural tube defects,NCD,IE,Ireland,7,7
+Neural tube defects,NCD,NZ,New Zealand,3,3
+Neural tube defects,NCD,FI,Finland,6,6
+Neural tube defects,NCD,AT,Austria,5,5
+Lung cancer,Cancer,WORLD,World,61387,60704
+Lung cancer,Cancer,US,United States,10936,10809
+Lung cancer,Cancer,GB,United Kingdom,2574,2555
+Lung cancer,Cancer,DE,Germany,2030,2014
+Lung cancer,Cancer,CN,China,28833,28433
+Lung cancer,Cancer,JP,Japan,5163,5141
+Lung cancer,Cancer,FR,France,1907,1898
+Lung cancer,Cancer,IT,Italy,2772,2764
+Lung cancer,Cancer,CA,Canada,1553,1543
+Lung cancer,Cancer,AU,Australia,1123,1114
+Lung cancer,Cancer,ES,Spain,1856,1845
+Lung cancer,Cancer,NL,Netherlands,1159,1154
+Lung cancer,Cancer,KR,South Korea,2430,2398
+Lung cancer,Cancer,IN,India,1642,1617
+Lung cancer,Cancer,BR,Brazil,481,478
+Lung cancer,Cancer,SE,Sweden,429,426
+Lung cancer,Cancer,CH,Switzerland,923,920
+Lung cancer,Cancer,BE,Belgium,501,498
+Lung cancer,Cancer,NO,Norway,242,241
+Lung cancer,Cancer,DK,Denmark,480,479
+Lung cancer,Cancer,PL,Poland,726,723
+Lung cancer,Cancer,IL,Israel,310,307
+Lung cancer,Cancer,IE,Ireland,239,238
+Lung cancer,Cancer,NZ,New Zealand,125,123
+Lung cancer,Cancer,FI,Finland,135,135
+Lung cancer,Cancer,AT,Austria,397,394
+Breast cancer,Cancer,WORLD,World,75705,74878
+Breast cancer,Cancer,US,United States,17279,17096
+Breast cancer,Cancer,GB,United Kingdom,4040,4018
+Breast cancer,Cancer,DE,Germany,2908,2885
+Breast cancer,Cancer,CN,China,21618,21310
+Breast cancer,Cancer,JP,Japan,2704,2676
+Breast cancer,Cancer,FR,France,2583,2562
+Breast cancer,Cancer,IT,Italy,4097,4086
+Breast cancer,Cancer,CA,Canada,2552,2523
+Breast cancer,Cancer,AU,Australia,2010,1985
+Breast cancer,Cancer,ES,Spain,2462,2452
+Breast cancer,Cancer,NL,Netherlands,1670,1658
+Breast cancer,Cancer,KR,South Korea,2765,2743
+Breast cancer,Cancer,IN,India,4034,3982
+Breast cancer,Cancer,BR,Brazil,1628,1608
+Breast cancer,Cancer,SE,Sweden,1217,1210
+Breast cancer,Cancer,CH,Switzerland,994,990
+Breast cancer,Cancer,BE,Belgium,1154,1144
+Breast cancer,Cancer,NO,Norway,564,558
+Breast cancer,Cancer,DK,Denmark,738,737
+Breast cancer,Cancer,PL,Poland,1015,1004
+Breast cancer,Cancer,IL,Israel,570,565
+Breast cancer,Cancer,IE,Ireland,536,532
+Breast cancer,Cancer,NZ,New Zealand,181,180
+Breast cancer,Cancer,FI,Finland,419,415
+Breast cancer,Cancer,AT,Austria,535,531
+Colorectal cancer,Cancer,WORLD,World,51348,50425
+Colorectal cancer,Cancer,US,United States,8100,7978
+Colorectal cancer,Cancer,GB,United Kingdom,2472,2454
+Colorectal cancer,Cancer,DE,Germany,1974,1945
+Colorectal cancer,Cancer,CN,China,19588,19095
+Colorectal cancer,Cancer,JP,Japan,3478,3433
+Colorectal cancer,Cancer,FR,France,1339,1329
+Colorectal cancer,Cancer,IT,Italy,2541,2515
+Colorectal cancer,Cancer,CA,Canada,1081,1064
+Colorectal cancer,Cancer,AU,Australia,1297,1282
+Colorectal cancer,Cancer,ES,Spain,1668,1647
+Colorectal cancer,Cancer,NL,Netherlands,1682,1673
+Colorectal cancer,Cancer,KR,South Korea,1967,1920
+Colorectal cancer,Cancer,IN,India,1175,1148
+Colorectal cancer,Cancer,BR,Brazil,505,490
+Colorectal cancer,Cancer,SE,Sweden,886,880
+Colorectal cancer,Cancer,CH,Switzerland,477,473
+Colorectal cancer,Cancer,BE,Belgium,490,486
+Colorectal cancer,Cancer,NO,Norway,448,446
+Colorectal cancer,Cancer,DK,Denmark,649,646
+Colorectal cancer,Cancer,PL,Poland,616,601
+Colorectal cancer,Cancer,IL,Israel,284,277
+Colorectal cancer,Cancer,IE,Ireland,311,307
+Colorectal cancer,Cancer,NZ,New Zealand,139,137
+Colorectal cancer,Cancer,FI,Finland,257,255
+Colorectal cancer,Cancer,AT,Austria,386,379
+Stomach cancer,Cancer,WORLD,World,21693,21500
+Stomach cancer,Cancer,US,United States,1688,1671
+Stomach cancer,Cancer,GB,United Kingdom,410,407
+Stomach cancer,Cancer,DE,Germany,381,381
+Stomach cancer,Cancer,CN,China,12506,12348
+Stomach cancer,Cancer,JP,Japan,2516,2506
+Stomach cancer,Cancer,FR,France,173,172
+Stomach cancer,Cancer,IT,Italy,533,532
+Stomach cancer,Cancer,CA,Canada,151,150
+Stomach cancer,Cancer,AU,Australia,185,179
+Stomach cancer,Cancer,ES,Spain,259,259
+Stomach cancer,Cancer,NL,Netherlands,208,206
+Stomach cancer,Cancer,KR,South Korea,1346,1339
+Stomach cancer,Cancer,IN,India,310,309
+Stomach cancer,Cancer,BR,Brazil,254,254
+Stomach cancer,Cancer,SE,Sweden,152,152
+Stomach cancer,Cancer,CH,Switzerland,86,86
+Stomach cancer,Cancer,BE,Belgium,57,57
+Stomach cancer,Cancer,NO,Norway,33,33
+Stomach cancer,Cancer,DK,Denmark,28,28
+Stomach cancer,Cancer,PL,Poland,174,173
+Stomach cancer,Cancer,IL,Israel,38,38
+Stomach cancer,Cancer,IE,Ireland,54,54
+Stomach cancer,Cancer,NZ,New Zealand,24,23
+Stomach cancer,Cancer,FI,Finland,64,64
+Stomach cancer,Cancer,AT,Austria,62,62
+Liver cancer,Cancer,WORLD,World,40711,39776
+Liver cancer,Cancer,US,United States,5313,5180
+Liver cancer,Cancer,GB,United Kingdom,948,933
+Liver cancer,Cancer,DE,Germany,1345,1306
+Liver cancer,Cancer,CN,China,23708,23145
+Liver cancer,Cancer,JP,Japan,2882,2847
+Liver cancer,Cancer,FR,France,1006,991
+Liver cancer,Cancer,IT,Italy,1742,1729
+Liver cancer,Cancer,CA,Canada,546,534
+Liver cancer,Cancer,AU,Australia,481,472
+Liver cancer,Cancer,ES,Spain,640,629
+Liver cancer,Cancer,NL,Netherlands,355,349
+Liver cancer,Cancer,KR,South Korea,1908,1880
+Liver cancer,Cancer,IN,India,816,781
+Liver cancer,Cancer,BR,Brazil,275,271
+Liver cancer,Cancer,SE,Sweden,236,231
+Liver cancer,Cancer,CH,Switzerland,331,325
+Liver cancer,Cancer,BE,Belgium,187,184
+Liver cancer,Cancer,NO,Norway,33,32
+Liver cancer,Cancer,DK,Denmark,99,97
+Liver cancer,Cancer,PL,Poland,156,154
+Liver cancer,Cancer,IL,Israel,73,70
+Liver cancer,Cancer,IE,Ireland,70,68
+Liver cancer,Cancer,NZ,New Zealand,28,28
+Liver cancer,Cancer,FI,Finland,52,50
+Liver cancer,Cancer,AT,Austria,188,187
+Pancreatic cancer,Cancer,WORLD,World,19012,18640
+Pancreatic cancer,Cancer,US,United States,4748,4600
+Pancreatic cancer,Cancer,GB,United Kingdom,879,858
+Pancreatic cancer,Cancer,DE,Germany,1238,1210
+Pancreatic cancer,Cancer,CN,China,6449,6314
+Pancreatic cancer,Cancer,JP,Japan,1955,1928
+Pancreatic cancer,Cancer,FR,France,527,514
+Pancreatic cancer,Cancer,IT,Italy,1058,1045
+Pancreatic cancer,Cancer,CA,Canada,354,348
+Pancreatic cancer,Cancer,AU,Australia,383,372
+Pancreatic cancer,Cancer,ES,Spain,449,444
+Pancreatic cancer,Cancer,NL,Netherlands,586,576
+Pancreatic cancer,Cancer,KR,South Korea,712,707
+Pancreatic cancer,Cancer,IN,India,372,370
+Pancreatic cancer,Cancer,BR,Brazil,106,104
+Pancreatic cancer,Cancer,SE,Sweden,264,259
+Pancreatic cancer,Cancer,CH,Switzerland,184,179
+Pancreatic cancer,Cancer,BE,Belgium,146,145
+Pancreatic cancer,Cancer,NO,Norway,128,128
+Pancreatic cancer,Cancer,DK,Denmark,170,168
+Pancreatic cancer,Cancer,PL,Poland,193,192
+Pancreatic cancer,Cancer,IL,Israel,121,116
+Pancreatic cancer,Cancer,IE,Ireland,77,77
+Pancreatic cancer,Cancer,NZ,New Zealand,51,51
+Pancreatic cancer,Cancer,FI,Finland,92,90
+Pancreatic cancer,Cancer,AT,Austria,137,135
+Prostate cancer,Cancer,WORLD,World,29770,29677
+Prostate cancer,Cancer,US,United States,8760,8737
+Prostate cancer,Cancer,GB,United Kingdom,2327,2323
+Prostate cancer,Cancer,DE,Germany,2237,2228
+Prostate cancer,Cancer,CN,China,6560,6540
+Prostate cancer,Cancer,JP,Japan,1769,1763
+Prostate cancer,Cancer,FR,France,1227,1227
+Prostate cancer,Cancer,IT,Italy,2299,2295
+Prostate cancer,Cancer,CA,Canada,1936,1933
+Prostate cancer,Cancer,AU,Australia,1355,1353
+Prostate cancer,Cancer,ES,Spain,1119,1117
+Prostate cancer,Cancer,NL,Netherlands,1062,1061
+Prostate cancer,Cancer,KR,South Korea,727,723
+Prostate cancer,Cancer,IN,India,788,786
+Prostate cancer,Cancer,BR,Brazil,525,516
+Prostate cancer,Cancer,SE,Sweden,770,766
+Prostate cancer,Cancer,CH,Switzerland,821,816
+Prostate cancer,Cancer,BE,Belgium,570,569
+Prostate cancer,Cancer,NO,Norway,279,278
+Prostate cancer,Cancer,DK,Denmark,330,330
+Prostate cancer,Cancer,PL,Poland,477,475
+Prostate cancer,Cancer,IL,Israel,137,137
+Prostate cancer,Cancer,IE,Ireland,191,191
+Prostate cancer,Cancer,NZ,New Zealand,133,133
+Prostate cancer,Cancer,FI,Finland,334,332
+Prostate cancer,Cancer,AT,Austria,622,619
+Cervical cancer,Cancer,WORLD,World,13695,13683
+Cervical cancer,Cancer,US,United States,2187,2186
+Cervical cancer,Cancer,GB,United Kingdom,564,564
+Cervical cancer,Cancer,DE,Germany,368,367
+Cervical cancer,Cancer,CN,China,5277,5272
+Cervical cancer,Cancer,JP,Japan,571,570
+Cervical cancer,Cancer,FR,France,390,390
+Cervical cancer,Cancer,IT,Italy,426,426
+Cervical cancer,Cancer,CA,Canada,310,310
+Cervical cancer,Cancer,AU,Australia,231,231
+Cervical cancer,Cancer,ES,Spain,229,229
+Cervical cancer,Cancer,NL,Netherlands,311,311
+Cervical cancer,Cancer,KR,South Korea,346,345
+Cervical cancer,Cancer,IN,India,907,906
+Cervical cancer,Cancer,BR,Brazil,342,342
+Cervical cancer,Cancer,SE,Sweden,154,154
+Cervical cancer,Cancer,CH,Switzerland,165,165
+Cervical cancer,Cancer,BE,Belgium,185,185
+Cervical cancer,Cancer,NO,Norway,128,128
+Cervical cancer,Cancer,DK,Denmark,163,163
+Cervical cancer,Cancer,PL,Poland,153,153
+Cervical cancer,Cancer,IL,Israel,43,43
+Cervical cancer,Cancer,IE,Ireland,47,47
+Cervical cancer,Cancer,NZ,New Zealand,31,31
+Cervical cancer,Cancer,FI,Finland,49,49
+Cervical cancer,Cancer,AT,Austria,114,114
+Esophageal cancer,Cancer,WORLD,World,11082,11007
+Esophageal cancer,Cancer,US,United States,1173,1162
+Esophageal cancer,Cancer,GB,United Kingdom,467,467
+Esophageal cancer,Cancer,DE,Germany,269,267
+Esophageal cancer,Cancer,CN,China,6319,6259
+Esophageal cancer,Cancer,JP,Japan,1626,1622
+Esophageal cancer,Cancer,FR,France,132,132
+Esophageal cancer,Cancer,IT,Italy,145,145
+Esophageal cancer,Cancer,CA,Canada,140,140
+Esophageal cancer,Cancer,AU,Australia,125,125
+Esophageal cancer,Cancer,ES,Spain,71,71
+Esophageal cancer,Cancer,NL,Netherlands,302,301
+Esophageal cancer,Cancer,KR,South Korea,197,196
+Esophageal cancer,Cancer,IN,India,169,169
+Esophageal cancer,Cancer,BR,Brazil,61,61
+Esophageal cancer,Cancer,SE,Sweden,155,155
+Esophageal cancer,Cancer,CH,Switzerland,68,68
+Esophageal cancer,Cancer,BE,Belgium,79,79
+Esophageal cancer,Cancer,NO,Norway,24,24
+Esophageal cancer,Cancer,DK,Denmark,42,42
+Esophageal cancer,Cancer,PL,Poland,36,36
+Esophageal cancer,Cancer,IL,Israel,30,30
+Esophageal cancer,Cancer,IE,Ireland,84,84
+Esophageal cancer,Cancer,NZ,New Zealand,11,11
+Esophageal cancer,Cancer,FI,Finland,42,42
+Esophageal cancer,Cancer,AT,Austria,19,19
+Ovarian cancer,Cancer,WORLD,World,15060,15014
+Ovarian cancer,Cancer,US,United States,3159,3137
+Ovarian cancer,Cancer,GB,United Kingdom,1006,1004
+Ovarian cancer,Cancer,DE,Germany,699,699
+Ovarian cancer,Cancer,CN,China,5584,5573
+Ovarian cancer,Cancer,JP,Japan,604,602
+Ovarian cancer,Cancer,FR,France,526,526
+Ovarian cancer,Cancer,IT,Italy,988,988
+Ovarian cancer,Cancer,CA,Canada,570,567
+Ovarian cancer,Cancer,AU,Australia,457,457
+Ovarian cancer,Cancer,ES,Spain,460,459
+Ovarian cancer,Cancer,NL,Netherlands,291,291
+Ovarian cancer,Cancer,KR,South Korea,533,533
+Ovarian cancer,Cancer,IN,India,545,543
+Ovarian cancer,Cancer,BR,Brazil,155,154
+Ovarian cancer,Cancer,SE,Sweden,214,214
+Ovarian cancer,Cancer,CH,Switzerland,211,210
+Ovarian cancer,Cancer,BE,Belgium,237,237
+Ovarian cancer,Cancer,NO,Norway,132,131
+Ovarian cancer,Cancer,DK,Denmark,220,220
+Ovarian cancer,Cancer,PL,Poland,356,356
+Ovarian cancer,Cancer,IL,Israel,150,149
+Ovarian cancer,Cancer,IE,Ireland,89,89
+Ovarian cancer,Cancer,NZ,New Zealand,51,50
+Ovarian cancer,Cancer,FI,Finland,140,140
+Ovarian cancer,Cancer,AT,Austria,159,159
+Leukemia,Cancer,WORLD,World,29024,28441
+Leukemia,Cancer,US,United States,7386,7235
+Leukemia,Cancer,GB,United Kingdom,1610,1578
+Leukemia,Cancer,DE,Germany,1823,1788
+Leukemia,Cancer,CN,China,7086,6941
+Leukemia,Cancer,JP,Japan,1701,1607
+Leukemia,Cancer,FR,France,1423,1398
+Leukemia,Cancer,IT,Italy,2106,2080
+Leukemia,Cancer,CA,Canada,979,954
+Leukemia,Cancer,AU,Australia,748,728
+Leukemia,Cancer,ES,Spain,1087,1071
+Leukemia,Cancer,NL,Netherlands,812,804
+Leukemia,Cancer,KR,South Korea,514,506
+Leukemia,Cancer,IN,India,1131,1123
+Leukemia,Cancer,BR,Brazil,567,539
+Leukemia,Cancer,SE,Sweden,552,545
+Leukemia,Cancer,CH,Switzerland,540,525
+Leukemia,Cancer,BE,Belgium,373,363
+Leukemia,Cancer,NO,Norway,255,254
+Leukemia,Cancer,DK,Denmark,360,358
+Leukemia,Cancer,PL,Poland,618,601
+Leukemia,Cancer,IL,Israel,449,444
+Leukemia,Cancer,IE,Ireland,111,110
+Leukemia,Cancer,NZ,New Zealand,80,79
+Leukemia,Cancer,FI,Finland,240,238
+Leukemia,Cancer,AT,Austria,329,322
+Brain & CNS cancer,Cancer,WORLD,World,33931,33065
+Brain & CNS cancer,Cancer,US,United States,8644,8400
+Brain & CNS cancer,Cancer,GB,United Kingdom,1649,1617
+Brain & CNS cancer,Cancer,DE,Germany,2387,2342
+Brain & CNS cancer,Cancer,CN,China,10559,10262
+Brain & CNS cancer,Cancer,JP,Japan,1252,1206
+Brain & CNS cancer,Cancer,FR,France,1222,1180
+Brain & CNS cancer,Cancer,IT,Italy,1979,1933
+Brain & CNS cancer,Cancer,CA,Canada,1188,1146
+Brain & CNS cancer,Cancer,AU,Australia,807,784
+Brain & CNS cancer,Cancer,ES,Spain,788,761
+Brain & CNS cancer,Cancer,NL,Netherlands,891,880
+Brain & CNS cancer,Cancer,KR,South Korea,870,842
+Brain & CNS cancer,Cancer,IN,India,1577,1553
+Brain & CNS cancer,Cancer,BR,Brazil,472,452
+Brain & CNS cancer,Cancer,SE,Sweden,482,472
+Brain & CNS cancer,Cancer,CH,Switzerland,737,716
+Brain & CNS cancer,Cancer,BE,Belgium,329,317
+Brain & CNS cancer,Cancer,NO,Norway,290,283
+Brain & CNS cancer,Cancer,DK,Denmark,325,317
+Brain & CNS cancer,Cancer,PL,Poland,504,499
+Brain & CNS cancer,Cancer,IL,Israel,226,217
+Brain & CNS cancer,Cancer,IE,Ireland,124,120
+Brain & CNS cancer,Cancer,NZ,New Zealand,84,84
+Brain & CNS cancer,Cancer,FI,Finland,116,114
+Brain & CNS cancer,Cancer,AT,Austria,361,355
+Bladder cancer,Cancer,WORLD,World,14094,13933
+Bladder cancer,Cancer,US,United States,3126,3085
+Bladder cancer,Cancer,GB,United Kingdom,833,825
+Bladder cancer,Cancer,DE,Germany,972,963
+Bladder cancer,Cancer,CN,China,4920,4869
+Bladder cancer,Cancer,JP,Japan,1360,1340
+Bladder cancer,Cancer,FR,France,725,725
+Bladder cancer,Cancer,IT,Italy,1110,1104
+Bladder cancer,Cancer,CA,Canada,614,609
+Bladder cancer,Cancer,AU,Australia,179,176
+Bladder cancer,Cancer,ES,Spain,587,584
+Bladder cancer,Cancer,NL,Netherlands,535,529
+Bladder cancer,Cancer,KR,South Korea,419,411
+Bladder cancer,Cancer,IN,India,318,318
+Bladder cancer,Cancer,BR,Brazil,195,186
+Bladder cancer,Cancer,SE,Sweden,219,218
+Bladder cancer,Cancer,CH,Switzerland,322,318
+Bladder cancer,Cancer,BE,Belgium,182,181
+Bladder cancer,Cancer,NO,Norway,59,58
+Bladder cancer,Cancer,DK,Denmark,184,183
+Bladder cancer,Cancer,PL,Poland,355,354
+Bladder cancer,Cancer,IL,Israel,117,114
+Bladder cancer,Cancer,IE,Ireland,24,24
+Bladder cancer,Cancer,NZ,New Zealand,14,14
+Bladder cancer,Cancer,FI,Finland,56,54
+Bladder cancer,Cancer,AT,Austria,511,510
+Kidney cancer,Cancer,WORLD,World,12532,12443
+Kidney cancer,Cancer,US,United States,2727,2708
+Kidney cancer,Cancer,GB,United Kingdom,723,723
+Kidney cancer,Cancer,DE,Germany,632,630
+Kidney cancer,Cancer,CN,China,4600,4553
+Kidney cancer,Cancer,JP,Japan,1075,1070
+Kidney cancer,Cancer,FR,France,545,539
+Kidney cancer,Cancer,IT,Italy,872,870
+Kidney cancer,Cancer,CA,Canada,495,491
+Kidney cancer,Cancer,AU,Australia,259,258
+Kidney cancer,Cancer,ES,Spain,386,384
+Kidney cancer,Cancer,NL,Netherlands,290,289
+Kidney cancer,Cancer,KR,South Korea,329,328
+Kidney cancer,Cancer,IN,India,329,329
+Kidney cancer,Cancer,BR,Brazil,151,151
+Kidney cancer,Cancer,SE,Sweden,134,133
+Kidney cancer,Cancer,CH,Switzerland,131,129
+Kidney cancer,Cancer,BE,Belgium,163,163
+Kidney cancer,Cancer,NO,Norway,62,62
+Kidney cancer,Cancer,DK,Denmark,125,125
+Kidney cancer,Cancer,PL,Poland,234,231
+Kidney cancer,Cancer,IL,Israel,55,55
+Kidney cancer,Cancer,IE,Ireland,46,46
+Kidney cancer,Cancer,NZ,New Zealand,16,16
+Kidney cancer,Cancer,FI,Finland,64,64
+Kidney cancer,Cancer,AT,Austria,174,174
+Melanoma,Cancer,WORLD,World,18006,17153
+Melanoma,Cancer,US,United States,5181,4990
+Melanoma,Cancer,GB,United Kingdom,1086,1041
+Melanoma,Cancer,DE,Germany,1244,1201
+Melanoma,Cancer,CN,China,3395,3162
+Melanoma,Cancer,JP,Japan,740,672
+Melanoma,Cancer,FR,France,779,752
+Melanoma,Cancer,IT,Italy,1566,1530
+Melanoma,Cancer,CA,Canada,451,424
+Melanoma,Cancer,AU,Australia,1073,1054
+Melanoma,Cancer,ES,Spain,732,714
+Melanoma,Cancer,NL,Netherlands,588,575
+Melanoma,Cancer,KR,South Korea,407,352
+Melanoma,Cancer,IN,India,425,400
+Melanoma,Cancer,BR,Brazil,485,434
+Melanoma,Cancer,SE,Sweden,290,278
+Melanoma,Cancer,CH,Switzerland,464,445
+Melanoma,Cancer,BE,Belgium,278,268
+Melanoma,Cancer,NO,Norway,93,89
+Melanoma,Cancer,DK,Denmark,198,197
+Melanoma,Cancer,PL,Poland,501,489
+Melanoma,Cancer,IL,Israel,178,169
+Melanoma,Cancer,IE,Ireland,92,92
+Melanoma,Cancer,NZ,New Zealand,94,93
+Melanoma,Cancer,FI,Finland,94,89
+Melanoma,Cancer,AT,Austria,188,183
+Multiple myeloma,Cancer,WORLD,World,10974,10889
+Multiple myeloma,Cancer,US,United States,3388,3358
+Multiple myeloma,Cancer,GB,United Kingdom,685,678
+Multiple myeloma,Cancer,DE,Germany,764,762
+Multiple myeloma,Cancer,CN,China,2562,2538
+Multiple myeloma,Cancer,JP,Japan,526,519
+Multiple myeloma,Cancer,FR,France,635,630
+Multiple myeloma,Cancer,IT,Italy,866,861
+Multiple myeloma,Cancer,CA,Canada,466,463
+Multiple myeloma,Cancer,AU,Australia,322,318
+Multiple myeloma,Cancer,ES,Spain,630,627
+Multiple myeloma,Cancer,NL,Netherlands,362,360
+Multiple myeloma,Cancer,KR,South Korea,291,290
+Multiple myeloma,Cancer,IN,India,306,304
+Multiple myeloma,Cancer,BR,Brazil,156,154
+Multiple myeloma,Cancer,SE,Sweden,148,148
+Multiple myeloma,Cancer,CH,Switzerland,193,188
+Multiple myeloma,Cancer,BE,Belgium,283,281
+Multiple myeloma,Cancer,NO,Norway,142,136
+Multiple myeloma,Cancer,DK,Denmark,132,131
+Multiple myeloma,Cancer,PL,Poland,240,237
+Multiple myeloma,Cancer,IL,Israel,152,150
+Multiple myeloma,Cancer,IE,Ireland,106,106
+Multiple myeloma,Cancer,NZ,New Zealand,33,33
+Multiple myeloma,Cancer,FI,Finland,47,47
+Multiple myeloma,Cancer,AT,Austria,118,118
+Non-Hodgkin lymphoma,Cancer,WORLD,World,25460,24920
+Non-Hodgkin lymphoma,Cancer,US,United States,6614,6432
+Non-Hodgkin lymphoma,Cancer,GB,United Kingdom,1353,1299
+Non-Hodgkin lymphoma,Cancer,DE,Germany,1478,1451
+Non-Hodgkin lymphoma,Cancer,CN,China,5699,5628
+Non-Hodgkin lymphoma,Cancer,JP,Japan,2259,2175
+Non-Hodgkin lymphoma,Cancer,FR,France,1280,1259
+Non-Hodgkin lymphoma,Cancer,IT,Italy,1668,1628
+Non-Hodgkin lymphoma,Cancer,CA,Canada,847,825
+Non-Hodgkin lymphoma,Cancer,AU,Australia,679,655
+Non-Hodgkin lymphoma,Cancer,ES,Spain,1027,1005
+Non-Hodgkin lymphoma,Cancer,NL,Netherlands,567,557
+Non-Hodgkin lymphoma,Cancer,KR,South Korea,667,650
+Non-Hodgkin lymphoma,Cancer,IN,India,851,832
+Non-Hodgkin lymphoma,Cancer,BR,Brazil,338,315
+Non-Hodgkin lymphoma,Cancer,SE,Sweden,385,377
+Non-Hodgkin lymphoma,Cancer,CH,Switzerland,646,628
+Non-Hodgkin lymphoma,Cancer,BE,Belgium,305,297
+Non-Hodgkin lymphoma,Cancer,NO,Norway,134,134
+Non-Hodgkin lymphoma,Cancer,DK,Denmark,370,368
+Non-Hodgkin lymphoma,Cancer,PL,Poland,333,324
+Non-Hodgkin lymphoma,Cancer,IL,Israel,240,238
+Non-Hodgkin lymphoma,Cancer,IE,Ireland,96,96
+Non-Hodgkin lymphoma,Cancer,NZ,New Zealand,53,53
+Non-Hodgkin lymphoma,Cancer,FI,Finland,122,122
+Non-Hodgkin lymphoma,Cancer,AT,Austria,263,248
+Thyroid cancer,Cancer,WORLD,World,11629,11567
+Thyroid cancer,Cancer,US,United States,1698,1683
+Thyroid cancer,Cancer,GB,United Kingdom,280,278
+Thyroid cancer,Cancer,DE,Germany,328,325
+Thyroid cancer,Cancer,CN,China,4960,4931
+Thyroid cancer,Cancer,JP,Japan,443,440
+Thyroid cancer,Cancer,FR,France,267,266
+Thyroid cancer,Cancer,IT,Italy,755,754
+Thyroid cancer,Cancer,CA,Canada,179,176
+Thyroid cancer,Cancer,AU,Australia,197,196
+Thyroid cancer,Cancer,ES,Spain,218,217
+Thyroid cancer,Cancer,NL,Netherlands,164,164
+Thyroid cancer,Cancer,KR,South Korea,666,661
+Thyroid cancer,Cancer,IN,India,322,322
+Thyroid cancer,Cancer,BR,Brazil,206,205
+Thyroid cancer,Cancer,SE,Sweden,87,87
+Thyroid cancer,Cancer,CH,Switzerland,146,144
+Thyroid cancer,Cancer,BE,Belgium,62,57
+Thyroid cancer,Cancer,NO,Norway,29,29
+Thyroid cancer,Cancer,DK,Denmark,50,50
+Thyroid cancer,Cancer,PL,Poland,145,145
+Thyroid cancer,Cancer,IL,Israel,61,61
+Thyroid cancer,Cancer,IE,Ireland,25,25
+Thyroid cancer,Cancer,NZ,New Zealand,9,9
+Thyroid cancer,Cancer,FI,Finland,33,32
+Thyroid cancer,Cancer,AT,Austria,41,41
+Mesothelioma,Cancer,WORLD,World,2469,2409
+Mesothelioma,Cancer,US,United States,591,573
+Mesothelioma,Cancer,GB,United Kingdom,238,234
+Mesothelioma,Cancer,DE,Germany,98,96
+Mesothelioma,Cancer,CN,China,341,337
+Mesothelioma,Cancer,JP,Japan,291,275
+Mesothelioma,Cancer,FR,France,127,122
+Mesothelioma,Cancer,IT,Italy,422,417
+Mesothelioma,Cancer,CA,Canada,83,79
+Mesothelioma,Cancer,AU,Australia,145,142
+Mesothelioma,Cancer,ES,Spain,76,75
+Mesothelioma,Cancer,NL,Netherlands,77,76
+Mesothelioma,Cancer,KR,South Korea,21,20
+Mesothelioma,Cancer,IN,India,43,43
+Mesothelioma,Cancer,BR,Brazil,22,20
+Mesothelioma,Cancer,SE,Sweden,33,33
+Mesothelioma,Cancer,CH,Switzerland,100,95
+Mesothelioma,Cancer,BE,Belgium,63,62
+Mesothelioma,Cancer,NO,Norway,18,18
+Mesothelioma,Cancer,DK,Denmark,29,29
+Mesothelioma,Cancer,PL,Poland,19,18
+Mesothelioma,Cancer,IL,Israel,26,26
+Mesothelioma,Cancer,IE,Ireland,19,19
+Mesothelioma,Cancer,NZ,New Zealand,9,7
+Mesothelioma,Cancer,FI,Finland,16,16
+Mesothelioma,Cancer,AT,Austria,53,52
+Testicular cancer,Cancer,WORLD,World,1572,1555
+Testicular cancer,Cancer,US,United States,391,388
+Testicular cancer,Cancer,GB,United Kingdom,128,127
+Testicular cancer,Cancer,DE,Germany,182,181
+Testicular cancer,Cancer,CN,China,172,169
+Testicular cancer,Cancer,JP,Japan,88,87
+Testicular cancer,Cancer,FR,France,57,57
+Testicular cancer,Cancer,IT,Italy,131,130
+Testicular cancer,Cancer,CA,Canada,101,101
+Testicular cancer,Cancer,AU,Australia,78,77
+Testicular cancer,Cancer,ES,Spain,41,39
+Testicular cancer,Cancer,NL,Netherlands,50,50
+Testicular cancer,Cancer,KR,South Korea,10,10
+Testicular cancer,Cancer,IN,India,58,58
+Testicular cancer,Cancer,BR,Brazil,15,12
+Testicular cancer,Cancer,SE,Sweden,31,30
+Testicular cancer,Cancer,CH,Switzerland,53,52
+Testicular cancer,Cancer,BE,Belgium,14,14
+Testicular cancer,Cancer,NO,Norway,47,46
+Testicular cancer,Cancer,DK,Denmark,63,62
+Testicular cancer,Cancer,PL,Poland,12,12
+Testicular cancer,Cancer,IL,Israel,7,7
+Testicular cancer,Cancer,IE,Ireland,14,14
+Testicular cancer,Cancer,NZ,New Zealand,3,3
+Testicular cancer,Cancer,FI,Finland,7,7
+Testicular cancer,Cancer,AT,Austria,68,68
+Malaria,Infectious,WORLD,World,13831,12282
+Malaria,Infectious,US,United States,4289,3818
+Malaria,Infectious,GB,United Kingdom,2517,2229
+Malaria,Infectious,DE,Germany,767,664
+Malaria,Infectious,CN,China,896,723
+Malaria,Infectious,JP,Japan,431,329
+Malaria,Infectious,FR,France,875,770
+Malaria,Infectious,IT,Italy,213,198
+Malaria,Infectious,CA,Canada,322,285
+Malaria,Infectious,AU,Australia,979,904
+Malaria,Infectious,ES,Spain,475,434
+Malaria,Infectious,NL,Netherlands,525,478
+Malaria,Infectious,KR,South Korea,191,173
+Malaria,Infectious,IN,India,1230,1090
+Malaria,Infectious,BR,Brazil,664,554
+Malaria,Infectious,SE,Sweden,305,266
+Malaria,Infectious,CH,Switzerland,807,744
+Malaria,Infectious,BE,Belgium,267,245
+Malaria,Infectious,NO,Norway,64,57
+Malaria,Infectious,DK,Denmark,218,210
+Malaria,Infectious,PL,Poland,45,43
+Malaria,Infectious,IL,Israel,54,46
+Malaria,Infectious,IE,Ireland,34,33
+Malaria,Infectious,NZ,New Zealand,51,44
+Malaria,Infectious,FI,Finland,35,31
+Malaria,Infectious,AT,Austria,60,54
+Tuberculosis,Infectious,WORLD,World,29348,28292
+Tuberculosis,Infectious,US,United States,5950,5624
+Tuberculosis,Infectious,GB,United Kingdom,2982,2878
+Tuberculosis,Infectious,DE,Germany,1020,986
+Tuberculosis,Infectious,CN,China,5802,5607
+Tuberculosis,Infectious,JP,Japan,639,621
+Tuberculosis,Infectious,FR,France,893,862
+Tuberculosis,Infectious,IT,Italy,800,784
+Tuberculosis,Infectious,CA,Canada,780,756
+Tuberculosis,Infectious,AU,Australia,1035,1003
+Tuberculosis,Infectious,ES,Spain,773,693
+Tuberculosis,Infectious,NL,Netherlands,947,908
+Tuberculosis,Infectious,KR,South Korea,742,708
+Tuberculosis,Infectious,IN,India,4491,4369
+Tuberculosis,Infectious,BR,Brazil,1129,1087
+Tuberculosis,Infectious,SE,Sweden,495,480
+Tuberculosis,Infectious,CH,Switzerland,1087,1067
+Tuberculosis,Infectious,BE,Belgium,386,378
+Tuberculosis,Infectious,NO,Norway,152,149
+Tuberculosis,Infectious,DK,Denmark,297,294
+Tuberculosis,Infectious,PL,Poland,179,170
+Tuberculosis,Infectious,IL,Israel,45,45
+Tuberculosis,Infectious,IE,Ireland,148,127
+Tuberculosis,Infectious,NZ,New Zealand,153,145
+Tuberculosis,Infectious,FI,Finland,72,72
+Tuberculosis,Infectious,AT,Austria,90,88
+Lower respiratory infections,Infectious,WORLD,World,16580,15877
+Lower respiratory infections,Infectious,US,United States,3518,3318
+Lower respiratory infections,Infectious,GB,United Kingdom,1019,993
+Lower respiratory infections,Infectious,DE,Germany,421,393
+Lower respiratory infections,Infectious,CN,China,4832,4533
+Lower respiratory infections,Infectious,JP,Japan,1308,1264
+Lower respiratory infections,Infectious,FR,France,772,749
+Lower respiratory infections,Infectious,IT,Italy,633,623
+Lower respiratory infections,Infectious,CA,Canada,459,437
+Lower respiratory infections,Infectious,AU,Australia,553,533
+Lower respiratory infections,Infectious,ES,Spain,760,755
+Lower respiratory infections,Infectious,NL,Netherlands,426,409
+Lower respiratory infections,Infectious,KR,South Korea,397,385
+Lower respiratory infections,Infectious,IN,India,573,565
+Lower respiratory infections,Infectious,BR,Brazil,263,241
+Lower respiratory infections,Infectious,SE,Sweden,181,176
+Lower respiratory infections,Infectious,CH,Switzerland,266,258
+Lower respiratory infections,Infectious,BE,Belgium,279,266
+Lower respiratory infections,Infectious,NO,Norway,89,89
+Lower respiratory infections,Infectious,DK,Denmark,223,222
+Lower respiratory infections,Infectious,PL,Poland,126,126
+Lower respiratory infections,Infectious,IL,Israel,111,110
+Lower respiratory infections,Infectious,IE,Ireland,142,135
+Lower respiratory infections,Infectious,NZ,New Zealand,97,96
+Lower respiratory infections,Infectious,FI,Finland,158,153
+Lower respiratory infections,Infectious,AT,Austria,92,86
+Diarrheal diseases,Infectious,WORLD,World,12816,11075
+Diarrheal diseases,Infectious,US,United States,3569,3244
+Diarrheal diseases,Infectious,GB,United Kingdom,904,847
+Diarrheal diseases,Infectious,DE,Germany,403,352
+Diarrheal diseases,Infectious,CN,China,2752,1955
+Diarrheal diseases,Infectious,JP,Japan,564,484
+Diarrheal diseases,Infectious,FR,France,363,332
+Diarrheal diseases,Infectious,IT,Italy,395,370
+Diarrheal diseases,Infectious,CA,Canada,422,376
+Diarrheal diseases,Infectious,AU,Australia,411,369
+Diarrheal diseases,Infectious,ES,Spain,332,303
+Diarrheal diseases,Infectious,NL,Netherlands,245,221
+Diarrheal diseases,Infectious,KR,South Korea,398,327
+Diarrheal diseases,Infectious,IN,India,624,585
+Diarrheal diseases,Infectious,BR,Brazil,246,186
+Diarrheal diseases,Infectious,SE,Sweden,173,154
+Diarrheal diseases,Infectious,CH,Switzerland,299,279
+Diarrheal diseases,Infectious,BE,Belgium,217,192
+Diarrheal diseases,Infectious,NO,Norway,63,60
+Diarrheal diseases,Infectious,DK,Denmark,198,167
+Diarrheal diseases,Infectious,PL,Poland,130,116
+Diarrheal diseases,Infectious,IL,Israel,90,84
+Diarrheal diseases,Infectious,IE,Ireland,90,70
+Diarrheal diseases,Infectious,NZ,New Zealand,48,40
+Diarrheal diseases,Infectious,FI,Finland,62,56
+Diarrheal diseases,Infectious,AT,Austria,52,44
+Meningitis,Infectious,WORLD,World,4111,3972
+Meningitis,Infectious,US,United States,815,787
+Meningitis,Infectious,GB,United Kingdom,348,336
+Meningitis,Infectious,DE,Germany,104,91
+Meningitis,Infectious,CN,China,751,707
+Meningitis,Infectious,JP,Japan,274,266
+Meningitis,Infectious,FR,France,168,164
+Meningitis,Infectious,IT,Italy,118,116
+Meningitis,Infectious,CA,Canada,73,70
+Meningitis,Infectious,AU,Australia,94,87
+Meningitis,Infectious,ES,Spain,105,99
+Meningitis,Infectious,NL,Netherlands,123,118
+Meningitis,Infectious,KR,South Korea,54,52
+Meningitis,Infectious,IN,India,327,325
+Meningitis,Infectious,BR,Brazil,87,79
+Meningitis,Infectious,SE,Sweden,62,59
+Meningitis,Infectious,CH,Switzerland,90,84
+Meningitis,Infectious,BE,Belgium,39,38
+Meningitis,Infectious,NO,Norway,11,11
+Meningitis,Infectious,DK,Denmark,44,42
+Meningitis,Infectious,PL,Poland,26,26
+Meningitis,Infectious,IL,Israel,22,20
+Meningitis,Infectious,IE,Ireland,23,21
+Meningitis,Infectious,NZ,New Zealand,17,16
+Meningitis,Infectious,FI,Finland,35,35
+Meningitis,Infectious,AT,Austria,19,18
+Measles,Infectious,WORLD,World,1816,1796
+Measles,Infectious,US,United States,507,496
+Measles,Infectious,GB,United Kingdom,140,139
+Measles,Infectious,DE,Germany,81,78
+Measles,Infectious,CN,China,118,118
+Measles,Infectious,JP,Japan,72,71
+Measles,Infectious,FR,France,68,66
+Measles,Infectious,IT,Italy,89,89
+Measles,Infectious,CA,Canada,61,60
+Measles,Infectious,AU,Australia,62,62
+Measles,Infectious,ES,Spain,34,34
+Measles,Infectious,NL,Netherlands,47,46
+Measles,Infectious,KR,South Korea,37,36
+Measles,Infectious,IN,India,117,117
+Measles,Infectious,BR,Brazil,45,45
+Measles,Infectious,SE,Sweden,14,14
+Measles,Infectious,CH,Switzerland,67,67
+Measles,Infectious,BE,Belgium,23,23
+Measles,Infectious,NO,Norway,5,5
+Measles,Infectious,DK,Denmark,43,43
+Measles,Infectious,PL,Poland,8,8
+Measles,Infectious,IL,Israel,25,25
+Measles,Infectious,IE,Ireland,8,8
+Measles,Infectious,NZ,New Zealand,16,16
+Measles,Infectious,FI,Finland,12,12
+Measles,Infectious,AT,Austria,18,18
+Pertussis,Infectious,WORLD,World,1284,1210
+Pertussis,Infectious,US,United States,233,207
+Pertussis,Infectious,GB,United Kingdom,107,106
+Pertussis,Infectious,DE,Germany,51,50
+Pertussis,Infectious,CN,China,271,260
+Pertussis,Infectious,JP,Japan,40,38
+Pertussis,Infectious,FR,France,121,112
+Pertussis,Infectious,IT,Italy,49,49
+Pertussis,Infectious,CA,Canada,61,59
+Pertussis,Infectious,AU,Australia,63,63
+Pertussis,Infectious,ES,Spain,45,45
+Pertussis,Infectious,NL,Netherlands,64,60
+Pertussis,Infectious,KR,South Korea,29,28
+Pertussis,Infectious,IN,India,34,34
+Pertussis,Infectious,BR,Brazil,27,27
+Pertussis,Infectious,SE,Sweden,21,21
+Pertussis,Infectious,CH,Switzerland,42,42
+Pertussis,Infectious,BE,Belgium,50,50
+Pertussis,Infectious,NO,Norway,14,14
+Pertussis,Infectious,DK,Denmark,21,21
+Pertussis,Infectious,PL,Poland,22,20
+Pertussis,Infectious,IL,Israel,6,6
+Pertussis,Infectious,IE,Ireland,17,13
+Pertussis,Infectious,NZ,New Zealand,15,15
+Pertussis,Infectious,FI,Finland,48,48
+Pertussis,Infectious,AT,Austria,10,10
+Typhoid & paratyphoid,Infectious,WORLD,World,986,948
+Typhoid & paratyphoid,Infectious,US,United States,225,216
+Typhoid & paratyphoid,Infectious,GB,United Kingdom,204,200
+Typhoid & paratyphoid,Infectious,DE,Germany,39,38
+Typhoid & paratyphoid,Infectious,CN,China,64,61
+Typhoid & paratyphoid,Infectious,JP,Japan,19,19
+Typhoid & paratyphoid,Infectious,FR,France,13,12
+Typhoid & paratyphoid,Infectious,IT,Italy,11,11
+Typhoid & paratyphoid,Infectious,CA,Canada,28,27
+Typhoid & paratyphoid,Infectious,AU,Australia,66,65
+Typhoid & paratyphoid,Infectious,ES,Spain,11,9
+Typhoid & paratyphoid,Infectious,NL,Netherlands,14,14
+Typhoid & paratyphoid,Infectious,KR,South Korea,57,52
+Typhoid & paratyphoid,Infectious,IN,India,229,218
+Typhoid & paratyphoid,Infectious,BR,Brazil,16,13
+Typhoid & paratyphoid,Infectious,SE,Sweden,9,8
+Typhoid & paratyphoid,Infectious,CH,Switzerland,29,29
+Typhoid & paratyphoid,Infectious,BE,Belgium,12,12
+Typhoid & paratyphoid,Infectious,NO,Norway,2,2
+Typhoid & paratyphoid,Infectious,DK,Denmark,8,7
+Typhoid & paratyphoid,Infectious,PL,Poland,3,3
+Typhoid & paratyphoid,Infectious,IL,Israel,8,8
+Typhoid & paratyphoid,Infectious,IE,Ireland,5,5
+Typhoid & paratyphoid,Infectious,NZ,New Zealand,17,17
+Typhoid & paratyphoid,Infectious,FI,Finland,9,9
+Typhoid & paratyphoid,Infectious,AT,Austria,1,1
+Dengue,Infectious,WORLD,World,5850,5490
+Dengue,Infectious,US,United States,1057,982
+Dengue,Infectious,GB,United Kingdom,459,441
+Dengue,Infectious,DE,Germany,178,170
+Dengue,Infectious,CN,China,449,392
+Dengue,Infectious,JP,Japan,207,187
+Dengue,Infectious,FR,France,235,211
+Dengue,Infectious,IT,Italy,128,122
+Dengue,Infectious,CA,Canada,101,94
+Dengue,Infectious,AU,Australia,258,235
+Dengue,Infectious,ES,Spain,118,118
+Dengue,Infectious,NL,Netherlands,67,65
+Dengue,Infectious,KR,South Korea,70,64
+Dengue,Infectious,IN,India,1039,990
+Dengue,Infectious,BR,Brazil,555,525
+Dengue,Infectious,SE,Sweden,58,57
+Dengue,Infectious,CH,Switzerland,108,103
+Dengue,Infectious,BE,Belgium,73,70
+Dengue,Infectious,NO,Norway,24,24
+Dengue,Infectious,DK,Denmark,11,11
+Dengue,Infectious,PL,Poland,8,8
+Dengue,Infectious,IL,Israel,18,17
+Dengue,Infectious,IE,Ireland,6,6
+Dengue,Infectious,NZ,New Zealand,12,10
+Dengue,Infectious,FI,Finland,9,7
+Dengue,Infectious,AT,Austria,17,16
+Hepatitis B,Infectious,WORLD,World,11963,11759
+Hepatitis B,Infectious,US,United States,1857,1822
+Hepatitis B,Infectious,GB,United Kingdom,531,527
+Hepatitis B,Infectious,DE,Germany,467,444
+Hepatitis B,Infectious,CN,China,5120,4998
+Hepatitis B,Infectious,JP,Japan,587,573
+Hepatitis B,Infectious,FR,France,422,417
+Hepatitis B,Infectious,IT,Italy,337,336
+Hepatitis B,Infectious,CA,Canada,342,338
+Hepatitis B,Infectious,AU,Australia,351,345
+Hepatitis B,Infectious,ES,Spain,220,220
+Hepatitis B,Infectious,NL,Netherlands,196,194
+Hepatitis B,Infectious,KR,South Korea,533,526
+Hepatitis B,Infectious,IN,India,374,371
+Hepatitis B,Infectious,BR,Brazil,148,147
+Hepatitis B,Infectious,SE,Sweden,80,80
+Hepatitis B,Infectious,CH,Switzerland,141,135
+Hepatitis B,Infectious,BE,Belgium,126,120
+Hepatitis B,Infectious,NO,Norway,42,41
+Hepatitis B,Infectious,DK,Denmark,50,50
+Hepatitis B,Infectious,PL,Poland,52,52
+Hepatitis B,Infectious,IL,Israel,44,43
+Hepatitis B,Infectious,IE,Ireland,11,11
+Hepatitis B,Infectious,NZ,New Zealand,52,52
+Hepatitis B,Infectious,FI,Finland,18,18
+Hepatitis B,Infectious,AT,Austria,24,24
+Hepatitis C,Infectious,WORLD,World,7715,7663
+Hepatitis C,Infectious,US,United States,2089,2073
+Hepatitis C,Infectious,GB,United Kingdom,530,525
+Hepatitis C,Infectious,DE,Germany,280,275
+Hepatitis C,Infectious,CN,China,681,669
+Hepatitis C,Infectious,JP,Japan,410,405
+Hepatitis C,Infectious,FR,France,298,295
+Hepatitis C,Infectious,IT,Italy,475,474
+Hepatitis C,Infectious,CA,Canada,419,418
+Hepatitis C,Infectious,AU,Australia,410,410
+Hepatitis C,Infectious,ES,Spain,395,395
+Hepatitis C,Infectious,NL,Netherlands,139,138
+Hepatitis C,Infectious,KR,South Korea,128,126
+Hepatitis C,Infectious,IN,India,248,248
+Hepatitis C,Infectious,BR,Brazil,182,182
+Hepatitis C,Infectious,SE,Sweden,76,76
+Hepatitis C,Infectious,CH,Switzerland,175,174
+Hepatitis C,Infectious,BE,Belgium,81,79
+Hepatitis C,Infectious,NO,Norway,44,42
+Hepatitis C,Infectious,DK,Denmark,91,87
+Hepatitis C,Infectious,PL,Poland,147,147
+Hepatitis C,Infectious,IL,Israel,47,47
+Hepatitis C,Infectious,IE,Ireland,29,29
+Hepatitis C,Infectious,NZ,New Zealand,17,17
+Hepatitis C,Infectious,FI,Finland,11,11
+Hepatitis C,Infectious,AT,Austria,47,47
+Syphilis,Infectious,WORLD,World,2851,2820
+Syphilis,Infectious,US,United States,761,747
+Syphilis,Infectious,GB,United Kingdom,153,153
+Syphilis,Infectious,DE,Germany,45,43
+Syphilis,Infectious,CN,China,403,391
+Syphilis,Infectious,JP,Japan,141,141
+Syphilis,Infectious,FR,France,54,53
+Syphilis,Infectious,IT,Italy,101,100
+Syphilis,Infectious,CA,Canada,122,120
+Syphilis,Infectious,AU,Australia,122,122
+Syphilis,Infectious,ES,Spain,88,87
+Syphilis,Infectious,NL,Netherlands,28,27
+Syphilis,Infectious,KR,South Korea,11,11
+Syphilis,Infectious,IN,India,170,170
+Syphilis,Infectious,BR,Brazil,255,255
+Syphilis,Infectious,SE,Sweden,16,15
+Syphilis,Infectious,CH,Switzerland,40,40
+Syphilis,Infectious,BE,Belgium,22,20
+Syphilis,Infectious,NO,Norway,5,5
+Syphilis,Infectious,DK,Denmark,6,6
+Syphilis,Infectious,PL,Poland,29,29
+Syphilis,Infectious,IL,Israel,6,6
+Syphilis,Infectious,IE,Ireland,16,16
+Syphilis,Infectious,NZ,New Zealand,18,18
+Syphilis,Infectious,FI,Finland,2,2
+Syphilis,Infectious,AT,Austria,9,9
+Gonorrhea,Infectious,WORLD,World,1718,1691
+Gonorrhea,Infectious,US,United States,579,562
+Gonorrhea,Infectious,GB,United Kingdom,237,232
+Gonorrhea,Infectious,DE,Germany,29,28
+Gonorrhea,Infectious,CN,China,158,153
+Gonorrhea,Infectious,JP,Japan,47,46
+Gonorrhea,Infectious,FR,France,34,34
+Gonorrhea,Infectious,IT,Italy,45,45
+Gonorrhea,Infectious,CA,Canada,56,55
+Gonorrhea,Infectious,AU,Australia,177,176
+Gonorrhea,Infectious,ES,Spain,49,49
+Gonorrhea,Infectious,NL,Netherlands,43,41
+Gonorrhea,Infectious,KR,South Korea,8,8
+Gonorrhea,Infectious,IN,India,60,60
+Gonorrhea,Infectious,BR,Brazil,33,33
+Gonorrhea,Infectious,SE,Sweden,97,95
+Gonorrhea,Infectious,CH,Switzerland,64,64
+Gonorrhea,Infectious,BE,Belgium,62,62
+Gonorrhea,Infectious,NO,Norway,12,12
+Gonorrhea,Infectious,DK,Denmark,8,7
+Gonorrhea,Infectious,PL,Poland,14,14
+Gonorrhea,Infectious,IL,Israel,3,3
+Gonorrhea,Infectious,IE,Ireland,4,4
+Gonorrhea,Infectious,NZ,New Zealand,14,14
+Gonorrhea,Infectious,FI,Finland,4,4
+Gonorrhea,Infectious,AT,Austria,11,11
+Genital herpes,Infectious,WORLD,World,417,379
+Genital herpes,Infectious,US,United States,151,133
+Genital herpes,Infectious,GB,United Kingdom,41,38
+Genital herpes,Infectious,DE,Germany,22,20
+Genital herpes,Infectious,CN,China,68,58
+Genital herpes,Infectious,JP,Japan,13,11
+Genital herpes,Infectious,FR,France,19,17
+Genital herpes,Infectious,IT,Italy,14,14
+Genital herpes,Infectious,CA,Canada,19,11
+Genital herpes,Infectious,AU,Australia,9,7
+Genital herpes,Infectious,ES,Spain,7,7
+Genital herpes,Infectious,NL,Netherlands,4,4
+Genital herpes,Infectious,KR,South Korea,6,5
+Genital herpes,Infectious,IN,India,28,27
+Genital herpes,Infectious,BR,Brazil,6,6
+Genital herpes,Infectious,SE,Sweden,10,8
+Genital herpes,Infectious,CH,Switzerland,12,12
+Genital herpes,Infectious,BE,Belgium,8,7
+Genital herpes,Infectious,NO,Norway,1,0
+Genital herpes,Infectious,DK,Denmark,6,6
+Genital herpes,Infectious,PL,Poland,4,2
+Genital herpes,Infectious,IL,Israel,3,3
+Genital herpes,Infectious,IE,Ireland,1,1
+Genital herpes,Infectious,NZ,New Zealand,1,1
+Genital herpes,Infectious,FI,Finland,0,0
+Genital herpes,Infectious,AT,Austria,2,2
+Rabies,Infectious,WORLD,World,1607,1245
+Rabies,Infectious,US,United States,353,269
+Rabies,Infectious,GB,United Kingdom,142,116
+Rabies,Infectious,DE,Germany,70,48
+Rabies,Infectious,CN,China,306,244
+Rabies,Infectious,JP,Japan,69,46
+Rabies,Infectious,FR,France,105,85
+Rabies,Infectious,IT,Italy,27,27
+Rabies,Infectious,CA,Canada,62,46
+Rabies,Infectious,AU,Australia,49,45
+Rabies,Infectious,ES,Spain,10,10
+Rabies,Infectious,NL,Netherlands,26,21
+Rabies,Infectious,KR,South Korea,26,23
+Rabies,Infectious,IN,India,158,145
+Rabies,Infectious,BR,Brazil,106,61
+Rabies,Infectious,SE,Sweden,10,8
+Rabies,Infectious,CH,Switzerland,48,44
+Rabies,Infectious,BE,Belgium,33,24
+Rabies,Infectious,NO,Norway,7,7
+Rabies,Infectious,DK,Denmark,2,1
+Rabies,Infectious,PL,Poland,7,6
+Rabies,Infectious,IL,Israel,8,6
+Rabies,Infectious,IE,Ireland,4,3
+Rabies,Infectious,NZ,New Zealand,1,1
+Rabies,Infectious,FI,Finland,7,4
+Rabies,Infectious,AT,Austria,7,5
+Encephalitis,Infectious,WORLD,World,3853,3491
+Encephalitis,Infectious,US,United States,727,660
+Encephalitis,Infectious,GB,United Kingdom,224,213
+Encephalitis,Infectious,DE,Germany,230,202
+Encephalitis,Infectious,CN,China,780,699
+Encephalitis,Infectious,JP,Japan,229,208
+Encephalitis,Infectious,FR,France,183,171
+Encephalitis,Infectious,IT,Italy,129,122
+Encephalitis,Infectious,CA,Canada,75,66
+Encephalitis,Infectious,AU,Australia,135,122
+Encephalitis,Infectious,ES,Spain,76,73
+Encephalitis,Infectious,NL,Netherlands,57,51
+Encephalitis,Infectious,KR,South Korea,104,92
+Encephalitis,Infectious,IN,India,397,362
+Encephalitis,Infectious,BR,Brazil,73,64
+Encephalitis,Infectious,SE,Sweden,81,71
+Encephalitis,Infectious,CH,Switzerland,90,78
+Encephalitis,Infectious,BE,Belgium,34,28
+Encephalitis,Infectious,NO,Norway,23,19
+Encephalitis,Infectious,DK,Denmark,32,29
+Encephalitis,Infectious,PL,Poland,70,65
+Encephalitis,Infectious,IL,Israel,18,18
+Encephalitis,Infectious,IE,Ireland,15,14
+Encephalitis,Infectious,NZ,New Zealand,4,4
+Encephalitis,Infectious,FI,Finland,20,18
+Encephalitis,Infectious,AT,Austria,112,101
+Otitis media,Infectious,WORLD,World,1488,1434
+Otitis media,Infectious,US,United States,264,249
+Otitis media,Infectious,GB,United Kingdom,83,81
+Otitis media,Infectious,DE,Germany,30,28
+Otitis media,Infectious,CN,China,254,240
+Otitis media,Infectious,JP,Japan,101,99
+Otitis media,Infectious,FR,France,23,19
+Otitis media,Infectious,IT,Italy,63,62
+Otitis media,Infectious,CA,Canada,18,17
+Otitis media,Infectious,AU,Australia,73,72
+Otitis media,Infectious,ES,Spain,23,22
+Otitis media,Infectious,NL,Netherlands,37,37
+Otitis media,Infectious,KR,South Korea,76,71
+Otitis media,Infectious,IN,India,132,131
+Otitis media,Infectious,BR,Brazil,14,12
+Otitis media,Infectious,SE,Sweden,22,22
+Otitis media,Infectious,CH,Switzerland,8,7
+Otitis media,Infectious,BE,Belgium,19,19
+Otitis media,Infectious,NO,Norway,1,1
+Otitis media,Infectious,DK,Denmark,11,11
+Otitis media,Infectious,PL,Poland,19,18
+Otitis media,Infectious,IL,Israel,36,36
+Otitis media,Infectious,IE,Ireland,4,4
+Otitis media,Infectious,NZ,New Zealand,6,6
+Otitis media,Infectious,FI,Finland,12,12
+Otitis media,Infectious,AT,Austria,8,7
+Varicella & herpes zoster,Infectious,WORLD,World,3357,3325
+Varicella & herpes zoster,Infectious,US,United States,717,703
+Varicella & herpes zoster,Infectious,GB,United Kingdom,171,169
+Varicella & herpes zoster,Infectious,DE,Germany,113,111
+Varicella & herpes zoster,Infectious,CN,China,686,674
+Varicella & herpes zoster,Infectious,JP,Japan,290,290
+Varicella & herpes zoster,Infectious,FR,France,71,71
+Varicella & herpes zoster,Infectious,IT,Italy,145,145
+Varicella & herpes zoster,Infectious,CA,Canada,93,92
+Varicella & herpes zoster,Infectious,AU,Australia,99,97
+Varicella & herpes zoster,Infectious,ES,Spain,84,83
+Varicella & herpes zoster,Infectious,NL,Netherlands,38,37
+Varicella & herpes zoster,Infectious,KR,South Korea,165,162
+Varicella & herpes zoster,Infectious,IN,India,175,175
+Varicella & herpes zoster,Infectious,BR,Brazil,36,36
+Varicella & herpes zoster,Infectious,SE,Sweden,28,27
+Varicella & herpes zoster,Infectious,CH,Switzerland,36,36
+Varicella & herpes zoster,Infectious,BE,Belgium,128,128
+Varicella & herpes zoster,Infectious,NO,Norway,6,6
+Varicella & herpes zoster,Infectious,DK,Denmark,27,27
+Varicella & herpes zoster,Infectious,PL,Poland,28,28
+Varicella & herpes zoster,Infectious,IL,Israel,33,33
+Varicella & herpes zoster,Infectious,IE,Ireland,11,11
+Varicella & herpes zoster,Infectious,NZ,New Zealand,16,16
+Varicella & herpes zoster,Infectious,FI,Finland,12,12
+Varicella & herpes zoster,Infectious,AT,Austria,13,13
+Schistosomiasis,NTD,WORLD,World,2876,2248
+Schistosomiasis,NTD,US,United States,580,465
+Schistosomiasis,NTD,GB,United Kingdom,452,394
+Schistosomiasis,NTD,DE,Germany,163,131
+Schistosomiasis,NTD,CN,China,587,389
+Schistosomiasis,NTD,JP,Japan,63,48
+Schistosomiasis,NTD,FR,France,129,94
+Schistosomiasis,NTD,IT,Italy,72,65
+Schistosomiasis,NTD,CA,Canada,75,67
+Schistosomiasis,NTD,AU,Australia,92,74
+Schistosomiasis,NTD,ES,Spain,92,88
+Schistosomiasis,NTD,NL,Netherlands,147,135
+Schistosomiasis,NTD,KR,South Korea,29,27
+Schistosomiasis,NTD,IN,India,36,34
+Schistosomiasis,NTD,BR,Brazil,351,233
+Schistosomiasis,NTD,SE,Sweden,38,31
+Schistosomiasis,NTD,CH,Switzerland,173,158
+Schistosomiasis,NTD,BE,Belgium,52,47
+Schistosomiasis,NTD,NO,Norway,27,27
+Schistosomiasis,NTD,DK,Denmark,35,31
+Schistosomiasis,NTD,PL,Poland,8,8
+Schistosomiasis,NTD,IL,Israel,11,10
+Schistosomiasis,NTD,IE,Ireland,7,6
+Schistosomiasis,NTD,NZ,New Zealand,3,2
+Schistosomiasis,NTD,FI,Finland,2,1
+Schistosomiasis,NTD,AT,Austria,11,6
+Lymphatic filariasis,NTD,WORLD,World,506,468
+Lymphatic filariasis,NTD,US,United States,159,146
+Lymphatic filariasis,NTD,GB,United Kingdom,65,60
+Lymphatic filariasis,NTD,DE,Germany,21,19
+Lymphatic filariasis,NTD,CN,China,9,8
+Lymphatic filariasis,NTD,JP,Japan,6,6
+Lymphatic filariasis,NTD,FR,France,6,6
+Lymphatic filariasis,NTD,IT,Italy,6,5
+Lymphatic filariasis,NTD,CA,Canada,17,15
+Lymphatic filariasis,NTD,AU,Australia,50,47
+Lymphatic filariasis,NTD,ES,Spain,4,3
+Lymphatic filariasis,NTD,NL,Netherlands,17,16
+Lymphatic filariasis,NTD,KR,South Korea,1,1
+Lymphatic filariasis,NTD,IN,India,130,117
+Lymphatic filariasis,NTD,BR,Brazil,15,15
+Lymphatic filariasis,NTD,SE,Sweden,8,8
+Lymphatic filariasis,NTD,CH,Switzerland,29,27
+Lymphatic filariasis,NTD,BE,Belgium,3,3
+Lymphatic filariasis,NTD,NO,Norway,1,1
+Lymphatic filariasis,NTD,DK,Denmark,2,2
+Lymphatic filariasis,NTD,PL,Poland,1,1
+Lymphatic filariasis,NTD,IL,Israel,0,0
+Lymphatic filariasis,NTD,IE,Ireland,1,1
+Lymphatic filariasis,NTD,NZ,New Zealand,0,0
+Lymphatic filariasis,NTD,FI,Finland,0,0
+Lymphatic filariasis,NTD,AT,Austria,1,0
+Onchocerciasis,NTD,WORLD,World,402,348
+Onchocerciasis,NTD,US,United States,128,110
+Onchocerciasis,NTD,GB,United Kingdom,107,100
+Onchocerciasis,NTD,DE,Germany,46,39
+Onchocerciasis,NTD,CN,China,8,6
+Onchocerciasis,NTD,JP,Japan,11,8
+Onchocerciasis,NTD,FR,France,25,23
+Onchocerciasis,NTD,IT,Italy,17,9
+Onchocerciasis,NTD,CA,Canada,7,5
+Onchocerciasis,NTD,AU,Australia,23,21
+Onchocerciasis,NTD,ES,Spain,5,4
+Onchocerciasis,NTD,NL,Netherlands,27,26
+Onchocerciasis,NTD,KR,South Korea,2,2
+Onchocerciasis,NTD,IN,India,8,6
+Onchocerciasis,NTD,BR,Brazil,14,6
+Onchocerciasis,NTD,SE,Sweden,3,3
+Onchocerciasis,NTD,CH,Switzerland,29,27
+Onchocerciasis,NTD,BE,Belgium,88,87
+Onchocerciasis,NTD,NO,Norway,4,4
+Onchocerciasis,NTD,DK,Denmark,3,2
+Onchocerciasis,NTD,PL,Poland,1,1
+Onchocerciasis,NTD,IL,Israel,1,0
+Onchocerciasis,NTD,IE,Ireland,2,2
+Onchocerciasis,NTD,NZ,New Zealand,2,2
+Onchocerciasis,NTD,FI,Finland,0,0
+Onchocerciasis,NTD,AT,Austria,4,3
+Chagas disease,NTD,WORLD,World,2638,2139
+Chagas disease,NTD,US,United States,664,529
+Chagas disease,NTD,GB,United Kingdom,171,133
+Chagas disease,NTD,DE,Germany,79,67
+Chagas disease,NTD,CN,China,18,15
+Chagas disease,NTD,JP,Japan,16,14
+Chagas disease,NTD,FR,France,85,69
+Chagas disease,NTD,IT,Italy,45,42
+Chagas disease,NTD,CA,Canada,62,52
+Chagas disease,NTD,AU,Australia,25,19
+Chagas disease,NTD,ES,Spain,260,228
+Chagas disease,NTD,NL,Netherlands,27,21
+Chagas disease,NTD,KR,South Korea,3,2
+Chagas disease,NTD,IN,India,26,24
+Chagas disease,NTD,BR,Brazil,1193,964
+Chagas disease,NTD,SE,Sweden,15,11
+Chagas disease,NTD,CH,Switzerland,97,89
+Chagas disease,NTD,BE,Belgium,40,32
+Chagas disease,NTD,NO,Norway,4,3
+Chagas disease,NTD,DK,Denmark,5,3
+Chagas disease,NTD,PL,Poland,2,2
+Chagas disease,NTD,IL,Israel,6,5
+Chagas disease,NTD,IE,Ireland,6,6
+Chagas disease,NTD,NZ,New Zealand,5,5
+Chagas disease,NTD,FI,Finland,6,6
+Chagas disease,NTD,AT,Austria,4,3
+Leishmaniasis,NTD,WORLD,World,5485,4279
+Leishmaniasis,NTD,US,United States,700,546
+Leishmaniasis,NTD,GB,United Kingdom,424,346
+Leishmaniasis,NTD,DE,Germany,170,145
+Leishmaniasis,NTD,CN,China,176,140
+Leishmaniasis,NTD,JP,Japan,63,40
+Leishmaniasis,NTD,FR,France,196,151
+Leishmaniasis,NTD,IT,Italy,225,168
+Leishmaniasis,NTD,CA,Canada,178,136
+Leishmaniasis,NTD,AU,Australia,86,70
+Leishmaniasis,NTD,ES,Spain,373,267
+Leishmaniasis,NTD,NL,Netherlands,89,82
+Leishmaniasis,NTD,KR,South Korea,28,23
+Leishmaniasis,NTD,IN,India,731,591
+Leishmaniasis,NTD,BR,Brazil,1475,1028
+Leishmaniasis,NTD,SE,Sweden,50,48
+Leishmaniasis,NTD,CH,Switzerland,128,113
+Leishmaniasis,NTD,BE,Belgium,119,99
+Leishmaniasis,NTD,NO,Norway,7,6
+Leishmaniasis,NTD,DK,Denmark,14,11
+Leishmaniasis,NTD,PL,Poland,10,5
+Leishmaniasis,NTD,IL,Israel,54,44
+Leishmaniasis,NTD,IE,Ireland,20,15
+Leishmaniasis,NTD,NZ,New Zealand,3,2
+Leishmaniasis,NTD,FI,Finland,16,13
+Leishmaniasis,NTD,AT,Austria,26,23
+African trypanosomiasis,NTD,WORLD,World,623,520
+African trypanosomiasis,NTD,US,United States,151,131
+African trypanosomiasis,NTD,GB,United Kingdom,172,139
+African trypanosomiasis,NTD,DE,Germany,85,72
+African trypanosomiasis,NTD,CN,China,22,20
+African trypanosomiasis,NTD,JP,Japan,14,9
+African trypanosomiasis,NTD,FR,France,82,73
+African trypanosomiasis,NTD,IT,Italy,28,26
+African trypanosomiasis,NTD,CA,Canada,14,12
+African trypanosomiasis,NTD,AU,Australia,8,8
+African trypanosomiasis,NTD,ES,Spain,14,13
+African trypanosomiasis,NTD,NL,Netherlands,8,7
+African trypanosomiasis,NTD,KR,South Korea,5,4
+African trypanosomiasis,NTD,IN,India,10,9
+African trypanosomiasis,NTD,BR,Brazil,28,24
+African trypanosomiasis,NTD,SE,Sweden,8,6
+African trypanosomiasis,NTD,CH,Switzerland,73,63
+African trypanosomiasis,NTD,BE,Belgium,53,46
+African trypanosomiasis,NTD,NO,Norway,0,0
+African trypanosomiasis,NTD,DK,Denmark,5,5
+African trypanosomiasis,NTD,PL,Poland,5,5
+African trypanosomiasis,NTD,IL,Israel,5,1
+African trypanosomiasis,NTD,IE,Ireland,4,2
+African trypanosomiasis,NTD,NZ,New Zealand,0,0
+African trypanosomiasis,NTD,FI,Finland,1,1
+African trypanosomiasis,NTD,AT,Austria,11,7
+Cysticercosis,NTD,WORLD,World,827,735
+Cysticercosis,NTD,US,United States,180,161
+Cysticercosis,NTD,GB,United Kingdom,57,49
+Cysticercosis,NTD,DE,Germany,52,48
+Cysticercosis,NTD,CN,China,61,49
+Cysticercosis,NTD,JP,Japan,11,6
+Cysticercosis,NTD,FR,France,16,15
+Cysticercosis,NTD,IT,Italy,12,12
+Cysticercosis,NTD,CA,Canada,22,22
+Cysticercosis,NTD,AU,Australia,22,20
+Cysticercosis,NTD,ES,Spain,25,23
+Cysticercosis,NTD,NL,Netherlands,5,5
+Cysticercosis,NTD,KR,South Korea,1,1
+Cysticercosis,NTD,IN,India,227,218
+Cysticercosis,NTD,BR,Brazil,54,40
+Cysticercosis,NTD,SE,Sweden,3,1
+Cysticercosis,NTD,CH,Switzerland,7,7
+Cysticercosis,NTD,BE,Belgium,45,39
+Cysticercosis,NTD,NO,Norway,41,39
+Cysticercosis,NTD,DK,Denmark,11,11
+Cysticercosis,NTD,PL,Poland,4,4
+Cysticercosis,NTD,IL,Israel,0,0
+Cysticercosis,NTD,IE,Ireland,2,2
+Cysticercosis,NTD,NZ,New Zealand,0,0
+Cysticercosis,NTD,FI,Finland,0,0
+Cysticercosis,NTD,AT,Austria,2,1
+Cystic echinococcosis,NTD,WORLD,World,2125,1837
+Cystic echinococcosis,NTD,US,United States,74,64
+Cystic echinococcosis,NTD,GB,United Kingdom,53,46
+Cystic echinococcosis,NTD,DE,Germany,32,28
+Cystic echinococcosis,NTD,CN,China,312,209
+Cystic echinococcosis,NTD,JP,Japan,12,9
+Cystic echinococcosis,NTD,FR,France,24,20
+Cystic echinococcosis,NTD,IT,Italy,93,74
+Cystic echinococcosis,NTD,CA,Canada,9,8
+Cystic echinococcosis,NTD,AU,Australia,27,18
+Cystic echinococcosis,NTD,ES,Spain,45,41
+Cystic echinococcosis,NTD,NL,Netherlands,3,3
+Cystic echinococcosis,NTD,KR,South Korea,7,6
+Cystic echinococcosis,NTD,IN,India,214,208
+Cystic echinococcosis,NTD,BR,Brazil,16,9
+Cystic echinococcosis,NTD,SE,Sweden,1,0
+Cystic echinococcosis,NTD,CH,Switzerland,24,20
+Cystic echinococcosis,NTD,BE,Belgium,9,6
+Cystic echinococcosis,NTD,NO,Norway,1,1
+Cystic echinococcosis,NTD,DK,Denmark,1,1
+Cystic echinococcosis,NTD,PL,Poland,7,6
+Cystic echinococcosis,NTD,IL,Israel,6,5
+Cystic echinococcosis,NTD,IE,Ireland,1,1
+Cystic echinococcosis,NTD,NZ,New Zealand,3,3
+Cystic echinococcosis,NTD,FI,Finland,1,1
+Cystic echinococcosis,NTD,AT,Austria,10,10
+Trachoma,NTD,WORLD,World,312,310
+Trachoma,NTD,US,United States,159,159
+Trachoma,NTD,GB,United Kingdom,107,106
+Trachoma,NTD,DE,Germany,4,4
+Trachoma,NTD,CN,China,5,5
+Trachoma,NTD,JP,Japan,1,1
+Trachoma,NTD,FR,France,4,3
+Trachoma,NTD,IT,Italy,6,6
+Trachoma,NTD,CA,Canada,4,4
+Trachoma,NTD,AU,Australia,21,21
+Trachoma,NTD,ES,Spain,3,3
+Trachoma,NTD,NL,Netherlands,4,4
+Trachoma,NTD,KR,South Korea,1,1
+Trachoma,NTD,IN,India,10,10
+Trachoma,NTD,BR,Brazil,16,15
+Trachoma,NTD,SE,Sweden,0,0
+Trachoma,NTD,CH,Switzerland,65,65
+Trachoma,NTD,BE,Belgium,1,1
+Trachoma,NTD,NO,Norway,0,0
+Trachoma,NTD,DK,Denmark,3,2
+Trachoma,NTD,PL,Poland,0,0
+Trachoma,NTD,IL,Israel,1,1
+Trachoma,NTD,IE,Ireland,0,0
+Trachoma,NTD,NZ,New Zealand,0,0
+Trachoma,NTD,FI,Finland,0,0
+Trachoma,NTD,AT,Austria,0,0
+Hookworm,NTD,WORLD,World,496,413
+Hookworm,NTD,US,United States,102,74
+Hookworm,NTD,GB,United Kingdom,43,39
+Hookworm,NTD,DE,Germany,43,36
+Hookworm,NTD,CN,China,57,49
+Hookworm,NTD,JP,Japan,11,10
+Hookworm,NTD,FR,France,22,21
+Hookworm,NTD,IT,Italy,25,21
+Hookworm,NTD,CA,Canada,13,4
+Hookworm,NTD,AU,Australia,58,39
+Hookworm,NTD,ES,Spain,20,19
+Hookworm,NTD,NL,Netherlands,25,25
+Hookworm,NTD,KR,South Korea,26,25
+Hookworm,NTD,IN,India,17,14
+Hookworm,NTD,BR,Brazil,21,13
+Hookworm,NTD,SE,Sweden,3,3
+Hookworm,NTD,CH,Switzerland,14,10
+Hookworm,NTD,BE,Belgium,7,6
+Hookworm,NTD,NO,Norway,1,1
+Hookworm,NTD,DK,Denmark,6,6
+Hookworm,NTD,PL,Poland,1,0
+Hookworm,NTD,IL,Israel,1,1
+Hookworm,NTD,IE,Ireland,3,3
+Hookworm,NTD,NZ,New Zealand,8,4
+Hookworm,NTD,FI,Finland,3,3
+Hookworm,NTD,AT,Austria,10,10
+Ascariasis,NTD,WORLD,World,315,262
+Ascariasis,NTD,US,United States,47,39
+Ascariasis,NTD,GB,United Kingdom,20,19
+Ascariasis,NTD,DE,Germany,23,11
+Ascariasis,NTD,CN,China,25,23
+Ascariasis,NTD,JP,Japan,8,7
+Ascariasis,NTD,FR,France,5,3
+Ascariasis,NTD,IT,Italy,10,5
+Ascariasis,NTD,CA,Canada,3,3
+Ascariasis,NTD,AU,Australia,4,3
+Ascariasis,NTD,ES,Spain,9,9
+Ascariasis,NTD,NL,Netherlands,4,4
+Ascariasis,NTD,KR,South Korea,3,2
+Ascariasis,NTD,IN,India,29,26
+Ascariasis,NTD,BR,Brazil,27,18
+Ascariasis,NTD,SE,Sweden,4,3
+Ascariasis,NTD,CH,Switzerland,7,6
+Ascariasis,NTD,BE,Belgium,10,6
+Ascariasis,NTD,NO,Norway,1,1
+Ascariasis,NTD,DK,Denmark,13,8
+Ascariasis,NTD,PL,Poland,2,1
+Ascariasis,NTD,IL,Israel,0,0
+Ascariasis,NTD,IE,Ireland,6,5
+Ascariasis,NTD,NZ,New Zealand,0,0
+Ascariasis,NTD,FI,Finland,1,0
+Ascariasis,NTD,AT,Austria,3,3
+Food-borne trematodiases,NTD,WORLD,World,1063,666
+Food-borne trematodiases,NTD,US,United States,89,66
+Food-borne trematodiases,NTD,GB,United Kingdom,96,42
+Food-borne trematodiases,NTD,DE,Germany,32,15
+Food-borne trematodiases,NTD,CN,China,267,179
+Food-borne trematodiases,NTD,JP,Japan,60,33
+Food-borne trematodiases,NTD,FR,France,8,4
+Food-borne trematodiases,NTD,IT,Italy,12,5
+Food-borne trematodiases,NTD,CA,Canada,4,3
+Food-borne trematodiases,NTD,AU,Australia,64,40
+Food-borne trematodiases,NTD,ES,Spain,53,32
+Food-borne trematodiases,NTD,NL,Netherlands,3,1
+Food-borne trematodiases,NTD,KR,South Korea,66,46
+Food-borne trematodiases,NTD,IN,India,29,15
+Food-borne trematodiases,NTD,BR,Brazil,26,10
+Food-borne trematodiases,NTD,SE,Sweden,7,4
+Food-borne trematodiases,NTD,CH,Switzerland,25,18
+Food-borne trematodiases,NTD,BE,Belgium,6,4
+Food-borne trematodiases,NTD,NO,Norway,5,3
+Food-borne trematodiases,NTD,DK,Denmark,6,1
+Food-borne trematodiases,NTD,PL,Poland,4,3
+Food-borne trematodiases,NTD,IL,Israel,2,2
+Food-borne trematodiases,NTD,IE,Ireland,33,12
+Food-borne trematodiases,NTD,NZ,New Zealand,2,0
+Food-borne trematodiases,NTD,FI,Finland,1,0
+Food-borne trematodiases,NTD,AT,Austria,2,0
+Scabies,NTD,WORLD,World,634,620
+Scabies,NTD,US,United States,59,58
+Scabies,NTD,GB,United Kingdom,47,47
+Scabies,NTD,DE,Germany,23,22
+Scabies,NTD,CN,China,52,50
+Scabies,NTD,JP,Japan,12,11
+Scabies,NTD,FR,France,22,22
+Scabies,NTD,IT,Italy,67,66
+Scabies,NTD,CA,Canada,10,10
+Scabies,NTD,AU,Australia,58,56
+Scabies,NTD,ES,Spain,39,39
+Scabies,NTD,NL,Netherlands,16,16
+Scabies,NTD,KR,South Korea,15,15
+Scabies,NTD,IN,India,35,33
+Scabies,NTD,BR,Brazil,9,9
+Scabies,NTD,SE,Sweden,6,6
+Scabies,NTD,CH,Switzerland,7,7
+Scabies,NTD,BE,Belgium,6,6
+Scabies,NTD,NO,Norway,1,1
+Scabies,NTD,DK,Denmark,3,3
+Scabies,NTD,PL,Poland,8,8
+Scabies,NTD,IL,Israel,2,2
+Scabies,NTD,IE,Ireland,4,4
+Scabies,NTD,NZ,New Zealand,10,10
+Scabies,NTD,FI,Finland,2,2
+Scabies,NTD,AT,Austria,6,6
+Yellow fever,NTD,WORLD,World,651,549
+Yellow fever,NTD,US,United States,227,179
+Yellow fever,NTD,GB,United Kingdom,60,52
+Yellow fever,NTD,DE,Germany,45,41
+Yellow fever,NTD,CN,China,36,26
+Yellow fever,NTD,JP,Japan,13,10
+Yellow fever,NTD,FR,France,53,49
+Yellow fever,NTD,IT,Italy,18,17
+Yellow fever,NTD,CA,Canada,13,12
+Yellow fever,NTD,AU,Australia,18,15
+Yellow fever,NTD,ES,Spain,19,16
+Yellow fever,NTD,NL,Netherlands,21,19
+Yellow fever,NTD,KR,South Korea,9,8
+Yellow fever,NTD,IN,India,21,17
+Yellow fever,NTD,BR,Brazil,208,173
+Yellow fever,NTD,SE,Sweden,8,7
+Yellow fever,NTD,CH,Switzerland,26,22
+Yellow fever,NTD,BE,Belgium,20,17
+Yellow fever,NTD,NO,Norway,0,0
+Yellow fever,NTD,DK,Denmark,4,3
+Yellow fever,NTD,PL,Poland,2,2
+Yellow fever,NTD,IL,Israel,1,1
+Yellow fever,NTD,IE,Ireland,2,2
+Yellow fever,NTD,NZ,New Zealand,0,0
+Yellow fever,NTD,FI,Finland,1,1
+Yellow fever,NTD,AT,Austria,3,3
+Leprosy,NTD,WORLD,World,1568,1544
+Leprosy,NTD,US,United States,185,176
+Leprosy,NTD,GB,United Kingdom,106,104
+Leprosy,NTD,DE,Germany,54,54
+Leprosy,NTD,CN,China,112,110
+Leprosy,NTD,JP,Japan,27,26
+Leprosy,NTD,FR,France,38,36
+Leprosy,NTD,IT,Italy,15,15
+Leprosy,NTD,CA,Canada,17,17
+Leprosy,NTD,AU,Australia,17,16
+Leprosy,NTD,ES,Spain,16,16
+Leprosy,NTD,NL,Netherlands,119,117
+Leprosy,NTD,KR,South Korea,10,10
+Leprosy,NTD,IN,India,414,413
+Leprosy,NTD,BR,Brazil,453,445
+Leprosy,NTD,SE,Sweden,3,3
+Leprosy,NTD,CH,Switzerland,31,31
+Leprosy,NTD,BE,Belgium,32,31
+Leprosy,NTD,NO,Norway,4,4
+Leprosy,NTD,DK,Denmark,6,6
+Leprosy,NTD,PL,Poland,3,3
+Leprosy,NTD,IL,Israel,0,0
+Leprosy,NTD,IE,Ireland,5,5
+Leprosy,NTD,NZ,New Zealand,8,7
+Leprosy,NTD,FI,Finland,0,0
+Leprosy,NTD,AT,Austria,1,1
+Preterm birth complications,Maternal/neonatal,WORLD,World,15742,15617
+Preterm birth complications,Maternal/neonatal,US,United States,4177,4140
+Preterm birth complications,Maternal/neonatal,GB,United Kingdom,1191,1187
+Preterm birth complications,Maternal/neonatal,DE,Germany,680,673
+Preterm birth complications,Maternal/neonatal,CN,China,2471,2421
+Preterm birth complications,Maternal/neonatal,JP,Japan,541,536
+Preterm birth complications,Maternal/neonatal,FR,France,473,470
+Preterm birth complications,Maternal/neonatal,IT,Italy,640,635
+Preterm birth complications,Maternal/neonatal,CA,Canada,944,941
+Preterm birth complications,Maternal/neonatal,AU,Australia,908,904
+Preterm birth complications,Maternal/neonatal,ES,Spain,458,456
+Preterm birth complications,Maternal/neonatal,NL,Netherlands,613,611
+Preterm birth complications,Maternal/neonatal,KR,South Korea,397,395
+Preterm birth complications,Maternal/neonatal,IN,India,698,697
+Preterm birth complications,Maternal/neonatal,BR,Brazil,303,302
+Preterm birth complications,Maternal/neonatal,SE,Sweden,487,487
+Preterm birth complications,Maternal/neonatal,CH,Switzerland,298,295
+Preterm birth complications,Maternal/neonatal,BE,Belgium,171,167
+Preterm birth complications,Maternal/neonatal,NO,Norway,239,239
+Preterm birth complications,Maternal/neonatal,DK,Denmark,164,164
+Preterm birth complications,Maternal/neonatal,PL,Poland,159,159
+Preterm birth complications,Maternal/neonatal,IL,Israel,189,189
+Preterm birth complications,Maternal/neonatal,IE,Ireland,146,146
+Preterm birth complications,Maternal/neonatal,NZ,New Zealand,147,144
+Preterm birth complications,Maternal/neonatal,FI,Finland,214,214
+Preterm birth complications,Maternal/neonatal,AT,Austria,186,186
+Neonatal encephalopathy,Maternal/neonatal,WORLD,World,1522,1428
+Neonatal encephalopathy,Maternal/neonatal,US,United States,417,401
+Neonatal encephalopathy,Maternal/neonatal,GB,United Kingdom,156,151
+Neonatal encephalopathy,Maternal/neonatal,DE,Germany,32,28
+Neonatal encephalopathy,Maternal/neonatal,CN,China,226,191
+Neonatal encephalopathy,Maternal/neonatal,JP,Japan,43,40
+Neonatal encephalopathy,Maternal/neonatal,FR,France,40,40
+Neonatal encephalopathy,Maternal/neonatal,IT,Italy,70,68
+Neonatal encephalopathy,Maternal/neonatal,CA,Canada,124,121
+Neonatal encephalopathy,Maternal/neonatal,AU,Australia,69,58
+Neonatal encephalopathy,Maternal/neonatal,ES,Spain,32,31
+Neonatal encephalopathy,Maternal/neonatal,NL,Netherlands,60,60
+Neonatal encephalopathy,Maternal/neonatal,KR,South Korea,19,17
+Neonatal encephalopathy,Maternal/neonatal,IN,India,80,79
+Neonatal encephalopathy,Maternal/neonatal,BR,Brazil,19,18
+Neonatal encephalopathy,Maternal/neonatal,SE,Sweden,46,45
+Neonatal encephalopathy,Maternal/neonatal,CH,Switzerland,23,23
+Neonatal encephalopathy,Maternal/neonatal,BE,Belgium,19,18
+Neonatal encephalopathy,Maternal/neonatal,NO,Norway,24,22
+Neonatal encephalopathy,Maternal/neonatal,DK,Denmark,10,7
+Neonatal encephalopathy,Maternal/neonatal,PL,Poland,17,15
+Neonatal encephalopathy,Maternal/neonatal,IL,Israel,7,7
+Neonatal encephalopathy,Maternal/neonatal,IE,Ireland,81,80
+Neonatal encephalopathy,Maternal/neonatal,NZ,New Zealand,33,32
+Neonatal encephalopathy,Maternal/neonatal,FI,Finland,25,21
+Neonatal encephalopathy,Maternal/neonatal,AT,Austria,7,6
+Neonatal sepsis,Maternal/neonatal,WORLD,World,1331,1314
+Neonatal sepsis,Maternal/neonatal,US,United States,234,227
+Neonatal sepsis,Maternal/neonatal,GB,United Kingdom,115,115
+Neonatal sepsis,Maternal/neonatal,DE,Germany,37,35
+Neonatal sepsis,Maternal/neonatal,CN,China,213,208
+Neonatal sepsis,Maternal/neonatal,JP,Japan,10,10
+Neonatal sepsis,Maternal/neonatal,FR,France,41,40
+Neonatal sepsis,Maternal/neonatal,IT,Italy,61,61
+Neonatal sepsis,Maternal/neonatal,CA,Canada,44,43
+Neonatal sepsis,Maternal/neonatal,AU,Australia,50,50
+Neonatal sepsis,Maternal/neonatal,ES,Spain,25,25
+Neonatal sepsis,Maternal/neonatal,NL,Netherlands,72,72
+Neonatal sepsis,Maternal/neonatal,KR,South Korea,11,11
+Neonatal sepsis,Maternal/neonatal,IN,India,160,160
+Neonatal sepsis,Maternal/neonatal,BR,Brazil,32,31
+Neonatal sepsis,Maternal/neonatal,SE,Sweden,19,19
+Neonatal sepsis,Maternal/neonatal,CH,Switzerland,56,54
+Neonatal sepsis,Maternal/neonatal,BE,Belgium,17,17
+Neonatal sepsis,Maternal/neonatal,NO,Norway,14,13
+Neonatal sepsis,Maternal/neonatal,DK,Denmark,15,13
+Neonatal sepsis,Maternal/neonatal,PL,Poland,8,8
+Neonatal sepsis,Maternal/neonatal,IL,Israel,10,10
+Neonatal sepsis,Maternal/neonatal,IE,Ireland,22,22
+Neonatal sepsis,Maternal/neonatal,NZ,New Zealand,2,2
+Neonatal sepsis,Maternal/neonatal,FI,Finland,5,5
+Neonatal sepsis,Maternal/neonatal,AT,Austria,8,8
+Maternal hemorrhage,Maternal/neonatal,WORLD,World,1966,1962
+Maternal hemorrhage,Maternal/neonatal,US,United States,394,393
+Maternal hemorrhage,Maternal/neonatal,GB,United Kingdom,163,163
+Maternal hemorrhage,Maternal/neonatal,DE,Germany,58,57
+Maternal hemorrhage,Maternal/neonatal,CN,China,367,367
+Maternal hemorrhage,Maternal/neonatal,JP,Japan,161,160
+Maternal hemorrhage,Maternal/neonatal,FR,France,111,111
+Maternal hemorrhage,Maternal/neonatal,IT,Italy,55,54
+Maternal hemorrhage,Maternal/neonatal,CA,Canada,41,41
+Maternal hemorrhage,Maternal/neonatal,AU,Australia,72,72
+Maternal hemorrhage,Maternal/neonatal,ES,Spain,26,26
+Maternal hemorrhage,Maternal/neonatal,NL,Netherlands,45,45
+Maternal hemorrhage,Maternal/neonatal,KR,South Korea,33,33
+Maternal hemorrhage,Maternal/neonatal,IN,India,110,110
+Maternal hemorrhage,Maternal/neonatal,BR,Brazil,39,38
+Maternal hemorrhage,Maternal/neonatal,SE,Sweden,42,42
+Maternal hemorrhage,Maternal/neonatal,CH,Switzerland,84,83
+Maternal hemorrhage,Maternal/neonatal,BE,Belgium,15,15
+Maternal hemorrhage,Maternal/neonatal,NO,Norway,36,36
+Maternal hemorrhage,Maternal/neonatal,DK,Denmark,20,20
+Maternal hemorrhage,Maternal/neonatal,PL,Poland,18,18
+Maternal hemorrhage,Maternal/neonatal,IL,Israel,28,28
+Maternal hemorrhage,Maternal/neonatal,IE,Ireland,14,14
+Maternal hemorrhage,Maternal/neonatal,NZ,New Zealand,6,6
+Maternal hemorrhage,Maternal/neonatal,FI,Finland,11,11
+Maternal hemorrhage,Maternal/neonatal,AT,Austria,10,10
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,WORLD,World,7360,7236
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,US,United States,1404,1374
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,GB,United Kingdom,530,528
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,DE,Germany,167,161
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,CN,China,2006,1952
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,JP,Japan,242,238
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,FR,France,141,139
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,IT,Italy,165,162
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,CA,Canada,267,263
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,AU,Australia,365,360
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,ES,Spain,153,153
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,NL,Netherlands,161,160
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,KR,South Korea,69,67
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,IN,India,346,344
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,BR,Brazil,196,195
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,SE,Sweden,155,155
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,CH,Switzerland,59,59
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,BE,Belgium,56,56
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,NO,Norway,81,81
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,DK,Denmark,87,86
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,PL,Poland,90,86
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,IL,Israel,91,91
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,IE,Ireland,44,43
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,NZ,New Zealand,27,27
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,FI,Finland,60,60
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,AT,Austria,56,56
+HIV/AIDS,Infectious,WORLD,World,44558,44259
+HIV/AIDS,Infectious,US,United States,20141,19939
+HIV/AIDS,Infectious,GB,United Kingdom,4355,4334
+HIV/AIDS,Infectious,DE,Germany,1296,1285
+HIV/AIDS,Infectious,CN,China,4539,4489
+HIV/AIDS,Infectious,JP,Japan,688,679
+HIV/AIDS,Infectious,FR,France,1627,1622
+HIV/AIDS,Infectious,IT,Italy,1549,1546
+HIV/AIDS,Infectious,CA,Canada,2380,2369
+HIV/AIDS,Infectious,AU,Australia,1617,1613
+HIV/AIDS,Infectious,ES,Spain,1754,1746
+HIV/AIDS,Infectious,NL,Netherlands,1203,1193
+HIV/AIDS,Infectious,KR,South Korea,300,299
+HIV/AIDS,Infectious,IN,India,1535,1522
+HIV/AIDS,Infectious,BR,Brazil,1387,1384
+HIV/AIDS,Infectious,SE,Sweden,553,550
+HIV/AIDS,Infectious,CH,Switzerland,1252,1246
+HIV/AIDS,Infectious,BE,Belgium,734,729
+HIV/AIDS,Infectious,NO,Norway,212,212
+HIV/AIDS,Infectious,DK,Denmark,455,453
+HIV/AIDS,Infectious,PL,Poland,277,276
+HIV/AIDS,Infectious,IL,Israel,122,121
+HIV/AIDS,Infectious,IE,Ireland,136,136
+HIV/AIDS,Infectious,NZ,New Zealand,59,59
+HIV/AIDS,Infectious,FI,Finland,60,59
+HIV/AIDS,Infectious,AT,Austria,154,150
+Schizophrenia,NCD,WORLD,World,14630,14205
+Schizophrenia,NCD,US,United States,3673,3581
+Schizophrenia,NCD,GB,United Kingdom,1301,1270
+Schizophrenia,NCD,DE,Germany,1053,1037
+Schizophrenia,NCD,CN,China,3343,3250
+Schizophrenia,NCD,JP,Japan,847,825
+Schizophrenia,NCD,FR,France,448,441
+Schizophrenia,NCD,IT,Italy,790,776
+Schizophrenia,NCD,CA,Canada,913,890
+Schizophrenia,NCD,AU,Australia,672,656
+Schizophrenia,NCD,ES,Spain,703,677
+Schizophrenia,NCD,NL,Netherlands,414,407
+Schizophrenia,NCD,KR,South Korea,290,280
+Schizophrenia,NCD,IN,India,568,555
+Schizophrenia,NCD,BR,Brazil,321,291
+Schizophrenia,NCD,SE,Sweden,263,259
+Schizophrenia,NCD,CH,Switzerland,395,389
+Schizophrenia,NCD,BE,Belgium,98,98
+Schizophrenia,NCD,NO,Norway,213,212
+Schizophrenia,NCD,DK,Denmark,392,384
+Schizophrenia,NCD,PL,Poland,295,274
+Schizophrenia,NCD,IL,Israel,159,155
+Schizophrenia,NCD,IE,Ireland,118,116
+Schizophrenia,NCD,NZ,New Zealand,38,31
+Schizophrenia,NCD,FI,Finland,146,144
+Schizophrenia,NCD,AT,Austria,140,140
+Epilepsy,NCD,WORLD,World,28902,26606
+Epilepsy,NCD,US,United States,7761,7194
+Epilepsy,NCD,GB,United Kingdom,2310,2199
+Epilepsy,NCD,DE,Germany,1754,1637
+Epilepsy,NCD,CN,China,5144,4568
+Epilepsy,NCD,JP,Japan,1180,1105
+Epilepsy,NCD,FR,France,1136,1060
+Epilepsy,NCD,IT,Italy,1884,1803
+Epilepsy,NCD,CA,Canada,1458,1376
+Epilepsy,NCD,AU,Australia,1169,1098
+Epilepsy,NCD,ES,Spain,802,751
+Epilepsy,NCD,NL,Netherlands,666,635
+Epilepsy,NCD,KR,South Korea,566,503
+Epilepsy,NCD,IN,India,1568,1484
+Epilepsy,NCD,BR,Brazil,663,573
+Epilepsy,NCD,SE,Sweden,355,338
+Epilepsy,NCD,CH,Switzerland,595,573
+Epilepsy,NCD,BE,Belgium,551,511
+Epilepsy,NCD,NO,Norway,225,210
+Epilepsy,NCD,DK,Denmark,467,448
+Epilepsy,NCD,PL,Poland,324,277
+Epilepsy,NCD,IL,Israel,275,251
+Epilepsy,NCD,IE,Ireland,270,250
+Epilepsy,NCD,NZ,New Zealand,110,100
+Epilepsy,NCD,FI,Finland,274,238
+Epilepsy,NCD,AT,Austria,489,461
+Parkinson's disease,NCD,WORLD,World,27497,25518
+Parkinson's disease,NCD,US,United States,6270,5971
+Parkinson's disease,NCD,GB,United Kingdom,2561,2501
+Parkinson's disease,NCD,DE,Germany,2057,1991
+Parkinson's disease,NCD,CN,China,6235,5450
+Parkinson's disease,NCD,JP,Japan,1082,1033
+Parkinson's disease,NCD,FR,France,966,925
+Parkinson's disease,NCD,IT,Italy,2197,2142
+Parkinson's disease,NCD,CA,Canada,1433,1375
+Parkinson's disease,NCD,AU,Australia,883,847
+Parkinson's disease,NCD,ES,Spain,1158,1099
+Parkinson's disease,NCD,NL,Netherlands,908,891
+Parkinson's disease,NCD,KR,South Korea,1136,1031
+Parkinson's disease,NCD,IN,India,1466,1322
+Parkinson's disease,NCD,BR,Brazil,908,811
+Parkinson's disease,NCD,SE,Sweden,656,620
+Parkinson's disease,NCD,CH,Switzerland,411,400
+Parkinson's disease,NCD,BE,Belgium,288,281
+Parkinson's disease,NCD,NO,Norway,218,216
+Parkinson's disease,NCD,DK,Denmark,352,339
+Parkinson's disease,NCD,PL,Poland,331,319
+Parkinson's disease,NCD,IL,Israel,385,374
+Parkinson's disease,NCD,IE,Ireland,206,200
+Parkinson's disease,NCD,NZ,New Zealand,144,141
+Parkinson's disease,NCD,FI,Finland,179,173
+Parkinson's disease,NCD,AT,Austria,338,323
+Bipolar disorder,NCD,WORLD,World,5871,5841
+Bipolar disorder,NCD,US,United States,1641,1629
+Bipolar disorder,NCD,GB,United Kingdom,595,593
+Bipolar disorder,NCD,DE,Germany,332,331
+Bipolar disorder,NCD,CN,China,967,961
+Bipolar disorder,NCD,JP,Japan,226,223
+Bipolar disorder,NCD,FR,France,254,252
+Bipolar disorder,NCD,IT,Italy,558,557
+Bipolar disorder,NCD,CA,Canada,692,689
+Bipolar disorder,NCD,AU,Australia,398,398
+Bipolar disorder,NCD,ES,Spain,355,355
+Bipolar disorder,NCD,NL,Netherlands,208,206
+Bipolar disorder,NCD,KR,South Korea,112,112
+Bipolar disorder,NCD,IN,India,235,235
+Bipolar disorder,NCD,BR,Brazil,262,256
+Bipolar disorder,NCD,SE,Sweden,208,208
+Bipolar disorder,NCD,CH,Switzerland,151,150
+Bipolar disorder,NCD,BE,Belgium,37,37
+Bipolar disorder,NCD,NO,Norway,126,124
+Bipolar disorder,NCD,DK,Denmark,308,308
+Bipolar disorder,NCD,PL,Poland,101,101
+Bipolar disorder,NCD,IL,Israel,46,44
+Bipolar disorder,NCD,IE,Ireland,69,69
+Bipolar disorder,NCD,NZ,New Zealand,37,37
+Bipolar disorder,NCD,FI,Finland,55,55
+Bipolar disorder,NCD,AT,Austria,90,90
+Rheumatoid arthritis,NCD,WORLD,World,14889,14095
+Rheumatoid arthritis,NCD,US,United States,2239,2193
+Rheumatoid arthritis,NCD,GB,United Kingdom,998,984
+Rheumatoid arthritis,NCD,DE,Germany,545,538
+Rheumatoid arthritis,NCD,CN,China,4437,3894
+Rheumatoid arthritis,NCD,JP,Japan,1283,1264
+Rheumatoid arthritis,NCD,FR,France,431,424
+Rheumatoid arthritis,NCD,IT,Italy,606,602
+Rheumatoid arthritis,NCD,CA,Canada,410,402
+Rheumatoid arthritis,NCD,AU,Australia,278,277
+Rheumatoid arthritis,NCD,ES,Spain,490,486
+Rheumatoid arthritis,NCD,NL,Netherlands,559,557
+Rheumatoid arthritis,NCD,KR,South Korea,512,487
+Rheumatoid arthritis,NCD,IN,India,703,648
+Rheumatoid arthritis,NCD,BR,Brazil,236,215
+Rheumatoid arthritis,NCD,SE,Sweden,422,417
+Rheumatoid arthritis,NCD,CH,Switzerland,159,159
+Rheumatoid arthritis,NCD,BE,Belgium,182,181
+Rheumatoid arthritis,NCD,NO,Norway,169,169
+Rheumatoid arthritis,NCD,DK,Denmark,266,266
+Rheumatoid arthritis,NCD,PL,Poland,221,220
+Rheumatoid arthritis,NCD,IL,Israel,60,60
+Rheumatoid arthritis,NCD,IE,Ireland,94,94
+Rheumatoid arthritis,NCD,NZ,New Zealand,33,33
+Rheumatoid arthritis,NCD,FI,Finland,104,104
+Rheumatoid arthritis,NCD,AT,Austria,135,133
+Type 1 diabetes,NCD,WORLD,World,11300,10806
+Type 1 diabetes,NCD,US,United States,2981,2870
+Type 1 diabetes,NCD,GB,United Kingdom,1098,1079
+Type 1 diabetes,NCD,DE,Germany,551,541
+Type 1 diabetes,NCD,CN,China,1086,895
+Type 1 diabetes,NCD,JP,Japan,363,351
+Type 1 diabetes,NCD,FR,France,307,297
+Type 1 diabetes,NCD,IT,Italy,761,751
+Type 1 diabetes,NCD,CA,Canada,595,576
+Type 1 diabetes,NCD,AU,Australia,684,678
+Type 1 diabetes,NCD,ES,Spain,504,496
+Type 1 diabetes,NCD,NL,Netherlands,265,261
+Type 1 diabetes,NCD,KR,South Korea,118,114
+Type 1 diabetes,NCD,IN,India,340,325
+Type 1 diabetes,NCD,BR,Brazil,264,239
+Type 1 diabetes,NCD,SE,Sweden,458,449
+Type 1 diabetes,NCD,CH,Switzerland,210,202
+Type 1 diabetes,NCD,BE,Belgium,264,260
+Type 1 diabetes,NCD,NO,Norway,120,120
+Type 1 diabetes,NCD,DK,Denmark,520,512
+Type 1 diabetes,NCD,PL,Poland,360,354
+Type 1 diabetes,NCD,IL,Israel,120,117
+Type 1 diabetes,NCD,IE,Ireland,101,100
+Type 1 diabetes,NCD,NZ,New Zealand,104,104
+Type 1 diabetes,NCD,FI,Finland,303,303
+Type 1 diabetes,NCD,AT,Austria,145,144
+Psoriasis,NCD,WORLD,World,13351,12847
+Psoriasis,NCD,US,United States,2623,2573
+Psoriasis,NCD,GB,United Kingdom,1112,1103
+Psoriasis,NCD,DE,Germany,981,964
+Psoriasis,NCD,CN,China,2893,2644
+Psoriasis,NCD,JP,Japan,667,635
+Psoriasis,NCD,FR,France,472,468
+Psoriasis,NCD,IT,Italy,1366,1358
+Psoriasis,NCD,CA,Canada,800,796
+Psoriasis,NCD,AU,Australia,263,259
+Psoriasis,NCD,ES,Spain,705,701
+Psoriasis,NCD,NL,Netherlands,324,323
+Psoriasis,NCD,KR,South Korea,304,286
+Psoriasis,NCD,IN,India,598,547
+Psoriasis,NCD,BR,Brazil,248,239
+Psoriasis,NCD,SE,Sweden,242,238
+Psoriasis,NCD,CH,Switzerland,324,320
+Psoriasis,NCD,BE,Belgium,229,227
+Psoriasis,NCD,NO,Norway,88,87
+Psoriasis,NCD,DK,Denmark,400,399
+Psoriasis,NCD,PL,Poland,415,412
+Psoriasis,NCD,IL,Israel,159,157
+Psoriasis,NCD,IE,Ireland,122,120
+Psoriasis,NCD,NZ,New Zealand,26,26
+Psoriasis,NCD,FI,Finland,55,55
+Psoriasis,NCD,AT,Austria,133,129
+Endometriosis,NCD,WORLD,World,6965,6882
+Endometriosis,NCD,US,United States,956,941
+Endometriosis,NCD,GB,United Kingdom,393,389
+Endometriosis,NCD,DE,Germany,309,306
+Endometriosis,NCD,CN,China,1629,1599
+Endometriosis,NCD,JP,Japan,235,230
+Endometriosis,NCD,FR,France,421,421
+Endometriosis,NCD,IT,Italy,614,611
+Endometriosis,NCD,CA,Canada,225,223
+Endometriosis,NCD,AU,Australia,352,349
+Endometriosis,NCD,ES,Spain,194,192
+Endometriosis,NCD,NL,Netherlands,98,97
+Endometriosis,NCD,KR,South Korea,139,137
+Endometriosis,NCD,IN,India,199,195
+Endometriosis,NCD,BR,Brazil,282,282
+Endometriosis,NCD,SE,Sweden,83,83
+Endometriosis,NCD,CH,Switzerland,137,137
+Endometriosis,NCD,BE,Belgium,114,114
+Endometriosis,NCD,NO,Norway,31,31
+Endometriosis,NCD,DK,Denmark,102,102
+Endometriosis,NCD,PL,Poland,198,198
+Endometriosis,NCD,IL,Israel,76,76
+Endometriosis,NCD,IE,Ireland,29,29
+Endometriosis,NCD,NZ,New Zealand,70,70
+Endometriosis,NCD,FI,Finland,36,36
+Endometriosis,NCD,AT,Austria,108,108
+ALS / motor neuron disease,NCD,WORLD,World,6995,6670
+ALS / motor neuron disease,NCD,US,United States,1854,1768
+ALS / motor neuron disease,NCD,GB,United Kingdom,860,830
+ALS / motor neuron disease,NCD,DE,Germany,505,484
+ALS / motor neuron disease,NCD,CN,China,907,857
+ALS / motor neuron disease,NCD,JP,Japan,458,428
+ALS / motor neuron disease,NCD,FR,France,359,335
+ALS / motor neuron disease,NCD,IT,Italy,905,873
+ALS / motor neuron disease,NCD,CA,Canada,347,328
+ALS / motor neuron disease,NCD,AU,Australia,436,409
+ALS / motor neuron disease,NCD,ES,Spain,323,304
+ALS / motor neuron disease,NCD,NL,Netherlands,267,262
+ALS / motor neuron disease,NCD,KR,South Korea,140,130
+ALS / motor neuron disease,NCD,IN,India,201,190
+ALS / motor neuron disease,NCD,BR,Brazil,157,155
+ALS / motor neuron disease,NCD,SE,Sweden,188,186
+ALS / motor neuron disease,NCD,CH,Switzerland,127,119
+ALS / motor neuron disease,NCD,BE,Belgium,159,149
+ALS / motor neuron disease,NCD,NO,Norway,38,38
+ALS / motor neuron disease,NCD,DK,Denmark,74,68
+ALS / motor neuron disease,NCD,PL,Poland,75,69
+ALS / motor neuron disease,NCD,IL,Israel,80,72
+ALS / motor neuron disease,NCD,IE,Ireland,154,153
+ALS / motor neuron disease,NCD,NZ,New Zealand,36,35
+ALS / motor neuron disease,NCD,FI,Finland,24,23
+ALS / motor neuron disease,NCD,AT,Austria,54,53
+Ulcerative colitis,NCD,WORLD,World,7744,6624
+Ulcerative colitis,NCD,US,United States,1292,1248
+Ulcerative colitis,NCD,GB,United Kingdom,433,417
+Ulcerative colitis,NCD,DE,Germany,295,285
+Ulcerative colitis,NCD,CN,China,2990,2108
+Ulcerative colitis,NCD,JP,Japan,836,820
+Ulcerative colitis,NCD,FR,France,252,246
+Ulcerative colitis,NCD,IT,Italy,459,455
+Ulcerative colitis,NCD,CA,Canada,435,428
+Ulcerative colitis,NCD,AU,Australia,179,174
+Ulcerative colitis,NCD,ES,Spain,261,251
+Ulcerative colitis,NCD,NL,Netherlands,193,190
+Ulcerative colitis,NCD,KR,South Korea,221,204
+Ulcerative colitis,NCD,IN,India,248,224
+Ulcerative colitis,NCD,BR,Brazil,95,82
+Ulcerative colitis,NCD,SE,Sweden,92,91
+Ulcerative colitis,NCD,CH,Switzerland,119,118
+Ulcerative colitis,NCD,BE,Belgium,184,183
+Ulcerative colitis,NCD,NO,Norway,59,58
+Ulcerative colitis,NCD,DK,Denmark,131,130
+Ulcerative colitis,NCD,PL,Poland,103,102
+Ulcerative colitis,NCD,IL,Israel,104,102
+Ulcerative colitis,NCD,IE,Ireland,71,70
+Ulcerative colitis,NCD,NZ,New Zealand,19,19
+Ulcerative colitis,NCD,FI,Finland,25,24
+Ulcerative colitis,NCD,AT,Austria,78,76
+Multiple sclerosis,NCD,WORLD,World,16437,16005
+Multiple sclerosis,NCD,US,United States,4159,4052
+Multiple sclerosis,NCD,GB,United Kingdom,1558,1546
+Multiple sclerosis,NCD,DE,Germany,1601,1562
+Multiple sclerosis,NCD,CN,China,819,761
+Multiple sclerosis,NCD,JP,Japan,215,200
+Multiple sclerosis,NCD,FR,France,768,756
+Multiple sclerosis,NCD,IT,Italy,2258,2225
+Multiple sclerosis,NCD,CA,Canada,1167,1137
+Multiple sclerosis,NCD,AU,Australia,885,873
+Multiple sclerosis,NCD,ES,Spain,1097,1080
+Multiple sclerosis,NCD,NL,Netherlands,643,640
+Multiple sclerosis,NCD,KR,South Korea,95,86
+Multiple sclerosis,NCD,IN,India,260,248
+Multiple sclerosis,NCD,BR,Brazil,266,254
+Multiple sclerosis,NCD,SE,Sweden,482,473
+Multiple sclerosis,NCD,CH,Switzerland,847,836
+Multiple sclerosis,NCD,BE,Belgium,346,343
+Multiple sclerosis,NCD,NO,Norway,191,191
+Multiple sclerosis,NCD,DK,Denmark,410,408
+Multiple sclerosis,NCD,PL,Poland,403,392
+Multiple sclerosis,NCD,IL,Israel,205,198
+Multiple sclerosis,NCD,IE,Ireland,127,123
+Multiple sclerosis,NCD,NZ,New Zealand,50,49
+Multiple sclerosis,NCD,FI,Finland,136,135
+Multiple sclerosis,NCD,AT,Austria,382,378
+Crohn's disease,NCD,WORLD,World,6773,6687
+Crohn's disease,NCD,US,United States,1756,1738
+Crohn's disease,NCD,GB,United Kingdom,552,549
+Crohn's disease,NCD,DE,Germany,369,361
+Crohn's disease,NCD,CN,China,1339,1296
+Crohn's disease,NCD,JP,Japan,371,367
+Crohn's disease,NCD,FR,France,399,391
+Crohn's disease,NCD,IT,Italy,588,587
+Crohn's disease,NCD,CA,Canada,538,534
+Crohn's disease,NCD,AU,Australia,238,237
+Crohn's disease,NCD,ES,Spain,395,393
+Crohn's disease,NCD,NL,Netherlands,311,310
+Crohn's disease,NCD,KR,South Korea,200,200
+Crohn's disease,NCD,IN,India,159,159
+Crohn's disease,NCD,BR,Brazil,155,155
+Crohn's disease,NCD,SE,Sweden,99,98
+Crohn's disease,NCD,CH,Switzerland,100,98
+Crohn's disease,NCD,BE,Belgium,229,228
+Crohn's disease,NCD,NO,Norway,34,34
+Crohn's disease,NCD,DK,Denmark,161,161
+Crohn's disease,NCD,PL,Poland,142,139
+Crohn's disease,NCD,IL,Israel,249,248
+Crohn's disease,NCD,IE,Ireland,71,71
+Crohn's disease,NCD,NZ,New Zealand,31,30
+Crohn's disease,NCD,FI,Finland,30,30
+Crohn's disease,NCD,AT,Austria,72,71
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,WORLD,World,1084,1069
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,US,United States,303,302
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,GB,United Kingdom,176,176
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,DE,Germany,97,97
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,CN,China,104,92
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,JP,Japan,43,43
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,FR,France,24,24
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,IT,Italy,27,27
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,CA,Canada,53,53
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,AU,Australia,93,93
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,ES,Spain,69,69
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,NL,Netherlands,63,63
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,KR,South Korea,19,17
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,IN,India,11,11
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,BR,Brazil,9,9
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,SE,Sweden,28,28
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,CH,Switzerland,14,14
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,BE,Belgium,19,19
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,NO,Norway,50,50
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,DK,Denmark,16,16
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,PL,Poland,36,36
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,IL,Israel,14,14
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,IE,Ireland,9,9
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,NZ,New Zealand,21,21
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,FI,Finland,3,3
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,AT,Austria,27,27
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,WORLD,World,934,919
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,US,United States,259,258
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,GB,United Kingdom,154,154
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,DE,Germany,83,83
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,CN,China,97,85
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,JP,Japan,35,35
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,FR,France,22,22
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,IT,Italy,22,22
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,CA,Canada,43,43
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,AU,Australia,76,76
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,ES,Spain,54,54
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,NL,Netherlands,59,59
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,KR,South Korea,14,12
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,IN,India,9,9
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,BR,Brazil,8,8
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,SE,Sweden,27,27
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,CH,Switzerland,12,12
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,BE,Belgium,18,18
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,NO,Norway,50,50
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,DK,Denmark,14,14
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,PL,Poland,34,34
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,IL,Israel,7,7
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,IE,Ireland,9,9
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,NZ,New Zealand,17,17
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,FI,Finland,3,3
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,AT,Austria,25,25
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,WORLD,World,6744,6739
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,US,United States,1901,1898
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,GB,United Kingdom,911,911
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,DE,Germany,517,517
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,CN,China,365,365
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,JP,Japan,191,191
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,FR,France,227,227
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,IT,Italy,557,556
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,CA,Canada,343,342
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,AU,Australia,195,195
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,ES,Spain,442,442
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,NL,Netherlands,172,172
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,KR,South Korea,85,85
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,IN,India,205,204
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,BR,Brazil,295,294
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,SE,Sweden,146,145
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,CH,Switzerland,167,167
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,BE,Belgium,89,89
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,NO,Norway,65,65
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,DK,Denmark,108,107
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,PL,Poland,91,91
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,IL,Israel,83,83
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,IE,Ireland,69,69
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,NZ,New Zealand,28,28
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,FI,Finland,32,32
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,AT,Austria,127,127
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,WORLD,World,7678,7658
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,US,United States,2160,2156
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,GB,United Kingdom,1065,1065
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,DE,Germany,600,600
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,CN,China,462,450
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,JP,Japan,226,226
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,FR,France,249,249
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,IT,Italy,579,578
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,CA,Canada,386,385
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,AU,Australia,271,271
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,ES,Spain,496,496
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,NL,Netherlands,231,231
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,KR,South Korea,99,97
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,IN,India,214,213
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,BR,Brazil,303,302
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,SE,Sweden,173,172
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,CH,Switzerland,179,179
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,BE,Belgium,107,107
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,NO,Norway,115,115
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,DK,Denmark,122,121
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,PL,Poland,125,125
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,IL,Israel,90,90
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,IE,Ireland,78,78
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,NZ,New Zealand,45,45
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,FI,Finland,35,35
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,AT,Austria,152,152
