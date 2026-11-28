@@ -11,6 +11,10 @@
 
 ## Catalog page
 - `docs/index.html` and the catalog section of `README.md` are generated. Do not edit them by hand.
+- Vercel (project `pais-data`, user's account) also deploys `main`: `vercel.json` sets `"outputDirectory": "docs"`, so
+  only `docs/` is served. The user bought howtosolveadisease.org at Vercel; the data site is to live at
+  data.howtosolveadisease.org (www is kept for the Substack later). Until `"site"` in `catalog.json` is switched,
+  the page still names the Pages URL below.
 - GitHub Pages serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ . Pages sees only
   `docs/`, so the page loads chart images from raw.githubusercontent.com on `main`. A new chart
   shows on the page only after it is merged into `main`.
