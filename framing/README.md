@@ -226,6 +226,43 @@ trials started 2020–2026 on ClinicalTrials.gov, drug or biologic trials are 18
 for long COVID; the rest are devices (mostly vagus nerve or brain stimulation, low-level laser), supplements and
 probiotics, diets, oxygen, faecal transplants, acupuncture or herbal medicine, and exercise used as a test.
 
+## Hand check (2026-11-29)
+
+Siebe Rozendal coded 20 abstracts blind on a private claude.ai page, using the short codebook. The 20 were drawn
+from papers Opus had labelled, 6 per Opus label psychosomatic and biomedical, 5 neutral and 3 mixed (seed
+762956279), so the numbers describe this set, not the whole sample. 16 are about ME/CFS.
+
+- Agreement with Opus: 55% (11 of 20), Cohen's kappa 0.43. With Haiku: 55%, kappa 0.42. Opus and Haiku agree
+  with each other on 85% of these 20 (kappa 0.80). With 20 papers the kappa is rough: about ±0.25.
+- Biomedical: full agreement (all 6). Psychosomatic: 6 by hand and 6 by Opus, 4 the same. Counted together
+  as one group, neutral and unclear give 65% agreement, kappa 0.52.
+- All 9 disagreements are between neighbouring labels: neutral vs unclear (2), mixed vs unclear (2),
+  psychosomatic vs mixed (3), psychosomatic vs neutral (1), mixed vs neutral (1). None is biomedical vs
+  psychosomatic.
+- Looking back at the labels and reasons afterwards, the coder agreed with the model on most disagreements.
+  That is a judgement made after seeing the answer, so it can be biased toward the model.
+
+| PMID | Paper | By hand | Opus | Haiku |
+|---|---|---|---|---|
+| 12628637 | Does graded activity increase activity? A case study (CFS) | mixed | psychosomatic | psychosomatic |
+| 23850395 | Allostatic overload in ME/CFS | unclear | mixed | mixed |
+| 34794992 | Educational adaptations and social life at school (ME/CFS) | unclear | neutral | neutral |
+| 35468586 | Long COVID Optimal Health Program (LC-OHP) | mixed | neutral | psychosomatic |
+| 15036250 | The HPA axis and the genesis of CFS | unclear | mixed | mixed |
+| 20611051 | Illness trajectories in CFS: a longitudinal study | psychosomatic | neutral | psychosomatic |
+| 7490698 | Does high 'action-proneness' make people more vulnerable to CFS? | mixed | psychosomatic | psychosomatic |
+| 20159507 | Adolescent offspring of mothers with CFS | unclear | neutral | neutral |
+| 33908718 | Neuropsychological long COVID: neurologic or psychiatric origin? | psychosomatic | mixed | mixed |
+
+The other 11 (1951377, 12782744, 15691524, 23759150, 23972413, 2830563, 34765889, 36655156, 37049432, 38527781,
+39874450) got the same label by hand and from Opus.
+
+What this means: paper-level labels are moderately reliable between a person and the models, and the line
+between neighbouring labels (especially neutral, unclear and mixed) is where readers differ. The shares in the
+charts hold up better than single labels, because the errors run both ways: the hand count of psychosomatic
+papers matched Opus's (6 and 6). Biomedical vs psychosomatic, the contrast the charts are about, was never
+confused.
+
 ## Caveats
 
 - Psychosomatic papers are probably undercounted a little. Opus re-checked every paper Haiku called
