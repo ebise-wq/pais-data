@@ -4,12 +4,12 @@ Reads framing/cache/labels/haiku_XX.json (all papers) and opus_XX.json (the blin
 every label against the codebook's allowed values, and adds columns to the table:
   haiku_type, haiku_frame, haiku_conf, haiku_reason, opus_type, opus_frame, opus_reason (check batches only),
   opus_check ("random": one of the 4 random check batches; "targeted": Haiku said psychosomatic or mixed),
-  study_type, frame (final: Opus where it labelled the paper, else Haiku).
+  citations (NIH iCite, 2026-11-29), study_type, frame (final: Opus where it labelled the paper, else Haiku).
 Prints agreement (share and Cohen's kappa) on the random check only, a confusion table, the disagreements,
 and how often Opus kept Haiku's label in the targeted check.
 Run from repo root: python3 -I framing/merge_labels.py
 """
-import collections, csv, glob, json, os, sys
+import collections, csv, glob, json, os, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(HERE, "cache", "labels")
@@ -17,7 +17,20 @@ TYPES = {"epidemiological", "biological", "treatment", "clinical", "psychologica
 FRAMES = {"biomedical", "psychosomatic", "mixed", "neutral", "unclear"}
 CONFS = {"high", "medium", "low"}
 TABLE = sorted(glob.glob(os.path.join(HERE, "frames_*.csv")))[-1]
-BASE = ["pmid", "disease", "stratum", "stratum_papers", "year", "title", "journal", "pubtypes", "has_abstract"]
+BASE = ["pmid", "disease", "stratum", "stratum_papers", "year", "title", "journal", "pubtypes", "has_abstract", "citations"]
+ICITE = os.path.join(HERE, "cache", "icite.json")
+
+
+def citations(pmids):
+    """Citation counts from NIH iCite (cached; pulled 2026-11-29)."""
+    if not os.path.exists(ICITE):
+        out = {}
+        for i in range(0, len(pmids), 200):
+            url = "https://icite.od.nih.gov/api/pubs?fl=pmid,citation_count&pmids=" + ",".join(pmids[i:i + 200])
+            for p in json.load(urllib.request.urlopen(url, timeout=60))["data"]:
+                out[str(p["pmid"])] = p
+        json.dump(out, open(ICITE, "w"))
+    return {k: v.get("citation_count") or 0 for k, v in json.load(open(ICITE)).items()}
 
 
 def load(who):
@@ -50,6 +63,9 @@ def main():
     for b in bh + bo:
         print("PROBLEM", b)
     rows = list(csv.DictReader(open(TABLE)))
+    cit = citations([r["pmid"] for r in rows])
+    for r in rows:
+        r["citations"] = cit.get(r["pmid"], 0)
     missing = [r["pmid"] for r in rows if r["pmid"] not in haiku]
     if missing:
         print(f"{len(missing)} papers have no Haiku label yet", file=sys.stderr)

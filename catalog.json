@@ -421,22 +421,52 @@
         {
           "file": "framing/frames.png",
           "title": "Frame of ME/CFS and long COVID papers, by period",
-          "caption": "Psychosomatic, mixed, neutral, unclear or biomedical, as % of 100 random papers per period.",
+          "caption": "Psychosomatic, mixed, neutral, unclear or biomedical, as % of 100 random papers per period, or of their citations.",
           "script": "framing/plot_frames.py",
           "solid": true,
           "wide": true,
-          "label": "Frame",
-          "toggle": {
-            "file": "framing/study_types.png",
-            "label": "Study type"
+          "switches": [
+            [
+              "Frame",
+              "Study type"
+            ],
+            [
+              "By citations"
+            ]
+          ],
+          "views": {
+            "1,0": "framing/study_types.png",
+            "0,1": "framing/frames_cited.png",
+            "1,1": "framing/study_types_cited.png"
+          }
+        },
+        {
+          "file": "framing/treatment.png",
+          "title": "Frame of treatment research",
+          "caption": "Treatment papers from the sample, by era, and every registered trial, by start year.",
+          "script": "framing/plot_treatment.py",
+          "solid": true,
+          "wide": true,
+          "switches": [
+            [
+              "Randomised only"
+            ]
+          ],
+          "views": {
+            "1": "framing/treatment_rct.png"
           }
         }
       ],
       "data": [
         {
           "file": "framing/frames_2026-11-29.csv",
-          "about": "One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, the final study type and frame, and the Haiku and Opus labels with their reasons (opus_check says which check).",
+          "about": "One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check).",
           "script": "framing/merge_labels.py"
+        },
+        {
+          "file": "framing/trials_frames_2026-11-29.csv",
+          "about": "One row per registered ME/CFS or long COVID trial per disease (ClinicalTrials.gov, interventional, started 2020–2026; 662 rows): design from the registry (randomised or not, arms, masking, phase), frame, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`.",
+          "script": "framing/merge_trial_labels.py"
         }
       ]
     },

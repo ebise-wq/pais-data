@@ -92,6 +92,25 @@ Edge rules:
 
 Also give `confidence` (`high`, `medium`, `low`) and a short `reason` (at most 15 words, naming the cue used).
 
+### Design (treatment papers only)
+
+- `rct`: randomised controlled trial with results (including pilot RCTs and secondary analyses of an RCT).
+- `controlled`: compares with a control group that was not randomised.
+- `uncontrolled`: one group only, before and after; case series; case report of a treatment.
+- `protocol`: a trial protocol or analysis plan, without results.
+- `other`: anything else (e.g. evaluation of a clinical service, survey of treatment use or harms).
+
+### Registered trials
+
+Label the frame of a registered trial from its title, summary, interventions, arms and outcomes, using the
+same frame values and edge rules as for papers. The question is what kind of illness the trial treats it as,
+judged by the intervention and its stated rationale. Drugs, supplements, immune or antiviral treatment,
+apheresis, hyperbaric oxygen, nerve blocks and neuromodulation devices: `biomedical`. CBT, graded exercise or
+graded activity, psychotherapy, or "mind-body" programmes aimed at recovery by changing thoughts, behaviour or
+deconditioning: `psychosomatic`. Rehabilitation, breathing exercises, smell or cognitive training,
+self-management or symptom relief with no causal claim: `neutral`. Exercise trials that adapt to
+post-exertional malaise or test exercise intolerance as a physical problem: `biomedical`.
+
 ## Labelling and checks
 
 - Claude Haiku labelled all 1,300 papers, 50 per batch, following the codebook above (run through Claude

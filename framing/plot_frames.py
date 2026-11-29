@@ -1,8 +1,9 @@
 """Charts: frame and study type of ME/CFS and long COVID papers, by period. Run after merge_labels.py.
 
 Run from the repo root: python3 -I framing/plot_frames.py
-Writes framing/frames.png (frame) and framing/study_types.png (study type, same layout, shown as a toggle),
-each transparent for the page, on solid green in framing/solid/, and landscape in framing/wide/ (and wide/solid/).
+Writes framing/frames.png (frame) and framing/study_types.png (study type), each also weighted by citations
+(frames_cited.png, study_types_cited.png); the page switches between the four. Each is
+transparent for the page, on solid green in framing/solid/, and landscape in framing/wide/ (and wide/solid/).
 Also prints the shares per stratum and the weighted totals per disease.
 """
 import collections, csv, glob, math, os, sys
@@ -26,6 +27,7 @@ TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biologica
          ("review_opinion", "Review, opinion", GREY), ("other", "Other", DIM)]
 TYPE_MAP = {"qualitative": "other"}
 FOOT = "PubMed title search. 100 random papers per period. Labels: Claude Haiku, checked by Claude Opus."
+FOOT_CITED = "PubMed, 100 random papers per period. Citations: NIH iCite, Nov 2026. Labels: Claude Haiku and Opus."
 
 rows = list(csv.DictReader(open(sorted(glob.glob(os.path.join(HERE, "frames_*.csv")))[-1])))
 STRATA = []
@@ -34,12 +36,16 @@ for r in rows:
         STRATA.append((r["disease"], r["stratum"]))
 
 
-def shares(key, cats):
+def shares(key, cats, cited=False):
+    """Share of papers (or of their citations) in each category, per stratum."""
     out = {}
     for s in STRATA:
         sub = [r for r in rows if (r["disease"], r["stratum"]) == s]
-        c = collections.Counter(TYPE_MAP.get(r[key], r[key]) for r in sub)
-        out[s] = [c[k] / len(sub) for k, _, _ in cats]
+        c = collections.Counter()
+        for r in sub:
+            c[TYPE_MAP.get(r[key], r[key])] += int(r["citations"]) if cited else 1
+        tot = sum(c.values()) or 1
+        out[s] = [c[k] / tot for k, _, _ in cats]
     return out
 
 
@@ -99,8 +105,8 @@ def legend(fig, cats, y, dy):
         x += w + 0.035
 
 
-def chart(key, cats, title, sub, name, version, wide=False):
-    data = shares(key, cats)
+def chart(key, cats, title, sub, name, version, wide=False, cited=False):
+    data = shares(key, cats, cited)
     me = [s for s in STRATA if s[0] == "ME/CFS"]
     lc = [s for s in STRATA if s[0] == "Long COVID"]
     if wide:
@@ -112,7 +118,7 @@ def chart(key, cats, title, sub, name, version, wide=False):
         for ax, st, lab in ((a1, me, "ME/CFS"), (a2, lc, "Long COVID")):
             bars(ax, st, data, cats)
             ax.set_title(lab, loc="left", fontsize=15, fontweight="bold", color=INK, pad=8, x=-0.2)
-        fig.text(M, 0.045, FOOT, fontsize=10, color=MUTED, va="baseline")
+        fig.text(M, 0.045, FOOT_CITED if cited else FOOT, fontsize=10, color=MUTED, va="baseline")
     else:
         fig = plt.figure(figsize=(7.5, 10))
         fig.text(M, 0.955, title, fontsize=21, fontweight="bold", va="baseline")
@@ -124,7 +130,7 @@ def chart(key, cats, title, sub, name, version, wide=False):
         for ax, st, lab in ((a1, me, "ME/CFS"), (a2, lc, "Long COVID")):
             bars(ax, st, data, cats)
             ax.set_title(lab, loc="left", fontsize=15, fontweight="bold", color=INK, pad=8, x=-0.225)
-        fig.text(M, 0.06, FOOT, fontsize=9.5, color=MUTED, va="baseline")
+        fig.text(M, 0.06, FOOT_CITED if cited else FOOT, fontsize=9.5, color=MUTED, va="baseline")
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide" if wide else "", name))
     plt.close(fig)
@@ -153,9 +159,13 @@ def report():
         print(f"psychosomatic {s[0]:10s} {s[1]:10s} {k:3d}%  (95% CI {lo * 100:.0f}–{hi * 100:.0f})")
 
 
-report()
-for wide in (False, True):
-    chart("frame", FRAMES, "Biomedical or psychosomatic?", "Frame of ME/CFS and long COVID papers, % per period",
-          "frames.png", "v1", wide)
-    chart("study_type", TYPES, "What kind of paper?", "Study type of ME/CFS and long COVID papers, % per period",
-          "study_types.png", "v1", wide)
+if __name__ == "__main__":
+    report()
+    for wide in (False, True):
+        for cited in (False, True):
+            per = "% of citations per period" if cited else "% per period"
+            tag = "_cited" if cited else ""
+            chart("frame", FRAMES, "Biomedical or psychosomatic?", f"Frame of ME/CFS and long COVID papers, {per}",
+                  f"frames{tag}.png", "v2", wide, cited)
+            chart("study_type", TYPES, "What kind of paper?", f"Study type of ME/CFS and long COVID papers, {per}",
+                  f"study_types{tag}.png", "v2", wide, cited)

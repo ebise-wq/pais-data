@@ -192,13 +192,20 @@ In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in
 
 Page: https://data.howtosolveadisease.org/framing.html
 
-<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers, by period"></a>
+<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers, by period"></a> <a href="framing/treatment.png"><img src="framing/treatment.png" width="260" alt="Frame of treatment research"></a>
 
 Frame of ME/CFS and long COVID papers, by period, study type: [`framing/study_types.png`](framing/study_types.png)
 
+Frame of ME/CFS and long COVID papers, by period, frame, by citations: [`framing/frames_cited.png`](framing/frames_cited.png)
+
+Frame of ME/CFS and long COVID papers, by period, study type, by citations: [`framing/study_types_cited.png`](framing/study_types_cited.png)
+
+Frame of treatment research, randomised only: [`framing/treatment_rct.png`](framing/treatment_rct.png)
+
 | File | What it is | Rows |
 |---|---|---|
-| [`framing/frames_2026-11-29.csv`](framing/frames_2026-11-29.csv) | One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, the final study type and frame, and the Haiku and Opus labels with their reasons (opus_check says which check). | 1,300 |
+| [`framing/frames_2026-11-29.csv`](framing/frames_2026-11-29.csv) | One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check). | 1,300 |
+| [`framing/trials_frames_2026-11-29.csv`](framing/trials_frames_2026-11-29.csv) | One row per registered ME/CFS or long COVID trial per disease (ClinicalTrials.gov, interventional, started 2020–2026; 662 rows): design from the registry (randomised or not, arms, masking, phase), frame, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`. | 662 |
 
 Notes: [`framing/README.md`](framing/README.md)
 
