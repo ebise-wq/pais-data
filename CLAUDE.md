@@ -158,7 +158,7 @@
   native <select>, whose phone list was too big; v54). Burden switch (v55, user's request): picking a country switches
   to its national burden automatically (global if GBD lacks it, e.g. Brazil), and the switch can set it back to global (for
   readers who want global burden); "All countries" is always global and hides the switch. A national view hides the
-  low-income diseases at first. A "ME/CFS below each country's trend" ranking sits below it (topic page), with its own copy
+  low-income diseases at first. An "ME/CFS publications shortfall" ranking (by country) sits below it (topic page), with its own copy
   of the same switch (national: all countries row global).
 - Legend (v54, user's request): tap a category to hide it; ME/CFS and long COVID cycle highlighted -> blended (mint, like
   common worldwide) -> hidden. All dots are the same size. Trend lines are legend buttons too, shown one at a time

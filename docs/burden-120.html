@@ -375,15 +375,15 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
 <div class="bvr">
   <div class="bvr-grid">
     <div class="bvr-card" id="bvr-c-papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers">
-      <h3 id="bvr-t-papers">Papers per year vs burden</h3>
-      <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Burden in DALYs.</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
+      <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
+      <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
       <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
       <div class="bvr-legend" id="bvr-lg1"></div>
       <div class="bvr-plot" id="bvr-sc-papers"></div>
     </div>
     <div class="bvr-card" data-dl="trials-vs-burden" data-dl-custom="bvr-sc-trials">
-      <h3>Trials per year vs burden</h3>
+      <h3>Trials per year vs disease burden</h3>
       <p class="bvr-sub">Interventional trials on ClinicalTrials.gov. <span class="bvr-scl">Log scales.</span></p>
       <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
       <div class="bvr-legend" id="bvr-lg2"></div>
@@ -391,14 +391,14 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v37">
-    <h3 data-below="ME/CFS below each country's trend" data-above="ME/CFS below each country's trend, closest first">ME/CFS below each country's trend</h3>
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v38">
+    <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk-ctry"></div>
     <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country to show it in the papers chart.</p>
   </div>
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023" data-dl-ver="v37">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023" data-dl-ver="v38">
     <h3 id="bvr-t-rk">Largest papers shortfalls</h3>
     <p class="bvr-sub" id="bvr-s-rk">All 121, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div></div>
@@ -422,8 +422,8 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
       <li>The trend is rough: R² 0.43 (papers) and 0.41 (trials) for the common worldwide diseases. A typical disease sits a factor of 3 (papers) or 4 (trials) off the line. Cancers mostly sit above it.</li>
       <li>“Mainly low-income regions” (blue) are diseases much less common in high-income countries: all neglected tropical diseases, plus malaria, tuberculosis, typhoid, measles, rabies, dengue, yellow fever, meningitis, pertussis, hepatitis B, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, maternal haemorrhage, sickle cell disease and thalassaemia. The table above shows the ME/CFS result against other sets of diseases.</li>
       <li>Countries: whole counting. A paper counts for every country with at least one author there, from PubMed's affiliation field (search terms tested against OpenAlex; see burden_countries/README.md). Same title searches, 2021–2025. For a country, papers a year = (count + 0.5) / 5, so diseases with no papers (drawn on the “0” line) still count in its trend.</li>
-      <li>ME/CFS below each country's trend: all ME/CFS papers with an author in that country (whole counting), against that country's own trend of the diseases in the selected trend (common worldwide by default). With national burden, each country uses its own burden and the “All countries” row global burden. China, India and Brazil have no national ME/CFS estimate, so they are left out of the national view.</li>
-      <li>Burden: global for all countries together. Picking a country switches to its own DALYs (GBD 2023), with the diseases mainly in low-income regions hidden at first (tap to show them); the switch sets it back to global burden. Diseases with no burden in a country are left out. ME/CFS and long COVID have no GBD estimate: their national burden is the ME/CFS model's national figure (ringed dots), which covers 22 of the 25 countries; China, India and Brazil get no ME/CFS point. Brazil has no national burden data yet (85 causes missing), so it uses global burden.</li>
+      <li>ME/CFS publications shortfall (by country): all ME/CFS papers with an author in that country (whole counting), against that country's own trend of the diseases in the selected trend (common worldwide by default). With national burden, each country uses its own burden and the “All countries” row global burden. China, India and Brazil have no national ME/CFS estimate, so they are left out of the national view.</li>
+      <li>Disease burden is counted in DALYs (disability-adjusted life years): healthy years lost to illness and early death. Burden: global for all countries together. Picking a country switches to its own burden (GBD 2023), with the diseases mainly in low-income regions hidden at first (tap to show them); the switch sets it back to global burden. Diseases with no burden in a country are left out. ME/CFS and long COVID have no GBD estimate: their national burden is the ME/CFS model's national figure (ringed dots), which covers 22 of the 25 countries; China, India and Brazil get no ME/CFS point. Brazil has no national burden data yet (85 causes missing), so it uses global burden.</li>
       <li>Comparator burden is from GBD 2023 (95% interval). ME/CFS and long COVID burden is from the ME/CFS Burden model v11.2, CCC criteria, year 2026 (90% range). Groups are not used to fit the trend.</li>
       <li>Papers titled only “long COVID” are not in the ME/CFS count, so the ME/CFS shortfall is slightly overstated.</li>
       <li>Shortfall ranges combine burden uncertainty (lognormal fitted to each burden interval), trend-fit uncertainty (4,000 bootstrap resamples of the diseases behind the trend) and counting noise. Random seed 2558632273 (world), 3208154413 (countries). Rankings: each disease against its own trend.</li>
@@ -432,7 +432,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
     </ul>
   </details>
   <!-- more:end -->
-  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v37</span></div>
+  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v38</span></div>
   <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
 </div>
 <script>
@@ -611,7 +611,7 @@ function tipHtml(p,m,X){
                   :`<span>${unit} a year:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span>`;
   return `<b>${esc(r.label)}</b>
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
-  <span>${X.v==='national'?'Burden in '+esc(CNAME[CODE]):'Burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
+  <span>${X.v==='national'?'Disease burden in '+esc(CNAME[CODE]):'Disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
   ${cnt}<br>
   <span>Shortfall:</span> ${fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span><br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}${X.ctry?' in '+esc(CNAME[CODE]):''}`;
@@ -628,9 +628,9 @@ function texts(m,X){
   if(tl)tl.innerHTML=trendItems(X).map(it=>`<button type="button" data-t="${it.key}" aria-pressed="${it.on}" class="${it.on?'':'off'}"><i class="${it.k==='common'?'ln':'ln2'}"></i>${it.t}</button>`).join('')+(X.v==='national'?'<span><i class="es"></i>Burden estimated</span>':'');
   if(m!=='papers')return;
   const nm=CNAME[CODE],t=$('bvr-t-papers'),s=$('bvr-s-papers');
-  if(t)t.textContent=X.ctry?`Papers per year vs burden, ${nm}`:'Papers per year vs burden';
+  if(t)t.textContent=X.ctry?`Papers per year vs disease burden, ${nm}`:'Papers per year vs disease burden';
   if(s)s.textContent=(X.ctry?`Papers with an author in ${nm}, 2021–2025 averages. `:'2021–2025 averages. ')+
-    (X.v==='national'?`Burden in ${nm} (DALYs).`:'Burden in DALYs (global).')+
+    (X.v==='national'?`Disease burden in ${nm} (DALYs).`:'Global disease burden (DALYs).')+
     (X.v==='national'&&!X.me?' No national ME/CFS estimate for this country.':'')+
     (X.ctry&&X.v==='global'&&VIEW==='national'?` No national burden data for ${nm} yet, so global burden.`:'');
 }
@@ -684,7 +684,11 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
     el('text',{x:0,y:ly(v)+4.5,'font-size':fs,fill:C.muted},svg).textContent=yLab(v);});
   if(LOG&&y0){el('line',{x1:M.l,x2:W-M.r,y1:ly(y0),y2:ly(y0),stroke:C.grid,'stroke-dasharray':'2 4'},svg);
     el('text',{x:0,y:ly(y0)+4.5,'font-size':fs,fill:C.muted},svg).textContent='0';}
-  el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg).textContent=X.v==='national'?`DALYs per year in ${CNAME[CODE]}`:'DALYs per year';
+  // x-axis label in plain words: the longest version that fits ("Disease burden (DALYs per year)", then shorter)
+  {const xl=el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg),nm=CNAME[CODE],
+    opts=X.v==='national'?[`Disease burden in ${nm} (DALYs per year)`,`Disease burden in ${nm} (DALYs)`,`Disease burden in ${nm}`,'Disease burden']
+      :['Disease burden (DALYs per year)','Disease burden (DALYs)','Disease burden'];
+    for(const o of opts){xl.textContent=o;if(xl.getComputedTextLength()<=W-8)break;}}
   // trends with their 90% confidence bands: common worldwide (solid), and the reference for low-income diseases (dashed blue)
   const g=el('g',{'clip-path':`url(#${cid})`},svg),T=1.66;
   const drawTrend=(f,color,dash,op)=>{if(!f)return;const up=[],dn=[];
@@ -885,13 +889,13 @@ if($('bvr-sens'))$('bvr-sens').innerHTML='<tr><th>Comparators</th><th>Papers</th
 // ---------- data table (all countries, against the selected trend)
 function table(){const t=$('bvr-tbl');if(!t)return;
   const XP=ctx('papers',true),XT=ctx('trials',true),pt=new Map(XT.P.map(p=>[p.r,p]));
-  t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>DALYs</th><th>Papers/yr</th><th>Shortfall</th><th>Rank</th><th>Trials/yr</th><th>Shortfall</th><th>Rank</th></tr>`+
+  t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>Disease burden (DALYs)</th><th>Papers/yr</th><th>Shortfall</th><th>Rank</th><th>Trials/yr</th><th>Shortfall</th><th>Rank</th></tr>`+
   XP.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r,q=pt.get(r);return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(r.dalys)}</td><td>${fmtN(p.n)}</td><td>${fmtX(p.sf)}</td><td>${XP.rankAll(p)}</td><td>${fmtN(q.n)}</td><td>${fmtX(q.sf)}</td><td>${XT.rankAll(q)}</td></tr>`;}).join('')+
   `<tr><td colspan="9" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[XP.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
 // Square (the default for the scatter plots) redraws the chart at a size that makes the whole image square.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v37',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v38',side:640};
 // the page's background: an ellipse of light from the top left (CSS radial-gradient(120% 80% at 10% 0%, ...))
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
@@ -1139,7 +1143,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v59 · built 2026-11-29</span>
+  <span class="ver">v60 · built 2026-11-29</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

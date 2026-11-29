@@ -172,8 +172,8 @@ def comparison(version):
     fig.text(0.385, top + 0.012, "Commercial %", fontsize=12, color=INK, va="bottom")
     fig.text(0.70, top + 0.012, "Trials per year", fontsize=12, color=INK, va="bottom")
     fig.text(M, 0.962, "Commercial drug trials vs", fontsize=20, fontweight="bold", color=INK, va="baseline")
-    fig.text(M, 0.932, "diseases with 10–30M DALYs", fontsize=20, fontweight="bold", color=INK, va="baseline")
-    fig.text(M, 0.902, "Drug or biologic trials, 2021–2025", fontsize=12.5, color=MUTED, va="baseline")
+    fig.text(M, 0.932, "diseases with a similar burden", fontsize=20, fontweight="bold", color=INK, va="baseline")
+    fig.text(M, 0.902, "Drug or biologic trials, 2021–2025. Disease burden 10–30M DALYs.", fontsize=12.5, color=MUTED, va="baseline")
     fig.text(M, 0.875, "● Commercial sponsor", fontsize=12.5, color=SUNSET, va="baseline")
     fig.text(M + 0.42, 0.875, "● Other sponsor", fontsize=12.5, color=OCEAN, va="baseline")
     fig.text(M, 0.03, "ClinicalTrials.gov, Nov 2026. DALYs: GBD 2023; ME/CFS, long COVID: model.",
@@ -187,4 +187,4 @@ for wide in (False, True):
     per_year("v8", "drug", True, wide)
     per_year("v6", "all", False, wide)
     per_year("v5", "all", True, wide)
-comparison("v5")
+comparison("v6")
