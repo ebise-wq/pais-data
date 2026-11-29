@@ -90,7 +90,7 @@ Notes: [`burden_countries/README.md`](burden_countries/README.md)
 
 #### Trials in all registries (WHO ICTRP)
 
-ClinicalTrials.gov misses trials registered elsewhere. All registries hold 2.5× as many ME/CFS trials (1.8× without the two Chinese registries), against a median of 1.9× for 18 comparison diseases. Adjusted for this, the ME/CFS trial shortfall is about 6–8×. 29% of ME/CFS trials are not mainly in ME/CFS patients, between MS (17%) and RA (38%).
+ClinicalTrials.gov misses trials registered elsewhere. All registries hold 2.5× as many ME/CFS trials (1.8× without the two Chinese registries), against a median of 1.9× for 18 comparison diseases. Adjusted for this, the ME/CFS trial shortfall is about 6–8×.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#ictrp
 

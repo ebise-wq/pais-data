@@ -176,7 +176,9 @@
   Both lists show every row (all 121 diseases; all countries) in a panel no taller than the screen that scrolls inside
   (`.bvr-scroll`, v59, user's request); the axis numbers and the arrow sit in a header pinned to the panel's top (`hdr()`).
   Downloads lift the height cap: "As on screen" shows the whole list, the square image still 15 rows. Long disease names
-  wrap to the name column in as many lines as needed. Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
+  wrap to the name column in as many lines as needed. Pop-ups (details of a dot or row) open on click/tap only, never on
+  hover or touch-down, so they don't appear while scrolling; a list's pop-up closes when the list or page scrolls (v63).
+  Tapping a country row picks that country (no pop-up). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
