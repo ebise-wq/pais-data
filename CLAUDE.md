@@ -165,7 +165,11 @@
   (common worldwide by default). Selected trend = reference (v56, user's request): every shortfall, range and rank on
   the page (charts, lists, data table, country ranking) uses the trend selected last, for all diseases alike; the ME/CFS
   drop line and shortfall label go to it and show while its line is shown. Lists flip their order with a small arrow button
-  above the numbers (↓ largest first, ↑ smallest first; v58, replacing a "Furthest below" switch); the papers and trials shortfall lists are one card with a Papers / Trials switch (v57). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
+  above the numbers (↓ largest first, ↑ smallest first; v58, replacing a "Furthest below" switch); the papers and trials shortfall lists are one card with a Papers / Trials switch (v57).
+  Both lists show every row (all 121 diseases; all countries) in a panel no taller than the screen that scrolls inside
+  (`.bvr-scroll`, v59, user's request); the axis numbers and the arrow sit in a header pinned to the panel's top (`hdr()`).
+  Downloads lift the height cap: "As on screen" shows the whole list, the square image still 15 rows. Long disease names
+  wrap to the name column in as many lines as needed. Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
