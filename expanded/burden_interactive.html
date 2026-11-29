@@ -3,7 +3,7 @@
      __BVR_DATA__ with {"bvr": expanded/burden_interactive_2021-2025.json, "ctry": burden_countries/countries_interactive_2021-2025.json}.
      Trends: ME/CFS, long COVID and the common worldwide diseases are measured against the trend of the common worldwide
      diseases; mainly low-income ones against the trend of all 120, or of their own group when common worldwide is hidden
-     (expanded/shortfalls.py computes the same and the 90% ranges). The papers chart has a country picker (whole counting
+     (expanded/shortfalls.py computes the same and the 90% ranges). The papers scatter plot has a country picker (whole counting
      by author affiliation) and a global/national burden switch. The parts between more:start and
      more:end, and between page-only:start and page-only:end, are shown on the topic page only. Colours and fonts come from the page's tokens. -->
 <style>
@@ -97,14 +97,14 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v39">
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v40">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk-ctry"></div>
-    <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country to show it in the papers chart.</p>
+    <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country for details.</p>
   </div>
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023" data-dl-ver="v39">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023" data-dl-ver="v40">
     <h3 id="bvr-t-rk">Largest papers shortfalls</h3>
     <p class="bvr-sub" id="bvr-s-rk">All 121, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div></div>
@@ -135,7 +135,7 @@
     </ul>
   </details>
   <!-- more:end -->
-  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v39</span></div>
+  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v40</span></div>
   __CREDIT__
 </div>
 <script>
@@ -225,7 +225,7 @@ function rkTitles(){const c=$('bvr-c-ctry'),h=c&&c.querySelector('h3[data-below]
   rkCard.querySelectorAll('.bvr-met button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
 if(rkCard)rkCard.querySelectorAll('.bvr-met button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{rkCard.dataset.m=b.dataset.m;rkTitles();redrawAll();})));
 rkTitles();
-// country picker (papers chart): a small panel instead of the phone's full-screen list. All countries: global
+// country picker (papers scatter plot): a small panel instead of the phone's full-screen list. All countries: global
 // burden. Picking a country switches to its national burden (when GBD has it); the burden switch can set it back to
 // global. In a national view the low-income diseases are hidden at first.
 const pick=$('bvr-pick'),pop=$('bvr-pop');
@@ -574,6 +574,7 @@ function crank(){
   const ticks=logTicks(d0,d1,Rr-L,32);
   ticks.forEach(t=>{el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:t===1?C.trend:C.grid,'stroke-width':t===1?1.5:1,opacity:t===1?.6:1},svg);
     el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:t===1?C.ink2:C.muted},hs).textContent=t+'×';});
+  const tip=mkTip(host);
   list.forEach((o,i)=>{
     const cy=top0+i*rh+rh/2,sel=o.c===CODE,wd=o.c==='WORLD';
     if(sel)el('rect',{x:0,y:cy-rh/2+1,width:W,height:rh-2,rx:6,fill:'rgba(255,255,255,0.07)'},svg);
@@ -582,7 +583,8 @@ function crank(){
     el('circle',{cx:x(o.g[0]),cy,r:sel?6.5:5,fill:wd?C.ink:C.coral,stroke:C.bg,'stroke-width':1},svg);
     const vt=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?700:400},svg);vt.textContent=fmtX(o.g[0]);vt.style.fill=sel||wd?C.ink:C.ink2;
     const hr=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
-    hr.addEventListener('click',()=>{setCode(o.c);const c1=$('bvr-c-papers');if(c1&&c1.getBoundingClientRect().top<0)c1.scrollIntoView({behavior:'smooth',block:'start'});});
+    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>Shortfall:</span> ${fmtX(o.g[0])} <span>(90% range ${+o.g[1].toPrecision(2)}–${+o.g[2].toPrecision(2)})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(nameOf(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
+    hr.addEventListener('click',on);  // a tap shows the details; picking a country is done in the scatter plot
   });
 }
 
@@ -599,7 +601,7 @@ function table(){const t=$('bvr-tbl');if(!t)return;
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
 // Square (the default for the scatter plots) redraws the chart at a size that makes the whole image square.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v39',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v40',side:640};
 // the page's background: an ellipse of light from the top left (CSS radial-gradient(120% 80% at 10% 0%, ...))
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));

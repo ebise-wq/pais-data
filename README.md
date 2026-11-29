@@ -76,7 +76,7 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 #### By country (25 countries)
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers chart above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 22 of the 25 countries (not China, India or Brazil).
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 22 of the 25 countries (not China, India or Brazil).
 
 Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 

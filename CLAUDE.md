@@ -161,7 +161,7 @@
   trend of all 120, or their own trend when common worldwide is hidden (legend toggles). `expanded/shortfalls.py`
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
-  countries. Part of the 120-disease interactive: the papers chart has a country picker (a small panel, not a
+  countries. Part of the 120-disease interactive: the papers scatter plot has a country picker (a small panel, not a
   native <select>, whose phone list was too big; v54). Burden switch (v55, user's request): picking a country switches
   to its national burden automatically (global if GBD lacks it, e.g. Brazil), and the switch can set it back to global (for
   readers who want global burden); "All countries" is always global and hides the switch. A national view hides the
@@ -178,7 +178,7 @@
   Downloads lift the height cap: "As on screen" shows the whole list, the square image still 15 rows. Long disease names
   wrap to the name column in as many lines as needed. Pop-ups (details of a dot or row) open on click/tap only, never on
   hover or touch-down, so they don't appear while scrolling; a list's pop-up closes when the list or page scrolls (v63).
-  Tapping a country row picks that country (no pop-up). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
+  Tapping a country row shows its pop-up (it does not pick the country or jump to the scatter plot; v64, user's request). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
