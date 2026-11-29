@@ -3,8 +3,10 @@
 Reads framing/cache/labels/haiku_XX.json (all papers) and opus_XX.json (the blind check batches), checks
 every label against the codebook's allowed values, and adds columns to the table:
   haiku_type, haiku_frame, haiku_conf, haiku_reason, opus_type, opus_frame, opus_reason (check batches only),
+  opus_check ("random": one of the 4 random check batches; "targeted": Haiku said psychosomatic or mixed),
   study_type, frame (final: Opus where it labelled the paper, else Haiku).
-Prints agreement (share and Cohen's kappa) for study type and frame, a confusion table, and the disagreements.
+Prints agreement (share and Cohen's kappa) on the random check only, a confusion table, the disagreements,
+and how often Opus kept Haiku's label in the targeted check.
 Run from repo root: python3 -I framing/merge_labels.py
 """
 import collections, csv, glob, json, os, sys
@@ -29,6 +31,7 @@ def load(who):
         for l in labs:
             if l["study_type"] not in TYPES or l["frame"] not in FRAMES or l.get("confidence") not in CONFS:
                 bad.append(f"{os.path.basename(fn)} {l['pmid']}: {l['study_type']}/{l['frame']}/{l.get('confidence')}")
+            l["check"] = "targeted" if "_r" in os.path.basename(fn) else "random"
             out[str(l["pmid"])] = l
     return out, bad
 
@@ -54,14 +57,14 @@ def main():
         h, o = haiku.get(r["pmid"], {}), opus.get(r["pmid"], {})
         r.update({"haiku_type": h.get("study_type", ""), "haiku_frame": h.get("frame", ""), "haiku_conf": h.get("confidence", ""),
                   "haiku_reason": h.get("reason", ""), "opus_type": o.get("study_type", ""), "opus_frame": o.get("frame", ""),
-                  "opus_reason": o.get("reason", "")})
+                  "opus_reason": o.get("reason", ""), "opus_check": o.get("check", "")})
         r["study_type"] = o.get("study_type") or h.get("study_type", "")
         r["frame"] = o.get("frame") or h.get("frame", "")
-    cols = BASE + ["study_type", "frame", "haiku_type", "haiku_frame", "haiku_conf", "haiku_reason", "opus_type", "opus_frame", "opus_reason"]
+    cols = BASE + ["study_type", "frame", "haiku_type", "haiku_frame", "haiku_conf", "haiku_reason", "opus_type", "opus_frame", "opus_reason", "opus_check"]
     with open(TABLE, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
 
-    both = [r for r in rows if r["opus_frame"] and r["haiku_frame"]]
+    both = [r for r in rows if r["opus_check"] == "random" and r["haiku_frame"]]
     if not both:
         return
     for key, name in (("frame", "Frame"), ("type", "Study type")):
@@ -81,3 +84,11 @@ def main():
 
 
 main()
+
+
+tg = [r for r in csv.DictReader(open(TABLE)) if r["opus_check"] == "targeted"]
+if tg:
+    print(f"\nTargeted check of {len(tg)} papers Haiku called psychosomatic or mixed:")
+    for a in ("psychosomatic", "mixed"):
+        sub = [r for r in tg if r["haiku_frame"] == a]
+        print(f"  Haiku {a} ({len(sub)}): Opus " + ", ".join(f"{k} {v}" for k, v in collections.Counter(r["opus_frame"] for r in sub).most_common()))
