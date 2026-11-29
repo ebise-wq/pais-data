@@ -27,39 +27,52 @@ def group(rows, weight):
     return [c[k] / t for k, _, _ in FRAMES], n
 
 
+TRIAL_ERAS = {"ME/CFS": [("1990–2009", 1990, 2009), ("2010–2019", 2010, 2019), ("2020–2026", 2020, 2026)],
+              "Long COVID": [("2020–2022", 2020, 2022), ("2023–2024", 2023, 2024), ("2025–2026", 2025, 2026)]}
+
+
 def groups(rct_only=False):
+    """Rows as (disease, kind, label, shares, n): per disease, papers by era, then registered trials by start year."""
     out = []
     tp = [r for r in papers if r["study_type"] == "treatment" and (not rct_only or r["design"] == "rct")]
+    tt = [r for r in trials if not rct_only or r["design"] == "randomised"]
     w = lambda r: int(r["stratum_papers"]) / 100
     for era in ("1986–2005", "2006–2015", "2016–2025"):
-        out.append(("Papers", f"ME/CFS {era}", *group([r for r in tp if r["disease"] == "ME/CFS" and ERA[r["stratum"]] == era], w)))
-    out.append(("Papers", "Long COVID 2020–2025", *group([r for r in tp if r["disease"] == "Long COVID"], w)))
-    tt = [r for r in trials if not rct_only or r["design"] == "randomised"]
-    out.append(("Registered trials", "ME/CFS 2020–2026", *group([r for r in tt if r["disease"] == "ME/CFS"], lambda r: 1)))
-    for lab, ys in (("2020–2022", {"2020", "2021", "2022"}), ("2023–2024", {"2023", "2024"}), ("2025–2026", {"2025", "2026"})):
-        out.append(("Registered trials", f"Long COVID {lab}", *group([r for r in tt if r["disease"] == "Long COVID" and r["start_year"] in ys], lambda r: 1)))
+        out.append(("ME/CFS", "Papers", era, *group([r for r in tp if r["disease"] == "ME/CFS" and ERA[r["stratum"]] == era], w)))
+    for lab, y0, y1 in TRIAL_ERAS["ME/CFS"]:
+        out.append(("ME/CFS", "Trials", lab, *group([r for r in tt if r["disease"] == "ME/CFS" and y0 <= int(r["start_year"]) <= y1], lambda r: 1)))
+    out.append(("Long COVID", "Papers", "2020–2025", *group([r for r in tp if r["disease"] == "Long COVID"], w)))
+    for lab, y0, y1 in TRIAL_ERAS["Long COVID"]:
+        out.append(("Long COVID", "Trials", lab, *group([r for r in tt if r["disease"] == "Long COVID" and y0 <= int(r["start_year"]) <= y1], lambda r: 1)))
     return out
 
 
 def chart(name, version, wide=False, rct_only=False):
     G = groups(rct_only)
-    fig = plt.figure(figsize=(12, 7.2) if wide else (7.5, 9.6))
-    top = 0.93 if wide else 0.955
+    fig = plt.figure(figsize=(12, 8.4) if wide else (7.5, 11))
+    top = 0.935 if wide else 0.96
     fig.text(M, top, "Treatment research: which frame?", fontsize=22 if wide else 21, fontweight="bold", va="baseline")
     sub = "Randomised trials only, % per group" if rct_only else "Treatment papers and registered trials, % per group"
-    fig.text(M, top - (0.045 if wide else 0.03), sub, fontsize=13 if wide else 12.5, color=MUTED, va="baseline")
-    legend(fig, FRAMES, top - (0.095 if wide else 0.07), 0.05 if wide else 0.03)
-    x0, x1 = (0.27, 0.86) if wide else (0.36, 0.85)
-    ax = fig.add_axes([x0, 0.11, x1 - x0, 0.64 if wide else 0.74])
-    ys, y, last = [], 0, None
+    fig.text(M, top - (0.04 if wide else 0.027), sub, fontsize=13 if wide else 12.5, color=MUTED, va="baseline")
+    legend(fig, FRAMES, top - (0.085 if wide else 0.062), 0.05 if wide else 0.027)
+    x0, x1 = (0.25, 0.86) if wide else (0.33, 0.85)
+    ax = fig.add_axes([x0, 0.1, x1 - x0, 0.69 if wide else 0.76])
+    ys, y, last = [], 0, (None, None)
     for g in G:
-        if g[0] != last:
-            y -= 0.5 if last else 0
-            ax.annotate(g[0], (M, y), xycoords=("figure fraction", "data"), ha="left", va="center", fontsize=15,
+        if g[0] != last[0]:
+            if last[0]:
+                y -= 0.35
+                ax.annotate("", (M, y), xytext=(0.95, y), xycoords=("figure fraction", "data"), textcoords=("figure fraction", "data"),
+                            arrowprops=dict(arrowstyle="-", color=MUTED, lw=1, alpha=0.5), annotation_clip=False)
+                y -= 0.65
+            ax.annotate(g[0], (M, y), xycoords=("figure fraction", "data"), ha="left", va="center", fontsize=17,
                         fontweight="bold", color=INK, annotation_clip=False)
-            y -= 1; last = g[0]
+            y -= 1.05
+        elif g[1] != last[1]:
+            y -= 0.3
+        last = (g[0], g[1])
         ys.append(y); y -= 1
-    for yi, (_, lab, sh, n) in zip(ys, G):
+    for yi, (_, kind, lab, sh, n) in zip(ys, G):
         left = 0
         for (k, _, col), v in zip(FRAMES, sh):
             if v:
@@ -68,7 +81,7 @@ def chart(name, version, wide=False, rct_only=False):
                     ax.text(left + v / 2, yi, f"{v * 100:.0f}", ha="center", va="center", fontsize=11.5 if v >= 0.08 else 10.5,
                             color=INK if col == DIM else "#0e2a22", fontweight="bold")
             left += v
-        ax.text(-0.02, yi, lab, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=12.5, color=INK)
+        ax.text(-0.02, yi, f"{kind} {lab}", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=12.5, color=INK)
         ax.text(1.02, yi, f"n={n}", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=11.5, color=MUTED)
     ax.set_ylim(y + 0.5, 0.45); ax.set_xlim(0, 1); ax.axis("off")
     fig.text(M, 0.05, "Papers: 100 random PubMed papers per period, treatment studies only. Trials: ClinicalTrials.gov, interventional."
@@ -83,6 +96,6 @@ if __name__ == "__main__":
     for rct in (False, True):
         print("\nRandomised only" if rct else "\nAll treatment studies")
         for g in groups(rct):
-            print(f"{g[0]:18s} {g[1]:22s} n={g[3]:3d} " + " ".join(f"{lab[:6]} {v * 100:4.0f}" for (_, lab, _), v in zip(FRAMES, g[2])))
+            print(f"{g[0]:10s} {g[1]:6s} {g[2]:10s} n={g[4]:3d} " + " ".join(f"{lab[:6]} {v * 100:4.0f}" for (_, lab, _), v in zip(FRAMES, g[3])))
         for wide in (False, True):
             chart("treatment_rct.png" if rct else "treatment.png", "v1", wide, rct)
