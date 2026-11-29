@@ -156,28 +156,34 @@ labelling by the "Activity as treatment" rule: any exercise or activity treatmen
 
 ## Results
 
-Frame, % of 100 papers per period (final labels):
+All results use the "activity as treatment" rule (any paper or trial whose treatment is physical activity or
+exercise counts as `psychosomatic`) and show `neutral` and `unclear` as one category, "neutral or unclear".
+Haiku decided the activity rule for 193 candidate papers and 252 candidate trials picked by keyword (all
+others count as "no"); Opus checked one random batch of each blind: 93% agreement on papers (kappa 0.86), 95%
+on trials (kappa 0.89). It moved 50 papers and 133 trial rows to `psychosomatic` (`override` column).
 
-| Period | Psychosomatic | Mixed | Neutral | Unclear | Biomedical |
-|---|---|---|---|---|---|
-| ME/CFS 1986–1990 | 4 | 1 | 5 | 41 | 49 |
-| ME/CFS 1991–1995 | 9 | 2 | 13 | 30 | 46 |
-| ME/CFS 1996–2000 | 5 | 2 | 21 | 24 | 48 |
-| ME/CFS 2001–2005 | 14 | 6 | 19 | 16 | 45 |
-| ME/CFS 2006–2010 | 10 | 2 | 24 | 11 | 53 |
-| ME/CFS 2011–2015 | 13 | 7 | 21 | 15 | 44 |
-| ME/CFS 2016–2020 | 10 | 2 | 26 | 9 | 53 |
-| ME/CFS 2021–2025 | 6 | 1 | 34 | 5 | 54 |
-| Long COVID 2020–2021 | 0 | 1 | 42 | 24 | 33 |
-| Long COVID 2022 | 2 | 0 | 43 | 8 | 47 |
-| Long COVID 2023 | 1 | 1 | 38 | 6 | 54 |
-| Long COVID 2024 | 1 | 2 | 40 | 5 | 52 |
-| Long COVID 2025 | 0 | 1 | 40 | 7 | 52 |
+Frame, % of 100 papers per period:
 
-Weighted by the number of papers in each period: ME/CFS 9% psychosomatic, 3% mixed, 50% biomedical;
-long COVID 1% psychosomatic, 1% mixed, 50% biomedical. With 100 papers, a share of 10% has a 95% range of
-about 6–17%, so differences of a few points between periods are noise. The rise to 13–14% in 2001–2015 and
-the fall to 6% in 2021–2025 are about at the edge of what the sample can show.
+| Period | Psychosomatic | Mixed | Neutral or unclear | Biomedical |
+|---|---|---|---|---|
+| ME/CFS 1986–1990 | 4 | 1 | 46 | 49 |
+| ME/CFS 1991–1995 | 9 | 2 | 43 | 46 |
+| ME/CFS 1996–2000 | 7 | 2 | 43 | 48 |
+| ME/CFS 2001–2005 | 17 | 6 | 32 | 45 |
+| ME/CFS 2006–2010 | 12 | 2 | 33 | 53 |
+| ME/CFS 2011–2015 | 20 | 7 | 31 | 42 |
+| ME/CFS 2016–2020 | 16 | 2 | 31 | 51 |
+| ME/CFS 2021–2025 | 7 | 1 | 38 | 54 |
+| Long COVID 2020–2021 | 4 | 1 | 63 | 32 |
+| Long COVID 2022 | 8 | 0 | 45 | 47 |
+| Long COVID 2023 | 4 | 1 | 42 | 53 |
+| Long COVID 2024 | 9 | 1 | 40 | 50 |
+| Long COVID 2025 | 8 | 0 | 40 | 52 |
+
+Weighted by the number of papers in each period: ME/CFS 12% psychosomatic, 3% mixed, 49% biomedical; long COVID
+7%, 1% and 49%. 36 of the ME/CFS papers and 29 of the long COVID papers are about activity as a treatment. With
+100 papers, a share of 10% has a 95% range of about 6–17%, so differences of a few points between periods are
+noise.
 
 Study type, weighted: ME/CFS 7% epidemiological, 27% biological, 12% treatment, 11% clinical, 3% psychological,
 35% review or opinion; long COVID 22% epidemiological, 19% biological, 10% treatment, 7% clinical, 0.3%
@@ -185,65 +191,49 @@ psychological, 37% review or opinion. Epidemiological long COVID papers rose fro
 
 ### Weighted by citations
 
-Each paper counted by its citations (NIH iCite, pulled 2026-11-29; `citations` column) instead of once. This
-asks how much of the attention went to each frame. Psychosomatic share of citations, ME/CFS: 6% (1986–1990),
-14%, 8%, 20% (2001–2005), 11%, 26% (2011–2015), 4%, 12% (2021–2025); 14% weighted over all periods (9% by paper
-count). Long COVID: 0–1% in every year. A few papers dominate: the 2011 PACE trial (640 citations) is 18% of
-all citations in 2011–2015, and the 1988 working case definition (1,289) is 31% of 1986–1990. 95% bootstrap
-ranges for the psychosomatic share are wide, e.g. 6–50% for 2011–2015 and 1–7% for 2016–2020. Older papers
-have had longer to collect citations, so compare periods with care; within a period the comparison is fair.
+Each paper counted by its citations (NIH iCite, pulled 2026-11-29; `citations` column). Psychosomatic share of
+citations, ME/CFS: 6% (1986–1990), 14%, 8%, 21% (2001–2005), 11%, 27% (2011–2015), 11%, 12% (2021–2025); 15%
+weighted over all periods. Long COVID: 2–14% per year, 6% overall. A few papers dominate: the 2011 PACE trial
+(640 citations) is 18% of all citations in 2011–2015, and the 1988 working case definition (1,289) is 31% of
+1986–1990, so the 95% ranges are wide. Older papers have had longer to collect citations; compare within a period.
 
-### Treatment research
+### Treatment papers
 
-Treatment papers in the sample (study type `treatment`, 133 papers) also have a `design` label (rct,
-controlled, uncontrolled, protocol, other). Psychosomatic share, weighted by stratum size:
+Treatment papers in the sample (study type `treatment`, 133 papers; not on the charts) also have a `design`
+label. Psychosomatic share, weighted by stratum size: ME/CFS 39% (1986–2005, 28 papers), 44% (2006–2015, 31),
+33% (2016–2025, 29); long COVID 35% (45). These groups are small.
 
-| Group | Papers | Psychosomatic | Biomedical |
-|---|---|---|---|
-| ME/CFS 1986–2005 | 28 | 34% | 57% |
-| ME/CFS 2006–2015 | 31 | 37% | 37% |
-| ME/CFS 2016–2025 | 29 | 20% | 52% |
-| Long COVID 2020–2025 | 45 | 0% | 50% |
+### Registered trials
 
-Randomised trials only: ME/CFS 20% (13 papers), 54% (15) and 29% (13) in the three eras; long COVID 0% (9).
-These groups are small: with 15 papers, 54% has a 95% range of roughly 30–76%.
-
-Registered trials (`trials_sample.py`; design from each registry):
+Sources (`trials_sample.py`; design from each registry):
 - ClinicalTrials.gov: every interventional ME/CFS or long COVID trial that started in 2020–2026 (the set behind
   the trials chart, `../clinicaltrials/sponsor_all_types_2026-11-26.csv`), plus the ME/CFS trials that started
   before 2020 (74, from 1998 on), found with the same condition rule.
 - ISRCTN (pulled 2026-11-29 through its API): ME/CFS trials of any year (32) and long COVID trials started in
   2020–2026 (30), interventional, matched with the same condition patterns, and not listed on
   ClinicalTrials.gov. Many UK trials are only here, including PACE, FINE, GETSET, MAGENTA, SMILE (Lightning
-  Process) and FITNET-NHS: 16 of these 32 ME/CFS trials are psychosomatic, against 7 of the 74 ME/CFS trials
-  on ClinicalTrials.gov that started before 2020.
+  Process) and FITNET-NHS.
 - In all: 796 rows (177 ME/CFS, 619 long COVID; 772 trials, 24 counted under both), after leaving out 2
   off-topic trials.
 
-| Group | Trials | Psychosomatic | Neutral | Biomedical |
-|---|---|---|---|---|
-| ME/CFS 1990–2009 | 35 | 37% | 6% | 49% |
-| ME/CFS 2010–2019 | 67 | 15% | 18% | 66% |
-| ME/CFS 2020–2026 | 75 | 12% | 17% | 71% |
-| Long COVID 2020–2022 | 259 | 3% | 45% | 52% |
-| Long COVID 2023–2024 | 246 | 4% | 39% | 56% |
-| Long COVID 2025–2026 | 114 | 2% | 23% | 74% |
+Psychosomatic share by start year (the chart's bins): ME/CFS 46% (1995–2004, 13 trials), 36% (2005–09, 22),
+16% (2010–14, 37), 17% (2015–19, 30), 21% (2020–24, 52), 13% (2025–26, 23). Long COVID 29% (2020–21, 126), 29%
+(2022, 133), 23% (2023, 155), 21% (2024, 91), 18% (2025, 72), 5% (2026 so far, 42). Randomised trials only:
+ME/CFS 50%, 42%, 17%, 20%, 21%, 17%; long COVID 27%, 31%, 24%, 22%, 23%, 7%.
 
-By the chart's bins (start year), ME/CFS psychosomatic: 38% (1995–2004, 13 trials), 36% (2005–09, 22), 14%
-(2010–14, 37), 17% (2015–19, 30), 15% (2020–24, 52), 4% (2025–26, 23). Long COVID: 0–5% in every year.
-
-Randomised trials only: ME/CFS 42% (31 trials), 18% (44) and 12% (56) in the three periods; long COVID 2–4%.
-The psychosomatic ME/CFS trials are mostly CBT (face to face, family-focused, in groups or online), graded
-exercise, the Lightning Process, a 3-day course for CFS/ME, mind-body programmes and rehabilitation for
-"persistent physical symptoms"; the long COVID ones include amygdala and insula retraining, a mind-body
-programme, psychotherapy groups, activity coaching with weekly step increases, and a Lightning Process trial.
+Over all years: ME/CFS 22% psychosomatic, 65% biomedical; long COVID 23% and 57%. The activity rule drives the
+long COVID figure: 132 of its 145 psychosomatic trials are activity or exercise treatments (mostly rehabilitation
+and exercise training), against 18 of 39 for ME/CFS, where CBT and similar psychological treatments make up
+the rest.
 
 "Biomedical" means the trial treats the illness as a physical one, not that it tests a drug. Of the biomedical
-trials started 2020–2026 on ClinicalTrials.gov, drug or biologic trials are 18 of 50 for ME/CFS and 162 of 341
-for long COVID; the rest are devices (mostly vagus nerve or brain stimulation, low-level laser), supplements and
+trials started 2020–2026 on ClinicalTrials.gov, about a third (ME/CFS) to under half (long COVID) are drug or
+biologic trials; the rest are devices (mostly vagus nerve or brain stimulation, low-level laser), supplements and
 probiotics, diets, oxygen, faecal transplants, acupuncture or herbal medicine, and exercise used as a test.
 
 ## Hand check (2026-11-29)
+
+Done before the activity rule and before neutral and unclear were merged.
 
 Siebe Rozendal coded 20 abstracts blind on a private claude.ai page, using the short codebook. The 20 were drawn
 from papers Opus had labelled, 6 per Opus label psychosomatic and biomedical, 5 neutral and 3 mixed (seed
@@ -282,7 +272,7 @@ confused.
 
 ## Caveats
 
-- Psychosomatic papers are probably undercounted a little. Opus re-checked every paper Haiku called
+- Psychosomatic papers are probably undercounted a little (estimated before the activity rule). Opus re-checked every paper Haiku called
   psychosomatic or mixed, but not the ones Haiku called something else. In the random check, 3 of 114 such
   ME/CFS papers were psychosomatic to Opus (and 4 mixed); for long COVID 0 of 68 (1 mixed). So the ME/CFS
   share may be about 2–3 points higher; long COVID is unlikely to change much.
@@ -303,7 +293,8 @@ confused.
   breathing training) were labelled inconsistently between `neutral` and `biomedical`.
 - Some trials in the ME/CFS set are about fatigue more broadly (e.g. lymphoma survivors, severe functional
   somatic disorder) but list CFS among their conditions; they were kept, as in the trials chart.
-- Check of the low long COVID share (2026-11-29): of the 500 sampled long COVID papers, 77 mention a
+- Check of the low long COVID share (2026-11-29, before the activity rule, when long COVID papers were about 1%
+  psychosomatic): of the 500 sampled long COVID papers, 77 mention a
   psychosomatic cue word (anxiety, depression, psychiatric, somatisation, illness perception, deconditioning,
   ...). Reading their labels, almost all study anxiety or depression as a comorbidity or consequence (`neutral`
   under the codebook) or argue against a psychosomatic view (e.g. "Long COVID Is Not a Functional Neurologic
@@ -321,3 +312,13 @@ confused.
   on UK trials. ISRCTN records are often short; the FINE trial, for example, was labelled `neutral` (low
   confidence) because its record does not describe the rationale. Older ME/CFS trials that list CFS among
   many conditions (e.g. a vulvar pain study) were kept, as in the trials chart.
+- Activity as treatment counts as `psychosomatic` (user's decision, 2026-11-29). This puts every exercise,
+  rehabilitation or activity treatment in one group with CBT and graded exercise, including studies that do not
+  support the GET/CBT model, that adapt exercise to post-exertional malaise, or that find exercise unhelpful or
+  harmful. For long COVID this changes the picture a lot: most of its psychosomatic trials (132 of 145) are
+  rehabilitation and exercise trials, many of which make no causal claim about the illness. Without this rule,
+  long COVID trials were 0–5% psychosomatic and long COVID papers about 1%. Where exercise is only the background
+  to a drug, supplement, device, heat or oxygen being tested, the label of the tested treatment was kept.
+- The activity rule was applied to keyword candidates only; papers or trials that describe an activity treatment
+  in other words may be missed. Short registry records sometimes stop before the treatment is described: the
+  FINE trial (ISRCTN74156610, "pragmatic rehabilitation", a graded return to activity) was set by hand.
