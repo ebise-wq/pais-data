@@ -77,8 +77,8 @@ def chart(name, version, wide=False, rct_only=False):
         for (k, _, col), v in zip(FRAMES, sh):
             if v:
                 ax.barh(yi, v, left=left, height=0.72, color=col, edgecolor="#0e2a22", linewidth=1.2)
-                if v >= 0.08 or (v >= 0.04 and k == "psychosomatic"):
-                    ax.text(left + v / 2, yi, f"{v * 100:.0f}", ha="center", va="center", fontsize=11.5 if v >= 0.08 else 10.5,
+                if v >= 0.08 or (v >= 0.05 and k == "psychosomatic"):
+                    ax.text(left + v / 2, yi, f"{v * 100:.0f}%", ha="center", va="center", fontsize=11.5 if v >= 0.08 else 9.5,
                             color=INK if col == DIM else "#0e2a22", fontweight="bold")
             left += v
         ax.text(-0.02, yi, f"{kind} {lab}", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=12.5, color=INK)
@@ -98,4 +98,4 @@ if __name__ == "__main__":
         for g in groups(rct):
             print(f"{g[0]:10s} {g[1]:6s} {g[2]:10s} n={g[4]:3d} " + " ".join(f"{lab[:6]} {v * 100:4.0f}" for (_, lab, _), v in zip(FRAMES, g[3])))
         for wide in (False, True):
-            chart("treatment_rct.png" if rct else "treatment.png", "v1", wide, rct)
+            chart("treatment_rct.png" if rct else "treatment.png", "v2", wide, rct)

@@ -79,8 +79,8 @@ def bars(ax, strata, data, cats):
         for (k, lab, col), v in zip(cats, data[s]):
             if v:
                 ax.barh(yi, v, left=left, height=0.72, color=col, edgecolor="#0e2a22", linewidth=1.2)
-                if v >= 0.08 or (v >= 0.04 and k == cats[0][0]):  # always number the first category from 4%
-                    ax.text(left + v / 2, yi, f"{v * 100:.0f}", ha="center", va="center", fontsize=11.5 if v >= 0.08 else 10.5,
+                if v >= 0.08 or (v >= 0.05 and k == cats[0][0]):  # always number the first category from 4%
+                    ax.text(left + v / 2, yi, f"{v * 100:.0f}%", ha="center", va="center", fontsize=11.5 if v >= 0.08 else 9.5,
                             color="#0e2a22" if col not in (DIM,) else INK, fontweight="bold")
             left += v
     ax.set_yticks(y, [s[1].replace("-", "–") for s in strata], fontsize=13, color=INK)
@@ -166,6 +166,6 @@ if __name__ == "__main__":
             per = "% of citations per period" if cited else "% per period"
             tag = "_cited" if cited else ""
             chart("frame", FRAMES, "Biomedical or psychosomatic?", f"Frame of ME/CFS and long COVID papers, {per}",
-                  f"frames{tag}.png", "v2", wide, cited)
+                  f"frames{tag}.png", "v3", wide, cited)
             chart("study_type", TYPES, "What kind of paper?", f"Study type of ME/CFS and long COVID papers, {per}",
-                  f"study_types{tag}.png", "v2", wide, cited)
+                  f"study_types{tag}.png", "v3", wide, cited)
