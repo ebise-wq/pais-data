@@ -1,0 +1,83 @@
+"""Merge the Haiku and Opus labels into frames_<date>.csv and measure how well they agree.
+
+Reads framing/cache/labels/haiku_XX.json (all papers) and opus_XX.json (the blind check batches), checks
+every label against the codebook's allowed values, and adds columns to the table:
+  haiku_type, haiku_frame, haiku_conf, haiku_reason, opus_type, opus_frame, opus_reason (check batches only),
+  study_type, frame (final: Opus where it labelled the paper, else Haiku).
+Prints agreement (share and Cohen's kappa) for study type and frame, a confusion table, and the disagreements.
+Run from repo root: python3 -I framing/merge_labels.py
+"""
+import collections, csv, glob, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LAB = os.path.join(HERE, "cache", "labels")
+TYPES = {"epidemiological", "biological", "treatment", "clinical", "psychological", "qualitative", "review_opinion", "other"}
+FRAMES = {"biomedical", "psychosomatic", "mixed", "neutral", "unclear"}
+CONFS = {"high", "medium", "low"}
+TABLE = sorted(glob.glob(os.path.join(HERE, "frames_*.csv")))[-1]
+BASE = ["pmid", "disease", "stratum", "stratum_papers", "year", "title", "journal", "pubtypes", "has_abstract"]
+
+
+def load(who):
+    out, bad = {}, []
+    for fn in sorted(glob.glob(os.path.join(LAB, f"{who}_*.json"))):
+        batch = json.load(open(os.path.join(HERE, "cache", "batch_" + fn[-7:-5] + ".json")))
+        labs = json.load(open(fn))
+        ids = [p["pmid"] for p in batch]
+        if sorted(l["pmid"] for l in labs) != sorted(ids):
+            bad.append(f"{os.path.basename(fn)}: pmids differ from the batch")
+        for l in labs:
+            if l["study_type"] not in TYPES or l["frame"] not in FRAMES or l.get("confidence") not in CONFS:
+                bad.append(f"{os.path.basename(fn)} {l['pmid']}: {l['study_type']}/{l['frame']}/{l.get('confidence')}")
+            out[str(l["pmid"])] = l
+    return out, bad
+
+
+def kappa(pairs):
+    n = len(pairs)
+    po = sum(a == b for a, b in pairs) / n
+    ca, cb = collections.Counter(a for a, _ in pairs), collections.Counter(b for _, b in pairs)
+    pe = sum(ca[k] * cb[k] for k in ca) / n / n
+    return po, (po - pe) / (1 - pe) if pe < 1 else 1.0
+
+
+def main():
+    haiku, bh = load("haiku")
+    opus, bo = load("opus")
+    for b in bh + bo:
+        print("PROBLEM", b)
+    rows = list(csv.DictReader(open(TABLE)))
+    missing = [r["pmid"] for r in rows if r["pmid"] not in haiku]
+    if missing:
+        print(f"{len(missing)} papers have no Haiku label yet", file=sys.stderr)
+    for r in rows:
+        h, o = haiku.get(r["pmid"], {}), opus.get(r["pmid"], {})
+        r.update({"haiku_type": h.get("study_type", ""), "haiku_frame": h.get("frame", ""), "haiku_conf": h.get("confidence", ""),
+                  "haiku_reason": h.get("reason", ""), "opus_type": o.get("study_type", ""), "opus_frame": o.get("frame", ""),
+                  "opus_reason": o.get("reason", "")})
+        r["study_type"] = o.get("study_type") or h.get("study_type", "")
+        r["frame"] = o.get("frame") or h.get("frame", "")
+    cols = BASE + ["study_type", "frame", "haiku_type", "haiku_frame", "haiku_conf", "haiku_reason", "opus_type", "opus_frame", "opus_reason"]
+    with open(TABLE, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
+
+    both = [r for r in rows if r["opus_frame"] and r["haiku_frame"]]
+    if not both:
+        return
+    for key, name in (("frame", "Frame"), ("type", "Study type")):
+        po, k = kappa([(r["haiku_" + key], r["opus_" + key]) for r in both])
+        print(f"{name}: Haiku and Opus agree on {po:.0%} of {len(both)} papers, kappa {k:.2f}")
+    fr = sorted(FRAMES)
+    print("\nFrame (rows Haiku, columns Opus)\n" + " " * 14 + "".join(f"{c[:8]:>9s}" for c in fr))
+    for a in fr:
+        print(f"{a:14s}" + "".join(f"{sum(1 for r in both if r['haiku_frame'] == a and r['opus_frame'] == b):9d}" for b in fr))
+    # psychosomatic vs not, the comparison that matters most
+    ps = [(r["haiku_frame"] == "psychosomatic", r["opus_frame"] == "psychosomatic") for r in both]
+    print(f"\nPsychosomatic: Opus {sum(b for _, b in ps)}, Haiku {sum(a for a, _ in ps)}, both {sum(a and b for a, b in ps)}")
+    print("\nFrame disagreements:")
+    for r in both:
+        if r["haiku_frame"] != r["opus_frame"]:
+            print(f"{r['pmid']:>9s} {r['haiku_frame']:>13s} -> {r['opus_frame']:13s} {r['title'][:90]}\n{'':10s}H: {r['haiku_reason']}\n{'':10s}O: {r['opus_reason']}")
+
+
+main()
