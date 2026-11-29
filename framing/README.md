@@ -124,6 +124,14 @@ post-exertional malaise or test exercise intolerance as a physical problem: `bio
   Opus kept 14 (5 biomedical, 3 psychosomatic).
 - Final labels (`study_type`, `frame`) are Opus's where Opus labelled the paper (298 papers), Haiku's otherwise.
   `merge_labels.py` merges them and prints the checks; `plot_frames.py` draws the charts and prints the shares.
+- Registered trials: Haiku labelled the frame of all 636 trials from title, summary, interventions, arms and
+  outcomes. Opus labelled 3 random batches (150 trials) blind: 95% agreement, kappa 0.89. Opus also relabelled
+  the 40 other trials Haiku called psychosomatic or mixed: of 32 psychosomatic it kept 17 (14 neutral, 1
+  mixed), so Haiku over-calls psychosomatic for trials, unlike for papers. Final labels are Opus's where it
+  labelled the trial (190 trials). `merge_trial_labels.py` merges them; `plot_treatment.py` draws the chart.
+- Design of treatment papers: Haiku labelled all 133; Opus labelled one random batch (50) blind: 92%, kappa 0.89.
+- Left out: NCT07320833 and NCT07713147, which matched the long COVID search only because "PASC" is also the
+  name of a nerve block and a surgical checklist. The site's trials chart still counts them (2 of 591).
 
 ## Results
 
@@ -154,6 +162,48 @@ Study type, weighted: ME/CFS 7% epidemiological, 27% biological, 12% treatment, 
 35% review or opinion; long COVID 22% epidemiological, 19% biological, 10% treatment, 7% clinical, 0.3%
 psychological, 37% review or opinion. Epidemiological long COVID papers rose from 16–17% in 2020–2022 to 27% in 2025.
 
+### Weighted by citations
+
+Each paper counted by its citations (NIH iCite, pulled 2026-11-29; `citations` column) instead of once. This
+asks how much of the attention went to each frame. Psychosomatic share of citations, ME/CFS: 6% (1986–1990),
+14%, 8%, 20% (2001–2005), 11%, 26% (2011–2015), 4%, 12% (2021–2025); 14% weighted over all periods (9% by paper
+count). Long COVID: 0–1% in every year. A few papers dominate: the 2011 PACE trial (640 citations) is 18% of
+all citations in 2011–2015, and the 1988 working case definition (1,289) is 31% of 1986–1990. 95% bootstrap
+ranges for the psychosomatic share are wide, e.g. 6–50% for 2011–2015 and 1–7% for 2016–2020. Older papers
+have had longer to collect citations, so compare periods with care; within a period the comparison is fair.
+
+### Treatment research
+
+Treatment papers in the sample (study type `treatment`, 133 papers) also have a `design` label (rct,
+controlled, uncontrolled, protocol, other). Psychosomatic share, weighted by stratum size:
+
+| Group | Papers | Psychosomatic | Biomedical |
+|---|---|---|---|
+| ME/CFS 1986–2005 | 28 | 34% | 57% |
+| ME/CFS 2006–2015 | 31 | 37% | 37% |
+| ME/CFS 2016–2025 | 29 | 20% | 52% |
+| Long COVID 2020–2025 | 45 | 0% | 50% |
+
+Randomised trials only: ME/CFS 20% (13 papers), 54% (15) and 29% (13) in the three eras; long COVID 0% (9).
+These groups are small: with 15 papers, 54% has a 95% range of roughly 30–76%.
+
+Registered trials: every interventional ME/CFS or long COVID trial on ClinicalTrials.gov that started in
+2020–2026 (the set behind the trials chart, `../clinicaltrials/sponsor_all_types_2026-11-26.csv`; 660 rows,
+636 trials, after leaving out 2 off-topic trials). `trials_sample.py` fetches the full records; design comes
+from the registry. Frame:
+
+| Group | Trials | Psychosomatic | Neutral | Biomedical |
+|---|---|---|---|---|
+| ME/CFS 2020–2026 | 71 | 13% | 13% | 75% |
+| Long COVID 2020–2022 | 242 | 3% | 42% | 55% |
+| Long COVID 2023–2024 | 239 | 4% | 33% | 62% |
+| Long COVID 2025–2026 | 108 | 2% | 20% | 76% |
+
+Randomised trials only: ME/CFS 13% (52 trials); long COVID 3–4%. The psychosomatic ME/CFS trials are mostly
+internet-delivered CBT, a 3-day course for CFS/ME, mind-body programmes and rehabilitation for "persistent
+physical symptoms"; the long COVID ones include amygdala and insula retraining, a mind-body programme,
+psychotherapy groups, activity coaching with weekly step increases, and a Lightning Process trial.
+
 ## Caveats
 
 - Psychosomatic papers are probably undercounted a little. Opus re-checked every paper Haiku called
@@ -171,3 +221,9 @@ psychological, 37% review or opinion. Epidemiological long COVID papers rose fro
   counts primary studies only.
 - The searches find papers that name the illness in the title. Psychosomatic papers that use only words like
   "functional somatic syndrome" or "persistent physical symptoms" in the title are not in the sample.
+- Trial frames come from registry text, which is often short. Activity coaching, self-management and
+  "multimodal rehabilitation" can sit on either side of the line between `neutral` and `psychosomatic`, and the
+  label then depends on wording. Physical treatments without a stated mechanism (acupuncture, light, heat,
+  breathing training) were labelled inconsistently between `neutral` and `biomedical`.
+- Some trials in the ME/CFS set are about fatigue more broadly (e.g. lymphoma survivors, severe functional
+  somatic disorder) but list CFS among their conditions; they were kept, as in the trials chart.

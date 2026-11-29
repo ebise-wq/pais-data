@@ -50,7 +50,7 @@ def chart(name, version, wide=False, rct_only=False):
     fig.text(M, top - (0.045 if wide else 0.03), sub, fontsize=13 if wide else 12.5, color=MUTED, va="baseline")
     legend(fig, FRAMES, top - (0.095 if wide else 0.07), 0.05 if wide else 0.03)
     x0, x1 = (0.27, 0.86) if wide else (0.36, 0.85)
-    ax = fig.add_axes([x0, 0.11, x1 - x0, 0.62 if wide else 0.70])
+    ax = fig.add_axes([x0, 0.11, x1 - x0, 0.64 if wide else 0.74])
     ys, y, last = [], 0, None
     for g in G:
         if g[0] != last:
