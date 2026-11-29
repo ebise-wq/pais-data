@@ -14,6 +14,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(HERE, "cache", "labels")
 # Not about long COVID: matched only because "PASC" is also the acronym of a nerve block and a surgical checklist.
 EXCLUDE = {"NCT07320833": "PASC nerve block (knee surgery)", "NCT07713147": "PASC patient safety checklist (surgery)"}
+# Exercise or rehabilitation treatments that the labellers called biomedical because they adapt to post-exertional
+# malaise or measure physical markers. Set to neutral by hand (2026-11-29, user's call): the treatment itself is
+# exercise or rehab. Exercise used only as a test, or combined with a drug, device, supplement, heat or oxygen, stays.
+TO_NEUTRAL = ["NCT04514705", "NCT05094622", "NCT05204511", "NCT05196529", "NCT05530317", "NCT05398692", "NCT05566483",
+              "NCT05699538", "NCT05817032", "NCT05877534", "NCT05855356", "NCT06073002", "NCT06065033", "NCT06091384",
+              "NCT06172803", "NCT06095297", "NCT06128941", "NCT06404047", "NCT06404060", "NCT07454395", "NCT07523113"]
 FRAMES = {"biomedical", "psychosomatic", "mixed", "neutral", "unclear"}
 DESIGNS = {"rct", "controlled", "uncontrolled", "protocol", "other"}
 
@@ -47,15 +53,17 @@ def write(path, rows, cols):
 def trials():
     path = sorted(glob.glob(os.path.join(HERE, "trials_frames_*.csv")))[-1]
     rows = list(csv.DictReader(open(path)))
-    base = [c for c in rows[0] if c not in ("excluded", "frame", "haiku_frame", "haiku_reason", "opus_frame", "opus_reason", "opus_check")]
+    base = [c for c in rows[0] if c not in ("excluded", "override", "frame", "haiku_frame", "haiku_reason", "opus_frame", "opus_reason", "opus_check")]
     h = load("thaiku_*.json", "nct_id", "frame", FRAMES)
     o = load("topus_*.json", "nct_id", "frame", FRAMES)
     for r in rows:
         a, b = h.get(r["nct_id"], {}), o.get(r["nct_id"], {})
         r.update({"haiku_frame": a.get("frame", ""), "haiku_reason": a.get("reason", ""), "opus_frame": b.get("frame", ""),
                   "opus_reason": b.get("reason", ""), "opus_check": b.get("check", ""), "frame": b.get("frame") or a.get("frame", ""),
-                  "excluded": EXCLUDE.get(r["nct_id"], "")})
-    write(path, rows, base + ["excluded", "frame", "haiku_frame", "haiku_reason", "opus_frame", "opus_reason", "opus_check"])
+                  "excluded": EXCLUDE.get(r["nct_id"], ""), "override": ""})
+        if r["nct_id"] in TO_NEUTRAL and r["frame"] != "neutral":
+            r["override"] = f"{r['frame']} -> neutral (exercise or rehab treatment)"; r["frame"] = "neutral"
+    write(path, rows, base + ["excluded", "frame", "override", "haiku_frame", "haiku_reason", "opus_frame", "opus_reason", "opus_check"])
     seen, pairs = set(), []
     for r in rows:
         if r["opus_check"] == "random" and r["haiku_frame"] and r["nct_id"] not in seen:

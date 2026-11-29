@@ -69,6 +69,9 @@ Edge rules:
 - Pacing and energy management: `neutral`, or `biomedical` if framed around the physiology of post-exertional malaise.
 - Exercise or rehabilitation without a causal claim: `neutral`. Framed around deconditioning, fear of activity or
   "graded" return to reverse it: `psychosomatic`. Warns about post-exertional malaise or harms of exercise: `biomedical`.
+  (Changed after labelling, 2026-11-29: an exercise or rehab treatment is `neutral` even when it adapts to
+  post-exertional malaise or measures physical markers. Exercise used only as a test to study the body stays
+  `biomedical`. The 21 trials and 3 papers this affects were set to `neutral` by hand; see `override`.)
 - Graded exercise therapy (GET), or education or advice to increase activity step by step as the route to
   recovery: `psychosomatic`, even when the paper also mentions physiology (e.g. "disrupted physiological
   regulation" or deconditioning as the explanation given to patients). Exercise used only as a test to
@@ -109,7 +112,8 @@ apheresis, hyperbaric oxygen, nerve blocks and neuromodulation devices: `biomedi
 graded activity, psychotherapy, or "mind-body" programmes aimed at recovery by changing thoughts, behaviour or
 deconditioning: `psychosomatic`. Rehabilitation, breathing exercises, smell or cognitive training,
 self-management or symptom relief with no causal claim: `neutral`. Exercise trials that adapt to
-post-exertional malaise or test exercise intolerance as a physical problem: `biomedical`.
+post-exertional malaise or test exercise intolerance as a physical problem: `biomedical` (changed after
+labelling: exercise or rehab treatments are `neutral`; only exercise used as a test stays `biomedical`).
 
 ## Labelling and checks
 

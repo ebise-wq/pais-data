@@ -13,6 +13,8 @@ import collections, csv, glob, json, os, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(HERE, "cache", "labels")
+# Exercise treatments called biomedical because they measure blood markers; set to neutral by hand (2026-11-29).
+TO_NEUTRAL = ["27938498", "28275109", "39234310"]
 TYPES = {"epidemiological", "biological", "treatment", "clinical", "psychological", "qualitative", "review_opinion", "other"}
 FRAMES = {"biomedical", "psychosomatic", "mixed", "neutral", "unclear"}
 CONFS = {"high", "medium", "low"}
@@ -76,7 +78,10 @@ def main():
                   "opus_reason": o.get("reason", ""), "opus_check": o.get("check", "")})
         r["study_type"] = o.get("study_type") or h.get("study_type", "")
         r["frame"] = o.get("frame") or h.get("frame", "")
-    cols = BASE + ["study_type", "frame", "haiku_type", "haiku_frame", "haiku_conf", "haiku_reason", "opus_type", "opus_frame", "opus_reason", "opus_check"]
+        r["override"] = ""
+        if r["pmid"] in TO_NEUTRAL and r["frame"] != "neutral":
+            r["override"] = f"{r['frame']} -> neutral (exercise treatment)"; r["frame"] = "neutral"
+    cols = BASE + ["study_type", "frame", "override", "haiku_type", "haiku_frame", "haiku_conf", "haiku_reason", "opus_type", "opus_frame", "opus_reason", "opus_check"]
     with open(TABLE, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
 
