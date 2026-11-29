@@ -84,8 +84,8 @@ def chart(name, version, wide=False, rct_only=False):
         ax.text(-0.02, yi, f"{kind} {lab}", transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=12.5, color=INK)
         ax.text(1.02, yi, f"n={n}", transform=ax.get_yaxis_transform(), ha="left", va="center", fontsize=11.5, color=MUTED)
     ax.set_ylim(y + 0.5, 0.45); ax.set_xlim(0, 1); ax.axis("off")
-    fig.text(M, 0.05, "Papers: 100 random PubMed papers per period, treatment studies only. Trials: ClinicalTrials.gov, interventional."
-             if wide else "Papers: random PubMed sample, treatment studies only.\nTrials: ClinicalTrials.gov, interventional. Labels: Claude Haiku and Opus.",
+    fig.text(M, 0.05, "Papers: 100 random PubMed papers per period, treatment studies only. Trials: ClinicalTrials.gov and ISRCTN, interventional."
+             if wide else "Papers: random PubMed sample, treatment studies only.\nTrials: ClinicalTrials.gov and ISRCTN, interventional. Labels: Claude Haiku and Opus.",
              fontsize=10 if wide else 9.5, color=MUTED, va="baseline", linespacing=1.4)
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide" if wide else "", name))
