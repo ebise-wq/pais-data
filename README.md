@@ -188,7 +188,7 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
 
-In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (4–14% per period) and about 1% of long COVID papers; weighted by citations, 14% and under 1%. About half of both are biomedical. Psychosomatic papers are concentrated in treatment research: 34–37% of ME/CFS treatment papers before 2016, 20% since. Of registered trials started 2020–2026, 13% of 71 ME/CFS trials and 3% of 589 long COVID trials are psychosomatic. Labels by Claude Haiku, checked by Claude Opus (84% agreement on paper frames, 95% on trial frames).
+In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (4–14% per period) and about 1% of long COVID papers; weighted by citations, 14% and under 1%. About half of both are biomedical. Psychosomatic papers are concentrated in treatment research: 34–37% of ME/CFS treatment papers before 2016, 20% since. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 37% psychosomatic in 1990–2009 to 15% in 2010–2019 and 12% in 2020–2026; long COVID trials 2–4%. Labels by Claude Haiku, checked by Claude Opus (84% agreement on paper frames, 94% on trial frames).
 
 Page: https://data.howtosolveadisease.org/framing.html
 
@@ -205,7 +205,7 @@ Frame of treatment research, randomised only: [`framing/treatment_rct.png`](fram
 | File | What it is | Rows |
 |---|---|---|
 | [`framing/frames_2026-11-29.csv`](framing/frames_2026-11-29.csv) | One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check). | 1,300 |
-| [`framing/trials_frames_2026-11-29.csv`](framing/trials_frames_2026-11-29.csv) | One row per registered ME/CFS or long COVID trial per disease (ClinicalTrials.gov, interventional, started 2020–2026; 662 rows): design from the registry (randomised or not, arms, masking, phase), frame, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`. | 662 |
+| [`framing/trials_frames_2026-11-29.csv`](framing/trials_frames_2026-11-29.csv) | One row per registered ME/CFS or long COVID trial per disease (796 rows): registry (ClinicalTrials.gov or ISRCTN), start year, design from the registry (randomised or not, arms, masking, phase), frame, a hand `override` where set, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`. | 798 |
 
 Notes: [`framing/README.md`](framing/README.md)
 

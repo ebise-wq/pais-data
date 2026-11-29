@@ -128,11 +128,11 @@ labelling: exercise or rehab treatments are `neutral`; only exercise used as a t
   Opus kept 14 (5 biomedical, 3 psychosomatic).
 - Final labels (`study_type`, `frame`) are Opus's where Opus labelled the paper (298 papers), Haiku's otherwise.
   `merge_labels.py` merges them and prints the checks; `plot_frames.py` draws the charts and prints the shares.
-- Registered trials: Haiku labelled the frame of all 636 trials from title, summary, interventions, arms and
-  outcomes. Opus labelled 3 random batches (150 trials) blind: 95% agreement, kappa 0.89. Opus also relabelled
-  the 40 other trials Haiku called psychosomatic or mixed: of 32 psychosomatic it kept 17 (14 neutral, 1
-  mixed), so Haiku over-calls psychosomatic for trials, unlike for papers. Final labels are Opus's where it
-  labelled the trial (190 trials). `merge_trial_labels.py` merges them; `plot_treatment.py` draws the chart.
+- Registered trials: Haiku labelled the frame of all 772 trials from title, summary, interventions, arms and
+  outcomes. Opus labelled 4 random batches (200 trials) blind: 94% agreement, kappa 0.89. Opus also relabelled
+  the 58 other trials Haiku called psychosomatic or mixed: of 48 psychosomatic it kept 28 (18 neutral, 1 mixed,
+  1 unclear), so Haiku over-calls psychosomatic for trials, unlike for papers. Final labels are Opus's where it
+  labelled the trial (258 trials). `merge_trial_labels.py` merges them; `plot_treatment.py` draws the chart.
 - Design of treatment papers: Haiku labelled all 133; Opus labelled one random batch (50) blind: 92%, kappa 0.89.
 - Left out: NCT07320833 and NCT07713147, which matched the long COVID search only because "PASC" is also the
   name of a nerve block and a surgical checklist. The site's trials chart still counts them (2 of 591).
@@ -191,22 +191,37 @@ controlled, uncontrolled, protocol, other). Psychosomatic share, weighted by str
 Randomised trials only: ME/CFS 20% (13 papers), 54% (15) and 29% (13) in the three eras; long COVID 0% (9).
 These groups are small: with 15 papers, 54% has a 95% range of roughly 30–76%.
 
-Registered trials: every interventional ME/CFS or long COVID trial on ClinicalTrials.gov that started in
-2020–2026 (the set behind the trials chart, `../clinicaltrials/sponsor_all_types_2026-11-26.csv`; 660 rows,
-636 trials, after leaving out 2 off-topic trials). `trials_sample.py` fetches the full records; design comes
-from the registry. Frame:
+Registered trials (`trials_sample.py`; design from each registry):
+- ClinicalTrials.gov: every interventional ME/CFS or long COVID trial that started in 2020–2026 (the set behind
+  the trials chart, `../clinicaltrials/sponsor_all_types_2026-11-26.csv`), plus the ME/CFS trials that started
+  before 2020 (74, from 1998 on), found with the same condition rule.
+- ISRCTN (pulled 2026-11-29 through its API): ME/CFS trials of any year (32) and long COVID trials started in
+  2020–2026 (30), interventional, matched with the same condition patterns, and not listed on
+  ClinicalTrials.gov. Many UK trials are only here, including PACE, FINE, GETSET, MAGENTA, SMILE (Lightning
+  Process) and FITNET-NHS: 16 of these 32 ME/CFS trials are psychosomatic, against 7 of the 74 ME/CFS trials
+  on ClinicalTrials.gov that started before 2020.
+- In all: 796 rows (177 ME/CFS, 619 long COVID; 772 trials, 24 counted under both), after leaving out 2
+  off-topic trials.
 
 | Group | Trials | Psychosomatic | Neutral | Biomedical |
 |---|---|---|---|---|
-| ME/CFS 2020–2026 | 71 | 13% | 13% | 75% |
-| Long COVID 2020–2022 | 242 | 3% | 42% | 55% |
-| Long COVID 2023–2024 | 239 | 4% | 33% | 62% |
-| Long COVID 2025–2026 | 108 | 2% | 20% | 76% |
+| ME/CFS 1990–2009 | 35 | 37% | 6% | 49% |
+| ME/CFS 2010–2019 | 67 | 15% | 18% | 66% |
+| ME/CFS 2020–2026 | 75 | 12% | 17% | 71% |
+| Long COVID 2020–2022 | 259 | 3% | 45% | 52% |
+| Long COVID 2023–2024 | 246 | 4% | 39% | 56% |
+| Long COVID 2025–2026 | 114 | 2% | 23% | 74% |
 
-Randomised trials only: ME/CFS 13% (52 trials); long COVID 3–4%. The psychosomatic ME/CFS trials are mostly
-internet-delivered CBT, a 3-day course for CFS/ME, mind-body programmes and rehabilitation for "persistent
-physical symptoms"; the long COVID ones include amygdala and insula retraining, a mind-body programme,
-psychotherapy groups, activity coaching with weekly step increases, and a Lightning Process trial.
+Randomised trials only: ME/CFS 42% (31 trials), 18% (44) and 12% (56) in the three periods; long COVID 2–4%.
+The psychosomatic ME/CFS trials are mostly CBT (face to face, family-focused, in groups or online), graded
+exercise, the Lightning Process, a 3-day course for CFS/ME, mind-body programmes and rehabilitation for
+"persistent physical symptoms"; the long COVID ones include amygdala and insula retraining, a mind-body
+programme, psychotherapy groups, activity coaching with weekly step increases, and a Lightning Process trial.
+
+"Biomedical" means the trial treats the illness as a physical one, not that it tests a drug. Of the biomedical
+trials started 2020–2026 on ClinicalTrials.gov, drug or biologic trials are 18 of 50 for ME/CFS and 162 of 341
+for long COVID; the rest are devices (mostly vagus nerve or brain stimulation, low-level laser), supplements and
+probiotics, diets, oxygen, faecal transplants, acupuncture or herbal medicine, and exercise used as a test.
 
 ## Caveats
 
@@ -243,3 +258,9 @@ psychotherapy groups, activity coaching with weekly step increases, and a Lightn
   search misses (no long COVID term in the title, e.g. "persistent somatic symptoms after COVID-19"): 158 have a
   psychosomatic term in the title, but most are about the pandemic in general; perhaps 20–40 are about long
   COVID, which would add well under 1 point to the share.
+- Registries: ClinicalTrials.gov and ISRCTN only. Trials registered only in the Dutch, Australian or other
+  national registries (e.g. some Nijmegen CBT trials) are missing, and few trials of any kind were registered
+  before 2005, when journals began to require it. The 1990–2009 ME/CFS group is therefore small (35) and leans
+  on UK trials. ISRCTN records are often short; the FINE trial, for example, was labelled `neutral` (low
+  confidence) because its record does not describe the rationale. Older ME/CFS trials that list CFS among
+  many conditions (e.g. a vulvar pain study) were kept, as in the trials chart.
