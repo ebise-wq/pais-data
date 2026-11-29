@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 60,
+  "page_version": 61,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -176,6 +176,7 @@
         },
         {
           "file": "analysis/sponsor_comparison.png",
+          "sticky_title": 0.0745,
           "title": "Commercial drug trials vs similar-burden diseases",
           "caption": "Commercial share and trials per year, 26 diseases with 10–30M DALYs.",
           "script": "analysis/sponsor_charts.py",

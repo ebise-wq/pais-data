@@ -253,6 +253,25 @@ def page_link(sid, text, cls=""):
     return f'<a{c} href="{e(page_href(sid))}"{ext}>{text}</a>'
 
 
+def png_size(path):
+    """(width, height) from a PNG's header."""
+    with open(path, "rb") as fh:
+        head = fh.read(24)
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def sticky_strip(c):
+    """Catalog "sticky_title" (share of the image height that holds the drawn title): a strip with the top of the
+    same image, laid over its title. The page script shows it, pinned, while a long chart scrolls (see .stk-img)."""
+    frac = c.get("sticky_title")
+    if not frac or views_of(c)[1:]:
+        return ""
+    w, h = png_size(c["file"])
+    th = round(h * frac)
+    return (f'\n        <div class="stk-img" aria-hidden="true" style="background-image:url(&quot;{e(IMG_BASE + c["file"])}&quot;);'
+            f'aspect-ratio:{w}/{th};margin-bottom:-{th / w * 100:.3f}%"></div>')
+
+
 def chart_card(c, bare=False):
     """A chart with its title, caption and links; bare=True (overview) shows the image and switches only."""
     f = c["file"]
@@ -284,7 +303,7 @@ def chart_card(c, bare=False):
         toggle = '\n        <div class="switches">' + "".join(groups) + "</div>"
     solid_attr = f' data-solid="{e(RAW + solid_of(f))}"' if solid else ""
     return f"""
-      <figure class="chart"{views}{wide_attrs}>{toggle}
+      <figure class="chart"{views}{wide_attrs}>{toggle}{sticky_strip(c)}
         <button class="chart-img" type="button" data-full="{e(IMG_BASE + f)}"{solid_attr} data-title="{e(c['title'])}" aria-label="Open {e(c['title'])} full size">
           {f'<picture><source media="{WIDE_MQ}" srcset="{e(IMG_BASE + wide_of(f))}">' if wide else ""}<img src="{e(IMG_BASE + f)}" alt="{e(c['title'])}" loading="lazy" decoding="async">{"</picture>" if wide else ""}
         </button>{"" if bare else f"""
@@ -691,14 +710,19 @@ section.ov:first-child .ov-head { border-top: 0; padding-top: 0; }
 /* Overview shows charts only: hide the explanation lines inside the interactive fragments. */
 .overview .bvr-sub, .overview .hint, .overview .fnd-sub, .overview .fnd-note, .overview .py-sub, .overview .pme-lede { display: none !important; }
 footer .stats { font-variant-numeric: tabular-nums; }
-/* Long charts (taller than the screen): their title stays at the top while scrolling through them (user's request, v58).
-   One bar for the page, placed over the chart in view; the page script fills it. */
-.stick-t { position: fixed; z-index: 15; display: none; margin: 0; padding: 0.55rem 1rem; pointer-events: none;
-  font: 600 1.05rem/1.3 var(--f-display); color: var(--ink); text-wrap: balance;
-  background: rgba(12, 38, 31, 0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }
-.stick-t.on { display: block; }
-.stick-t .tsub { font-size: 0.85rem; }
+/* Long charts (taller than the screen): the chart's own title stays at the top while scrolling through it (user's
+   request, v58; v61 keeps it exactly as it looks, just sticky). Interactive charts: their heading gets class stk.
+   PNG charts: the title is drawn in the image, so a strip with the top of the same image (catalog "sticky_title":
+   the share of the image height that holds the title) appears in its place once it is pinned. Only while pinned
+   does a background, matching the card, cover what scrolls under it. --stick-top: under the overview's contents bar. */
+.stk { position: sticky; top: calc(var(--stick-top, 0px) + 0.5rem); z-index: 4; }
+.stk::before { content: ""; position: absolute; z-index: -1; pointer-events: none; opacity: 0;
+  inset: -0.5rem var(--stk-r, -0.75rem) -0.45rem var(--stk-l, -0.75rem);
+  background: linear-gradient(rgba(22, 50, 42, 0.94) calc(100% - 8px), rgba(22, 50, 42, 0)); }
+.stk.stuck::before { opacity: 1; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.stk-img { position: sticky; top: var(--stick-top, 0px); z-index: 4; visibility: hidden; pointer-events: none;
+  background-repeat: no-repeat; background-position: center top; background-size: 100% auto; }
+.stk-img.stuck { visibility: visible; background-color: rgba(22, 50, 42, 0.97); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -729,7 +753,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
-.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
   display: flex; flex-direction: column; min-width: 0; }
 .chart-img { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .chart-img img { display: block; width: 100%; height: auto; max-width: 100%; }
@@ -1023,45 +1047,49 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     });
   });
 })();
-// Long charts: keep the title in view. A PNG chart's title is drawn in the image (top ~8%); an interactive chart's is
-// its first heading (or data-dl-title / data-dl-title-from). The bar shows once that has scrolled off the top and
-// hides near the chart's end. On the overview it sits under the sticky contents bar.
+// Long charts (taller than 90% of the screen): their own title stays at the top while scrolling (see .stk in the CSS).
 (function () {
-  var bar = document.createElement("div"); bar.className = "stick-t"; bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-  var items = [];
-  document.querySelectorAll("figure.chart .chart-img").forEach(function (b) {
-    items.push({ box: b, at: function (r) { return r.top + Math.max(50, r.height * 0.08); }, title: function () { return b.dataset.title || ""; } });
-  });
+  var toc = document.querySelector(".toc:not(.toc-static)"), items = [], raf = 0;
   document.querySelectorAll("[data-dl]").forEach(function (root) {
-    var d = root.dataset, src = d.dlTitleFrom && document.querySelector(d.dlTitleFrom), h = root.querySelector("h2,h3,h4");
-    if (d.dlTitle === "" && !src) return;
-    items.push({ box: root, at: function (r) { return h && !src ? h.getBoundingClientRect().bottom : r.top + 40; },
-      title: function () { return d.dlTitle || (src || h || {}).textContent || ""; } });
+    var h = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); });
+    if (h) items.push({ box: root, t: h, h: true });
   });
+  document.querySelectorAll("figure.chart .stk-img").forEach(function (st) { items.push({ box: st.parentNode.querySelector(".chart-img"), fig: st.parentNode, t: st }); });
   if (!items.length) return;
-  var toc = document.querySelector(".toc:not(.toc-static)"), shown = "", raf = 0;
-  function esc(t) { return t.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function layout() {
+    var top = toc ? toc.offsetHeight : 0, vh = window.innerHeight;
+    document.documentElement.style.setProperty("--stick-top", top + "px");
+    items.forEach(function (it) {
+      it.long = it.box.getBoundingClientRect().height > vh * 0.9;
+      if (it.h) {
+        it.t.classList.toggle("stk", it.long);
+        if (it.long) {  // the background reaches the card's edges
+          var b = it.box.getBoundingClientRect(), r = it.t.getBoundingClientRect(), cs = getComputedStyle(it.box);
+          it.t.style.setProperty("--stk-l", -(r.left - b.left - parseFloat(cs.borderLeftWidth)) + "px");
+          it.t.style.setProperty("--stk-r", -(b.right - r.right - parseFloat(cs.borderRightWidth)) + "px");
+        }
+      }
+    });
+    update();
+  }
   function update() {
     raf = 0;
-    var top = 0, vh = window.innerHeight, hit = null, hr = null;
-    if (toc) { var tr = toc.getBoundingClientRect(); if (tr.top <= 1) top = tr.bottom; }
-    for (var i = 0; i < items.length && !hit; i++) {
-      var r = items[i].box.getBoundingClientRect();
-      if (r.height < vh * 0.9 || r.top > top || r.bottom < top + 140) continue;
-      if (items[i].at(r) < top) { hit = items[i]; hr = r; }
-    }
-    if (!hit || document.querySelector(".dl-capturing")) { bar.classList.remove("on"); shown = ""; return; }
-    var t = hit.title().trim().replace(/\\s+/g, " ");
-    if (!t) { bar.classList.remove("on"); return; }
-    if (t !== shown) { var k = t.indexOf(", "); bar.innerHTML = k < 0 ? esc(t) : esc(t.slice(0, k)) + ' <span class="tsub">' + esc(t.slice(k + 2)) + "</span>"; shown = t; }
-    bar.style.top = top + "px"; bar.style.left = hr.left + "px"; bar.style.width = hr.width + "px";
-    bar.classList.add("on");
+    var top = toc && toc.getBoundingClientRect().top <= 1 ? toc.offsetHeight : 0;
+    items.forEach(function (it) {
+      var on = false;
+      if (it.long) {
+        var b = (it.fig || it.box).getBoundingClientRect(), r = it.t.getBoundingClientRect();
+        on = b.top < top - 1 && r.top >= top - 1 && r.top <= top + 9 && b.bottom > r.bottom + 4;  // pinned, not pushed up
+      }
+      it.t.classList.toggle("stuck", on);
+    });
   }
   function later() { if (!raf) raf = requestAnimationFrame(update); }
-  window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", later);
-  document.addEventListener("click", function () { setTimeout(later, 50); });
-  later();
+  var lt; function relayout() { clearTimeout(lt); lt = setTimeout(layout, 120); }
+  window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", relayout);
+  window.addEventListener("load", layout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(relayout); items.forEach(function (it) { ro.observe(it.box); }); }
+  layout();
 })();
 (function () {
   var dlg = document.getElementById("lb");

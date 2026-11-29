@@ -17,6 +17,9 @@
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
   https://www.howtosolveadisease.org/ so links keep working after that switch. (The project also lists
   viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.)
+- Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
+  https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../burden-120.html`); it needs the user's
+  Vercel login. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
   page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
   The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
@@ -104,10 +107,13 @@
   in the square image only (user's request): the shortfall rankings show the top 12 plus the 3 other
   groups, the funding bars the largest 15 ("Largest 15 of N shown."); both check for `dl-sq` on their card. Downloads do nothing in
   the claude.ai artifact copy (the viewer blocks them); the buttons are hidden on the overview anyway.
-- Sticky titles (v58, user's request): when a chart is taller than 90% of the screen, its title stays at the top of the
-  screen while scrolling through it. One fixed bar (`.stick-t`, page script) sits over the chart in view, under the sticky
-  contents bar on the overview. PNG charts use their catalog title (shown once the top 8% of the image, where the drawn title
-  is, has scrolled off); interactive charts (`[data-dl]`) their first heading or `data-dl-title` / `data-dl-title-from`.
+- Sticky titles (v58, user's request; redone in v61 because a separate bar looked unnatural): when a chart is taller than
+  90% of the screen, its own title stays at the top while scrolling through it, looking exactly as it normally does.
+  Interactive charts: the heading that is a direct child of the `[data-dl]` element gets class `stk` (position: sticky);
+  only while it is pinned (`stuck`) does a background matching the card cover what scrolls under it. PNG charts: the title is
+  drawn in the image, so catalog `"sticky_title"` (share of the image height holding the title, measured from the PNG's
+  alpha) adds a strip with the top of the same image, laid over it and shown only while pinned (`.stk-img`; set for the
+  commercial trials chart). `--stick-top` puts them under the overview's sticky contents bar.
 - Download footer: when the credit row is wider than the chart ("As on screen" on a phone), "CC BY 4.0" moves to its own
   line (v58). The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
