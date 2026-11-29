@@ -231,3 +231,15 @@ psychotherapy groups, activity coaching with weekly step increases, and a Lightn
   breathing training) were labelled inconsistently between `neutral` and `biomedical`.
 - Some trials in the ME/CFS set are about fatigue more broadly (e.g. lymphoma survivors, severe functional
   somatic disorder) but list CFS among their conditions; they were kept, as in the trials chart.
+- Check of the low long COVID share (2026-11-29): of the 500 sampled long COVID papers, 77 mention a
+  psychosomatic cue word (anxiety, depression, psychiatric, somatisation, illness perception, deconditioning,
+  ...). Reading their labels, almost all study anxiety or depression as a comorbidity or consequence (`neutral`
+  under the codebook) or argue against a psychosomatic view (e.g. "Long COVID Is Not a Functional Neurologic
+  Disorder", `biomedical`). In all 6,800 long COVID title papers from 2020–2025, 116 (1.7%) use a psychosomatic
+  term in the title or abstract (psychosomatic, functional somatic, bodily distress, somatisation, somatic symptom
+  disorder, illness perception or belief, nocebo, functional neurological or cognitive, persistent physical or
+  somatic symptoms, medically unexplained, fear avoidance, catastrophising, deconditioning), including papers
+  that argue against it; for ME/CFS 238 of 5,396 (4.4%). Psychosomatic COVID papers that the long COVID title
+  search misses (no long COVID term in the title, e.g. "persistent somatic symptoms after COVID-19"): 158 have a
+  psychosomatic term in the title, but most are about the pandemic in general; perhaps 20–40 are about long
+  COVID, which would add well under 1 point to the share.
