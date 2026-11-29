@@ -73,8 +73,8 @@ def bars(ax, strata, data, cats):
         for (k, lab, col), v in zip(cats, data[s]):
             if v:
                 ax.barh(yi, v, left=left, height=0.72, color=col, edgecolor="#0e2a22", linewidth=1.2)
-                if v >= 0.08:
-                    ax.text(left + v / 2, yi, f"{v * 100:.0f}", ha="center", va="center", fontsize=11.5,
+                if v >= 0.08 or (v >= 0.04 and k == cats[0][0]):  # always number the first category from 4%
+                    ax.text(left + v / 2, yi, f"{v * 100:.0f}", ha="center", va="center", fontsize=11.5 if v >= 0.08 else 10.5,
                             color="#0e2a22" if col not in (DIM,) else INK, fontweight="bold")
             left += v
     ax.set_yticks(y, [s[1].replace("-", "–") for s in strata], fontsize=13, color=INK)
@@ -85,10 +85,18 @@ def bars(ax, strata, data, cats):
         sp.set_visible(False)
 
 
-def legend(fig, cats, y, per_row):
-    x0, step = M, (1 - 2 * M) / per_row
-    for i, (_, lab, col) in enumerate(cats):
-        fig.text(x0 + (i % per_row) * step, y - (i // per_row) * 0.03, "■ " + lab, fontsize=12.5, color=col, va="baseline")
+def legend(fig, cats, y, dy):
+    """Legend items placed one after another by their measured width, wrapping to a new row."""
+    r = fig.canvas.get_renderer(); x = M
+    for _, lab, col in cats:
+        sq = fig.text(x, y, "■", fontsize=15, color=col, va="baseline")
+        sw = sq.get_window_extent(r).width / fig.bbox.width + 0.006
+        t = fig.text(x + sw, y, lab, fontsize=12.5, color=INK, va="baseline")
+        w = sw + t.get_window_extent(r).width / fig.bbox.width
+        if x > M and x + w > 1 - M:
+            x, y = M, y - dy
+            sq.set_position((x, y)); t.set_position((x + sw, y))
+        x += w + 0.035
 
 
 def chart(key, cats, title, sub, name, version, wide=False):
@@ -99,7 +107,7 @@ def chart(key, cats, title, sub, name, version, wide=False):
         fig = plt.figure(figsize=(13, 6.6))
         fig.text(M, 0.93, title, fontsize=22, fontweight="bold", va="baseline")
         fig.text(M, 0.885, sub, fontsize=13, color=MUTED, va="baseline")
-        legend(fig, cats, 0.835, len(cats))
+        legend(fig, cats, 0.835, 0.05)
         a1 = fig.add_axes([M + 0.085, 0.13, 0.36, 0.62]); a2 = fig.add_axes([M + 0.555, 0.13 + 0.62 * 3 / 8, 0.36, 0.62 * 5 / 8])
         for ax, st, lab in ((a1, me, "ME/CFS"), (a2, lc, "Long COVID")):
             bars(ax, st, data, cats)
@@ -109,7 +117,7 @@ def chart(key, cats, title, sub, name, version, wide=False):
         fig = plt.figure(figsize=(7.5, 10))
         fig.text(M, 0.955, title, fontsize=21, fontweight="bold", va="baseline")
         fig.text(M, 0.925, sub, fontsize=12.5, color=MUTED, va="baseline")
-        legend(fig, cats, 0.885, 4 if len(cats) > 5 else 3)
+        legend(fig, cats, 0.885, 0.03)
         h = 0.68 / (len(me) + len(lc) + 1.6)
         a1 = fig.add_axes([0.22, 0.12 + h * (len(lc) + 1.6), 0.72, h * len(me)])
         a2 = fig.add_axes([0.22, 0.12, 0.72, h * len(lc)])

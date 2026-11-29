@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 57,
+  "page_version": 58,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -410,6 +410,35 @@
         },
         "charts": 1
       }
+    },
+    {
+      "id": "framing",
+      "title": "Biomedical or psychosomatic? ME/CFS and long COVID papers, 1986–2025",
+      "folder": "framing/",
+      "readme": "framing/README.md",
+      "finding": "In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (weighted over 1986–2025; 4–14% per period, highest in 2001–2015) and about 1% of long COVID papers. About half of both are biomedical; most of the rest take no side. Epidemiological studies are 7% of ME/CFS papers and 22% of long COVID papers (27% in 2025). Labels by Claude Haiku. Claude Opus agreed on 84% of frames in a blind check of 200 papers and re-checked every paper Haiku called psychosomatic or mixed.",
+      "charts": [
+        {
+          "file": "framing/frames.png",
+          "title": "Frame of ME/CFS and long COVID papers, by period",
+          "caption": "Psychosomatic, mixed, neutral, unclear or biomedical, as % of 100 random papers per period.",
+          "script": "framing/plot_frames.py",
+          "solid": true,
+          "wide": true,
+          "label": "Frame",
+          "toggle": {
+            "file": "framing/study_types.png",
+            "label": "Study type"
+          }
+        }
+      ],
+      "data": [
+        {
+          "file": "framing/frames_2026-11-29.csv",
+          "about": "One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, the final study type and frame, and the Haiku and Opus labels with their reasons (opus_check says which check).",
+          "script": "framing/merge_labels.py"
+        }
+      ]
     },
     {
       "id": "sources",

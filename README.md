@@ -186,6 +186,22 @@ Page: https://data.howtosolveadisease.org/mecfs-countries.html
 
 Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
+### Biomedical or psychosomatic? ME/CFS and long COVID papers, 1986–2025
+
+In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (weighted over 1986–2025; 4–14% per period, highest in 2001–2015) and about 1% of long COVID papers. About half of both are biomedical; most of the rest take no side. Epidemiological studies are 7% of ME/CFS papers and 22% of long COVID papers (27% in 2025). Labels by Claude Haiku. Claude Opus agreed on 84% of frames in a blind check of 200 papers and re-checked every paper Haiku called psychosomatic or mixed.
+
+Page: https://data.howtosolveadisease.org/framing.html
+
+<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers, by period"></a>
+
+Frame of ME/CFS and long COVID papers, by period, study type: [`framing/study_types.png`](framing/study_types.png)
+
+| File | What it is | Rows |
+|---|---|---|
+| [`framing/frames_2026-11-29.csv`](framing/frames_2026-11-29.csv) | One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, the final study type and frame, and the Haiku and Opus labels with their reasons (opus_check says which check). | 1,300 |
+
+Notes: [`framing/README.md`](framing/README.md)
+
 ### Papers and trials per year, 131 diseases
 
 ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 120 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.

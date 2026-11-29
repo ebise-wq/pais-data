@@ -91,3 +91,64 @@ Edge rules:
   "myalgic encephalomyelitis" is not a frame by itself).
 
 Also give `confidence` (`high`, `medium`, `low`) and a short `reason` (at most 15 words, naming the cue used).
+
+## Labelling and checks
+
+- Claude Haiku labelled all 1,300 papers, 50 per batch, following the codebook above (run through Claude
+  Code subagents, not the API). A first pilot batch missed graded exercise and CBT papers, so the rules on
+  those were made sharper before the full run.
+- Blind check: Claude Opus labelled 4 random batches (200 papers) without seeing Haiku's labels.
+  Frame: 84% agreement, Cohen's kappa 0.77. Study type: 91%, kappa 0.88. On psychosomatic, Opus found 13,
+  Haiku 12, both 8.
+- Targeted check: Opus also relabelled, blind, the other 98 papers Haiku called psychosomatic or mixed. Of
+  Haiku's 76 psychosomatic, Opus kept 59 (8 neutral, 5 mixed, 3 unclear, 1 biomedical). Of Haiku's 22 mixed,
+  Opus kept 14 (5 biomedical, 3 psychosomatic).
+- Final labels (`study_type`, `frame`) are Opus's where Opus labelled the paper (298 papers), Haiku's otherwise.
+  `merge_labels.py` merges them and prints the checks; `plot_frames.py` draws the charts and prints the shares.
+
+## Results
+
+Frame, % of 100 papers per period (final labels):
+
+| Period | Psychosomatic | Mixed | Neutral | Unclear | Biomedical |
+|---|---|---|---|---|---|
+| ME/CFS 1986–1990 | 4 | 1 | 5 | 41 | 49 |
+| ME/CFS 1991–1995 | 9 | 2 | 13 | 30 | 46 |
+| ME/CFS 1996–2000 | 5 | 2 | 21 | 24 | 48 |
+| ME/CFS 2001–2005 | 14 | 6 | 19 | 16 | 45 |
+| ME/CFS 2006–2010 | 10 | 2 | 24 | 11 | 53 |
+| ME/CFS 2011–2015 | 13 | 7 | 21 | 15 | 44 |
+| ME/CFS 2016–2020 | 10 | 2 | 26 | 9 | 53 |
+| ME/CFS 2021–2025 | 6 | 1 | 34 | 5 | 54 |
+| Long COVID 2020–2021 | 0 | 1 | 42 | 24 | 33 |
+| Long COVID 2022 | 2 | 0 | 43 | 8 | 47 |
+| Long COVID 2023 | 1 | 1 | 38 | 6 | 54 |
+| Long COVID 2024 | 1 | 2 | 40 | 5 | 52 |
+| Long COVID 2025 | 0 | 1 | 40 | 7 | 52 |
+
+Weighted by the number of papers in each period: ME/CFS 9% psychosomatic, 3% mixed, 50% biomedical;
+long COVID 1% psychosomatic, 1% mixed, 50% biomedical. With 100 papers, a share of 10% has a 95% range of
+about 6–17%, so differences of a few points between periods are noise. The rise to 13–14% in 2001–2015 and
+the fall to 6% in 2021–2025 are about at the edge of what the sample can show.
+
+Study type, weighted: ME/CFS 7% epidemiological, 27% biological, 12% treatment, 11% clinical, 3% psychological,
+35% review or opinion; long COVID 22% epidemiological, 19% biological, 10% treatment, 7% clinical, 0.3%
+psychological, 37% review or opinion. Epidemiological long COVID papers rose from 16–17% in 2020–2022 to 27% in 2025.
+
+## Caveats
+
+- Psychosomatic papers are probably undercounted a little. Opus re-checked every paper Haiku called
+  psychosomatic or mixed, but not the ones Haiku called something else. In the random check, 3 of 114 such
+  ME/CFS papers were psychosomatic to Opus (and 4 mixed); for long COVID 0 of 68 (1 mixed). So the ME/CFS
+  share may be about 2–3 points higher; long COVID is unlikely to change much.
+- The frame is read from the title and abstract only. Many papers from before 2000 have no abstract (67%
+  in 1986–1990), so many of those are `unclear`.
+- The labels are model judgements under one codebook. A person in the field might draw the line elsewhere,
+  especially between `psychosomatic`, `mixed` and `neutral`. No human checked these labels yet.
+- Gaps the Opus checkers found in the codebook: papers that explain a biological finding away (deconditioning,
+  disrupted sleep) have no mirror rule; studying illness beliefs without a causal claim; risk-factor papers with
+  mostly physical factors plus one mental one; errata. These were left unchanged so every label uses the same rules.
+- Systematic reviews of prevalence are `review_opinion`, not `epidemiological`, so the epidemiological share
+  counts primary studies only.
+- The searches find papers that name the illness in the title. Psychosomatic papers that use only words like
+  "functional somatic syndrome" or "persistent physical symptoms" in the title are not in the sample.
