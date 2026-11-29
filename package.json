@@ -1,0 +1,12 @@
+{
+  "name": "pais-data",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data & Graphs for How To Solve A Disease",
+  "scripts": {
+    "postinstall": "echo 'Dependencies installed successfully'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
