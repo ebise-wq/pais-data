@@ -69,9 +69,8 @@ Edge rules:
 - Pacing and energy management: `neutral`, or `biomedical` if framed around the physiology of post-exertional malaise.
 - Exercise or rehabilitation without a causal claim: `neutral`. Framed around deconditioning, fear of activity or
   "graded" return to reverse it: `psychosomatic`. Warns about post-exertional malaise or harms of exercise: `biomedical`.
-  (Changed after labelling, 2026-11-29: an exercise or rehab treatment is `neutral` even when it adapts to
-  post-exertional malaise or measures physical markers. Exercise used only as a test to study the body stays
-  `biomedical`. The 21 trials and 3 papers this affects were set to `neutral` by hand; see `override`.)
+  (Changed after labelling, 2026-11-29, at the user's request: see "Activity as treatment" below. It replaces
+  these exercise rules.)
 - Graded exercise therapy (GET), or education or advice to increase activity step by step as the route to
   recovery: `psychosomatic`, even when the paper also mentions physiology (e.g. "disrupted physiological
   regulation" or deconditioning as the explanation given to patients). Exercise used only as a test to
@@ -95,6 +94,24 @@ Edge rules:
 
 Also give `confidence` (`high`, `medium`, `low`) and a short `reason` (at most 15 words, naming the cue used).
 
+### Activity as treatment (rule added 2026-11-29)
+
+Every paper or trial whose treatment is physical activity or exercise is `psychosomatic`. This puts all
+"activity as treatment" research in one group, including studies that do not follow the CBT/GET model or that
+warn about post-exertional malaise; a caveat says so. Decide `activity_treatment` = `yes` or `no`:
+
+- `yes`: the treatment tested (for a trial or protocol) or discussed (for a review or comment) is physical
+  activity or exercise meant to improve the illness: graded exercise or graded activity, exercise training of
+  any kind (aerobic, resistance, endurance, interval, home-based, tele-exercise), physical or pulmonary
+  rehabilitation built mainly on exercise, physiotherapy programmes of exercise, activity coaching, step goals or
+  walking programmes, yoga, tai chi, qigong or pilates as a treatment, and CBT or self-help that includes graded
+  activity. Also a multidisciplinary programme in which exercise or physical training is a core part.
+- `no`: exercise used only as a test or challenge to measure the body (e.g. exercise tests for post-exertional
+  malaise); pacing or energy management (limiting activity); breathing exercises or inspiratory muscle training
+  alone; cognitive training or rehabilitation, smell training, psychotherapy or education without an activity
+  part; trials where exercise is only background or comparator while a drug, supplement, device, heat, oxygen or
+  other biological treatment is tested; papers that only mention activity levels as an outcome or a risk factor.
+
 ### Design (treatment papers only)
 
 - `rct`: randomised controlled trial with results (including pilot RCTs and secondary analyses of an RCT).
@@ -112,8 +129,8 @@ apheresis, hyperbaric oxygen, nerve blocks and neuromodulation devices: `biomedi
 graded activity, psychotherapy, or "mind-body" programmes aimed at recovery by changing thoughts, behaviour or
 deconditioning: `psychosomatic`. Rehabilitation, breathing exercises, smell or cognitive training,
 self-management or symptom relief with no causal claim: `neutral`. Exercise trials that adapt to
-post-exertional malaise or test exercise intolerance as a physical problem: `biomedical` (changed after
-labelling: exercise or rehab treatments are `neutral`; only exercise used as a test stays `biomedical`).
+post-exertional malaise or test exercise intolerance as a physical problem: `biomedical` (replaced after
+labelling by the "Activity as treatment" rule: any exercise or activity treatment is `psychosomatic`).
 
 ## Labelling and checks
 

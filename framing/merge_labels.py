@@ -13,8 +13,6 @@ import collections, csv, glob, json, os, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(HERE, "cache", "labels")
-# Exercise treatments called biomedical because they measure blood markers; set to neutral by hand (2026-11-29).
-TO_NEUTRAL = ["27938498", "28275109", "39234310"]
 TYPES = {"epidemiological", "biological", "treatment", "clinical", "psychological", "qualitative", "review_opinion", "other"}
 FRAMES = {"biomedical", "psychosomatic", "mixed", "neutral", "unclear"}
 CONFS = {"high", "medium", "low"}
@@ -51,6 +49,17 @@ def load(who):
     return out, bad
 
 
+
+def activity_labels():
+    """Activity-as-treatment decisions (cache/labels/ahaiku_*.json for all candidates, aopus_*.json for the blind
+    Opus check; Opus wins where both exist). Candidates were picked by keyword; others count as "no"."""
+    out = {}
+    for who in ("ahaiku", "aopus"):
+        for fn in sorted(glob.glob(os.path.join(LAB, who + "_*.json"))):
+            for l in json.load(open(fn)):
+                out[str(l["id"])] = {**l, "who": who[1:]}
+    return out
+
 def kappa(pairs):
     n = len(pairs)
     po = sum(a == b for a, b in pairs) / n
@@ -65,6 +74,7 @@ def main():
     for b in bh + bo:
         print("PROBLEM", b)
     rows = list(csv.DictReader(open(TABLE)))
+    act = activity_labels()
     cit = citations([r["pmid"] for r in rows])
     for r in rows:
         r["citations"] = cit.get(r["pmid"], 0)
@@ -78,10 +88,12 @@ def main():
                   "opus_reason": o.get("reason", ""), "opus_check": o.get("check", "")})
         r["study_type"] = o.get("study_type") or h.get("study_type", "")
         r["frame"] = o.get("frame") or h.get("frame", "")
+        a = act.get(r["pmid"], {})
+        r["activity_treatment"] = a.get("activity_treatment", "")
         r["override"] = ""
-        if r["pmid"] in TO_NEUTRAL and r["frame"] != "neutral":
-            r["override"] = f"{r['frame']} -> neutral (exercise treatment)"; r["frame"] = "neutral"
-    cols = BASE + ["study_type", "frame", "override", "haiku_type", "haiku_frame", "haiku_conf", "haiku_reason", "opus_type", "opus_frame", "opus_reason", "opus_check"]
+        if r["activity_treatment"] == "yes" and r["frame"] != "psychosomatic":
+            r["override"] = f"{r['frame']} -> psychosomatic (activity as treatment)"; r["frame"] = "psychosomatic"
+    cols = BASE + ["study_type", "frame", "override", "activity_treatment", "haiku_type", "haiku_frame", "haiku_conf", "haiku_reason", "opus_type", "opus_frame", "opus_reason", "opus_check"]
     with open(TABLE, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
 

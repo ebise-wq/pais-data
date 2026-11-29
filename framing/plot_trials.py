@@ -8,7 +8,7 @@ import collections, csv, glob, os, sys
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from plot_frames import FRAMES, INK, MUTED, M, legend, save, DIM
+from plot_frames import FRAMES, MAPS, INK, MUTED, M, legend, save, columns
 from chart_credit import add_credit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,31 +19,19 @@ BINS = {"ME/CFS": [("1995–04", 1995, 2004), ("2005–09", 2005, 2009), ("2010�
                        ("2025", 2025, 2025), ("2026", 2026, 2026)]}
 
 
-def columns(disease, rct_only):
+def counts(disease, rct_only):
     out = []
     for lab, y0, y1 in BINS[disease]:
         rows = [r for r in trials if r["disease"] == disease and y0 <= int(r["start_year"]) <= y1
                 and (not rct_only or r["design"] == "randomised")]
-        c = collections.Counter(r["frame"] for r in rows)
+        c = collections.Counter(MAPS["frame"].get(r["frame"], r["frame"]) for r in rows)
         out.append((lab, [c[k] / max(len(rows), 1) for k, _, _ in FRAMES], len(rows)))
     return out
 
 
 def panel(ax, disease, rct_only, fs):
-    cols = columns(disease, rct_only)
-    for x, (lab, sh, n) in enumerate(cols):
-        bottom = 0
-        for (k, _, col), v in zip(FRAMES, sh):
-            if v:
-                ax.bar(x, v, bottom=bottom, width=0.74, color=col, edgecolor="#0e2a22", linewidth=1.2)
-                if v >= 0.08 or (v >= 0.05 and k == "psychosomatic"):
-                    ax.text(x, bottom + v / 2, f"{v * 100:.0f}%", ha="center", va="center", fontsize=fs if v >= 0.08 else fs - 1.5,
-                            color=INK if col == DIM else "#0e2a22", fontweight="bold")
-            bottom += v
-        ax.text(x, -0.03, lab, ha="center", va="top", fontsize=fs + 0.5, color=INK, linespacing=1.15)
-        ax.text(x, -0.095, f"n={n}", ha="center", va="top", fontsize=fs - 0.5, color=MUTED)
-    ax.set_xlim(-0.5, len(cols) - 0.5); ax.set_ylim(0, 1); ax.axis("off")
-    ax.set_title(disease, loc="left", fontsize=17, fontweight="bold", color=INK, pad=10, x=0)
+    cols = counts(disease, rct_only)
+    columns(ax, [c[0] for c in cols], [c[1] for c in cols], [c[2] for c in cols], FRAMES, fs, disease)
 
 
 def chart(name, version, wide=False, rct_only=False):
@@ -70,6 +58,6 @@ def chart(name, version, wide=False, rct_only=False):
 if __name__ == "__main__":
     for rct in (False, True):
         for d in ("ME/CFS", "Long COVID"):
-            print(("randomised " if rct else "") + d, [(lab.replace("\n", ""), n, f"{sh[0] * 100:.0f}% psych") for lab, sh, n in columns(d, rct)])
+            print(("randomised " if rct else "") + d, [(lab.replace("\n", ""), n, f"{sh[0] * 100:.0f}% psych") for lab, sh, n in counts(d, rct)])
         for wide in (False, True):
-            chart("trials_rct.png" if rct else "trials.png", "v1", wide, rct)
+            chart("trials_rct.png" if rct else "trials.png", "v2", wide, rct)

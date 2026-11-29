@@ -20,12 +20,13 @@ MINT, PEACH, BLUE, VIOLET, GREY, DIM = "#9fd8b5", "#f2b880", "#7fb2f0", "#b48cf0
 plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 13, "text.color": INK})
 M = 0.055
 # Order: the two categories that matter most sit at the two ends of each bar.
-FRAMES = [("psychosomatic", "Psychosomatic", PEACH), ("mixed", "Mixed", VIOLET), ("neutral", "Neutral", GREY),
-          ("unclear", "Unclear", DIM), ("biomedical", "Biomedical", MINT)]
+# Neutral and unclear are shown as one category (user's request, 2026-11-29: readers could not tell them apart).
+FRAMES = [("psychosomatic", "Psychosomatic", PEACH), ("mixed", "Mixed", VIOLET), ("neutral", "Neutral or unclear", GREY),
+          ("biomedical", "Biomedical", MINT)]
 TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biological", MINT), ("treatment", "Treatment", VIOLET),
          ("clinical", "Clinical", "#d6e6dc"), ("psychological", "Psychological", PEACH),
          ("review_opinion", "Review, opinion", GREY), ("other", "Other", DIM)]
-TYPE_MAP = {"qualitative": "other"}
+MAPS = {"frame": {"unclear": "neutral"}, "study_type": {"qualitative": "other"}}
 FOOT = "PubMed title search. 100 random papers per period. Labels: Claude Haiku, checked by Claude Opus."
 FOOT_CITED = "PubMed, 100 random papers per period. Citations: NIH iCite, Nov 2026. Labels: Claude Haiku and Opus."
 
@@ -43,7 +44,7 @@ def shares(key, cats, cited=False):
         sub = [r for r in rows if (r["disease"], r["stratum"]) == s]
         c = collections.Counter()
         for r in sub:
-            c[TYPE_MAP.get(r[key], r[key])] += int(r["citations"]) if cited else 1
+            c[MAPS[key].get(r[key], r[key])] += int(r["citations"]) if cited else 1
         tot = sum(c.values()) or 1
         out[s] = [c[k] / tot for k, _, _ in cats]
     return out
@@ -72,23 +73,28 @@ def save(fig, path):
     g.remove()
 
 
-def bars(ax, strata, data, cats):
-    y = np.arange(len(strata))[::-1]
-    for yi, s in zip(y, strata):
-        left = 0
-        for (k, lab, col), v in zip(cats, data[s]):
+def short(label):
+    """1986-1990 -> 1986–90; single years stay."""
+    a, _, b = label.partition("-")
+    return f"{a}–{b[2:]}" if b else a
+
+
+def columns(ax, labels, data, ns, cats, fs, title):
+    """Stacked 100% columns, time on the x axis; the first category sits at the bottom."""
+    for x, (lab, sh, n) in enumerate(zip(labels, data, ns)):
+        bottom = 0
+        for (k, _, col), v in zip(cats, sh):
             if v:
-                ax.barh(yi, v, left=left, height=0.72, color=col, edgecolor="#0e2a22", linewidth=1.2)
-                if v >= 0.08 or (v >= 0.05 and k == cats[0][0]):  # always number the first category from 4%
-                    ax.text(left + v / 2, yi, f"{v * 100:.0f}%", ha="center", va="center", fontsize=11.5 if v >= 0.08 else 9.5,
-                            color="#0e2a22" if col not in (DIM,) else INK, fontweight="bold")
-            left += v
-    ax.set_yticks(y, [s[1].replace("-", "–") for s in strata], fontsize=13, color=INK)
-    ax.set_xlim(0, 1); ax.set_xticks([])
-    ax.tick_params(axis="y", length=0, pad=8)
-    ax.set_facecolor("none")
-    for sp in ax.spines.values():
-        sp.set_visible(False)
+                ax.bar(x, v, bottom=bottom, width=0.76, color=col, edgecolor="#0e2a22", linewidth=1.1)
+                if v >= 0.08 or (v >= 0.05 and k == cats[0][0]):
+                    ax.text(x, bottom + v / 2, f"{v * 100:.0f}%", ha="center", va="center", fontsize=fs if v >= 0.08 else fs - 1.5,
+                            color=INK if col == DIM else "#0e2a22", fontweight="bold")
+            bottom += v
+        ax.text(x, -0.03, lab, ha="center", va="top", fontsize=fs + 0.5, color=INK)
+        if n is not None:
+            ax.text(x, -0.095, f"n={n}", ha="center", va="top", fontsize=fs - 0.5, color=MUTED)
+    ax.set_xlim(-0.5, len(labels) - 0.5); ax.set_ylim(0, 1); ax.axis("off")
+    ax.set_title(title, loc="left", fontsize=17, fontweight="bold", color=INK, pad=10, x=0)
 
 
 def legend(fig, cats, y, dy):
@@ -110,27 +116,24 @@ def chart(key, cats, title, sub, name, version, wide=False, cited=False):
     me = [s for s in STRATA if s[0] == "ME/CFS"]
     lc = [s for s in STRATA if s[0] == "Long COVID"]
     if wide:
-        fig = plt.figure(figsize=(13, 6.6))
-        fig.text(M, 0.93, title, fontsize=22, fontweight="bold", va="baseline")
-        fig.text(M, 0.885, sub, fontsize=13, color=MUTED, va="baseline")
-        legend(fig, cats, 0.835, 0.05)
-        a1 = fig.add_axes([M + 0.085, 0.13, 0.36, 0.62]); a2 = fig.add_axes([M + 0.555, 0.13 + 0.62 * 3 / 8, 0.36, 0.62 * 5 / 8])
-        for ax, st, lab in ((a1, me, "ME/CFS"), (a2, lc, "Long COVID")):
-            bars(ax, st, data, cats)
-            ax.set_title(lab, loc="left", fontsize=15, fontweight="bold", color=INK, pad=8, x=-0.2)
-        fig.text(M, 0.045, FOOT_CITED if cited else FOOT, fontsize=10, color=MUTED, va="baseline")
+        fig = plt.figure(figsize=(14, 7.2)); fs = 11
+        fig.text(M, 0.935, title, fontsize=22, fontweight="bold", va="baseline")
+        fig.text(M, 0.89, sub, fontsize=13, color=MUTED, va="baseline")
+        legend(fig, cats, 0.84, 0.05)
+        wtot = 1 - 2 * M - 0.05; w1 = wtot * 8 / 13
+        a1 = fig.add_axes([M, 0.22, w1, 0.52]); a2 = fig.add_axes([M + w1 + 0.05, 0.22, wtot - w1, 0.52])
+        foot_y, foot_fs = 0.06, 10
     else:
-        fig = plt.figure(figsize=(7.5, 10))
-        fig.text(M, 0.955, title, fontsize=21, fontweight="bold", va="baseline")
-        fig.text(M, 0.925, sub, fontsize=12.5, color=MUTED, va="baseline")
-        legend(fig, cats, 0.885, 0.03)
-        h = 0.68 / (len(me) + len(lc) + 1.6)
-        a1 = fig.add_axes([0.22, 0.12 + h * (len(lc) + 1.6), 0.72, h * len(me)])
-        a2 = fig.add_axes([0.22, 0.12, 0.72, h * len(lc)])
-        for ax, st, lab in ((a1, me, "ME/CFS"), (a2, lc, "Long COVID")):
-            bars(ax, st, data, cats)
-            ax.set_title(lab, loc="left", fontsize=15, fontweight="bold", color=INK, pad=8, x=-0.225)
-        fig.text(M, 0.06, FOOT_CITED if cited else FOOT, fontsize=9.5, color=MUTED, va="baseline")
+        fig = plt.figure(figsize=(7.5, 11)); fs = 10.5
+        fig.text(M, 0.96, title, fontsize=21, fontweight="bold", va="baseline")
+        fig.text(M, 0.933, sub, fontsize=12.5, color=MUTED, va="baseline")
+        legend(fig, cats, 0.896, 0.028)
+        w = 1 - 2 * M
+        a1 = fig.add_axes([M, 0.56, w, 0.26]); a2 = fig.add_axes([M, 0.18, w * 5 / 8, 0.26])
+        foot_y, foot_fs = 0.06, 9.5
+    columns(a1, [short(s[1]) for s in me], [data[s] for s in me], [None] * len(me), cats, fs, "ME/CFS")
+    columns(a2, [short(s[1]) for s in lc], [data[s] for s in lc], [None] * len(lc), cats, fs, "Long COVID")
+    fig.text(M, foot_y, FOOT_CITED if cited else FOOT, fontsize=foot_fs, color=MUTED, va="baseline")
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide" if wide else "", name))
     plt.close(fig)
@@ -166,6 +169,6 @@ if __name__ == "__main__":
             per = "% of citations per period" if cited else "% per period"
             tag = "_cited" if cited else ""
             chart("frame", FRAMES, "Biomedical or psychosomatic?", f"Frame of ME/CFS and long COVID papers, {per}",
-                  f"frames{tag}.png", "v3", wide, cited)
+                  f"frames{tag}.png", "v4", wide, cited)
             chart("study_type", TYPES, "What kind of paper?", f"Study type of ME/CFS and long COVID papers, {per}",
-                  f"study_types{tag}.png", "v3", wide, cited)
+                  f"study_types{tag}.png", "v4", wide, cited)
