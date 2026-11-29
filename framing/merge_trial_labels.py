@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.join(HERE, "cache", "labels")
 # Not about long COVID: matched only because "PASC" is also the acronym of a nerve block and a surgical checklist.
 EXCLUDE = {"NCT07320833": "PASC nerve block (knee surgery)", "NCT07713147": "PASC patient safety checklist (surgery)"}
+# Activity as treatment set by hand where the registry text is cut off before the treatment is described.
+ACT_MANUAL = {"ISRCTN74156610": "FINE trial: 'pragmatic rehabilitation' is a graded return to activity (record text truncated)"}
 FRAMES = {"biomedical", "psychosomatic", "mixed", "neutral", "unclear"}
 DESIGNS = {"rct", "controlled", "uncontrolled", "protocol", "other"}
 
@@ -67,7 +69,7 @@ def trials():
         r.update({"haiku_frame": a.get("frame", ""), "haiku_reason": a.get("reason", ""), "opus_frame": b.get("frame", ""),
                   "opus_reason": b.get("reason", ""), "opus_check": b.get("check", ""), "frame": b.get("frame") or a.get("frame", ""),
                   "excluded": EXCLUDE.get(r["nct_id"], ""), "override": "",
-                  "activity_treatment": act.get(r["nct_id"], {}).get("activity_treatment", "")})
+                  "activity_treatment": "yes" if r["nct_id"] in ACT_MANUAL else act.get(r["nct_id"], {}).get("activity_treatment", "")})
         if r["activity_treatment"] == "yes" and r["frame"] != "psychosomatic":
             r["override"] = f"{r['frame']} -> psychosomatic (activity as treatment)"; r["frame"] = "psychosomatic"
     write(path, rows, base + ["excluded", "frame", "override", "activity_treatment", "haiku_frame", "haiku_reason", "opus_frame", "opus_reason", "opus_check"])
