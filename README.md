@@ -188,11 +188,11 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
 
-In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (4–14% per period) and about 1% of long COVID papers; weighted by citations, 14% and under 1%. About half of both are biomedical. Psychosomatic papers are concentrated in treatment research: 34–37% of ME/CFS treatment papers before 2016, 20% since. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 37% psychosomatic in 1990–2009 to 15% in 2010–2019 and 12% in 2020–2026; long COVID trials 2–4%. Labels by Claude Haiku, checked by Claude Opus (84% agreement on paper frames, 94% on trial frames).
+In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (4–14% per period) and about 1% of long COVID papers; weighted by citations, 14% and under 1%. About half of both are biomedical. Psychosomatic papers are concentrated in treatment research: 34–37% of ME/CFS treatment papers before 2016, 20% since. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–38% psychosomatic in 1995–2009 to 14–17% in 2010–2024; long COVID trials 0–5% in every year. Labels by Claude Haiku, checked by Claude Opus (84% agreement on paper frames, 94% on trial frames).
 
 Page: https://data.howtosolveadisease.org/framing.html
 
-<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers, by period"></a> <a href="framing/treatment.png"><img src="framing/treatment.png" width="260" alt="Frame of treatment research"></a>
+<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers, by period"></a> <a href="framing/trials.png"><img src="framing/trials.png" width="260" alt="Frame of registered trials over time"></a>
 
 Frame of ME/CFS and long COVID papers, by period, study type: [`framing/study_types.png`](framing/study_types.png)
 
@@ -200,7 +200,7 @@ Frame of ME/CFS and long COVID papers, by period, frame, by citations: [`framing
 
 Frame of ME/CFS and long COVID papers, by period, study type, by citations: [`framing/study_types_cited.png`](framing/study_types_cited.png)
 
-Frame of treatment research, randomised only: [`framing/treatment_rct.png`](framing/treatment_rct.png)
+Frame of registered trials over time, randomised only: [`framing/trials_rct.png`](framing/trials_rct.png)
 
 | File | What it is | Rows |
 |---|---|---|

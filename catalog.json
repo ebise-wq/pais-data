@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 60,
+  "page_version": 61,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -416,7 +416,7 @@
       "title": "Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026",
       "folder": "framing/",
       "readme": "framing/README.md",
-      "finding": "In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (4–14% per period) and about 1% of long COVID papers; weighted by citations, 14% and under 1%. About half of both are biomedical. Psychosomatic papers are concentrated in treatment research: 34–37% of ME/CFS treatment papers before 2016, 20% since. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 37% psychosomatic in 1990–2009 to 15% in 2010–2019 and 12% in 2020–2026; long COVID trials 2–4%. Labels by Claude Haiku, checked by Claude Opus (84% agreement on paper frames, 94% on trial frames).",
+      "finding": "In a random sample of 1,300 papers (100 per period), 9% of ME/CFS papers work in a psychosomatic frame (4–14% per period) and about 1% of long COVID papers; weighted by citations, 14% and under 1%. About half of both are biomedical. Psychosomatic papers are concentrated in treatment research: 34–37% of ME/CFS treatment papers before 2016, 20% since. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–38% psychosomatic in 1995–2009 to 14–17% in 2010–2024; long COVID trials 0–5% in every year. Labels by Claude Haiku, checked by Claude Opus (84% agreement on paper frames, 94% on trial frames).",
       "charts": [
         {
           "file": "framing/frames.png",
@@ -441,10 +441,10 @@
           }
         },
         {
-          "file": "framing/treatment.png",
-          "title": "Frame of treatment research",
-          "caption": "Per disease: treatment papers from the sample by era, and registered trials (ClinicalTrials.gov and ISRCTN) by start year.",
-          "script": "framing/plot_treatment.py",
+          "file": "framing/trials.png",
+          "title": "Frame of registered trials over time",
+          "caption": "ME/CFS and long COVID trials on ClinicalTrials.gov and ISRCTN, by start year.",
+          "script": "framing/plot_trials.py",
           "solid": true,
           "wide": true,
           "switches": [
@@ -453,7 +453,7 @@
             ]
           ],
           "views": {
-            "1": "framing/treatment_rct.png"
+            "1": "framing/trials_rct.png"
           }
         }
       ],

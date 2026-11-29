@@ -132,7 +132,7 @@ labelling: exercise or rehab treatments are `neutral`; only exercise used as a t
   outcomes. Opus labelled 4 random batches (200 trials) blind: 94% agreement, kappa 0.89. Opus also relabelled
   the 58 other trials Haiku called psychosomatic or mixed: of 48 psychosomatic it kept 28 (18 neutral, 1 mixed,
   1 unclear), so Haiku over-calls psychosomatic for trials, unlike for papers. Final labels are Opus's where it
-  labelled the trial (258 trials). `merge_trial_labels.py` merges them; `plot_treatment.py` draws the chart.
+  labelled the trial (258 trials). `merge_trial_labels.py` merges them; `plot_trials.py` draws the chart (trials only, by start year: ME/CFS in 5-year bins with 1995–2004 merged, long COVID by year with 2020 joined to 2021).
 - Design of treatment papers: Haiku labelled all 133; Opus labelled one random batch (50) blind: 92%, kappa 0.89.
 - Left out: NCT07320833 and NCT07713147, which matched the long COVID search only because "PASC" is also the
   name of a nerve block and a surgical checklist. The site's trials chart still counts them (2 of 591).
@@ -211,6 +211,9 @@ Registered trials (`trials_sample.py`; design from each registry):
 | Long COVID 2020–2022 | 259 | 3% | 45% | 52% |
 | Long COVID 2023–2024 | 246 | 4% | 39% | 56% |
 | Long COVID 2025–2026 | 114 | 2% | 23% | 74% |
+
+By the chart's bins (start year), ME/CFS psychosomatic: 38% (1995–2004, 13 trials), 36% (2005–09, 22), 14%
+(2010–14, 37), 17% (2015–19, 30), 15% (2020–24, 52), 4% (2025–26, 23). Long COVID: 0–5% in every year.
 
 Randomised trials only: ME/CFS 42% (31 trials), 18% (44) and 12% (56) in the three periods; long COVID 2–4%.
 The psychosomatic ME/CFS trials are mostly CBT (face to face, family-focused, in groups or online), graded
