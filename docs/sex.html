@@ -152,13 +152,16 @@ footer .stats { font-variant-numeric: tabular-nums; }
    the share of the image height that holds the title) appears in its place once it is pinned. Only while pinned
    does a background, matching the card, cover what scrolls under it. --stick-top: under the overview's contents bar. */
 .stk { position: sticky; top: calc(var(--stick-top, 0px) + 0.5rem); z-index: 4; }
-.stk::before { content: ""; position: absolute; z-index: -1; pointer-events: none; opacity: 0;
+/* the cover is the page's own glow (fixed to the screen, like the body's) plus the card's tint, so it matches exactly */
+.stk::before { content: ""; position: absolute; z-index: -1; pointer-events: none; visibility: hidden;
   inset: -0.5rem var(--stk-r, -0.75rem) -0.45rem var(--stk-l, -0.75rem);
-  background: linear-gradient(rgba(22, 50, 42, 0.94) calc(100% - 8px), rgba(22, 50, 42, 0)); }
-.stk.stuck::before { opacity: 1; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  background: linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent); mask-image: linear-gradient(#000 calc(100% - 8px), transparent); }
+.stk.stuck::before { visibility: visible; }
 .stk-img { position: sticky; top: var(--stick-top, 0px); z-index: 4; visibility: hidden; pointer-events: none;
-  background-repeat: no-repeat; background-position: center top; background-size: 100% auto; }
-.stk-img.stuck { visibility: visible; background-color: rgba(22, 50, 42, 0.97); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  background: var(--img) center top / 100% auto no-repeat; }
+.stk-img.stuck { visibility: visible; background: var(--img) center top / 100% auto no-repeat,
+  linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; }
 
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -362,7 +365,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v61 · built 2026-11-29</span>
+  <span class="ver">v62 · built 2026-11-29</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

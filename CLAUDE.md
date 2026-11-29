@@ -110,7 +110,8 @@
 - Sticky titles (v58, user's request; redone in v61 because a separate bar looked unnatural): when a chart is taller than
   90% of the screen, its own title stays at the top while scrolling through it, looking exactly as it normally does.
   Interactive charts: the heading that is a direct child of the `[data-dl]` element gets class `stk` (position: sticky);
-  only while it is pinned (`stuck`) does a background matching the card cover what scrolls under it. PNG charts: the title is
+  only while it is pinned (`stuck`) does a cover appear behind it: the page's own glow, fixed to the screen like the body's, plus
+  the card's tint, so it matches its surroundings exactly (a flat colour showed as a dark band, v62). PNG charts: the title is
   drawn in the image, so catalog `"sticky_title"` (share of the image height holding the title, measured from the PNG's
   alpha) adds a strip with the top of the same image, laid over it and shown only while pinned (`.stk-img`; set for the
   commercial trials chart). `--stick-top` puts them under the overview's sticky contents bar.
