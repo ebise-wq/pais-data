@@ -153,6 +153,21 @@ Page: https://data.howtosolveadisease.org/funding.html
 
 Notes: [`funding/README.md`](funding/README.md)
 
+### NIH funding vs disease burden, US
+
+NIH funding a year (FY2023–2025) against US burden (GBD 2023) for 71 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, 2.5× the money; R² 0.27). ME/CFS gets $12.7M a year where the trend predicts $192M: 15× below (90% range 11–21), second only to neck pain. NIH's long COVID category is 1.8× below, but it leaves out RECOVER; with RECOVER, long COVID sits above the trend.
+
+Page: https://data.howtosolveadisease.org/nih-funding.html
+
+<a href="nih_funding/funding_vs_dalys_us.png"><img src="nih_funding/funding_vs_dalys_us.png" width="260" alt="NIH funding vs disease burden"></a>
+
+| File | What it is | Rows |
+|---|---|---|
+| [`nih_funding/funding_vs_burden_us_fy2023-2025.csv`](nih_funding/funding_vs_burden_us_fy2023-2025.csv) | One row per disease: NIH funding a year (FY2023–2025), US DALYs with range, the trend's funding, shortfall with 90% range for ME/CFS and long COVID, rank, and the RCDC categories and GBD causes matched. | 75 |
+| [`nih_funding/nih_rcdc_2026-11-30.csv`](nih_funding/nih_rcdc_2026-11-30.csv) | NIH's RCDC table: all 332 categories, funding in $ millions for FY2008–FY2025, FY2023–24 on the new method, and NIH's footnote numbers. | 332 |
+
+Notes: [`nih_funding/README.md`](nih_funding/README.md)
+
 ### PAIS burden and ME
 
 An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about half of PAIS patients (0.52% of 1.06% of the population) but about 80% of the PAIS disease burden, because ME is much more disabling than most PAIS without ME. A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: these numbers are not grounded in hard data. They're my guesses of absolute and relative prevalence in The Netherlands based on reading the literature.
