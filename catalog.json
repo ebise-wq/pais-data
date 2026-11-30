@@ -278,15 +278,15 @@
     },
     {
       "id": "nih-funding",
-      "title": "NIH funding vs disease burden, US",
+      "title": "NIH funding vs disease burden, FY2025",
       "folder": "nih_funding/",
       "readme": "nih_funding/README.md",
-      "finding": "NIH funding a year (FY2023–2025) against US burden (GBD 2023) for 71 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, about 3× the money; R² 0.29). ME/CFS gets $12.7M a year where the trend of common worldwide diseases predicts $187M: 15× below (90% range 10–21), second only to neck pain. NIH's long COVID category is 1.7× below, but it leaves out RECOVER; with RECOVER, long COVID sits above the trend.",
+      "finding": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for 72 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, under 3× the money; R² about 0.28). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $187M: 16× below (90% range 11–22), second only to neck pain. Long COVID, with RECOVER (which got almost no new money in FY2025), is 2× below.",
       "charts": [],
       "data": [
         {
-          "file": "nih_funding/funding_vs_burden_us_fy2023-2025.csv",
-          "about": "One row per disease: NIH funding a year (FY2023–2025), US DALYs with range, group (common worldwide or mainly low-income regions), trend, shortfall with 90% range and rank against each trend, and the RCDC categories and GBD causes matched.",
+          "file": "nih_funding/funding_vs_burden_fy2025.csv",
+          "about": "One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched.",
           "script": "nih_funding/analyse.py"
         },
         {
@@ -297,7 +297,7 @@
       ],
       "interactive": {
         "html": "nih_funding/funding_burden_interactive.html",
-        "data": "nih_funding/funding_vs_burden_us_fy2023-2025.csv",
+        "data": "nih_funding/funding_vs_burden_fy2025.csv",
         "charts": 1,
         "more": "Shortfall list, data table and caveats"
       }

@@ -1,24 +1,26 @@
-"""NIH funding vs US disease burden: match NIH's RCDC categories to GBD causes, fit a trend, place ME/CFS and long COVID.
+"""NIH funding vs disease burden (US or global): match NIH's RCDC categories to GBD causes, fit trends, place ME/CFS and
+long COVID. Same method and groups as the papers and trials charts (expanded/shortfalls.py).
 
-Run from the repo root: python3 -I nih_funding/analyse.py   (after fetch.py)
-Inputs: nih_funding/nih_rcdc_<date>.csv (fetch.py); US DALYs from the national GBD 2023 files in gbd/;
-ME/CFS and long COVID US burden from the ME/CFS model (global_burden/model_output_2026-11-28.json).
-Outputs: nih_funding/funding_vs_burden_us_fy2023-2025.csv (one row per matched disease, plus ME/CFS and long COVID),
-nih_funding/funding_vs_dalys_us.png (portrait), wide/ (landscape) and solid/ copies. Checks are printed.
+Run from the repo root: python3 -I nih_funding/analyse.py   (after fetch.py), then python3 -I tools/build_catalog.py
+Inputs: nih_funding/nih_rcdc_<date>.csv (fetch.py); GBD 2023 DALYs (US and global) from gbd/; ME/CFS and long COVID
+burden from the ME/CFS model: US from global_burden/model_output_2026-11-28.json, global as in the 120-disease chart
+(expanded/burden_interactive_2021-2025.json).
+Output: nih_funding/funding_vs_burden_fy2025.csv, one row per disease or group, read by funding_burden_interactive.html.
 
 Method (see README):
-- Funding: mean NIH funding a year over FY2023-FY2025 (Skin Cancer: FY2024-2025, its first years), all on NIH's current (FY2025) method: FY2023 and FY2024 use
-  NIH's recalculated amounts where it gives them (footnote 16).
+- Funding: NIH's FY2025 RCDC figure. Long COVID adds RECOVER's FY2025 obligations (RECOVER is left out of NIH's long
+  COVID category, footnote 11; see RECOVER below).
 - Matching: NIH's own matching of RCDC categories to GBD causes (2019 report, "Burden 2017 Matching_Final.xlsx"),
   minus broad groups (Cancer, Heart Disease, Lung, Digestive Diseases, Injury, Mental Illness, Nutrition, Substance
-  Abuse) and nested duplicates (Anorexia inside Eating Disorders, Headaches next to Migraine, Hodgkin's inside
-  Lymphoma, Preterm inside Neonatal, Drug Abuse (NIDA only) next to Opioids and Methamphetamine), and minus the
-  hepatitis categories (NIH matched them to acute hepatitis only) and malaria (no US burden). Some clean one-to-one
-  matches NIH did not have are added (marked "added").
-- Trend: least squares of log10(funding) on log10(US DALYs) over the matched diseases, without HIV/AIDS (NIH reports
-  its whole AIDS budget, overhead included, footnote 8), ME/CFS and long COVID.
-- Shortfall = trend at the burden / actual funding. 90% range: 4,000 draws, each a bootstrap resample of the diseases
-  and a burden drawn from a lognormal fitted to the 90% range.
+  Abuse), nested duplicates (Anorexia inside Eating Disorders, Headaches next to Migraine, Hodgkin's inside Lymphoma,
+  Preterm inside Neonatal, Drug Abuse (NIDA only) next to Opioids and Methamphetamine) and the hepatitis categories
+  (NIH matched them to acute hepatitis only). Clean one-to-one matches NIH did not have are added ("added").
+- Groups: "mainly low-income regions" is the list of the 120-disease charts; the rest are "common worldwide".
+- Trends: least squares of log10(funding) on log10(DALYs), per burden view, over the common worldwide diseases
+  ("common"), all comparators ("all") or the low-income ones ("own"). HIV/AIDS is left out of every trend (NIH reports
+  its whole AIDS budget, overhead included, footnote 8). Diseases with 0 DALYs in a view (malaria in the US) drop out.
+- Shortfall = trend at the burden / funding. 90% range: 4,000 draws, each a bootstrap resample of the diseases behind
+  the trend and every row's burden drawn from a lognormal fitted to its interval (GBD 95%, model 90%).
 """
 import csv, glob, json, math, os, sys
 import numpy as np
@@ -27,11 +29,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RCDC = sorted(glob.glob(os.path.join(HERE, "nih_rcdc_20??-??-??.csv")))[-1]
 MODEL = os.path.join(ROOT, "global_burden", "model_output_2026-11-28.json")
-OUT = os.path.join(HERE, "funding_vs_burden_us_fy2023-2025.csv")
+BVR = os.path.join(ROOT, "expanded", "burden_interactive_2021-2025.json")
+OUT = os.path.join(HERE, "funding_vs_burden_fy2025.csv")
 SEED = 1825514938   # from a random number generator
 DRAWS = 4000
-Z90 = 1.6449
-US = "United States of America"
+VIEWS = {"us": "United States of America", "global": "Global"}
+REFS = ("common", "all", "own")
 
 # label, RCDC categories (summed), GBD causes (summed; "-" subtracts), source
 MATCH = [
@@ -110,110 +113,98 @@ MATCH = [
     ("Maternal disorders", ["Maternal Morbidity and Mortality"], ["Maternal disorders"], "added"),
     ("Pulmonary fibrosis and sarcoidosis", ["Pulmonary Fibrosis", "Sarcoidosis"],
      ["Interstitial lung disease and pulmonary sarcoidosis"], "added"),
+    # NIH matched malaria too; it has no US burden (GBD: 0 DALYs), so it shows only with global burden
+    ("Malaria", ["Malaria"], ["Malaria"], "NIH"),
 ]
+
 MECFS_CAT = "Chronic Fatigue Syndrome (ME/CFS)"
 LC_CAT = "Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID"
-# RECOVER, NIH's main long COVID programme, is paid from American Rescue Plan money and left out of the PASC category
-# (footnote 11): $1.15 billion over four years from FY2021 and $515 million over four years from FY2025 (NIH statements).
-# Spread evenly, FY2023-2025 get 1150/4, 1150/4 and 515/4 million.
-RECOVER = (1150 / 4 + 1150 / 4 + 515 / 4) / 3
+# RECOVER, NIH's main long COVID programme, is paid from American Rescue Plan money and left out of NIH's long COVID
+# category (footnote 11). Its two main awards in NIH RePORTER (OT2HL161847, NYU clinical science core; OT2HL161841,
+# iDRAW data core) were obligated $558M in FY2021, $35M in FY2022, $98M in FY2023, $142M in FY2024 and $0.1M in FY2025
+# (searched 2026-11-30; see README). FY2025 adds this:
+RECOVER_FY2025 = 0.1
+# the four groups of the 120-disease chart: (label, short, RCDC categories, US model key, route, label in BVR)
+GROUPS = [
+    ("Non-COVID (classic) ME/CFS", "Classic ME/CFS", [MECFS_CAT], "A_daly", None, "m"),
+    ("All ME/CFS (classic + post-COVID)", "All ME/CFS", [MECFS_CAT], "tot_daly", "both", "m"),
+    ("Long COVID, incl. post-COVID ME", "Long COVID", [LC_CAT], "lc_daly", "both", "l"),
+    ("Long COVID + non-COVID ME/CFS", "Long COVID + classic ME/CFS", [LC_CAT, MECFS_CAT], "mix_daly", "both", "l"),
+]
+CANCER = {"Brain cancer", "Breast cancer", "Cervical cancer", "Colorectal cancer", "Liver cancer", "Lung cancer", "Lymphoma",
+          "Ovarian cancer", "Pancreatic cancer", "Prostate cancer", "Uterine cancer", "Esophageal cancer", "Stomach cancer",
+          "Skin cancer"}
+INFECTIOUS = {"HIV/AIDS", "Pneumonia", "Otitis media", "Sexually transmitted infections", "Tuberculosis", "COVID-19", "Malaria"}
+MATNEO = {"Neonatal disorders", "Sudden infant death", "Maternal disorders"}
+INJURY = {"Suicide and self-harm", "Interpersonal violence"}
+# "mainly low-income regions": the list of the 120-disease charts (expanded/README.md); of the matched diseases only
+# these four are on it
+LOW_INCOME = {"Tuberculosis", "Sickle cell disease", "Thalassemia", "Malaria"}
+
+
+def cat_of(label):
+    return ("Cancer" if label in CANCER else "Infectious" if label in INFECTIOUS else "Maternal/neonatal" if label in MATNEO
+            else "Injuries" if label in INJURY else "NCD")
 
 
 def funding():
-    """{category: mean $M a year FY2023-2025 on the current method}. Categories that start in FY2024 (Skin Cancer)
-    use the years they have; at least two are needed."""
-    out = {}
-    for r in csv.DictReader(open(RCDC)):
-        v = [float(x) for x in (r["fy2023_new_method"] or r["fy2023"], r["fy2024_new_method"] or r["fy2024"], r["fy2025"]) if x]
-        if len(v) >= 2:
-            out[r["category"]] = sum(v) / len(v)
-    return out
+    """{category: $M in FY2025}."""
+    return {r["category"]: float(r["fy2025"]) for r in csv.DictReader(open(RCDC)) if r["fy2025"]}
 
 
-def us_dalys():
-    """{cause: (val, lo, hi)}: US DALYs, 2023, all ages, both sexes, from the national GBD files."""
-    out = {}
+def dalys():
+    """{view: {cause: (val, lo, hi)}}: DALYs, 2023, all ages, both sexes, from every GBD file in gbd/ (rows must agree)."""
+    out = {v: {} for v in VIEWS}
+    loc = {l: v for v, l in VIEWS.items()}
     for p in sorted(glob.glob(os.path.join(ROOT, "gbd", "IHME-GBD_*.csv"))):
         for r in csv.DictReader(open(p)):
-            if (r["location_name"] == US and r["measure_name"].startswith("DALYs") and r["metric_name"] == "Number"
+            if (r["location_name"] in loc and r["measure_name"].startswith("DALYs") and r["metric_name"] == "Number"
                     and r["year"] == "2023" and r["age_name"] == "All ages" and r["sex_name"] == "Both"):
+                o = out[loc[r["location_name"]]]
                 v = (float(r["val"]), float(r["lower"]), float(r["upper"]))
-                if r["cause_name"] in out and abs(out[r["cause_name"]][0] - v[0]) > 1e-6 * v[0]:
-                    sys.exit(f"US rows differ between GBD files for {r['cause_name']}")
-                out[r["cause_name"]] = v
+                if r["cause_name"] in o and abs(o[r["cause_name"]][0] - v[0]) > 1e-6 * max(v[0], 1):
+                    sys.exit(f"GBD files disagree for {r['location_name']}, {r['cause_name']}")
+                o[r["cause_name"]] = v
     return out
 
 
 def burden(causes, D):
-    """Sum of causes ("-" subtracts). Ranges: summed bounds for sums; for a subtraction the bounds are scaled."""
+    """Sum of causes ("-" subtracts). Ranges: summed bounds, scaled to the net value when something is subtracted."""
     d = lo = hi = 0.0
     for c in causes:
         s, c = (-1, c[1:]) if c.startswith("-") else (1, c)
-        v = D[c]
-        d += s * v[0]
+        d += s * D[c][0]
         if s > 0:
-            lo += v[1]; hi += v[2]
-    if any(c.startswith("-") for c in causes):   # scale the summed range of the positive causes to the net value
+            lo += D[c][1]; hi += D[c][2]
+    if any(c.startswith("-") for c in causes):
         pos = sum(D[c][0] for c in causes if not c.startswith("-"))
         lo, hi = lo * d / pos, hi * d / pos
     return d, lo, hi
 
 
-CANCER = {"Brain cancer", "Breast cancer", "Cervical cancer", "Colorectal cancer", "Liver cancer", "Lung cancer", "Lymphoma",
-          "Ovarian cancer", "Pancreatic cancer", "Prostate cancer", "Uterine cancer", "Esophageal cancer", "Stomach cancer",
-          "Skin cancer"}
-INFECTIOUS = {"HIV/AIDS", "Pneumonia", "Otitis media", "Sexually transmitted infections", "Tuberculosis", "COVID-19"}
-MATNEO = {"Neonatal disorders", "Sudden infant death", "Maternal disorders"}
-INJURY = {"Suicide and self-harm", "Interpersonal violence"}
-# "mainly low-income regions": the same list as the 120-disease charts (expanded/README.md); of the matched diseases
-# only these three are on it
-LOW_INCOME = {"Tuberculosis", "Sickle cell disease", "Thalassemia"}
-
-
-def cat_of(label):
-    return ("Cancer" if label in CANCER else "Infectious" if label in INFECTIOUS else "Maternal/neonatal" if label in MATNEO
-            else "Injuries" if label in INJURY else "NCD")
-
-
-CANCER = {"Brain cancer", "Breast cancer", "Cervical cancer", "Colorectal cancer", "Liver cancer", "Lung cancer", "Lymphoma",
-          "Ovarian cancer", "Pancreatic cancer", "Prostate cancer", "Uterine cancer", "Esophageal cancer", "Stomach cancer",
-          "Skin cancer"}
-INFECTIOUS = {"HIV/AIDS", "Pneumonia", "Otitis media", "Sexually transmitted infections", "Tuberculosis", "COVID-19"}
-MATNEO = {"Neonatal disorders", "Sudden infant death", "Maternal disorders"}
-INJURY = {"Suicide and self-harm", "Interpersonal violence"}
-# "mainly low-income regions": the same list as the 120-disease charts (expanded/README.md); of the matched diseases
-# only these three are on it
-LOW_INCOME = {"Tuberculosis", "Sickle cell disease", "Thalassemia"}
-
-
-def cat_of(label):
-    return ("Cancer" if label in CANCER else "Infectious" if label in INFECTIOUS else "Maternal/neonatal" if label in MATNEO
-            else "Injuries" if label in INJURY else "NCD")
-
-
 def rows():
-    F, D = funding(), us_dalys()
+    F, DD = funding(), dalys()
     out = []
     for label, cats, causes, src in MATCH:
-        miss = [c for c in cats if c not in F] + [c.lstrip("-") for c in causes if c.lstrip("-") not in D]
+        miss = [c for c in cats if c not in F] + [c.lstrip("-") for v in VIEWS for c in causes if c.lstrip("-") not in DD[v]]
         if miss:
             sys.exit(f"{label}: missing {miss}")
-        d, lo, hi = burden(causes, D)
         kind = "h" if label == "HIV/AIDS" else "g" if label in LOW_INCOME else "c"
-        out.append({"label": label, "short": label, "kind": kind, "cat": cat_of(label), "est": 0, "z": 1.96,
-                    "funding": sum(F[c] for c in cats), "dalys": d, "lo": lo, "hi": hi, "rcdc": "; ".join(cats),
-                    "gbd": "; ".join(causes), "match": src})
-    m = json.load(open(MODEL))["criteria"]["CCC"]["nat"]["United States"]["2026"]
-    me, lc = m["tot_daly"]["both"], m["lc_daly"]["both"]   # [p5, median, p95, mean]; CCC, both post-COVID routes
-    grp = {"cat": "ME/CFS or long COVID", "z": 1.6449, "match": "model"}
-    out.append({"label": "ME/CFS", "short": "ME/CFS", "kind": "m", "est": 0, "funding": F[MECFS_CAT], "dalys": me[1],
-                "lo": me[0], "hi": me[2], "rcdc": MECFS_CAT, "gbd": "ME/CFS model, US, all ME/CFS (CCC)", **grp})
-    out.append({"label": "Long COVID (NIH category, without RECOVER)", "short": "Long COVID", "kind": "l", "est": 0,
-                "funding": F[LC_CAT], "dalys": lc[1], "lo": lc[0], "hi": lc[2], "rcdc": LC_CAT,
-                "gbd": "ME/CFS model, US, long COVID incl. post-COVID ME", **grp})
-    out.append({"label": "Long COVID with RECOVER (rough)", "short": "Long COVID + RECOVER", "kind": "l", "est": 1,
-                "funding": F[LC_CAT] + RECOVER, "dalys": lc[1], "lo": lc[0], "hi": lc[2],
-                "rcdc": LC_CAT + " + RECOVER spread evenly", "gbd": "ME/CFS model, US, long COVID incl. post-COVID ME", **grp})
+        r = {"label": label, "short": label, "kind": kind, "cat": cat_of(label), "funding": sum(F[c] for c in cats),
+             "rcdc": "; ".join(cats), "gbd": "; ".join(causes), "match": src}
+        for v in VIEWS:
+            r[v] = burden(causes, DD[v]) + (1.96,)
+        out.append(r)
+    us = json.load(open(MODEL))["criteria"]["CCC"]["nat"]["United States"]["2026"]
+    glob_ = {r["label"]: r for r in json.load(open(BVR))["rows"]}
+    for label, short, cats, key, route, kind in GROUPS:
+        q = us[key][route] if route else us[key]   # [p5, median, p95, mean]
+        g = glob_[label]
+        out.append({"label": label, "short": short, "kind": kind, "cat": "ME/CFS or long COVID",
+                    "funding": sum(F[c] for c in cats) + (RECOVER_FY2025 if LC_CAT in cats else 0),
+                    "rcdc": "; ".join(cats) + (" + RECOVER FY2025" if LC_CAT in cats else ""),
+                    "gbd": "ME/CFS model (CCC)", "match": "model",
+                    "us": (q[1], q[0], q[2], 1.6449), "global": (g["d"], g["lo"], g["hi"], 1.6449)})
     return out
 
 
@@ -224,72 +215,79 @@ def fit(x, y):
     return my[..., 0] - b * mx[..., 0], b
 
 
-def analyse(R):
-    """As expanded/shortfalls.py, without counting noise (funding is not a count). For each trend (common worldwide,
-    all comparators, low-income alone): trend, shortfall and 90% range for every row. Default reference: common
-    worldwide for common diseases, ME/CFS and long COVID; all comparators for the low-income ones."""
-    rng = np.random.default_rng(SEED)
-    N = len(R)
+def analyse(R, view, rng):
+    """As expanded/shortfalls.py, without counting noise (funding is not a count). Per row and trend: shortfall and
+    90% range in r[view + "_" + ref]; r[view + "_rank"] against the default trend (common worldwide; all comparators for
+    the low-income diseases): comparators and All ME/CFS among those, the other rows among the comparators + itself."""
+    ok = np.array([r[view][0] > 0 for r in R])
     kind = np.array([r["kind"] for r in R])
-    d = np.array([r["dalys"] for r in R]); f = np.array([r["funding"] for r in R])
-    sig = np.log(np.array([r["hi"] for r in R]) / np.array([r["lo"] for r in R])) / (2 * np.array([r["z"] for r in R]))
+    d = np.array([max(r[view][0], 1e-9) for r in R]); f = np.array([r["funding"] for r in R])
+    sig = np.array([math.log(r[view][2] / r[view][1]) / (2 * r[view][3]) if r[view][1] > 0 else 0 for r in R])
     x, y = np.log10(d), np.log10(f)
-    xs = np.log10(d[None, :] * np.exp(rng.normal(0, 1, (DRAWS, N)) * sig[None, :]))
-    ys = np.broadcast_to(y, (DRAWS, N))
+    xs = np.log10(d[None, :] * np.exp(rng.normal(0, 1, (DRAWS, len(R))) * sig[None, :]))
+    ys = np.broadcast_to(y, xs.shape)
     fits = {}
-    for name, m in {"common": kind == "c", "all": (kind == "c") | (kind == "g"), "own": kind == "g"}.items():
-        idx = np.where(m)[0]
+    for ref, m in {"common": kind == "c", "all": (kind == "c") | (kind == "g"), "own": kind == "g"}.items():
+        idx = np.where(m & ok)[0]
         a, b = fit(x[idx], y[idx])
         r2 = 1 - ((y[idx] - a - b * x[idx]) ** 2).sum() / ((y[idx] - y[idx].mean()) ** 2).sum()
+        fits[ref] = {"a": float(a), "b": float(b), "r2": float(r2), "n": len(idx)}
         B = idx[rng.integers(0, len(idx), (DRAWS, len(idx)))]
         aa, bb = fit(np.take_along_axis(xs, B, 1), np.take_along_axis(ys, B, 1))
         with np.errstate(invalid="ignore", over="ignore"):
             s = 10 ** (aa[:, None] + bb[:, None] * xs) / f
-        s = np.where(np.isfinite(s), s, np.nan)   # a resample of the 3 low-income diseases can repeat one: no slope
-        t = 10 ** (a + b * x)
-        fits[name] = {"a": float(a), "b": float(b), "r2": float(r2), "n": len(idx)}
+        s = np.where(np.isfinite(s), s, np.nan)   # a resample of the few low-income diseases can repeat one: no slope
         for i, r in enumerate(R):
-            r[name] = (float(t[i]), float(t[i] / f[i]), float(np.nanpercentile(s[:, i], 5)), float(np.nanpercentile(s[:, i], 95)))
+            r[f"{view}_{ref}"] = ((float(10 ** (a + b * x[i]) / f[i]), float(np.nanpercentile(s[:, i], 5)),
+                                   float(np.nanpercentile(s[:, i], 95))) if ok[i] else None)
+    sf = {id(r): r[f"{view}_{'all' if r['kind'] == 'g' else 'common'}"] for r in R}
+    comp = [r for r in R if r["kind"] in "cg" and sf[id(r)]]
+    pool = comp + [r for r in R if r["short"] == "All ME/CFS"]
     for r in R:
-        r["ref"] = "all" if r["kind"] == "g" else "common"
-        r["trend"], r["shortfall"], r["p5"], r["p95"] = r[r["ref"]]
-    # rank, each against its default trend: comparators and ME/CFS among those; the others among the comparators + itself
-    comp = [r for r in R if r["kind"] in "cg"]
-    pool = comp + [r for r in R if r["kind"] == "m"]
-    for r in R:
+        if not sf[id(r)] or r["kind"] == "h":
+            r[f"{view}_rank"] = None
+            continue
         p = pool if r in pool else comp + [r]
-        r["rank"] = 1 + sum(q["shortfall"] > r["shortfall"] for q in p if q is not r)
+        r[f"{view}_rank"] = 1 + sum(sf[id(q)][0] > sf[id(r)][0] for q in p if q is not r)
     return fits
 
 
 def write(R):
-    g = lambda v, n=4: float(f"{v:.{n}g}")
-    cols = ["disease", "short", "kind", "group", "ringed", "nih_funding_musd_per_year", "us_dalys", "us_dalys_lo", "us_dalys_hi",
-            "trend_funding_musd", "shortfall", "shortfall_p5", "shortfall_p95", "rank"]
-    for k in ("common", "all", "own"):
-        cols += [f"trend_{k}", f"shortfall_{k}", f"p5_{k}", f"p95_{k}"]
+    g = lambda v: "" if v is None else float(f"{v:.4g}")
+    cols = ["disease", "short", "kind", "group", "nih_funding_musd_fy2025"]
+    for v in VIEWS:
+        cols += [f"{v}_dalys", f"{v}_dalys_lo", f"{v}_dalys_hi", f"{v}_rank"]
+        for ref in REFS:
+            cols += [f"{v}_shortfall_{ref}", f"{v}_p5_{ref}", f"{v}_p95_{ref}"]
     cols += ["rcdc_categories", "gbd_causes", "match"]
     with open(OUT, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(cols)
-        for r in sorted(R, key=lambda r: -r["shortfall"]):
-            row = [r["label"], r["short"], r["kind"], r["cat"], r["est"], g(r["funding"]), g(r["dalys"]), g(r["lo"]), g(r["hi"]),
-                   g(r["trend"]), g(r["shortfall"]), g(r["p5"]), g(r["p95"]), r["rank"]]
-            for k in ("common", "all", "own"):
-                row += [g(v) for v in r[k]]
+        key = lambda r: -(r["us_common"] or (0,))[0]
+        for r in sorted(R, key=key):
+            row = [r["label"], r["short"], r["kind"], r["cat"], g(r["funding"])]
+            for v in VIEWS:
+                row += [g(r[v][0]), g(r[v][1]), g(r[v][2]), "" if r[f"{v}_rank"] is None else r[f"{v}_rank"]]
+                for ref in REFS:
+                    row += [g(x) for x in (r[f"{v}_{ref}"] or (None, None, None))]
             w.writerow(row + [r["rcdc"], r["gbd"], r["match"]])
 
 
 if __name__ == "__main__":
     R = rows()
-    fits = analyse(R)
+    rng = np.random.default_rng(SEED)
+    print(f"RCDC file: {os.path.relpath(RCDC, ROOT)}; FY2025")
+    for view in VIEWS:
+        fits = analyse(R, view, rng)
+        print(f"== {view} burden")
+        for k, v in fits.items():
+            print(f"  trend {k} ({v['n']}): log10($M) = {v['a']:.3f} + {v['b']:.3f} x log10(DALYs); R2 = {v['r2']:.3f}")
+        for r in R:
+            if r["kind"] in "hmlg" and r[f"{view}_common"]:
+                c, al = r[f"{view}_common"], r[f"{view}_all"]
+                print(f"  {r['short']}: ${r['funding']:.1f}M, {r[view][0]:.3g} DALYs; vs common {c[0]:.2f}x ({c[1]:.1f}-{c[2]:.1f}); "
+                      f"vs all {al[0]:.2f}x ({al[1]:.1f}-{al[2]:.1f}); rank {r[f'{view}_rank']}")
+        cs = sorted([r for r in R if r["kind"] == "c" and r[f"{view}_common"]], key=lambda r: -r[f"{view}_common"][0])
+        print("  below:", [(r["label"], round(r[f"{view}_common"][0], 1)) for r in cs[:8]])
+        print("  above:", [(r["label"], round(r[f"{view}_common"][0], 2)) for r in cs[-6:]])
     write(R)
-    print(f"RCDC file: {os.path.relpath(RCDC, ROOT)}")
-    for k, v in fits.items():
-        print(f"trend {k} ({v['n']} diseases): log10($M) = {v['a']:.3f} + {v['b']:.3f} x log10(DALYs); R2 = {v['r2']:.3f}")
-    for r in R:
-        if r["kind"] in "hml":
-            print(f"  {r['label']}: ${r['funding']:.1f}M, {r['dalys']:.3g} DALYs, trend ${r['trend']:.0f}M, "
-                  f"{r['shortfall']:.2f}x below (90% {r['p5']:.1f}-{r['p95']:.1f}), rank {r['rank']}; vs all: {r['all'][1]:.1f}x ({r['all'][2]:.1f}-{r['all'][3]:.1f})")
-    c = sorted([r for r in R if r["kind"] in "cg"], key=lambda r: -r["shortfall"])
-    print("Furthest below / above:", [(r["label"], round(r["shortfall"], 1)) for r in c[:8]], [(r["label"], round(r["shortfall"], 2)) for r in c[-7:]])
