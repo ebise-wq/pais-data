@@ -89,7 +89,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .toc-static { position: relative; top: auto; margin-top: 0.6rem; }
 /* Topic pages: one reading column, one chart at a time (also on desktop), at the user's request. */
 .topic .wrap { max-width: 52rem; }
-.topic .charts, .topic .bvr-grid, .topic .fnd-grid2, .topic .pme-panels { grid-template-columns: minmax(0, 1fr) !important; }
+.topic .charts, .topic .bvr-grid, .topic .nfb-grid, .topic .fnd-grid2, .topic .pme-panels { grid-template-columns: minmax(0, 1fr) !important; }
 /* Portrait charts without a landscape copy: no taller than the screen on desktop. */
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
@@ -110,8 +110,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .dl-capturing .fnd-lab { font-size: 1.05rem !important; }
 .dl-capturing .fnd-v { font-size: 1rem !important; }
 .dl-capturing h3 { font-size: 1.65rem !important; line-height: 1.2 !important; }
-.dl-capturing .bvr-sub, .dl-capturing .py-sub, .dl-capturing .fnd-sub, .dl-capturing .pme-lede { font-size: 1.05rem !important; }
-.dl-capturing .bvr-legend, .dl-capturing .fnd-legend, .dl-capturing .plabel { font-size: 1rem !important; }
+.dl-capturing .bvr-sub, .dl-capturing .nfb-sub, .dl-capturing .py-sub, .dl-capturing .fnd-sub, .dl-capturing .pme-lede { font-size: 1.05rem !important; }
+.dl-capturing .bvr-legend, .dl-capturing .nfb-legend, .dl-capturing .fnd-legend, .dl-capturing .plabel { font-size: 1rem !important; }
 .topic .pme-poster.dl-sq .pme-panels { grid-template-columns: 1fr 1fr !important; gap: 18px; }
 .dl-capturing { padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important;
   backdrop-filter: none !important; }
@@ -144,7 +144,7 @@ section.ov:first-child .ov-head { border-top: 0; padding-top: 0; }
 .ov-head .open { flex: none; font-size: 0.95rem; white-space: nowrap; }
 .tsub { font: 500 0.95rem/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
 /* Overview shows charts only: hide the explanation lines inside the interactive fragments. */
-.overview .bvr-sub, .overview .hint, .overview .fnd-sub, .overview .fnd-note, .overview .py-sub, .overview .pme-lede { display: none !important; }
+.overview .bvr-sub, .overview .nfb-sub, .overview .hint, .overview .fnd-sub, .overview .fnd-note, .overview .py-sub, .overview .pme-lede { display: none !important; }
 footer .stats { font-variant-numeric: tabular-nums; }
 /* Long charts (taller than the screen): the chart's own title stays at the top while scrolling through it (user's
    request, v58; v61 keeps it exactly as it looks, just sticky). Interactive charts: their heading gets class stk.

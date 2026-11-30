@@ -1,76 +1,76 @@
-disease,kind,nih_funding_musd_per_year,us_dalys,us_dalys_lo,us_dalys_hi,trend_funding_musd,shortfall,shortfall_p5,shortfall_p95,rank_of_comparators,rcdc_categories,gbd_causes,match
-Neck pain,c,4.33,920000.0,618000.0,1370000.0,208.0,48.0,,,1,Neck Pain,Neck pain,added
-ME/CFS,me,12.7,757000.0,438000.0,1330000.0,192.0,15.2,11.1,20.5,2,Chronic Fatigue Syndrome (ME/CFS),"ME/CFS model, US, all ME/CFS (CCC)",model
-Peptic ulcer,c,7.0,109000.0,97400.0,123000.0,89.7,12.8,,,2,Digestive Diseases - (Peptic Ulcer),Peptic ulcer disease,NIH
-Gallbladder disease,c,16.7,394000.0,296000.0,504000.0,149.0,8.93,,,3,Digestive Diseases - (Gallbladder),Gallbladder and biliary diseases,NIH
-Sudden infant death,c,12.3,125000.0,108000.0,143000.0,94.7,7.68,,,4,Sudden Infant Death Syndrome,Sudden infant death syndrome,NIH
-Psoriasis,c,15.3,166000.0,123000.0,217000.0,106.0,6.9,,,5,Psoriasis,Psoriasis,NIH
-PCOS,c,9.67,48200.0,21300.0,107000.0,65.0,6.72,,,6,Polycystic Ovary Syndrome (PCOS),Polycystic ovarian syndrome,added
-Migraine,c,44.0,2010000.0,1340000.0,2790000.0,283.0,6.43,,,7,Migraine,Migraine,NIH
-Low back pain,c,72.7,4910000.0,3510000.0,6430000.0,402.0,5.54,,,8,Back Pain,Low back pain,added
-Otitis media,c,13.0,51600.0,31100.0,84900.0,66.8,5.14,,,9,Otitis Media,Otitis media,NIH
-Uterine cancer,c,45.0,326000.0,275000.0,385000.0,138.0,3.07,,,10,Uterine Cancer,Uterine cancer,NIH
-Stomach cancer,c,52.7,362000.0,328000.0,400000.0,144.0,2.73,,,11,Stomach Cancer,Stomach cancer,added
-Esophageal cancer,c,60.3,472000.0,430000.0,515000.0,160.0,2.65,,,12,Esophageal Cancer,Esophageal cancer,added
-COPD,c,155.0,4400000.0,4050000.0,4730000.0,385.0,2.48,,,13,Chronic Obstructive Pulmonary Disease,Chronic obstructive pulmonary disease,NIH
-Endometriosis,c,31.3,56000.0,33000.0,86000.0,69.0,2.2,,,14,Endometriosis,Endometriosis,NIH
-Eating disorders,c,54.3,193000.0,115000.0,286000.0,112.0,2.07,,,15,Eating Disorders,Eating disorders,NIH
-Osteoarthritis,c,138.0,1680000.0,819000.0,3600000.0,264.0,1.91,,,16,Osteoarthritis,Osteoarthritis,added
-Atopic dermatitis,c,59.7,195000.0,98100.0,344000.0,113.0,1.89,,,17,Eczema / Atopic Dermatitis,Atopic dermatitis,added
-Bipolar disorder,c,85.7,460000.0,311000.0,641000.0,158.0,1.85,,,18,Bipolar Disorder,Bipolar disorder,added
-Long COVID,lc,112.0,796000.0,511000.0,1250000.0,196.0,1.75,1.31,2.35,19,Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID (without RECOVER),"ME/CFS model, US, long COVID incl. post-COVID ME",model
-Amphetamine use disorders,c,92.3,437000.0,314000.0,563000.0,155.0,1.68,,,19,Methamphetamine,Amphetamine use disorders,NIH
-Rheumatoid arthritis,c,72.7,224000.0,167000.0,279000.0,119.0,1.64,,,20,Rheumatoid Arthritis,Rheumatoid arthritis,NIH
-Hearing loss,c,196.0,2390000.0,1710000.0,3170000.0,303.0,1.55,,,21,Hearing Loss,Age-related and other hearing loss,added
-ADHD,c,73.3,186000.0,109000.0,274000.0,111.0,1.51,,,22,Attention Deficit Hyperactivity Disorder (ADHD),Attention-deficit/hyperactivity disorder,NIH
-Suicide and self-harm,c,198.0,2220000.0,2000000.0,2440000.0,294.0,1.49,,,23,Suicide,Self-harm,NIH
-Pneumonia,c,159.0,1160000.0,1030000.0,1330000.0,228.0,1.43,,,24,Pneumonia,Lower respiratory infections,NIH
-Uterine fibroids,c,17.3,3740.0,2390.0,5510.0,23.7,1.37,,,25,Fibroid Tumors (Uterine),Uterine fibroids,NIH
-Cocaine use disorders,c,147.0,718000.0,547000.0,907000.0,189.0,1.28,,,26,Cocaine,Cocaine use disorders,added
-Coronary heart disease,c,404.0,9090000.0,8290000.0,9640000.0,513.0,1.27,,,27,Heart Disease - Coronary Heart Disease,Ischemic heart disease,NIH
-Anxiety disorders,c,264.0,2900000.0,1930000.0,4220000.0,327.0,1.24,,,28,Anxiety Disorders,Anxiety disorders,NIH
-Interpersonal violence,c,212.0,1530000.0,1380000.0,1680000.0,254.0,1.2,,,29,Violence Research,Interpersonal violence,NIH
-Multiple sclerosis,c,110.0,233000.0,199000.0,270000.0,121.0,1.1,,,30,Multiple Sclerosis,Multiple sclerosis,NIH
-Pulmonary fibrosis and sarcoidosis,c,153.0,524000.0,464000.0,583000.0,167.0,1.09,,,31,Pulmonary Fibrosis; Sarcoidosis,Interstitial lung disease and pulmonary sarcoidosis,added
-Liver cancer,c,189.0,597000.0,561000.0,629000.0,175.0,0.928,,,32,Liver Cancer,Liver cancer,NIH
-Thalassemia,c,16.0,987.0,705.0,1320.0,14.0,0.877,,,33,Cooley's Anemia,Thalassemias,added
-Schizophrenia,c,252.0,965000.0,698000.0,1180000.0,212.0,0.842,,,34,Schizophrenia,Schizophrenia,NIH
-Ovarian cancer,c,175.0,381000.0,344000.0,421000.0,147.0,0.838,,,35,Ovarian Cancer,Ovarian cancer,NIH
-Congenital heart disease,c,150.0,255000.0,214000.0,347000.0,125.0,0.835,,,36,Congenital Heart Disease,Congenital heart anomalies,added
-Stroke,c,452.0,4120000.0,3650000.0,4490000.0,375.0,0.83,,,37,Stroke,Stroke,NIH
-Pancreatic cancer,c,287.0,1220000.0,1120000.0,1300000.0,232.0,0.81,,,38,Pancreatic Cancer,Pancreatic cancer,NIH
-Cervical cancer,c,149.0,219000.0,189000.0,247000.0,118.0,0.79,,,39,Cervical Cancer,Cervical cancer,NIH
-Colorectal cancer,c,353.0,1710000.0,1570000.0,1830000.0,265.0,0.752,,,40,Colorectal Cancer,Colon and rectum cancer,NIH
-Parkinson's disease,c,253.0,721000.0,643000.0,780000.0,189.0,0.747,,,41,Parkinson's Disease,Parkinson's disease,NIH
-Lung cancer,c,478.0,3290000.0,3050000.0,3520000.0,343.0,0.718,,,42,Lung Cancer,"Tracheal, bronchus, and lung cancer",NIH
-Inflammatory bowel disease,c,185.0,253000.0,209000.0,304000.0,125.0,0.676,,,43,Inflammatory Bowel Disease,Inflammatory bowel disease,NIH
-Epilepsy,c,230.0,441000.0,309000.0,653000.0,156.0,0.676,,,44,Epilepsy,Idiopathic epilepsy,NIH
-Prostate cancer,c,310.0,918000.0,800000.0,1030000.0,208.0,0.67,,,45,Prostate Cancer,Prostate cancer,NIH
-Hypertensive heart disease,c,408.0,1640000.0,1490000.0,1760000.0,261.0,0.64,,,46,Hypertension,Hypertensive heart disease,NIH
-Cirrhosis and chronic liver disease,c,454.0,2100000.0,1960000.0,2240000.0,288.0,0.634,,,47,Chronic Liver Disease and Cirrhosis,Cirrhosis and other chronic liver diseases,NIH
-Opioid use disorders,c,729.0,6270000.0,5190000.0,7430000.0,443.0,0.608,,,48,Opioid Misuse and Addiction,Opioid use disorders,"NIH, newer category"
-Lymphoma,c,297.0,608000.0,527000.0,693000.0,177.0,0.594,,,49,Lymphoma,Non-Hodgkin lymphoma; Hodgkin lymphoma,NIH
-Skin cancer,c,270.0,428000.0,374000.0,488000.0,154.0,0.569,,,50,Skin Cancer,Malignant skin melanoma; Non-melanoma skin cancer,added
-Down syndrome,c,124.0,58800.0,39800.0,82200.0,70.3,0.567,,,51,Down Syndrome,Down syndrome,NIH
-Long COVID with RECOVER,lcr,347.0,796000.0,511000.0,1250000.0,196.0,0.566,0.422,0.76,52,Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID + RECOVER spread evenly (rough),as long COVID,model
-Autism,c,317.0,600000.0,304000.0,1050000.0,176.0,0.555,,,52,Autism,Autism spectrum disorders,NIH
-Pulmonary hypertension,c,109.0,34700.0,27300.0,42900.0,57.1,0.525,,,53,Pulmonary Hypertension,Pulmonary Arterial Hypertension,added
-ALS,c,235.0,215000.0,198000.0,232000.0,117.0,0.499,,,54,Amyotrophic Lateral Sclerosis (ALS),Motor neuron disease,added
-Chronic kidney disease,c,722.0,3350000.0,2990000.0,3680000.0,346.0,0.48,,,55,Kidney Disease,Chronic kidney disease,NIH
-Depression,c,690.0,2890000.0,2010000.0,4000000.0,326.0,0.473,,,56,Depression,Depressive disorders,NIH
-Alcohol use disorders,c,622.0,1800000.0,1520000.0,2160000.0,271.0,0.436,,,57,"Alcoholism, Alcohol Use and Health",Alcohol use disorders,NIH
-Brain cancer,c,430.0,594000.0,553000.0,635000.0,175.0,0.407,,,58,Brain Cancer,Brain and central nervous system cancer,NIH
-Sickle cell disease,c,164.0,47400.0,36700.0,63600.0,64.6,0.394,,,59,Sickle Cell Disease,Sickle cell disorders; Sickle cell trait,NIH
-Macular degeneration,c,105.0,14200.0,9800.0,20400.0,40.2,0.383,,,60,Macular Degeneration,Age-related macular degeneration,NIH
-Diabetes,c,1150.0,4720000.0,3810000.0,5800000.0,396.0,0.346,,,61,Diabetes,Diabetes mellitus,NIH
-Breast cancer,c,758.0,1380000.0,1230000.0,1540000.0,244.0,0.322,,,62,Breast Cancer,Breast cancer,NIH
-Oral disorders,c,744.0,1290000.0,824000.0,1830000.0,237.0,0.319,,,63,"Dental, Oral, and Craniofacial Disease",Oral disorders,NIH
-Urologic diseases,c,626.0,550000.0,488000.0,620000.0,170.0,0.271,,,64,Urologic Diseases,Urinary diseases and male infertility; -Male infertility,NIH
-Neonatal disorders,c,954.0,1510000.0,1370000.0,1700000.0,253.0,0.265,,,65,Perinatal Period - Conditions Originating in Perinatal Period,Neonatal disorders,NIH
-COVID-19,c,1280.0,1600000.0,1240000.0,2170000.0,259.0,0.202,,,66,Coronaviruses,COVID-19,added
-Maternal disorders,c,412.0,88300.0,75700.0,102000.0,82.5,0.2,,,67,Maternal Morbidity and Mortality,Maternal disorders,added
-Infertility,c,226.0,19100.0,4800.0,49600.0,45.2,0.2,,,68,Infertility,Male infertility; Female infertility,NIH
-Sexually transmitted infections,c,429.0,43000.0,24600.0,74500.0,62.1,0.145,,,69,Sexually Transmitted Infections,Sexually transmitted infections excluding HIV,NIH
-Alzheimer's and other dementias,c,3830.0,3360000.0,1460000.0,7020000.0,346.0,0.0904,,,70,Alzheimer's Disease including Alzheimer's Disease Related Dementias (AD/ADRD),Alzheimer's disease and other dementias,"NIH, AD/ADRD"
-Tuberculosis,c,587.0,26500.0,23300.0,29500.0,51.4,0.0875,,,71,Tuberculosis,Tuberculosis,NIH
-HIV/AIDS,hiv,3290.0,356000.0,293000.0,429000.0,143.0,0.0434,,,72,HIV/AIDS,HIV/AIDS,NIH
+disease,short,kind,group,ringed,nih_funding_musd_per_year,us_dalys,us_dalys_lo,us_dalys_hi,trend_funding_musd,shortfall,shortfall_p5,shortfall_p95,rank,trend_common,shortfall_common,p5_common,p95_common,trend_all,shortfall_all,p5_all,p95_all,trend_own,shortfall_own,p5_own,p95_own,rcdc_categories,gbd_causes,match
+Neck pain,Neck pain,c,NCD,0,4.333,919600.0,617700.0,1366000.0,204.2,47.12,35.7,61.57,1,204.2,47.12,35.7,61.57,207.9,47.97,36.8,62.25,3545.0,818.0,0.005528,8483.0,Neck Pain,Neck pain,added
+ME/CFS,ME/CFS,m,ME/CFS or long COVID,0,12.67,756800.0,438400.0,1334000.0,186.8,14.75,10.41,20.87,2,186.8,14.75,10.41,20.87,192.5,15.2,11.16,21.0,3051.0,240.9,0.003677,2541.0,Chronic Fatigue Syndrome (ME/CFS),"ME/CFS model, US, all ME/CFS (CCC)",model
+Peptic ulcer,Peptic ulcer,c,NCD,0,7.0,109100.0,97370.0,123300.0,77.39,11.06,7.519,15.83,3,77.39,11.06,7.519,15.83,89.71,12.82,9.096,17.49,687.4,98.21,1.546,438.8,Digestive Diseases - (Peptic Ulcer),Peptic ulcer disease,NIH
+Gallbladder disease,Gallbladder disease,c,NCD,0,16.67,394300.0,296100.0,504300.0,138.9,8.332,6.371,10.76,4,138.9,8.332,6.371,10.76,148.9,8.932,6.899,11.36,1847.0,110.8,0.01555,818.5,Digestive Diseases - (Gallbladder),Gallbladder and biliary diseases,NIH
+Sudden infant death,Sudden infant death,c,Maternal/neonatal,0,12.33,125300.0,108200.0,143200.0,82.42,6.683,4.592,9.42,5,82.42,6.683,4.592,9.42,94.74,7.682,5.539,10.38,764.7,62.0,0.5722,293.3,Sudden Infant Death Syndrome,Sudden infant death syndrome,NIH
+Migraine,Migraine,c,NCD,0,44.0,2009000.0,1342000.0,2794000.0,291.4,6.622,4.88,8.978,6,291.4,6.622,4.88,8.978,282.8,6.428,4.759,8.597,6467.0,147.0,6.784e-05,2052.0,Migraine,Migraine,NIH
+Psoriasis,Psoriasis,c,NCD,0,15.33,166000.0,122500.0,216900.0,93.68,6.11,4.269,8.455,7,93.68,6.11,4.269,8.455,105.9,6.904,5.031,9.185,949.6,61.93,0.2019,334.5,Psoriasis,Psoriasis,NIH
+Low back pain,Low back pain,c,NCD,0,72.67,4909000.0,3512000.0,6435000.0,437.6,6.022,4.042,8.977,8,437.6,6.022,4.042,8.977,402.3,5.536,3.854,7.889,12860.0,177.0,2.901e-06,3297.0,Back Pain,Low back pain,added
+PCOS,PCOS,c,NCD,0,9.667,48160.0,21320.0,107000.0,53.34,5.517,3.104,9.324,9,53.34,5.517,3.104,9.324,64.99,6.723,3.973,10.65,366.4,37.9,5.865,170.4,Polycystic Ovary Syndrome (PCOS),Polycystic ovarian syndrome,added
+Otitis media,Otitis media,c,Infectious,0,13.0,51590.0,31060.0,84910.0,55.03,4.233,2.544,6.859,10,55.03,4.233,2.544,6.859,66.78,5.137,3.271,7.86,386.3,29.72,4.858,121.4,Otitis Media,Otitis media,NIH
+Uterine cancer,Uterine cancer,c,Cancer,0,45.0,325900.0,275100.0,384900.0,127.3,2.83,2.16,3.643,11,127.3,2.83,2.16,3.643,138.1,3.069,2.384,3.895,1596.0,35.46,0.01122,238.6,Uterine Cancer,Uterine cancer,NIH
+COPD,COPD,c,NCD,0,155.3,4396000.0,4055000.0,4734000.0,416.1,2.679,1.85,3.853,12,416.1,2.679,1.85,3.853,385.1,2.479,1.76,3.47,11810.0,76.06,1.923e-06,1305.0,Chronic Obstructive Pulmonary Disease,Chronic obstructive pulmonary disease,NIH
+Stomach cancer,Stomach cancer,c,Cancer,0,52.67,362400.0,327800.0,400200.0,133.6,2.537,1.971,3.233,13,133.6,2.537,1.971,3.233,144.0,2.734,2.137,3.425,1731.0,32.87,0.007037,228.3,Stomach Cancer,Stomach cancer,added
+Esophageal cancer,Esophageal cancer,c,Cancer,0,60.33,471600.0,430100.0,514900.0,150.7,2.497,1.971,3.15,14,150.7,2.497,1.971,3.15,159.8,2.648,2.087,3.302,2121.0,35.15,0.002875,266.5,Esophageal Cancer,Esophageal cancer,added
+Osteoarthritis,Osteoarthritis,c,NCD,0,138.0,1680000.0,819300.0,3604000.0,268.6,1.946,1.345,2.881,15,268.6,1.946,1.345,2.881,263.6,1.91,1.352,2.727,5636.0,40.84,2.789e-05,596.9,Osteoarthritis,Osteoarthritis,added
+Eating disorders,Eating disorders,c,NCD,0,54.33,193500.0,114600.0,285900.0,100.4,1.848,1.277,2.574,16,100.4,1.848,1.277,2.574,112.4,2.069,1.488,2.811,1068.0,19.66,0.03732,120.2,Eating Disorders,Eating disorders,NIH
+Endometriosis,Endometriosis,c,NCD,0,31.33,56040.0,33000.0,86030.0,57.14,1.824,1.091,2.895,17,57.14,1.824,1.091,2.895,68.99,2.202,1.402,3.289,411.7,13.14,1.724,54.84,Endometriosis,Endometriosis,NIH
+Bipolar disorder,Bipolar disorder,c,NCD,0,85.67,459900.0,311200.0,640700.0,149.0,1.739,1.316,2.264,18,149.0,1.739,1.316,2.264,158.2,1.847,1.416,2.376,2080.0,24.28,0.001905,198.3,Bipolar Disorder,Bipolar disorder,added
+"Long COVID (NIH category, without RECOVER)",Long COVID,l,ME/CFS or long COVID,0,112.0,795500.0,510900.0,1252000.0,191.1,1.707,1.253,2.324,18,191.1,1.707,1.253,2.324,196.3,1.753,1.309,2.327,3171.0,28.31,0.000285,293.4,Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID,"ME/CFS model, US, long COVID incl. post-COVID ME",model
+Atopic dermatitis,Atopic dermatitis,c,NCD,0,59.67,195100.0,98120.0,343600.0,100.8,1.69,1.138,2.442,19,100.8,1.69,1.138,2.442,112.8,1.891,1.324,2.611,1075.0,18.02,0.02961,124.0,Eczema / Atopic Dermatitis,Atopic dermatitis,added
+Hearing loss,Hearing loss,c,NCD,0,196.0,2394000.0,1711000.0,3174000.0,315.6,1.61,1.183,2.232,20,315.6,1.61,1.183,2.232,303.1,1.546,1.139,2.097,7401.0,37.76,7.04e-06,538.8,Hearing Loss,Age-related and other hearing loss,added
+Amphetamine use disorders,Amphetamine use disorders,c,NCD,0,92.33,436700.0,314000.0,563200.0,145.5,1.576,1.21,2.031,21,145.5,1.576,1.21,2.031,155.0,1.678,1.306,2.137,1998.0,21.64,0.002257,165.3,Methamphetamine,Amphetamine use disorders,NIH
+Suicide and self-harm,Suicide and self-harm,c,Injuries,0,198.0,2224000.0,1998000.0,2440000.0,305.2,1.541,1.145,2.051,22,305.2,1.541,1.145,2.051,294.4,1.487,1.117,1.948,6993.0,35.32,1.093e-05,471.0,Suicide,Self-harm,NIH
+Rheumatoid arthritis,Rheumatoid arthritis,c,NCD,0,72.67,223600.0,167300.0,279200.0,107.3,1.476,1.074,1.98,23,107.3,1.476,1.074,1.98,119.0,1.638,1.235,2.129,1194.0,16.43,0.01909,99.25,Rheumatoid Arthritis,Rheumatoid arthritis,NIH
+Coronary heart disease,Coronary heart disease,c,NCD,0,404.3,9087000.0,8290000.0,9636000.0,579.1,1.432,0.9012,2.288,24,579.1,1.432,0.9012,2.288,512.8,1.268,0.838,1.912,20660.0,51.09,9.967e-08,1143.0,Heart Disease - Coronary Heart Disease,Ischemic heart disease,NIH
+Pneumonia,Pneumonia,c,Infectious,0,159.3,1161000.0,1028000.0,1329000.0,227.0,1.425,1.118,1.809,25,227.0,1.425,1.118,1.809,227.9,1.43,1.121,1.808,4241.0,26.62,8.66e-05,283.8,Pneumonia,Lower respiratory infections,NIH
+ADHD,ADHD,c,NCD,0,73.33,185700.0,108900.0,273700.0,98.57,1.344,0.9071,1.878,26,98.57,1.344,0.9071,1.878,110.6,1.509,1.083,2.028,1035.0,14.11,0.03153,85.46,Attention Deficit Hyperactivity Disorder (ADHD),Attention-deficit/hyperactivity disorder,NIH
+Anxiety disorders,Anxiety disorders,c,NCD,0,263.7,2903000.0,1934000.0,4216000.0,344.5,1.307,0.9275,1.861,27,344.5,1.307,0.9275,1.861,327.0,1.24,0.8966,1.722,8585.0,32.56,3.383e-06,521.8,Anxiety Disorders,Anxiety disorders,NIH
+Cocaine use disorders,Cocaine use disorders,c,NCD,0,147.3,718300.0,546800.0,907400.0,182.5,1.238,0.9664,1.572,28,182.5,1.238,0.9664,1.572,188.6,1.28,1.004,1.626,2931.0,19.89,0.0003485,183.5,Cocaine,Cocaine use disorders,added
+Interpersonal violence,Interpersonal violence,c,Injuries,0,212.3,1525000.0,1385000.0,1678000.0,257.1,1.211,0.9336,1.565,29,257.1,1.211,0.9336,1.565,253.7,1.195,0.9236,1.529,5232.0,24.64,2.837e-05,288.2,Violence Research,Interpersonal violence,NIH
+Pulmonary fibrosis and sarcoidosis,Pulmonary fibrosis and sarcoidosis,c,NCD,0,152.7,524400.0,464300.0,582800.0,158.1,1.036,0.8153,1.303,30,158.1,1.036,0.8153,1.303,166.6,1.091,0.8643,1.36,2301.0,15.07,0.0007992,118.9,Pulmonary Fibrosis; Sarcoidosis,Interstitial lung disease and pulmonary sarcoidosis,added
+Multiple sclerosis,Multiple sclerosis,c,NCD,0,110.0,233200.0,198600.0,270400.0,109.4,0.9941,0.7336,1.315,31,109.4,0.9941,0.7336,1.315,121.0,1.1,0.8405,1.412,1234.0,11.21,0.01186,66.78,Multiple Sclerosis,Multiple sclerosis,NIH
+Uterine fibroids,Uterine fibroids,c,NCD,0,17.33,3741.0,2385.0,5514.0,16.67,0.9618,0.3988,2.21,32,16.67,0.9618,0.3988,2.21,23.74,1.369,0.6419,2.722,51.3,2.959,1.76,12120.0,Fibroid Tumors (Uterine),Uterine fibroids,NIH
+Stroke,Stroke,c,NCD,0,452.0,4117000.0,3645000.0,4486000.0,403.9,0.8936,0.6186,1.281,33,403.9,0.8936,0.6186,1.281,375.3,0.8304,0.5918,1.152,11230.0,24.85,7.632e-07,415.4,Stroke,Stroke,NIH
+Liver cancer,Liver cancer,c,Cancer,0,189.0,596900.0,561100.0,629200.0,167.7,0.8874,0.7048,1.109,34,167.7,0.8874,0.7048,1.109,175.3,0.9275,0.7373,1.148,2542.0,13.45,0.0004948,111.2,Liver Cancer,Liver cancer,NIH
+Thalassemia,Thalassemia,g,NCD,0,16.0,986.6,705.0,1316.0,14.03,0.8772,0.3415,2.037,35,9.088,0.568,0.1887,1.586,14.03,0.8772,0.3415,2.037,18.39,1.15,1.0,460700.0,Cooley's Anemia,Thalassemias,added
+Schizophrenia,Schizophrenia,c,NCD,0,251.7,964600.0,697800.0,1176000.0,208.7,0.8291,0.6438,1.064,36,208.7,0.8291,0.6438,1.064,211.8,0.8416,0.6548,1.073,3677.0,14.61,8.863e-05,149.2,Schizophrenia,Schizophrenia,NIH
+Pancreatic cancer,Pancreatic cancer,c,Cancer,0,286.7,1220000.0,1120000.0,1297000.0,232.2,0.8099,0.6344,1.024,37,232.2,0.8099,0.6344,1.024,232.3,0.8104,0.6338,1.02,4405.0,15.37,4.116e-05,165.1,Pancreatic Cancer,Pancreatic cancer,NIH
+Ovarian cancer,Ovarian cancer,c,Cancer,0,175.3,381300.0,344500.0,420700.0,136.8,0.7801,0.6063,0.9897,38,136.8,0.7801,0.6063,0.9897,146.9,0.8379,0.657,1.05,1801.0,10.27,0.001806,72.33,Ovarian Cancer,Ovarian cancer,NIH
+Colorectal cancer,Colorectal cancer,c,Cancer,0,353.0,1711000.0,1573000.0,1833000.0,270.8,0.7673,0.586,0.9964,39,270.8,0.7673,0.586,0.9964,265.5,0.7521,0.5783,0.9705,5716.0,16.19,1.248e-05,195.7,Colorectal Cancer,Colon and rectum cancer,NIH
+Lung cancer,Lung cancer,c,Cancer,0,478.3,3286000.0,3054000.0,3521000.0,364.5,0.7621,0.5437,1.058,40,364.5,0.7621,0.5437,1.058,343.4,0.7179,0.525,0.973,9444.0,19.74,1.399e-06,303.2,Lung Cancer,"Tracheal, bronchus, and lung cancer",NIH
+Congenital heart disease,Congenital heart disease,c,NCD,0,150.0,254600.0,213900.0,347500.0,113.8,0.7586,0.5637,0.9962,41,113.8,0.7586,0.5637,0.9962,125.3,0.8352,0.6363,1.077,1319.0,8.796,0.006664,53.92,Congenital Heart Disease,Congenital heart anomalies,added
+Parkinson's disease,Parkinson's disease,c,NCD,0,252.7,720700.0,643500.0,779900.0,182.7,0.7232,0.5758,0.9046,42,182.7,0.7232,0.5758,0.9046,188.8,0.7473,0.5949,0.9242,2939.0,11.63,0.0002157,103.0,Parkinson's Disease,Parkinson's disease,NIH
+Cervical cancer,Cervical cancer,c,Cancer,0,149.3,218700.0,189200.0,247000.0,106.2,0.7111,0.5229,0.9454,43,106.2,0.7111,0.5229,0.9454,118.0,0.7902,0.6009,1.024,1174.0,7.86,0.01055,45.42,Cervical Cancer,Cervical cancer,NIH
+Opioid use disorders,Opioid use disorders,c,NCD,0,729.3,6274000.0,5193000.0,7431000.0,489.3,0.6709,0.4425,1.009,44,489.3,0.6709,0.4425,1.009,443.1,0.6076,0.4163,0.8812,15530.0,21.3,1.405e-07,428.2,Opioid Misuse and Addiction,Opioid use disorders,"NIH, newer category"
+Prostate cancer,Prostate cancer,c,Cancer,0,310.0,917800.0,799700.0,1034000.0,204.0,0.658,0.5201,0.8266,45,204.0,0.658,0.5201,0.8266,207.7,0.67,0.527,0.8372,3539.0,11.42,8.321e-05,110.9,Prostate Cancer,Prostate cancer,NIH
+Cirrhosis and chronic liver disease,Cirrhosis and chronic liver disease,c,NCD,0,453.7,2100000.0,1959000.0,2236000.0,297.3,0.6554,0.4903,0.866,46,297.3,0.6554,0.4903,0.866,287.8,0.6344,0.48,0.8298,6691.0,14.75,5.518e-06,191.7,Chronic Liver Disease and Cirrhosis,Cirrhosis and other chronic liver diseases,NIH
+Hypertensive heart disease,Hypertensive heart disease,c,NCD,0,407.7,1635000.0,1490000.0,1761000.0,265.3,0.6509,0.4986,0.8433,47,265.3,0.6509,0.4986,0.8433,260.8,0.6398,0.493,0.8185,5520.0,13.54,1.263e-05,160.1,Hypertension,Hypertensive heart disease,NIH
+Epilepsy,Epilepsy,c,NCD,0,230.3,441200.0,309000.0,653100.0,146.2,0.6346,0.4779,0.83,48,146.2,0.6346,0.4779,0.83,155.6,0.6756,0.5181,0.8619,2015.0,8.746,0.0008698,70.01,Epilepsy,Idiopathic epilepsy,NIH
+Inflammatory bowel disease,Inflammatory bowel disease,c,NCD,0,185.0,253200.0,209000.0,303900.0,113.5,0.6136,0.4582,0.809,49,113.5,0.6136,0.4582,0.809,125.0,0.6758,0.5161,0.8694,1314.0,7.103,0.005324,44.13,Inflammatory Bowel Disease,Inflammatory bowel disease,NIH
+Lymphoma,Lymphoma,c,Cancer,0,297.0,607800.0,526900.0,692800.0,169.1,0.5694,0.4504,0.7129,50,169.1,0.5694,0.4504,0.7129,176.6,0.5945,0.469,0.7399,2578.0,8.679,0.0002684,72.21,Lymphoma,Non-Hodgkin lymphoma; Hodgkin lymphoma,NIH
+Long COVID with RECOVER (rough),Long COVID + RECOVER,l,ME/CFS or long COVID,1,346.6,795500.0,510900.0,1252000.0,191.1,0.5515,0.4094,0.7414,50,191.1,0.5515,0.4094,0.7414,196.3,0.5664,0.4246,0.7538,3171.0,9.148,0.000103,97.88,Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID + RECOVER spread evenly,"ME/CFS model, US, long COVID incl. post-COVID ME",model
+Skin cancer,Skin cancer,c,Cancer,0,270.5,428200.0,373700.0,487600.0,144.2,0.533,0.4173,0.6786,51,144.2,0.533,0.4173,0.6786,153.8,0.5685,0.4479,0.7132,1969.0,7.278,0.0008877,53.82,Skin Cancer,Malignant skin melanoma; Non-melanoma skin cancer,added
+Autism,Autism,c,NCD,0,316.7,599800.0,304500.0,1052000.0,168.1,0.5308,0.3839,0.7305,52,168.1,0.5308,0.3839,0.7305,175.6,0.5546,0.4082,0.7456,2551.0,8.057,0.0002325,78.82,Autism,Autism spectrum disorders,NIH
+Chronic kidney disease,Chronic kidney disease,c,NCD,0,721.7,3353000.0,2985000.0,3683000.0,367.9,0.5097,0.3617,0.7104,53,367.9,0.5097,0.3617,0.7104,346.1,0.4796,0.3483,0.6529,9591.0,13.29,9.326e-07,208.1,Kidney Disease,Chronic kidney disease,NIH
+Depression,Depression,c,NCD,0,689.7,2888000.0,2013000.0,4001000.0,343.7,0.4984,0.3546,0.691,54,343.7,0.4984,0.3546,0.691,326.4,0.4732,0.3415,0.6512,8551.0,12.4,1.296e-06,188.3,Depression,Depressive disorders,NIH
+Down syndrome,Down syndrome,c,NCD,0,124.0,58760.0,39820.0,82250.0,58.39,0.4709,0.2877,0.7425,55,58.39,0.4709,0.2877,0.7425,70.29,0.5669,0.3693,0.8311,427.0,3.444,0.4109,13.46,Down Syndrome,Down syndrome,NIH
+ALS,ALS,c,NCD,0,235.0,215200.0,197700.0,231800.0,105.4,0.4486,0.3311,0.5938,56,105.4,0.4486,0.3311,0.5938,117.2,0.4989,0.3806,0.6444,1159.0,4.933,0.006623,27.96,Amyotrophic Lateral Sclerosis (ALS),Motor neuron disease,added
+Alcohol use disorders,Alcohol use disorders,c,NCD,0,622.0,1803000.0,1515000.0,2156000.0,277.4,0.446,0.3379,0.5854,57,277.4,0.446,0.3379,0.5854,271.0,0.4358,0.3311,0.5669,5951.0,9.567,5.959e-06,119.9,"Alcoholism, Alcohol Use and Health",Alcohol use disorders,NIH
+Pulmonary hypertension,Pulmonary hypertension,c,NCD,0,108.7,34680.0,27290.0,42870.0,45.93,0.4227,0.2435,0.6997,58,45.93,0.4227,0.2435,0.6997,57.1,0.5255,0.3294,0.7998,284.6,2.619,1.128,8.181,Pulmonary Hypertension,Pulmonary Arterial Hypertension,added
+Sickle cell disease,Sickle cell disease,g,NCD,0,164.0,47360.0,36650.0,63650.0,64.56,0.3937,0.2551,0.5861,59,52.93,0.3228,0.1931,0.514,64.56,0.3937,0.2551,0.5861,361.7,2.206,1.0,7.684,Sickle Cell Disease,Sickle cell disorders; Sickle cell trait,NIH
+Brain cancer,Brain cancer,c,Cancer,0,430.0,594100.0,553200.0,635500.0,167.4,0.3892,0.3092,0.4867,60,167.4,0.3892,0.3092,0.4867,175.0,0.4069,0.3227,0.5041,2533.0,5.89,0.0002128,48.35,Brain Cancer,Brain and central nervous system cancer,NIH
+Diabetes,Diabetes,c,NCD,0,1147.0,4724000.0,3815000.0,5802000.0,430.0,0.375,0.2544,0.5463,61,430.0,0.375,0.2544,0.5463,396.2,0.3455,0.2416,0.4884,12490.0,10.89,2.342e-07,194.6,Diabetes,Diabetes mellitus,NIH
+Breast cancer,Breast cancer,c,Cancer,0,758.0,1381000.0,1233000.0,1540000.0,245.6,0.3241,0.2513,0.4142,62,245.6,0.3241,0.2513,0.4142,244.0,0.3219,0.2497,0.4081,4846.0,6.393,1.144e-05,72.15,Breast Cancer,Breast cancer,NIH
+Oral disorders,Oral disorders,c,NCD,0,743.7,1285000.0,824300.0,1826000.0,237.8,0.3198,0.2413,0.4284,63,237.8,0.3198,0.2413,0.4284,237.2,0.319,0.2419,0.419,4587.0,6.168,1.3e-05,72.04,"Dental, Oral, and Craniofacial Disease",Oral disorders,NIH
+Macular degeneration,Macular degeneration,c,NCD,0,105.0,14220.0,9795.0,20360.0,30.62,0.2916,0.1459,0.5501,64,30.62,0.2916,0.1459,0.5501,40.18,0.3827,0.2127,0.6542,143.4,1.365,0.6658,38.28,Macular Degeneration,Age-related macular degeneration,NIH
+Neonatal disorders,Neonatal disorders,c,Maternal/neonatal,0,953.7,1513000.0,1366000.0,1701000.0,256.1,0.2685,0.2073,0.3458,65,256.1,0.2685,0.2073,0.3458,252.9,0.2652,0.2046,0.34,5199.0,5.451,6.682e-06,62.81,Perinatal Period - Conditions Originating in Perinatal Period,Neonatal disorders,NIH
+Urologic diseases,Urologic diseases,c,NCD,0,625.7,550300.0,488400.0,620200.0,161.6,0.2583,0.2054,0.3253,66,161.6,0.2583,0.2054,0.3253,169.8,0.2714,0.2144,0.3376,2388.0,3.816,0.0001879,30.51,Urologic Diseases,Urinary diseases and male infertility; -Male infertility,NIH
+COVID-19,COVID-19,c,Infectious,0,1280.0,1605000.0,1235000.0,2173000.0,263.1,0.2055,0.1554,0.2709,67,263.1,0.2055,0.1554,0.2709,258.9,0.2023,0.1546,0.2651,5441.0,4.251,4.075e-06,52.76,Coronaviruses,COVID-19,added
+Maternal disorders,Maternal disorders,c,Maternal/neonatal,0,412.0,88290.0,75710.0,102300.0,70.28,0.1706,0.1132,0.2504,68,70.28,0.1706,0.1132,0.2504,82.53,0.2003,0.1402,0.2804,584.1,1.418,0.03991,5.938,Maternal Morbidity and Mortality,Maternal disorders,added
+Infertility,Infertility,c,NCD,0,226.3,19120.0,4801.0,49580.0,35.03,0.1548,0.06996,0.3006,69,35.03,0.1548,0.06996,0.3006,45.15,0.1995,0.1034,0.3524,180.0,0.7953,0.2861,16.99,Infertility,Male infertility; Female infertility,NIH
+Sexually transmitted infections,Sexually transmitted infections,c,Infectious,0,429.3,42970.0,24550.0,74530.0,50.64,0.1179,0.0675,0.1934,70,50.64,0.1179,0.0675,0.1934,62.13,0.1447,0.08906,0.2236,335.6,0.7817,0.2297,3.009,Sexually Transmitted Infections,Sexually transmitted infections excluding HIV,NIH
+Alzheimer's and other dementias,Alzheimer's and other dementias,c,NCD,0,3834.0,3361000.0,1463000.0,7017000.0,368.3,0.09606,0.06198,0.1532,71,368.3,0.09606,0.06198,0.1532,346.5,0.09037,0.06083,0.1402,9610.0,2.506,1.348e-07,47.84,Alzheimer's Disease including Alzheimer's Disease Related Dementias (AD/ADRD),Alzheimer's disease and other dementias,"NIH, AD/ADRD"
+Tuberculosis,Tuberculosis,g,Infectious,0,587.0,26520.0,23330.0,29490.0,51.37,0.08751,0.0535,0.1378,72,40.65,0.06925,0.03859,0.1194,51.37,0.08751,0.0535,0.1378,231.5,0.3944,0.1829,1.0,Tuberculosis,Tuberculosis,NIH
+HIV/AIDS,HIV/AIDS,h,Infectious,0,3294.0,355800.0,293200.0,428600.0,132.5,0.04024,0.03078,0.05183,72,132.5,0.04024,0.03078,0.05183,143.0,0.0434,0.03366,0.05507,1707.0,0.5183,0.0001197,3.565,HIV/AIDS,HIV/AIDS,NIH

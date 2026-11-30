@@ -281,21 +281,12 @@
       "title": "NIH funding vs disease burden, US",
       "folder": "nih_funding/",
       "readme": "nih_funding/README.md",
-      "finding": "NIH funding a year (FY2023–2025) against US burden (GBD 2023) for 71 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, 2.5× the money; R² 0.27). ME/CFS gets $12.7M a year where the trend predicts $192M: 15× below (90% range 11–21), second only to neck pain. NIH's long COVID category is 1.8× below, but it leaves out RECOVER; with RECOVER, long COVID sits above the trend.",
-      "charts": [
-        {
-          "file": "nih_funding/funding_vs_dalys_us.png",
-          "title": "NIH funding vs disease burden",
-          "caption": "Each dot a disease: US DALYs vs NIH funding a year. ME/CFS 15× below the trend.",
-          "script": "nih_funding/plot.py",
-          "solid": true,
-          "wide": true
-        }
-      ],
+      "finding": "NIH funding a year (FY2023–2025) against US burden (GBD 2023) for 71 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, about 3× the money; R² 0.29). ME/CFS gets $12.7M a year where the trend of common worldwide diseases predicts $187M: 15× below (90% range 10–21), second only to neck pain. NIH's long COVID category is 1.7× below, but it leaves out RECOVER; with RECOVER, long COVID sits above the trend.",
+      "charts": [],
       "data": [
         {
           "file": "nih_funding/funding_vs_burden_us_fy2023-2025.csv",
-          "about": "One row per disease: NIH funding a year (FY2023–2025), US DALYs with range, the trend's funding, shortfall with 90% range for ME/CFS and long COVID, rank, and the RCDC categories and GBD causes matched.",
+          "about": "One row per disease: NIH funding a year (FY2023–2025), US DALYs with range, group (common worldwide or mainly low-income regions), trend, shortfall with 90% range and rank against each trend, and the RCDC categories and GBD causes matched.",
           "script": "nih_funding/analyse.py"
         },
         {
@@ -303,7 +294,13 @@
           "about": "NIH's RCDC table: all 332 categories, funding in $ millions for FY2008–FY2025, FY2023–24 on the new method, and NIH's footnote numbers.",
           "script": "nih_funding/fetch.py"
         }
-      ]
+      ],
+      "interactive": {
+        "html": "nih_funding/funding_burden_interactive.html",
+        "data": "nih_funding/funding_vs_burden_us_fy2023-2025.csv",
+        "charts": 1,
+        "more": "Shortfall list, data table and caveats"
+      }
     },
     {
       "id": "burden-13",
