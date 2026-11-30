@@ -41,23 +41,26 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   |---|---|---|---|
   | Classic ME/CFS | ME/CFS, $12M | 356k (158k–808k) | 7.7M (3.2M–18.7M) |
   | All ME/CFS (classic + post-COVID) | ME/CFS, $12M | 757k (438k–1.33M) | 17.5M (9.9M–31.7M) |
-  | Long COVID, incl. post-COVID ME | long COVID $98M + RECOVER $0.1M | 796k (511k–1.25M) | 19.8M (12.4M–31.7M) |
-  | Long COVID + classic ME/CFS | the two, $110M | 1.18M (782k–1.84M) | 28.3M (18.3M–44.7M) |
+  | Long COVID, incl. post-COVID ME | long COVID $98M + RECOVER about $132M (estimate) = $230M | 796k (511k–1.25M) | 19.8M (12.4M–31.7M) |
+  | Long COVID + classic ME/CFS | the two, $242M | 1.18M (782k–1.84M) | 28.3M (18.3M–44.7M) |
 
 - RECOVER: NIH's long COVID category leaves out RECOVER, its main long COVID programme, because RECOVER is paid from
-  American Rescue Plan money (footnote 11). NIH announced $1.15 billion over four years in 2021 and $515 million over
-  four years in 2024. RCDC counts money in the year it is obligated (committed to a grant), so FY2025 adds RECOVER's
-  FY2025 obligations. Its two main awards in NIH RePORTER (searched 2026-11-30): OT2HL161847 (NYU Langone, clinical
-  science core) and OT2HL161841 (iDRAW, data resource core):
+  pandemic money (footnote 11). Funding so far, from NIH and press reports:
+  - $1.15 billion appropriated by Congress for RECOVER (December 2020 / 2021). Most was committed by FY2024: its two
+    main awards in NIH RePORTER (OT2HL161847, NYU Langone clinical science core; OT2HL161841, iDRAW data core) got
+    $558M in FY2021, $35M in FY2022, $98M in FY2023, $142M in FY2024 and $0.1M in FY2025 (searched 2026-11-30).
+  - $662 million announced in December 2024 for FY2025–2029: $515M (first announced February 2024) plus $147M
+    reallocated. Plan: about $300M for RECOVER-TLC treatment trials, about $18M for 20 pathobiology projects, the rest
+    to finish the observational studies and keep the data, biospecimens and infrastructure. No split by year.
+  - Together about $1.81 billion. In March 2025 NIH ended 45 RECOVER pathobiology grants and restored them days later.
 
-  | Fiscal year | 2021 | 2022 | 2023 | 2024 | 2025 |
-  |---|---|---|---|---|---|
-  | Obligated ($M) | 558 | 35 | 98 | 142 | 0.1 |
-
-  Together $833M; the rest of the announced money may sit in awards with other names, which this search may miss.
-  An earlier version of this chart spread RECOVER evenly over the years ($288M a year to FY2024, $129M from FY2025);
-  the RePORTER figures show that was wrong for FY2025. Money obligated earlier is still being spent, so FY2025 RECOVER
-  work goes on, paid from earlier years' money.
+  How much RECOVER spent in FY2025 is not public. RePORTER does not show the later money under RECOVER's name (a wide
+  search finds $8M of RECOVER-tagged awards in FY2025), and NIH's footnote says its FY2025 long COVID figure leaves
+  RECOVER out, which implies RECOVER did spend in FY2025. Estimate used here: the $662M plan spread evenly over its five
+  years, $132M for FY2025. Long COVID is drawn ringed for this reason. Two earlier versions of this chart used other
+  guesses (the announced amounts spread evenly from 2021, then RePORTER's $0.1M on the two main awards); both were
+  wrong for FY2025. Without RECOVER, long COVID would be $98M, 1.9× below the US trend.
+  Sources: recovercovid.org news, 12 Dec 2024; The Sick Times, 12 Dec 2024; STAT, 31 May 2024; C&EN, March 2025.
 - Matching: NIH's own matching of RCDC categories to GBD causes, from its 2019 report "NIH funding vs. global burden
   of disease" (https://report.nih.gov/report-nih-funding-vs-global-burden-disease, source file "Burden 2017
   Matching_Final.xlsx", 74 categories). Changes:
@@ -101,8 +104,8 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   |---|---|---|
   | Classic ME/CFS | 11.2× (7.1–16.9), 3rd | 11.6× (7.3–18.0), 3rd |
   | All ME/CFS | **15.6× (11.3–21.6), 2nd of 72** | **16.5× (11.7–23.4), 3rd of 73** |
-  | Long COVID | 2.0× (1.4–2.6), 15th | 2.1× (1.5–2.9), 16th |
-  | Long COVID + classic ME/CFS | 2.1× (1.5–2.8), 15th | 2.2× (1.6–3.1), 16th |
+  | Long COVID (RECOVER estimated) | 0.83× (0.6–1.1): 1.2× above, 36th | 0.91× (0.7–1.2), 34th |
+  | Long COVID + classic ME/CFS | 0.94× (0.7–1.3), 31st | 1.01× (0.7–1.4), 33rd |
 
   Against all comparators instead the numbers barely change (All ME/CFS 16.0× US, 16.5× global).
 - Further below the trend than All ME/CFS: only neck pain with US burden (51×); neck pain (53×) and peptic ulcer (18×)

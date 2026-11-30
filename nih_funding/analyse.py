@@ -8,8 +8,8 @@ burden from the ME/CFS model: US from global_burden/model_output_2026-11-28.json
 Output: nih_funding/funding_vs_burden_fy2025.csv, one row per disease or group, read by funding_burden_interactive.html.
 
 Method (see README):
-- Funding: NIH's FY2025 RCDC figure. Long COVID adds RECOVER's FY2025 obligations (RECOVER is left out of NIH's long
-  COVID category, footnote 11; see RECOVER below).
+- Funding: NIH's FY2025 RCDC figure. Long COVID adds an estimate for RECOVER, which NIH leaves out of its long COVID
+  category (footnote 11; see RECOVER below).
 - Matching: NIH's own matching of RCDC categories to GBD causes (2019 report, "Burden 2017 Matching_Final.xlsx"),
   minus broad groups (Cancer, Heart Disease, Lung, Digestive Diseases, Injury, Mental Illness, Nutrition, Substance
   Abuse), nested duplicates (Anorexia inside Eating Disorders, Headaches next to Migraine, Hodgkin's inside Lymphoma,
@@ -119,11 +119,10 @@ MATCH = [
 
 MECFS_CAT = "Chronic Fatigue Syndrome (ME/CFS)"
 LC_CAT = "Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID"
-# RECOVER, NIH's main long COVID programme, is paid from American Rescue Plan money and left out of NIH's long COVID
-# category (footnote 11). Its two main awards in NIH RePORTER (OT2HL161847, NYU clinical science core; OT2HL161841,
-# iDRAW data core) were obligated $558M in FY2021, $35M in FY2022, $98M in FY2023, $142M in FY2024 and $0.1M in FY2025
-# (searched 2026-11-30; see README). FY2025 adds this:
-RECOVER_FY2025 = 0.1
+# RECOVER, NIH's main long COVID programme, is paid from pandemic money and left out of NIH's long COVID category
+# (footnote 11). NIH's December 2024 plan gives it $662M ($515M + $147M reallocated) over FY2025-2029, with no split by
+# year; RePORTER does not show where it went (see README). Estimate for FY2025: the plan spread evenly.
+RECOVER_FY2025 = 662 / 5
 # the four groups of the 120-disease chart: (label, short, RCDC categories, US model key, route, label in BVR)
 GROUPS = [
     ("Non-COVID (classic) ME/CFS", "Classic ME/CFS", [MECFS_CAT], "A_daly", None, "m"),
@@ -202,7 +201,7 @@ def rows():
         g = glob_[label]
         out.append({"label": label, "short": short, "kind": kind, "cat": "ME/CFS or long COVID",
                     "funding": sum(F[c] for c in cats) + (RECOVER_FY2025 if LC_CAT in cats else 0),
-                    "rcdc": "; ".join(cats) + (" + RECOVER FY2025" if LC_CAT in cats else ""),
+                    "rcdc": "; ".join(cats) + (" + RECOVER estimate ($662M over FY2025-2029 / 5)" if LC_CAT in cats else ""),
                     "gbd": "ME/CFS model (CCC)", "match": "model",
                     "us": (q[1], q[0], q[2], 1.6449), "global": (g["d"], g["lo"], g["hi"], 1.6449)})
     return out

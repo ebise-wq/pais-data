@@ -70,7 +70,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v2">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v3">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
     <div class="nfb-ctl"><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -86,7 +86,7 @@
     <ul class="nfb-notes">
       <li>How to read a shortfall: across diseases, NIH funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS, long COVID and HIV/AIDS are not part of the trend.</li>
       <li>Funding is NIH's own estimate per research category (RCDC) for FY2025 (October 2024 to September 2025). NIH finds these categories by text-mining grant descriptions; one grant can count for several diseases. They are not budget lines. FY2025 is close to earlier years for most diseases (typically within about 15%); COVID-19 research halved.</li>
-      <li>ME/CFS and long COVID, as in the papers and trials charts: classic ME/CFS and all ME/CFS (classic plus post-COVID) both use NIH's ME/CFS figure ($12M). Long COVID uses NIH's long COVID figure ($98M) plus RECOVER, NIH's main long COVID programme, which NIH reports separately because it is paid from pandemic money. RECOVER's main awards got almost nothing new in FY2025 ($0.1M, against $142M in FY2024). Long COVID + classic ME/CFS adds the two. The two ME/CFS figures overlap with the long COVID ones: post-COVID ME counts in both.</li>
+      <li>ME/CFS and long COVID, as in the papers and trials charts: classic ME/CFS and all ME/CFS (classic plus post-COVID) both use NIH's ME/CFS figure ($12M). Long COVID uses NIH's long COVID figure ($98M) plus an estimate for RECOVER, NIH's main long COVID programme, which NIH reports separately because it is paid from pandemic money. RECOVER started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for FY2025–2029, without a split by year; spread evenly, that is about $132M for FY2025, so long COVID gets about $230M (ringed: an estimate). Long COVID + classic ME/CFS adds the ME/CFS figure. The two ME/CFS figures overlap with the long COVID ones: post-COVID ME counts in both.</li>
       <li>Diseases: 72 that can be matched to a Global Burden of Disease cause, following NIH's own matching from its 2019 report, minus broad groups (such as “Cancer” or “Lung”) and categories that sit inside another one, plus 18 clean one-to-one matches. The data table and the README list every match.</li>
       <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death, from GBD 2023 (with its 95% interval), in the US or worldwide. GBD has no figure for ME/CFS or long COVID, so theirs comes from the ME/CFS burden model on this site (CCC criteria, 2026, with its 90% range).</li>
       <li>US or global burden: NIH is a US funder, but it pays for research that helps patients everywhere, and some of it (malaria, tuberculosis) is mainly for other countries. Malaria has no US burden in GBD, so it shows only with global burden.</li>
@@ -97,7 +97,7 @@
     </ul>
   </details>
   <!-- more:end -->
-  <div class="nfb-foot"><span>Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v2</span></div>
+  <div class="nfb-foot"><span>Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v3</span></div>
   __CREDIT__
 </div>
 <script>
@@ -107,10 +107,11 @@ const C={blue:'#9fd8b5',teal:'#7fb2f0',coral:'#f2b880',gold:'#b48cf0',ink:'#e9ef
 const ROOT=document.querySelector('.nfb');
 const $=id=>document.getElementById(id);
 // kinds: c common worldwide, g mainly low-income regions (both in the trends), h HIV/AIDS (shown as common worldwide,
-// ringed, not in the trends), m ME/CFS (classic, all), l long COVID (alone, + classic ME/CFS). Burden per view (us, global).
+// ringed, not in the trends), m ME/CFS (classic, all), l long COVID (alone, + classic ME/CFS; ringed: RECOVER estimated).
+// Burden per view (us, global).
 const VIEWS=['us','global'];
 const R=D.map((r,i)=>({i,label:r.disease,short:r.short,kind:r.kind,vis:r.kind==='h'?'c':r.kind,cat:r.group,
-  n:r.nih_funding_musd_fy2025,est:r.kind==='h',rc:r.rcdc_categories,
+  n:r.nih_funding_musd_fy2025,est:r.kind==='h'||r.kind==='l',rc:r.rcdc_categories,
   b:Object.fromEntries(VIEWS.map(v=>[v,{d:r[v+'_dalys'],lo:r[v+'_dalys_lo'],hi:r[v+'_dalys_hi'],
     ref:Object.fromEntries(['common','all','own'].map(k=>[k,[r[v+'_shortfall_'+k],r[v+'_p5_'+k],r[v+'_p95_'+k]]]))}]))}));
 const isComp=r=>r.kind==='c'||r.kind==='g';
@@ -227,7 +228,7 @@ function showTip(t,host,x,y,html){
 }
 function tipHtml(p,X){
   const r=p.r,note=r.kind==='h'?'<br><span>Whole NIH AIDS budget, overhead included: not in the trend</span>':
-    r.kind==='m'?'<br><span>NIH ME/CFS funding; burden from the ME/CFS model</span>':r.kind==='l'?'<br><span>NIH long COVID funding + RECOVER; burden from the ME/CFS model</span>':'';
+    r.kind==='m'?'<br><span>NIH ME/CFS funding; burden from the ME/CFS model</span>':r.kind==='l'?'<br><span>NIH long COVID funding + RECOVER estimate (about $132M: its FY2025–2029 plan spread evenly); burden from the ME/CFS model</span>':'';
   return `<b>${esc(r.label)}</b>
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
   <span>${VIEW==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
@@ -247,7 +248,7 @@ function trendItems(X){const out=[],F=X.F;
 function texts(X){
   const lg=$('nfb-lg1'),tl=lg&&lg.querySelector('.nfb-tl');
   if(tl)tl.innerHTML=trendItems(X).map(it=>`<button type="button" data-t="${it.key}" aria-pressed="${it.on}" class="${it.on?'':'off'}"><i class="${it.k==='common'?'ln':'ln2'}"></i>${it.t}</button>`).join('')+
-    '<span><i class="es"></i>Ringed: HIV/AIDS (whole AIDS budget)</span>';
+    '<span><i class="es"></i>Ringed: estimate or not comparable</span>';
 }
 const dlx=e=>window.dlExtra?window.dlExtra(e):0;
 
@@ -445,7 +446,7 @@ function table(){const t=$('nfb-tbl');if(!t)return;
   `<tr><td colspan="8" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[X.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v2',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v3',side:640};
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
   x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();}
