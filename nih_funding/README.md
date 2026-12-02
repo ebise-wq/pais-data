@@ -11,9 +11,9 @@ harm the disease does, in the US or worldwide? And where do ME/CFS and long COVI
   one-off Recovery Act (ARRA) money. `fy2023_new_method` and `fy2024_new_method` are NIH's recalculations with the
   FY2025 method, given where the change is 2% or more (NIH footnote 16). `footnotes` holds NIH's footnote numbers;
   their text is in `cache/` after a run, and the ones that matter here are below.
-- `analyse.py` → `funding_vs_burden_fy2025.csv`: one row per matched disease (68, including HIV/AIDS and malaria) and
+- `analyse.py` → `funding_vs_burden_fy2025.csv`: one row per matched disease (66, including HIV/AIDS and malaria) and
   the four ME/CFS and long COVID groups. Columns: `kind` (c = common worldwide, g = mainly low-income regions,
-  h = HIV/AIDS, m = ME/CFS, l = long COVID), `group` (Cancer, NCD, Infectious, Maternal/neonatal, Injuries, ME/CFS or
+  h = HIV/AIDS, m = ME/CFS, l = long COVID), `group` (Cancer, NCD, Infectious, Maternal/neonatal, ME/CFS or
   long COVID), FY2025 funding; then for `us` and `global` burden: DALYs with range (GBD 95%, model 90%), rank against
   the default trend, and shortfall (trend ÷ actual; above 1 = below the trend) with its 90% range against each trend
   (`_common`, `_all`, `_own` = the low-income diseases alone; blank where the burden is 0); then the RCDC categories,
@@ -78,24 +78,28 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   - Left out (`EXCLUDE`), as in the 120-disease charts (`../expanded/README.md`), because the funding and the burden
     cover different things. Neck pain and low back pain are loosely bounded, and most research on them is filed under
     broader categories (Chronic Pain, Pain Research), so their own categories ($4M and $80M in FY2025) miss most of
-    it; with them in, neck pain was the chart's largest outlier (51× below). Alcohol: NIH's "Alcoholism, Alcohol Use
+    it. Alcohol: NIH's "Alcoholism, Alcohol Use
     and Health" ($613M) covers all research on drinking and its effects, roughly the portfolio of NIAAA, NIH's
     alcohol institute, while GBD's alcohol use disorders count the disorder alone (alcohol-caused cirrhosis, cancers
-    and injuries sit under other causes). It came out 2.2× above the trend, while its papers (searched by the
-    disorder's name) are 3.9× below; a PubMed search on drinking and alcohol-related disorders (MeSH) finds about
-    22,900 papers in 2021–2025 against 4,000 for the disorder's name. Tension-type headache and conduct disorder,
-    the other two left out there, have no RCDC category. Excluding the three made the trend fit better (US R² 0.28 →
-    0.36) and moved All ME/CFS from 15.6× to 17.0× below.
-  - Left out interpersonal violence (NIH: Violence Research): it is not a disease (user's choice). GBD counts it as a
-    cause because it sorts injuries by what caused them (road, falls, violence, self-harm).
+    and injuries sit under other causes). This is a mismatch on the funding side only: in the papers charts the search
+    and the burden both cover the disorder, and wider searches for the disorder itself (other names for it) add only
+    20–35%, so it stays there. Tension-type headache and conduct disorder, the other two left out there, have no RCDC
+    category.
+  - Left out injuries (interpersonal violence, matched to Violence Research; self-harm, matched to Suicide): they are
+    not diseases. GBD counts them as causes because it sorts injuries by what caused them (road, falls, violence,
+    self-harm). Lumping suicide with depression was considered and rejected: much self-harm burden is not due to
+    depression, NIH's Suicide and Depression categories share grants (summing them counts those twice), and NIH's
+    suicide research also covers prevention, crisis services, firearms and substance use.
+  - Left out risk factors: NIH's Hypertension category is research on high blood pressure, a risk factor for many
+    diseases, while its match, hypertensive heart disease, is one of them. (User's choices, 2026-12-02.)
   - Malaria has no US burden (GBD: 0 DALYs; cases brought back by travellers are not counted), so it appears only
     with global burden.
 - Groups, as in the papers and trials charts: "mainly low-income regions" uses the same hand-made list
   (`../expanded/README.md`); of the matched diseases only malaria, tuberculosis, sickle cell disease and thalassaemia
-  are on it. The other 64 are "common worldwide".
+  are on it. The other 62 are "common worldwide".
 - Trends, as in `../expanded/shortfalls.py`, for each burden view: least squares of log10(funding) on log10(DALYs). By
-  default ME/CFS, long COVID and the 64 common worldwide diseases are measured against the trend of the common
-  worldwide diseases, and the low-income ones against the trend of all comparators (67 with US burden, 68 global). On
+  default ME/CFS, long COVID and the 62 common worldwide diseases are measured against the trend of the common
+  worldwide diseases, and the low-income ones against the trend of all comparators (65 with US burden, 66 global). On
   the page the reader picks the trend in the legend, and every row is then measured against it. HIV/AIDS is shown
   (ringed) but left out of every trend: NIH reports its whole AIDS budget for it, overhead and buildings included
   (footnote 8).
@@ -106,24 +110,24 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
 
 ## Results (FY2025)
 
-- Trend of the 64 common worldwide diseases. US burden: log10($M) = −0.474 + 0.474 × log10(DALYs), R² = 0.36.
-  Global burden: −1.031 + 0.465 ×, R² = 0.32. Ten times the burden goes with about 3 times the funding, and burden
+- Trend of the 62 common worldwide diseases. US burden: log10($M) = −0.487 + 0.476 × log10(DALYs), R² = 0.36.
+  Global burden: −1.034 + 0.465 ×, R² = 0.32. Ten times the burden goes with about 3 times the funding, and burden
   explains about a third of the spread. Earlier studies also found that burden explains only part of how NIH divides
   its money (Gillum et al. 2011, PLoS One; Ballreich et al. 2021, JAMA Network Open).
 
   | Group | US burden: shortfall (90% range), rank | Global burden |
   |---|---|---|
-  | Classic ME/CFS | 11.9× (7.6–18.5), 1st | 12.4× (7.8–19.6), 2nd |
-  | All ME/CFS | **17.1× (12.2–23.4), 1st of 68** | **18.1× (12.9–26.0), 2nd of 69** |
-  | Long COVID (RECOVER estimated) | 0.91× (0.7–1.2), 32nd | 1.00× (0.7–1.4), 31st |
-  | Long COVID + classic ME/CFS | 1.04× (0.8–1.4), 28th | 1.12× (0.8–1.6), 30th |
+  | Classic ME/CFS | 12.0× (7.3–18.6), 1st | 12.4× (7.6–19.2), 2nd |
+  | All ME/CFS | **17.1× (12.0–24.3), 1st of 66** | **18.1× (12.9–25.9), 2nd of 67** |
+  | Long COVID (RECOVER estimated) | 0.91× (0.7–1.2), 31st | 1.00× (0.7–1.4), 30th |
+  | Long COVID + classic ME/CFS | 1.05× (0.8–1.4), 26th | 1.12× (0.8–1.6), 29th |
 
-  Against all comparators instead the numbers barely change (All ME/CFS 17.5× US, 18.0× global). Shortfalls above 1
+  Against all comparators instead the numbers barely change (All ME/CFS 17.6× US, 18.0× global). Shortfalls above 1
   are below the trend; long COVID sits on it.
 - Furthest below the trend after All ME/CFS, US burden: peptic ulcer (12×), gallbladder disease (9×), migraine (7.5×),
   sudden infant death (7×), PCOS (6×), psoriasis (5×). With global burden peptic ulcer (19×) comes before ME/CFS.
   Furthest above, US burden: Alzheimer's (9×), sexually transmitted infections (8×), infertility (7×), maternal
-  disorders (6×), and tuberculosis (11×, against all 67).
+  disorders (6×), and tuberculosis (11×, against all 65).
 - Low-income diseases with global burden: malaria 1.6× below the trend (1.1–2.4), tuberculosis 1.8× above, sickle
   cell close to it (0.89×), thalassaemia 4.4× below.
 
@@ -134,8 +138,8 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
 - RCDC categories are found by text mining and overlap: one grant can count in several categories. They are not
   NIH's budget lines.
 - RCDC and GBD categories rarely match exactly. The clearest cases are left out (above), but some research categories
-  are still broader than the disease (e.g. Hypertension vs hypertensive heart disease, which leaves out most of the
-  stroke and heart attacks that high blood pressure causes).
+  are still broader than the disease (e.g. Dental, Oral, and Craniofacial Disease vs oral disorders; Perinatal
+  conditions vs neonatal disorders).
 - US or global: NIH is a US funder, but much of its research serves patients everywhere, and some of it (malaria,
   tuberculosis) mainly serves other countries. Neither view is the single right one.
 - ME/CFS and long COVID burden comes from a model, not from GBD (GBD has no ME/CFS cause). Their 90% ranges carry

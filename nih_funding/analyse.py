@@ -15,8 +15,8 @@ Method (see README):
   Abuse), nested duplicates (Anorexia inside Eating Disorders, Headaches next to Migraine, Hodgkin's inside Lymphoma,
   Preterm inside Neonatal, Drug Abuse (NIDA only) next to Opioids and Methamphetamine) and the hepatitis categories
   (NIH matched them to acute hepatitis only). Clean one-to-one matches NIH did not have are added ("added").
-  EXCLUDE leaves out neck pain, low back pain and alcohol use disorders (category and burden cover different things)
-  and interpersonal violence (not a disease).
+  EXCLUDE leaves out neck pain, low back pain and alcohol use disorders (category and burden cover different things),
+  injuries (interpersonal violence, self-harm) and risk factors (Hypertension).
 - Groups: "mainly low-income regions" is the list of the 120-disease charts; the rest are "common worldwide".
 - Trends: least squares of log10(funding) on log10(DALYs), per burden view, over the common worldwide diseases
   ("common"), all comparators ("all") or the low-income ones ("own"). HIV/AIDS is left out of every trend (NIH reports
@@ -124,8 +124,10 @@ MATCH = [
 # broader categories (Chronic Pain, Pain Research), so their own categories ($4M and $80M) miss most of it; the alcohol
 # category covers all research on drinking and its effects (roughly NIAAA's portfolio), while the burden is the
 # disorder alone. Tension-type headache and conduct disorder, the other two left out there, have no RCDC category.
-# Interpersonal violence (NIH: Violence Research) is left out because it is not a disease (user's choice, 2026-12-02).
-EXCLUDE = {"Neck pain", "Low back pain", "Alcohol use disorders", "Interpersonal violence"}
+# Injuries are left out (interpersonal violence, suicide and self-harm), and so are risk factors (NIH's Hypertension
+# category, matched to hypertensive heart disease): user's choice, 2026-12-02.
+EXCLUDE = {"Neck pain", "Low back pain", "Alcohol use disorders", "Interpersonal violence", "Suicide and self-harm",
+           "Hypertensive heart disease"}
 MECFS_CAT = "Chronic Fatigue Syndrome (ME/CFS)"
 LC_CAT = "Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID"
 # RECOVER, NIH's main long COVID programme, is paid from pandemic money and left out of NIH's long COVID category
@@ -144,7 +146,6 @@ CANCER = {"Brain cancer", "Breast cancer", "Cervical cancer", "Colorectal cancer
           "Skin cancer"}
 INFECTIOUS = {"HIV/AIDS", "Pneumonia", "Otitis media", "Sexually transmitted infections", "Tuberculosis", "COVID-19", "Malaria"}
 MATNEO = {"Neonatal disorders", "Sudden infant death", "Maternal disorders"}
-INJURY = {"Suicide and self-harm", "Interpersonal violence"}
 # "mainly low-income regions": the list of the 120-disease charts (expanded/README.md); of the matched diseases only
 # these four are on it
 LOW_INCOME = {"Tuberculosis", "Sickle cell disease", "Thalassemia", "Malaria"}
@@ -152,7 +153,7 @@ LOW_INCOME = {"Tuberculosis", "Sickle cell disease", "Thalassemia", "Malaria"}
 
 def cat_of(label):
     return ("Cancer" if label in CANCER else "Infectious" if label in INFECTIOUS else "Maternal/neonatal" if label in MATNEO
-            else "Injuries" if label in INJURY else "NCD")
+            else "NCD")
 
 
 def funding():

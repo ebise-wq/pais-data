@@ -155,13 +155,13 @@ Notes: [`funding/README.md`](funding/README.md)
 
 ### NIH funding vs disease burden, FY2025
 
-NIH funding in FY2025 against disease burden (GBD 2023, US or global) for 68 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, about 3× the money; R² about 0.35). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $205M: 17× below (90% range 12–23), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend.
+NIH funding in FY2025 against disease burden (GBD 2023, US or global) for 66 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, about 3× the money; R² about 0.35). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $205M: 17× below (90% range 12–24), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`nih_funding/funding_vs_burden_fy2025.csv`](nih_funding/funding_vs_burden_fy2025.csv) | One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched. | 73 |
+| [`nih_funding/funding_vs_burden_fy2025.csv`](nih_funding/funding_vs_burden_fy2025.csv) | One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched. | 71 |
 | [`nih_funding/nih_rcdc_2026-11-30.csv`](nih_funding/nih_rcdc_2026-11-30.csv) | NIH's RCDC table: all 332 categories, funding in $ millions for FY2008–FY2025, FY2023–24 on the new method, and NIH's footnote numbers. | 332 |
 
 Notes: [`nih_funding/README.md`](nih_funding/README.md)
