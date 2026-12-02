@@ -157,7 +157,9 @@ labelling by the "Activity as treatment" rule: any exercise or activity treatmen
 ## Results
 
 All results use the "activity as treatment" rule (any paper or trial whose treatment is physical activity or
-exercise counts as `psychosomatic`) and show `neutral` and `unclear` as one category, "neutral or unclear".
+exercise counts as `psychosomatic`, shown in red on the charts as "Psychosomatic/activity") and show `neutral` and
+`unclear` as one category, "neutral or unclear". Each chart names its categories to the right of the last column
+instead of a legend.
 Haiku decided the activity rule for 193 candidate papers and 252 candidate trials picked by keyword (all
 others count as "no"); Opus checked one random batch of each blind: 93% agreement on papers (kappa 0.86), 95%
 on trials (kappa 0.89). It moved 50 papers and 133 trial rows to `psychosomatic` (`override` column).
