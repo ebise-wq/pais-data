@@ -37,24 +37,21 @@ def chart(name, version, wide=False, rct_only=False, number=False):
     sub = ("Randomised trials" if rct_only else "Trials") + (" started per year" if number else ", share by start year")
     data = {d: counts(d, rct_only, number) for d in ("ME/CFS", "Long COVID")}
     fmt = (lambda v: f"{v:.0f}" if v >= 1 or v == 0 else f"{v:.1f}") if number else None
-    note = "Numbers: % psychosomatic/rehab" if not number else "Numbers: psychosomatic/rehab trials per year"
     if wide:
         fig = plt.figure(figsize=(14, 7.6)); fs, tfs = 15, 19
         fig.text(M, 0.93, title, fontsize=26, fontweight="bold", va="baseline")
         fig.text(M, 0.885, sub, fontsize=15, color=MUTED, va="baseline")
-        fig.text(M, 0.85, note, fontsize=15, color=FRAMES[0][2], fontweight="semibold", va="baseline")
     else:
         fig = plt.figure(figsize=(5.2, 10.2)); fs, tfs = 12.5, 16
         fig.text(M, 0.962, title, fontsize=19, fontweight="bold", va="baseline")
         fig.text(M, 0.937, sub, fontsize=12, color=MUTED, va="baseline")
-        fig.text(M, 0.915, note, fontsize=12, color=FRAMES[0][2], fontweight="semibold", va="baseline")
     top_val = max(max(sum(v) for v in data[d][1]) for d in data) if number else 1
     yl = ylab_width(fs, number, top_val * 1.1)
     if wide:
-        a1, a2 = layout(fig, True, 150, yl, 0.73, 0.22, split=0.55)
+        a1, a2 = layout(fig, True, 150, yl, 0.75, 0.22, split=0.55)
         xt1, xt2 = [1995, 2000, 2005, 2010, 2015, 2020, 2025], [2021, 2022, 2023, 2024, 2025, 2026]
     else:
-        a1, a2 = layout(fig, False, 118, yl, 0.855, 0.17, gap=0.15)
+        a1, a2 = layout(fig, False, 118, yl, 0.87, 0.17, gap=0.15)
         xt1, xt2 = [2000, 2010, 2020], [2021, 2023, 2025]
     e, v, _ = data["ME/CFS"]
     area_panel(a1, e, v, FRAMES, fs, "ME/CFS", tfs, xt1, number, None, names=False, fmt=fmt, trans=0.7)
@@ -77,4 +74,4 @@ if __name__ == "__main__":
             print(("randomised " if rct else "") + d, [(f"{a}-{b - 1}", k, f"{x[0] * 100:.0f}%") for (a, b), x, k in zip(e, v, n)])
         for wide in (False, True):
             for number in (False, True):
-                chart(("trials_rct" if rct else "trials") + ("_n" if number else "") + ".png", "v7", wide, rct, number)
+                chart(("trials_rct" if rct else "trials") + ("_n" if number else "") + ".png", "v8", wide, rct, number)

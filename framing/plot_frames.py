@@ -26,12 +26,13 @@ M = 0.055
 # Psychosomatic includes every activity, exercise or rehabilitation treatment, hence the name "Psychosomatic/rehab"
 # (user's wording, 2026-12-02).
 # Neutral and unclear are shown as one category (user's request, 2026-11-29: readers could not tell them apart).
-FRAMES = [("psychosomatic", "Psychosomatic/rehab", RED), ("mixed", "Mixed", VIOLET), ("neutral", "Neutral or unclear", GREY),
+# Mixed is shown with neutral and unclear (user's request, 2026-12-02: a parsimonious chart); the data keep it apart.
+FRAMES = [("psychosomatic", "Psychosomatic/rehab", RED), ("neutral", "Neutral, mixed or unclear", GREY),
           ("biomedical", "Biomedical", MINT)]
 TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biological", MINT), ("treatment", "Treatment", VIOLET),
          ("clinical", "Clinical", "#d6e6dc"), ("psychological", "Psychological", PEACH),
          ("review_opinion", "Review, opinion", GREY), ("other", "Other", DIM)]
-MAPS = {"frame": {"unclear": "neutral"}, "study_type": {"qualitative": "other"}}
+MAPS = {"frame": {"unclear": "neutral", "mixed": "neutral"}, "study_type": {"qualitative": "other"}}
 FOOT = "PubMed, 100 random papers per period (2020 in 2021)."
 FOOT_CITED = "PubMed, 100 random papers per period (2020 in 2021).\nCitations: NIH iCite, Nov 2026."
 
@@ -79,7 +80,7 @@ def save(fig, path):
 
 
 # Line breaks only between words, never inside one (user's request).
-WRAP = {"Psychosomatic/rehab": "Psychosomatic/\nrehab", "Neutral or unclear": "Neutral or\nunclear",
+WRAP = {"Psychosomatic/rehab": "Psychosomatic/\nrehab", "Neutral, mixed or unclear": "Neutral, mixed\nor unclear",
         "Review, opinion": "Review,\nopinion"}
 DARK = "#0e2a22"
 
@@ -162,17 +163,22 @@ def area_panel(ax, edges, vals, cats, fs, title, tfs, xticks, number=False, band
     unit = ymax / ax_h                                            # data units per point
     ax_w = pos.width * fig.get_figwidth() * 72
     dx = (edges[-1][1] - edges[0][0]) / ax_w
-    lfs = fs - 0.5
-    for k, ((x0, x1), vv) in enumerate(zip(edges, vals)):
-        txt = fmt(vv[0]) if fmt else f"{vv[0] * 100:.0f}%"
-        half = len(txt) * lfs * 0.33 * dx
-        xc = min(max((x0 + x1) / 2, edges[0][0] + half + 2 * dx), edges[-1][1] - half - 2 * dx)
-        inside = (vv[0] / ymax >= 0.12) and not band                 # room inside the red area
-        if inside:
-            ax.text(xc, vv[0] / 2, txt, ha="center", va="center", fontsize=lfs, color=DARK, fontweight="bold", zorder=5)
-        else:
-            top = band[k][1] if band else vv[0]
-            ax.text(xc, top + 5 * unit, txt, ha="center", va="bottom", fontsize=lfs, color=DARK, fontweight="bold", zorder=5)
+    lfs = fs - 2                                                  # small numbers, inside their own area
+    for k, ha in ((0, "left"), (len(vals) - 1, "right")):         # first and last period only
+        xk = edges[0][0] + 4 * dx if ha == "left" else edges[-1][1] - 4 * dx
+        cum0, last = 0, -1e9                                        # last: centre of the label below
+        gap = lfs * 1.35 * unit
+        for c, (key, _, col) in enumerate(cats):
+            v = vals[k][c]
+            txt = fmt(v) if fmt else f"{v * 100:.0f}%"
+            if v / unit >= lfs * 1.7:                              # band tall enough: inside, at its middle
+                y = max(cum0 + v / 2, last + gap)
+            elif c == 0:                                          # thin bottom band: just above it
+                y = max(cum0 + v + 0.8 * gap, last + gap)
+            else:
+                cum0 += v; continue
+            ax.text(xk, y, txt, ha=ha, va="center", fontsize=lfs, color=DARK, fontweight="bold", zorder=5)
+            last = y; cum0 += v
     # y numbers at the left edge of the figure (user's style), years under the axis
     lab = (lambda t: f"{t * 100:.0f}%") if not number else (lambda t: f"{t:,.0f}")
     for t in ticks:
@@ -255,26 +261,21 @@ def paper_vals(key, cats, cited, number):
 def chart(key, cats, title, sub, name, version, wide=False, cited=False, number=False):
     data = paper_vals(key, cats, cited, number)
     fmt = None if not number else (lambda v: f"{v:,.0f}")
-    what = "citations" if cited else "papers"
-    first = cats[0][1].lower()
-    note = (f"Numbers: % {first}" if not number else f"Numbers: {first} {what} per year")
     if wide:
         fig = plt.figure(figsize=(14, 7.6)); fs, tfs = 15, 19
         fig.text(M, 0.93, title, fontsize=26, fontweight="bold", va="baseline")
         fig.text(M, 0.885, sub, fontsize=15, color=MUTED, va="baseline")
-        fig.text(M, 0.85, note, fontsize=15, color=cats[0][2], fontweight="semibold", va="baseline")
     else:
         fig = plt.figure(figsize=(5.2, 10.2)); fs, tfs = 12.5, 16
         fig.text(M, 0.962, title, fontsize=19, fontweight="bold", va="baseline")
         fig.text(M, 0.937, sub, fontsize=12, color=MUTED, va="baseline")
-        fig.text(M, 0.915, note, fontsize=12, color=cats[0][2], fontweight="semibold", va="baseline")
     top_val = max(max(sum(v) for v in data[d][1]) for d in data) if number else 1
     yl = ylab_width(fs, number, top_val * 1.1)
     if wide:
-        a1, a2 = layout(fig, True, 150, yl, 0.73, 0.22)
+        a1, a2 = layout(fig, True, 150, yl, 0.75, 0.22)
         xt1, xt2 = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025], [2021, 2022, 2023, 2024, 2025, 2026]
     else:
-        a1, a2 = layout(fig, False, 118, yl, 0.855, 0.17, gap=0.15)
+        a1, a2 = layout(fig, False, 118, yl, 0.87, 0.17, gap=0.15)
         xt1, xt2 = [1990, 2000, 2010, 2020], [2021, 2023, 2025]
     e, v, b = data["ME/CFS"]
     area_panel(a1, e, v, cats, fs, "ME/CFS", tfs, xt1, number, None, names=False, fmt=fmt, trans=0.9)
@@ -322,5 +323,5 @@ if __name__ == "__main__":
             for number in (False, True):
                 tag = ("_cited" if cited else "") + ("_n" if number else "")
                 sub = SUBS[(cited, number)]
-                chart("frame", FRAMES, "Biomedical or psychosomatic?", sub, f"frames{tag}.png", "v9", wide, cited, number)
-                chart("study_type", TYPES, "What kind of paper?", sub, f"study_types{tag}.png", "v9", wide, cited, number)
+                chart("frame", FRAMES, "Biomedical or psychosomatic?", sub, f"frames{tag}.png", "v10", wide, cited, number)
+                chart("study_type", TYPES, "What kind of paper?", sub, f"study_types{tag}.png", "v10", wide, cited, number)
