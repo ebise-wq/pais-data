@@ -186,6 +186,14 @@
   22 countries; China, India and Brazil get none, at the user's request: no population-share estimates). After a new
   download or model run, update the path in `burden_countries/analyse.py` if needed, re-run it and rebuild.
 
+- NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
+  (ids and classes `nfb-`), copied from the 120-disease fragment (same trend bands, log/linear, groups, list, downloads)
+  plus a US / global burden switch; data `nih_funding/funding_vs_burden_fy2025.csv` from `analyse.py`. FY2025 RCDC
+  funding. Diseases follow one rule fixed in advance (comment above `MATCH`): only the papers chart's 120, and only where
+  NIH has a category for the same condition with the same scope. The user asked not to make case-by-case exclusions
+  and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
+  5; README explains). After a new RCDC pull (`fetch.py`) re-run `analyse.py` and rebuild.
+
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms
