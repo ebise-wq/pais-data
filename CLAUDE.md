@@ -196,6 +196,7 @@
   use the old navy colours; that's fine while their charts stay old or hidden.
 - Each folder has a README with method, choices, results and caveats. Update it with the outputs.
 - Readable on phones (user's mother): the framing charts draw their phone copy at 5.2 in wide, so a point is about a
-  screen pixel (labels 12.5 pt, titles 19 pt), and name categories to the right of the last column instead of a legend.
+  screen pixel (labels 12.5 pt, titles 19 pt), and name categories to the right of the last column instead of a legend, breaking lines only between words
+  (the red category is "Psychosomatic/rehab"; v65).
   Chart <img> tags carry width and height (from the PNG header), and the contents menu holds the chosen section in
   place for a moment while content above it loads (v64).

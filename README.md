@@ -188,7 +188,7 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
 
-In a random sample of 1,300 papers (100 per period), 12% of ME/CFS papers and 7% of long COVID papers are psychosomatic/activity: a psychosomatic frame, or physical activity or exercise as the treatment. About half of both are biomedical. Weighted by citations: 15% and 6%. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/activity before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all of them rehabilitation and exercise trials. Labels by Claude Haiku, checked by Claude Opus; a hand check of 20 abstracts agreed with Opus on 55% (kappa 0.43), never confusing biomedical with psychosomatic.
+In a random sample of 1,300 papers (100 per period), 12% of ME/CFS papers and 7% of long COVID papers are psychosomatic/rehab: a psychosomatic frame, or exercise, activity or rehabilitation as the treatment. About half of both are biomedical. Weighted by citations: 15% and 6%. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/rehab before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all of them rehabilitation and exercise trials. Labels by Claude Haiku, checked by Claude Opus; a hand check of 20 abstracts agreed with Opus on 55% (kappa 0.43), never confusing biomedical with psychosomatic.
 
 Page: https://data.howtosolveadisease.org/framing.html
 

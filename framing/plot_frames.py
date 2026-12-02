@@ -17,13 +17,14 @@ from chart_credit import add_credit
 HERE = os.path.dirname(os.path.abspath(__file__))
 BG, INK, MUTED = "#0e2a22", "#e9efe9", "#a7bdb2"
 MINT, PEACH, BLUE, VIOLET, GREY, DIM = "#9fd8b5", "#f2b880", "#7fb2f0", "#b48cf0", "#7f968b", "#3f5a50"
-RED = "#ef8a80"   # psychosomatic/activity (user's choice, 2026-12-02)
+RED = "#ef8a80"   # psychosomatic/rehab (user's choice, 2026-12-02)
 plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 13, "text.color": INK})
 M = 0.055
 # Order: the two categories that matter most sit at the two ends of each bar.
-# Psychosomatic includes every activity or exercise treatment, hence the name "Psychosomatic/activity".
+# Psychosomatic includes every activity, exercise or rehabilitation treatment, hence the name "Psychosomatic/rehab"
+# (user's wording, 2026-12-02).
 # Neutral and unclear are shown as one category (user's request, 2026-11-29: readers could not tell them apart).
-FRAMES = [("psychosomatic", "Psychosomatic/activity", RED), ("mixed", "Mixed", VIOLET), ("neutral", "Neutral or unclear", GREY),
+FRAMES = [("psychosomatic", "Psychosomatic/rehab", RED), ("mixed", "Mixed", VIOLET), ("neutral", "Neutral or unclear", GREY),
           ("biomedical", "Biomedical", MINT)]
 TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biological", MINT), ("treatment", "Treatment", VIOLET),
          ("clinical", "Clinical", "#d6e6dc"), ("psychological", "Psychological", PEACH),
@@ -81,8 +82,9 @@ def short(label):
     return f"{a}–\n{b}" if b else a
 
 
-WRAP = {"Psychosomatic/activity": "Psycho-\nsomatic/\nactivity", "Neutral or unclear": "Neutral or\nunclear",
-        "Review, opinion": "Review,\nopinion", "Epidemiological": "Epidemio-\nlogical", "Psychological": "Psycho-\nlogical"}
+# Line breaks only between words, never inside one (user's request).
+WRAP = {"Psychosomatic/rehab": "Psychosomatic/\nrehab", "Neutral or unclear": "Neutral or\nunclear",
+        "Review, opinion": "Review,\nopinion"}
 
 
 def right_labels(ax, sh, cats, x_last, fs):
@@ -112,10 +114,13 @@ def right_labels(ax, sh, cats, x_last, fs):
 
 
 def columns(ax, labels, data, ns, cats, fs, title, names=True, tfs=17):
+    base_fs = fs
     """Stacked 100% columns, time on the x axis; the first category sits at the bottom. With names=True the
     category names stand to the right of the last column (instead of a legend)."""
     fig = ax.figure
     ax_h = ax.get_position().height * fig.get_figheight()
+    col_pt = ax.get_position().width * fig.get_figwidth() * 72 / len(labels)
+    fs = min(fs, col_pt / 3.25)            # narrow columns (long COVID trials on phones): text a little smaller
     line = fs * 1.3 / 72 / ax_h            # one text line, in axis units
     for x, (lab, sh, n) in enumerate(zip(labels, data, ns)):
         bottom = 0
@@ -133,7 +138,7 @@ def columns(ax, labels, data, ns, cats, fs, title, names=True, tfs=17):
     ax.set_xlim(-0.5, len(labels) - 0.5); ax.set_ylim(0, 1); ax.axis("off")
     ax.set_title(title, loc="left", fontsize=tfs, fontweight="bold", color=INK, pad=8, x=0)
     if names:
-        right_labels(ax, data[-1], cats, len(labels) - 1, fs)
+        right_labels(ax, data[-1], cats, len(labels) - 1, base_fs)
 
 
 def panels(fig, wide, n1, n2, top, bottom, lab_w, gap=0.12):
@@ -172,13 +177,13 @@ def chart(key, cats, title, sub, name, version, wide=False, cited=False):
         fig = plt.figure(figsize=(14, 7.6)); fs, tfs = 15, 19
         fig.text(M, 0.93, title, fontsize=26, fontweight="bold", va="baseline")
         fig.text(M, 0.88, sub, fontsize=15, color=MUTED, va="baseline")
-        a1, a2 = panels(fig, True, len(me), len(lc), 0.76, 0.22, 0.13)
+        a1, a2 = panels(fig, True, len(me), len(lc), 0.76, 0.22, 0.145)
         foot = dict(y=0.06, fontsize=12)
     else:      # phones: drawn at about phone width, so points are about screen pixels
         fig = plt.figure(figsize=(5.2, 10.2)); fs, tfs = 12.5, 16
         fig.text(M, 0.962, title, fontsize=19, fontweight="bold", va="baseline")
         fig.text(M, 0.935, sub, fontsize=12, color=MUTED, va="baseline")
-        a1, a2 = panels(fig, False, len(me), len(lc), 0.875, 0.17, 0.235, gap=0.14)
+        a1, a2 = panels(fig, False, len(me), len(lc), 0.875, 0.17, 0.31, gap=0.14)
         foot = dict(y=0.07, fontsize=10)
     columns(a1, [short(s[1]) for s in me], [data[s] for s in me], [None] * len(me), cats, fs, "ME/CFS", names=False, tfs=tfs)
     columns(a2, [short(s[1]) for s in lc], [data[s] for s in lc], [None] * len(lc), cats, fs, "Long COVID", tfs=tfs)
@@ -218,6 +223,6 @@ if __name__ == "__main__":
             per = "% of citations per period" if cited else "% per period"
             tag = "_cited" if cited else ""
             chart("frame", FRAMES, "Biomedical or psychosomatic?", f"Frame of ME/CFS and long COVID papers, {per}",
-                  f"frames{tag}.png", "v6", wide, cited)
+                  f"frames{tag}.png", "v7", wide, cited)
             chart("study_type", TYPES, "What kind of paper?", f"Study type of ME/CFS and long COVID papers, {per}",
-                  f"study_types{tag}.png", "v6", wide, cited)
+                  f"study_types{tag}.png", "v7", wide, cited)

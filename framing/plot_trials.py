@@ -40,14 +40,14 @@ def chart(name, version, wide=False, rct_only=False):
         fig = plt.figure(figsize=(14, 7.8)); fs, tfs = 15, 19
         fig.text(M, 0.93, "Registered trials: which frame?", fontsize=26, fontweight="bold", va="baseline")
         fig.text(M, 0.88, sub, fontsize=15, color=MUTED, va="baseline")
-        a1, a2 = panels(fig, True, 6, 6, 0.75, 0.26, 0.13)
+        a1, a2 = panels(fig, True, 6, 6, 0.75, 0.26, 0.145)
         foot = dict(y=0.06, fontsize=12, s="Interventional trials on ClinicalTrials.gov and ISRCTN, by start year. 2026 so far. "
                     "Labels: Claude Haiku, checked by Claude Opus.")
     else:      # phones: about phone width, points about pixels
         fig = plt.figure(figsize=(5.2, 10.6)); fs, tfs = 12.5, 16
         fig.text(M, 0.963, "Registered trials: which frame?", fontsize=19, fontweight="bold", va="baseline")
         fig.text(M, 0.937, sub if not rct_only else "Randomised trials, % by start year", fontsize=12, color=MUTED, va="baseline")
-        a1, a2 = panels(fig, False, 6, 6, 0.875, 0.2, 0.235, gap=0.16)
+        a1, a2 = panels(fig, False, 6, 6, 0.875, 0.2, 0.31, gap=0.16)
         foot = dict(y=0.075, fontsize=10, s="ClinicalTrials.gov and ISRCTN, interventional.\n2026 so far. Labels: Claude Haiku and Opus.")
     panel(a1, "ME/CFS", rct_only, fs, tfs, False); panel(a2, "Long COVID", rct_only, fs, tfs, True)
     fig.text(M, foot["y"], foot["s"], fontsize=foot["fontsize"], color=MUTED, va="baseline", linespacing=1.35)
@@ -61,4 +61,4 @@ if __name__ == "__main__":
         for d in ("ME/CFS", "Long COVID"):
             print(("randomised " if rct else "") + d, [(lab.replace("\n", ""), n, f"{sh[0] * 100:.0f}% psych") for lab, sh, n in counts(d, rct)])
         for wide in (False, True):
-            chart("trials_rct.png" if rct else "trials.png", "v4", wide, rct)
+            chart("trials_rct.png" if rct else "trials.png", "v5", wide, rct)
