@@ -188,7 +188,7 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
 
-In a random sample of 1,300 papers (100 per period), 12% of ME/CFS papers and 7% of long COVID papers are psychosomatic/rehab: a psychosomatic frame, or exercise, activity or rehabilitation as the treatment. About half of both are biomedical. Weighted by citations: 15% and 6%. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/rehab before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all of them rehabilitation and exercise trials. Labels by Claude Haiku, checked by Claude Opus; a hand check of 20 abstracts agreed with Opus on 55% (kappa 0.43), never confusing biomedical with psychosomatic.
+Counting every paper with psychosomatic or rehab keywords and estimating the rest from a random sample, 12% of ME/CFS papers and 6% of long COVID papers are psychosomatic/rehab: a psychosomatic frame, or exercise, activity or rehabilitation as the treatment. The ME/CFS share rose from 4% in 1986–1990 to 18% in 2011–2015 and fell to 10% in 2021–2025; long COVID stays at 3–8% per year. About half of both literatures is biomedical. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/rehab before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all rehabilitation and exercise trials.
 
 Page: https://data.howtosolveadisease.org/framing.html
 
@@ -218,6 +218,8 @@ Frame of registered trials over time, randomised only, number per year: [`framin
 |---|---|---|
 | [`framing/frames_2026-11-29.csv`](framing/frames_2026-11-29.csv) | One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check). | 1,300 |
 | [`framing/trials_frames_2026-11-29.csv`](framing/trials_frames_2026-11-29.csv) | One row per registered ME/CFS or long COVID trial per disease (796 rows): registry (ClinicalTrials.gov or ISRCTN), start year, design from the registry (randomised or not, arms, masking, phase), frame, a hand `override` where set, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`. | 798 |
+| [`framing/census_frames_2026-12-02.csv`](framing/census_frames_2026-12-02.csv) | Every paper matching the psychosomatic or rehab keywords (3,146 rows, one per paper per disease): PMID, disease, period, title, frame (activity rule applied), activity_treatment, where the label came from (random sample, Haiku or Opus) and Haiku's reason. | 3,146 |
+| [`framing/census_estimates_2026-12-02.csv`](framing/census_estimates_2026-12-02.csv) | Per period and frame: papers, keyword papers, the estimated share with its 95% range, total citations and citation-weighted share. The frame charts are drawn from this table. | 65 |
 
 Notes: [`framing/README.md`](framing/README.md)
 

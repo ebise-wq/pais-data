@@ -191,7 +191,46 @@ Study type, weighted: ME/CFS 7% epidemiological, 27% biological, 12% treatment, 
 35% review or opinion; long COVID 22% epidemiological, 19% biological, 10% treatment, 7% clinical, 0.3%
 psychological, 37% review or opinion. Epidemiological long COVID papers rose from 16–17% in 2020–2022 to 27% in 2025.
 
-### Uncertainty
+### Keyword census (2026-12-02)
+
+The frame charts use a better estimate than the random sample alone (`census_fetch.py`, `census.py`). All 12,167
+paper records were downloaded (12,016 unique; 151 count for both diseases; about 30 PubMed records could not be
+read). In each period, every paper whose title or abstract matches a list of psychosomatic or rehab keywords
+(`KEYWORDS` in `census.py`: e.g. psychosomatic, psycholog, cognitive behavioural, CBT, graded, exercise,
+rehabilitation, physiotherapy, deconditioning, illness perception, somatisation, functional somatic,
+mindfulness, pacing) was labelled: 3,146 papers, of which 347 were already in the random sample and 2,772 new
+(Haiku labelled all new ones; Opus blind-checked 3 random batches of 122: final psychosomatic/rehab or not 96%
+agreement, kappa 0.91; frame 86%, kappa 0.80; activity rule 98%, kappa 0.95). Papers that do not match are
+estimated from the random-sample papers that do not match. The keywords catch 115 of the 125 psychosomatic/rehab
+papers in the random sample; papers they miss are covered by that second part. Dropped from the list because they
+matched many papers and few psychosomatic ones: "psychiatr", "coping", "physical activit".
+
+Psychosomatic/rehab share per period (95% range from the non-keyword part only; citation-weighted share uses NIH
+iCite counts for all papers, pulled 2026-12-02):
+
+| Period | Papers | Keyword papers | Psychosomatic/rehab | 95% range | Share of citations |
+|---|---|---|---|---|---|
+| ME/CFS 1986–1990 | 142 | 14 | 4.0% | 2.6–8.8% | 5% |
+| ME/CFS 1991–1995 | 584 | 115 | 6.5% | 5.7–10.8% | 10% |
+| ME/CFS 1996–2000 | 627 | 178 | 9.7% | 8.9–14.0% | 16% |
+| ME/CFS 2001–2005 | 628 | 217 | 13.1% | 13.1–16.9% | 14% |
+| ME/CFS 2006–2010 | 674 | 224 | 13.7% | 13.7–17.2% | 17% |
+| ME/CFS 2011–2015 | 774 | 261 | 18.3% | 17.4–22.9% | 18% |
+| ME/CFS 2016–2020 | 883 | 295 | 14.1% | 14.1–17.8% | 10% |
+| ME/CFS 2021–2025 | 1,084 | 300 | 10.1% | 8.7–14.7% | 8% |
+| Long COVID 2020–2021 | 618 | 125 | 3.4% | 3.4–7.0% | 2% |
+| Long COVID 2022 | 1,244 | 291 | 5.3% | 4.3–10.4% | 3% |
+| Long COVID 2023 | 1,612 | 324 | 5.4% | 4.6–9.7% | 4% |
+| Long COVID 2024 | 1,757 | 409 | 7.6% | 6.7–12.1% | 7% |
+| Long COVID 2025 | 1,569 | 393 | 6.2% | 6.2–10.3% | 5% |
+
+Over all periods: ME/CFS 12.1% psychosomatic/rehab, 36.7% neutral, mixed or unclear, 51.2% biomedical (by
+citations 13.3%, 28.6%, 58.1%); long COVID 6.0%, 46.3%, 47.7% (by citations 3.4%, 49.5%, 47.2%). The ranges sit
+mostly above the estimate, because their width comes from psychosomatic/rehab papers that the keywords miss. The
+ME/CFS share rose from 4% (1986–1990) to 18% (2011–2015) and fell to 10% (2021–2025); long COVID stays at 3–8%.
+The study-type charts and the tables below still use the random sample only.
+
+### Uncertainty (random sample only)
 
 With 100 papers per period, the psychosomatic/rehab share has a wide 95% range (Wilson interval). A band on the
 chart was tried and dropped (it did not read well), so the ranges are here:
