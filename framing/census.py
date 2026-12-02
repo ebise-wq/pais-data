@@ -12,7 +12,7 @@ Steps. `python3 -I framing/census.py batches` writes framing/cache/kbatch_XXX.js
 each, shuffled with seed 6418) for labelling. `python3 -I framing/census.py merge` reads the labels
 (cache/labels/khaiku_*.json, kopus_*.json: frame plus activity_treatment), applies the activity rule, and writes
 framing/census_frames_<date>.csv (one row per keyword paper per disease) and framing/census_estimates_<date>.csv
-(per period and category: share, 95% range, papers per year).
+(per period and category: share, 95% range, total citations and citation-weighted share).
 Records come from census_fetch.py (cache/all_papers.json).
 """
 import collections, csv, datetime, glob, json, math, os, random, re, sys
@@ -74,6 +74,7 @@ def merge():
     allp = load_all()
     rows = sample_rows()
     sample = {r["pmid"]: r for r in rows}
+    cites = json.load(open(os.path.join(CACHE, "icite_all.json")))   # NIH iCite, pulled 2026-12-02
     labs = {}
     for who in ("khaiku", "kopus"):                     # Opus wins where both labelled a paper
         for fn in sorted(glob.glob(os.path.join(LAB, who + "_*.json"))):
@@ -102,6 +103,14 @@ def merge():
         # scale K to the PubMed count (a few records could not be downloaded)
         Kn = K * N / max(len(recs), 1)
         non = [r for r in rows if r["disease"] == disease and r["stratum"] == stratum and not is_kw(allp[key].get(r["pmid"], r_rec(r)))]
+        # citations: keyword papers counted exactly; non-keyword papers by the citation-weighted share in the sample
+        kw_lab = {p: o["frame"] for o in out if o["disease"] == disease and o["stratum"] == stratum for p in [o["pmid"]]}
+        c_kw = collections.Counter()
+        for p, fr in kw_lab.items():
+            c_kw[fr] += cites.get(p, 0)
+        c_non_total = sum(cites.get(p, 0) for p, v in recs.items() if not is_kw(v)) * N / max(len(recs), 1)
+        c_total = sum(c_kw.values()) * N / max(len(recs), 1) + c_non_total
+        s_non_c = sum(int(r["citations"]) for r in non) or 1
         for f in FRAMES:
             k_non = sum(1 for r in non if r["frame"] == f)
             p_non = k_non / len(non) if non else 0
@@ -109,9 +118,12 @@ def merge():
             lo, hi = wilson(k_non, len(non))
             lo_s = (counts[f] / max(K, 1) * Kn + lo * (N - Kn)) / N
             hi_s = (counts[f] / max(K, 1) * Kn + hi * (N - Kn)) / N
+            pc_non = sum(int(r["citations"]) for r in non if r["frame"] == f) / s_non_c
+            c_share = (c_kw[f] * N / max(len(recs), 1) + pc_non * c_non_total) / max(c_total, 1)
             est.append({"disease": disease, "stratum": stratum, "papers": N, "keyword_papers": K, "keyword_labelled": K - counts[""],
                         "non_keyword_sample": len(non), "frame": f, "keyword_count": counts[f], "share": round(share, 4),
-                        "low95": round(lo_s, 4), "high95": round(hi_s, 4)})
+                        "low95": round(lo_s, 4), "high95": round(hi_s, 4), "citations_total": round(c_total),
+                        "citation_share": round(c_share, 4)})
     day = datetime.date.today()
     with open(os.path.join(HERE, f"census_frames_{day}.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)

@@ -33,7 +33,8 @@ TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biologica
          ("clinical", "Clinical", "#d6e6dc"), ("psychological", "Psychological", PEACH),
          ("review_opinion", "Review, opinion", GREY), ("other", "Other", DIM)]
 MAPS = {"frame": {"unclear": "neutral", "mixed": "neutral"}, "study_type": {"qualitative": "other"}}
-FOOT = "PubMed, 100 random papers per period (2020 in 2021)."
+FOOT = "PubMed: all papers with psychosomatic or rehab keywords, the rest\nestimated from 100 random papers per period (2020 in 2021)."
+FOOT_TYPES = "PubMed, 100 random papers per period (2020 in 2021)."
 FOOT_CITED = "PubMed, 100 random papers per period (2020 in 2021).\nCitations: NIH iCite, Nov 2026."
 
 rows = list(csv.DictReader(open(sorted(glob.glob(os.path.join(HERE, "frames_*.csv")))[-1])))
@@ -227,7 +228,35 @@ def period_edges(disease):
     return out
 
 
+def census_vals(cats, cited, number):
+    """Frame estimates from the keyword census (census.py): all keyword papers labelled, the rest estimated from the
+    random sample. Neutral, mixed and unclear are summed (MAPS)."""
+    fn = sorted(glob.glob(os.path.join(HERE, "census_estimates_*.csv")))
+    if not fn:
+        return None
+    est = list(csv.DictReader(open(fn[-1])))
+    out = {}
+    for d in ("ME/CFS", "Long COVID"):
+        st = [s for s in STRATA if s[0] == d]
+        edges = period_edges(d)
+        vals = []
+        for s, (x0, x1) in zip(st, edges):
+            rows_s = [e for e in est if e["disease"] == d and e["stratum"] == s[1]]
+            col = "citation_share" if cited else "share"
+            sh = collections.Counter()
+            for e in rows_s:
+                sh[MAPS["frame"].get(e["frame"], e["frame"])] += float(e[col])
+            total = float(rows_s[0]["citations_total"] if cited else rows_s[0]["papers"]) / (x1 - x0) if number else 1
+            vals.append([sh[k] * total for k, _, _ in cats])
+        out[d] = (edges, vals, None)
+    return out
+
+
 def paper_vals(key, cats, cited, number):
+    if key == "frame":
+        c = census_vals(cats, cited, number)
+        if c:
+            return c
     """Per disease: edges, values per period, and the 95% range of the first category (None for study type)."""
     rng = np.random.default_rng(2026)
     out = {}
@@ -282,7 +311,7 @@ def chart(key, cats, title, sub, name, version, wide=False, cited=False, number=
     e, v, b = data["Long COVID"]
     lx2 = a2.get_position().x0 - yl / (fig.get_figwidth() * 72) if wide else M
     area_panel(a2, e, v, cats, fs, "Long COVID", tfs, xt2, number, None, names=True, fmt=fmt, trans=0.3, left_x=lx2)
-    foot = FOOT_CITED if cited else FOOT
+    foot = (FOOT if key == "frame" else FOOT_TYPES) + ("\nCitations: NIH iCite, Dec 2026." if cited else "")
     fig.text(M, 0.08 if not wide else 0.075, foot, fontsize=10 if not wide else 12, color=MUTED, va="baseline", linespacing=1.35)
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide" if wide else "", name))
