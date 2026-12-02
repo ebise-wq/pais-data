@@ -80,7 +80,7 @@
   the square version.
   Solid copies and downloads both paint the same glow as the page (light from the top left; `glow()` in
   the chart scripts, `paintBg()` in the fragment).
-- Downloads (v29): every interactive chart has one "Download" button (topic pages only) that opens a menu:
+- Downloads (v29): every interactive chart has one download button (topic pages only) that opens a menu:
   "Square image" (first; 1600 × 1600) or "As on screen". Mark the element to capture with `data-dl="<file
   stem>"`, plus optional `data-dl-skip` (selectors left out, e.g. controls), `data-dl-title` /
   `data-dl-title-from` / `data-dl-sub-from` (a header drawn above), `data-dl-source` and `data-dl-ver` (footer
@@ -96,6 +96,9 @@
   their own height add `window.dlExtra(el)` to it (the 131-disease chart and the funding scatter), so they
   fill the square instead of leaving bands above and below. Text in downloads is a bit larger than on the page
   (titles about 1.65rem; `.dl-capturing` rules in the page CSS; larger canvas header and footer).
+  The button is a small icon (v67, user's request, so it takes no line of its own): floated at the right of the
+  panel's heading (its first H2-H4 child, else its first child), z-index above the heading, but under it while a
+  sticky title is pinned (`.dl:has(+ .stk.stuck)`); the menu opens downwards.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
   download (`window.dlFonts()` inlines the page's Google Fonts, latin subset). The card's side padding is

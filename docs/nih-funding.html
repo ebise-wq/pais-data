@@ -94,12 +94,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
 .overview .dl { display: none; }
-.dl { position: relative; display: flex; justify-content: flex-end; margin: 0.5rem 0 0; }
-.dl-btn { font: 500 0.88rem var(--f-body); color: var(--ocean); background: none; border: 1px solid var(--line);
-  border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; }
-.dl-btn::before { content: "↓ "; }
-.dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
-.dl-menu { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
+.dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
+/* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
+.dl:has(+ .stk.stuck) { z-index: 3; }
+.dl-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ocean); background: none;
+  border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.dl-btn:hover, .dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
+.dl .dl-btn svg { display: block; width: 18px !important; height: 18px !important; margin: 0 !important; }
+.dl-btn.busy { animation: dl-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes dl-pulse { to { opacity: 0.35; } }
+.dl-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
   background: #10302a; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
 .dl-menu[hidden] { display: none; }
 .dl-cover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 30, 24, 0.92);
@@ -862,7 +866,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v66 · built 2026-12-02</span>
+  <span class="ver">v67 · built 2026-12-02</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1071,10 +1075,14 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
   }
   roots.forEach(function (root) {
     var box = document.createElement("div"); box.className = "dl";
-    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true">Download</button>' +
+    // a small icon floated at the right of the panel's title (or its first row), so it takes no line of its own
+    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
       '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-fmt="square">Square image</button>' +
       '<button type="button" role="menuitem" data-fmt="screen">As on screen</button></div>';
-    root.appendChild(box);
+    var head = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); }) || root.firstElementChild;
+    root.insertBefore(box, head);
     var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
     function open(o) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
     btn.addEventListener("click", function (ev) { ev.stopPropagation(); open(menu.hidden); });
@@ -1082,8 +1090,8 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     menu.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
         open(false); var fmt = b.dataset.fmt, c = root.dataset.dlCustom;
-        btn.disabled = true; btn.textContent = "Preparing…";
-        var done = function () { btn.disabled = false; btn.textContent = "Download"; };
+        btn.disabled = true; btn.classList.add("busy");
+        var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
         Promise.resolve(c && window.DL_CUSTOM && window.DL_CUSTOM[c] ? window.DL_CUSTOM[c](fmt) : generic(root, fmt))
           .then(done, function (e) { done(); alert("Sorry, the image could not be made in this browser."); console.error(e); });
       });
