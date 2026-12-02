@@ -261,13 +261,20 @@ footer .licence { flex-basis: 100%; max-width: 44rem; line-height: 1.55; scroll-
 footer .licence p + p { margin-top: 0.6rem; }
 footer .licence b { color: var(--ink); font-weight: 600; }
 /* credit row under every interactive chart, as in the downloads */
-.credit-row { margin-top: 0.7rem; padding-top: 0.65rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 1rem; font: 500 0.95rem/1.45 var(--f-body); color: var(--muted); }
-.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; }
+.credit-row { margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font: 500 0.8rem/1.4 var(--f-body); color: var(--muted); }
+.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
 .credit-row b { font-weight: 600; color: var(--ink); }
 .credit-row i { font-style: normal; }
 .credit-row .pub { color: var(--ocean); }
-.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; }
+.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.94em; }
+/* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
+.pfoot { margin-top: 0.6rem; container-type: inline-size; }
+.pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot .credit-row { margin-top: 0.3rem; }
+/* narrow panels (phones): slightly smaller text, so the credit stays on one line */
+@container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
+@container (max-width: 312px) { .pfoot-src { font-size: 0.72rem; } .pfoot .credit-row { font-size: 0.72rem; } }
 .credit-row .lic:hover { color: var(--ink); }
 
 dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
@@ -383,7 +390,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers">
+    <div class="bvr-card" id="bvr-c-papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v40">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -391,7 +398,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
       <div class="bvr-legend" id="bvr-lg1"></div>
       <div class="bvr-plot" id="bvr-sc-papers"></div>
     </div>
-    <div class="bvr-card" data-dl="trials-vs-burden" data-dl-custom="bvr-sc-trials">
+    <div class="bvr-card" data-dl="trials-vs-burden" data-dl-custom="bvr-sc-trials" data-dl-source="ClinicalTrials.gov, GBD 2023, ME/CFS burden model" data-dl-ver="v40" data-foot-source="ClinicalTrials.gov, GBD 2023, ME/CFS model">
       <h3>Trials per year vs disease burden</h3>
       <p class="bvr-sub">Interventional trials on ClinicalTrials.gov. <span class="bvr-scl">Log scales.</span></p>
       <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
@@ -401,7 +408,6 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
   </div>
   
   <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v40</span></div>
-  <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
 </div>
 <script>
 (function(){
@@ -1083,7 +1089,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
 </style>
 <div class="fnd" id="fnd">
   <div class="fnd-grid2">
-    <div class="fnd-card" data-card="bars" data-dl="funding-bars" data-dl-square-width="720" data-dl-skip=".fnd-view,.fnd-opts,.fnd-tip" data-dl-source="budgets: Eurostat GBARD and national sources; papers and citations: SCImago (Scopus)" data-dl-ver="v10">
+    <div class="fnd-card" data-card="bars" data-dl="funding-bars" data-dl-square-width="720" data-dl-skip=".fnd-view,.fnd-opts,.fnd-tip" data-dl-source="budgets: Eurostat GBARD and national sources; papers and citations: SCImago (Scopus)" data-foot-source="Eurostat, national budgets, SCImago" data-dl-ver="v10">
       <div class="fnd-seg fnd-view" role="group" aria-label="View">
         <button type="button" data-v="budget">Budget</button><button type="button" data-v="ratio">Output per budget</button>
       </div>
@@ -1094,7 +1100,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
       <div class="fnd-plot"></div>
       <p class="fnd-note"></p>
     </div>
-    <div class="fnd-card" data-card="scat" data-dl="funding-output-vs-budget" data-dl-skip=".fnd-opts,.fnd-tip" data-dl-source="budgets: Eurostat GBARD and national sources; papers and citations: SCImago (Scopus)" data-dl-ver="v10">
+    <div class="fnd-card" data-card="scat" data-dl="funding-output-vs-budget" data-dl-skip=".fnd-opts,.fnd-tip" data-dl-source="budgets: Eurostat GBARD and national sources; papers and citations: SCImago (Scopus)" data-foot-source="Eurostat, national budgets, SCImago" data-dl-ver="v10">
       <h3 class="fnd-title"></h3>
       <p class="fnd-sub"></p>
       <div class="fnd-bar-row fnd-opts"></div>
@@ -1105,7 +1111,6 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   
   <div class="fnd-foot"><span>Data: funding/biomedical_rnd_2024.csv</span><span>v11</span></div>
-  <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
 </div>
 <script>
 (function () {
@@ -1539,7 +1544,7 @@ if (tb) {
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v5">
       <h3>NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="nfb-ctl"><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -1550,7 +1555,6 @@ if (tb) {
   </div>
   
   <div class="nfb-foot"><span>Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v5</span></div>
-  <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
 </div>
 <script>
 (function(){
@@ -2005,9 +2009,6 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
 .pme-t { font-size: 0.88rem; color: var(--muted); line-height: 1.35; font-variant-numeric: tabular-nums; }
 .pme-poster svg { display: block; width: 100%; height: auto; }
 .pme svg text { font-family: var(--f-body); }
-.pme-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font: 400 0.75rem/1.5 var(--f-mono);
-  color: var(--faint); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; }
-.pme-foot a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
 .pme-tog { display: inline-flex; justify-self: start; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
 .pme-tog input { width: 16px; height: 16px; accent-color: var(--sunset); }
 .pme-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
@@ -2041,7 +2042,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
     <button type="button" id="pme-tab2" aria-pressed="false">Dysautonomia and MCAS</button>
   </div>
 
-  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-skip=".pme-foot" data-dl-source="illustrative model; prevalence based on Dutch estimates; severity: GBD, EQ-5D (Denmark, Australia)" data-dl-ver="v13">
+  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="illustrative model; prevalence based on Dutch estimates; severity: GBD, EQ-5D (Denmark, Australia)" data-dl-ver="v13" data-foot-source="Illustrative model, Dutch data, GBD, EQ-5D">
     <h3 id="pme-ttl">ME is about half of PAIS patients, but most of the PAIS disease burden</h3>
     <p class="pme-lede">Post-Acute Infection Syndromes</p>
     <div class="pme-panels">
@@ -2050,11 +2051,9 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
       <div class="pme-pn"><div class="pme-hd"><span class="pme-hl"><em id="pme-kB">–</em> of the PAIS disease burden is ME</span><span class="pme-t" id="pme-tB"></span></div>
         <svg id="pme-vB" viewBox="0 0 380 304" role="img" aria-label="Euler diagram of PAIS disease burden by trigger and ME"></svg></div>
     </div>
-    <div class="pme-foot"><span>Illustrative model · prevalence based on Dutch estimates · severity: <a href="https://doi.org/10.1001/jama.2022.18931" target="_blank" rel="noopener">GBD</a>, EQ-5D <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4492975" target="_blank" rel="noopener">DK</a> <a href="https://link.springer.com/article/10.1007/s11136-023-03498-8" target="_blank" rel="noopener">AU</a></span><span>v13</span></div>
-    <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
   </div>
 
-  <div class="pme-poster" id="pme-p2" hidden data-dl="pais-overlap" data-dl-square-width="860" data-dl-skip=".pme-foot" data-dl-source="rough estimate; dysautonomia = OI/POTS; MCAS = mast cell activation syndrome; overlaps approximate" data-dl-ver="v13">
+  <div class="pme-poster" id="pme-p2" hidden data-dl="pais-overlap" data-dl-square-width="860" data-dl-source="rough estimate; dysautonomia = OI/POTS; MCAS = mast cell activation syndrome; overlaps approximate" data-dl-ver="v13" data-foot-source="Rough estimate; overlaps approximate">
     <h3>How Long COVID, ME, dysautonomia and MCAS may overlap</h3>
     <p class="pme-lede">Rough estimate.</p>
     <div class="pme-panels">
@@ -2063,8 +2062,6 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
       <div class="pme-pn"><div class="pme-hd"><span class="pme-hl">Disease burden</span></div>
         <svg id="pme-vSb" viewBox="0 0 380 300" role="img" aria-label="Euler diagram of disease burden: Long COVID, ME, dysautonomia and MCAS"></svg></div>
     </div>
-    <div class="pme-foot"><span>Dysautonomia = OI/POTS · MCAS = mast cell activation syndrome · overlaps approximate</span><span>v13</span></div>
-    <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
   </div>
 
   <label class="pme-tog"><input type="checkbox" id="pme-hide" checked> Hide numbers</label>
@@ -2299,23 +2296,21 @@ setTab(location.hash==="#pme-symptoms"?2:1);
 .gmo-big .n { font-size: 2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .gmo-big .u { font-size: 1rem; }
 .gmo-range { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
-.gmo-credit { grid-column: 1 / -1; }
 .gmo svg { display: block; width: 100%; margin-top: 8px; }
 </style>
 <div class="gmo" id="gmo-root">
-  <div class="gmo-panel">
+  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
     <div class="gmo-lab">People living with it now · CCC</div>
     <div class="gmo-big"><span class="n" id="gmo-casesN"></span><span class="u">people</span></div>
     <div class="gmo-range" id="gmo-casesR"></div>
     <svg id="gmo-hCases" role="img" aria-label="Distribution of people living with ME/CFS"></svg>
   </div>
-  <div class="gmo-panel">
+  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
     <div class="gmo-lab">Disease burden per year now · CCC</div>
     <div class="gmo-big"><span class="n" id="gmo-dalyN"></span><span class="u">DALYs</span></div>
     <div class="gmo-range" id="gmo-dalyR"></div>
     <svg id="gmo-hDaly" role="img" aria-label="Distribution of disability-adjusted life years"></svg>
   </div>
-  <div class="gmo-credit"><div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div></div>
 </div>
 <script>
 (function () {
@@ -2405,11 +2400,9 @@ setTab(location.hash==="#pme-symptoms"?2:1);
 .mcc-hatch { background: repeating-linear-gradient(135deg, var(--faint) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--faint); }
 .mcc button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
 .mcc-hint { font-size: 0.85rem; color: var(--faint); margin: 0.5rem 0 0; }
-.mcc-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem;
-  flex-wrap: wrap; margin-top: 0.8rem; }
 </style>
 <div class="mcc" id="mcc">
-  <div class="mcc-card" data-dl="mecfs-papers-by-country" data-dl-skip=".mcc-bar,.mcc-hint,.mcc-foot,.mcc-tip" data-dl-source="PubMed, OpenAlex; TCM and rodent studies left out" data-dl-ver="v3">
+  <div class="mcc-card" data-dl="mecfs-papers-by-country" data-dl-skip=".mcc-bar,.mcc-hint,.mcc-tip" data-dl-source="PubMed, OpenAlex; TCM and rodent studies left out" data-dl-ver="v3" data-foot-source="PubMed, OpenAlex">
     <div class="mcc-bar">
       <div class="mcc-seg" role="group" aria-label="Measure" data-k="share">
         <button type="button" data-v="0" aria-pressed="true">Papers</button><button type="button" data-v="1" aria-pressed="false">Share</button>
@@ -2420,8 +2413,6 @@ setTab(location.hash==="#pme-symptoms"?2:1);
     <div class="mcc-plot" id="mcc-plot"></div>
     <div class="mcc-leg" id="mcc-leg"></div>
     
-    <div class="mcc-foot"><span>PubMed (title search, by year added) · countries from PubMed and OpenAlex affiliations · TCM and rat/mouse studies left out</span><span>v3</span></div>
-    <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
   </div>
 </div>
 <script>
@@ -2649,11 +2640,9 @@ render();
 .py-pick button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: none; }
 .py-pick button[aria-pressed="true"] i { display: inline-block; }
 .py button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
-.py-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem;
-  flex-wrap: wrap; margin-top: 0.8rem; }
 </style>
 <div class="py" id="py">
-  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-foot,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023, ME/CFS and long COVID from the ME/CFS model" data-dl-ver="v11">
+  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023, ME/CFS and long COVID from the ME/CFS model" data-dl-ver="v13" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, ME/CFS model">
     <div class="py-bar">
       <div class="py-seg" role="group" aria-label="Measure" data-k="m">
         <button type="button" data-v="papers" aria-pressed="true">Papers</button><button type="button" data-v="trials" aria-pressed="false">Trials</button>
@@ -2672,8 +2661,6 @@ render();
       <input type="search" id="py-q" placeholder="Search, e.g. asthma" aria-label="Search diseases">
       <div class="py-list" id="py-list"></div>
     </details>
-    <div class="py-foot"><span>ClinicalTrials.gov, PubMed · DALYs: GBD 2023; ME/CFS and long COVID from the ME/CFS model (CCC)</span><span>v13</span></div>
-    <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
   </div>
 </div>
 <script>
@@ -2853,7 +2840,7 @@ render();
   </div>
   <span class="stats">22 charts · 38 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v65 · built 2026-12-02</span>
+  <span class="ver">v66 · built 2026-12-02</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -2952,6 +2939,19 @@ window.dlFonts = function () {
 };
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
+// credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
+// download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
+(function () {
+  document.querySelectorAll("[data-dl], [data-foot]").forEach(function (root) {
+    if (root.querySelector(".credit-row")) return;
+    var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
+    f.className = "pfoot";
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.textContent = "Data: " + src + (d.dlVer ? " · " + d.dlVer : ""); f.appendChild(s); }
+    f.insertAdjacentHTML("beforeend", "<div class=\"credit-row\"><span class=\"who\"><b>Siebe Rozendal</b><i>\u00b7</i><span class=\"pub\">How To Solve A Disease?</span></span><a class=\"lic\" href=\"#licence\">CC BY 4.0</a></div>");
+    root.appendChild(f);
+  });
+})();
 (function () {
   var roots = document.querySelectorAll("[data-dl]");
   if (!roots.length) return;
@@ -2975,7 +2975,7 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.credit-row" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };

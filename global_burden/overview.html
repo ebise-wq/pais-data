@@ -13,23 +13,21 @@
 .gmo-big .n { font-size: 2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .gmo-big .u { font-size: 1rem; }
 .gmo-range { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
-.gmo-credit { grid-column: 1 / -1; }
 .gmo svg { display: block; width: 100%; margin-top: 8px; }
 </style>
 <div class="gmo" id="gmo-root">
-  <div class="gmo-panel">
+  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
     <div class="gmo-lab">People living with it now · CCC</div>
     <div class="gmo-big"><span class="n" id="gmo-casesN"></span><span class="u">people</span></div>
     <div class="gmo-range" id="gmo-casesR"></div>
     <svg id="gmo-hCases" role="img" aria-label="Distribution of people living with ME/CFS"></svg>
   </div>
-  <div class="gmo-panel">
+  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
     <div class="gmo-lab">Disease burden per year now · CCC</div>
     <div class="gmo-big"><span class="n" id="gmo-dalyN"></span><span class="u">DALYs</span></div>
     <div class="gmo-range" id="gmo-dalyR"></div>
     <svg id="gmo-hDaly" role="img" aria-label="Distribution of disability-adjusted life years"></svg>
   </div>
-  <div class="gmo-credit">__CREDIT__</div>
 </div>
 <script>
 (function () {

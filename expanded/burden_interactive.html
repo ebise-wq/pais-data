@@ -80,7 +80,7 @@
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers">
+    <div class="bvr-card" id="bvr-c-papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v40">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -88,7 +88,7 @@
       <div class="bvr-legend" id="bvr-lg1"></div>
       <div class="bvr-plot" id="bvr-sc-papers"></div>
     </div>
-    <div class="bvr-card" data-dl="trials-vs-burden" data-dl-custom="bvr-sc-trials">
+    <div class="bvr-card" data-dl="trials-vs-burden" data-dl-custom="bvr-sc-trials" data-dl-source="ClinicalTrials.gov, GBD 2023, ME/CFS burden model" data-dl-ver="v40" data-foot-source="ClinicalTrials.gov, GBD 2023, ME/CFS model">
       <h3>Trials per year vs disease burden</h3>
       <p class="bvr-sub">Interventional trials on ClinicalTrials.gov. <span class="bvr-scl">Log scales.</span></p>
       <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
@@ -97,7 +97,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-dl-ver="v40">
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-foot-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v40">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -111,7 +111,7 @@
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
   </div>
-  <div class="bvr-card">
+  <div class="bvr-card" data-foot data-dl-source="PubMed, ClinicalTrials.gov, GBD, ME/CFS model" data-dl-ver="v40">
     <h3>Does the choice of diseases matter?</h3>
     <p class="bvr-sub">All ME/CFS shortfall and rank, by comparator set.</p>
     <table class="bvr-sens" id="bvr-sens"></table>
@@ -136,7 +136,6 @@
   </details>
   <!-- more:end -->
   <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v40</span></div>
-  __CREDIT__
 </div>
 <script>
 (function(){

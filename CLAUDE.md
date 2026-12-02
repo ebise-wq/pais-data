@@ -202,9 +202,17 @@
   (bold, ink) · "How To Solve A Disease?" (mint) · "CC BY 4.0" (muted).
   - Chart PNGs: call `add_credit(fig, version)` from `tools/chart_credit.py` last, before `save()`. It ends
     the lowest text line (the source) with " · <version>" and draws the rule and credit under it.
-  - Interactive fragments: write `__CREDIT__` after their footer; the build puts in the credit row (`.credit-row`;
-    on the page "CC BY 4.0" sits at the right end with no dot and links to `#licence`). Downloads leave the
-    row out (`.credit-row` is in the skip list) and draw their own footer, which ends in "· CC BY 4.0".
+  - Panel footers (v66, user's request, so a screenshot of one panel carries the credit): the page script adds a
+    footer to every `[data-dl]` element and every `[data-foot]` element (panels without a download, e.g. the
+    comparator-set table, the global model's country table, the overview's two model cards): a small line
+    "Data: <source> · <version>" (from `data-dl-source`, or the shorter `data-foot-source` when the download's source
+    is too long for a phone, and `data-dl-ver`), then the credit row (`.pfoot`). Kept to two lines, about 45px, on
+    phones from 375px wide: keep `data-foot-source` short (one line at ~330px, 0.78rem Inter), and the credit
+    shrinks a little in narrow panels (container queries on `.pfoot`). Panels no longer write their own source line
+    or `__CREDIT__`. Downloads leave the footer out (`.pfoot` and `.credit-row` are in the skip list; the custom
+    scatter exporters draw from data) and draw their own footer, which ends in "· CC BY 4.0".
+  - `__CREDIT__` (the credit row alone; on the page "CC BY 4.0" sits at the right end with no dot and links to
+    `#licence`) is now only at the end of the global ME/CFS model fragment, under its method sections.
 - Old charts (`"old": true`) and the hidden 13-disease charts were not redrawn with the credit.
 
 ## Conventions
