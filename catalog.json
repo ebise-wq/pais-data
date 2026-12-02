@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 62,
+  "page_version": 63,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -416,12 +416,12 @@
       "title": "Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026",
       "folder": "framing/",
       "readme": "framing/README.md",
-      "finding": "In a random sample of 1,300 papers (100 per period), 12% of ME/CFS papers and 7% of long COVID papers work in a psychosomatic frame, counting every activity or exercise treatment as psychosomatic; about half of both are biomedical. Weighted by citations: 15% and 6%. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic before 2010 to 13–21% since; long COVID trials are 18–29% psychosomatic per year, almost all of them rehabilitation and exercise trials. Labels by Claude Haiku, checked by Claude Opus; a hand check of 20 abstracts agreed with Opus on 55% (kappa 0.43), never confusing biomedical with psychosomatic.",
+      "finding": "In a random sample of 1,300 papers (100 per period), 12% of ME/CFS papers and 7% of long COVID papers are psychosomatic/activity: a psychosomatic frame, or physical activity or exercise as the treatment. About half of both are biomedical. Weighted by citations: 15% and 6%. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/activity before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all of them rehabilitation and exercise trials. Labels by Claude Haiku, checked by Claude Opus; a hand check of 20 abstracts agreed with Opus on 55% (kappa 0.43), never confusing biomedical with psychosomatic.",
       "charts": [
         {
           "file": "framing/frames.png",
           "title": "Frame of ME/CFS and long COVID papers, by period",
-          "caption": "Psychosomatic, mixed, neutral or unclear, or biomedical, as % of 100 random papers per period (or of their citations).",
+          "caption": "Psychosomatic/activity, mixed, neutral or unclear, or biomedical, as % of 100 random papers per period (or of their citations).",
           "script": "framing/plot_frames.py",
           "solid": true,
           "wide": true,

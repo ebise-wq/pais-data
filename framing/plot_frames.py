@@ -17,11 +17,13 @@ from chart_credit import add_credit
 HERE = os.path.dirname(os.path.abspath(__file__))
 BG, INK, MUTED = "#0e2a22", "#e9efe9", "#a7bdb2"
 MINT, PEACH, BLUE, VIOLET, GREY, DIM = "#9fd8b5", "#f2b880", "#7fb2f0", "#b48cf0", "#7f968b", "#3f5a50"
+RED = "#ef8a80"   # psychosomatic/activity (user's choice, 2026-12-02)
 plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 13, "text.color": INK})
 M = 0.055
 # Order: the two categories that matter most sit at the two ends of each bar.
+# Psychosomatic includes every activity or exercise treatment, hence the name "Psychosomatic/activity".
 # Neutral and unclear are shown as one category (user's request, 2026-11-29: readers could not tell them apart).
-FRAMES = [("psychosomatic", "Psychosomatic", PEACH), ("mixed", "Mixed", VIOLET), ("neutral", "Neutral or unclear", GREY),
+FRAMES = [("psychosomatic", "Psychosomatic/activity", RED), ("mixed", "Mixed", VIOLET), ("neutral", "Neutral or unclear", GREY),
           ("biomedical", "Biomedical", MINT)]
 TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biological", MINT), ("treatment", "Treatment", VIOLET),
          ("clinical", "Clinical", "#d6e6dc"), ("psychological", "Psychological", PEACH),
@@ -79,8 +81,38 @@ def short(label):
     return f"{a}–{b[2:]}" if b else a
 
 
+WRAP = {"Psychosomatic/activity": "Psychosomatic/\nactivity", "Neutral or unclear": "Neutral or\nunclear",
+        "Review, opinion": "Review,\nopinion", "Epidemiological": "Epidemio-\nlogical", "Psychological": "Psycho-\nlogical"}
+
+
+def right_labels(ax, sh, cats, x_last, fs):
+    """Category names to the right of the last column, each at its segment's middle, pushed apart where they
+    would overlap (with a short leader line). Replaces a legend."""
+    fig = ax.figure
+    ax_h = ax.get_position().height * fig.get_figheight()
+    line = fs * 1.25 / 72 / ax_h
+    labs = [WRAP.get(lab, lab) for _, lab, _ in cats]
+    h = [(l.count("\n") + 1) * line for l in labs]
+    mids, bottom = [], 0
+    for v in sh:
+        mids.append(bottom + v / 2); bottom += v
+    pad = 0.15 * line
+    y = []
+    for i, m in enumerate(mids):
+        y.append(max(m, h[i] / 2) if i == 0 else max(m, y[-1] + (h[i - 1] + h[i]) / 2 + pad))
+    if y[-1] + h[-1] / 2 > 1:
+        y[-1] = 1 - h[-1] / 2
+        for i in range(len(y) - 2, -1, -1):
+            y[i] = min(y[i], y[i + 1] - (h[i] + h[i + 1]) / 2 - pad)
+    for (k, _, col), lab, yi, m in zip(cats, labs, y, mids):
+        tc = "#8aa69a" if col == DIM else col
+        if abs(yi - m) > 0.01:
+            ax.plot([x_last + 0.42, x_last + 0.5], [m, yi], color=tc, lw=1, alpha=0.8, clip_on=False, solid_capstyle="round")
+        ax.text(x_last + 0.54, yi, lab, ha="left", va="center", fontsize=fs, color=tc, fontweight="semibold", linespacing=1.05)
+
+
 def columns(ax, labels, data, ns, cats, fs, title):
-    """Stacked 100% columns, time on the x axis; the first category sits at the bottom."""
+    """Stacked 100% columns, time on the x axis; the first category sits at the bottom; names on the right."""
     for x, (lab, sh, n) in enumerate(zip(labels, data, ns)):
         bottom = 0
         for (k, _, col), v in zip(cats, sh):
@@ -95,6 +127,21 @@ def columns(ax, labels, data, ns, cats, fs, title):
             ax.text(x, -0.095, f"n={n}", ha="center", va="top", fontsize=fs - 0.5, color=MUTED)
     ax.set_xlim(-0.5, len(labels) - 0.5); ax.set_ylim(0, 1); ax.axis("off")
     ax.set_title(title, loc="left", fontsize=17, fontweight="bold", color=INK, pad=10, x=0)
+    right_labels(ax, data[-1], cats, len(labels) - 1, fs)
+
+
+def panels(fig, wide, n1, n2, top, bottom, lab_w):
+    """Two panels: side by side (wide) or stacked; each leaves room for its labels on the right.
+    Column widths match between panels (n1 and n2 columns)."""
+    if wide:
+        gap = 0.035
+        avail = 1 - 2 * M - 2 * lab_w - gap
+        w1, w2 = avail * n1 / (n1 + n2), avail * n2 / (n1 + n2)
+        return (fig.add_axes([M, bottom, w1, top - bottom]),
+                fig.add_axes([M + w1 + lab_w + gap, bottom, w2, top - bottom]))
+    w1 = 1 - 2 * M - lab_w
+    hh = (top - bottom - 0.12) / 2
+    return (fig.add_axes([M, bottom + hh + 0.12, w1, hh]), fig.add_axes([M, bottom, w1 * n2 / n1, hh]))
 
 
 def legend(fig, cats, y, dy):
@@ -116,20 +163,16 @@ def chart(key, cats, title, sub, name, version, wide=False, cited=False):
     me = [s for s in STRATA if s[0] == "ME/CFS"]
     lc = [s for s in STRATA if s[0] == "Long COVID"]
     if wide:
-        fig = plt.figure(figsize=(14, 7.2)); fs = 11
-        fig.text(M, 0.935, title, fontsize=22, fontweight="bold", va="baseline")
-        fig.text(M, 0.89, sub, fontsize=13, color=MUTED, va="baseline")
-        legend(fig, cats, 0.84, 0.05)
-        wtot = 1 - 2 * M - 0.05; w1 = wtot * 8 / 13
-        a1 = fig.add_axes([M, 0.22, w1, 0.52]); a2 = fig.add_axes([M + w1 + 0.05, 0.22, wtot - w1, 0.52])
+        fig = plt.figure(figsize=(14, 7)); fs = 11
+        fig.text(M, 0.93, title, fontsize=22, fontweight="bold", va="baseline")
+        fig.text(M, 0.885, sub, fontsize=13, color=MUTED, va="baseline")
+        a1, a2 = panels(fig, True, len(me), len(lc), 0.78, 0.2, 0.085)
         foot_y, foot_fs = 0.06, 10
     else:
-        fig = plt.figure(figsize=(7.5, 11)); fs = 10.5
+        fig = plt.figure(figsize=(7.5, 10.6)); fs = 10.5
         fig.text(M, 0.96, title, fontsize=21, fontweight="bold", va="baseline")
-        fig.text(M, 0.933, sub, fontsize=12.5, color=MUTED, va="baseline")
-        legend(fig, cats, 0.896, 0.028)
-        w = 1 - 2 * M
-        a1 = fig.add_axes([M, 0.56, w, 0.26]); a2 = fig.add_axes([M, 0.18, w * 5 / 8, 0.26])
+        fig.text(M, 0.932, sub, fontsize=12.5, color=MUTED, va="baseline")
+        a1, a2 = panels(fig, False, len(me), len(lc), 0.865, 0.16, 0.16)
         foot_y, foot_fs = 0.06, 9.5
     columns(a1, [short(s[1]) for s in me], [data[s] for s in me], [None] * len(me), cats, fs, "ME/CFS")
     columns(a2, [short(s[1]) for s in lc], [data[s] for s in lc], [None] * len(lc), cats, fs, "Long COVID")
@@ -169,6 +212,6 @@ if __name__ == "__main__":
             per = "% of citations per period" if cited else "% per period"
             tag = "_cited" if cited else ""
             chart("frame", FRAMES, "Biomedical or psychosomatic?", f"Frame of ME/CFS and long COVID papers, {per}",
-                  f"frames{tag}.png", "v4", wide, cited)
+                  f"frames{tag}.png", "v5", wide, cited)
             chart("study_type", TYPES, "What kind of paper?", f"Study type of ME/CFS and long COVID papers, {per}",
-                  f"study_types{tag}.png", "v4", wide, cited)
+                  f"study_types{tag}.png", "v5", wide, cited)

@@ -8,7 +8,7 @@ import collections, csv, glob, os, sys
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from plot_frames import FRAMES, MAPS, INK, MUTED, M, legend, save, columns
+from plot_frames import FRAMES, MAPS, INK, MUTED, M, save, columns, panels
 from chart_credit import add_credit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,16 +35,15 @@ def panel(ax, disease, rct_only, fs):
 
 
 def chart(name, version, wide=False, rct_only=False):
-    fig = plt.figure(figsize=(13, 7.4) if wide else (7.5, 11.2))
+    fig = plt.figure(figsize=(14.5, 7.4) if wide else (7.5, 11.2))
     top = 0.935 if wide else 0.96
     fig.text(M, top, "Registered trials: which frame?", fontsize=22 if wide else 21, fontweight="bold", va="baseline")
     sub = "Randomised ME/CFS and long COVID trials, % by start year" if rct_only else "ME/CFS and long COVID trials, % by start year"
     fig.text(M, top - (0.045 if wide else 0.027), sub, fontsize=13 if wide else 12.5, color=MUTED, va="baseline")
-    legend(fig, FRAMES, top - (0.095 if wide else 0.062), 0.05 if wide else 0.027)
     if wide:
-        a1 = fig.add_axes([M, 0.25, 0.42, 0.5]); a2 = fig.add_axes([M + 0.47, 0.25, 0.42, 0.5]); fs = 12
+        a1, a2 = panels(fig, True, 6, 6, 0.77, 0.23, 0.08); fs = 11
     else:
-        a1 = fig.add_axes([M, 0.58, 1 - 2 * M, 0.25]); a2 = fig.add_axes([M, 0.19, 1 - 2 * M, 0.25]); fs = 11.5
+        a1, a2 = panels(fig, False, 6, 6, 0.865, 0.18, 0.16); fs = 11.5
     panel(a1, "ME/CFS", rct_only, fs); panel(a2, "Long COVID", rct_only, fs)
     fig.text(M, 0.06 if wide else 0.06, "Interventional trials on ClinicalTrials.gov and ISRCTN, by start year. 2026 so far. "
              "Labels: Claude Haiku, checked by Claude Opus." if wide else
@@ -60,4 +59,4 @@ if __name__ == "__main__":
         for d in ("ME/CFS", "Long COVID"):
             print(("randomised " if rct else "") + d, [(lab.replace("\n", ""), n, f"{sh[0] * 100:.0f}% psych") for lab, sh, n in counts(d, rct)])
         for wide in (False, True):
-            chart("trials_rct.png" if rct else "trials.png", "v2", wide, rct)
+            chart("trials_rct.png" if rct else "trials.png", "v3", wide, rct)
