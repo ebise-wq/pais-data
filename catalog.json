@@ -281,7 +281,7 @@
       "title": "NIH funding vs disease burden, FY2025",
       "folder": "nih_funding/",
       "readme": "nih_funding/README.md",
-      "finding": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for 72 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, under 3× the money; R² about 0.28). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $187M: 16× below (90% range 11–22), second only to neck pain. Long COVID, with an estimate for RECOVER, sits about on the trend.",
+      "finding": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for 69 diseases, matched the way NIH itself does. Funding rises only weakly with burden (10× the burden, about 3× the money; R² about 0.35). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $204M: 17× below (90% range 12–24), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend.",
       "charts": [],
       "data": [
         {

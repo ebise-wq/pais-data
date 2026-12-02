@@ -70,7 +70,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v3">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v4">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
     <div class="nfb-ctl"><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -87,17 +87,18 @@
       <li>How to read a shortfall: across diseases, NIH funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS, long COVID and HIV/AIDS are not part of the trend.</li>
       <li>Funding is NIH's own estimate per research category (RCDC) for FY2025 (October 2024 to September 2025). NIH finds these categories by text-mining grant descriptions; one grant can count for several diseases. They are not budget lines. FY2025 is close to earlier years for most diseases (typically within about 15%); COVID-19 research halved.</li>
       <li>ME/CFS and long COVID, as in the papers and trials charts: classic ME/CFS and all ME/CFS (classic plus post-COVID) both use NIH's ME/CFS figure ($12M). Long COVID uses NIH's long COVID figure ($98M) plus an estimate for RECOVER, NIH's main long COVID programme, which NIH reports separately because it is paid from pandemic money. RECOVER started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for FY2025–2029, without a split by year; spread evenly, that is about $132M for FY2025, so long COVID gets about $230M (ringed: an estimate). Long COVID + classic ME/CFS adds the ME/CFS figure. The two ME/CFS figures overlap with the long COVID ones: post-COVID ME counts in both.</li>
-      <li>Diseases: 72 that can be matched to a Global Burden of Disease cause, following NIH's own matching from its 2019 report, minus broad groups (such as “Cancer” or “Lung”) and categories that sit inside another one, plus 18 clean one-to-one matches. The data table and the README list every match.</li>
+      <li>Diseases: 69 that can be matched to a Global Burden of Disease cause, following NIH's own matching from its 2019 report, minus broad groups (such as “Cancer” or “Lung”) and categories that sit inside another one, plus 15 clean one-to-one matches. The data table and the README list every match.</li>
+      <li>Left out, as in the papers and trials charts, because the funding and the burden cover different things: neck pain and low back pain (most research on them is filed under broader pain categories, so their own categories miss most of it) and alcohol use disorders (NIH's alcohol category covers all research on drinking and its effects; the burden is the disorder alone).</li>
       <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death, from GBD 2023 (with its 95% interval), in the US or worldwide. GBD has no figure for ME/CFS or long COVID, so theirs comes from the ME/CFS burden model on this site (CCC criteria, 2026, with its 90% range).</li>
       <li>US or global burden: NIH is a US funder, but it pays for research that helps patients everywhere, and some of it (malaria, tuberculosis) is mainly for other countries. Malaria has no US burden in GBD, so it shows only with global burden.</li>
       <li>HIV/AIDS (ringed): NIH reports its whole AIDS budget for it, overhead and buildings included, so it is not comparable and is left out of the trend.</li>
-      <li>Which trend: by default every disease is compared with the trend of the 68 common worldwide diseases. You can pick the trend of all the diseases in the legend instead. “Mainly low-income regions” (blue) uses the same list as the papers and trials charts; of the matched diseases only malaria, tuberculosis, sickle cell disease and thalassaemia are on it, so their own trend rests on very few points.</li>
-      <li>The trend is rough. Burden explains less than a third of the differences in NIH funding (R² about 0.25–0.3). Ten times the burden goes with less than 3 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1825514938).</li>
+      <li>Which trend: by default every disease is compared with the trend of the 65 common worldwide diseases. You can pick the trend of all the diseases in the legend instead. “Mainly low-income regions” (blue) uses the same list as the papers and trials charts; of the matched diseases only malaria, tuberculosis, sickle cell disease and thalassaemia are on it, so their own trend rests on very few points.</li>
+      <li>The trend is rough. Burden explains about a third of the differences in NIH funding (R² about 0.3–0.35). Ten times the burden goes with about 3 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1825514938).</li>
       <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden or budget stretch the axes; the 4× and 8× buttons zoom in on the bottom left.</li>
     </ul>
   </details>
   <!-- more:end -->
-  <div class="nfb-foot"><span>Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v3</span></div>
+  <div class="nfb-foot"><span>Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v4</span></div>
   __CREDIT__
 </div>
 <script>
@@ -446,7 +447,7 @@ function table(){const t=$('nfb-tbl');if(!t)return;
   `<tr><td colspan="8" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[X.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v3',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v4',side:640};
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
   x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();}

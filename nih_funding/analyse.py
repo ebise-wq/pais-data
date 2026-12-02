@@ -15,6 +15,7 @@ Method (see README):
   Abuse), nested duplicates (Anorexia inside Eating Disorders, Headaches next to Migraine, Hodgkin's inside Lymphoma,
   Preterm inside Neonatal, Drug Abuse (NIDA only) next to Opioids and Methamphetamine) and the hepatitis categories
   (NIH matched them to acute hepatitis only). Clean one-to-one matches NIH did not have are added ("added").
+  EXCLUDE leaves out neck pain, low back pain and alcohol use disorders (category and burden cover different things).
 - Groups: "mainly low-income regions" is the list of the 120-disease charts; the rest are "common worldwide".
 - Trends: least squares of log10(funding) on log10(DALYs), per burden view, over the common worldwide diseases
   ("common"), all comparators ("all") or the low-income ones ("own"). HIV/AIDS is left out of every trend (NIH reports
@@ -117,6 +118,12 @@ MATCH = [
     ("Malaria", ["Malaria"], ["Malaria"], "NIH"),
 ]
 
+# Matched but left out, as in the 120-disease charts (expanded/README.md), because the funding category and the burden
+# cover different things: neck pain and low back pain are loosely bounded, and most research on them is filed under
+# broader categories (Chronic Pain, Pain Research), so their own categories ($4M and $80M) miss most of it; the alcohol
+# category covers all research on drinking and its effects (roughly NIAAA's portfolio), while the burden is the
+# disorder alone. Tension-type headache and conduct disorder, the other two left out there, have no RCDC category.
+EXCLUDE = {"Neck pain", "Low back pain", "Alcohol use disorders"}
 MECFS_CAT = "Chronic Fatigue Syndrome (ME/CFS)"
 LC_CAT = "Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID"
 # RECOVER, NIH's main long COVID programme, is paid from pandemic money and left out of NIH's long COVID category
@@ -185,6 +192,8 @@ def rows():
     F, DD = funding(), dalys()
     out = []
     for label, cats, causes, src in MATCH:
+        if label in EXCLUDE:
+            continue
         miss = [c for c in cats if c not in F] + [c.lstrip("-") for v in VIEWS for c in causes if c.lstrip("-") not in DD[v]]
         if miss:
             sys.exit(f"{label}: missing {miss}")
