@@ -1,8 +1,10 @@
 """Charts: frame and study type of ME/CFS and long COVID papers, by period. Run after merge_labels.py.
 
 Run from the repo root: python3 -I framing/plot_frames.py
-Writes framing/frames.png (frame) and framing/study_types.png (study type), each also weighted by citations
-(frames_cited.png, study_types_cited.png); the page switches between the four. Each is
+Stacked area charts with smooth steps (time on the x axis), one panel per disease. Writes framing/frames.png
+(frame) and framing/study_types.png (study type), each also by citations (_cited) and as numbers per year instead
+of shares (_n): eight views the page switches between. The frame charts carry the 95% range of the
+psychosomatic/rehab share as a light band (Wilson interval; bootstrap for citations). Each is
 transparent for the page, on solid green in framing/solid/, and landscape in framing/wide/ (and wide/solid/).
 Also prints the shares per stratum and the weighted totals per disease.
 """
@@ -30,7 +32,7 @@ TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biologica
          ("clinical", "Clinical", "#d6e6dc"), ("psychological", "Psychological", PEACH),
          ("review_opinion", "Review, opinion", GREY), ("other", "Other", DIM)]
 MAPS = {"frame": {"unclear": "neutral"}, "study_type": {"qualitative": "other"}}
-FOOT = "PubMed, 100 random papers per period.\nLabels: Claude Haiku, checked by Claude Opus."
+FOOT = "PubMed, 100 random papers per period (2020 in 2021).\nLabels: Claude Haiku, checked by Claude Opus."
 FOOT_CITED = "PubMed, 100 random papers per period. Citations:\nNIH iCite, Nov 2026. Labels: Claude Haiku and Opus."
 
 rows = list(csv.DictReader(open(sorted(glob.glob(os.path.join(HERE, "frames_*.csv")))[-1])))
@@ -76,23 +78,40 @@ def save(fig, path):
     g.remove()
 
 
-def short(label):
-    """1986-1990 -> '1986–' over '1990' (two lines, full years, readable on a phone); single years stay."""
-    a, _, b = label.partition("-")
-    return f"{a}–\n{b}" if b else a
-
-
 # Line breaks only between words, never inside one (user's request).
 WRAP = {"Psychosomatic/rehab": "Psychosomatic/\nrehab", "Neutral or unclear": "Neutral or\nunclear",
         "Review, opinion": "Review,\nopinion"}
+DARK = "#0e2a22"
 
 
-def right_labels(ax, sh, cats, x_last, fs):
-    """Category names to the right of the last column, each at its segment's middle, pushed apart where they
+def smooth_steps(x, edges, values, trans):
+    """A step curve (one value per period [x0, x1)) with smooth S-shaped changes at the period boundaries,
+    like a stepped area chart; straight edges at both ends."""
+    v = np.full_like(x, values[0], dtype=float)
+    for k in range(1, len(values)):
+        t = np.clip((x - edges[k][0]) / trans / 2 + 0.5, 0, 1)
+        v += (values[k] - values[k - 1]) * t * t * (3 - 2 * t)
+    return v
+
+
+def nice_ticks(top):
+    step = [1, 2, 2.5, 5, 10][0]
+    raw = top / 4
+    mag = 10 ** math.floor(math.log10(raw)) if raw > 0 else 1
+    for m in (1, 2, 2.5, 5, 10):
+        if m * mag >= raw:
+            step = m * mag; break
+    return [i * step for i in range(int(top // step) + 1)]
+
+
+def right_names(ax, sh, cats, x_end, fs, ymax):
+    """Category names to the right of the last period, each at its band's middle, pushed apart where they
     would overlap (with a short leader line). Replaces a legend."""
     fig = ax.figure
-    ax_h = ax.get_position().height * fig.get_figheight()
-    line = fs * 1.25 / 72 / ax_h
+    pos = ax.get_position()
+    ax_h, ax_w = pos.height * fig.get_figheight() * 72, pos.width * fig.get_figwidth() * 72
+    x0, x1 = ax.get_xlim(); dx = (x1 - x0) / ax_w             # data units per point
+    line = fs * 1.25 / ax_h * ymax
     labs = [WRAP.get(lab, lab) for _, lab, _ in cats]
     h = [(l.count("\n") + 1) * line for l in labs]
     mids, bottom = [], 0
@@ -102,92 +121,165 @@ def right_labels(ax, sh, cats, x_last, fs):
     y = []
     for i, m in enumerate(mids):
         y.append(max(m, h[i] / 2) if i == 0 else max(m, y[-1] + (h[i - 1] + h[i]) / 2 + pad))
-    if y[-1] + h[-1] / 2 > 1:
-        y[-1] = 1 - h[-1] / 2
+    if y[-1] + h[-1] / 2 > max(bottom, ymax * 0.98):
+        y[-1] = max(bottom, ymax * 0.98) - h[-1] / 2
         for i in range(len(y) - 2, -1, -1):
             y[i] = min(y[i], y[i + 1] - (h[i] + h[i + 1]) / 2 - pad)
     for (k, _, col), lab, yi, m in zip(cats, labs, y, mids):
         tc = "#8aa69a" if col == DIM else col
-        if abs(yi - m) > 0.01:
-            ax.plot([x_last + 0.42, x_last + 0.5], [m, yi], color=tc, lw=1, alpha=0.8, clip_on=False, solid_capstyle="round")
-        ax.text(x_last + 0.54, yi, lab, ha="left", va="center", fontsize=fs, color=tc, fontweight="semibold", linespacing=1.05)
+        if abs(yi - m) > 0.15 * line:
+            ax.plot([x_end + 2 * dx, x_end + 7 * dx], [m, yi], color=tc, lw=1, alpha=0.8, clip_on=False, solid_capstyle="round")
+        ax.text(x_end + 9 * dx, yi, lab, ha="left", va="center", fontsize=fs, color=tc, fontweight="semibold", linespacing=1.05)
 
 
-def columns(ax, labels, data, ns, cats, fs, title, names=True, tfs=17):
-    base_fs = fs
-    """Stacked 100% columns, time on the x axis; the first category sits at the bottom. With names=True the
-    category names stand to the right of the last column (instead of a legend)."""
+def area_panel(ax, edges, vals, cats, fs, title, tfs, xticks, number=False, band=None, names=True, fmt=None, trans=0.35,
+               left_x=None):
+    """Stacked area with smooth steps: vals[k][c] is category c in period k (a share, or a number per year).
+    band: (lo, hi) per period for the first category, drawn as a light band (95% range). The first category's
+    value is written at each step."""
     fig = ax.figure
-    ax_h = ax.get_position().height * fig.get_figheight()
-    col_pt = ax.get_position().width * fig.get_figwidth() * 72 / len(labels)
-    fs = min(fs, col_pt / 3.25)            # narrow columns (long COVID trials on phones): text a little smaller
-    line = fs * 1.3 / 72 / ax_h            # one text line, in axis units
-    for x, (lab, sh, n) in enumerate(zip(labels, data, ns)):
-        bottom = 0
-        for (k, _, col), v in zip(cats, sh):
-            if v:
-                ax.bar(x, v, bottom=bottom, width=0.82, color=col, edgecolor="#0e2a22", linewidth=1.1)
-                if v >= 0.085 or (v >= 0.06 and k == cats[0][0]):
-                    ax.text(x, bottom + v / 2, f"{v * 100:.0f}%", ha="center", va="center", fontsize=fs if v >= 0.085 else fs - 1.5,
-                            color=INK if col == DIM else "#0e2a22", fontweight="bold")
-            bottom += v
-        ax.text(x, -0.25 * line, lab, ha="center", va="top", fontsize=fs, color=INK, linespacing=1.05)
-        if n is not None:   # all n= on one line, below the tallest year label
-            rows = max(l.count("\n") + 1 for l in labels)
-            ax.text(x, -0.25 * line - (rows + 0.15) * line, f"n={n}", ha="center", va="top", fontsize=fs - 1.5, color=MUTED)
-    ax.set_xlim(-0.5, len(labels) - 0.5); ax.set_ylim(0, 1); ax.axis("off")
-    ax.set_title(title, loc="left", fontsize=tfs, fontweight="bold", color=INK, pad=8, x=0)
+    pos = ax.get_position(); ax_h = pos.height * fig.get_figheight() * 72
+    lx = M if left_x is None else left_x          # where this panel's title and y numbers start (figure fraction)
+    x = np.linspace(edges[0][0], edges[-1][1], 1200)
+    totals = [sum(v) for v in vals]
+    ymax = 1.0 if not number else max(totals + ([b[1] for b in band] if band else [])) * 1.12
+    ax.set_xlim(edges[0][0], edges[-1][1]); ax.set_ylim(0, ymax)
+    ticks = [0, 0.25, 0.5, 0.75, 1.0] if not number else nice_ticks(ymax * 0.97)
+    for t in ticks:
+        ax.axhline(t, color="#ffffff1f", lw=1, zorder=0)
+    cum = np.zeros_like(x)
+    for c, (k, _, col) in enumerate(cats):
+        v = smooth_steps(x, edges, [vv[c] for vv in vals], trans)
+        ax.fill_between(x, cum, cum + v, color=col, lw=0, zorder=2)
+        ax.plot(x, cum + v, color=DARK, lw=1.2, zorder=3)
+        cum = cum + v
+    ax.plot([edges[0][0]] * 2, [0, totals[0]], color=DARK, lw=1.2, zorder=3)
+    if band:
+        lo = smooth_steps(x, edges, [b[0] for b in band], trans); hi = smooth_steps(x, edges, [b[1] for b in band], trans)
+        ax.fill_between(x, lo, hi, color="#ffffff", alpha=0.32, lw=0, zorder=4)
+        ax.plot(x, lo, color="#ffffff", lw=0.8, alpha=0.7, zorder=4, ls=(0, (2, 2)))
+        ax.plot(x, hi, color="#ffffff", lw=0.8, alpha=0.7, zorder=4, ls=(0, (2, 2)))
+    unit = ymax / ax_h                                            # data units per point
+    ax_w = pos.width * fig.get_figwidth() * 72
+    dx = (edges[-1][1] - edges[0][0]) / ax_w
+    lfs = fs - 0.5
+    for k, ((x0, x1), vv) in enumerate(zip(edges, vals)):
+        txt = fmt(vv[0]) if fmt else f"{vv[0] * 100:.0f}%"
+        half = len(txt) * lfs * 0.33 * dx
+        xc = min(max((x0 + x1) / 2, edges[0][0] + half + 2 * dx), edges[-1][1] - half - 2 * dx)
+        inside = (vv[0] / ymax >= 0.12) and not band                 # room inside the red area
+        if inside:
+            ax.text(xc, vv[0] / 2, txt, ha="center", va="center", fontsize=lfs, color=DARK, fontweight="bold", zorder=5)
+        else:
+            top = band[k][1] if band else vv[0]
+            ax.text(xc, top + 5 * unit, txt, ha="center", va="bottom", fontsize=lfs, color=DARK, fontweight="bold", zorder=5)
+    # y numbers at the left edge of the figure (user's style), years under the axis
+    lab = (lambda t: f"{t * 100:.0f}%") if not number else (lambda t: f"{t:,.0f}")
+    for t in ticks:
+        ax.annotate(lab(t), (lx, t), xycoords=("figure fraction", "data"), ha="left", va="center", fontsize=fs - 1.5,
+                    color=MUTED, annotation_clip=False)
+    for xt in xticks:
+        ax.text(xt, -6 * unit, str(xt), ha="center", va="top", fontsize=fs - 1, color=INK)
+        ax.plot([xt, xt], [0, -3 * unit], color=MUTED, lw=1, clip_on=False)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_xticks([]); ax.set_yticks([]); ax.set_facecolor("none")
+    import matplotlib.transforms as mt
+    ax.text(lx, 1 + 14 * unit / ymax, title, transform=mt.blended_transform_factory(fig.transFigure, ax.transAxes), ha="left", va="bottom",
+            fontsize=tfs, fontweight="bold", color=INK)
     if names:
-        right_labels(ax, data[-1], cats, len(labels) - 1, base_fs)
+        right_names(ax, vals[-1], cats, edges[-1][1], fs, ymax)
 
 
-def panels(fig, wide, n1, n2, top, bottom, lab_w, gap=0.12):
-    """Two panels with equal column widths: side by side (wide) or stacked. Only the second (right or lower)
-    panel carries the category names, so lab_w of room is kept to its right."""
-    avail = 1 - 2 * M
+def ylab_width(fs, number, top=None):
+    """Room for the y numbers at the left (figure fraction is applied by the caller)."""
+    chars = 4 if not number else len(f"{top:,.0f}") + 0.5
+    return chars * (fs - 1.5) * 0.6 + 6           # points
+
+
+def layout(fig, wide, lab_w_pt, yl_pt, top, bottom, gap=0.14, split=0.62):
+    """Two panels: ME/CFS and long COVID. Wide: side by side; phone: stacked. Only long COVID carries names."""
+    W = fig.get_figwidth() * 72
+    left = M + yl_pt / W
     if wide:
-        mid = 0.04
-        cw = (avail - lab_w - mid) / (n1 + n2)
-        return (fig.add_axes([M, bottom, cw * n1, top - bottom]),
-                fig.add_axes([M + cw * n1 + mid, bottom, cw * n2, top - bottom]))
-    cw1, cw2 = avail / n1, min(avail / n1 * 1.15, (avail - lab_w) / n2)   # upper panel full width (no names)
+        avail = 1 - M - left - lab_w_pt / W - 0.05
+        w1 = avail * split
+        return (fig.add_axes([left, bottom, w1, top - bottom]),
+                fig.add_axes([left + w1 + 0.05 + yl_pt / W, bottom, avail - w1 - yl_pt / W, top - bottom]))
     hh = (top - bottom - gap) / 2
-    return (fig.add_axes([M, bottom + hh + gap, cw1 * n1, hh]), fig.add_axes([M, bottom, cw2 * n2, hh]))
+    return (fig.add_axes([left, bottom + hh + gap, 1 - M - left, hh]),
+            fig.add_axes([left, bottom, 1 - M - left - lab_w_pt / W, hh]))
 
 
-def legend(fig, cats, y, dy):
-    """Legend items placed one after another by their measured width, wrapping to a new row."""
-    r = fig.canvas.get_renderer(); x = M
-    for _, lab, col in cats:
-        sq = fig.text(x, y, "■", fontsize=15, color=col, va="baseline")
-        sw = sq.get_window_extent(r).width / fig.bbox.width + 0.006
-        t = fig.text(x + sw, y, lab, fontsize=12.5, color=INK, va="baseline")
-        w = sw + t.get_window_extent(r).width / fig.bbox.width
-        if x > M and x + w > 1 - M:
-            x, y = M, y - dy
-            sq.set_position((x, y)); t.set_position((x + sw, y))
-        x += w + 0.035
+def period_edges(disease):
+    out = []
+    for s in [s for s in STRATA if s[0] == disease]:
+        a, _, b = s[1].partition("-")
+        if s == ("Long COVID", "2020-2021"):   # 56 of its 618 papers are from 2020: drawn as 2021
+            a = b = "2021"
+        out.append((int(a), int(b or a) + 1))
+    return out
 
 
-def chart(key, cats, title, sub, name, version, wide=False, cited=False):
-    data = shares(key, cats, cited)
-    me = [s for s in STRATA if s[0] == "ME/CFS"]
-    lc = [s for s in STRATA if s[0] == "Long COVID"]
-    if wide:   # desktop topic pages, shown about 830 px wide
+def paper_vals(key, cats, cited, number):
+    """Per disease: edges, values per period, and the 95% range of the first category (None for study type)."""
+    rng = np.random.default_rng(2026)
+    out = {}
+    for d in ("ME/CFS", "Long COVID"):
+        st = [s for s in STRATA if s[0] == d]
+        edges = period_edges(d)
+        sh = shares(key, cats, cited)
+        vals, band = [], []
+        for s, (x0, x1) in zip(st, edges):
+            sub = [r for r in rows if (r["disease"], r["stratum"]) == s]
+            n_per_year = int(sub[0]["stratum_papers"]) / (x1 - x0)
+            w = np.array([int(r["citations"]) if cited else 1 for r in sub], dtype=float)
+            hit = np.array([MAPS[key].get(r[key], r[key]) == cats[0][0] for r in sub])
+            scale = (w.sum() / len(sub)) * n_per_year if number else 1    # papers (or citations) per year
+            vals.append([v * scale for v in sh[s]])
+            if key == "frame":
+                if not cited:
+                    lo, hi = wilson(int(hit.sum()), len(sub))
+                else:   # bootstrap: resample papers, recompute the citation share (or citations per year)
+                    idx = rng.integers(0, len(sub), (4000, len(sub)))
+                    ws, hs = w[idx], hit[idx]
+                    stat = (ws * hs).sum(1) / np.maximum(ws.sum(1), 1) if not number else (ws * hs).sum(1) / len(sub) * n_per_year
+                    lo, hi = np.percentile(stat, [2.5, 97.5])
+                    if number:
+                        band.append((lo, hi)); continue
+                band.append((lo * scale, hi * scale))
+        out[d] = (edges, vals, band if key == "frame" else None)
+    return out
+
+
+def chart(key, cats, title, sub, name, version, wide=False, cited=False, number=False):
+    data = paper_vals(key, cats, cited, number)
+    fmt = None if not number else (lambda v: f"{v:,.0f}")
+    if wide:
         fig = plt.figure(figsize=(14, 7.6)); fs, tfs = 15, 19
         fig.text(M, 0.93, title, fontsize=26, fontweight="bold", va="baseline")
         fig.text(M, 0.88, sub, fontsize=15, color=MUTED, va="baseline")
-        a1, a2 = panels(fig, True, len(me), len(lc), 0.76, 0.22, 0.145)
-        foot = dict(y=0.06, fontsize=12)
-    else:      # phones: drawn at about phone width, so points are about screen pixels
+    else:
         fig = plt.figure(figsize=(5.2, 10.2)); fs, tfs = 12.5, 16
         fig.text(M, 0.962, title, fontsize=19, fontweight="bold", va="baseline")
         fig.text(M, 0.935, sub, fontsize=12, color=MUTED, va="baseline")
-        a1, a2 = panels(fig, False, len(me), len(lc), 0.875, 0.17, 0.31, gap=0.14)
-        foot = dict(y=0.07, fontsize=10)
-    columns(a1, [short(s[1]) for s in me], [data[s] for s in me], [None] * len(me), cats, fs, "ME/CFS", names=False, tfs=tfs)
-    columns(a2, [short(s[1]) for s in lc], [data[s] for s in lc], [None] * len(lc), cats, fs, "Long COVID", tfs=tfs)
-    fig.text(M, foot["y"], FOOT_CITED if cited else FOOT, fontsize=foot["fontsize"], color=MUTED, va="baseline", wrap=True)
+    top_val = max(max(sum(v) for v in data[d][1]) for d in data) if number else 1
+    yl = ylab_width(fs, number, top_val * 1.1)
+    if wide:
+        a1, a2 = layout(fig, True, 150, yl, 0.76, 0.24)
+        xt1, xt2 = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025], [2021, 2022, 2023, 2024, 2025, 2026]
+    else:
+        a1, a2 = layout(fig, False, 118, yl, 0.875, 0.2, gap=0.15)
+        xt1, xt2 = [1990, 2000, 2010, 2020], [2021, 2023, 2025]
+    e, v, b = data["ME/CFS"]
+    area_panel(a1, e, v, cats, fs, "ME/CFS", tfs, xt1, number, b, names=False, fmt=fmt, trans=0.9)
+    e, v, b = data["Long COVID"]
+    lx2 = a2.get_position().x0 - yl / (fig.get_figwidth() * 72) if wide else M
+    area_panel(a2, e, v, cats, fs, "Long COVID", tfs, xt2, number, b, names=True, fmt=fmt, trans=0.3, left_x=lx2)
+    foot = FOOT_CITED if cited else FOOT
+    if key == "frame":
+        foot += ("\nLight band: 95% range (100 papers per period)." if not wide else "  Light band: 95% range (100 papers per period).")
+    fig.text(M, 0.075 if not wide else 0.07, foot, fontsize=10 if not wide else 12, color=MUTED, va="baseline", linespacing=1.35)
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide" if wide else "", name))
     plt.close(fig)
@@ -216,13 +308,16 @@ def report():
         print(f"psychosomatic {s[0]:10s} {s[1]:10s} {k:3d}%  (95% CI {lo * 100:.0f}–{hi * 100:.0f})")
 
 
+SUBS = {  # (frame or study type, citations?, number?) -> subtitle; one line on a phone
+    (False, False): "Share of papers, by period", (False, True): "Papers per year (estimated)",
+    (True, False): "Share of citations, by period", (True, True): "Citations to papers from each year (est.)"}
+
 if __name__ == "__main__":
     report()
     for wide in (False, True):
         for cited in (False, True):
-            per = "% of citations per period" if cited else "% per period"
-            tag = "_cited" if cited else ""
-            chart("frame", FRAMES, "Biomedical or psychosomatic?", f"Frame of ME/CFS and long COVID papers, {per}",
-                  f"frames{tag}.png", "v7", wide, cited)
-            chart("study_type", TYPES, "What kind of paper?", f"Study type of ME/CFS and long COVID papers, {per}",
-                  f"study_types{tag}.png", "v7", wide, cited)
+            for number in (False, True):
+                tag = ("_cited" if cited else "") + ("_n" if number else "")
+                sub = SUBS[(cited, number)]
+                chart("frame", FRAMES, "Biomedical or psychosomatic?", sub, f"frames{tag}.png", "v8", wide, cited, number)
+                chart("study_type", TYPES, "What kind of paper?", sub, f"study_types{tag}.png", "v8", wide, cited, number)

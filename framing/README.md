@@ -191,6 +191,41 @@ Study type, weighted: ME/CFS 7% epidemiological, 27% biological, 12% treatment, 
 35% review or opinion; long COVID 22% epidemiological, 19% biological, 10% treatment, 7% clinical, 0.3%
 psychological, 37% review or opinion. Epidemiological long COVID papers rose from 16–17% in 2020–2022 to 27% in 2025.
 
+### Uncertainty
+
+With 100 papers per period, the psychosomatic/rehab share has a wide 95% range (Wilson interval), drawn on the
+frame charts as a light band:
+
+| Period | Psychosomatic/rehab | 95% range |
+|---|---|---|
+| ME/CFS 1986–1990 | 4% | 2–10% |
+| ME/CFS 1991–1995 | 9% | 5–16% |
+| ME/CFS 1996–2000 | 7% | 3–14% |
+| ME/CFS 2001–2005 | 17% | 11–26% |
+| ME/CFS 2006–2010 | 12% | 7–20% |
+| ME/CFS 2011–2015 | 20% | 13–29% |
+| ME/CFS 2016–2020 | 16% | 10–24% |
+| ME/CFS 2021–2025 | 7% | 3–14% |
+| Long COVID 2020–2021 | 4% | 2–10% |
+| Long COVID 2022 | 8% | 4–15% |
+| Long COVID 2023 | 4% | 2–10% |
+| Long COVID 2024 | 9% | 5–16% |
+| Long COVID 2025 | 8% | 4–15% |
+
+Neighbouring periods overlap, so the chart shows a broad rise and fall for ME/CFS (higher in 2001–2020 than
+before or after) rather than year-to-year changes. The citation view uses a bootstrap (4,000 resamples of the 100
+papers) and is much wider, because one heavily cited paper can carry a period. These ranges cover sampling only;
+labelling error comes on top (see the hand check). The registered trials are all trials, not a sample, so their
+chart has no band; small periods (13 ME/CFS trials in 1995–2004) are still fragile to a few labels.
+
+### Charts
+
+Stacked area charts with smooth steps, time on the x axis, one panel per disease (`plot_frames.py`,
+`plot_trials.py`). Switches: frame or study type, papers or citations, and share or number per year. "Number per
+year" is the share times the papers in that period (from PubMed counts) divided by its years, so it is an
+estimate; for citations it is the citations of the sampled papers scaled the same way. Long COVID's 2020 papers
+(56) and trials (16) are drawn with 2021, and 2026 is the year so far.
+
 ### Weighted by citations
 
 Each paper counted by its citations (NIH iCite, pulled 2026-11-29; `citations` column). Psychosomatic share of

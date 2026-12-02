@@ -192,15 +192,27 @@ In a random sample of 1,300 papers (100 per period), 12% of ME/CFS papers and 7%
 
 Page: https://data.howtosolveadisease.org/framing.html
 
-<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers, by period"></a> <a href="framing/trials.png"><img src="framing/trials.png" width="260" alt="Frame of registered trials over time"></a>
+<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers over time"></a> <a href="framing/trials.png"><img src="framing/trials.png" width="260" alt="Frame of registered trials over time"></a>
 
-Frame of ME/CFS and long COVID papers, by period, study type: [`framing/study_types.png`](framing/study_types.png)
+Frame of ME/CFS and long COVID papers over time, frame, papers, number per year: [`framing/frames_n.png`](framing/frames_n.png)
 
-Frame of ME/CFS and long COVID papers, by period, frame, by citations: [`framing/frames_cited.png`](framing/frames_cited.png)
+Frame of ME/CFS and long COVID papers over time, frame, citations, share: [`framing/frames_cited.png`](framing/frames_cited.png)
 
-Frame of ME/CFS and long COVID papers, by period, study type, by citations: [`framing/study_types_cited.png`](framing/study_types_cited.png)
+Frame of ME/CFS and long COVID papers over time, frame, citations, number per year: [`framing/frames_cited_n.png`](framing/frames_cited_n.png)
 
-Frame of registered trials over time, randomised only: [`framing/trials_rct.png`](framing/trials_rct.png)
+Frame of ME/CFS and long COVID papers over time, study type, papers, share: [`framing/study_types.png`](framing/study_types.png)
+
+Frame of ME/CFS and long COVID papers over time, study type, papers, number per year: [`framing/study_types_n.png`](framing/study_types_n.png)
+
+Frame of ME/CFS and long COVID papers over time, study type, citations, share: [`framing/study_types_cited.png`](framing/study_types_cited.png)
+
+Frame of ME/CFS and long COVID papers over time, study type, citations, number per year: [`framing/study_types_cited_n.png`](framing/study_types_cited_n.png)
+
+Frame of registered trials over time, randomised only, share: [`framing/trials_rct.png`](framing/trials_rct.png)
+
+Frame of registered trials over time, all trials, number per year: [`framing/trials_n.png`](framing/trials_n.png)
+
+Frame of registered trials over time, randomised only, number per year: [`framing/trials_rct_n.png`](framing/trials_rct_n.png)
 
 | File | What it is | Rows |
 |---|---|---|

@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 65,
+  "page_version": 66,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -420,8 +420,8 @@
       "charts": [
         {
           "file": "framing/frames.png",
-          "title": "Frame of ME/CFS and long COVID papers, by period",
-          "caption": "Psychosomatic/rehab, mixed, neutral or unclear, or biomedical, as % of 100 random papers per period (or of their citations).",
+          "title": "Frame of ME/CFS and long COVID papers over time",
+          "caption": "Psychosomatic/rehab, mixed, neutral or unclear, or biomedical: share of 100 random papers per period, or estimated papers (or citations) per year. Light band: 95% range.",
           "script": "framing/plot_frames.py",
           "solid": true,
           "wide": true,
@@ -431,29 +431,45 @@
               "Study type"
             ],
             [
-              "By citations"
+              "Papers",
+              "Citations"
+            ],
+            [
+              "Share",
+              "Number per year"
             ]
           ],
           "views": {
-            "1,0": "framing/study_types.png",
-            "0,1": "framing/frames_cited.png",
-            "1,1": "framing/study_types_cited.png"
+            "0,0,1": "framing/frames_n.png",
+            "0,1,0": "framing/frames_cited.png",
+            "0,1,1": "framing/frames_cited_n.png",
+            "1,0,0": "framing/study_types.png",
+            "1,0,1": "framing/study_types_n.png",
+            "1,1,0": "framing/study_types_cited.png",
+            "1,1,1": "framing/study_types_cited_n.png"
           }
         },
         {
           "file": "framing/trials.png",
           "title": "Frame of registered trials over time",
-          "caption": "ME/CFS and long COVID trials on ClinicalTrials.gov and ISRCTN, by start year.",
+          "caption": "All registered ME/CFS and long COVID trials (ClinicalTrials.gov and ISRCTN): share by start year, or trials started per year.",
           "script": "framing/plot_trials.py",
           "solid": true,
           "wide": true,
           "switches": [
             [
+              "All trials",
               "Randomised only"
+            ],
+            [
+              "Share",
+              "Number per year"
             ]
           ],
           "views": {
-            "1": "framing/trials_rct.png"
+            "1,0": "framing/trials_rct.png",
+            "0,1": "framing/trials_n.png",
+            "1,1": "framing/trials_rct_n.png"
           }
         }
       ],
