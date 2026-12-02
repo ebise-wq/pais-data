@@ -10,13 +10,7 @@ Output: nih_funding/funding_vs_burden_fy2025.csv, one row per disease or group, 
 Method (see README):
 - Funding: NIH's FY2025 RCDC figure. Long COVID adds an estimate for RECOVER, which NIH leaves out of its long COVID
   category (footnote 11; see RECOVER below).
-- Matching: NIH's own matching of RCDC categories to GBD causes (2019 report, "Burden 2017 Matching_Final.xlsx"),
-  minus broad groups (Cancer, Heart Disease, Lung, Digestive Diseases, Injury, Mental Illness, Nutrition, Substance
-  Abuse), nested duplicates (Anorexia inside Eating Disorders, Headaches next to Migraine, Hodgkin's inside Lymphoma,
-  Preterm inside Neonatal, Drug Abuse (NIDA only) next to Opioids and Methamphetamine) and the hepatitis categories
-  (NIH matched them to acute hepatitis only). Clean one-to-one matches NIH did not have are added ("added").
-  EXCLUDE leaves out neck pain, low back pain and alcohol use disorders (category and burden cover different things),
-  injuries (interpersonal violence, self-harm) and risk factors (Hypertension).
+- Matching: the rule above MATCH; every other disease of the 120 is left out (README lists them by reason).
 - Groups: "mainly low-income regions" is the list of the 120-disease charts; the rest are "common worldwide".
 - Trends: least squares of log10(funding) on log10(DALYs), per burden view, over the common worldwide diseases
   ("common"), all comparators ("all") or the low-income ones ("own"). HIV/AIDS is left out of every trend (NIH reports
@@ -38,96 +32,71 @@ DRAWS = 4000
 VIEWS = {"us": "United States of America", "global": "Global"}
 REFS = ("common", "all", "own")
 
-# label, RCDC categories (summed), GBD causes (summed; "-" subtracts), source
+# The rule (fixed before looking at results; see README). A disease from the papers chart's 120 (same labels and GBD
+# causes as expanded/) is in only if:
+#  1. NIH has an RCDC category for the same condition: synonyms are fine, but not a broader group, a narrower subtype,
+#     or a topic such as a substance, behaviour or risk factor;
+#  2. where no single disease matches, a category may match several of the 120 that together make up exactly its scope
+#     (Diabetes = type 1 + type 2), used only when none of them has a category of its own;
+#  3. NIH compiles the figure in the standard RCDC way (so not HIV/AIDS, footnote 8).
+# label (as in the 120-disease chart), RCDC category, GBD causes (summed)
 MATCH = [
-    ("Alcohol use disorders", ["Alcoholism, Alcohol Use and Health"], ["Alcohol use disorders"], "NIH"),
-    ("Alzheimer's and other dementias", ["Alzheimer's Disease including Alzheimer's Disease Related Dementias (AD/ADRD)"],
-     ["Alzheimer's disease and other dementias"], "NIH, AD/ADRD"),
-    ("Anxiety disorders", ["Anxiety Disorders"], ["Anxiety disorders"], "NIH"),
-    ("ADHD", ["Attention Deficit Hyperactivity Disorder (ADHD)"], ["Attention-deficit/hyperactivity disorder"], "NIH"),
-    ("Autism", ["Autism"], ["Autism spectrum disorders"], "NIH"),
-    ("Brain cancer", ["Brain Cancer"], ["Brain and central nervous system cancer"], "NIH"),
-    ("Breast cancer", ["Breast Cancer"], ["Breast cancer"], "NIH"),
-    ("Cervical cancer", ["Cervical Cancer"], ["Cervical cancer"], "NIH"),
-    ("Cirrhosis and chronic liver disease", ["Chronic Liver Disease and Cirrhosis"], ["Cirrhosis and other chronic liver diseases"], "NIH"),
-    ("COPD", ["Chronic Obstructive Pulmonary Disease"], ["Chronic obstructive pulmonary disease"], "NIH"),
-    ("Colorectal cancer", ["Colorectal Cancer"], ["Colon and rectum cancer"], "NIH"),
-    ("Oral disorders", ["Dental, Oral, and Craniofacial Disease"], ["Oral disorders"], "NIH"),
-    ("Depression", ["Depression"], ["Depressive disorders"], "NIH"),
-    ("Diabetes", ["Diabetes"], ["Diabetes mellitus"], "NIH"),
-    ("Gallbladder disease", ["Digestive Diseases - (Gallbladder)"], ["Gallbladder and biliary diseases"], "NIH"),
-    ("Peptic ulcer", ["Digestive Diseases - (Peptic Ulcer)"], ["Peptic ulcer disease"], "NIH"),
-    ("Down syndrome", ["Down Syndrome"], ["Down syndrome"], "NIH"),
-    ("Eating disorders", ["Eating Disorders"], ["Eating disorders"], "NIH"),
-    ("Endometriosis", ["Endometriosis"], ["Endometriosis"], "NIH"),
-    ("Epilepsy", ["Epilepsy"], ["Idiopathic epilepsy"], "NIH"),
-    ("Uterine fibroids", ["Fibroid Tumors (Uterine)"], ["Uterine fibroids"], "NIH"),
-    ("Coronary heart disease", ["Heart Disease - Coronary Heart Disease"], ["Ischemic heart disease"], "NIH"),
-    ("HIV/AIDS", ["HIV/AIDS"], ["HIV/AIDS"], "NIH"),
-    ("Hypertensive heart disease", ["Hypertension"], ["Hypertensive heart disease"], "NIH"),
-    ("Infertility", ["Infertility"], ["Male infertility", "Female infertility"], "NIH"),
-    ("Inflammatory bowel disease", ["Inflammatory Bowel Disease"], ["Inflammatory bowel disease"], "NIH"),
-    ("Chronic kidney disease", ["Kidney Disease"], ["Chronic kidney disease"], "NIH"),
-    ("Liver cancer", ["Liver Cancer"], ["Liver cancer"], "NIH"),
-    ("Lung cancer", ["Lung Cancer"], ["Tracheal, bronchus, and lung cancer"], "NIH"),
-    ("Lymphoma", ["Lymphoma"], ["Non-Hodgkin lymphoma", "Hodgkin lymphoma"], "NIH"),
-    ("Macular degeneration", ["Macular Degeneration"], ["Age-related macular degeneration"], "NIH"),
-    ("Amphetamine use disorders", ["Methamphetamine"], ["Amphetamine use disorders"], "NIH"),
-    ("Migraine", ["Migraine"], ["Migraine"], "NIH"),
-    ("Multiple sclerosis", ["Multiple Sclerosis"], ["Multiple sclerosis"], "NIH"),
-    ("Otitis media", ["Otitis Media"], ["Otitis media"], "NIH"),
-    ("Ovarian cancer", ["Ovarian Cancer"], ["Ovarian cancer"], "NIH"),
-    ("Pancreatic cancer", ["Pancreatic Cancer"], ["Pancreatic cancer"], "NIH"),
-    ("Parkinson's disease", ["Parkinson's Disease"], ["Parkinson's disease"], "NIH"),
-    ("Neonatal disorders", ["Perinatal Period - Conditions Originating in Perinatal Period"], ["Neonatal disorders"], "NIH"),
-    ("Pneumonia", ["Pneumonia"], ["Lower respiratory infections"], "NIH"),
-    ("Opioid use disorders", ["Opioid Misuse and Addiction"], ["Opioid use disorders"], "NIH, newer category"),
-    ("Prostate cancer", ["Prostate Cancer"], ["Prostate cancer"], "NIH"),
-    ("Psoriasis", ["Psoriasis"], ["Psoriasis"], "NIH"),
-    ("Rheumatoid arthritis", ["Rheumatoid Arthritis"], ["Rheumatoid arthritis"], "NIH"),
-    ("Schizophrenia", ["Schizophrenia"], ["Schizophrenia"], "NIH"),
-    ("Sexually transmitted infections", ["Sexually Transmitted Infections"], ["Sexually transmitted infections excluding HIV"], "NIH"),
-    ("Sickle cell disease", ["Sickle Cell Disease"], ["Sickle cell disorders", "Sickle cell trait"], "NIH"),
-    ("Stroke", ["Stroke"], ["Stroke"], "NIH"),
-    ("Sudden infant death", ["Sudden Infant Death Syndrome"], ["Sudden infant death syndrome"], "NIH"),
-    ("Suicide and self-harm", ["Suicide"], ["Self-harm"], "NIH"),
-    ("Tuberculosis", ["Tuberculosis"], ["Tuberculosis"], "NIH"),
-    ("Urologic diseases", ["Urologic Diseases"], ["Urinary diseases and male infertility", "-Male infertility"], "NIH"),
-    ("Uterine cancer", ["Uterine Cancer"], ["Uterine cancer"], "NIH"),
-    ("Interpersonal violence", ["Violence Research"], ["Interpersonal violence"], "NIH"),
-    # one-to-one matches not in NIH's 2019 list
-    ("ALS", ["Amyotrophic Lateral Sclerosis (ALS)"], ["Motor neuron disease"], "added"),
-    ("Bipolar disorder", ["Bipolar Disorder"], ["Bipolar disorder"], "added"),
-    ("COVID-19", ["Coronaviruses"], ["COVID-19"], "added"),
-    ("Esophageal cancer", ["Esophageal Cancer"], ["Esophageal cancer"], "added"),
-    ("Stomach cancer", ["Stomach Cancer"], ["Stomach cancer"], "added"),
-    ("Skin cancer", ["Skin Cancer"], ["Malignant skin melanoma", "Non-melanoma skin cancer"], "added"),
-    ("Low back pain", ["Back Pain"], ["Low back pain"], "added"),
-    ("Neck pain", ["Neck Pain"], ["Neck pain"], "added"),
-    ("Osteoarthritis", ["Osteoarthritis"], ["Osteoarthritis"], "added"),
-    ("Atopic dermatitis", ["Eczema / Atopic Dermatitis"], ["Atopic dermatitis"], "added"),
-    ("PCOS", ["Polycystic Ovary Syndrome (PCOS)"], ["Polycystic ovarian syndrome"], "added"),
-    ("Cocaine use disorders", ["Cocaine"], ["Cocaine use disorders"], "added"),
-    ("Congenital heart disease", ["Congenital Heart Disease"], ["Congenital heart anomalies"], "added"),
-    ("Pulmonary hypertension", ["Pulmonary Hypertension"], ["Pulmonary Arterial Hypertension"], "added"),
-    ("Hearing loss", ["Hearing Loss"], ["Age-related and other hearing loss"], "added"),
-    ("Thalassemia", ["Cooley's Anemia"], ["Thalassemias"], "added"),
-    ("Maternal disorders", ["Maternal Morbidity and Mortality"], ["Maternal disorders"], "added"),
-    ("Pulmonary fibrosis and sarcoidosis", ["Pulmonary Fibrosis", "Sarcoidosis"],
-     ["Interstitial lung disease and pulmonary sarcoidosis"], "added"),
-    # NIH matched malaria too; it has no US burden (GBD: 0 DALYs), so it shows only with global burden
-    ("Malaria", ["Malaria"], ["Malaria"], "NIH"),
+    ("Peptic ulcer disease", ["Digestive Diseases - (Peptic Ulcer)"], ["Peptic ulcer disease"]),
+    ("Anxiety disorders", ["Anxiety Disorders"], ["Anxiety disorders"]),
+    ("Otitis media", ["Otitis Media"], ["Otitis media"]),
+    ("Hearing loss", ["Hearing Loss"], ["Age-related and other hearing loss"]),
+    ("Migraine", ["Migraine"], ["Migraine"]),
+    ("Gallstones & biliary disease", ["Digestive Diseases - (Gallbladder)"], ["Gallbladder and biliary diseases"]),
+    ("Opioid use disorders", ["Opioid Misuse and Addiction"], ["Opioid use disorders"]),
+    ("Testicular cancer", ["Testicular Cancer"], ["Testicular cancer"]),
+    ("Lower respiratory infections", ["Pneumonia"], ["Lower respiratory infections"]),
+    ("COPD", ["Chronic Obstructive Pulmonary Disease"], ["Chronic obstructive pulmonary disease"]),
+    ("Down syndrome", ["Down Syndrome"], ["Down syndrome"]),
+    ("Malaria", ["Malaria"], ["Malaria"]),
+    ("Bipolar disorder", ["Bipolar Disorder"], ["Bipolar disorder"]),
+    ("Congenital heart disease", ["Congenital Heart Disease"], ["Congenital heart anomalies"]),
+    ("Hepatitis C", ["Hepatitis - C"], ["Chronic hepatitis C including cirrhosis", "Acute hepatitis C"]),
+    ("Atopic dermatitis", ["Eczema / Atopic Dermatitis"], ["Atopic dermatitis"]),
+    ("Sickle cell disease", ["Sickle Cell Disease"], ["Sickle cell disorders"]),
+    ("Ischemic heart disease", ["Heart Disease - Coronary Heart Disease"], ["Ischemic heart disease"]),
+    ("Esophageal cancer", ["Esophageal Cancer"], ["Esophageal cancer"]),
+    ("Uterine fibroids", ["Fibroid Tumors (Uterine)"], ["Uterine fibroids"]),
+    ("Hepatitis B", ["Hepatitis - B"], ["Chronic hepatitis B including cirrhosis", "Acute hepatitis B"]),
+    ("Eating disorders", ["Eating Disorders"], ["Eating disorders"]),
+    ("Schizophrenia", ["Schizophrenia"], ["Schizophrenia"]),
+    ("Cervical cancer", ["Cervical Cancer"], ["Cervical cancer"]),
+    ("Asthma", ["Asthma"], ["Asthma"]),
+    ("Osteoarthritis", ["Osteoarthritis"], ["Osteoarthritis"]),
+    ("ADHD", ["Attention Deficit Hyperactivity Disorder (ADHD)"], ["Attention-deficit/hyperactivity disorder"]),
+    ("Diabetes (type 1 + type 2)", ["Diabetes"], ["Diabetes mellitus"]),
+    ("Endometriosis", ["Endometriosis"], ["Endometriosis"]),
+    ("Stomach cancer", ["Stomach Cancer"], ["Stomach cancer"]),
+    ("Tuberculosis", ["Tuberculosis"], ["Tuberculosis"]),
+    ("Stroke", ["Stroke"], ["Stroke"]),
+    ("Pancreatic cancer", ["Pancreatic Cancer"], ["Pancreatic cancer"]),
+    ("ALS / motor neuron disease", ["Amyotrophic Lateral Sclerosis (ALS)"], ["Motor neuron disease"]),
+    ("Ovarian cancer", ["Ovarian Cancer"], ["Ovarian cancer"]),
+    ("Macular degeneration", ["Macular Degeneration"], ["Age-related macular degeneration"]),
+    ("Autism", ["Autism"], ["Autism spectrum disorders"]),
+    ("Polycystic ovary syndrome", ["Polycystic Ovary Syndrome (PCOS)"], ["Polycystic ovarian syndrome"]),
+    ("Epilepsy", ["Epilepsy"], ["Idiopathic epilepsy"]),
+    ("Rheumatoid arthritis", ["Rheumatoid Arthritis"], ["Rheumatoid arthritis"]),
+    ("Psoriasis", ["Psoriasis"], ["Psoriasis"]),
+    ("Depressive disorders", ["Depression"], ["Depressive disorders"]),
+    ("Crohn's disease", ["Crohn's Disease"], ["Crohn's disease"]),
+    ("Alzheimer's & other dementias", ["Dementia"], ["Alzheimer's disease and other dementias"]),
+    ("Parkinson's disease", ["Parkinson's Disease"], ["Parkinson's disease"]),
+    ("Lung cancer", ["Lung Cancer"], ["Tracheal, bronchus, and lung cancer"]),
+    ("Prostate cancer", ["Prostate Cancer"], ["Prostate cancer"]),
+    ("Colorectal cancer", ["Colorectal Cancer"], ["Colon and rectum cancer"]),
+    ("Liver cancer", ["Liver Cancer"], ["Liver cancer"]),
+    ("Brain & CNS cancer", ["Brain Cancer"], ["Brain and central nervous system cancer"]),
+    ("Multiple sclerosis", ["Multiple Sclerosis"], ["Multiple sclerosis"]),
+    ("Breast cancer", ["Breast Cancer"], ["Breast cancer"]),
 ]
-
-# Matched but left out, as in the 120-disease charts (expanded/README.md), because the funding category and the burden
-# cover different things: neck pain and low back pain are loosely bounded, and most research on them is filed under
-# broader categories (Chronic Pain, Pain Research), so their own categories ($4M and $80M) miss most of it; the alcohol
-# category covers all research on drinking and its effects (roughly NIAAA's portfolio), while the burden is the
-# disorder alone. Tension-type headache and conduct disorder, the other two left out there, have no RCDC category.
-# Injuries are left out (interpersonal violence, suicide and self-harm), and so are risk factors (NIH's Hypertension
-# category, matched to hypertensive heart disease): user's choice, 2026-12-02.
-EXCLUDE = {"Neck pain", "Low back pain", "Alcohol use disorders", "Interpersonal violence", "Suicide and self-harm",
-           "Hypertensive heart disease"}
+# group (common worldwide / mainly low-income regions) and category come from the 120-disease chart;
+# Diabetes combines its type 1 and type 2 rows
+PARTS = {"Diabetes (type 1 + type 2)": ["Type 1 diabetes", "Type 2 diabetes"]}
 MECFS_CAT = "Chronic Fatigue Syndrome (ME/CFS)"
 LC_CAT = "Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID"
 # RECOVER, NIH's main long COVID programme, is paid from pandemic money and left out of NIH's long COVID category
@@ -141,19 +110,7 @@ GROUPS = [
     ("Long COVID, incl. post-COVID ME", "Long COVID", [LC_CAT], "lc_daly", "both", "l"),
     ("Long COVID + non-COVID ME/CFS", "Long COVID + classic ME/CFS", [LC_CAT, MECFS_CAT], "mix_daly", "both", "l"),
 ]
-CANCER = {"Brain cancer", "Breast cancer", "Cervical cancer", "Colorectal cancer", "Liver cancer", "Lung cancer", "Lymphoma",
-          "Ovarian cancer", "Pancreatic cancer", "Prostate cancer", "Uterine cancer", "Esophageal cancer", "Stomach cancer",
-          "Skin cancer"}
-INFECTIOUS = {"HIV/AIDS", "Pneumonia", "Otitis media", "Sexually transmitted infections", "Tuberculosis", "COVID-19", "Malaria"}
-MATNEO = {"Neonatal disorders", "Sudden infant death", "Maternal disorders"}
-# "mainly low-income regions": the list of the 120-disease charts (expanded/README.md); of the matched diseases only
-# these four are on it
-LOW_INCOME = {"Tuberculosis", "Sickle cell disease", "Thalassemia", "Malaria"}
-
-
-def cat_of(label):
-    return ("Cancer" if label in CANCER else "Infectious" if label in INFECTIOUS else "Maternal/neonatal" if label in MATNEO
-            else "NCD")
+BVR_ROWS = {r["label"]: r for r in json.load(open(BVR))["rows"]}
 
 
 def funding():
@@ -194,20 +151,18 @@ def burden(causes, D):
 def rows():
     F, DD = funding(), dalys()
     out = []
-    for label, cats, causes, src in MATCH:
-        if label in EXCLUDE:
-            continue
-        miss = [c for c in cats if c not in F] + [c.lstrip("-") for v in VIEWS for c in causes if c.lstrip("-") not in DD[v]]
+    for label, cats, causes in MATCH:
+        miss = [c for c in cats if c not in F] + [c for v in VIEWS for c in causes if c not in DD[v]]
         if miss:
             sys.exit(f"{label}: missing {miss}")
-        kind = "h" if label == "HIV/AIDS" else "g" if label in LOW_INCOME else "c"
-        r = {"label": label, "short": label, "kind": kind, "cat": cat_of(label), "funding": sum(F[c] for c in cats),
-             "rcdc": "; ".join(cats), "gbd": "; ".join(causes), "match": src}
+        src = [BVR_ROWS[x] for x in PARTS.get(label, [label])]
+        r = {"label": label, "short": label, "kind": "g" if src[0]["gh"] else "c", "cat": src[0]["cat"],
+             "funding": sum(F[c] for c in cats), "rcdc": "; ".join(cats), "gbd": "; ".join(causes), "match": "rule"}
         for v in VIEWS:
             r[v] = burden(causes, DD[v]) + (1.96,)
         out.append(r)
     us = json.load(open(MODEL))["criteria"]["CCC"]["nat"]["United States"]["2026"]
-    glob_ = {r["label"]: r for r in json.load(open(BVR))["rows"]}
+    glob_ = BVR_ROWS
     for label, short, cats, key, route, kind in GROUPS:
         q = us[key][route] if route else us[key]   # [p5, median, p95, mean]
         g = glob_[label]
