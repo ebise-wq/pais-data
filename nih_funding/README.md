@@ -11,7 +11,7 @@ harm the disease does, in the US or worldwide? And where do ME/CFS and long COVI
   one-off Recovery Act (ARRA) money. `fy2023_new_method` and `fy2024_new_method` are NIH's recalculations with the
   FY2025 method, given where the change is 2% or more (NIH footnote 16). `footnotes` holds NIH's footnote numbers;
   their text is in `cache/` after a run, and the ones that matter here are below.
-- `analyse.py` → `funding_vs_burden_fy2025.csv`: one row per matched disease (69, including HIV/AIDS and malaria) and
+- `analyse.py` → `funding_vs_burden_fy2025.csv`: one row per matched disease (68, including HIV/AIDS and malaria) and
   the four ME/CFS and long COVID groups. Columns: `kind` (c = common worldwide, g = mainly low-income regions,
   h = HIV/AIDS, m = ME/CFS, l = long COVID), `group` (Cancer, NCD, Infectious, Maternal/neonatal, Injuries, ME/CFS or
   long COVID), FY2025 funding; then for `us` and `global` burden: DALYs with range (GBD 95%, model 90%), rank against
@@ -86,14 +86,16 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
     22,900 papers in 2021–2025 against 4,000 for the disorder's name. Tension-type headache and conduct disorder,
     the other two left out there, have no RCDC category. Excluding the three made the trend fit better (US R² 0.28 →
     0.36) and moved All ME/CFS from 15.6× to 17.0× below.
+  - Left out interpersonal violence (NIH: Violence Research): it is not a disease (user's choice). GBD counts it as a
+    cause because it sorts injuries by what caused them (road, falls, violence, self-harm).
   - Malaria has no US burden (GBD: 0 DALYs; cases brought back by travellers are not counted), so it appears only
     with global burden.
 - Groups, as in the papers and trials charts: "mainly low-income regions" uses the same hand-made list
   (`../expanded/README.md`); of the matched diseases only malaria, tuberculosis, sickle cell disease and thalassaemia
-  are on it. The other 65 are "common worldwide".
+  are on it. The other 64 are "common worldwide".
 - Trends, as in `../expanded/shortfalls.py`, for each burden view: least squares of log10(funding) on log10(DALYs). By
-  default ME/CFS, long COVID and the 65 common worldwide diseases are measured against the trend of the common
-  worldwide diseases, and the low-income ones against the trend of all comparators (68 with US burden, 69 global). On
+  default ME/CFS, long COVID and the 64 common worldwide diseases are measured against the trend of the common
+  worldwide diseases, and the low-income ones against the trend of all comparators (67 with US burden, 68 global). On
   the page the reader picks the trend in the legend, and every row is then measured against it. HIV/AIDS is shown
   (ringed) but left out of every trend: NIH reports its whole AIDS budget for it, overhead and buildings included
   (footnote 8).
@@ -104,24 +106,24 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
 
 ## Results (FY2025)
 
-- Trend of the 65 common worldwide diseases. US burden: log10($M) = −0.466 + 0.472 × log10(DALYs), R² = 0.36.
-  Global burden: −1.020 + 0.463 ×, R² = 0.32. Ten times the burden goes with about 3 times the funding, and burden
+- Trend of the 64 common worldwide diseases. US burden: log10($M) = −0.474 + 0.474 × log10(DALYs), R² = 0.36.
+  Global burden: −1.031 + 0.465 ×, R² = 0.32. Ten times the burden goes with about 3 times the funding, and burden
   explains about a third of the spread. Earlier studies also found that burden explains only part of how NIH divides
   its money (Gillum et al. 2011, PLoS One; Ballreich et al. 2021, JAMA Network Open).
 
   | Group | US burden: shortfall (90% range), rank | Global burden |
   |---|---|---|
-  | Classic ME/CFS | 11.9× (7.6–18.2), 1st | 12.3× (7.6–19.2), 2nd |
-  | All ME/CFS | **17.0× (12.0–23.5), 1st of 69** | **18.0× (12.9–25.5), 2nd of 70** |
-  | Long COVID (RECOVER estimated) | 0.91× (0.7–1.2), 33rd | 0.99× (0.7–1.4), 32nd |
-  | Long COVID + classic ME/CFS | 1.04× (0.8–1.4), 29th | 1.11× (0.8–1.5), 31st |
+  | Classic ME/CFS | 11.9× (7.6–18.5), 1st | 12.4× (7.8–19.6), 2nd |
+  | All ME/CFS | **17.1× (12.2–23.4), 1st of 68** | **18.1× (12.9–26.0), 2nd of 69** |
+  | Long COVID (RECOVER estimated) | 0.91× (0.7–1.2), 32nd | 1.00× (0.7–1.4), 31st |
+  | Long COVID + classic ME/CFS | 1.04× (0.8–1.4), 28th | 1.12× (0.8–1.6), 30th |
 
-  Against all comparators instead the numbers barely change (All ME/CFS 17.5× US, 17.9× global). Shortfalls above 1
+  Against all comparators instead the numbers barely change (All ME/CFS 17.5× US, 18.0× global). Shortfalls above 1
   are below the trend; long COVID sits on it.
 - Furthest below the trend after All ME/CFS, US burden: peptic ulcer (12×), gallbladder disease (9×), migraine (7.5×),
   sudden infant death (7×), PCOS (6×), psoriasis (5×). With global burden peptic ulcer (19×) comes before ME/CFS.
   Furthest above, US burden: Alzheimer's (9×), sexually transmitted infections (8×), infertility (7×), maternal
-  disorders (6×), and tuberculosis (11×, against all 68).
+  disorders (6×), and tuberculosis (11×, against all 67).
 - Low-income diseases with global burden: malaria 1.6× below the trend (1.1–2.4), tuberculosis 1.8× above, sickle
   cell close to it (0.89×), thalassaemia 4.4× below.
 
@@ -132,7 +134,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
 - RCDC categories are found by text mining and overlap: one grant can count in several categories. They are not
   NIH's budget lines.
 - RCDC and GBD categories rarely match exactly. The clearest cases are left out (above), but some research categories
-  are still broader than the disease (e.g. Violence Research vs interpersonal violence; Hypertension vs hypertensive heart disease, which leaves out most of the
+  are still broader than the disease (e.g. Hypertension vs hypertensive heart disease, which leaves out most of the
   stroke and heart attacks that high blood pressure causes).
 - US or global: NIH is a US funder, but much of its research serves patients everywhere, and some of it (malaria,
   tuberculosis) mainly serves other countries. Neither view is the single right one.
