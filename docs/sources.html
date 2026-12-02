@@ -594,7 +594,7 @@ render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v63 · built 2026-12-02</span>
+  <span class="ver">v64 · built 2026-12-02</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -650,6 +650,32 @@ document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(funct
   function setOpen(o) { drop.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
   btn.addEventListener("click", function () { setOpen(drop.hidden); });
   drop.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+  // Jump to a section and keep it under the bar while charts and images above it load and change height
+  // (they used to push it down, so the jump landed short). Stops as soon as the reader scrolls.
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var done = false, ro = null;
+    function align() {
+      if (done) return;
+      var off = (bar.classList.contains("toc-static") ? 0 : bar.getBoundingClientRect().height) + 12;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "auto" });
+    }
+    function stop() { done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); }
+    align();
+    if (window.ResizeObserver) { ro = new ResizeObserver(align); ro.observe(document.body); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    [200, 600, 1200].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(stop, 2500);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  drop.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    var h = a && a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
+  });
+  if (location.hash.length > 1) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
   document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
   var secs = [].slice.call(document.querySelectorAll("main.overview > section"));
