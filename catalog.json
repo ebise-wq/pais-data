@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 66,
+  "page_version": 67,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -421,7 +421,7 @@
         {
           "file": "framing/frames.png",
           "title": "Frame of ME/CFS and long COVID papers over time",
-          "caption": "Psychosomatic/rehab, mixed, neutral or unclear, or biomedical: share of 100 random papers per period, or estimated papers (or citations) per year. Light band: 95% range.",
+          "caption": "Psychosomatic/rehab, mixed, neutral or unclear, or biomedical: share of 100 random papers per period, or estimated papers (or citations) per year.",
           "script": "framing/plot_frames.py",
           "solid": true,
           "wide": true,

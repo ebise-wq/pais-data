@@ -193,8 +193,8 @@ psychological, 37% review or opinion. Epidemiological long COVID papers rose fro
 
 ### Uncertainty
 
-With 100 papers per period, the psychosomatic/rehab share has a wide 95% range (Wilson interval), drawn on the
-frame charts as a light band:
+With 100 papers per period, the psychosomatic/rehab share has a wide 95% range (Wilson interval). A band on the
+chart was tried and dropped (it did not read well), so the ranges are here:
 
 | Period | Psychosomatic/rehab | 95% range |
 |---|---|---|
@@ -215,15 +215,26 @@ frame charts as a light band:
 Neighbouring periods overlap, so the chart shows a broad rise and fall for ME/CFS (higher in 2001–2020 than
 before or after) rather than year-to-year changes. The citation view uses a bootstrap (4,000 resamples of the 100
 papers) and is much wider, because one heavily cited paper can carry a period. These ranges cover sampling only;
-labelling error comes on top (see the hand check). The registered trials are all trials, not a sample, so their
+labelling error comes on top (see the hand check). Larger samples narrow them with the square root of the sample size (95% range, ±
+percentage points, for a period of about 1,000–1,750 papers; smaller periods narrow faster, because the sample
+covers more of them):
+
+| Share | 100 per period (now) | 200 | 300 | 500 |
+|---|---|---|---|---|
+| 5% | ±4.1 | ±2.8 | ±2.2 | ±1.5 |
+| 10% | ±5.7 | ±3.9 | ±3.0 | ±2.0 |
+| 20% | ±7.5 | ±5.1 | ±4.0 | ±2.8 |
+
+200 per period means labelling 1,242 more papers, 300 means 2,442 more, 500 means 4,842 more (all 12,196 papers is
+a full count, with no sampling error). The registered trials are all trials, not a sample, so their
 chart has no band; small periods (13 ME/CFS trials in 1995–2004) are still fragile to a few labels.
 
 ### Charts
 
 Stacked area charts with smooth steps, time on the x axis, one panel per disease (`plot_frames.py`,
 `plot_trials.py`). Switches: frame or study type, papers or citations, and share or number per year. "Number per
-year" is the share times the papers in that period (from PubMed counts) divided by its years, so it is an
-estimate; for citations it is the citations of the sampled papers scaled the same way. Long COVID's 2020 papers
+year" is the share from the sample times the real number of PubMed papers in that period (`stratum_papers`, from the
+same title search), divided by its years, so it is an estimate; for citations it is the citations of the sampled papers scaled the same way. Long COVID's 2020 papers
 (56) and trials (16) are drawn with 2021, and 2026 is the year so far.
 
 ### Weighted by citations

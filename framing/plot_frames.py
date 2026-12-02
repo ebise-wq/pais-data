@@ -3,8 +3,8 @@
 Run from the repo root: python3 -I framing/plot_frames.py
 Stacked area charts with smooth steps (time on the x axis), one panel per disease. Writes framing/frames.png
 (frame) and framing/study_types.png (study type), each also by citations (_cited) and as numbers per year instead
-of shares (_n): eight views the page switches between. The frame charts carry the 95% range of the
-psychosomatic/rehab share as a light band (Wilson interval; bootstrap for citations). Each is
+of shares (_n): eight views the page switches between. The 95% ranges are printed by report() and listed
+in the README (a band on the chart did not work, the user found). Each is
 transparent for the page, on solid green in framing/solid/, and landscape in framing/wide/ (and wide/solid/).
 Also prints the shares per stratum and the weighted totals per disease.
 """
@@ -32,8 +32,8 @@ TYPES = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biologica
          ("clinical", "Clinical", "#d6e6dc"), ("psychological", "Psychological", PEACH),
          ("review_opinion", "Review, opinion", GREY), ("other", "Other", DIM)]
 MAPS = {"frame": {"unclear": "neutral"}, "study_type": {"qualitative": "other"}}
-FOOT = "PubMed, 100 random papers per period (2020 in 2021).\nLabels: Claude Haiku, checked by Claude Opus."
-FOOT_CITED = "PubMed, 100 random papers per period. Citations:\nNIH iCite, Nov 2026. Labels: Claude Haiku and Opus."
+FOOT = "PubMed, 100 random papers per period (2020 in 2021)."
+FOOT_CITED = "PubMed, 100 random papers per period (2020 in 2021).\nCitations: NIH iCite, Nov 2026."
 
 rows = list(csv.DictReader(open(sorted(glob.glob(os.path.join(HERE, "frames_*.csv")))[-1])))
 STRATA = []
@@ -255,31 +255,34 @@ def paper_vals(key, cats, cited, number):
 def chart(key, cats, title, sub, name, version, wide=False, cited=False, number=False):
     data = paper_vals(key, cats, cited, number)
     fmt = None if not number else (lambda v: f"{v:,.0f}")
+    what = "citations" if cited else "papers"
+    first = cats[0][1].lower()
+    note = (f"Numbers: % {first}" if not number else f"Numbers: {first} {what} per year")
     if wide:
         fig = plt.figure(figsize=(14, 7.6)); fs, tfs = 15, 19
         fig.text(M, 0.93, title, fontsize=26, fontweight="bold", va="baseline")
-        fig.text(M, 0.88, sub, fontsize=15, color=MUTED, va="baseline")
+        fig.text(M, 0.885, sub, fontsize=15, color=MUTED, va="baseline")
+        fig.text(M, 0.85, note, fontsize=15, color=cats[0][2], fontweight="semibold", va="baseline")
     else:
         fig = plt.figure(figsize=(5.2, 10.2)); fs, tfs = 12.5, 16
         fig.text(M, 0.962, title, fontsize=19, fontweight="bold", va="baseline")
-        fig.text(M, 0.935, sub, fontsize=12, color=MUTED, va="baseline")
+        fig.text(M, 0.937, sub, fontsize=12, color=MUTED, va="baseline")
+        fig.text(M, 0.915, note, fontsize=12, color=cats[0][2], fontweight="semibold", va="baseline")
     top_val = max(max(sum(v) for v in data[d][1]) for d in data) if number else 1
     yl = ylab_width(fs, number, top_val * 1.1)
     if wide:
-        a1, a2 = layout(fig, True, 150, yl, 0.76, 0.24)
+        a1, a2 = layout(fig, True, 150, yl, 0.73, 0.22)
         xt1, xt2 = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025], [2021, 2022, 2023, 2024, 2025, 2026]
     else:
-        a1, a2 = layout(fig, False, 118, yl, 0.875, 0.2, gap=0.15)
+        a1, a2 = layout(fig, False, 118, yl, 0.855, 0.17, gap=0.15)
         xt1, xt2 = [1990, 2000, 2010, 2020], [2021, 2023, 2025]
     e, v, b = data["ME/CFS"]
-    area_panel(a1, e, v, cats, fs, "ME/CFS", tfs, xt1, number, b, names=False, fmt=fmt, trans=0.9)
+    area_panel(a1, e, v, cats, fs, "ME/CFS", tfs, xt1, number, None, names=False, fmt=fmt, trans=0.9)
     e, v, b = data["Long COVID"]
     lx2 = a2.get_position().x0 - yl / (fig.get_figwidth() * 72) if wide else M
-    area_panel(a2, e, v, cats, fs, "Long COVID", tfs, xt2, number, b, names=True, fmt=fmt, trans=0.3, left_x=lx2)
+    area_panel(a2, e, v, cats, fs, "Long COVID", tfs, xt2, number, None, names=True, fmt=fmt, trans=0.3, left_x=lx2)
     foot = FOOT_CITED if cited else FOOT
-    if key == "frame":
-        foot += ("\nLight band: 95% range (100 papers per period)." if not wide else "  Light band: 95% range (100 papers per period).")
-    fig.text(M, 0.075 if not wide else 0.07, foot, fontsize=10 if not wide else 12, color=MUTED, va="baseline", linespacing=1.35)
+    fig.text(M, 0.08 if not wide else 0.075, foot, fontsize=10 if not wide else 12, color=MUTED, va="baseline", linespacing=1.35)
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide" if wide else "", name))
     plt.close(fig)
@@ -319,5 +322,5 @@ if __name__ == "__main__":
             for number in (False, True):
                 tag = ("_cited" if cited else "") + ("_n" if number else "")
                 sub = SUBS[(cited, number)]
-                chart("frame", FRAMES, "Biomedical or psychosomatic?", sub, f"frames{tag}.png", "v8", wide, cited, number)
-                chart("study_type", TYPES, "What kind of paper?", sub, f"study_types{tag}.png", "v8", wide, cited, number)
+                chart("frame", FRAMES, "Biomedical or psychosomatic?", sub, f"frames{tag}.png", "v9", wide, cited, number)
+                chart("study_type", TYPES, "What kind of paper?", sub, f"study_types{tag}.png", "v9", wide, cited, number)
