@@ -76,7 +76,7 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 #### By country (25 countries)
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers chart above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 22 of the 25 countries (not China, India or Brazil).
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 22 of the 25 countries (not China, India or Brazil).
 
 Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 
@@ -90,7 +90,7 @@ Notes: [`burden_countries/README.md`](burden_countries/README.md)
 
 #### Trials in all registries (WHO ICTRP)
 
-ClinicalTrials.gov misses trials registered elsewhere. All registries hold 2.5× as many ME/CFS trials (1.8× without the two Chinese registries), against a median of 1.9× for 18 comparison diseases. Adjusted for this, the ME/CFS trial shortfall is about 6–8×. 29% of ME/CFS trials are not mainly in ME/CFS patients, between MS (17%) and RA (38%).
+ClinicalTrials.gov misses trials registered elsewhere. All registries hold 2.5× as many ME/CFS trials (1.8× without the two Chinese registries), against a median of 1.9× for 18 comparison diseases. Adjusted for this, the ME/CFS trial shortfall is about 6–8×.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#ictrp
 
@@ -152,6 +152,19 @@ Page: https://data.howtosolveadisease.org/funding.html
 | [`funding/biomedical_rnd_2024.csv`](funding/biomedical_rnd_2024.csv) | One row per country or funder: 2024 budget (reported, estimated or guessed, with range and % of GDP), its split by funding type, medicine papers 1999–2024 and 2024 citations, and how each estimate was built. Compiled in a separate session; that code is not in the repo. | 24 |
 
 Notes: [`funding/README.md`](funding/README.md)
+
+### NIH funding vs disease burden, FY2025
+
+NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend.
+
+Page: https://data.howtosolveadisease.org/nih-funding.html
+
+| File | What it is | Rows |
+|---|---|---|
+| [`nih_funding/funding_vs_burden_fy2025.csv`](nih_funding/funding_vs_burden_fy2025.csv) | One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched. | 56 |
+| [`nih_funding/nih_rcdc_2026-11-30.csv`](nih_funding/nih_rcdc_2026-11-30.csv) | NIH's RCDC table: all 332 categories, funding in $ millions for FY2008–FY2025, FY2023–24 on the new method, and NIH's footnote numbers. | 332 |
+
+Notes: [`nih_funding/README.md`](nih_funding/README.md)
 
 ### PAIS burden and ME
 

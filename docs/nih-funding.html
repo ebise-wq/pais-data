@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(location.hostname==="ebise-wq.github.io")location.replace("https://data.howtosolveadisease.org/"+location.pathname.replace(/^\/pais-data\/?/,"")+location.search+location.hash);</script>
+<title>NIH funding vs disease burden, FY2025 · Data &amp; Graphs · How To Solve A Disease?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Data &amp; Graphs">
+<meta property="og:title" content="NIH funding vs disease burden, FY2025 · Data &amp; Graphs">
+<meta property="og:description" content="by Siebe Rozendal">
+<meta property="og:image" content="https://data.howtosolveadisease.org/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scatter plot of papers per year against disease burden for 120 diseases, with ME/CFS and long COVID marked.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="canonical" href="https://data.howtosolveadisease.org/nih-funding.html">
+<meta property="og:url" content="https://data.howtosolveadisease.org/nih-funding.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "NIH funding vs disease burden, FY2025", "description": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend.", "url": "https://data.howtosolveadisease.org/nih-funding.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-03", "distribution": [{"@type": "DataDownload", "name": "funding_vs_burden_fy2025.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/nih_funding/funding_vs_burden_fy2025.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "nih_rcdc_2026-11-30.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/nih_funding/nih_rcdc_2026-11-30.csv", "encodingFormat": "text/csv"}]}</script>
+<style>
+/* Layout: one reading column. Header, topic chips, then one section per analysis:
+   key finding, chart grid, then the data files in a collapsed block. Colours match the charts themselves. */
+:root {
+  /* Forest glass (v21): deep green with soft light from the top left; cards and charts are see-through.
+     --ocean and --sunset keep their names but are now mint and peach. */
+  --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
+  --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --ocean: #9fd8b5; --sunset: #f2b880;
+  --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { background: #0b231c; }
+body { margin: 0; background: radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; color: var(--ink); font: 400 17px/1.55 var(--f-body);
+  -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg); }
+a { color: var(--ocean); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--sunset); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { padding-block: 2.75rem 0; }
+.top h1 { font: 700 clamp(3rem, 14vw, 5.2rem)/1 var(--f-display); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.top h1 span { color: var(--sunset); }
+.top .tagline { color: var(--muted); font-size: 1.15rem; margin: 0.7rem 0 0; max-width: 40ch; text-wrap: balance; }
+.top .tagline { font-size: 1.05rem; }
+.top .kicker { margin: 0.5rem 0 0; font: 600 clamp(1.3rem, 5vw, 1.7rem)/1.2 var(--f-display); color: var(--ocean); letter-spacing: -0.005em; }
+.top .kicker span, .top-sm .kicker-sm span { color: var(--sunset); }
+/* The Substack's name links to the blog; a small mint outline button next to it says so plainly (v45). */
+.top .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.85rem; }
+.top .kicker a { color: inherit; text-decoration: none; border-bottom: 2px solid rgba(159, 216, 181, 0.35); transition: border-color 0.15s; }
+.top .kicker a:hover { border-bottom-color: var(--ocean); }
+.top .kicker .blog-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem 0.47rem; border: 0;
+  border-radius: 999px; background: transparent; color: var(--ocean); font: 600 0.9rem/1 var(--f-body); letter-spacing: 0; text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px rgba(159, 216, 181, 0.7); transition: background 0.15s; }
+.top .kicker .blog-btn:hover { background: rgba(159, 216, 181, 0.12); text-decoration: none; }
+.blog-btn b { font-weight: inherit; }
+.blog-btn .bb-s { display: none; }
+/* Phones: "Blog →" so the button stays on the line of the blog's name */
+@media (max-width: 520px) { .blog-btn .bb-l { display: none; } .blog-btn .bb-s { display: inline; }
+  .top .kicker { gap: 0.5rem 0.7rem; } .top .kicker .blog-btn { padding: 0.4rem 0.75rem 0.42rem; font-size: 0.88rem; } }
+.blog-btn span, .top .kicker .blog-btn span { color: inherit; transition: transform 0.15s; }
+.blog-btn:hover span { transform: translateX(3px); }
+.top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.blog-link { font-size: 0.95rem; font-weight: 600; color: var(--ocean); text-decoration: none; }
+.top-sm .site a.kicker-sm { text-decoration: none; border-bottom: 1px solid rgba(167, 189, 178, 0.4); }
+.top-sm .site a.kicker-sm:hover { color: var(--ocean); border-bottom-color: var(--ocean); }
+.top-sm .site .kicker-sm { font: 500 0.95rem var(--f-body); color: var(--muted); margin-left: 0.3rem; white-space: nowrap; }
+.byline { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
+.byline a { color: var(--ocean); }
+.byline .upd { display: block; margin-top: 0.15rem; color: var(--faint); font-size: 0.88rem; }
+/* Contents: one slim bar under the header, sticky while scrolling and collapsed by default. It names the
+   section in view; tapping it opens the list of sections over the page. */
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-top: 1.25rem;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc .wrap { position: relative; }
+.toc-static { position: relative; top: auto; margin-top: 0.6rem; }
+/* Topic pages: one reading column, one chart at a time (also on desktop), at the user's request. */
+.topic .wrap { max-width: 52rem; }
+.topic .charts, .topic .bvr-grid, .topic .nfb-grid, .topic .fnd-grid2, .topic .pme-panels { grid-template-columns: minmax(0, 1fr) !important; }
+/* Portrait charts without a landscape copy: no taller than the screen on desktop. */
+@media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
+.topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
+.overview .dl { display: none; }
+.dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
+/* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
+.dl:has(+ .stk.stuck) { z-index: 3; }
+.dl-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ocean); background: none;
+  border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.dl-btn:hover, .dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
+.dl .dl-btn svg { display: block; width: 18px !important; height: 18px !important; margin: 0 !important; }
+.dl-btn.busy { animation: dl-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes dl-pulse { to { opacity: 0.35; } }
+.dl-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
+  background: #10302a; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+.dl-menu[hidden] { display: none; }
+.dl-cover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 30, 24, 0.92);
+  color: var(--ink); font: 500 1rem var(--f-body); }
+.dl-hidden { display: none !important; }
+/* Downloads: titles, labels and the lines under them larger than on the page (readable for older eyes) */
+.dl-capturing .fnd-bars { --lab: 9.5rem !important; }
+.dl-capturing .fnd-lab { font-size: 1.05rem !important; }
+.dl-capturing .fnd-v { font-size: 1rem !important; }
+.dl-capturing h3 { font-size: 1.65rem !important; line-height: 1.2 !important; }
+.dl-capturing .bvr-sub, .dl-capturing .nfb-sub, .dl-capturing .py-sub, .dl-capturing .fnd-sub, .dl-capturing .pme-lede { font-size: 1.05rem !important; }
+.dl-capturing .bvr-legend, .dl-capturing .nfb-legend, .dl-capturing .fnd-legend, .dl-capturing .plabel { font-size: 1rem !important; }
+.topic .pme-poster.dl-sq .pme-panels { grid-template-columns: 1fr 1fr !important; gap: 18px; }
+.dl-capturing { padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+  backdrop-filter: none !important; }
+.dl-menu button { font: 500 0.92rem var(--f-body); color: var(--ink); background: none; border: 0; border-radius: 7px;
+  padding: 0.5rem 0.7rem; text-align: left; cursor: pointer; }
+.dl-menu button:hover { background: var(--raise); }
+.toc-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--muted); font: 400 0.95rem/1.3 var(--f-body); cursor: pointer; text-align: left; }
+.toc-btn .lab { flex: none; color: var(--ink); }
+.toc-btn .cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-btn .cur:not(:empty)::before { content: "· "; }
+.toc-btn .chev { flex: none; width: 0.45rem; height: 0.45rem; margin: 0 0.3rem 0.2rem; border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.15s; }
+.toc-btn[aria-expanded="true"] .chev { transform: rotate(225deg); margin-bottom: -0.1rem; }
+.toc-drop { position: absolute; left: 0; right: 0; top: 100%; margin-top: 1px; padding: 0.2rem max(16px, env(safe-area-inset-left, 0px)) 0.5rem;
+  background: #10302a; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  max-height: calc(100vh - 60px); overflow-y: auto; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list a { display: block; padding: 0.5rem 0; color: var(--ink); font: 400 0.95rem/1.35 var(--f-body); }
+.toc-list li + li a { border-top: 1px solid var(--line); }
+.toc-list a:hover { color: var(--ocean); text-decoration: none; }
+.toc-list a[aria-current="true"] { color: var(--sunset); }
+.toc-list .tsub { font: 400 0.82rem/1.2 var(--f-body); }
+.overview { gap: 2.75rem; }
+.ov-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem;
+  border-top: 1px solid var(--line); padding-top: 1.5rem; }
+section.ov:first-child .ov-head { border-top: 0; padding-top: 0; }
+.ov-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.ov-head h2 a { color: var(--ink); }
+.ov-head .open { flex: none; font-size: 0.95rem; white-space: nowrap; }
+.tsub { font: 500 0.95rem/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
+/* Overview shows charts only: hide the explanation lines inside the interactive fragments. */
+.overview .bvr-sub, .overview .nfb-sub, .overview .hint, .overview .fnd-sub, .overview .fnd-note, .overview .py-sub, .overview .pme-lede { display: none !important; }
+footer .stats { font-variant-numeric: tabular-nums; }
+/* Long charts (taller than the screen): the chart's own title stays at the top while scrolling through it (user's
+   request, v58; v61 keeps it exactly as it looks, just sticky). Interactive charts: their heading gets class stk.
+   PNG charts: the title is drawn in the image, so a strip with the top of the same image (catalog "sticky_title":
+   the share of the image height that holds the title) appears in its place once it is pinned. Only while pinned
+   does a background, matching the card, cover what scrolls under it. --stick-top: under the overview's contents bar. */
+.stk { position: sticky; top: calc(var(--stick-top, 0px) + 0.5rem); z-index: 4; }
+/* the cover is the page's own glow (fixed to the screen, like the body's) plus the card's tint, so it matches exactly */
+.stk::before { content: ""; position: absolute; z-index: -1; pointer-events: none; visibility: hidden;
+  inset: -0.5rem var(--stk-r, -0.75rem) -0.45rem var(--stk-l, -0.75rem);
+  background: linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent); mask-image: linear-gradient(#000 calc(100% - 8px), transparent); }
+.stk.stuck::before { visibility: visible; }
+.stk-img { position: sticky; top: var(--stick-top, 0px); z-index: 4; visibility: hidden; pointer-events: none;
+  background: var(--img) center top / 100% auto no-repeat; }
+.stk-img.stuck { visibility: visible; background: var(--img) center top / 100% auto no-repeat,
+  linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.7rem; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { flex: none; font-size: 0.92rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+.nav a:hover { border-color: var(--ocean); text-decoration: none; }
+
+main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
+section { display: grid; gap: 1.25rem; min-width: 0; }
+.sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
+section:first-child .sec-head { border-top: 0; padding-top: 0; }
+.sec-head { position: relative; }
+.sec-head .open { justify-self: start; font-size: 0.92rem; padding: 0.3rem 0.8rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); margin-top: 0.3rem; }
+.sec-head .open:hover { border-color: var(--ocean); text-decoration: none; }
+.back { font-size: 0.95rem; color: var(--muted); }
+.top-sm { padding-block: 1.4rem 0.6rem; }
+.top-sm .site { font: 600 1.35rem/1.2 var(--f-display); color: var(--ink); margin: 0.3rem 0 0; }
+.top-sm .site span { color: var(--sunset); }
+.nav a[aria-current="page"] { border-color: var(--sunset); color: var(--ink); background: var(--raise); }
+.bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
+.subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+
+.charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
+  display: flex; flex-direction: column; min-width: 0; }
+.chart-img { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.chart-img img { display: block; width: 100%; height: auto; max-width: 100%; }
+.chart figcaption { padding: 0.9rem 1rem 1rem; display: grid; gap: 0.35rem; border-top: 1px solid var(--line); flex: 1; align-content: start; }
+.chart h3 { margin: 0; font: 600 1.05rem/1.3 var(--f-body); }
+.chart p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; margin-top: 0.35rem; font-size: 0.92rem; }
+.links .path { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); overflow-wrap: anywhere; }
+.links .sep { flex: 1; }
+
+.datalist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.data { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; align-items: start;
+  padding: 0.9rem 1rem; background: var(--surface); }
+.data + .data { border-top: 1px solid var(--line); }
+.data-main { min-width: 0; display: grid; gap: 0.2rem; }
+.data-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+.fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
+a.fname:hover { color: var(--sunset); }
+.folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
+.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
+.actions a { font-size: 0.88rem; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); white-space: nowrap; }
+.actions a:hover { border-color: var(--ocean); text-decoration: none; }
+@media (max-width: 640px) {
+  .data { grid-template-columns: 1fr; }
+  .actions { justify-content: flex-start; max-width: none; }
+}
+
+.datablock { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.datablock > summary { cursor: pointer; padding: 0.8rem 1rem; font-weight: 500; list-style: none;
+  display: flex; align-items: center; gap: 0.6rem; }
+.datablock > summary::-webkit-details-marker { display: none; }
+.datablock > summary::before { content: ""; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s; flex: none; }
+.datablock[open] > summary::before { transform: rotate(45deg); }
+.datablock .count { font: 500 0.8rem var(--f-mono); color: var(--bg); background: var(--muted); border-radius: 999px; padding: 0.05rem 0.5rem; }
+.datablock .datalist { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+.toggle { display: flex; gap: 0; margin: 0.75rem 1rem 0; align-self: flex-start; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px; background: var(--bg); }
+.toggle button { font: 500 0.92rem var(--f-body); color: var(--muted); background: transparent; border: 0;
+  border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.chart[data-views] { background: var(--surface); }
+.switches { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 1rem 0; align-items: center; }
+.switches .toggle { margin: 0; }
+.pill { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.92rem var(--f-body); color: var(--muted);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; }
+.pill i { width: 0.7rem; height: 0.7rem; border-radius: 2px; border: 1.5px solid var(--sunset); }
+.pill[aria-pressed="true"] { color: var(--ink); border-color: var(--sunset); background: rgba(242, 184, 128, 0.14); }
+.pill[aria-pressed="true"] i { background: var(--sunset); }
+dialog.lb .lb-solid { margin-left: auto; font-size: 0.92rem; white-space: nowrap; }
+.chart[data-views] figcaption { background: transparent; }
+.older { border: 1px dashed var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
+.older summary { cursor: pointer; color: var(--muted); font-size: 0.95rem; }
+.older[open] summary { margin-bottom: 1rem; }
+.older > * + * { margin-top: 1rem; }
+.charts.old .chart { opacity: 0.85; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.92rem;
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; }
+footer code { font: 400 0.85rem var(--f-mono); color: var(--ink); background: var(--surface); padding: 0.1rem 0.35rem; border-radius: 4px; }
+footer .ver { color: var(--faint); font: 400 0.78rem var(--f-mono); }
+footer .licence { flex-basis: 100%; max-width: 44rem; line-height: 1.55; scroll-margin-top: 4rem; }
+footer .licence p + p { margin-top: 0.6rem; }
+footer .licence b { color: var(--ink); font-weight: 600; }
+/* credit row under every interactive chart, as in the downloads */
+.credit-row { margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font: 500 0.8rem/1.4 var(--f-body); color: var(--muted); }
+.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
+.credit-row b { font-weight: 600; color: var(--ink); }
+.credit-row i { font-style: normal; }
+.credit-row .pub { color: var(--ocean); }
+.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.94em; }
+/* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
+.pfoot { margin-top: 0.6rem; container-type: inline-size; }
+.pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot .credit-row { margin-top: 0.3rem; }
+/* narrow panels (phones): slightly smaller text, so the credit stays on one line */
+@container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
+@container (max-width: 312px) { .pfoot-src { font-size: 0.72rem; } .pfoot .credit-row { font-size: 0.72rem; } }
+.credit-row .lic:hover { color: var(--ink); }
+
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(8, 30, 24, 0.97); }
+dialog.lb img { background: var(--bg); display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 8px; }
+dialog.lb .lb-bar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.5rem 0.1rem; color: var(--ink); }
+dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); background: var(--raise); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.35rem 0.8rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="topic">
+<div class="wrap top top-sm">
+  <div class="top-row"><a class="back" href="index.html">← All topics</a><a class="blog-link" href="https://www.howtosolveadisease.org/">Blog <span aria-hidden="true">→</span></a></div>
+  <p class="site">Data &amp; Graphs <a class="kicker-sm" href="https://www.howtosolveadisease.org/">How To Solve A Disease<span>?</span></a></p>
+</div>
+<nav class="toc toc-static" id="toc" aria-label="Contents">
+  <div class="wrap">
+    <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
+      <span class="lab">Contents</span><span class="cur">NIH funding vs disease burden</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li><a href="burden-120.html" data-toc="burden-120">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="trials.html" data-toc="trials">Long COVID and ME/CFS trials</a></li><li><a href="sex.html" data-toc="sex">Research by which sex a disease mostly affects</a></li><li><a href="funding.html" data-toc="funding">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html" data-toc="nih-funding" aria-current="true">NIH funding vs disease burden <span class="tsub">FY2025</span></a></li><li><a href="pais-burden.html" data-toc="pais-burden">PAIS burden and ME</a></li><li><a href="global-burden.html" data-toc="global-burden">Global ME/CFS burden</a></li><li><a href="mecfs-countries.html" data-toc="mecfs-countries">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li><li><a href="framing.html" data-toc="framing">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="sources.html" data-toc="sources">Papers and trials per year <span class="tsub">131 diseases</span></a></li></ol></div>
+  </div>
+</nav>
+<main class="wrap">
+
+  <section id="nih-funding">
+    <header class="sec-head">
+      <h2>NIH funding vs disease burden <span class="tsub">FY2025</span></h2>
+      <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/README.md" target="_blank" rel="noopener">nih_funding/README.md</a></div>
+    </header>
+    <p class="finding">NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend.</p>
+<!-- Interactive "NIH funding vs US disease burden" chart for the catalog pages, built from the papers and trials chart
+     (expanded/burden_interactive.html): same trends with 90% bands, log/linear switch with zoom, legend groups, shortfall
+     list and pop-ups. tools/build_catalog.py replaces [{"disease":"All ME/CFS (classic + post-COVID)","short":"All ME/CFS","kind":"m","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":12.0,"us_dalys":756800.0,"us_dalys_lo":438400.0,"us_dalys_hi":1334000.0,"us_rank":1,"us_shortfall_common":13.79,"us_p5_common":9.348,"us_p95_common":20.34,"us_shortfall_all":14.64,"us_p5_all":10.25,"us_p95_all":20.56,"us_shortfall_own":6.314,"us_p5_own":1.671e-25,"us_p95_own":17.44,"global_dalys":17500000.0,"global_dalys_lo":9900000.0,"global_dalys_hi":31700000.0,"global_rank":2,"global_shortfall_common":14.31,"global_p5_common":9.618,"global_p95_common":21.37,"global_shortfall_all":14.64,"global_p5_all":10.02,"global_p95_all":21.54,"global_shortfall_own":19.36,"global_p5_own":12.16,"global_p95_own":37.09,"rcdc_categories":"Chronic Fatigue Syndrome (ME/CFS)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Non-COVID (classic) ME/CFS","short":"Classic ME/CFS","kind":"m","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":12.0,"us_dalys":356100.0,"us_dalys_lo":157800.0,"us_dalys_hi":807900.0,"us_rank":1,"us_shortfall_common":8.995,"us_p5_common":5.245,"us_p95_common":14.78,"us_shortfall_all":10.29,"us_p5_all":6.342,"us_p95_all":15.72,"us_shortfall_own":8.711,"us_p5_own":2.244e-19,"us_p95_own":16.63,"global_dalys":7700000.0,"global_dalys_lo":3200000.0,"global_dalys_hi":18700000.0,"global_rank":2,"global_shortfall_common":9.512,"global_p5_common":5.582,"global_p95_common":15.65,"global_shortfall_all":9.719,"global_p5_all":5.843,"global_p95_all":15.79,"global_shortfall_own":14.57,"global_p5_own":4.808,"global_p95_own":26.78,"rcdc_categories":"Chronic Fatigue Syndrome (ME/CFS)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Peptic ulcer disease","short":"Peptic ulcer disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":7.0,"us_dalys":109100.0,"us_dalys_lo":97370.0,"us_dalys_hi":123300.0,"us_rank":2,"us_shortfall_common":7.89,"us_p5_common":5.503,"us_p95_common":10.84,"us_shortfall_all":10.16,"us_p5_all":6.948,"us_p95_all":14.28,"us_shortfall_own":24.75,"us_p5_own":7.877e-10,"us_p95_own":30.38,"global_dalys":5982000.0,"global_dalys_lo":4745000.0,"global_dalys_hi":7859000.0,"global_rank":1,"global_shortfall_common":14.38,"global_p5_common":10.7,"global_p95_common":18.91,"global_shortfall_all":14.69,"global_p5_all":11.24,"global_p95_all":19.26,"global_shortfall_own":22.88,"global_p5_own":7.298,"global_p95_own":33.14,"rcdc_categories":"Digestive Diseases - (Peptic Ulcer)","gbd_causes":"Peptic ulcer disease","match":"rule"},{"disease":"Gallstones & biliary disease","short":"Gallstones & biliary disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":17.0,"us_dalys":394300.0,"us_dalys_lo":296100.0,"us_dalys_hi":504300.0,"us_rank":3,"us_shortfall_common":6.726,"us_p5_common":5.159,"us_p95_common":8.612,"us_shortfall_all":7.621,"us_p5_all":5.839,"us_p95_all":9.732,"us_shortfall_own":5.887,"us_p5_own":1.03e-20,"us_p95_own":11.46,"global_dalys":8162000.0,"global_dalys_lo":6268000.0,"global_dalys_hi":10580000.0,"global_rank":3,"global_shortfall_common":6.912,"global_p5_common":5.201,"global_p95_common":8.999,"global_shortfall_all":7.063,"global_p5_all":5.428,"global_p95_all":9.137,"global_shortfall_own":10.49,"global_p5_own":4.382,"global_p95_own":14.98,"rcdc_categories":"Digestive Diseases - (Gallbladder)","gbd_causes":"Gallbladder and biliary diseases","match":"rule"},{"disease":"Migraine","short":"Migraine","kind":"c","group":"NCD","nih_funding_musd_fy2025":43.0,"us_dalys":2009000.0,"us_dalys_lo":1342000.0,"us_dalys_hi":2794000.0,"us_rank":4,"us_shortfall_common":6.688,"us_p5_common":4.877,"us_p95_common":9.241,"us_shortfall_all":6.447,"us_p5_all":4.724,"us_p95_all":8.744,"us_shortfall_own":1.161,"us_p5_own":4.442e-34,"us_p95_own":5.217,"global_dalys":40880000.0,"global_dalys_lo":27090000.0,"global_dalys_hi":56900000.0,"global_rank":4,"global_shortfall_common":6.094,"global_p5_common":4.347,"global_p95_common":8.598,"global_shortfall_all":6.238,"global_p5_all":4.587,"global_p95_all":8.628,"global_shortfall_own":7.25,"global_p5_own":4.423,"global_p95_own":15.09,"rcdc_categories":"Migraine","gbd_causes":"Migraine","match":"rule"},{"disease":"Polycystic ovary syndrome","short":"Polycystic ovary syndrome","kind":"c","group":"NCD","nih_funding_musd_fy2025":9.0,"us_dalys":48160.0,"us_dalys_lo":21320.0,"us_dalys_hi":107000.0,"us_rank":5,"us_shortfall_common":3.862,"us_p5_common":2.028,"us_p95_common":6.439,"us_shortfall_all":5.391,"us_p5_all":2.906,"us_p95_all":9.112,"us_shortfall_own":27.29,"us_p5_own":0.001198,"us_p95_own":73.09,"global_dalys":652800.0,"global_dalys_lo":287300.0,"global_dalys_hi":1431000.0,"global_rank":6,"global_shortfall_common":3.714,"global_p5_common":1.999,"global_p95_common":6.43,"global_shortfall_all":3.784,"global_p5_all":2.156,"global_p95_all":6.589,"global_shortfall_own":8.26,"global_p5_own":0.391,"global_p95_own":16.76,"rcdc_categories":"Polycystic Ovary Syndrome (PCOS)","gbd_causes":"Polycystic ovarian syndrome","match":"rule"},{"disease":"Psoriasis","short":"Psoriasis","kind":"c","group":"NCD","nih_funding_musd_fy2025":21.0,"us_dalys":166000.0,"us_dalys_lo":122500.0,"us_dalys_hi":216900.0,"us_rank":6,"us_shortfall_common":3.336,"us_p5_common":2.37,"us_p95_common":4.479,"us_shortfall_all":4.119,"us_p5_all":2.897,"us_p95_all":5.604,"us_shortfall_own":6.895,"us_p5_own":1.323e-13,"us_p95_own":8.642,"global_dalys":2649000.0,"global_dalys_lo":1922000.0,"global_dalys_hi":3489000.0,"global_rank":8,"global_shortfall_common":3.196,"global_p5_common":2.23,"global_p95_common":4.438,"global_shortfall_all":3.261,"global_p5_all":2.329,"global_p95_all":4.547,"global_shortfall_own":5.751,"global_p5_own":0.9211,"global_p95_own":8.795,"rcdc_categories":"Psoriasis","gbd_causes":"Psoriasis","match":"rule"},{"disease":"COPD","short":"COPD","kind":"c","group":"NCD","nih_funding_musd_fy2025":158.0,"us_dalys":4396000.0,"us_dalys_lo":4055000.0,"us_dalys_hi":4734000.0,"us_rank":7,"us_shortfall_common":2.836,"us_p5_common":1.999,"us_p95_common":4.111,"us_shortfall_all":2.529,"us_p5_all":1.733,"us_p95_all":3.63,"us_shortfall_own":0.2262,"us_p5_own":1.557e-40,"us_p95_own":1.516,"global_dalys":74840000.0,"global_dalys_lo":66130000.0,"global_dalys_hi":86800000.0,"global_rank":12,"global_shortfall_common":2.241,"global_p5_common":1.546,"global_p95_common":3.301,"global_shortfall_all":2.295,"global_p5_all":1.614,"global_p95_all":3.253,"global_shortfall_own":2.433,"global_p5_own":1.239,"global_p95_own":7.083,"rcdc_categories":"Chronic Obstructive Pulmonary Disease","gbd_causes":"Chronic obstructive pulmonary disease","match":"rule"},{"disease":"Otitis media","short":"Otitis media","kind":"c","group":"Infectious","nih_funding_musd_fy2025":15.0,"us_dalys":51590.0,"us_dalys_lo":31060.0,"us_dalys_hi":84910.0,"us_rank":8,"us_shortfall_common":2.409,"us_p5_common":1.414,"us_p95_common":3.743,"us_shortfall_all":3.34,"us_p5_all":1.962,"us_p95_all":5.294,"us_shortfall_own":15.9,"us_p5_own":0.0002464,"us_p95_own":31.73,"global_dalys":2505000.0,"global_dalys_lo":1526000.0,"global_dalys_hi":3990000.0,"global_rank":5,"global_shortfall_common":4.351,"global_p5_common":2.919,"global_p95_common":6.259,"global_shortfall_all":4.44,"global_p5_all":3.047,"global_p95_all":6.4,"global_shortfall_own":7.897,"global_p5_own":1.186,"global_p95_own":12.46,"rcdc_categories":"Otitis Media","gbd_causes":"Otitis media","match":"rule"},{"disease":"Testicular cancer","short":"Testicular cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":12.0,"us_dalys":31870.0,"us_dalys_lo":25580.0,"us_dalys_hi":40350.0,"us_rank":9,"us_shortfall_common":2.292,"us_p5_common":1.323,"us_p95_common":3.659,"us_shortfall_all":3.334,"us_p5_all":1.887,"us_p95_all":5.507,"us_shortfall_own":24.42,"us_p5_own":1.559,"us_p95_own":52.95,"global_dalys":587900.0,"global_dalys_lo":470200.0,"global_dalys_hi":731000.0,"global_rank":9,"global_shortfall_common":2.644,"global_p5_common":1.543,"global_p95_common":4.249,"global_shortfall_all":2.694,"global_p5_all":1.66,"global_p95_all":4.406,"global_shortfall_own":5.974,"global_p5_own":0.2603,"global_p95_own":12.24,"rcdc_categories":"Testicular Cancer","gbd_causes":"Testicular cancer","match":"rule"},{"disease":"Esophageal cancer","short":"Esophageal cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":61.0,"us_dalys":471600.0,"us_dalys_lo":430100.0,"us_dalys_hi":514900.0,"us_rank":10,"us_shortfall_common":2.075,"us_p5_common":1.659,"us_p95_common":2.579,"us_shortfall_all":2.309,"us_p5_all":1.827,"us_p95_all":2.88,"us_shortfall_own":1.52,"us_p5_own":1.619e-22,"us_p95_own":3.231,"global_dalys":14030000.0,"global_dalys_lo":12560000.0,"global_dalys_hi":15820000.0,"global_rank":11,"global_shortfall_common":2.523,"global_p5_common":1.944,"global_p95_common":3.236,"global_shortfall_all":2.579,"global_p5_all":2.033,"global_p95_all":3.248,"global_shortfall_own":3.528,"global_p5_own":2.346,"global_p95_own":5.363,"rcdc_categories":"Esophageal Cancer","gbd_causes":"Esophageal cancer","match":"rule"},{"disease":"Hepatitis C","short":"Hepatitis C","kind":"c","group":"Infectious","nih_funding_musd_fy2025":86.0,"us_dalys":815100.0,"us_dalys_lo":698500.0,"us_dalys_hi":933900.0,"us_rank":11,"us_shortfall_common":2.006,"us_p5_common":1.591,"us_p95_common":2.525,"us_shortfall_all":2.115,"us_p5_all":1.672,"us_p95_all":2.635,"us_shortfall_own":0.8535,"us_p5_own":9.237e-27,"us_p95_own":2.409,"global_dalys":11330000.0,"global_dalys_lo":9215000.0,"global_dalys_hi":13770000.0,"global_rank":14,"global_shortfall_common":1.608,"global_p5_common":1.225,"global_p95_common":2.072,"global_shortfall_all":1.644,"global_p5_all":1.283,"global_p95_all":2.094,"global_shortfall_own":2.324,"global_p5_own":1.264,"global_p95_own":3.406,"rcdc_categories":"Hepatitis - C","gbd_causes":"Chronic hepatitis C including cirrhosis; Acute hepatitis C","match":"rule"},{"disease":"Stomach cancer","short":"Stomach cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":56.0,"us_dalys":362400.0,"us_dalys_lo":327800.0,"us_dalys_hi":400200.0,"us_rank":12,"us_shortfall_common":1.947,"us_p5_common":1.538,"us_p95_common":2.455,"us_shortfall_all":2.224,"us_p5_all":1.728,"us_p95_all":2.81,"us_shortfall_own":1.853,"us_p5_own":1.887e-20,"us_p95_own":3.437,"global_dalys":22490000.0,"global_dalys_lo":19210000.0,"global_dalys_hi":25990000.0,"global_rank":7,"global_shortfall_common":3.476,"global_p5_common":2.614,"global_p95_common":4.541,"global_shortfall_all":3.555,"global_p5_all":2.747,"global_p95_all":4.592,"global_shortfall_own":4.526,"global_p5_own":3.182,"global_p95_own":7.575,"rcdc_categories":"Stomach Cancer","gbd_causes":"Stomach cancer","match":"rule"},{"disease":"Osteoarthritis","short":"Osteoarthritis","kind":"c","group":"NCD","nih_funding_musd_fy2025":147.0,"us_dalys":1680000.0,"us_dalys_lo":819300.0,"us_dalys_hi":3604000.0,"us_rank":13,"us_shortfall_common":1.768,"us_p5_common":1.161,"us_p95_common":2.765,"us_shortfall_all":1.735,"us_p5_all":1.18,"us_p95_all":2.558,"us_shortfall_own":0.3666,"us_p5_own":4.155e-33,"us_p95_own":1.527,"global_dalys":22360000.0,"global_dalys_lo":10660000.0,"global_dalys_hi":48150000.0,"global_rank":22,"global_shortfall_common":1.32,"global_p5_common":0.8819,"global_p95_common":2.008,"global_shortfall_all":1.35,"global_p5_all":0.9212,"global_p95_all":2.017,"global_shortfall_own":1.721,"global_p5_own":1.136,"global_p95_own":3.561,"rcdc_categories":"Osteoarthritis","gbd_causes":"Osteoarthritis","match":"rule"},{"disease":"Bipolar disorder","short":"Bipolar disorder","kind":"c","group":"NCD","nih_funding_musd_fy2025":72.0,"us_dalys":459900.0,"us_dalys_lo":311200.0,"us_dalys_hi":640700.0,"us_rank":14,"us_shortfall_common":1.733,"us_p5_common":1.31,"us_p95_common":2.252,"us_shortfall_all":1.934,"us_p5_all":1.452,"us_p95_all":2.515,"us_shortfall_own":1.302,"us_p5_own":2.325e-22,"us_p95_own":2.747,"global_dalys":7627000.0,"global_dalys_lo":4863000.0,"global_dalys_hi":10900000.0,"global_rank":15,"global_shortfall_common":1.578,"global_p5_common":1.151,"global_p95_common":2.131,"global_shortfall_all":1.612,"global_p5_all":1.219,"global_p95_all":2.143,"global_shortfall_own":2.42,"global_p5_own":0.9475,"global_p95_own":3.583,"rcdc_categories":"Bipolar Disorder","gbd_causes":"Bipolar disorder","match":"rule"},{"disease":"Ischemic heart disease","short":"Ischemic heart disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":404.0,"us_dalys":9087000.0,"us_dalys_lo":8290000.0,"us_dalys_hi":9636000.0,"us_rank":15,"us_shortfall_common":1.674,"us_p5_common":1.082,"us_p95_common":2.683,"us_shortfall_all":1.389,"us_p5_all":0.8644,"us_p95_all":2.2,"us_shortfall_own":0.06488,"us_p5_own":1.168e-46,"us_p95_own":0.6309,"global_dalys":192400000.0,"global_dalys_lo":175600000.0,"global_dalys_hi":208800000.0,"global_rank":20,"global_shortfall_common":1.402,"global_p5_common":0.8773,"global_p95_common":2.334,"global_shortfall_all":1.438,"global_p5_all":0.9133,"global_p95_all":2.265,"global_shortfall_own":1.32,"global_p5_own":0.5129,"global_p95_own":8.894,"rcdc_categories":"Heart Disease - Coronary Heart Disease","gbd_causes":"Ischemic heart disease","match":"rule"},{"disease":"Hearing loss","short":"Hearing loss","kind":"c","group":"NCD","nih_funding_musd_fy2025":197.0,"us_dalys":2394000.0,"us_dalys_lo":1711000.0,"us_dalys_hi":3174000.0,"us_rank":16,"us_shortfall_common":1.612,"us_p5_common":1.175,"us_p95_common":2.255,"us_shortfall_all":1.527,"us_p5_all":1.113,"us_p95_all":2.077,"us_shortfall_own":0.2352,"us_p5_own":1.05e-35,"us_p95_own":1.153,"global_dalys":53100000.0,"global_dalys_lo":37540000.0,"global_dalys_hi":71600000.0,"global_rank":19,"global_shortfall_common":1.515,"global_p5_common":1.067,"global_p95_common":2.185,"global_shortfall_all":1.551,"global_p5_all":1.121,"global_p95_all":2.16,"global_shortfall_own":1.732,"global_p5_own":0.9878,"global_p95_own":3.975,"rcdc_categories":"Hearing Loss","gbd_causes":"Age-related and other hearing loss","match":"rule"},{"disease":"Eating disorders","short":"Eating disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":53.0,"us_dalys":193500.0,"us_dalys_lo":114600.0,"us_dalys_hi":285900.0,"us_rank":17,"us_shortfall_common":1.441,"us_p5_common":1.005,"us_p95_common":2.007,"us_shortfall_all":1.753,"us_p5_all":1.23,"us_p95_all":2.422,"us_shortfall_own":2.559,"us_p5_own":1.629e-15,"us_p95_own":3.501,"global_dalys":3828000.0,"global_dalys_lo":2228000.0,"global_dalys_hi":5691000.0,"global_rank":17,"global_shortfall_common":1.521,"global_p5_common":1.051,"global_p95_common":2.119,"global_shortfall_all":1.553,"global_p5_all":1.099,"global_p95_all":2.164,"global_shortfall_own":2.589,"global_p5_own":0.5762,"global_p95_own":3.856,"rcdc_categories":"Eating Disorders","gbd_causes":"Eating disorders","match":"rule"},{"disease":"Anxiety disorders","short":"Anxiety disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":253.0,"us_dalys":2903000.0,"us_dalys_lo":1934000.0,"us_dalys_hi":4216000.0,"us_rank":18,"us_shortfall_common":1.4,"us_p5_common":0.9882,"us_p95_common":2.063,"us_shortfall_all":1.301,"us_p5_all":0.9116,"us_p95_all":1.846,"us_shortfall_own":0.1687,"us_p5_own":1.673e-37,"us_p95_own":0.9188,"global_dalys":55370000.0,"global_dalys_lo":36380000.0,"global_dalys_hi":81270000.0,"global_rank":24,"global_shortfall_common":1.204,"global_p5_common":0.8341,"global_p95_common":1.777,"global_shortfall_all":1.233,"global_p5_all":0.879,"global_p95_all":1.769,"global_shortfall_own":1.369,"global_p5_own":0.7667,"global_p95_own":3.3,"rcdc_categories":"Anxiety Disorders","gbd_causes":"Anxiety disorders","match":"rule"},{"disease":"Lower respiratory infections","short":"Lower respiratory infections","kind":"c","group":"Infectious","nih_funding_musd_fy2025":159.0,"us_dalys":1161000.0,"us_dalys_lo":1028000.0,"us_dalys_hi":1329000.0,"us_rank":19,"us_shortfall_common":1.326,"us_p5_common":1.04,"us_p95_common":1.686,"us_shortfall_all":1.349,"us_p5_all":1.052,"us_p95_all":1.704,"us_shortfall_own":0.3969,"us_p5_own":3.534e-30,"us_p95_own":1.342,"global_dalys":98710000.0,"global_dalys_lo":87750000.0,"global_dalys_hi":112000000.0,"global_rank":10,"global_shortfall_common":2.556,"global_p5_common":1.717,"global_p95_common":3.897,"global_shortfall_all":2.619,"global_p5_all":1.793,"global_p95_all":3.81,"global_shortfall_own":2.661,"global_p5_own":1.243,"global_p95_own":9.949,"rcdc_categories":"Pneumonia","gbd_causes":"Lower respiratory infections","match":"rule"},{"disease":"Rheumatoid arthritis","short":"Rheumatoid arthritis","kind":"c","group":"NCD","nih_funding_musd_fy2025":66.0,"us_dalys":223600.0,"us_dalys_lo":167300.0,"us_dalys_hi":279200.0,"us_rank":20,"us_shortfall_common":1.257,"us_p5_common":0.932,"us_p95_common":1.654,"us_shortfall_all":1.506,"us_p5_all":1.108,"us_p95_all":1.994,"us_shortfall_own":1.932,"us_p5_own":1.101e-16,"us_p95_own":2.81,"global_dalys":3337000.0,"global_dalys_lo":2500000.0,"global_dalys_hi":4211000.0,"global_rank":25,"global_shortfall_common":1.141,"global_p5_common":0.8125,"global_p95_common":1.54,"global_shortfall_all":1.165,"global_p5_all":0.8575,"global_p95_all":1.589,"global_shortfall_own":1.982,"global_p5_own":0.389,"global_p95_own":2.95,"rcdc_categories":"Rheumatoid Arthritis","gbd_causes":"Rheumatoid arthritis","match":"rule"},{"disease":"Atopic dermatitis","short":"Atopic dermatitis","kind":"c","group":"NCD","nih_funding_musd_fy2025":72.0,"us_dalys":195100.0,"us_dalys_lo":98120.0,"us_dalys_hi":343600.0,"us_rank":21,"us_shortfall_common":1.066,"us_p5_common":0.6917,"us_p95_common":1.551,"us_shortfall_all":1.295,"us_p5_all":0.8712,"us_p95_all":1.845,"us_shortfall_own":1.877,"us_p5_own":4.578e-16,"us_p95_own":2.644,"global_dalys":11060000.0,"global_dalys_lo":5534000.0,"global_dalys_hi":19520000.0,"global_rank":13,"global_shortfall_common":1.899,"global_p5_common":1.31,"global_p95_common":2.71,"global_shortfall_all":1.941,"global_p5_all":1.366,"global_p95_all":2.76,"global_shortfall_own":2.753,"global_p5_own":1.32,"global_p95_own":4.508,"rcdc_categories":"Eczema / Atopic Dermatitis","gbd_causes":"Atopic dermatitis","match":"rule"},{"disease":"Endometriosis","short":"Endometriosis","kind":"c","group":"NCD","nih_funding_musd_fy2025":37.0,"us_dalys":56040.0,"us_dalys_lo":33000.0,"us_dalys_hi":86030.0,"us_rank":22,"us_shortfall_common":1.023,"us_p5_common":0.6236,"us_p95_common":1.58,"us_shortfall_all":1.407,"us_p5_all":0.8543,"us_p95_all":2.22,"us_shortfall_own":6.223,"us_p5_own":1.62e-05,"us_p95_own":11.68,"global_dalys":1907000.0,"global_dalys_lo":1145000.0,"global_dalys_hi":2992000.0,"global_rank":16,"global_shortfall_common":1.54,"global_p5_common":0.9992,"global_p95_common":2.244,"global_shortfall_all":1.571,"global_p5_all":1.059,"global_p95_all":2.3,"global_shortfall_own":2.913,"global_p5_own":0.3535,"global_p95_own":4.77,"rcdc_categories":"Endometriosis","gbd_causes":"Endometriosis","match":"rule"},{"disease":"Stroke","short":"Stroke","kind":"c","group":"NCD","nih_funding_musd_fy2025":422.0,"us_dalys":4117000.0,"us_dalys_lo":3645000.0,"us_dalys_hi":4486000.0,"us_rank":23,"us_shortfall_common":1.023,"us_p5_common":0.727,"us_p95_common":1.469,"us_shortfall_all":0.9185,"us_p5_all":0.6338,"us_p95_all":1.302,"us_shortfall_own":0.0871,"us_p5_own":8.847e-41,"us_p95_own":0.5638,"global_dalys":156400000.0,"global_dalys_lo":141000000.0,"global_dalys_hi":172100000.0,"global_rank":23,"global_shortfall_common":1.211,"global_p5_common":0.7784,"global_p95_common":1.96,"global_shortfall_all":1.241,"global_p5_all":0.8093,"global_p95_all":1.921,"global_shortfall_own":1.176,"global_p5_own":0.4833,"global_p95_own":6.538,"rcdc_categories":"Stroke","gbd_causes":"Stroke","match":"rule"},{"disease":"ADHD","short":"ADHD","kind":"c","group":"NCD","nih_funding_musd_fy2025":73.0,"us_dalys":185700.0,"us_dalys_lo":108900.0,"us_dalys_hi":273700.0,"us_rank":24,"us_shortfall_common":1.022,"us_p5_common":0.6977,"us_p95_common":1.405,"us_shortfall_all":1.248,"us_p5_all":0.8581,"us_p95_all":1.733,"us_shortfall_own":1.891,"us_p5_own":4.209e-15,"us_p95_own":2.534,"global_dalys":3728000.0,"global_dalys_lo":2167000.0,"global_dalys_hi":5599000.0,"global_rank":27,"global_shortfall_common":1.09,"global_p5_common":0.7454,"global_p95_common":1.529,"global_shortfall_all":1.113,"global_p5_all":0.7919,"global_p95_all":1.572,"global_shortfall_own":1.862,"global_p5_own":0.3964,"global_p95_own":2.782,"rcdc_categories":"Attention Deficit Hyperactivity Disorder (ADHD)","gbd_causes":"Attention-deficit/hyperactivity disorder","match":"rule"},{"disease":"Asthma","short":"Asthma","kind":"c","group":"NCD","nih_funding_musd_fy2025":242.0,"us_dalys":1512000.0,"us_dalys_lo":1003000.0,"us_dalys_hi":2118000.0,"us_rank":25,"us_shortfall_common":1.012,"us_p5_common":0.749,"us_p95_common":1.39,"us_shortfall_all":1.003,"us_p5_all":0.75,"us_p95_all":1.339,"us_shortfall_own":0.233,"us_p5_own":5.932e-32,"us_p95_own":0.9063,"global_dalys":25850000.0,"global_dalys_lo":19670000.0,"global_dalys_hi":33890000.0,"global_rank":30,"global_shortfall_common":0.8618,"global_p5_common":0.6435,"global_p95_common":1.156,"global_shortfall_all":0.8817,"global_p5_all":0.6654,"global_p95_all":1.161,"global_shortfall_own":1.099,"global_p5_own":0.7459,"global_p95_own":1.961,"rcdc_categories":"Asthma","gbd_causes":"Asthma","match":"rule"},{"disease":"Crohn's disease","short":"Crohn's disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":50.0,"us_dalys":80550.0,"us_dalys_lo":61910.0,"us_dalys_hi":103500.0,"us_rank":26,"us_shortfall_common":0.9302,"us_p5_common":0.6089,"us_p95_common":1.332,"us_shortfall_all":1.234,"us_p5_all":0.7964,"us_p95_all":1.811,"us_shortfall_own":3.944,"us_p5_own":1.892e-08,"us_p95_own":5.756,"global_dalys":413500.0,"global_dalys_lo":328200.0,"global_dalys_hi":515000.0,"global_rank":38,"global_shortfall_common":0.5325,"global_p5_common":0.2987,"global_p95_common":0.8938,"global_shortfall_all":0.5424,"global_p5_all":0.3276,"global_p95_all":0.923,"global_shortfall_own":1.269,"global_p5_own":0.04093,"global_p95_own":2.819,"rcdc_categories":"Crohn's Disease","gbd_causes":"Crohn's disease","match":"rule"},{"disease":"Long COVID + non-COVID ME/CFS","short":"Long COVID + classic ME/CFS","kind":"l","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":242.4,"us_dalys":1183000.0,"us_dalys_lo":781800.0,"us_dalys_hi":1837000.0,"us_rank":26,"us_shortfall_common":0.879,"us_p5_common":0.6332,"us_p95_common":1.238,"us_shortfall_all":0.893,"us_p5_all":0.6525,"us_p95_all":1.222,"us_shortfall_own":0.2583,"us_p5_own":5.354e-30,"us_p95_own":0.8881,"global_dalys":28300000.0,"global_dalys_lo":18300000.0,"global_dalys_hi":44700000.0,"global_rank":29,"global_shortfall_common":0.9001,"global_p5_common":0.6303,"global_p95_common":1.32,"global_shortfall_all":0.921,"global_p5_all":0.6575,"global_p95_all":1.296,"global_shortfall_own":1.132,"global_p5_own":0.7476,"global_p95_own":2.323,"rcdc_categories":"Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID; Chronic Fatigue Syndrome (ME/CFS) + RECOVER estimate ($662M over FY2025-2029 / 5)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Lung cancer","short":"Lung cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":439.0,"us_dalys":3286000.0,"us_dalys_lo":3054000.0,"us_dalys_hi":3521000.0,"us_rank":27,"us_shortfall_common":0.8657,"us_p5_common":0.6255,"us_p95_common":1.21,"us_shortfall_all":0.7947,"us_p5_all":0.5624,"us_p95_all":1.1,"us_shortfall_own":0.09219,"us_p5_own":1.269e-38,"us_p95_own":0.5323,"global_dalys":46640000.0,"global_dalys_lo":42500000.0,"global_dalys_hi":50850000.0,"global_rank":34,"global_shortfall_common":0.6374,"global_p5_common":0.4611,"global_p95_common":0.8824,"global_shortfall_all":0.6525,"global_p5_all":0.4812,"global_p95_all":0.8791,"global_shortfall_own":0.7433,"global_p5_own":0.4432,"global_p95_own":1.514,"rcdc_categories":"Lung Cancer","gbd_causes":"Tracheal, bronchus, and lung cancer","match":"rule"},{"disease":"Opioid use disorders","short":"Opioid use disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":662.0,"us_dalys":6274000.0,"us_dalys_lo":5193000.0,"us_dalys_hi":7431000.0,"us_rank":28,"us_shortfall_common":0.828,"us_p5_common":0.5549,"us_p95_common":1.27,"us_shortfall_all":0.7128,"us_p5_all":0.4629,"us_p95_all":1.082,"us_shortfall_own":0.04638,"us_p5_own":5.062e-44,"us_p95_own":0.3729,"global_dalys":12790000.0,"global_dalys_lo":10600000.0,"global_dalys_hi":14930000.0,"global_rank":51,"global_shortfall_common":0.2219,"global_p5_common":0.1708,"global_p95_common":0.2856,"global_shortfall_all":0.2269,"global_p5_all":0.1773,"global_p95_all":0.2876,"global_shortfall_own":0.3148,"global_p5_own":0.1884,"global_p95_own":0.4796,"rcdc_categories":"Opioid Misuse and Addiction","gbd_causes":"Opioid use disorders","match":"rule"},{"disease":"Multiple sclerosis","short":"Multiple sclerosis","kind":"c","group":"NCD","nih_funding_musd_fy2025":112.0,"us_dalys":233200.0,"us_dalys_lo":198600.0,"us_dalys_hi":270400.0,"us_rank":29,"us_shortfall_common":0.7583,"us_p5_common":0.5734,"us_p95_common":0.9821,"us_shortfall_all":0.9052,"us_p5_all":0.6724,"us_p95_all":1.181,"us_shortfall_own":1.118,"us_p5_own":3.15e-17,"us_p95_own":1.656,"global_dalys":1068000.0,"global_dalys_lo":917300.0,"global_dalys_hi":1238000.0,"global_rank":45,"global_shortfall_common":0.3813,"global_p5_common":0.2441,"global_p95_common":0.5671,"global_shortfall_all":0.3888,"global_p5_all":0.2612,"global_p95_all":0.5927,"global_shortfall_own":0.7873,"global_p5_own":0.05847,"global_p95_own":1.433,"rcdc_categories":"Multiple Sclerosis","gbd_causes":"Multiple sclerosis","match":"rule"},{"disease":"Pancreatic cancer","short":"Pancreatic cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":288.0,"us_dalys":1220000.0,"us_dalys_lo":1120000.0,"us_dalys_hi":1297000.0,"us_rank":30,"us_shortfall_common":0.7527,"us_p5_common":0.5934,"us_p95_common":0.9535,"us_shortfall_all":0.7624,"us_p5_all":0.5953,"us_p95_all":0.959,"us_shortfall_own":0.2146,"us_p5_own":9.294e-31,"us_p95_own":0.743,"global_dalys":12280000.0,"global_dalys_lo":11410000.0,"global_dalys_hi":13090000.0,"global_rank":40,"global_shortfall_common":0.4999,"global_p5_common":0.3857,"global_p95_common":0.6356,"global_shortfall_all":0.5111,"global_p5_all":0.4035,"global_p95_all":0.6405,"global_shortfall_own":0.7135,"global_p5_own":0.4175,"global_p95_own":1.062,"rcdc_categories":"Pancreatic Cancer","gbd_causes":"Pancreatic cancer","match":"rule"},{"disease":"Liver cancer","short":"Liver cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":195.0,"us_dalys":596900.0,"us_dalys_lo":561100.0,"us_dalys_hi":629200.0,"us_rank":31,"us_shortfall_common":0.7416,"us_p5_common":0.5983,"us_p95_common":0.9155,"us_shortfall_all":0.8064,"us_p5_all":0.6409,"us_p95_all":0.9923,"us_shortfall_own":0.43,"us_p5_own":9.382e-25,"us_p95_own":1.031,"global_dalys":13920000.0,"global_dalys_lo":12070000.0,"global_dalys_hi":16110000.0,"global_rank":31,"global_shortfall_common":0.7861,"global_p5_common":0.6028,"global_p95_common":1.008,"global_shortfall_all":0.8037,"global_p5_all":0.6299,"global_p95_all":1.021,"global_shortfall_own":1.101,"global_p5_own":0.7096,"global_p95_own":1.682,"rcdc_categories":"Liver Cancer","gbd_causes":"Liver cancer","match":"rule"},{"disease":"Long COVID, incl. post-COVID ME","short":"Long COVID","kind":"l","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":230.4,"us_dalys":795500.0,"us_dalys_lo":510900.0,"us_dalys_hi":1252000.0,"us_rank":31,"us_shortfall_common":0.7386,"us_p5_common":0.5257,"us_p95_common":1.038,"us_shortfall_all":0.7805,"us_p5_all":0.5694,"us_p95_all":1.064,"us_shortfall_own":0.3219,"us_p5_own":8.813e-27,"us_p95_own":0.9032,"global_dalys":19800000.0,"global_dalys_lo":12400000.0,"global_dalys_hi":31700000.0,"global_rank":30,"global_shortfall_common":0.7928,"global_p5_common":0.5651,"global_p95_common":1.136,"global_shortfall_all":0.8108,"global_p5_all":0.5854,"global_p95_all":1.14,"global_shortfall_own":1.052,"global_p5_own":0.7279,"global_p95_own":1.944,"rcdc_categories":"Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID + RECOVER estimate ($662M over FY2025-2029 / 5)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Colorectal cancer","short":"Colorectal cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":361.0,"us_dalys":1711000.0,"us_dalys_lo":1573000.0,"us_dalys_hi":1833000.0,"us_rank":32,"us_shortfall_common":0.7274,"us_p5_common":0.5609,"us_p95_common":0.9468,"us_shortfall_all":0.7124,"us_p5_all":0.5392,"us_p95_all":0.9168,"us_shortfall_own":0.1481,"us_p5_own":2.138e-33,"us_p95_own":0.6107,"global_dalys":26150000.0,"global_dalys_lo":23780000.0,"global_dalys_hi":28620000.0,"global_rank":36,"global_shortfall_common":0.5811,"global_p5_common":0.4389,"global_p95_common":0.7658,"global_shortfall_all":0.5946,"global_p5_all":0.4545,"global_p95_all":0.7641,"global_shortfall_own":0.7397,"global_p5_own":0.5022,"global_p95_own":1.277,"rcdc_categories":"Colorectal Cancer","gbd_causes":"Colon and rectum cancer","match":"rule"},{"disease":"Schizophrenia","short":"Schizophrenia","kind":"c","group":"NCD","nih_funding_musd_fy2025":262.0,"us_dalys":964600.0,"us_dalys_lo":697800.0,"us_dalys_hi":1176000.0,"us_rank":33,"us_shortfall_common":0.7244,"us_p5_common":0.5591,"us_p95_common":0.9378,"us_shortfall_all":0.751,"us_p5_all":0.582,"us_p95_all":0.9508,"us_shortfall_own":0.2607,"us_p5_own":1.652e-28,"us_p95_own":0.8043,"global_dalys":16950000.0,"global_dalys_lo":12420000.0,"global_dalys_hi":21370000.0,"global_rank":33,"global_shortfall_common":0.6453,"global_p5_common":0.4847,"global_p95_common":0.8509,"global_shortfall_all":0.6599,"global_p5_all":0.5057,"global_p95_all":0.8615,"global_shortfall_own":0.8771,"global_p5_own":0.6243,"global_p95_own":1.404,"rcdc_categories":"Schizophrenia","gbd_causes":"Schizophrenia","match":"rule"},{"disease":"Congenital heart disease","short":"Congenital heart disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":139.0,"us_dalys":254600.0,"us_dalys_lo":213900.0,"us_dalys_hi":347500.0,"us_rank":34,"us_shortfall_common":0.6421,"us_p5_common":0.4844,"us_p95_common":0.8365,"us_shortfall_all":0.7598,"us_p5_all":0.5637,"us_p95_all":0.9956,"us_shortfall_own":0.868,"us_p5_own":4.94e-18,"us_p95_own":1.348,"global_dalys":26500000.0,"global_dalys_lo":20600000.0,"global_dalys_hi":34320000.0,"global_rank":18,"global_shortfall_common":1.519,"global_p5_common":1.135,"global_p95_common":2.031,"global_shortfall_all":1.554,"global_p5_all":1.178,"global_p95_all":2.068,"global_shortfall_own":1.93,"global_p5_own":1.305,"global_p95_own":3.445,"rcdc_categories":"Congenital Heart Disease","gbd_causes":"Congenital heart anomalies","match":"rule"},{"disease":"Ovarian cancer","short":"Ovarian cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":177.0,"us_dalys":381300.0,"us_dalys_lo":344500.0,"us_dalys_hi":420700.0,"us_rank":35,"us_shortfall_common":0.6339,"us_p5_common":0.5007,"us_p95_common":0.7966,"us_shortfall_all":0.7206,"us_p5_all":0.5597,"us_p95_all":0.9047,"us_shortfall_own":0.5736,"us_p5_own":3.913e-21,"us_p95_own":1.093,"global_dalys":6478000.0,"global_dalys_lo":5461000.0,"global_dalys_hi":7650000.0,"global_rank":35,"global_shortfall_common":0.5917,"global_p5_common":0.4465,"global_p95_common":0.7648,"global_shortfall_all":0.6045,"global_p5_all":0.4673,"global_p95_all":0.7792,"global_shortfall_own":0.9302,"global_p5_own":0.3182,"global_p95_own":1.302,"rcdc_categories":"Ovarian Cancer","gbd_causes":"Ovarian cancer","match":"rule"},{"disease":"Parkinson's disease","short":"Parkinson's disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":255.0,"us_dalys":720700.0,"us_dalys_lo":643500.0,"us_dalys_hi":779900.0,"us_rank":36,"us_shortfall_common":0.631,"us_p5_common":0.5049,"us_p95_common":0.7829,"us_shortfall_all":0.6734,"us_p5_all":0.5354,"us_p95_all":0.8328,"us_shortfall_own":0.3034,"us_p5_own":1.688e-26,"us_p95_own":0.8026,"global_dalys":7975000.0,"global_dalys_lo":7292000.0,"global_dalys_hi":8811000.0,"global_rank":42,"global_shortfall_common":0.4555,"global_p5_common":0.3492,"global_p95_common":0.5815,"global_shortfall_all":0.4654,"global_p5_all":0.3646,"global_p95_all":0.5918,"global_shortfall_own":0.6939,"global_p5_own":0.2842,"global_p95_own":0.9836,"rcdc_categories":"Parkinson's Disease","gbd_causes":"Parkinson's disease","match":"rule"},{"disease":"Cervical cancer","short":"Cervical cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":135.0,"us_dalys":218700.0,"us_dalys_lo":189200.0,"us_dalys_hi":247000.0,"us_rank":37,"us_shortfall_common":0.6066,"us_p5_common":0.4574,"us_p95_common":0.7901,"us_shortfall_all":0.7287,"us_p5_all":0.5436,"us_p95_all":0.9586,"us_shortfall_own":0.9536,"us_p5_own":1e-16,"us_p95_own":1.366,"global_dalys":13260000.0,"global_dalys_lo":10120000.0,"global_dalys_hi":17360000.0,"global_rank":26,"global_shortfall_common":1.108,"global_p5_common":0.8384,"global_p95_common":1.452,"global_shortfall_all":1.133,"global_p5_all":0.8759,"global_p95_all":1.463,"global_shortfall_own":1.563,"global_p5_own":0.9525,"global_p95_own":2.428,"rcdc_categories":"Cervical Cancer","gbd_causes":"Cervical cancer","match":"rule"},{"disease":"Prostate cancer","short":"Prostate cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":314.0,"us_dalys":917800.0,"us_dalys_lo":799700.0,"us_dalys_hi":1034000.0,"us_rank":38,"us_shortfall_common":0.5877,"us_p5_common":0.4647,"us_p95_common":0.7397,"us_shortfall_all":0.6123,"us_p5_all":0.4826,"us_p95_all":0.763,"us_shortfall_own":0.2222,"us_p5_own":3.323e-28,"us_p95_own":0.6653,"global_dalys":8907000.0,"global_dalys_lo":7866000.0,"global_dalys_hi":10010000.0,"global_rank":44,"global_shortfall_common":0.3909,"global_p5_common":0.3002,"global_p95_common":0.4992,"global_shortfall_all":0.3994,"global_p5_all":0.3129,"global_p95_all":0.5076,"global_shortfall_own":0.5855,"global_p5_own":0.2693,"global_p95_own":0.8365,"rcdc_categories":"Prostate Cancer","gbd_causes":"Prostate cancer","match":"rule"},{"disease":"Epilepsy","short":"Epilepsy","kind":"c","group":"NCD","nih_funding_musd_fy2025":216.0,"us_dalys":441200.0,"us_dalys_lo":309000.0,"us_dalys_hi":653100.0,"us_rank":39,"us_shortfall_common":0.5642,"us_p5_common":0.4224,"us_p95_common":0.7423,"us_shortfall_all":0.6322,"us_p5_all":0.476,"us_p95_all":0.8182,"us_shortfall_own":0.4416,"us_p5_own":1.028e-22,"us_p95_own":0.9127,"global_dalys":15420000.0,"global_dalys_lo":12030000.0,"global_dalys_hi":20210000.0,"global_rank":32,"global_shortfall_common":0.7467,"global_p5_common":0.563,"global_p95_common":0.9755,"global_shortfall_all":0.7636,"global_p5_all":0.5895,"global_p95_all":0.987,"global_shortfall_own":1.03,"global_p5_own":0.7078,"global_p95_own":1.631,"rcdc_categories":"Epilepsy","gbd_causes":"Idiopathic epilepsy","match":"rule"},{"disease":"Depressive disorders","short":"Depressive disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":694.0,"us_dalys":2888000.0,"us_dalys_lo":2013000.0,"us_dalys_hi":4001000.0,"us_rank":40,"us_shortfall_common":0.509,"us_p5_common":0.3602,"us_p95_common":0.7375,"us_shortfall_all":0.4733,"us_p5_all":0.3319,"us_p95_all":0.6635,"us_shortfall_own":0.06162,"us_p5_own":2.184e-38,"us_p95_own":0.3337,"global_dalys":56030000.0,"global_dalys_lo":38180000.0,"global_dalys_hi":80260000.0,"global_rank":43,"global_shortfall_common":0.4417,"global_p5_common":0.3084,"global_p95_common":0.6457,"global_shortfall_all":0.4523,"global_p5_all":0.3205,"global_p95_all":0.6463,"global_shortfall_own":0.501,"global_p5_own":0.28,"global_p95_own":1.196,"rcdc_categories":"Depression","gbd_causes":"Depressive disorders","match":"rule"},{"disease":"Autism","short":"Autism","kind":"c","group":"NCD","nih_funding_musd_fy2025":339.0,"us_dalys":599800.0,"us_dalys_lo":304500.0,"us_dalys_hi":1052000.0,"us_rank":42,"us_shortfall_common":0.4278,"us_p5_common":0.2984,"us_p95_common":0.6146,"us_shortfall_all":0.4649,"us_p5_all":0.3314,"us_p95_all":0.6395,"us_shortfall_own":0.2468,"us_p5_own":1.674e-24,"us_p95_own":0.6026,"global_dalys":9831000.0,"global_dalys_lo":4853000.0,"global_dalys_hi":18450000.0,"global_rank":46,"global_shortfall_common":0.3803,"global_p5_common":0.2636,"global_p95_common":0.5478,"global_shortfall_all":0.3886,"global_p5_all":0.2738,"global_p95_all":0.5572,"global_shortfall_own":0.5612,"global_p5_own":0.2572,"global_p95_own":0.921,"rcdc_categories":"Autism","gbd_causes":"Autism spectrum disorders","match":"rule"},{"disease":"Diabetes (type 1 + type 2)","short":"Diabetes (type 1 + type 2)","kind":"c","group":"NCD","nih_funding_musd_fy2025":1102.0,"us_dalys":4724000.0,"us_dalys_lo":3815000.0,"us_dalys_hi":5802000.0,"us_rank":43,"us_shortfall_common":0.4236,"us_p5_common":0.2923,"us_p95_common":0.6274,"us_shortfall_all":0.3751,"us_p5_all":0.2524,"us_p95_all":0.5455,"us_shortfall_own":0.03145,"us_p5_own":6.979e-42,"us_p95_own":0.2189,"global_dalys":90180000.0,"global_dalys_lo":75140000.0,"global_dalys_hi":106900000.0,"global_rank":47,"global_shortfall_common":0.3525,"global_p5_common":0.2388,"global_p95_common":0.5377,"global_shortfall_all":0.3612,"global_p5_all":0.2492,"global_p95_all":0.5249,"global_shortfall_own":0.3721,"global_p5_own":0.1792,"global_p95_own":1.278,"rcdc_categories":"Diabetes","gbd_causes":"Diabetes mellitus","match":"rule"},{"disease":"Uterine fibroids","short":"Uterine fibroids","kind":"c","group":"NCD","nih_funding_musd_fy2025":21.0,"us_dalys":3741.0,"us_dalys_lo":2385.0,"us_dalys_hi":5514.0,"us_rank":44,"us_shortfall_common":0.3893,"us_p5_common":0.1562,"us_p95_common":0.8118,"us_shortfall_all":0.7003,"us_p5_all":0.2923,"us_p95_all":1.584,"us_shortfall_own":34.83,"us_p5_own":6.027,"us_p95_own":7.234e+16,"global_dalys":224700.0,"global_dalys_lo":136500.0,"global_dalys_hi":370200.0,"global_rank":29,"global_shortfall_common":0.9359,"global_p5_common":0.4734,"global_p95_common":1.716,"global_shortfall_all":0.9526,"global_p5_all":0.5075,"global_p95_all":1.793,"global_shortfall_own":2.446,"global_p5_own":0.04815,"global_p95_own":6.414,"rcdc_categories":"Fibroid Tumors (Uterine)","gbd_causes":"Uterine fibroids","match":"rule"},{"disease":"Hepatitis B","short":"Hepatitis B","kind":"g","group":"Infectious","nih_funding_musd_fy2025":173.0,"us_dalys":122800.0,"us_dalys_lo":100900.0,"us_dalys_hi":147300.0,"us_rank":41,"us_shortfall_common":0.3414,"us_p5_common":0.2391,"us_p95_common":0.4693,"us_shortfall_all":0.4343,"us_p5_all":0.3006,"us_p95_all":0.6058,"us_shortfall_own":0.9521,"us_p5_own":3.591e-12,"us_p95_own":1.011,"global_dalys":15620000.0,"global_dalys_lo":12330000.0,"global_dalys_hi":19110000.0,"global_rank":28,"global_shortfall_common":0.9382,"global_p5_common":0.7133,"global_p95_common":1.219,"global_shortfall_all":0.9594,"global_p5_all":0.7431,"global_p95_all":1.224,"global_shortfall_own":1.291,"global_p5_own":0.9586,"global_p95_own":2.011,"rcdc_categories":"Hepatitis - B","gbd_causes":"Chronic hepatitis B including cirrhosis; Acute hepatitis B","match":"rule"},{"disease":"Brain & CNS cancer","short":"Brain & CNS cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":434.0,"us_dalys":594100.0,"us_dalys_lo":553200.0,"us_dalys_hi":635500.0,"us_rank":45,"us_shortfall_common":0.3324,"us_p5_common":0.2677,"us_p95_common":0.4128,"us_shortfall_all":0.3616,"us_p5_all":0.2868,"us_p95_all":0.4472,"us_shortfall_own":0.1936,"us_p5_own":4.036e-25,"us_p95_own":0.463,"global_dalys":9161000.0,"global_dalys_lo":8040000.0,"global_dalys_hi":11020000.0,"global_rank":49,"global_shortfall_common":0.2868,"global_p5_common":0.2191,"global_p95_common":0.3671,"global_shortfall_all":0.2931,"global_p5_all":0.2283,"global_p95_all":0.3716,"global_shortfall_own":0.4278,"global_p5_own":0.1963,"global_p95_own":0.6117,"rcdc_categories":"Brain Cancer","gbd_causes":"Brain and central nervous system cancer","match":"rule"},{"disease":"ALS / motor neuron disease","short":"ALS / motor neuron disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":252.0,"us_dalys":215200.0,"us_dalys_lo":197700.0,"us_dalys_hi":231800.0,"us_rank":46,"us_shortfall_common":0.322,"us_p5_common":0.2433,"us_p95_common":0.4169,"us_shortfall_all":0.3874,"us_p5_all":0.2893,"us_p95_all":0.5065,"us_shortfall_own":0.5144,"us_p5_own":7.661e-17,"us_p95_own":0.7304,"global_dalys":1219000.0,"global_dalys_lo":1105000.0,"global_dalys_hi":1408000.0,"global_rank":52,"global_shortfall_common":0.1809,"global_p5_common":0.1178,"global_p95_common":0.2672,"global_shortfall_all":0.1845,"global_p5_all":0.1254,"global_p95_all":0.2754,"global_shortfall_own":0.3662,"global_p5_own":0.03007,"global_p95_own":0.6537,"rcdc_categories":"Amyotrophic Lateral Sclerosis (ALS)","gbd_causes":"Motor neuron disease","match":"rule"},{"disease":"Down syndrome","short":"Down syndrome","kind":"c","group":"NCD","nih_funding_musd_fy2025":124.0,"us_dalys":58760.0,"us_dalys_lo":39820.0,"us_dalys_hi":82250.0,"us_rank":47,"us_shortfall_common":0.3137,"us_p5_common":0.1907,"us_p95_common":0.4658,"us_shortfall_all":0.4294,"us_p5_all":0.2612,"us_p95_all":0.663,"us_shortfall_own":1.82,"us_p5_own":2.502e-06,"us_p95_own":3.176,"global_dalys":2433000.0,"global_dalys_lo":1486000.0,"global_dalys_hi":3690000.0,"global_rank":39,"global_shortfall_common":0.5188,"global_p5_common":0.342,"global_p95_common":0.7397,"global_shortfall_all":0.5294,"global_p5_all":0.3692,"global_p95_all":0.7595,"global_shortfall_own":0.9457,"global_p5_own":0.1335,"global_p95_own":1.505,"rcdc_categories":"Down Syndrome","gbd_causes":"Down syndrome","match":"rule"},{"disease":"Breast cancer","short":"Breast cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":757.0,"us_dalys":1381000.0,"us_dalys_lo":1233000.0,"us_dalys_hi":1540000.0,"us_rank":48,"us_shortfall_common":0.3072,"us_p5_common":0.2395,"us_p95_common":0.397,"us_shortfall_all":0.3073,"us_p5_all":0.2379,"us_p95_all":0.3908,"us_shortfall_own":0.07742,"us_p5_own":5.482e-32,"us_p95_own":0.286,"global_dalys":24620000.0,"global_dalys_lo":21690000.0,"global_dalys_hi":28100000.0,"global_rank":50,"global_shortfall_common":0.2689,"global_p5_common":0.2026,"global_p95_common":0.3535,"global_shortfall_all":0.2751,"global_p5_all":0.2126,"global_p95_all":0.3545,"global_shortfall_own":0.3454,"global_p5_own":0.2378,"global_p95_own":0.5918,"rcdc_categories":"Breast Cancer","gbd_causes":"Breast cancer","match":"rule"},{"disease":"Macular degeneration","short":"Macular degeneration","kind":"c","group":"NCD","nih_funding_musd_fy2025":96.0,"us_dalys":14220.0,"us_dalys_lo":9795.0,"us_dalys_hi":20360.0,"us_rank":50,"us_shortfall_common":0.1814,"us_p5_common":0.09089,"us_p95_common":0.3218,"us_shortfall_all":0.2859,"us_p5_all":0.1438,"us_p95_all":0.5315,"us_shortfall_own":4.307,"us_p5_own":1.481,"us_p95_own":846500.0,"global_dalys":517200.0,"global_dalys_lo":350100.0,"global_dalys_hi":729300.0,"global_rank":48,"global_shortfall_common":0.31,"global_p5_common":0.1773,"global_p95_common":0.5091,"global_shortfall_all":0.3159,"global_p5_all":0.1916,"global_p95_all":0.5321,"global_shortfall_own":0.7144,"global_p5_own":0.02802,"global_p95_own":1.516,"rcdc_categories":"Macular Degeneration","gbd_causes":"Age-related macular degeneration","match":"rule"},{"disease":"Sickle cell disease","short":"Sickle cell disease","kind":"g","group":"NCD","nih_funding_musd_fy2025":155.0,"us_dalys":29680.0,"us_dalys_lo":25460.0,"us_dalys_hi":35480.0,"us_rank":49,"us_shortfall_common":0.1705,"us_p5_common":0.09798,"us_p95_common":0.2724,"us_shortfall_all":0.2497,"us_p5_all":0.141,"us_p95_all":0.4142,"us_shortfall_own":1.949,"us_p5_own":1.0,"us_p95_own":3.709,"global_dalys":4301000.0,"global_dalys_lo":2423000.0,"global_dalys_hi":8242000.0,"global_rank":37,"global_shortfall_common":0.5511,"global_p5_common":0.3694,"global_p95_common":0.7907,"global_shortfall_all":0.5628,"global_p5_all":0.3845,"global_p95_all":0.8051,"global_shortfall_own":0.9217,"global_p5_own":0.2232,"global_p95_own":1.303,"rcdc_categories":"Sickle Cell Disease","gbd_causes":"Sickle cell disorders","match":"rule"},{"disease":"Alzheimer's & other dementias","short":"Alzheimer's & other dementias","kind":"c","group":"NCD","nih_funding_musd_fy2025":3701.0,"us_dalys":3361000.0,"us_dalys_lo":1463000.0,"us_dalys_hi":7017000.0,"us_rank":51,"us_shortfall_common":0.104,"us_p5_common":0.0646,"us_p95_common":0.1769,"us_shortfall_all":0.09526,"us_p5_all":0.06047,"us_p95_all":0.1545,"us_shortfall_own":0.01083,"us_p5_own":2.84e-40,"us_p95_own":0.0643,"global_dalys":39740000.0,"global_dalys_lo":17930000.0,"global_dalys_hi":80900000.0,"global_rank":53,"global_shortfall_common":0.06981,"global_p5_common":0.04625,"global_p95_common":0.112,"global_shortfall_all":0.07146,"global_p5_all":0.04804,"global_p95_all":0.1125,"global_shortfall_own":0.08341,"global_p5_own":0.05031,"global_p95_own":0.204,"rcdc_categories":"Dementia","gbd_causes":"Alzheimer's disease and other dementias","match":"rule"},{"disease":"Tuberculosis","short":"Tuberculosis","kind":"g","group":"Infectious","nih_funding_musd_fy2025":588.0,"us_dalys":26520.0,"us_dalys_lo":23330.0,"us_dalys_hi":29490.0,"us_rank":52,"us_shortfall_common":0.04216,"us_p5_common":0.02393,"us_p95_common":0.0683,"us_shortfall_all":0.06244,"us_p5_all":0.03475,"us_p95_all":0.1053,"us_shortfall_own":0.539,"us_p5_own":0.2593,"us_p95_own":1.0,"global_dalys":43610000.0,"global_dalys_lo":35280000.0,"global_dalys_hi":53600000.0,"global_rank":41,"global_shortfall_common":0.4602,"global_p5_common":0.3311,"global_p95_common":0.6417,"global_shortfall_all":0.4711,"global_p5_all":0.347,"global_p95_all":0.6377,"global_shortfall_own":0.5422,"global_p5_own":0.3301,"global_p95_own":1.0,"rcdc_categories":"Tuberculosis","gbd_causes":"Tuberculosis","match":"rule"},{"disease":"Malaria","short":"Malaria","kind":"g","group":"Infectious","nih_funding_musd_fy2025":218.0,"us_dalys":0.0,"us_dalys_lo":0.0,"us_dalys_hi":0.0,"us_rank":null,"us_shortfall_common":null,"us_p5_common":null,"us_p95_common":null,"us_shortfall_all":null,"us_p5_all":null,"us_p95_all":null,"us_shortfall_own":null,"us_p5_own":null,"us_p95_own":null,"global_dalys":51580000.0,"global_dalys_lo":21360000.0,"global_dalys_hi":94380000.0,"global_rank":21,"global_shortfall_common":1.349,"global_p5_common":0.8592,"global_p95_common":2.168,"global_shortfall_all":1.382,"global_p5_all":0.904,"global_p95_all":2.112,"global_shortfall_own":1.55,"global_p5_own":0.9148,"global_p95_own":3.45,"rcdc_categories":"Malaria","gbd_causes":"Malaria","match":"rule"}] with nih_funding/funding_vs_burden_fy2025.csv
+     (one object per row; nih_funding/analyse.py). A switch picks US or global burden. ME/CFS, long COVID and the common worldwide diseases are measured
+     against the trend of the common worldwide diseases by default; the reader can pick the trend of all 71 in the
+     legend. ME/CFS and long COVID are the four groups of the 120-disease chart. Classes and ids start with nfb- so they don't clash with the 120-disease fragment on the overview.
+     The parts between more:start and more:end are shown on the topic page only. -->
+<style>
+.nfb { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
+.nfb-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); align-items: start; }
+.nfb-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; }
+.nfb-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
+.nfb-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.6rem; }
+.nfb-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0.35rem 0.6rem; background: var(--bg); }
+.nfb-seg button { font: 500 0.88rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.25rem 0.85rem; cursor: pointer; }
+.nfb-zoom[hidden] { display: none; }
+.nfb-seg button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.nfb-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0.35rem 0.4rem; font-size: 0.88rem; color: var(--muted); }
+.nfb-legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: 0.15rem 0.1rem; border-radius: 6px; color: var(--muted); font-size: 0.88rem; -webkit-tap-highlight-color: transparent; }
+.nfb-legend button.off { opacity: 0.38; text-decoration: line-through; }
+.nfb-legend .hint { color: var(--faint); font-size: 0.82rem; padding: 0.15rem 0; }
+.nfb-legend i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.nfb-legend .ln { width: 20px; height: 0; border-top: 2px solid #dfe9e3; border-radius: 0; vertical-align: 4px; }
+.nfb button:focus-visible, .nfb summary:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+.nfb-plot { position: relative; width: 100%; }
+.nfb svg { display: block; max-width: 100%; overflow: visible; }
+.nfb svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.nfb svg text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.nfb-tip { position: absolute; pointer-events: none; background: #0c2620; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.55rem 0.7rem; font-size: 0.88rem; line-height: 1.4; color: var(--ink); max-width: 260px; z-index: 5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); display: none; }
+.nfb-tip b { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+.nfb-tip span { color: var(--muted); }
+.nfb-det { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
+.nfb-det summary { cursor: pointer; font-weight: 500; }
+.nfb-tw { overflow-x: auto; margin-top: 0.6rem; }
+.nfb table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
+.nfb th, .nfb td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); }
+.nfb th:first-child, .nfb td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+.nfb th { color: var(--muted); font-weight: 500; }
+.nfb-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
+.nfb-notes li { margin-bottom: 0.3rem; }
+.nfb-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.nfb-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0.35rem 0.6rem; }
+.nfb-ctl .nfb-seg { margin: 0; }
+.nfb-legend button i.bl { box-shadow: inset 0 0 0 2px var(--ring); }
+.nfb-legend .ln2 { width: 20px; height: 0; border-top: 2px dashed #7fb2f0; border-radius: 0; vertical-align: 4px; }
+.nfb-legend .ln, .nfb-legend .ln2 { flex: none; display: inline-block; margin-right: 6px; }
+.nfb-legend .es { background: transparent; border: 2px solid #9fd8b5; width: 9px; height: 9px; }
+.nfb-scroll { max-height: max(260px, calc(100vh - 20rem)); max-height: max(260px, calc(100svh - 20rem)); overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+.nfb-hdr { position: sticky; top: 0; z-index: 3; background: rgba(25, 52, 44, 0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
+.nfb-hdr svg { display: block; }
+.dl-capturing .nfb-scroll { max-height: none; overflow: visible; }
+.dl-capturing .nfb-hdr { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.nfb-sort { position: absolute; top: 0; right: 0; z-index: 2; width: 26px; height: 24px; display: grid; place-items: center; padding: 0;
+  font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.nfb-sort:hover { background: var(--raise); }
+.nfb-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+</style>
+<div class="nfb">
+  <div class="nfb-grid">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v5">
+      <h3>NIH funding vs disease burden</h3>
+      <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
+      <div class="nfb-ctl"><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
+      <div class="nfb-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="nfb-seg nfb-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
+      <div class="nfb-legend" id="nfb-lg1"></div>
+      <div class="nfb-plot" id="nfb-sc"></div>
+    </div>
+  </div>
+  <!-- more:start -->
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v5">
+    <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
+    <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
+    <div class="nfb-ctl"><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
+    <div class="nfb-legend" id="nfb-lg3"></div>
+    <div class="nfb-plot nfb-scroll" id="nfb-rk"></div>
+  </div>
+  <details class="nfb-det">
+    <summary>Data table</summary>
+    <div class="nfb-tw"><table id="nfb-tbl"></table></div>
+  </details>
+  <details class="nfb-det">
+    <summary>Caveats</summary>
+    <ul class="nfb-notes">
+      <li>How to read a shortfall: across diseases, NIH funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS, long COVID and HIV/AIDS are not part of the trend.</li>
+      <li>Funding is NIH's own estimate per research category (RCDC) for FY2025 (October 2024 to September 2025). NIH finds these categories by text-mining grant descriptions; one grant can count for several diseases. They are not budget lines. FY2025 is close to earlier years for most diseases (typically within about 15%); COVID-19 research halved.</li>
+      <li>ME/CFS and long COVID, as in the papers and trials charts: classic ME/CFS and all ME/CFS (classic plus post-COVID) both use NIH's ME/CFS figure ($12M). Long COVID uses NIH's long COVID figure ($98M) plus an estimate for RECOVER, NIH's main long COVID programme, which NIH reports separately because it is paid from pandemic money. RECOVER started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for FY2025–2029, without a split by year; spread evenly, that is about $132M for FY2025, so long COVID gets about $230M (ringed: an estimate). Long COVID + classic ME/CFS adds the ME/CFS figure. The two ME/CFS figures overlap with the long COVID ones: post-COVID ME counts in both.</li>
+      <li>Diseases: the same 120 as the papers and trials charts, kept only where NIH reports funding for that same condition under its own name. A broader category (for example “Kidney Disease” for chronic kidney disease), a narrower one (“Childhood Leukemia” for leukaemia) or a topic (“Alcoholism, Alcohol Use and Health” for alcohol use disorders) does not count. Type 1 and type 2 diabetes are shown together, as NIH reports them. HIV/AIDS is left out because NIH reports its whole AIDS budget for it. That leaves 52 diseases; the rest have no category of their own and are not counted as unfunded. The README lists every disease and why it is in or out.</li>
+      <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death, from GBD 2023 (with its 95% interval), in the US or worldwide. GBD has no figure for ME/CFS or long COVID, so theirs comes from the ME/CFS burden model on this site (CCC criteria, 2026, with its 90% range).</li>
+      <li>US or global burden: NIH is a US funder, but it pays for research that helps patients everywhere, and some of it (malaria, tuberculosis) is mainly for other countries. Malaria has no US burden in GBD, so it shows only with global burden.</li>
+      <li>HIV/AIDS (ringed): NIH reports its whole AIDS budget for it, overhead and buildings included, so it is not comparable and is left out of the trend.</li>
+      <li>Which trend: by default every disease is compared with the trend of the 48 common worldwide diseases. You can pick the trend of all the diseases in the legend instead. “Mainly low-income regions” (blue) uses the same list as the papers and trials charts; of the 52 diseases, malaria, tuberculosis, hepatitis B and sickle cell disease are on it, so their own trend rests on very few points.</li>
+      <li>The trend is rough. Burden explains about half of the differences in NIH funding with US burden and about a third with global burden (R² 0.52 and 0.37). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1825514938).</li>
+      <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden or budget stretch the axes; the 4× and 8× buttons zoom in on the bottom left.</li>
+    </ul>
+  </details>
+  <!-- more:end -->
+  <div class="nfb-foot"><span>Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v5</span></div>
+</div>
+<script>
+(function(){
+const D=[{"disease":"All ME/CFS (classic + post-COVID)","short":"All ME/CFS","kind":"m","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":12.0,"us_dalys":756800.0,"us_dalys_lo":438400.0,"us_dalys_hi":1334000.0,"us_rank":1,"us_shortfall_common":13.79,"us_p5_common":9.348,"us_p95_common":20.34,"us_shortfall_all":14.64,"us_p5_all":10.25,"us_p95_all":20.56,"us_shortfall_own":6.314,"us_p5_own":1.671e-25,"us_p95_own":17.44,"global_dalys":17500000.0,"global_dalys_lo":9900000.0,"global_dalys_hi":31700000.0,"global_rank":2,"global_shortfall_common":14.31,"global_p5_common":9.618,"global_p95_common":21.37,"global_shortfall_all":14.64,"global_p5_all":10.02,"global_p95_all":21.54,"global_shortfall_own":19.36,"global_p5_own":12.16,"global_p95_own":37.09,"rcdc_categories":"Chronic Fatigue Syndrome (ME/CFS)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Non-COVID (classic) ME/CFS","short":"Classic ME/CFS","kind":"m","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":12.0,"us_dalys":356100.0,"us_dalys_lo":157800.0,"us_dalys_hi":807900.0,"us_rank":1,"us_shortfall_common":8.995,"us_p5_common":5.245,"us_p95_common":14.78,"us_shortfall_all":10.29,"us_p5_all":6.342,"us_p95_all":15.72,"us_shortfall_own":8.711,"us_p5_own":2.244e-19,"us_p95_own":16.63,"global_dalys":7700000.0,"global_dalys_lo":3200000.0,"global_dalys_hi":18700000.0,"global_rank":2,"global_shortfall_common":9.512,"global_p5_common":5.582,"global_p95_common":15.65,"global_shortfall_all":9.719,"global_p5_all":5.843,"global_p95_all":15.79,"global_shortfall_own":14.57,"global_p5_own":4.808,"global_p95_own":26.78,"rcdc_categories":"Chronic Fatigue Syndrome (ME/CFS)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Peptic ulcer disease","short":"Peptic ulcer disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":7.0,"us_dalys":109100.0,"us_dalys_lo":97370.0,"us_dalys_hi":123300.0,"us_rank":2,"us_shortfall_common":7.89,"us_p5_common":5.503,"us_p95_common":10.84,"us_shortfall_all":10.16,"us_p5_all":6.948,"us_p95_all":14.28,"us_shortfall_own":24.75,"us_p5_own":7.877e-10,"us_p95_own":30.38,"global_dalys":5982000.0,"global_dalys_lo":4745000.0,"global_dalys_hi":7859000.0,"global_rank":1,"global_shortfall_common":14.38,"global_p5_common":10.7,"global_p95_common":18.91,"global_shortfall_all":14.69,"global_p5_all":11.24,"global_p95_all":19.26,"global_shortfall_own":22.88,"global_p5_own":7.298,"global_p95_own":33.14,"rcdc_categories":"Digestive Diseases - (Peptic Ulcer)","gbd_causes":"Peptic ulcer disease","match":"rule"},{"disease":"Gallstones & biliary disease","short":"Gallstones & biliary disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":17.0,"us_dalys":394300.0,"us_dalys_lo":296100.0,"us_dalys_hi":504300.0,"us_rank":3,"us_shortfall_common":6.726,"us_p5_common":5.159,"us_p95_common":8.612,"us_shortfall_all":7.621,"us_p5_all":5.839,"us_p95_all":9.732,"us_shortfall_own":5.887,"us_p5_own":1.03e-20,"us_p95_own":11.46,"global_dalys":8162000.0,"global_dalys_lo":6268000.0,"global_dalys_hi":10580000.0,"global_rank":3,"global_shortfall_common":6.912,"global_p5_common":5.201,"global_p95_common":8.999,"global_shortfall_all":7.063,"global_p5_all":5.428,"global_p95_all":9.137,"global_shortfall_own":10.49,"global_p5_own":4.382,"global_p95_own":14.98,"rcdc_categories":"Digestive Diseases - (Gallbladder)","gbd_causes":"Gallbladder and biliary diseases","match":"rule"},{"disease":"Migraine","short":"Migraine","kind":"c","group":"NCD","nih_funding_musd_fy2025":43.0,"us_dalys":2009000.0,"us_dalys_lo":1342000.0,"us_dalys_hi":2794000.0,"us_rank":4,"us_shortfall_common":6.688,"us_p5_common":4.877,"us_p95_common":9.241,"us_shortfall_all":6.447,"us_p5_all":4.724,"us_p95_all":8.744,"us_shortfall_own":1.161,"us_p5_own":4.442e-34,"us_p95_own":5.217,"global_dalys":40880000.0,"global_dalys_lo":27090000.0,"global_dalys_hi":56900000.0,"global_rank":4,"global_shortfall_common":6.094,"global_p5_common":4.347,"global_p95_common":8.598,"global_shortfall_all":6.238,"global_p5_all":4.587,"global_p95_all":8.628,"global_shortfall_own":7.25,"global_p5_own":4.423,"global_p95_own":15.09,"rcdc_categories":"Migraine","gbd_causes":"Migraine","match":"rule"},{"disease":"Polycystic ovary syndrome","short":"Polycystic ovary syndrome","kind":"c","group":"NCD","nih_funding_musd_fy2025":9.0,"us_dalys":48160.0,"us_dalys_lo":21320.0,"us_dalys_hi":107000.0,"us_rank":5,"us_shortfall_common":3.862,"us_p5_common":2.028,"us_p95_common":6.439,"us_shortfall_all":5.391,"us_p5_all":2.906,"us_p95_all":9.112,"us_shortfall_own":27.29,"us_p5_own":0.001198,"us_p95_own":73.09,"global_dalys":652800.0,"global_dalys_lo":287300.0,"global_dalys_hi":1431000.0,"global_rank":6,"global_shortfall_common":3.714,"global_p5_common":1.999,"global_p95_common":6.43,"global_shortfall_all":3.784,"global_p5_all":2.156,"global_p95_all":6.589,"global_shortfall_own":8.26,"global_p5_own":0.391,"global_p95_own":16.76,"rcdc_categories":"Polycystic Ovary Syndrome (PCOS)","gbd_causes":"Polycystic ovarian syndrome","match":"rule"},{"disease":"Psoriasis","short":"Psoriasis","kind":"c","group":"NCD","nih_funding_musd_fy2025":21.0,"us_dalys":166000.0,"us_dalys_lo":122500.0,"us_dalys_hi":216900.0,"us_rank":6,"us_shortfall_common":3.336,"us_p5_common":2.37,"us_p95_common":4.479,"us_shortfall_all":4.119,"us_p5_all":2.897,"us_p95_all":5.604,"us_shortfall_own":6.895,"us_p5_own":1.323e-13,"us_p95_own":8.642,"global_dalys":2649000.0,"global_dalys_lo":1922000.0,"global_dalys_hi":3489000.0,"global_rank":8,"global_shortfall_common":3.196,"global_p5_common":2.23,"global_p95_common":4.438,"global_shortfall_all":3.261,"global_p5_all":2.329,"global_p95_all":4.547,"global_shortfall_own":5.751,"global_p5_own":0.9211,"global_p95_own":8.795,"rcdc_categories":"Psoriasis","gbd_causes":"Psoriasis","match":"rule"},{"disease":"COPD","short":"COPD","kind":"c","group":"NCD","nih_funding_musd_fy2025":158.0,"us_dalys":4396000.0,"us_dalys_lo":4055000.0,"us_dalys_hi":4734000.0,"us_rank":7,"us_shortfall_common":2.836,"us_p5_common":1.999,"us_p95_common":4.111,"us_shortfall_all":2.529,"us_p5_all":1.733,"us_p95_all":3.63,"us_shortfall_own":0.2262,"us_p5_own":1.557e-40,"us_p95_own":1.516,"global_dalys":74840000.0,"global_dalys_lo":66130000.0,"global_dalys_hi":86800000.0,"global_rank":12,"global_shortfall_common":2.241,"global_p5_common":1.546,"global_p95_common":3.301,"global_shortfall_all":2.295,"global_p5_all":1.614,"global_p95_all":3.253,"global_shortfall_own":2.433,"global_p5_own":1.239,"global_p95_own":7.083,"rcdc_categories":"Chronic Obstructive Pulmonary Disease","gbd_causes":"Chronic obstructive pulmonary disease","match":"rule"},{"disease":"Otitis media","short":"Otitis media","kind":"c","group":"Infectious","nih_funding_musd_fy2025":15.0,"us_dalys":51590.0,"us_dalys_lo":31060.0,"us_dalys_hi":84910.0,"us_rank":8,"us_shortfall_common":2.409,"us_p5_common":1.414,"us_p95_common":3.743,"us_shortfall_all":3.34,"us_p5_all":1.962,"us_p95_all":5.294,"us_shortfall_own":15.9,"us_p5_own":0.0002464,"us_p95_own":31.73,"global_dalys":2505000.0,"global_dalys_lo":1526000.0,"global_dalys_hi":3990000.0,"global_rank":5,"global_shortfall_common":4.351,"global_p5_common":2.919,"global_p95_common":6.259,"global_shortfall_all":4.44,"global_p5_all":3.047,"global_p95_all":6.4,"global_shortfall_own":7.897,"global_p5_own":1.186,"global_p95_own":12.46,"rcdc_categories":"Otitis Media","gbd_causes":"Otitis media","match":"rule"},{"disease":"Testicular cancer","short":"Testicular cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":12.0,"us_dalys":31870.0,"us_dalys_lo":25580.0,"us_dalys_hi":40350.0,"us_rank":9,"us_shortfall_common":2.292,"us_p5_common":1.323,"us_p95_common":3.659,"us_shortfall_all":3.334,"us_p5_all":1.887,"us_p95_all":5.507,"us_shortfall_own":24.42,"us_p5_own":1.559,"us_p95_own":52.95,"global_dalys":587900.0,"global_dalys_lo":470200.0,"global_dalys_hi":731000.0,"global_rank":9,"global_shortfall_common":2.644,"global_p5_common":1.543,"global_p95_common":4.249,"global_shortfall_all":2.694,"global_p5_all":1.66,"global_p95_all":4.406,"global_shortfall_own":5.974,"global_p5_own":0.2603,"global_p95_own":12.24,"rcdc_categories":"Testicular Cancer","gbd_causes":"Testicular cancer","match":"rule"},{"disease":"Esophageal cancer","short":"Esophageal cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":61.0,"us_dalys":471600.0,"us_dalys_lo":430100.0,"us_dalys_hi":514900.0,"us_rank":10,"us_shortfall_common":2.075,"us_p5_common":1.659,"us_p95_common":2.579,"us_shortfall_all":2.309,"us_p5_all":1.827,"us_p95_all":2.88,"us_shortfall_own":1.52,"us_p5_own":1.619e-22,"us_p95_own":3.231,"global_dalys":14030000.0,"global_dalys_lo":12560000.0,"global_dalys_hi":15820000.0,"global_rank":11,"global_shortfall_common":2.523,"global_p5_common":1.944,"global_p95_common":3.236,"global_shortfall_all":2.579,"global_p5_all":2.033,"global_p95_all":3.248,"global_shortfall_own":3.528,"global_p5_own":2.346,"global_p95_own":5.363,"rcdc_categories":"Esophageal Cancer","gbd_causes":"Esophageal cancer","match":"rule"},{"disease":"Hepatitis C","short":"Hepatitis C","kind":"c","group":"Infectious","nih_funding_musd_fy2025":86.0,"us_dalys":815100.0,"us_dalys_lo":698500.0,"us_dalys_hi":933900.0,"us_rank":11,"us_shortfall_common":2.006,"us_p5_common":1.591,"us_p95_common":2.525,"us_shortfall_all":2.115,"us_p5_all":1.672,"us_p95_all":2.635,"us_shortfall_own":0.8535,"us_p5_own":9.237e-27,"us_p95_own":2.409,"global_dalys":11330000.0,"global_dalys_lo":9215000.0,"global_dalys_hi":13770000.0,"global_rank":14,"global_shortfall_common":1.608,"global_p5_common":1.225,"global_p95_common":2.072,"global_shortfall_all":1.644,"global_p5_all":1.283,"global_p95_all":2.094,"global_shortfall_own":2.324,"global_p5_own":1.264,"global_p95_own":3.406,"rcdc_categories":"Hepatitis - C","gbd_causes":"Chronic hepatitis C including cirrhosis; Acute hepatitis C","match":"rule"},{"disease":"Stomach cancer","short":"Stomach cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":56.0,"us_dalys":362400.0,"us_dalys_lo":327800.0,"us_dalys_hi":400200.0,"us_rank":12,"us_shortfall_common":1.947,"us_p5_common":1.538,"us_p95_common":2.455,"us_shortfall_all":2.224,"us_p5_all":1.728,"us_p95_all":2.81,"us_shortfall_own":1.853,"us_p5_own":1.887e-20,"us_p95_own":3.437,"global_dalys":22490000.0,"global_dalys_lo":19210000.0,"global_dalys_hi":25990000.0,"global_rank":7,"global_shortfall_common":3.476,"global_p5_common":2.614,"global_p95_common":4.541,"global_shortfall_all":3.555,"global_p5_all":2.747,"global_p95_all":4.592,"global_shortfall_own":4.526,"global_p5_own":3.182,"global_p95_own":7.575,"rcdc_categories":"Stomach Cancer","gbd_causes":"Stomach cancer","match":"rule"},{"disease":"Osteoarthritis","short":"Osteoarthritis","kind":"c","group":"NCD","nih_funding_musd_fy2025":147.0,"us_dalys":1680000.0,"us_dalys_lo":819300.0,"us_dalys_hi":3604000.0,"us_rank":13,"us_shortfall_common":1.768,"us_p5_common":1.161,"us_p95_common":2.765,"us_shortfall_all":1.735,"us_p5_all":1.18,"us_p95_all":2.558,"us_shortfall_own":0.3666,"us_p5_own":4.155e-33,"us_p95_own":1.527,"global_dalys":22360000.0,"global_dalys_lo":10660000.0,"global_dalys_hi":48150000.0,"global_rank":22,"global_shortfall_common":1.32,"global_p5_common":0.8819,"global_p95_common":2.008,"global_shortfall_all":1.35,"global_p5_all":0.9212,"global_p95_all":2.017,"global_shortfall_own":1.721,"global_p5_own":1.136,"global_p95_own":3.561,"rcdc_categories":"Osteoarthritis","gbd_causes":"Osteoarthritis","match":"rule"},{"disease":"Bipolar disorder","short":"Bipolar disorder","kind":"c","group":"NCD","nih_funding_musd_fy2025":72.0,"us_dalys":459900.0,"us_dalys_lo":311200.0,"us_dalys_hi":640700.0,"us_rank":14,"us_shortfall_common":1.733,"us_p5_common":1.31,"us_p95_common":2.252,"us_shortfall_all":1.934,"us_p5_all":1.452,"us_p95_all":2.515,"us_shortfall_own":1.302,"us_p5_own":2.325e-22,"us_p95_own":2.747,"global_dalys":7627000.0,"global_dalys_lo":4863000.0,"global_dalys_hi":10900000.0,"global_rank":15,"global_shortfall_common":1.578,"global_p5_common":1.151,"global_p95_common":2.131,"global_shortfall_all":1.612,"global_p5_all":1.219,"global_p95_all":2.143,"global_shortfall_own":2.42,"global_p5_own":0.9475,"global_p95_own":3.583,"rcdc_categories":"Bipolar Disorder","gbd_causes":"Bipolar disorder","match":"rule"},{"disease":"Ischemic heart disease","short":"Ischemic heart disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":404.0,"us_dalys":9087000.0,"us_dalys_lo":8290000.0,"us_dalys_hi":9636000.0,"us_rank":15,"us_shortfall_common":1.674,"us_p5_common":1.082,"us_p95_common":2.683,"us_shortfall_all":1.389,"us_p5_all":0.8644,"us_p95_all":2.2,"us_shortfall_own":0.06488,"us_p5_own":1.168e-46,"us_p95_own":0.6309,"global_dalys":192400000.0,"global_dalys_lo":175600000.0,"global_dalys_hi":208800000.0,"global_rank":20,"global_shortfall_common":1.402,"global_p5_common":0.8773,"global_p95_common":2.334,"global_shortfall_all":1.438,"global_p5_all":0.9133,"global_p95_all":2.265,"global_shortfall_own":1.32,"global_p5_own":0.5129,"global_p95_own":8.894,"rcdc_categories":"Heart Disease - Coronary Heart Disease","gbd_causes":"Ischemic heart disease","match":"rule"},{"disease":"Hearing loss","short":"Hearing loss","kind":"c","group":"NCD","nih_funding_musd_fy2025":197.0,"us_dalys":2394000.0,"us_dalys_lo":1711000.0,"us_dalys_hi":3174000.0,"us_rank":16,"us_shortfall_common":1.612,"us_p5_common":1.175,"us_p95_common":2.255,"us_shortfall_all":1.527,"us_p5_all":1.113,"us_p95_all":2.077,"us_shortfall_own":0.2352,"us_p5_own":1.05e-35,"us_p95_own":1.153,"global_dalys":53100000.0,"global_dalys_lo":37540000.0,"global_dalys_hi":71600000.0,"global_rank":19,"global_shortfall_common":1.515,"global_p5_common":1.067,"global_p95_common":2.185,"global_shortfall_all":1.551,"global_p5_all":1.121,"global_p95_all":2.16,"global_shortfall_own":1.732,"global_p5_own":0.9878,"global_p95_own":3.975,"rcdc_categories":"Hearing Loss","gbd_causes":"Age-related and other hearing loss","match":"rule"},{"disease":"Eating disorders","short":"Eating disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":53.0,"us_dalys":193500.0,"us_dalys_lo":114600.0,"us_dalys_hi":285900.0,"us_rank":17,"us_shortfall_common":1.441,"us_p5_common":1.005,"us_p95_common":2.007,"us_shortfall_all":1.753,"us_p5_all":1.23,"us_p95_all":2.422,"us_shortfall_own":2.559,"us_p5_own":1.629e-15,"us_p95_own":3.501,"global_dalys":3828000.0,"global_dalys_lo":2228000.0,"global_dalys_hi":5691000.0,"global_rank":17,"global_shortfall_common":1.521,"global_p5_common":1.051,"global_p95_common":2.119,"global_shortfall_all":1.553,"global_p5_all":1.099,"global_p95_all":2.164,"global_shortfall_own":2.589,"global_p5_own":0.5762,"global_p95_own":3.856,"rcdc_categories":"Eating Disorders","gbd_causes":"Eating disorders","match":"rule"},{"disease":"Anxiety disorders","short":"Anxiety disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":253.0,"us_dalys":2903000.0,"us_dalys_lo":1934000.0,"us_dalys_hi":4216000.0,"us_rank":18,"us_shortfall_common":1.4,"us_p5_common":0.9882,"us_p95_common":2.063,"us_shortfall_all":1.301,"us_p5_all":0.9116,"us_p95_all":1.846,"us_shortfall_own":0.1687,"us_p5_own":1.673e-37,"us_p95_own":0.9188,"global_dalys":55370000.0,"global_dalys_lo":36380000.0,"global_dalys_hi":81270000.0,"global_rank":24,"global_shortfall_common":1.204,"global_p5_common":0.8341,"global_p95_common":1.777,"global_shortfall_all":1.233,"global_p5_all":0.879,"global_p95_all":1.769,"global_shortfall_own":1.369,"global_p5_own":0.7667,"global_p95_own":3.3,"rcdc_categories":"Anxiety Disorders","gbd_causes":"Anxiety disorders","match":"rule"},{"disease":"Lower respiratory infections","short":"Lower respiratory infections","kind":"c","group":"Infectious","nih_funding_musd_fy2025":159.0,"us_dalys":1161000.0,"us_dalys_lo":1028000.0,"us_dalys_hi":1329000.0,"us_rank":19,"us_shortfall_common":1.326,"us_p5_common":1.04,"us_p95_common":1.686,"us_shortfall_all":1.349,"us_p5_all":1.052,"us_p95_all":1.704,"us_shortfall_own":0.3969,"us_p5_own":3.534e-30,"us_p95_own":1.342,"global_dalys":98710000.0,"global_dalys_lo":87750000.0,"global_dalys_hi":112000000.0,"global_rank":10,"global_shortfall_common":2.556,"global_p5_common":1.717,"global_p95_common":3.897,"global_shortfall_all":2.619,"global_p5_all":1.793,"global_p95_all":3.81,"global_shortfall_own":2.661,"global_p5_own":1.243,"global_p95_own":9.949,"rcdc_categories":"Pneumonia","gbd_causes":"Lower respiratory infections","match":"rule"},{"disease":"Rheumatoid arthritis","short":"Rheumatoid arthritis","kind":"c","group":"NCD","nih_funding_musd_fy2025":66.0,"us_dalys":223600.0,"us_dalys_lo":167300.0,"us_dalys_hi":279200.0,"us_rank":20,"us_shortfall_common":1.257,"us_p5_common":0.932,"us_p95_common":1.654,"us_shortfall_all":1.506,"us_p5_all":1.108,"us_p95_all":1.994,"us_shortfall_own":1.932,"us_p5_own":1.101e-16,"us_p95_own":2.81,"global_dalys":3337000.0,"global_dalys_lo":2500000.0,"global_dalys_hi":4211000.0,"global_rank":25,"global_shortfall_common":1.141,"global_p5_common":0.8125,"global_p95_common":1.54,"global_shortfall_all":1.165,"global_p5_all":0.8575,"global_p95_all":1.589,"global_shortfall_own":1.982,"global_p5_own":0.389,"global_p95_own":2.95,"rcdc_categories":"Rheumatoid Arthritis","gbd_causes":"Rheumatoid arthritis","match":"rule"},{"disease":"Atopic dermatitis","short":"Atopic dermatitis","kind":"c","group":"NCD","nih_funding_musd_fy2025":72.0,"us_dalys":195100.0,"us_dalys_lo":98120.0,"us_dalys_hi":343600.0,"us_rank":21,"us_shortfall_common":1.066,"us_p5_common":0.6917,"us_p95_common":1.551,"us_shortfall_all":1.295,"us_p5_all":0.8712,"us_p95_all":1.845,"us_shortfall_own":1.877,"us_p5_own":4.578e-16,"us_p95_own":2.644,"global_dalys":11060000.0,"global_dalys_lo":5534000.0,"global_dalys_hi":19520000.0,"global_rank":13,"global_shortfall_common":1.899,"global_p5_common":1.31,"global_p95_common":2.71,"global_shortfall_all":1.941,"global_p5_all":1.366,"global_p95_all":2.76,"global_shortfall_own":2.753,"global_p5_own":1.32,"global_p95_own":4.508,"rcdc_categories":"Eczema / Atopic Dermatitis","gbd_causes":"Atopic dermatitis","match":"rule"},{"disease":"Endometriosis","short":"Endometriosis","kind":"c","group":"NCD","nih_funding_musd_fy2025":37.0,"us_dalys":56040.0,"us_dalys_lo":33000.0,"us_dalys_hi":86030.0,"us_rank":22,"us_shortfall_common":1.023,"us_p5_common":0.6236,"us_p95_common":1.58,"us_shortfall_all":1.407,"us_p5_all":0.8543,"us_p95_all":2.22,"us_shortfall_own":6.223,"us_p5_own":1.62e-05,"us_p95_own":11.68,"global_dalys":1907000.0,"global_dalys_lo":1145000.0,"global_dalys_hi":2992000.0,"global_rank":16,"global_shortfall_common":1.54,"global_p5_common":0.9992,"global_p95_common":2.244,"global_shortfall_all":1.571,"global_p5_all":1.059,"global_p95_all":2.3,"global_shortfall_own":2.913,"global_p5_own":0.3535,"global_p95_own":4.77,"rcdc_categories":"Endometriosis","gbd_causes":"Endometriosis","match":"rule"},{"disease":"Stroke","short":"Stroke","kind":"c","group":"NCD","nih_funding_musd_fy2025":422.0,"us_dalys":4117000.0,"us_dalys_lo":3645000.0,"us_dalys_hi":4486000.0,"us_rank":23,"us_shortfall_common":1.023,"us_p5_common":0.727,"us_p95_common":1.469,"us_shortfall_all":0.9185,"us_p5_all":0.6338,"us_p95_all":1.302,"us_shortfall_own":0.0871,"us_p5_own":8.847e-41,"us_p95_own":0.5638,"global_dalys":156400000.0,"global_dalys_lo":141000000.0,"global_dalys_hi":172100000.0,"global_rank":23,"global_shortfall_common":1.211,"global_p5_common":0.7784,"global_p95_common":1.96,"global_shortfall_all":1.241,"global_p5_all":0.8093,"global_p95_all":1.921,"global_shortfall_own":1.176,"global_p5_own":0.4833,"global_p95_own":6.538,"rcdc_categories":"Stroke","gbd_causes":"Stroke","match":"rule"},{"disease":"ADHD","short":"ADHD","kind":"c","group":"NCD","nih_funding_musd_fy2025":73.0,"us_dalys":185700.0,"us_dalys_lo":108900.0,"us_dalys_hi":273700.0,"us_rank":24,"us_shortfall_common":1.022,"us_p5_common":0.6977,"us_p95_common":1.405,"us_shortfall_all":1.248,"us_p5_all":0.8581,"us_p95_all":1.733,"us_shortfall_own":1.891,"us_p5_own":4.209e-15,"us_p95_own":2.534,"global_dalys":3728000.0,"global_dalys_lo":2167000.0,"global_dalys_hi":5599000.0,"global_rank":27,"global_shortfall_common":1.09,"global_p5_common":0.7454,"global_p95_common":1.529,"global_shortfall_all":1.113,"global_p5_all":0.7919,"global_p95_all":1.572,"global_shortfall_own":1.862,"global_p5_own":0.3964,"global_p95_own":2.782,"rcdc_categories":"Attention Deficit Hyperactivity Disorder (ADHD)","gbd_causes":"Attention-deficit/hyperactivity disorder","match":"rule"},{"disease":"Asthma","short":"Asthma","kind":"c","group":"NCD","nih_funding_musd_fy2025":242.0,"us_dalys":1512000.0,"us_dalys_lo":1003000.0,"us_dalys_hi":2118000.0,"us_rank":25,"us_shortfall_common":1.012,"us_p5_common":0.749,"us_p95_common":1.39,"us_shortfall_all":1.003,"us_p5_all":0.75,"us_p95_all":1.339,"us_shortfall_own":0.233,"us_p5_own":5.932e-32,"us_p95_own":0.9063,"global_dalys":25850000.0,"global_dalys_lo":19670000.0,"global_dalys_hi":33890000.0,"global_rank":30,"global_shortfall_common":0.8618,"global_p5_common":0.6435,"global_p95_common":1.156,"global_shortfall_all":0.8817,"global_p5_all":0.6654,"global_p95_all":1.161,"global_shortfall_own":1.099,"global_p5_own":0.7459,"global_p95_own":1.961,"rcdc_categories":"Asthma","gbd_causes":"Asthma","match":"rule"},{"disease":"Crohn's disease","short":"Crohn's disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":50.0,"us_dalys":80550.0,"us_dalys_lo":61910.0,"us_dalys_hi":103500.0,"us_rank":26,"us_shortfall_common":0.9302,"us_p5_common":0.6089,"us_p95_common":1.332,"us_shortfall_all":1.234,"us_p5_all":0.7964,"us_p95_all":1.811,"us_shortfall_own":3.944,"us_p5_own":1.892e-08,"us_p95_own":5.756,"global_dalys":413500.0,"global_dalys_lo":328200.0,"global_dalys_hi":515000.0,"global_rank":38,"global_shortfall_common":0.5325,"global_p5_common":0.2987,"global_p95_common":0.8938,"global_shortfall_all":0.5424,"global_p5_all":0.3276,"global_p95_all":0.923,"global_shortfall_own":1.269,"global_p5_own":0.04093,"global_p95_own":2.819,"rcdc_categories":"Crohn's Disease","gbd_causes":"Crohn's disease","match":"rule"},{"disease":"Long COVID + non-COVID ME/CFS","short":"Long COVID + classic ME/CFS","kind":"l","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":242.4,"us_dalys":1183000.0,"us_dalys_lo":781800.0,"us_dalys_hi":1837000.0,"us_rank":26,"us_shortfall_common":0.879,"us_p5_common":0.6332,"us_p95_common":1.238,"us_shortfall_all":0.893,"us_p5_all":0.6525,"us_p95_all":1.222,"us_shortfall_own":0.2583,"us_p5_own":5.354e-30,"us_p95_own":0.8881,"global_dalys":28300000.0,"global_dalys_lo":18300000.0,"global_dalys_hi":44700000.0,"global_rank":29,"global_shortfall_common":0.9001,"global_p5_common":0.6303,"global_p95_common":1.32,"global_shortfall_all":0.921,"global_p5_all":0.6575,"global_p95_all":1.296,"global_shortfall_own":1.132,"global_p5_own":0.7476,"global_p95_own":2.323,"rcdc_categories":"Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID; Chronic Fatigue Syndrome (ME/CFS) + RECOVER estimate ($662M over FY2025-2029 / 5)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Lung cancer","short":"Lung cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":439.0,"us_dalys":3286000.0,"us_dalys_lo":3054000.0,"us_dalys_hi":3521000.0,"us_rank":27,"us_shortfall_common":0.8657,"us_p5_common":0.6255,"us_p95_common":1.21,"us_shortfall_all":0.7947,"us_p5_all":0.5624,"us_p95_all":1.1,"us_shortfall_own":0.09219,"us_p5_own":1.269e-38,"us_p95_own":0.5323,"global_dalys":46640000.0,"global_dalys_lo":42500000.0,"global_dalys_hi":50850000.0,"global_rank":34,"global_shortfall_common":0.6374,"global_p5_common":0.4611,"global_p95_common":0.8824,"global_shortfall_all":0.6525,"global_p5_all":0.4812,"global_p95_all":0.8791,"global_shortfall_own":0.7433,"global_p5_own":0.4432,"global_p95_own":1.514,"rcdc_categories":"Lung Cancer","gbd_causes":"Tracheal, bronchus, and lung cancer","match":"rule"},{"disease":"Opioid use disorders","short":"Opioid use disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":662.0,"us_dalys":6274000.0,"us_dalys_lo":5193000.0,"us_dalys_hi":7431000.0,"us_rank":28,"us_shortfall_common":0.828,"us_p5_common":0.5549,"us_p95_common":1.27,"us_shortfall_all":0.7128,"us_p5_all":0.4629,"us_p95_all":1.082,"us_shortfall_own":0.04638,"us_p5_own":5.062e-44,"us_p95_own":0.3729,"global_dalys":12790000.0,"global_dalys_lo":10600000.0,"global_dalys_hi":14930000.0,"global_rank":51,"global_shortfall_common":0.2219,"global_p5_common":0.1708,"global_p95_common":0.2856,"global_shortfall_all":0.2269,"global_p5_all":0.1773,"global_p95_all":0.2876,"global_shortfall_own":0.3148,"global_p5_own":0.1884,"global_p95_own":0.4796,"rcdc_categories":"Opioid Misuse and Addiction","gbd_causes":"Opioid use disorders","match":"rule"},{"disease":"Multiple sclerosis","short":"Multiple sclerosis","kind":"c","group":"NCD","nih_funding_musd_fy2025":112.0,"us_dalys":233200.0,"us_dalys_lo":198600.0,"us_dalys_hi":270400.0,"us_rank":29,"us_shortfall_common":0.7583,"us_p5_common":0.5734,"us_p95_common":0.9821,"us_shortfall_all":0.9052,"us_p5_all":0.6724,"us_p95_all":1.181,"us_shortfall_own":1.118,"us_p5_own":3.15e-17,"us_p95_own":1.656,"global_dalys":1068000.0,"global_dalys_lo":917300.0,"global_dalys_hi":1238000.0,"global_rank":45,"global_shortfall_common":0.3813,"global_p5_common":0.2441,"global_p95_common":0.5671,"global_shortfall_all":0.3888,"global_p5_all":0.2612,"global_p95_all":0.5927,"global_shortfall_own":0.7873,"global_p5_own":0.05847,"global_p95_own":1.433,"rcdc_categories":"Multiple Sclerosis","gbd_causes":"Multiple sclerosis","match":"rule"},{"disease":"Pancreatic cancer","short":"Pancreatic cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":288.0,"us_dalys":1220000.0,"us_dalys_lo":1120000.0,"us_dalys_hi":1297000.0,"us_rank":30,"us_shortfall_common":0.7527,"us_p5_common":0.5934,"us_p95_common":0.9535,"us_shortfall_all":0.7624,"us_p5_all":0.5953,"us_p95_all":0.959,"us_shortfall_own":0.2146,"us_p5_own":9.294e-31,"us_p95_own":0.743,"global_dalys":12280000.0,"global_dalys_lo":11410000.0,"global_dalys_hi":13090000.0,"global_rank":40,"global_shortfall_common":0.4999,"global_p5_common":0.3857,"global_p95_common":0.6356,"global_shortfall_all":0.5111,"global_p5_all":0.4035,"global_p95_all":0.6405,"global_shortfall_own":0.7135,"global_p5_own":0.4175,"global_p95_own":1.062,"rcdc_categories":"Pancreatic Cancer","gbd_causes":"Pancreatic cancer","match":"rule"},{"disease":"Liver cancer","short":"Liver cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":195.0,"us_dalys":596900.0,"us_dalys_lo":561100.0,"us_dalys_hi":629200.0,"us_rank":31,"us_shortfall_common":0.7416,"us_p5_common":0.5983,"us_p95_common":0.9155,"us_shortfall_all":0.8064,"us_p5_all":0.6409,"us_p95_all":0.9923,"us_shortfall_own":0.43,"us_p5_own":9.382e-25,"us_p95_own":1.031,"global_dalys":13920000.0,"global_dalys_lo":12070000.0,"global_dalys_hi":16110000.0,"global_rank":31,"global_shortfall_common":0.7861,"global_p5_common":0.6028,"global_p95_common":1.008,"global_shortfall_all":0.8037,"global_p5_all":0.6299,"global_p95_all":1.021,"global_shortfall_own":1.101,"global_p5_own":0.7096,"global_p95_own":1.682,"rcdc_categories":"Liver Cancer","gbd_causes":"Liver cancer","match":"rule"},{"disease":"Long COVID, incl. post-COVID ME","short":"Long COVID","kind":"l","group":"ME/CFS or long COVID","nih_funding_musd_fy2025":230.4,"us_dalys":795500.0,"us_dalys_lo":510900.0,"us_dalys_hi":1252000.0,"us_rank":31,"us_shortfall_common":0.7386,"us_p5_common":0.5257,"us_p95_common":1.038,"us_shortfall_all":0.7805,"us_p5_all":0.5694,"us_p95_all":1.064,"us_shortfall_own":0.3219,"us_p5_own":8.813e-27,"us_p95_own":0.9032,"global_dalys":19800000.0,"global_dalys_lo":12400000.0,"global_dalys_hi":31700000.0,"global_rank":30,"global_shortfall_common":0.7928,"global_p5_common":0.5651,"global_p95_common":1.136,"global_shortfall_all":0.8108,"global_p5_all":0.5854,"global_p95_all":1.14,"global_shortfall_own":1.052,"global_p5_own":0.7279,"global_p95_own":1.944,"rcdc_categories":"Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID + RECOVER estimate ($662M over FY2025-2029 / 5)","gbd_causes":"ME/CFS model (CCC)","match":"model"},{"disease":"Colorectal cancer","short":"Colorectal cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":361.0,"us_dalys":1711000.0,"us_dalys_lo":1573000.0,"us_dalys_hi":1833000.0,"us_rank":32,"us_shortfall_common":0.7274,"us_p5_common":0.5609,"us_p95_common":0.9468,"us_shortfall_all":0.7124,"us_p5_all":0.5392,"us_p95_all":0.9168,"us_shortfall_own":0.1481,"us_p5_own":2.138e-33,"us_p95_own":0.6107,"global_dalys":26150000.0,"global_dalys_lo":23780000.0,"global_dalys_hi":28620000.0,"global_rank":36,"global_shortfall_common":0.5811,"global_p5_common":0.4389,"global_p95_common":0.7658,"global_shortfall_all":0.5946,"global_p5_all":0.4545,"global_p95_all":0.7641,"global_shortfall_own":0.7397,"global_p5_own":0.5022,"global_p95_own":1.277,"rcdc_categories":"Colorectal Cancer","gbd_causes":"Colon and rectum cancer","match":"rule"},{"disease":"Schizophrenia","short":"Schizophrenia","kind":"c","group":"NCD","nih_funding_musd_fy2025":262.0,"us_dalys":964600.0,"us_dalys_lo":697800.0,"us_dalys_hi":1176000.0,"us_rank":33,"us_shortfall_common":0.7244,"us_p5_common":0.5591,"us_p95_common":0.9378,"us_shortfall_all":0.751,"us_p5_all":0.582,"us_p95_all":0.9508,"us_shortfall_own":0.2607,"us_p5_own":1.652e-28,"us_p95_own":0.8043,"global_dalys":16950000.0,"global_dalys_lo":12420000.0,"global_dalys_hi":21370000.0,"global_rank":33,"global_shortfall_common":0.6453,"global_p5_common":0.4847,"global_p95_common":0.8509,"global_shortfall_all":0.6599,"global_p5_all":0.5057,"global_p95_all":0.8615,"global_shortfall_own":0.8771,"global_p5_own":0.6243,"global_p95_own":1.404,"rcdc_categories":"Schizophrenia","gbd_causes":"Schizophrenia","match":"rule"},{"disease":"Congenital heart disease","short":"Congenital heart disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":139.0,"us_dalys":254600.0,"us_dalys_lo":213900.0,"us_dalys_hi":347500.0,"us_rank":34,"us_shortfall_common":0.6421,"us_p5_common":0.4844,"us_p95_common":0.8365,"us_shortfall_all":0.7598,"us_p5_all":0.5637,"us_p95_all":0.9956,"us_shortfall_own":0.868,"us_p5_own":4.94e-18,"us_p95_own":1.348,"global_dalys":26500000.0,"global_dalys_lo":20600000.0,"global_dalys_hi":34320000.0,"global_rank":18,"global_shortfall_common":1.519,"global_p5_common":1.135,"global_p95_common":2.031,"global_shortfall_all":1.554,"global_p5_all":1.178,"global_p95_all":2.068,"global_shortfall_own":1.93,"global_p5_own":1.305,"global_p95_own":3.445,"rcdc_categories":"Congenital Heart Disease","gbd_causes":"Congenital heart anomalies","match":"rule"},{"disease":"Ovarian cancer","short":"Ovarian cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":177.0,"us_dalys":381300.0,"us_dalys_lo":344500.0,"us_dalys_hi":420700.0,"us_rank":35,"us_shortfall_common":0.6339,"us_p5_common":0.5007,"us_p95_common":0.7966,"us_shortfall_all":0.7206,"us_p5_all":0.5597,"us_p95_all":0.9047,"us_shortfall_own":0.5736,"us_p5_own":3.913e-21,"us_p95_own":1.093,"global_dalys":6478000.0,"global_dalys_lo":5461000.0,"global_dalys_hi":7650000.0,"global_rank":35,"global_shortfall_common":0.5917,"global_p5_common":0.4465,"global_p95_common":0.7648,"global_shortfall_all":0.6045,"global_p5_all":0.4673,"global_p95_all":0.7792,"global_shortfall_own":0.9302,"global_p5_own":0.3182,"global_p95_own":1.302,"rcdc_categories":"Ovarian Cancer","gbd_causes":"Ovarian cancer","match":"rule"},{"disease":"Parkinson's disease","short":"Parkinson's disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":255.0,"us_dalys":720700.0,"us_dalys_lo":643500.0,"us_dalys_hi":779900.0,"us_rank":36,"us_shortfall_common":0.631,"us_p5_common":0.5049,"us_p95_common":0.7829,"us_shortfall_all":0.6734,"us_p5_all":0.5354,"us_p95_all":0.8328,"us_shortfall_own":0.3034,"us_p5_own":1.688e-26,"us_p95_own":0.8026,"global_dalys":7975000.0,"global_dalys_lo":7292000.0,"global_dalys_hi":8811000.0,"global_rank":42,"global_shortfall_common":0.4555,"global_p5_common":0.3492,"global_p95_common":0.5815,"global_shortfall_all":0.4654,"global_p5_all":0.3646,"global_p95_all":0.5918,"global_shortfall_own":0.6939,"global_p5_own":0.2842,"global_p95_own":0.9836,"rcdc_categories":"Parkinson's Disease","gbd_causes":"Parkinson's disease","match":"rule"},{"disease":"Cervical cancer","short":"Cervical cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":135.0,"us_dalys":218700.0,"us_dalys_lo":189200.0,"us_dalys_hi":247000.0,"us_rank":37,"us_shortfall_common":0.6066,"us_p5_common":0.4574,"us_p95_common":0.7901,"us_shortfall_all":0.7287,"us_p5_all":0.5436,"us_p95_all":0.9586,"us_shortfall_own":0.9536,"us_p5_own":1e-16,"us_p95_own":1.366,"global_dalys":13260000.0,"global_dalys_lo":10120000.0,"global_dalys_hi":17360000.0,"global_rank":26,"global_shortfall_common":1.108,"global_p5_common":0.8384,"global_p95_common":1.452,"global_shortfall_all":1.133,"global_p5_all":0.8759,"global_p95_all":1.463,"global_shortfall_own":1.563,"global_p5_own":0.9525,"global_p95_own":2.428,"rcdc_categories":"Cervical Cancer","gbd_causes":"Cervical cancer","match":"rule"},{"disease":"Prostate cancer","short":"Prostate cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":314.0,"us_dalys":917800.0,"us_dalys_lo":799700.0,"us_dalys_hi":1034000.0,"us_rank":38,"us_shortfall_common":0.5877,"us_p5_common":0.4647,"us_p95_common":0.7397,"us_shortfall_all":0.6123,"us_p5_all":0.4826,"us_p95_all":0.763,"us_shortfall_own":0.2222,"us_p5_own":3.323e-28,"us_p95_own":0.6653,"global_dalys":8907000.0,"global_dalys_lo":7866000.0,"global_dalys_hi":10010000.0,"global_rank":44,"global_shortfall_common":0.3909,"global_p5_common":0.3002,"global_p95_common":0.4992,"global_shortfall_all":0.3994,"global_p5_all":0.3129,"global_p95_all":0.5076,"global_shortfall_own":0.5855,"global_p5_own":0.2693,"global_p95_own":0.8365,"rcdc_categories":"Prostate Cancer","gbd_causes":"Prostate cancer","match":"rule"},{"disease":"Epilepsy","short":"Epilepsy","kind":"c","group":"NCD","nih_funding_musd_fy2025":216.0,"us_dalys":441200.0,"us_dalys_lo":309000.0,"us_dalys_hi":653100.0,"us_rank":39,"us_shortfall_common":0.5642,"us_p5_common":0.4224,"us_p95_common":0.7423,"us_shortfall_all":0.6322,"us_p5_all":0.476,"us_p95_all":0.8182,"us_shortfall_own":0.4416,"us_p5_own":1.028e-22,"us_p95_own":0.9127,"global_dalys":15420000.0,"global_dalys_lo":12030000.0,"global_dalys_hi":20210000.0,"global_rank":32,"global_shortfall_common":0.7467,"global_p5_common":0.563,"global_p95_common":0.9755,"global_shortfall_all":0.7636,"global_p5_all":0.5895,"global_p95_all":0.987,"global_shortfall_own":1.03,"global_p5_own":0.7078,"global_p95_own":1.631,"rcdc_categories":"Epilepsy","gbd_causes":"Idiopathic epilepsy","match":"rule"},{"disease":"Depressive disorders","short":"Depressive disorders","kind":"c","group":"NCD","nih_funding_musd_fy2025":694.0,"us_dalys":2888000.0,"us_dalys_lo":2013000.0,"us_dalys_hi":4001000.0,"us_rank":40,"us_shortfall_common":0.509,"us_p5_common":0.3602,"us_p95_common":0.7375,"us_shortfall_all":0.4733,"us_p5_all":0.3319,"us_p95_all":0.6635,"us_shortfall_own":0.06162,"us_p5_own":2.184e-38,"us_p95_own":0.3337,"global_dalys":56030000.0,"global_dalys_lo":38180000.0,"global_dalys_hi":80260000.0,"global_rank":43,"global_shortfall_common":0.4417,"global_p5_common":0.3084,"global_p95_common":0.6457,"global_shortfall_all":0.4523,"global_p5_all":0.3205,"global_p95_all":0.6463,"global_shortfall_own":0.501,"global_p5_own":0.28,"global_p95_own":1.196,"rcdc_categories":"Depression","gbd_causes":"Depressive disorders","match":"rule"},{"disease":"Autism","short":"Autism","kind":"c","group":"NCD","nih_funding_musd_fy2025":339.0,"us_dalys":599800.0,"us_dalys_lo":304500.0,"us_dalys_hi":1052000.0,"us_rank":42,"us_shortfall_common":0.4278,"us_p5_common":0.2984,"us_p95_common":0.6146,"us_shortfall_all":0.4649,"us_p5_all":0.3314,"us_p95_all":0.6395,"us_shortfall_own":0.2468,"us_p5_own":1.674e-24,"us_p95_own":0.6026,"global_dalys":9831000.0,"global_dalys_lo":4853000.0,"global_dalys_hi":18450000.0,"global_rank":46,"global_shortfall_common":0.3803,"global_p5_common":0.2636,"global_p95_common":0.5478,"global_shortfall_all":0.3886,"global_p5_all":0.2738,"global_p95_all":0.5572,"global_shortfall_own":0.5612,"global_p5_own":0.2572,"global_p95_own":0.921,"rcdc_categories":"Autism","gbd_causes":"Autism spectrum disorders","match":"rule"},{"disease":"Diabetes (type 1 + type 2)","short":"Diabetes (type 1 + type 2)","kind":"c","group":"NCD","nih_funding_musd_fy2025":1102.0,"us_dalys":4724000.0,"us_dalys_lo":3815000.0,"us_dalys_hi":5802000.0,"us_rank":43,"us_shortfall_common":0.4236,"us_p5_common":0.2923,"us_p95_common":0.6274,"us_shortfall_all":0.3751,"us_p5_all":0.2524,"us_p95_all":0.5455,"us_shortfall_own":0.03145,"us_p5_own":6.979e-42,"us_p95_own":0.2189,"global_dalys":90180000.0,"global_dalys_lo":75140000.0,"global_dalys_hi":106900000.0,"global_rank":47,"global_shortfall_common":0.3525,"global_p5_common":0.2388,"global_p95_common":0.5377,"global_shortfall_all":0.3612,"global_p5_all":0.2492,"global_p95_all":0.5249,"global_shortfall_own":0.3721,"global_p5_own":0.1792,"global_p95_own":1.278,"rcdc_categories":"Diabetes","gbd_causes":"Diabetes mellitus","match":"rule"},{"disease":"Uterine fibroids","short":"Uterine fibroids","kind":"c","group":"NCD","nih_funding_musd_fy2025":21.0,"us_dalys":3741.0,"us_dalys_lo":2385.0,"us_dalys_hi":5514.0,"us_rank":44,"us_shortfall_common":0.3893,"us_p5_common":0.1562,"us_p95_common":0.8118,"us_shortfall_all":0.7003,"us_p5_all":0.2923,"us_p95_all":1.584,"us_shortfall_own":34.83,"us_p5_own":6.027,"us_p95_own":7.234e+16,"global_dalys":224700.0,"global_dalys_lo":136500.0,"global_dalys_hi":370200.0,"global_rank":29,"global_shortfall_common":0.9359,"global_p5_common":0.4734,"global_p95_common":1.716,"global_shortfall_all":0.9526,"global_p5_all":0.5075,"global_p95_all":1.793,"global_shortfall_own":2.446,"global_p5_own":0.04815,"global_p95_own":6.414,"rcdc_categories":"Fibroid Tumors (Uterine)","gbd_causes":"Uterine fibroids","match":"rule"},{"disease":"Hepatitis B","short":"Hepatitis B","kind":"g","group":"Infectious","nih_funding_musd_fy2025":173.0,"us_dalys":122800.0,"us_dalys_lo":100900.0,"us_dalys_hi":147300.0,"us_rank":41,"us_shortfall_common":0.3414,"us_p5_common":0.2391,"us_p95_common":0.4693,"us_shortfall_all":0.4343,"us_p5_all":0.3006,"us_p95_all":0.6058,"us_shortfall_own":0.9521,"us_p5_own":3.591e-12,"us_p95_own":1.011,"global_dalys":15620000.0,"global_dalys_lo":12330000.0,"global_dalys_hi":19110000.0,"global_rank":28,"global_shortfall_common":0.9382,"global_p5_common":0.7133,"global_p95_common":1.219,"global_shortfall_all":0.9594,"global_p5_all":0.7431,"global_p95_all":1.224,"global_shortfall_own":1.291,"global_p5_own":0.9586,"global_p95_own":2.011,"rcdc_categories":"Hepatitis - B","gbd_causes":"Chronic hepatitis B including cirrhosis; Acute hepatitis B","match":"rule"},{"disease":"Brain & CNS cancer","short":"Brain & CNS cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":434.0,"us_dalys":594100.0,"us_dalys_lo":553200.0,"us_dalys_hi":635500.0,"us_rank":45,"us_shortfall_common":0.3324,"us_p5_common":0.2677,"us_p95_common":0.4128,"us_shortfall_all":0.3616,"us_p5_all":0.2868,"us_p95_all":0.4472,"us_shortfall_own":0.1936,"us_p5_own":4.036e-25,"us_p95_own":0.463,"global_dalys":9161000.0,"global_dalys_lo":8040000.0,"global_dalys_hi":11020000.0,"global_rank":49,"global_shortfall_common":0.2868,"global_p5_common":0.2191,"global_p95_common":0.3671,"global_shortfall_all":0.2931,"global_p5_all":0.2283,"global_p95_all":0.3716,"global_shortfall_own":0.4278,"global_p5_own":0.1963,"global_p95_own":0.6117,"rcdc_categories":"Brain Cancer","gbd_causes":"Brain and central nervous system cancer","match":"rule"},{"disease":"ALS / motor neuron disease","short":"ALS / motor neuron disease","kind":"c","group":"NCD","nih_funding_musd_fy2025":252.0,"us_dalys":215200.0,"us_dalys_lo":197700.0,"us_dalys_hi":231800.0,"us_rank":46,"us_shortfall_common":0.322,"us_p5_common":0.2433,"us_p95_common":0.4169,"us_shortfall_all":0.3874,"us_p5_all":0.2893,"us_p95_all":0.5065,"us_shortfall_own":0.5144,"us_p5_own":7.661e-17,"us_p95_own":0.7304,"global_dalys":1219000.0,"global_dalys_lo":1105000.0,"global_dalys_hi":1408000.0,"global_rank":52,"global_shortfall_common":0.1809,"global_p5_common":0.1178,"global_p95_common":0.2672,"global_shortfall_all":0.1845,"global_p5_all":0.1254,"global_p95_all":0.2754,"global_shortfall_own":0.3662,"global_p5_own":0.03007,"global_p95_own":0.6537,"rcdc_categories":"Amyotrophic Lateral Sclerosis (ALS)","gbd_causes":"Motor neuron disease","match":"rule"},{"disease":"Down syndrome","short":"Down syndrome","kind":"c","group":"NCD","nih_funding_musd_fy2025":124.0,"us_dalys":58760.0,"us_dalys_lo":39820.0,"us_dalys_hi":82250.0,"us_rank":47,"us_shortfall_common":0.3137,"us_p5_common":0.1907,"us_p95_common":0.4658,"us_shortfall_all":0.4294,"us_p5_all":0.2612,"us_p95_all":0.663,"us_shortfall_own":1.82,"us_p5_own":2.502e-06,"us_p95_own":3.176,"global_dalys":2433000.0,"global_dalys_lo":1486000.0,"global_dalys_hi":3690000.0,"global_rank":39,"global_shortfall_common":0.5188,"global_p5_common":0.342,"global_p95_common":0.7397,"global_shortfall_all":0.5294,"global_p5_all":0.3692,"global_p95_all":0.7595,"global_shortfall_own":0.9457,"global_p5_own":0.1335,"global_p95_own":1.505,"rcdc_categories":"Down Syndrome","gbd_causes":"Down syndrome","match":"rule"},{"disease":"Breast cancer","short":"Breast cancer","kind":"c","group":"Cancer","nih_funding_musd_fy2025":757.0,"us_dalys":1381000.0,"us_dalys_lo":1233000.0,"us_dalys_hi":1540000.0,"us_rank":48,"us_shortfall_common":0.3072,"us_p5_common":0.2395,"us_p95_common":0.397,"us_shortfall_all":0.3073,"us_p5_all":0.2379,"us_p95_all":0.3908,"us_shortfall_own":0.07742,"us_p5_own":5.482e-32,"us_p95_own":0.286,"global_dalys":24620000.0,"global_dalys_lo":21690000.0,"global_dalys_hi":28100000.0,"global_rank":50,"global_shortfall_common":0.2689,"global_p5_common":0.2026,"global_p95_common":0.3535,"global_shortfall_all":0.2751,"global_p5_all":0.2126,"global_p95_all":0.3545,"global_shortfall_own":0.3454,"global_p5_own":0.2378,"global_p95_own":0.5918,"rcdc_categories":"Breast Cancer","gbd_causes":"Breast cancer","match":"rule"},{"disease":"Macular degeneration","short":"Macular degeneration","kind":"c","group":"NCD","nih_funding_musd_fy2025":96.0,"us_dalys":14220.0,"us_dalys_lo":9795.0,"us_dalys_hi":20360.0,"us_rank":50,"us_shortfall_common":0.1814,"us_p5_common":0.09089,"us_p95_common":0.3218,"us_shortfall_all":0.2859,"us_p5_all":0.1438,"us_p95_all":0.5315,"us_shortfall_own":4.307,"us_p5_own":1.481,"us_p95_own":846500.0,"global_dalys":517200.0,"global_dalys_lo":350100.0,"global_dalys_hi":729300.0,"global_rank":48,"global_shortfall_common":0.31,"global_p5_common":0.1773,"global_p95_common":0.5091,"global_shortfall_all":0.3159,"global_p5_all":0.1916,"global_p95_all":0.5321,"global_shortfall_own":0.7144,"global_p5_own":0.02802,"global_p95_own":1.516,"rcdc_categories":"Macular Degeneration","gbd_causes":"Age-related macular degeneration","match":"rule"},{"disease":"Sickle cell disease","short":"Sickle cell disease","kind":"g","group":"NCD","nih_funding_musd_fy2025":155.0,"us_dalys":29680.0,"us_dalys_lo":25460.0,"us_dalys_hi":35480.0,"us_rank":49,"us_shortfall_common":0.1705,"us_p5_common":0.09798,"us_p95_common":0.2724,"us_shortfall_all":0.2497,"us_p5_all":0.141,"us_p95_all":0.4142,"us_shortfall_own":1.949,"us_p5_own":1.0,"us_p95_own":3.709,"global_dalys":4301000.0,"global_dalys_lo":2423000.0,"global_dalys_hi":8242000.0,"global_rank":37,"global_shortfall_common":0.5511,"global_p5_common":0.3694,"global_p95_common":0.7907,"global_shortfall_all":0.5628,"global_p5_all":0.3845,"global_p95_all":0.8051,"global_shortfall_own":0.9217,"global_p5_own":0.2232,"global_p95_own":1.303,"rcdc_categories":"Sickle Cell Disease","gbd_causes":"Sickle cell disorders","match":"rule"},{"disease":"Alzheimer's & other dementias","short":"Alzheimer's & other dementias","kind":"c","group":"NCD","nih_funding_musd_fy2025":3701.0,"us_dalys":3361000.0,"us_dalys_lo":1463000.0,"us_dalys_hi":7017000.0,"us_rank":51,"us_shortfall_common":0.104,"us_p5_common":0.0646,"us_p95_common":0.1769,"us_shortfall_all":0.09526,"us_p5_all":0.06047,"us_p95_all":0.1545,"us_shortfall_own":0.01083,"us_p5_own":2.84e-40,"us_p95_own":0.0643,"global_dalys":39740000.0,"global_dalys_lo":17930000.0,"global_dalys_hi":80900000.0,"global_rank":53,"global_shortfall_common":0.06981,"global_p5_common":0.04625,"global_p95_common":0.112,"global_shortfall_all":0.07146,"global_p5_all":0.04804,"global_p95_all":0.1125,"global_shortfall_own":0.08341,"global_p5_own":0.05031,"global_p95_own":0.204,"rcdc_categories":"Dementia","gbd_causes":"Alzheimer's disease and other dementias","match":"rule"},{"disease":"Tuberculosis","short":"Tuberculosis","kind":"g","group":"Infectious","nih_funding_musd_fy2025":588.0,"us_dalys":26520.0,"us_dalys_lo":23330.0,"us_dalys_hi":29490.0,"us_rank":52,"us_shortfall_common":0.04216,"us_p5_common":0.02393,"us_p95_common":0.0683,"us_shortfall_all":0.06244,"us_p5_all":0.03475,"us_p95_all":0.1053,"us_shortfall_own":0.539,"us_p5_own":0.2593,"us_p95_own":1.0,"global_dalys":43610000.0,"global_dalys_lo":35280000.0,"global_dalys_hi":53600000.0,"global_rank":41,"global_shortfall_common":0.4602,"global_p5_common":0.3311,"global_p95_common":0.6417,"global_shortfall_all":0.4711,"global_p5_all":0.347,"global_p95_all":0.6377,"global_shortfall_own":0.5422,"global_p5_own":0.3301,"global_p95_own":1.0,"rcdc_categories":"Tuberculosis","gbd_causes":"Tuberculosis","match":"rule"},{"disease":"Malaria","short":"Malaria","kind":"g","group":"Infectious","nih_funding_musd_fy2025":218.0,"us_dalys":0.0,"us_dalys_lo":0.0,"us_dalys_hi":0.0,"us_rank":null,"us_shortfall_common":null,"us_p5_common":null,"us_p95_common":null,"us_shortfall_all":null,"us_p5_all":null,"us_p95_all":null,"us_shortfall_own":null,"us_p5_own":null,"us_p95_own":null,"global_dalys":51580000.0,"global_dalys_lo":21360000.0,"global_dalys_hi":94380000.0,"global_rank":21,"global_shortfall_common":1.349,"global_p5_common":0.8592,"global_p95_common":2.168,"global_shortfall_all":1.382,"global_p5_all":0.904,"global_p95_all":2.112,"global_shortfall_own":1.55,"global_p5_own":0.9148,"global_p95_own":3.45,"rcdc_categories":"Malaria","gbd_causes":"Malaria","match":"rule"}];
+const C={blue:'#9fd8b5',teal:'#7fb2f0',coral:'#f2b880',gold:'#b48cf0',ink:'#e9efe9',ink2:'#a7bdb2',muted:'#7e978b',grid:'#24463b',bg:'#133329',trend:'#dfe9e3'};
+const ROOT=document.querySelector('.nfb');
+const $=id=>document.getElementById(id);
+// kinds: c common worldwide, g mainly low-income regions (both in the trends), h HIV/AIDS (shown as common worldwide,
+// ringed, not in the trends), m ME/CFS (classic, all), l long COVID (alone, + classic ME/CFS; ringed: RECOVER estimated).
+// Burden per view (us, global).
+const VIEWS=['us','global'];
+const R=D.map((r,i)=>({i,label:r.disease,short:r.short,kind:r.kind,vis:r.kind==='h'?'c':r.kind,cat:r.group,
+  n:r.nih_funding_musd_fy2025,est:r.kind==='l',rc:r.rcdc_categories,
+  b:Object.fromEntries(VIEWS.map(v=>[v,{d:r[v+'_dalys'],lo:r[v+'_dalys_lo'],hi:r[v+'_dalys_hi'],
+    ref:Object.fromEntries(['common','all','own'].map(k=>[k,[r[v+'_shortfall_'+k],r[v+'_p5_'+k],r[v+'_p95_'+k]]]))}]))}));
+const isComp=r=>r.kind==='c'||r.kind==='g';
+let VIEW='us';
+const live=r=>r.b[VIEW].d>0;  // malaria has no US burden
+const ncomp=()=>R.filter(r=>isComp(r)&&live(r)).length;
+const ME=R.find(r=>r.short==='All ME/CFS');
+const BLEND=new Set();
+const col=k=>k==='h'?C.blue:BLEND.has(k)?C.blue:k==='c'?C.blue:k==='g'?C.teal:k==='m'?C.coral:C.gold;
+const hl=k=>!BLEND.has(k)&&!HIDE.has(k);
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
+const fmtN=v=>v>=1000?'$'+(+(v/1000).toPrecision(3))+'B':'$'+(v>=100?Math.round(v):+v.toPrecision(v>=10?3:2))+'M';
+const fmtX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const CATS=[['c',C.blue,'Common worldwide'],['g',C.teal,'Mainly low-income regions'],['m',C.coral,'ME/CFS'],['l',C.gold,'Long COVID (+ ME)']];
+const HIDE=new Set();
+let SCALE='log',ZOOM=0;
+const TSHOW={common:true,g:false};
+let REF='common';
+const ownRef=()=>HIDE.has('c');
+const refKey=()=>REF==='common'?'common':(ownRef()?'own':'all');
+function keep(anchor,fn){const y0=anchor?anchor.getBoundingClientRect().top:0;fn();
+  if(anchor&&anchor.isConnected){const dy=anchor.getBoundingClientRect().top-y0;if(Math.abs(dy)>0.5)window.scrollBy(0,dy);}}
+// linear view zoom levels into the bottom left: x (DALYs, per view) and y ($ millions) maxima
+const ZX={us:[1e7,2.5e6,1.25e6],global:[2e8,5e7,2.5e7]},ZY=[4200,1050,525];
+const shown=r=>!HIDE.has(r.vis);
+function legend(id,trend){
+  const h=$(id);if(!h)return;
+  h.innerHTML=CATS.map(([k,c,t])=>`<button type="button" data-k="${k}"><i style="background:${c};--ring:${c}"></i>${t}</button>`).join('')+
+    (trend?'<span class="nfb-tl" style="display:contents"></span>':'')+(id==='nfb-lg1'?'<span class="hint">Tap to change what is shown</span>':'');
+  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.t){const t=b.dataset.t,on=!TSHOW[t];keep(h,()=>{TSHOW.common=false;TSHOW.g=false;TSHOW[t]=on;if(on)REF=t;redrawAll();});return;}
+    const k=b.dataset.k;
+    if(k==='m'||k==='l'){if(HIDE.has(k))HIDE.delete(k);else if(BLEND.has(k)){BLEND.delete(k);HIDE.add(k);}else BLEND.add(k);}
+    else HIDE.has(k)?HIDE.delete(k):HIDE.add(k);
+    keep(h,()=>{syncLegends();redrawAll();});});
+}
+const STATE={hi:'highlighted',bl:'same colour as common worldwide',off:'hidden'};
+function syncLegends(){ROOT.querySelectorAll('.nfb-legend button[data-k]').forEach(b=>{const k=b.dataset.k,off=HIDE.has(k),bl=BLEND.has(k);
+  b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));
+  const i=b.querySelector('i');if(i){i.style.background=bl?C.blue:CATS.find(c=>c[0]===k)[1];i.classList.toggle('bl',bl);}
+  if(k==='m'||k==='l')b.title=STATE[off?'off':bl?'bl':'hi']+' (tap to change)';});}
+function syncScale(){ROOT.querySelectorAll('.nfb-seg button[data-s]').forEach(b=>{const on=b.dataset.s===SCALE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  ROOT.querySelectorAll('.nfb-zoom').forEach(z=>z.hidden=SCALE!=='lin');
+  ROOT.querySelectorAll('.nfb-seg button[data-z]').forEach(b=>{const on=+b.dataset.z===ZOOM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  ROOT.querySelectorAll('.nfb-seg button[data-v]').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  ROOT.querySelectorAll('.nfb-scl').forEach(e=>e.textContent=SCALE==='log'?'Log scales.':'Linear scales.');
+  const ss=$('nfb-s-sc');if(ss)ss.textContent=`NIH funding in FY2025. ${VIEW==='us'?'US':'Global'} disease burden in DALYs (healthy years lost).`;}
+ROOT.querySelectorAll('.nfb-seg button[data-s]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{SCALE=b.dataset.s;syncScale();redrawAll();})));
+ROOT.querySelectorAll('.nfb-seg button[data-z]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{ZOOM=+b.dataset.z;syncScale();redrawAll();})));
+ROOT.querySelectorAll('.nfb-seg button[data-v]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{VIEW=b.dataset.v;syncScale();redrawAll();})));
+function hdr(host,W,h){const d=document.createElement('div');d.className='nfb-hdr';d.style.height=h+'px';d.style.marginBottom=-h+'px';
+  host.appendChild(d);return [d,el('svg',{width:W,height:h,viewBox:`0 0 ${W} ${h}`,'aria-hidden':'true'},d)];}
+function sortBtn(host,box){const card=host.closest('.nfb-card');if(!card)return;const ab=card.dataset.o==='above';
+  const b=document.createElement('button');b.type='button';b.className='nfb-sort';b.textContent=ab?'↑':'↓';
+  b.setAttribute('aria-label',ab?'Smallest first. Tap for largest first.':'Largest first. Tap for smallest first.');b.title=b.getAttribute('aria-label');
+  b.addEventListener('click',()=>keep(host,()=>{const f=document.activeElement===b;card.dataset.o=ab?'below':'above';rkTitles();redrawAll();host.scrollTop=0;
+    const nb=host.querySelector('.nfb-sort');if(f&&nb)nb.focus({preventScroll:true});}));
+  (box||host).appendChild(b);}
+const rkCard=$('nfb-c-rk');if(rkCard)rkCard.dataset.o='below';
+function rkTitles(){if(!rkCard)return;const ab=rkCard.dataset.o==='above',t=$('nfb-t-rk');
+  if(t)t.textContent=ab?'Funding furthest above the trend':'Largest funding shortfalls';
+  rkCard.dataset.dl=ab?'nih-funding-above-trend':'nih-funding-shortfalls';}
+rkTitles();
+function linTicks(max){const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p,st=(n<1.5?1:n<3.5?2:5)*p,out=[];
+  for(let v=0;v<=max*1.0001;v+=st)out.push(v);return out;}
+function logTicks(d0,d1,px,minGap){
+  for(const steps of [[1,2,5],[1,3],[1]]){const out=[];
+    for(let e=Math.floor(d0)-1;e<=Math.ceil(d1);e++)steps.forEach(s=>{const v=+(s*Math.pow(10,e)).toPrecision(2),l=Math.log10(v);if(l>=d0-1e-9&&l<=d1+1e-9)out.push(v);});
+    const gaps=out.slice(1).map((v,i)=>(Math.log10(v)-Math.log10(out[i]))/(d1-d0)*px);
+    if(!gaps.length||Math.min(...gaps)>=minGap)return out;}
+  return [1];}
+const fmtTick=v=>v===0?'0':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1000?(+(v/1000).toPrecision(3))+'k':String(+v.toPrecision(3));
+syncScale();
+legend('nfb-lg1',true);legend('nfb-lg3');syncLegends();
+
+// ---------- the numbers behind the chart: points, the three trends, each point's shortfall against the selected trend
+function fitOf(P){const n=P.length;if(n<3)return null;
+  const X=P.map(p=>Math.log10(p.d)),Y=P.map(p=>Math.log10(p.yv));
+  const mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n,sxx=X.reduce((a,v)=>a+(v-mx)*(v-mx),0);
+  const b=X.reduce((a,v,i)=>a+(v-mx)*(Y[i]-my),0)/sxx,a=my-b*mx,ss=X.reduce((a2,v,i)=>a2+Math.pow(Y[i]-a-b*v,2),0);
+  return {a,b,mx,sxx,n,s2:ss/(n-2),r2:1-ss/Y.reduce((a2,v)=>a2+(v-my)*(v-my),0),t:x=>Math.pow(10,a+b*Math.log10(x))};}
+function ctx(){
+  const P=R.filter(live).map(r=>{const b=r.b[VIEW];return {r,n:r.n,yv:r.n,d:b.d,lo:b.lo,hi:b.hi,est:r.est};});
+  const F={common:fitOf(P.filter(p=>p.r.kind==='c')),all:fitOf(P.filter(p=>isComp(p.r))),own:fitOf(P.filter(p=>p.r.kind==='g'))};
+  const k=F[refKey()]?refKey():'common';
+  P.forEach(p=>{p.ref=k;p.t=F[k].t(p.d);p.sf=p.t/p.yv;const o=p.r.b[VIEW].ref[k];p.p5=o[1];p.p95=o[2];});
+  const comps=P.filter(p=>isComp(p.r));
+  // rank (1 = furthest below the trend): comparators and ME/CFS among the shown comparators + ME/CFS; the others among
+  // the shown comparators + itself
+  const me=P.find(p=>p.r===ME),pool=comps.filter(q=>shown(q.r)).concat(me&&shown(ME)?[me]:[]);
+  const inPool=p=>isComp(p.r)||p===me;
+  const rankOf=(p,above)=>1+(inPool(p)?pool:pool.filter(q=>q!==me)).filter(q=>q!==p&&(above?q.sf<p.sf:q.sf>p.sf)).length;
+  const poolSize=p=>inPool(p)?pool.length+(pool.includes(p)?0:1):pool.filter(q=>q!==me).length+1;
+  const poolAll=comps.concat(me?[me]:[]);
+  const rankAll=(p,above)=>1+(inPool(p)?poolAll:poolAll.filter(q=>q!==me)).filter(q=>q!==p&&(above?q.sf<p.sf:q.sf>p.sf)).length;
+  return {P,F,k,comps,rankOf,rankAll,poolSize,me};
+}
+const REFNAME={common:'common worldwide diseases',get all(){return `all ${ncomp()} diseases`;},own:'diseases mainly in low-income regions'};
+
+// ---------- tooltip
+function mkTip(host){const t=document.createElement('div');t.className='nfb-tip';host.appendChild(t);return t;}
+function showTip(t,host,x,y,html){
+  t.innerHTML=html;t.style.display='block';
+  const W=host.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+  let l=x+14;if(l+tw>W-2)l=x-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,x-tw/2));
+  const st=host.classList.contains('nfb-scroll')?host.scrollTop+30:0;
+  let tp=y-th-12;if(tp<st)tp=y+16;
+  t.style.left=l+'px';t.style.top=tp+'px';
+}
+function tipHtml(p,X){
+  const r=p.r,note=r.kind==='h'?'<br><span>Whole NIH AIDS budget, overhead included: not in the trend</span>':
+    r.kind==='m'?'<br><span>NIH ME/CFS funding; burden from the ME/CFS model</span>':r.kind==='l'?'<br><span>NIH long COVID funding + RECOVER estimate (about $132M: its FY2025–2029 plan spread evenly); burden from the ME/CFS model</span>':'';
+  return `<b>${esc(r.label)}</b>
+  <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
+  <span>${VIEW==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
+  <span>NIH funding, FY2025:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span><br>
+  <span>Shortfall:</span> ${fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
+  `<br><span>Against the trend of ${REFNAME[p.ref]}</span>`+(r.kind==='h'?'':`<br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}`)+note;
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.nfb-tip').forEach(t=>t.style.display='none');});
+const hideListTips=()=>ROOT.querySelectorAll('.nfb-scroll .nfb-tip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
+ROOT.querySelectorAll('.nfb-scroll').forEach(h=>h.addEventListener('scroll',hideListTips,{passive:true}));
+window.addEventListener('scroll',hideListTips,{passive:true});
+
+function trendItems(X){const out=[],F=X.F;
+  if(F.common)out.push({k:'common',key:'common',on:TSHOW.common,t:`Trend: common worldwide (R² ${F.common.r2.toFixed(2)})`});
+  const f=ownRef()?F.own:F.all;if(f)out.push({k:ownRef()?'own':'all',key:'g',on:TSHOW.g,t:`Trend: ${ownRef()?'low-income regions':'all '+ncomp()} (R² ${f.r2.toFixed(2)})`});
+  return out;}
+function texts(X){
+  const lg=$('nfb-lg1'),tl=lg&&lg.querySelector('.nfb-tl');
+  if(tl)tl.innerHTML=trendItems(X).map(it=>`<button type="button" data-t="${it.key}" aria-pressed="${it.on}" class="${it.on?'':'off'}"><i class="${it.k==='common'?'ln':'ln2'}"></i>${it.t}</button>`).join('')+
+    '<span><i class="es"></i>Ringed: estimate (RECOVER)</span>';
+}
+const dlx=e=>window.dlExtra?window.dlExtra(e):0;
+
+// ---------- scatter
+function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another element (square download)
+  const host=opt?opt.host:$(id);host.innerHTML='';
+  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(W*0.62):Math.round(Math.max(420,Math.min(560,W*1.1))));
+  const M={l:50,r:14,t:12,b:46},fs=opt?15:(W<520?13:14),narrow=W<520;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'NIH funding a year against US disease burden'},host);
+  const X=ctx();if(!opt)texts(X);
+  const LOG=SCALE==='log',P=X.P,me=X.me;
+  const vis=P.filter(p=>shown(p.r));
+  let xd,yd;
+  if(LOG){xd=VIEW==='us'?[5e2,3e7]:[1e5,5e8];yd=[1,1e4];}else{xd=[0,ZX[VIEW][ZOOM]];yd=[0,ZY[ZOOM]];}
+  const fx=v=>LOG?Math.log10(v):v,fy=v=>LOG?Math.log10(Math.max(v,1e-9)):v;
+  const yTicks=[];
+  if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(yd[0])));t<=yd[1]*1.0001;t*=10)yTicks.push(t);}else yTicks.push(...linTicks(yd[1]));
+  const yLab=v=>v===0?'0':fmtN(v);
+  {const mc=document.createElement('canvas').getContext('2d');mc.font=fs+'px '+getComputedStyle(host).fontFamily;
+   M.l=Math.ceil(Math.max(...yTicks.map(v=>mc.measureText(yLab(v)).width)))+10;}
+  const lx=v=>M.l+(fx(v)-fx(xd[0]))/(fx(xd[1])-fx(xd[0]))*(W-M.l-M.r);
+  const ly=v=>H-M.b-(fy(v)-fy(yd[0]))/(fy(yd[1])-fy(yd[0]))*(H-M.t-M.b);
+  const py=p=>ly(p.n);
+  const xs=[],l0=Math.log10(LOG?xd[0]:Math.max(1,xd[1]/1e5)),l1=Math.log10(xd[1]);
+  for(let i=0;i<=80;i++)xs.push(Math.pow(10,l0+i/80*(l1-l0)));
+  if(!LOG)for(let i=1;i<=80;i++)xs.push(i/80*xd[1]);
+  xs.sort((a,b)=>a-b);
+  const cid=(opt?'x':'')+'cp-'+id;
+  const clip=el('clipPath',{id:cid},el('defs',{},svg));el('rect',{x:M.l,y:M.t,width:W-M.l-M.r,height:H-M.t-M.b},clip);
+  const xTicks=[];if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(xd[0])-1e-9));t<=xd[1]*1.0001;t*=10)xTicks.push([t,fmtD(t)]);}else linTicks(xd[1]).forEach(v=>xTicks.push([v,fmtTick(v)]));
+  xTicks.forEach(([v,t])=>{
+    el('line',{x1:lx(v),x2:lx(v),y1:M.t,y2:H-M.b,stroke:C.grid},svg);
+    el('text',{x:lx(v),y:H-M.b+18,'text-anchor':'middle','font-size':fs,fill:C.muted},svg).textContent=t;});
+  yTicks.forEach(v=>{
+    el('line',{x1:M.l,x2:W-M.r,y1:ly(v),y2:ly(v),stroke:C.grid},svg);
+    el('text',{x:0,y:ly(v)+4.5,'font-size':fs,fill:C.muted},svg).textContent=yLab(v);});
+  {const xl=el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg);
+    const nm=VIEW==='us'?'US disease burden':'Global disease burden';
+    for(const o of [nm+' (DALYs per year)',nm+' (DALYs)',nm]){xl.textContent=o;if(xl.getComputedTextLength()<=W-8)break;}}
+  // trends with their 90% confidence bands: common worldwide (solid), all comparators or low-income (dashed blue)
+  const g=el('g',{'clip-path':`url(#${cid})`},svg),T=1.67;
+  const drawTrend=(f,color,dash,op)=>{if(!f)return;const up=[],dn=[];
+    for(const xv of xs){const x0=Math.log10(xv),se=Math.sqrt(f.s2*(1/f.n+(x0-f.mx)*(x0-f.mx)/f.sxx)),v0=f.a+f.b*x0,px=lx(xv);
+      up.push(px+','+ly(Math.pow(10,v0+T*se)));dn.unshift(px+','+ly(Math.pow(10,v0-T*se)));}
+    el('polygon',{points:up.concat(dn).join(' '),fill:color,opacity:op},g);
+    el('polyline',{points:xs.map(v=>lx(v)+','+ly(f.t(v))).join(' '),fill:'none',stroke:color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':dash||'none'},g);};
+  const TI=trendItems(X).filter(it=>it.on);
+  TI.forEach(it=>it.k==='common'?drawTrend(X.F.common,C.trend,null,.16):drawTrend(X.F[it.k],C.teal,'6 5',.10));
+  const tr=(X.F[X.k]||X.F.common).t;
+  // highlight: drop line from ME/CFS to its trend
+  const meHi=!!me&&hl('m')&&(LOG||(me.d<=xd[1]&&me.n<=yd[1])),showAll=meHi&&TSHOW[REF];
+  const hx=showAll?lx(me.d):-99,hy=showAll?py(me):0,hty=showAll?ly(me.t):0;
+  if(showAll)el('line',{x1:hx,x2:hx,y1:hy-9,y2:hty+3,stroke:C.coral,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
+  const inView=p=>LOG||(p.d<=xd[1]&&p.n<=yd[1]);
+  const pts=vis.filter(inView).map(p=>({p,r:p.r,x:lx(p.d),y:py(p),rad:4}));
+  const boxes=[showAll?{x:hx-3,y:Math.min(hty,hy),w:6,h:Math.abs(hy-hty)}:{x:-99,y:-99,w:0,h:0}];
+  pts.forEach(q=>boxes.push({x:q.x-q.rad-1,y:q.y-q.rad-1,w:2*q.rad+2,h:2*q.rad+2}));
+  const ptBoxes=boxes.slice(1);
+  const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  const special=r=>r.kind==='m'||r.kind==='l';
+  pts.slice().sort((a,b)=>(hl(a.r.kind)&&special(a.r)?1:0)-(hl(b.r.kind)&&special(b.r)?1:0)).forEach(q=>{const c=col(q.r.kind),h=special(q.r)&&hl(q.r.kind);
+    if(q.p.est)el('circle',{cx:q.x,cy:q.y,r:q.rad,fill:C.bg,stroke:c,'stroke-width':2},svg);
+    else el('circle',{cx:q.x,cy:q.y,r:q.rad,fill:c,'fill-opacity':h?1:.8,stroke:C.bg,'stroke-width':1},svg);});
+  const compact=showAll&&(hy-hty)<(2*fs+30);
+  if(showAll&&!compact){
+  const at=el('text',{'font-size':fs+7,'font-weight':700,class:'halo'},svg);at.style.fill=C.ink;
+  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);
+  const t2=el('tspan',{'font-size':fs+1,'font-weight':600},at);t2.textContent='shortfall';
+  {const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()),l1=fs+7,l2=fs+3,h=l1+l2+4;let best=null;
+   for(const side of ['start','end'])for(const f of [.5,.6,.4,.7,.3,.8,.2]){
+     const cyA=hty+(hy-hty)*f,tx=side==='start'?hx+10:hx-10,b={x:side==='start'?tx-3:tx-w-3,y:cyA-h/2-2,w:w+6,h:h+4};
+     if(b.x<M.l+2||b.x+b.w>W-2)continue;
+     const cost=ptBoxes.filter(o=>hit(b,o)).length*10+(side==='end'?3:0)+Math.abs(f-.5)*4;
+     if(!best||cost<best.cost)best={cost,tx,cyA,side,b};}
+   if(best){const y1=best.cyA-h/2+l1*.82;
+     at.setAttribute('x',best.tx);at.setAttribute('y',y1);at.setAttribute('text-anchor',best.side);t1.setAttribute('x',best.tx);
+     t2.setAttribute('x',best.tx);t2.setAttribute('dy',l2+4);boxes.push(best.b);}
+   else at.remove();
+   svg.appendChild(at);}
+  }
+  // labels: All ME/CFS, then the comparators furthest from the trend; capped so the chart stays readable
+  const trendBoxes=xs.map(v=>({x:lx(v)-4,y:ly(tr(v))-3,w:8,h:6}));
+  const cand=pts.filter(q=>isComp(q.r)||q.r.kind==='h').sort((a,b)=>(b.r.kind==='h')-(a.r.kind==='h')||Math.abs(Math.log(b.p.sf))-Math.abs(Math.log(a.p.sf)));
+  const mq=pts.find(q=>q.p===me);
+  const order=(meHi&&mq?[mq]:[]).concat(cand);
+  let placed=0;const cap=narrow?6:12;
+  order.forEach(q=>{
+    const isMe=q.p===me,big=isMe;if(!big&&placed>=cap)return;
+    const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(big)t.setAttribute('class','halo');
+    t.textContent=(isMe&&compact)?`All ME/CFS: ${fmtX(me.sf)} shortfall`:(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=big?C.ink:C.ink2;
+    const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
+    const ring=[[g0,h*.32,'start'],[-g0,h*.32,'end'],[0,-g0-2,'middle'],[0,g0+h*.8,'middle'],
+      [g0-2,-g0+3,'start'],[g0-2,g0+h*.55,'start'],[-g0+2,-g0+3,'end'],[-g0+2,g0+h*.55,'end']];
+    let ok=false;
+    for(const [dx,dy,an] of ring){
+      const tx=q.x+dx,ty=q.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;
+      const b={x:bx-2,y:ty-h*.8,w:w+4,h:h};
+      if(b.x<M.l+1||b.x+b.w>W-2||b.y<M.t-4||b.y+b.h>H-M.b-1)continue;
+      if(boxes.some(o=>hit(b,o)))continue;
+      const fat={x:b.x-7,y:b.y-6,w:b.w+14,h:b.h+12};
+      if(!big&&pts.some(o=>o!==q&&hit(fat,{x:o.x-o.rad,y:o.y-o.rad,w:2*o.rad,h:2*o.rad})))continue;
+      if(!big&&trendBoxes.some(o=>hit(b,o)))continue;
+      t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);
+      boxes.push(isMe?{x:b.x-8,y:b.y-8,w:b.w+16,h:b.h+16}:b);ok=true;break;
+    }
+    if(!ok&&big){ // always label All ME/CFS: take the first spot that stays inside the plot
+      for(const [dx,dy,an] of ring){const tx=q.x+dx,ty=q.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;
+        const b={x:bx-2,y:ty-h*.8,w:w+4,h:h};
+        if(b.x<M.l+1||b.x+b.w>W-2||b.y<M.t-4||b.y+b.h>H-M.b-1||boxes.slice(-1).some(o=>hit(b,o)))continue;
+        t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);boxes.push(b);ok=true;break;}}
+    if(!ok)t.remove();else if(!big)placed++;
+  });
+  const tip=mkTip(host);
+  pts.forEach(q=>{
+    const c=el('circle',{cx:q.x,cy:q.y,r:isComp(q.r)?10:12,fill:'transparent','data-hit':1,tabindex:0,'aria-label':q.r.label},svg);
+    c.style.cursor='pointer';
+    const on=()=>showTip(tip,host,q.x,q.y,tipHtml(q.p,X));
+    c.addEventListener('click',on);c.addEventListener('focus',on);
+    c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
+  });
+}
+
+// ---------- ranking: every comparator + ME/CFS, then the rows not in the trend
+function rank(id){
+  const host=$(id);host.innerHTML='';
+  const W=host.clientWidth,narrow=W<520,fs=host.closest('.dl-sq')?16.5:(narrow?14:14.5);
+  const X=ctx(),me=X.me,card0=host.closest('.nfb-card'),above=!!card0&&card0.dataset.o==='above';
+  const ord_=(a,b)=>above?a.sf-b.sf:b.sf-a.sf;
+  const others=X.P.filter(p=>!isComp(p.r)&&p!==me&&shown(p.r)).sort(ord_);
+  const sq=!!(card0&&card0.classList.contains('dl-sq')),nTop=sq?Math.max(5,15-others.length):Infinity;
+  const pool=X.comps.concat([me]),top=pool.filter(p=>shown(p.r)).sort(ord_).slice(0,nTop);
+  const sub=$('nfb-s-rk');if(sub)sub.textContent=`${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}. Trend ÷ actual. Bars: 90% range.`;
+  const list=top.map(p=>({p})).concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
+  if(!list.length){host.innerHTML='<p class="nfb-sub">All categories are hidden.</p>';return;}
+  const [hd,hs]=hdr(host,W,28);sortBtn(host,hd);
+  const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`NIH funding shortfall, ${top.length} of ${pool.length}`},host);
+  const meas=el('text',{'font-size':fs,'font-weight':650},svg);
+  const tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
+  const filtered=HIDE.size>0;
+  const colMax=Math.round(W*(narrow?(filtered?0.30:0.34):0.34)),rkW=filtered?(narrow?70:78):(narrow?30:34);
+  const lines=list.map(o=>{if(o.sep)return [o.sep];const t=o.p.r.short;if(tw(t)<=colMax)return [t];
+    const sp=[...t.matchAll(/ /g)].map(x=>x.index);if(!sp.length)return [t];let best=sp[0];
+    sp.forEach(k=>{if(Math.abs(k-t.length/2)<Math.abs(best-t.length/2))best=k;});
+    const two=[t.slice(0,best),t.slice(best+1)];if(Math.max(...two.map(tw))<=colMax)return two;
+    const out=[];let cur='';t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);
+    return out;});
+  const nameW=Math.max(60,...lines.filter((l,i)=>!list[i].sep).flat().map(tw));meas.remove();
+  const valW=narrow?44:52,gap=12;
+  const L=rkW+nameW+gap+6,Rr=W-valW-gap,top0=28;
+  const rh=list.map((o,i)=>o.sep?34:30+14*(lines[i].length-1));
+  const ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});const H=acc+6;
+  svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const vals=list.filter(o=>o.p).flatMap(o=>[o.p.sf,o.p.p5==null?o.p.sf:o.p.p5,o.p.p95==null?o.p.sf:o.p.p95]);
+  const d0=Math.log10(Math.max(0.01,Math.min(1,...vals)/1.15)),d1=Math.log10(Math.min(100,Math.max(1,...vals)*1.1));
+  const x=v=>L+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L);
+  const ticks=logTicks(d0,d1,Rr-L,34).map(t=>[t,t+'×']);
+  ticks.forEach(([v,t])=>{
+    el('line',{x1:x(v),x2:x(v),y1:top0-4,y2:H-4,stroke:v===1?C.trend:C.grid,'stroke-width':v===1?1.5:1,opacity:v===1?.6:1},svg);
+    el('text',{x:x(v),y:top0-10,'text-anchor':'middle','font-size':13,fill:v===1?C.ink2:C.muted},hs).textContent=t;});
+  if(filtered){
+    el('text',{x:narrow?28:32,y:top0-10,'text-anchor':'end','font-size':12.5,fill:C.ink2},hs).textContent='Now';
+    el('text',{x:rkW-4,y:top0-10,'text-anchor':'end','font-size':12.5,fill:C.muted},hs).textContent='(All)';
+  }
+  const tip=mkTip(host);
+  list.forEach((o,i)=>{
+    const y0=ys[i],cy=y0+rh[i]/2;
+    if(o.sep){el('line',{x1:0,x2:W,y1:y0+4,y2:y0+4,stroke:C.grid},svg);
+      const t=el('text',{x:4,y:cy+8,'font-size':13,fill:C.muted},svg);t.textContent=filtered?'Other groups (rank among shown diseases + itself)':`Other groups (rank among the ${ncomp()} + itself)`;return;}
+    const p=o.p,r=p.r,c=col(r.kind),grp=r.kind==='m'||r.kind==='l';
+    const ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
+    if(r.kind!=='h'){
+      if(filtered){
+        const nr=el('text',{x:narrow?28:32,y:cy+fs*.35,'text-anchor':'end','font-size':14,'font-weight':grp?700:500},svg);nr.textContent=X.rankOf(p,above);nr.style.fill=grp?C.ink:C.ink2;
+        const or=el('text',{x:rkW-4,y:cy+fs*.35,'text-anchor':'end','font-size':12.5,fill:C.muted},svg);or.textContent='('+X.rankAll(p,above)+')';
+      }else{const rk=el('text',{x:rkW-2,y:cy+fs*.35,'text-anchor':'end','font-size':13,fill:C.muted},svg);rk.textContent=X.rankAll(p,above);}}
+    ls.forEach((ln,k)=>{const t=el('text',{x:rkW+nameW+6,y:ty0+k*lh,'text-anchor':'end','font-size':fs,'font-weight':grp?650:400},svg);
+      t.textContent=ln;t.style.fill=grp?C.ink:C.ink2;});
+    el('line',{x1:x(p.p5),x2:x(p.p95),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
+    if(p.est)el('circle',{cx:x(p.sf),cy:cy,r:grp?5.5:4.5,fill:C.bg,stroke:c,'stroke-width':2},svg);
+    else el('circle',{cx:x(p.sf),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);
+    const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':grp?700:400},svg);
+    v.textContent=fmtX(p.sf);v.style.fill=grp?C.ink:C.ink2;
+    const hr=el('rect',{x:0,y:y0,width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
+    const on=()=>showTip(tip,host,x(p.sf),cy,tipHtml(p,X));
+    hr.addEventListener('click',on);
+    hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
+  });
+}
+
+// ---------- data table (against the selected trend)
+function table(){const t=$('nfb-tbl');if(!t)return;
+  const X=ctx();
+  t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>${VIEW==='us'?'US':'Global'} burden (DALYs)</th><th>NIH funding FY2025</th><th>Trend</th><th>Shortfall</th><th>Rank</th><th>NIH category (RCDC)</th></tr>`+
+  X.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r;return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(p.d)}</td><td>${fmtN(p.n)}</td><td>${fmtN(p.t)}</td><td>${fmtX(p.sf)}</td><td>${r.kind==='h'?'–':X.rankAll(p)}</td><td style="text-align:left">${esc(r.rc)}</td></tr>`;}).join('')+
+  `<tr><td colspan="8" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[X.k]}.</td></tr>`;}
+
+// ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v5',side:640};
+function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
+  const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
+  x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();}
+function svgUrl(svg){
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height');
+  const cl=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=cl.querySelectorAll('*');
+  src.forEach((o,i)=>{const d=dst[i];if(o.getAttribute('data-hit')){d.remove();return;}
+    if(o.tagName==='text'||o.tagName==='tspan'){const cs=getComputedStyle(o);
+      d.setAttribute('fill',cs.fill);d.setAttribute('font-family',EXP.font);d.setAttribute('font-weight',cs.fontWeight);
+      if(o.tagName==='text')d.setAttribute('font-size',cs.fontSize);
+      if(o.classList.contains('halo')){d.setAttribute('stroke',EXP.halo);d.setAttribute('stroke-width','4');d.setAttribute('paint-order','stroke');d.setAttribute('stroke-linejoin','round');}}});
+  cl.setAttribute('xmlns',NS);
+  if(EXP.css){const st=document.createElementNS(NS,'style');st.textContent=EXP.css;cl.insertBefore(st,cl.firstChild);}
+  cl.setAttribute('viewBox',`-8 0 ${W+8} ${H}`);cl.setAttribute('width',W+8);
+  return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:'image/svg+xml'}));
+}
+function exportPng(pid,square){
+  if(EXP.css==null&&window.dlFonts)return window.dlFonts().then(css=>{EXP.css=css||'';return exportPng(pid,square);});
+  const host=$(pid);if(!host||!host.querySelector('svg'))return;
+  const card=host.closest('.nfb-card'),title=card.querySelector('h3').textContent;
+  const S=square?2.5:3,pad=square?28:22,x0=document.createElement('canvas').getContext('2d');
+  const XC=ctx();
+  const note=`NIH funding in FY2025 vs ${VIEW==='us'?'US':'global'} disease burden (DALYs, GBD 2023)`;
+  const items=CATS.filter(([k])=>!HIDE.has(k)).map(([k,,t])=>({c:col(k),t}));trendItems(XC).filter(it=>it.on).forEach(it=>items.push({c:null,dash:it.k!=='common',t:it.t}));
+  const cwid=square?EXP.side-2*pad:+host.querySelector('svg').getAttribute('width')+8;
+  const TS=square?28:24,NS_=15,NL=20,LS=15,LR=24;
+  x0.font='400 '+NS_+'px '+EXP.font;const lines=[];{let cur='';note.split(' ').forEach(wd=>{const tr=cur?cur+' '+wd:wd;if(x0.measureText(tr).width>cwid&&cur){lines.push(cur);cur=wd;}else cur=tr;});lines.push(cur);}
+  x0.font='500 '+LS+'px '+EXP.font;const rows=[[]];let lw=0;
+  items.forEach(it=>{const w=x0.measureText(it.t).width+32;if(lw+w>cwid&&rows[rows.length-1].length){rows.push([]);lw=0;}rows[rows.length-1].push(it);lw+=w;});
+  const top=pad+TS+10+lines.length*NL+8+rows.length*LR+10,foot=72;
+  let svg=host.querySelector('svg'),tmp=null;
+  if(square){tmp=document.createElement('div');tmp.className='nfb-plot';tmp.style.cssText='position:absolute;left:-10000px;top:0;width:'+(cwid-8)+'px';
+    card.appendChild(tmp);scatter(pid,{host:tmp,W:cwid-8,H:EXP.side-top-foot});svg=tmp.querySelector('svg');}
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),url=svgUrl(svg);if(tmp)tmp.remove();
+  const img=new Image();
+  img.onload=()=>{
+    const cw=W+8+2*pad,ch=top+H+foot,cv=document.createElement('canvas'),x=cv.getContext('2d');
+    cv.width=cw*S;cv.height=ch*S;x.scale(S,S);paintBg(x,cw,ch);
+    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+TS+'px '+EXP.font;x.fillText(title,pad,pad+TS-4);
+    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TS+10+NL*(i+1)-5));
+    let y=pad+TS+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
+    rows.forEach(r=>{let cx=pad;r.forEach(it=>{
+      if(it.c){x.fillStyle=it.c;x.beginPath();x.arc(cx+6,y-5,6,0,7);x.fill();}else if(it.dash){x.fillStyle=C.teal;x.fillRect(cx,y-6,6,2.2);x.fillRect(cx+10,y-6,6,2.2);}else{x.fillStyle=C.trend;x.fillRect(cx,y-6,16,2.2);}
+      x.fillStyle=C.ink;x.fillText(it.t,cx+(it.c?18:22),y);cx+=x.measureText(it.t).width+32+(it.c?0:4);});y+=LR;});
+    x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);
+    x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;
+    x.fillText('Data: NIH RCDC, GBD 2023, ME/CFS burden model · '+EXP.ver,pad,ch-50);
+    x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
+    x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
+    const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle=C.blue;x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
+    const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
+    const hid=CATS.some(([k])=>HIDE.has(k));
+    cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
+      a.download=['nih-funding-vs-'+(VIEW==='us'?'us':'global')+'-burden',SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:''),hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
+      document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');
+  };
+  img.src=url;
+}
+window.DL_CUSTOM=Object.assign(window.DL_CUSTOM||{},{'nfb-sc':f=>exportPng('nfb-sc',f==='square')});
+
+const JOBS=[['nfb-sc',()=>scatter('nfb-sc')],['nfb-rk',()=>rank('nfb-rk')]].filter(([id])=>$(id));
+const drawnW={};
+function redrawAll(){for(const k in drawnW)delete drawnW[k];draw();table();}
+function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'');
+  if(w<240||drawnW[id]===k)return;drawnW[id]=k;f();});}
+draw();table();
+let to;const later=()=>{clearTimeout(to);to=setTimeout(draw,80);};
+if(window.ResizeObserver){const ro=new ResizeObserver(later);JOBS.forEach(([id])=>ro.observe($(id)));}
+window.addEventListener('resize',later);window.addEventListener('load',later);
+})();
+</script>
+
+    <details class="datablock"><summary>Data behind these charts <span class="count">2</span></summary>
+    <ul class="datalist">
+        <li class="data">
+          <div class="data-main">
+            <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/funding_vs_burden_fy2025.csv" target="_blank" rel="noopener">funding_vs_burden_fy2025.csv</a><span class="folder">nih_funding/</span></div>
+            <p>One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched.</p>
+            <div class="meta">56 rows · 16 KB · updated 3 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/analyse.py" target="_blank" rel="noopener">nih_funding/analyse.py</a></div>
+          </div>
+          <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/funding_vs_burden_fy2025.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/nih_funding/funding_vs_burden_fy2025.csv" target="_blank" rel="noopener">Download</a></div>
+        </li>
+        <li class="data">
+          <div class="data-main">
+            <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/nih_rcdc_2026-11-30.csv" target="_blank" rel="noopener">nih_rcdc_2026-11-30.csv</a><span class="folder">nih_funding/</span></div>
+            <p>NIH&#x27;s RCDC table: all 332 categories, funding in $ millions for FY2008–FY2025, FY2023–24 on the new method, and NIH&#x27;s footnote numbers.</p>
+            <div class="meta">332 rows · 36 KB · updated 3 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/fetch.py" target="_blank" rel="noopener">nih_funding/fetch.py</a></div>
+          </div>
+          <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/nih_rcdc_2026-11-30.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/nih_funding/nih_rcdc_2026-11-30.csv" target="_blank" rel="noopener">Download</a></div>
+        </li>
+    </ul></details>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="licence" id="licence">
+    <p><b>Using these charts.</b> Charts, text and tables here are <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. You can share,
+    copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
+    conditions: credit &ldquo;Siebe Rozendal · How To Solve A Disease?&rdquo; with a link to <a href="https://data.howtosolveadisease.org/" target="_blank" rel="noopener">this site</a>,
+    and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
+    the work as your own, is not allowed.</p>
+    <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
+    so commercial users should check <a href="https://www.healthdata.org/node/822" target="_blank" rel="noopener">IHME&rsquo;s</a> and
+    <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
+    terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
+  </div>
+  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
+  <span class="ver">v71 · built 2026-12-03</span>
+</footer>
+<dialog class="lb" id="lb" aria-label="Chart full size">
+  <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
+  <img alt="">
+</dialog>
+</div>
+<script>
+// Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
+// data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.
+var WIDE = window.matchMedia ? window.matchMedia("(min-width: 800px)") : { matches: false };
+document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(function (fig) {
+  var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+  var keys = d.keys ? d.keys.split("|") : ["0"], srcs = d.views ? sp("views") : [fig.querySelector(".chart-img img").getAttribute("src")],
+      paths = sp("paths"), raws = sp("raws"), solids = sp("solids"), wides = sp("wide"), wraws = sp("wraws"), wsolids = sp("wsolids");
+  var img = fig.querySelector(".chart-img img"), source = fig.querySelector("picture source"), open = fig.querySelector(".chart-img");
+  var path = fig.querySelector(".path"), full = fig.querySelector("a.full"), solid = fig.querySelector("a.solid");
+  if (!raws.length && full) raws = [full.href];
+  if (!solids.length && solid) solids = [solid.href];
+  var st = keys[0].split(",").map(Number), btns = fig.querySelectorAll("[data-sw]");
+  (WIDE.matches && wides.length ? wides : srcs).slice(1).forEach(function (u) { new Image().src = u; });
+  function show() {
+    var i = keys.indexOf(st.join(","));
+    if (i < 0) return;
+    var w = WIDE.matches && wides.length;
+    img.src = srcs[i]; if (source) source.srcset = wides[i];
+    open.dataset.full = w ? wides[i] : srcs[i];
+    var so = w && wsolids.length ? wsolids[i] : solids[i];
+    if (so) open.dataset.solid = so;
+    if (path && paths[i]) path.textContent = paths[i];
+    if (full && raws[i]) full.href = w && wraws.length ? wraws[i] : raws[i];
+    if (solid && so) solid.href = so;
+    btns.forEach(function (b) {
+      var k = +b.dataset.sw, on = b.hasAttribute("data-v") ? st[k] === +b.dataset.v : st[k] === 1;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = +b.dataset.sw;
+      st[k] = b.hasAttribute("data-v") ? +b.dataset.v : 1 - st[k];
+      show();
+    });
+  });
+  if (WIDE.addEventListener) WIDE.addEventListener("change", show);
+  show();
+});
+(function () {
+  // Contents bar: collapsed list of sections; names the section in view.
+  var bar = document.getElementById("toc");
+  if (!bar) return;
+  var btn = bar.querySelector(".toc-btn"), drop = bar.querySelector(".toc-drop"), cur = bar.querySelector(".cur");
+  var links = drop.querySelectorAll("[data-toc]");
+  function setOpen(o) { drop.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+  btn.addEventListener("click", function () { setOpen(drop.hidden); });
+  drop.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+  // Jump to a section and keep it under the bar while charts and images above it load and change height
+  // (they used to push it down, so the jump landed short). Stops as soon as the reader scrolls.
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var done = false, ro = null;
+    function align() {
+      if (done) return;
+      var off = (bar.classList.contains("toc-static") ? 0 : bar.getBoundingClientRect().height) + 12;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "auto" });
+    }
+    function stop() { done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); }
+    align();
+    if (window.ResizeObserver) { ro = new ResizeObserver(align); ro.observe(document.body); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    [200, 600, 1200].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(stop, 2500);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  drop.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    var h = a && a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
+  });
+  if (location.hash.length > 1) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
+  document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
+  var secs = [].slice.call(document.querySelectorAll("main.overview > section"));
+  if (!secs.length) return;  // topic page: the bar already names the page
+  function spy() {
+    var y = bar.getBoundingClientRect().bottom + 48, id = "";
+    secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= y) id = sec.id; });
+    if (secs.length && id && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = secs[secs.length - 1].id;
+    var t = "";
+    links.forEach(function (a) {
+      var hit = a.dataset.toc === id;
+      a.setAttribute("aria-current", hit ? "true" : "false");
+      if (hit) t = a.firstChild.textContent.trim();
+    });
+    cur.textContent = t;
+  }
+  var raf = 0;
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true });
+  spy();
+})();
+// ---------- Download: one button per chart (elements with data-dl), with a small menu of formats.
+// The chart is rendered by the browser itself (html-to-image, loaded on first use), then placed on the page's
+// green glow with a footer. Charts with data-dl-custom call their own exporter in window.DL_CUSTOM instead.
+// The page's web fonts (latin subset) as @font-face rules with the font files inlined, so saved images
+// render in Inter instead of the device's fallback font. Loaded once, on the first download.
+window.dlFonts = function () {
+  if (window.dlFonts.p) return window.dlFonts.p;
+  var link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+  var asData = function (u) {
+    return fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+      return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.readAsDataURL(b); });
+    });
+  };
+  window.dlFonts.p = !link ? Promise.resolve("") : fetch(link.href).then(function (r) { return r.text(); }).then(function (css) {
+    var blocks = css.split("/* ").filter(function (b) { return b.indexOf("latin */") === 0; }).map(function (b) { return b.slice(9); });
+    var urls = {}; blocks.forEach(function (b) { (b.match(/url\((https:[^)]+)\)/g) || []).forEach(function (m) { urls[m.slice(4, -1)] = 1; }); });
+    return Promise.all(Object.keys(urls).map(function (u) { return asData(u).then(function (d) { urls[u] = d; }); })).then(function () {
+      return blocks.join(" ").replace(/url\((https:[^)]+)\)/g, function (m, u) { return "url(" + urls[u] + ")"; });
+    });
+  }).catch(function () { return ""; });
+  return window.dlFonts.p;
+};
+// Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
+window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
+// credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
+// download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
+(function () {
+  document.querySelectorAll("[data-dl], [data-foot]").forEach(function (root) {
+    if (root.querySelector(".credit-row")) return;
+    var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
+    f.className = "pfoot";
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.textContent = "Data: " + src + (d.dlVer ? " · " + d.dlVer : ""); f.appendChild(s); }
+    f.insertAdjacentHTML("beforeend", "<div class=\"credit-row\"><span class=\"who\"><b>Siebe Rozendal</b><i>\u00b7</i><span class=\"pub\">How To Solve A Disease?</span></span><a class=\"lic\" href=\"#licence\">CC BY 4.0</a></div>");
+    root.appendChild(f);
+  });
+})();
+(function () {
+  var roots = document.querySelectorAll("[data-dl]");
+  if (!roots.length) return;
+  var LIB = "https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js", lib = null;
+  var FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
+  function load() {
+    if (!lib) lib = new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = LIB; sc.onload = function () { ok(window.htmlToImage); }; sc.onerror = no; document.head.appendChild(sc); });
+    return lib;
+  }
+  function glow(x, w, h) {  // CSS radial-gradient(120% 80% at 10% 0%, ...) of the page
+    x.fillStyle = "#0b231c"; x.fillRect(0, 0, w, h); x.save(); x.translate(0.1 * w, 0); x.scale(1.2 * w, 0.8 * h);
+    var g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    [[0, "#1f4d3e"], [0.38, "#12342a"], [0.62, "#0e2a22"], [1, "#0b231c"]].forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+  }
+  function txt(sel) { var n = sel && document.querySelector(sel); return n ? n.textContent.trim() : ""; }
+  function save(cv, name) {
+    cv.toBlob(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, "image/png");
+  }
+  function generic(root, fmt) {
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row" + (d.dlSkip ? "," + d.dlSkip : "");
+    var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
+    var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
+      filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
+      var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
+      if (!src) return out;
+      var m = document.createElement("canvas").getContext("2d"); m.font = "400 12.5px " + FONT; var cur = "";
+      src.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (m.measureText(t).width > width && cur) { out.push(cur); cur = wd; } else cur = t; });
+      out.push(cur); return out;
+    }
+    var cover = document.createElement("div"); cover.className = "dl-cover"; cover.textContent = "Preparing image…";
+    return load().then(function (h2i) {
+      // Square: lay the chart out at a fixed width first (the charts redraw on resize), so it fills the square
+      // whatever the screen size. The card's own background and border would frame the chart: make them
+      // transparent while capturing. A cover hides the brief change.
+      var go = function () {
+        var css = root.getAttribute("style") || "";
+        document.body.appendChild(cover);
+        root.classList.add("dl-capturing");
+        // left-out parts are hidden on the page too, so the image is sized without them
+        var gone = Array.prototype.slice.call(root.querySelectorAll(skip));
+        gone.forEach(function (n) { n.classList.add("dl-hidden"); });
+        var un = function (v) { root.classList.remove("dl-capturing", "dl-sq"); root.setAttribute("style", css); cover.remove();
+          gone.forEach(function (n) { n.classList.remove("dl-hidden"); });
+          window.dispatchEvent(new Event("resize")); return v; };
+        var ready = wait(60);
+        if (fmt === "square") {  // data-dl-square-width: another layout width; class dl-sq lets CSS change the layout
+          var swn = +(d.dlSquareWidth || 560), sw = swn + "px"; root.classList.add("dl-sq");
+          root.style.width = sw; root.style.maxWidth = "none"; root.style.minWidth = sw; root.style.boxSizing = "content-box";
+          window.dispatchEvent(new Event("resize"));
+          // second pass: charts that read --dl-extra grow by the height left over in the square
+          ready = wait(450).then(function () {
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
+          });
+        }
+        return ready.then(function () { return h2i.toCanvas(root, opt); }).then(un, function (e) { un(); throw e; });
+      };
+      return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
+    }).then(function (shot) {
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
+      var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
+        mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
+        mc.font = "500 " + f + "px " + FONT; var b = mc.measureText("  ·  How To Solve A Disease?").width;
+        mc.font = "400 " + f + "px " + FONT; return [a, b, mc.measureText("  ·  CC BY 4.0").width]; };
+      var cws = cr(cf); while (cws[0] + cws[1] > cw && cf > 10) cws = cr(--cf);
+      var two = cws[0] + cws[1] + cws[2] > cw, ex = two ? 21 : 0, foot = 52 + ex + srcLines.length * 16;
+      var w = cw + 2 * pad, h = pad + head + chh + foot, ox = pad, oy = pad + head, S = 3;
+      if (fmt === "square") { var side = Math.max(w, h); ox += (side - w) / 2; oy += (side - h) / 2; w = h = side; S = 1600 / side; }
+      var cv = document.createElement("canvas"), x = cv.getContext("2d");
+      cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
+      var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
+      x.textBaseline = "alphabetic";
+      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
+      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      x.drawImage(shot, ox, oy, cw, chh);
+      var fy = (fmt === "square" ? oy + chh + foot : h);
+      x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";
+      srcLines.forEach(function (l, i) { x.fillText(l, tx, fy - 50 - ex - (srcLines.length - 1 - i) * 16); });
+      x.strokeStyle = "rgba(255,255,255,0.12)"; x.beginPath(); x.moveTo(tx, fy - 40 - ex); x.lineTo(tx + cw, fy - 40 - ex); x.stroke();
+      x.font = "600 " + cf + "px " + FONT; x.fillStyle = "#e9efe9"; x.fillText("Siebe Rozendal", tx, fy - 15 - ex);
+      x.font = "500 " + cf + "px " + FONT; x.fillStyle = "#9fd8b5"; x.fillText("  ·  How To Solve A Disease?", tx + cws[0], fy - 15 - ex);
+      x.font = "400 " + cf + "px " + FONT; x.fillStyle = "#a7bdb2";
+      if (two) x.fillText("CC BY 4.0", tx, fy - 15); else x.fillText("  ·  CC BY 4.0", tx + cws[0] + cws[1], fy - 15);
+      save(cv, d.dl + (fmt === "square" ? "-square" : ""));
+    });
+  }
+  roots.forEach(function (root) {
+    var box = document.createElement("div"); box.className = "dl";
+    // a small icon floated at the right of the panel's title (or its first row), so it takes no line of its own
+    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-fmt="square">Square image</button>' +
+      '<button type="button" role="menuitem" data-fmt="screen">As on screen</button></div>';
+    var head = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); }) || root.firstElementChild;
+    root.insertBefore(box, head);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function open(o) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); open(menu.hidden); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) open(false); });
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        open(false); var fmt = b.dataset.fmt, c = root.dataset.dlCustom;
+        btn.disabled = true; btn.classList.add("busy");
+        var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+        Promise.resolve(c && window.DL_CUSTOM && window.DL_CUSTOM[c] ? window.DL_CUSTOM[c](fmt) : generic(root, fmt))
+          .then(done, function (e) { done(); alert("Sorry, the image could not be made in this browser."); console.error(e); });
+      });
+    });
+  });
+})();
+// Long charts (taller than 90% of the screen): their own title stays at the top while scrolling (see .stk in the CSS).
+(function () {
+  var toc = document.querySelector(".toc:not(.toc-static)"), items = [], raf = 0;
+  document.querySelectorAll("[data-dl]").forEach(function (root) {
+    var h = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); });
+    if (h) items.push({ box: root, t: h, h: true });
+  });
+  document.querySelectorAll("figure.chart .stk-img").forEach(function (st) { items.push({ box: st.parentNode.querySelector(".chart-img"), fig: st.parentNode, t: st }); });
+  if (!items.length) return;
+  function layout() {
+    var top = toc ? toc.offsetHeight : 0, vh = window.innerHeight;
+    document.documentElement.style.setProperty("--stick-top", top + "px");
+    items.forEach(function (it) {
+      it.long = it.box.getBoundingClientRect().height > vh * 0.9;
+      if (it.h) {
+        it.t.classList.toggle("stk", it.long);
+        if (it.long) {  // the background reaches the card's edges
+          var b = it.box.getBoundingClientRect(), r = it.t.getBoundingClientRect(), cs = getComputedStyle(it.box);
+          it.t.style.setProperty("--stk-l", -(r.left - b.left - parseFloat(cs.borderLeftWidth)) + "px");
+          it.t.style.setProperty("--stk-r", -(b.right - r.right - parseFloat(cs.borderRightWidth)) + "px");
+        }
+      }
+    });
+    update();
+  }
+  function update() {
+    raf = 0;
+    var top = toc && toc.getBoundingClientRect().top <= 1 ? toc.offsetHeight : 0;
+    items.forEach(function (it) {
+      var on = false;
+      if (it.long) {
+        var b = (it.fig || it.box).getBoundingClientRect(), r = it.t.getBoundingClientRect();
+        on = b.top < top - 1 && r.top >= top - 1 && r.top <= top + 9 && b.bottom > r.bottom + 4;  // pinned, not pushed up
+      }
+      it.t.classList.toggle("stuck", on);
+    });
+  }
+  function later() { if (!raf) raf = requestAnimationFrame(update); }
+  var lt; function relayout() { clearTimeout(lt); lt = setTimeout(layout, 120); }
+  window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", relayout);
+  window.addEventListener("load", layout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(relayout); items.forEach(function (it) { ro.observe(it.box); }); }
+  layout();
+})();
+(function () {
+  var dlg = document.getElementById("lb");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  var img = dlg.querySelector("img"), title = dlg.querySelector(".lb-title"), sol = dlg.querySelector(".lb-solid");
+  document.querySelectorAll(".chart-img").forEach(function (b) {
+    b.addEventListener("click", function () {
+      img.src = b.dataset.full; img.alt = b.dataset.title; title.textContent = b.dataset.title;
+      sol.hidden = !b.dataset.solid; if (b.dataset.solid) sol.href = b.dataset.solid;
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
+})();
+</script>
+</body>
+</html>

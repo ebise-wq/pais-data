@@ -45,11 +45,9 @@
 .py-pick button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); display: none; }
 .py-pick button[aria-pressed="true"] i { display: inline-block; }
 .py button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
-.py-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem;
-  flex-wrap: wrap; margin-top: 0.8rem; }
 </style>
 <div class="py" id="py">
-  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-foot,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023, ME/CFS and long COVID from the ME/CFS model" data-dl-ver="v11">
+  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023, ME/CFS and long COVID from the ME/CFS model" data-dl-ver="v13" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, ME/CFS model">
     <div class="py-bar">
       <div class="py-seg" role="group" aria-label="Measure" data-k="m">
         <button type="button" data-v="papers" aria-pressed="true">Papers</button><button type="button" data-v="trials" aria-pressed="false">Trials</button>
@@ -61,15 +59,13 @@
     <h3 id="py-title"></h3>
     <p class="py-sub" id="py-sub"></p>
     <div class="py-plot" id="py-plot"></div>
-    <p class="py-pick-h">Shown (tap to remove). Number = global DALYs.</p>
+    <p class="py-pick-h">Shown (tap to remove). Number = global disease burden (DALYs).</p>
     <div class="py-pick" id="py-pick"></div>
     <details class="py-add" id="py-add">
       <summary>Add diseases</summary>
       <input type="search" id="py-q" placeholder="Search, e.g. asthma" aria-label="Search diseases">
       <div class="py-list" id="py-list"></div>
     </details>
-    <div class="py-foot"><span>ClinicalTrials.gov, PubMed · DALYs: GBD 2023; ME/CFS and long COVID from the ME/CFS model (CCC)</span><span>v12</span></div>
-    __CREDIT__
   </div>
 </div>
 <script>

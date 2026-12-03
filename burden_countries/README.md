@@ -20,7 +20,7 @@ author. The two are compared below.
   cached in `cache/` (not committed).
 - `analyse.py` → `countries_interactive_2021-2025.json`: each country's trend, shortfalls, 90% ranges and
   ranks. Prints the checks used in this README.
-- The charts are part of the 120-disease interactive (`../expanded/burden_interactive.html`): the papers chart has
+- The charts are part of the 120-disease interactive (`../expanded/burden_interactive.html`): the papers scatter plot has
   a country picker (all countries: global burden; picking a country switches to its national burden, with the
   diseases mainly in low-income regions hidden at first, and a switch sets it back to global burden), and a chart
   below it ranks the ME/CFS shortfall per country, following the same switch.

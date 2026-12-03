@@ -17,6 +17,9 @@
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
   https://www.howtosolveadisease.org/ so links keep working after that switch. (The project also lists
   viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.)
+- Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
+  https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../burden-120.html`); it needs the user's
+  Vercel login. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
   page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
   The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
@@ -77,7 +80,7 @@
   the square version.
   Solid copies and downloads both paint the same glow as the page (light from the top left; `glow()` in
   the chart scripts, `paintBg()` in the fragment).
-- Downloads (v29): every interactive chart has one "Download" button (topic pages only) that opens a menu:
+- Downloads (v29): every interactive chart has one download button (topic pages only) that opens a menu:
   "Square image" (first; 1600 × 1600) or "As on screen". Mark the element to capture with `data-dl="<file
   stem>"`, plus optional `data-dl-skip` (selectors left out, e.g. controls), `data-dl-title` /
   `data-dl-title-from` / `data-dl-sub-from` (a header drawn above), `data-dl-source` and `data-dl-ver` (footer
@@ -93,6 +96,9 @@
   their own height add `window.dlExtra(el)` to it (the 131-disease chart and the funding scatter), so they
   fill the square instead of leaving bands above and below. Text in downloads is a bit larger than on the page
   (titles about 1.65rem; `.dl-capturing` rules in the page CSS; larger canvas header and footer).
+  The button is a small icon (v67, user's request, so it takes no line of its own): floated at the right of the
+  panel's heading (its first H2-H4 child, else its first child), z-index above the heading, but under it while a
+  sticky title is pinned (`.dl:has(+ .stk.stuck)`); the menu opens downwards.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
   download (`window.dlFonts()` inlines the page's Google Fonts, latin subset). The card's side padding is
@@ -104,6 +110,17 @@
   in the square image only (user's request): the shortfall rankings show the top 12 plus the 3 other
   groups, the funding bars the largest 15 ("Largest 15 of N shown."); both check for `dl-sq` on their card. Downloads do nothing in
   the claude.ai artifact copy (the viewer blocks them); the buttons are hidden on the overview anyway.
+- Sticky titles (v58, user's request; redone in v61 because a separate bar looked unnatural): when a chart is taller than
+  90% of the screen, its own title stays at the top while scrolling through it, looking exactly as it normally does.
+  Interactive charts: the heading that is a direct child of the `[data-dl]` element gets class `stk` (position: sticky);
+  only while it is pinned (`stuck`) does a cover appear behind it: the page's own glow, fixed to the screen like the body's, plus
+  the card's tint, so it matches its surroundings exactly (a flat colour showed as a dark band, v62). PNG charts: the title is
+  drawn in the image, so catalog `"sticky_title"` (share of the image height holding the title, measured from the PNG's
+  alpha) adds a strip with the top of the same image, laid over it and shown only while pinned (`.stk-img`; set for the
+  commercial trials chart). `--stick-top` puts them under the overview's sticky contents bar.
+- Download footer: when the credit row is wider than the chart ("As on screen" on a phone), "CC BY 4.0" moves to its own
+  line (v58). The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
+- Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
 - An interactive with `"overview": false` shows on its topic page only; the overview gets a link line
   (text from `"more"`). With `"overview": {"html": ..., "pick": {"name": "a/b/c", ...}}` the overview
   shows that small fragment instead, given only the picked parts of the data (slash paths into the JSON).
@@ -147,24 +164,38 @@
   trend of all 120, or their own trend when common worldwide is hidden (legend toggles). `expanded/shortfalls.py`
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
-  countries. Part of the 120-disease interactive: the papers chart has a country picker (a small panel, not a
+  countries. Part of the 120-disease interactive: the papers scatter plot has a country picker (a small panel, not a
   native <select>, whose phone list was too big; v54). Burden switch (v55, user's request): picking a country switches
   to its national burden automatically (global if GBD lacks it, e.g. Brazil), and the switch can set it back to global (for
   readers who want global burden); "All countries" is always global and hides the switch. A national view hides the
-  low-income diseases at first. A "ME/CFS below each country's trend" ranking sits below it (topic page), with its own copy
+  low-income diseases at first. An "ME/CFS publications shortfall" ranking (by country) sits below it (topic page), with its own copy
   of the same switch (national: all countries row global).
 - Legend (v54, user's request): tap a category to hide it; ME/CFS and long COVID cycle highlighted -> blended (mint, like
   common worldwide) -> hidden. All dots are the same size. Trend lines are legend buttons too, shown one at a time
   (common worldwide by default). Selected trend = reference (v56, user's request): every shortfall, range and rank on
   the page (charts, lists, data table, country ranking) uses the trend selected last, for all diseases alike; the ME/CFS
-  drop line and shortfall label go to it and show while its line is shown. Lists have "Furthest below / Furthest above"
-  (country list: "Closest first"); the papers and trials shortfall lists are one card with a Papers / Trials switch (v57). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
+  drop line and shortfall label go to it and show while its line is shown. Lists flip their order with a small arrow button
+  above the numbers (↓ largest first, ↑ smallest first; v58, replacing a "Furthest below" switch); the papers and trials shortfall lists are one card with a Papers / Trials switch (v57).
+  Both lists show every row (all 121 diseases; all countries) in a panel no taller than the screen that scrolls inside
+  (`.bvr-scroll`, v59, user's request); the axis numbers and the arrow sit in a header pinned to the panel's top (`hdr()`).
+  Downloads lift the height cap: "As on screen" shows the whole list, the square image still 15 rows. Long disease names
+  wrap to the name column in as many lines as needed. Pop-ups (details of a dot or row) open on click/tap only, never on
+  hover or touch-down, so they don't appear while scrolling; a list's pop-up closes when the list or page scrolls (v63).
+  Tapping a country row shows its pop-up (it does not pick the country or jump to the scatter plot; v64, user's request). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
   redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
   causes). National ME/CFS and long COVID burden is the ME/CFS model's country figure (`global_burden/model_output_*.json`,
   22 countries; China, India and Brazil get none, at the user's request: no population-share estimates). After a new
   download or model run, update the path in `burden_countries/analyse.py` if needed, re-run it and rebuild.
+
+- NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
+  (ids and classes `nfb-`), copied from the 120-disease fragment (same trend bands, log/linear, groups, list, downloads)
+  plus a US / global burden switch; data `nih_funding/funding_vs_burden_fy2025.csv` from `analyse.py`. FY2025 RCDC
+  funding. Diseases follow one rule fixed in advance (comment above `MATCH`): only the papers chart's 120, and only where
+  NIH has a category for the same condition with the same scope. The user asked not to make case-by-case exclusions
+  and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
+  5; README explains). After a new RCDC pull (`fetch.py`) re-run `analyse.py` and rebuild.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
@@ -174,9 +205,17 @@
   (bold, ink) · "How To Solve A Disease?" (mint) · "CC BY 4.0" (muted).
   - Chart PNGs: call `add_credit(fig, version)` from `tools/chart_credit.py` last, before `save()`. It ends
     the lowest text line (the source) with " · <version>" and draws the rule and credit under it.
-  - Interactive fragments: write `__CREDIT__` after their footer; the build puts in the credit row (`.credit-row`;
-    on the page "CC BY 4.0" sits at the right end with no dot and links to `#licence`). Downloads leave the
-    row out (`.credit-row` is in the skip list) and draw their own footer, which ends in "· CC BY 4.0".
+  - Panel footers (v66, user's request, so a screenshot of one panel carries the credit): the page script adds a
+    footer to every `[data-dl]` element and every `[data-foot]` element (panels without a download, e.g. the
+    comparator-set table, the global model's country table, the overview's two model cards): a small line
+    "Data: <source> · <version>" (from `data-dl-source`, or the shorter `data-foot-source` when the download's source
+    is too long for a phone, and `data-dl-ver`), then the credit row (`.pfoot`). Kept to two lines, about 45px, on
+    phones from 375px wide: keep `data-foot-source` short (one line at ~330px, 0.78rem Inter), and the credit
+    shrinks a little in narrow panels (container queries on `.pfoot`). Panels no longer write their own source line
+    or `__CREDIT__`. Downloads leave the footer out (`.pfoot` and `.credit-row` are in the skip list; the custom
+    scatter exporters draw from data) and draw their own footer, which ends in "· CC BY 4.0".
+  - `__CREDIT__` (the credit row alone; on the page "CC BY 4.0" sits at the right end with no dot and links to
+    `#licence`) is now only at the end of the global ME/CFS model fragment, under its method sections.
 - Old charts (`"old": true`) and the hidden 13-disease charts were not redrawn with the credit.
 
 ## Conventions
@@ -200,3 +239,9 @@
   (the red category is "Psychosomatic/rehab"; v65).
   Chart <img> tags carry width and height (from the PNG header), and the contents menu holds the chosen section in
   place for a moment while content above it loads (v64).
+- Framing section (`framing/`, v71, user's choice of 2026-12-03): chart A (`plot_lines.py`, `lines_mecfs.png`) is
+  ME/CFS only, the psychosomatic/rehab share of trials, papers and citations as three lines, no switches; chart B
+  (`plot_stack.py`) stacks the three frames for one disease, with switches disease / papers or trials / number per
+  year (default) or share, and labels of at most two lines at the right end (value after the name). Papers come from
+  the keyword census (`census.py`); study types are in the README only. Neutral, mixed and unclear are one layer on
+  the charts but separate in the data.
