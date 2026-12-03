@@ -1,0 +1,67 @@
+year,funder,disease,amount_m,currency,eur_m,eur_per_resident,committed_only,basis
+2018,us,mecfs,14.0,USD,11.855,0.0349,0,RCDC
+2018,us,long_covid,0.0,USD,0.0,0.0,0,RCDC
+2019,us,mecfs,15.0,USD,13.399,0.0394,0,RCDC
+2019,us,long_covid,0.0,USD,0.0,0.0,0,RCDC
+2020,us,mecfs,15.0,USD,13.133,0.0386,0,RCDC
+2020,us,long_covid,0.0,USD,0.0,0.0,0,RCDC
+2021,us,mecfs,17.0,USD,14.373,0.0423,0,RCDC
+2021,us,long_covid,287.5,USD,243.08,0.7147,0,RCDC + RECOVER (spread)
+2022,us,mecfs,13.0,USD,12.345,0.0363,0,RCDC
+2022,us,long_covid,364.5,USD,346.137,1.0178,0,RCDC + RECOVER (spread)
+2023,us,mecfs,13.0,USD,12.023,0.0354,0,RCDC
+2023,us,long_covid,419.5,USD,387.97,1.1408,0,RCDC + RECOVER (spread)
+2024,us,mecfs,13.0,USD,12.011,0.0353,0,RCDC
+2024,us,long_covid,393.5,USD,363.551,1.069,0,RCDC + RECOVER (spread)
+2025,us,mecfs,12.0,USD,10.62,0.0312,0,RCDC
+2025,us,long_covid,230.4,USD,203.897,0.5995,0,RCDC + RECOVER (spread)
+2026,us,long_covid,132.4,USD,117.17,0.3445,1,RECOVER plan only
+2027,us,long_covid,132.4,USD,117.17,0.3445,1,RECOVER plan only
+2028,us,long_covid,132.4,USD,117.17,0.3445,1,RECOVER plan only
+2029,us,long_covid,132.4,USD,117.17,0.3445,1,RECOVER plan only
+2021,nl,mecfs,2.6,EUR,2.6,0.1449,0,ZonMw budget
+2021,nl,long_covid,5.2,EUR,5.2,0.2899,0,ZonMw budget
+2022,nl,mecfs,2.6,EUR,2.6,0.1449,0,ZonMw budget
+2022,nl,long_covid,5.2,EUR,5.2,0.2899,0,ZonMw budget
+2023,nl,mecfs,2.6,EUR,2.6,0.1449,0,ZonMw budget
+2023,nl,long_covid,12.0,EUR,12.0,0.6689,0,ZonMw budget
+2024,nl,mecfs,3.2,EUR,3.2,0.1784,0,ZonMw budget
+2024,nl,long_covid,8.5,EUR,8.5,0.4738,0,ZonMw budget
+2025,nl,mecfs,3.2,EUR,3.2,0.1784,0,ZonMw budget
+2025,nl,long_covid,8.5,EUR,8.5,0.4738,0,ZonMw budget
+2026,nl,mecfs,3.2,EUR,3.2,0.1784,0,ZonMw budget
+2026,nl,long_covid,9.1,EUR,9.1,0.5072,0,ZonMw budget
+2027,nl,mecfs,3.2,EUR,3.2,0.1784,1,"ZonMw budget, later year"
+2027,nl,long_covid,3.6,EUR,3.6,0.2007,1,"ZonMw budget, later year"
+2028,nl,mecfs,3.2,EUR,3.2,0.1784,1,"ZonMw budget, later year"
+2028,nl,long_covid,0.5,EUR,0.5,0.0279,1,"ZonMw budget, later year"
+2029,nl,mecfs,3.2,EUR,3.2,0.1784,1,"ZonMw budget, later year"
+2029,nl,long_covid,0.0,EUR,0.0,0.0,1,"ZonMw budget, later year"
+2030,nl,mecfs,3.2,EUR,3.2,0.1784,1,"ZonMw budget, later year"
+2030,nl,long_covid,0.0,EUR,0.0,0.0,1,"ZonMw budget, later year"
+2018,eu,mecfs,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2018,eu,long_covid,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2019,eu,mecfs,0.05,EUR,0.05,0.0001,0,"CORDIS grants, spread over project dates"
+2019,eu,long_covid,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2020,eu,mecfs,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2020,eu,long_covid,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2021,eu,mecfs,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2021,eu,long_covid,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2022,eu,mecfs,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2022,eu,long_covid,1.52,EUR,1.52,0.0034,0,"CORDIS grants, spread over project dates"
+2023,eu,mecfs,0.0,EUR,0.0,0.0,0,"CORDIS grants, spread over project dates"
+2023,eu,long_covid,3.332,EUR,3.332,0.0074,0,"CORDIS grants, spread over project dates"
+2024,eu,mecfs,0.252,EUR,0.252,0.0006,0,"CORDIS grants, spread over project dates"
+2024,eu,long_covid,3.633,EUR,3.633,0.0081,0,"CORDIS grants, spread over project dates"
+2025,eu,mecfs,0.274,EUR,0.274,0.0006,0,"CORDIS grants, spread over project dates"
+2025,eu,long_covid,3.647,EUR,3.647,0.0081,0,"CORDIS grants, spread over project dates"
+2026,eu,mecfs,1.218,EUR,1.218,0.0027,0,"CORDIS grants, spread over project dates"
+2026,eu,long_covid,2.625,EUR,2.625,0.0058,0,"CORDIS grants, spread over project dates"
+2027,eu,mecfs,2.135,EUR,2.135,0.0048,1,"CORDIS grants, spread over project dates"
+2027,eu,long_covid,1.355,EUR,1.355,0.003,1,"CORDIS grants, spread over project dates"
+2028,eu,mecfs,2.141,EUR,2.141,0.0048,1,"CORDIS grants, spread over project dates"
+2028,eu,long_covid,0.24,EUR,0.24,0.0005,1,"CORDIS grants, spread over project dates"
+2029,eu,mecfs,1.896,EUR,1.896,0.0042,1,"CORDIS grants, spread over project dates"
+2029,eu,long_covid,0.0,EUR,0.0,0.0,1,"CORDIS grants, spread over project dates"
+2030,eu,mecfs,0.94,EUR,0.94,0.0021,1,"CORDIS grants, spread over project dates"
+2030,eu,long_covid,0.0,EUR,0.0,0.0,1,"CORDIS grants, spread over project dates"

@@ -197,6 +197,12 @@
   and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
   5; README explains). After a new RCDC pull (`fetch.py`) re-run `analyse.py` and rebuild.
 
+- Funding over time (v68, `funding_over_time/`, section `funding-time`): ME/CFS and long COVID money per year from NIH
+  (RCDC + RECOVER spread evenly: $1.15B over FY2021–24, $662M over FY2025–29), the Netherlands (the user's ZonMw PAIS
+  budget sheet, `nl_pais_budget.csv`, without the 8% overhead) and the EU (CORDIS, rule in `fetch_eu.py`). Six PNG
+  views via `"switches"` (per resident / total × both / ME/CFS / long COVID), solid and wide copies. Dashed after the
+  last known year: only money already committed. After a new RCDC pull or new EU grants, re-run both scripts.
+
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms

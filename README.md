@@ -166,6 +166,31 @@ Page: https://data.howtosolveadisease.org/nih-funding.html
 
 Notes: [`nih_funding/README.md`](nih_funding/README.md)
 
+### ME/CFS and long COVID funding over time, US, Netherlands and EU
+
+Dedicated public research money per resident for ME/CFS and long COVID together: NIH rose from about €0.04 a year before 2021 to €1.18 in 2023 and €0.63 in 2025, mostly through RECOVER; the Netherlands from €0.43 (2021) to €0.81 (2023) and €0.69 (2026); the EU stayed under 1 cent a year. For ME/CFS alone the Netherlands spends €0.15–0.18 per resident a year, 3–6 times NIH. Dutch long COVID money ends in 2028; the EU's first dedicated ME/CFS project starts in 2026.
+
+Page: https://data.howtosolveadisease.org/funding-time.html
+
+<a href="funding_over_time/per_resident_both.png"><img src="funding_over_time/per_resident_both.png" width="260" alt="ME/CFS and long COVID research funding per year"></a>
+
+ME/CFS and long COVID research funding per year, per resident, me/cfs: [`funding_over_time/per_resident_mecfs.png`](funding_over_time/per_resident_mecfs.png)
+
+ME/CFS and long COVID research funding per year, per resident, long covid: [`funding_over_time/per_resident_long_covid.png`](funding_over_time/per_resident_long_covid.png)
+
+ME/CFS and long COVID research funding per year, total, both: [`funding_over_time/total_both.png`](funding_over_time/total_both.png)
+
+ME/CFS and long COVID research funding per year, total, me/cfs: [`funding_over_time/total_mecfs.png`](funding_over_time/total_mecfs.png)
+
+ME/CFS and long COVID research funding per year, total, long covid: [`funding_over_time/total_long_covid.png`](funding_over_time/total_long_covid.png)
+
+| File | What it is | Rows |
+|---|---|---|
+| [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, and whether it is a later year with only committed money. | 66 |
+| [`funding_over_time/eu_projects_2026-12-03.csv`](funding_over_time/eu_projects_2026-12-03.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 7 |
+
+Notes: [`funding_over_time/README.md`](funding_over_time/README.md)
+
 ### PAIS burden and ME
 
 An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about half of PAIS patients (0.52% of 1.06% of the population) but about 80% of the PAIS disease burden, because ME is much more disabling than most PAIS without ME. A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: these numbers are not grounded in hard data. They're my guesses of absolute and relative prevalence in The Netherlands based on reading the literature.

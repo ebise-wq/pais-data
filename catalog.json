@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 67,
+  "page_version": 68,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -301,6 +301,59 @@
         "charts": 1,
         "more": "Shortfall list, data table and caveats"
       }
+    },
+    {
+      "id": "funding-time",
+      "title": "ME/CFS and long COVID funding over time, US, Netherlands and EU",
+      "folder": "funding_over_time/",
+      "readme": "funding_over_time/README.md",
+      "finding": "Dedicated public research money per resident for ME/CFS and long COVID together: NIH rose from about €0.04 a year before 2021 to €1.18 in 2023 and €0.63 in 2025, mostly through RECOVER; the Netherlands from €0.43 (2021) to €0.81 (2023) and €0.69 (2026); the EU stayed under 1 cent a year. For ME/CFS alone the Netherlands spends €0.15–0.18 per resident a year, 3–6 times NIH. Dutch long COVID money ends in 2028; the EU's first dedicated ME/CFS project starts in 2026.",
+      "charts": [
+        {
+          "file": "funding_over_time/per_resident_both.png",
+          "switches": [
+            [
+              "Per resident",
+              "Total"
+            ],
+            [
+              "Both",
+              "ME/CFS",
+              "Long COVID"
+            ]
+          ],
+          "views": {
+            "0,1": "funding_over_time/per_resident_mecfs.png",
+            "0,2": "funding_over_time/per_resident_long_covid.png",
+            "1,0": "funding_over_time/total_both.png",
+            "1,1": "funding_over_time/total_mecfs.png",
+            "1,2": "funding_over_time/total_long_covid.png"
+          },
+          "title": "ME/CFS and long COVID research funding per year",
+          "caption": "US (NIH, with RECOVER), the Netherlands (ZonMw) and the EU, 2018–2030. Dashed: committed for later years.",
+          "script": "funding_over_time/analyse.py",
+          "solid": true,
+          "wide": true
+        }
+      ],
+      "data": [
+        {
+          "file": "funding_over_time/funding_by_year_2018-2030.csv",
+          "about": "Per year, funder and disease: amount in US$ or € million, € million, € per resident, and whether it is a later year with only committed money.",
+          "script": "funding_over_time/analyse.py"
+        },
+        {
+          "file": "funding_over_time/eu_projects_2026-12-03.csv",
+          "about": "EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why.",
+          "script": "funding_over_time/fetch_eu.py"
+        },
+        {
+          "file": "funding_over_time/nl_pais_budget.csv",
+          "about": "Dutch PAIS budget per year (ZonMw), as compiled by the author. Input to analyse.py.",
+          "script": null,
+          "hidden": true
+        }
+      ]
     },
     {
       "id": "burden-13",
