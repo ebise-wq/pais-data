@@ -1,8 +1,13 @@
 # ME/CFS and long COVID research funding over time: US, Netherlands, EU
 
 Question: how much dedicated public research money went to ME/CFS and long COVID each year, from the US National
-Institutes of Health (NIH), the Dutch government (through ZonMw) and the European Union? Per resident and in total,
-2018–2030, including money already committed for later years.
+Institutes of Health (NIH), the Dutch government (through ZonMw) and the European Union? In money (each funder on its
+own scale) and as a share of each funder's grants budget for health research, 2018–2030, including money already
+committed for later years.
+
+The share is the fairer comparison between countries. About 60% of Dutch government money for medical research goes
+to universities as block funding (NABS123, €1.19bn PPS of €1.98bn in 2024; `../funding/biomedical_rnd_2024.csv`), not
+through grants, while the US has no such stream. Comparing with the grants budget compares like with like.
 
 ## Files
 
@@ -13,9 +18,13 @@ Institutes of Health (NIH), the Dutch government (through ZonMw) and the Europea
   https://x.com/riendebock/status/1982185734053274033, with footnotes in Dutch). Input only.
 - `analyse.py` → `funding_by_year_2018-2030.csv` and the charts. One row per year, funder (`us`, `nl`, `eu`) and
   disease (`mecfs`, `long_covid`): amount in its own currency (US$ or € million), € million, € per resident,
-  `committed_only` (1 = a later year, only money already committed) and `basis`.
-- Charts: `per_resident_*.png` and `total_*.png`, each for `both`, `mecfs` and `long_covid`; copies on solid green
-  in `solid/`, landscape copies in `wide/` (and `wide/solid/`).
+  `grants_budget_m` (the funder's grants budget for health research, same currency), `pct_of_grants`,
+  `committed_only` (1 = a later year, only money already committed) and `basis`. Reads Eurostat's GBARD table
+  (cached in `cache/`).
+- Charts: `amounts.png` (stacked areas, ME/CFS under long COVID, one panel per funder on its own scale) and
+  `grants_share_both.png`, `_mecfs.png`, `_long_covid.png` (lines, % of the grants budget). Copies on solid green in
+  `solid/`, landscape copies in `wide/` (and `wide/solid/`). The first version, `per_resident_*.png` and `total_*.png`
+  (three funders on one scale), is kept as an old chart.
 
 Run from the repo root: `python3 -I funding_over_time/fetch_eu.py`, then `python3 -I funding_over_time/analyse.py`,
 then `python3 -I tools/build_catalog.py`.
@@ -64,7 +73,16 @@ then `python3 -I tools/build_catalog.py`.
   themselves is not EU money and is not included, except the Dutch line.
 - **Euros.** US dollars converted at the ECB's annual average rate for each year (2025's rate, 1.130, for later
   years). Not adjusted for inflation.
-- **Per resident.** One population per funder, for 2024: US 340.1 million (Census, 1 July 2024), Netherlands 17.94
+- **Grants budget for health research.** Eurostat's GBARD (government budget allocations for R&D, table
+  `GBA_NABSFIN07`), objective "Health" (NABS07), in national currency, read 2026-12-03. This is the directed or
+  project money for health research, the column `nabs07_directed_mio_pps` in `../funding/biomedical_rnd_2024.csv`;
+  it leaves out medical research paid from general university funds (NABS123). Netherlands: €287M (2018), €535M
+  (2021), €683M (2023), €737M (2024), €804M (2025, provisional), €612M (2026, provisional). US: $40.7bn (2018),
+  $44.9bn (2021), $50.5bn (2023), $49.0bn (2024), $48.5bn (2025, provisional). Later years keep the last value.
+  EU: about €2.5bn a year in 2021–2027 for health research (Horizon Europe health cluster, IHI, EDCTP3 and the health
+  share of ERC and MSCA; the EU row of `../funding/biomedical_rnd_2024.csv`), kept for 2028–2030; no figure before 2021,
+  so the EU line starts then.
+- **Per resident** (first version only). One population per funder, for 2024: US 340.1 million (Census, 1 July 2024), Netherlands 17.94
   million (CBS, 1 January 2024), EU27 449.2 million (Eurostat, 1 January 2024). Populations changed by less than 4%
   over the period. Dutch residents are also EU residents, so they also benefit from the EU line.
 - **Later years.** Solid lines: money for years that have passed or are under way (NIH up to FY2025, the latest RCDC
@@ -73,6 +91,11 @@ then `python3 -I tools/build_catalog.py`.
   budget for later years is as planned; the EU's is from signed grants.
 
 ## Results
+
+- Share of the grants budget for health research, both diseases: the Netherlands 1.4–2.1% a year in 2021–2026; NIH
+  0.03–0.04% before 2021, then 0.68% (2021) to 0.86% (2023) and 0.50% (2025), mostly RECOVER; the EU at most 0.16%.
+- ME/CFS alone: the Netherlands 0.38–0.52% of its grants budget, NIH 0.025–0.038%, the EU 0.01% in 2024–2025 and
+  about 0.05–0.09% in 2026–2029 with DISCOVER-ME.
 
 - Both diseases, per resident: NIH rose from about €0.04 a year before 2021 to €1.18 in 2023, then fell to €0.63 in
   2025, mostly through RECOVER. The Netherlands went from €0.43 (2021) to €0.81 (2023) and €0.69 (2026). The EU stayed
@@ -84,6 +107,13 @@ then `python3 -I tools/build_catalog.py`.
   (€0.18 per resident) in 2029–2030. For NIH only RECOVER's $132M a year to FY2029 is known.
 
 ## Caveats
+
+- The grants budget is not the same thing everywhere. The US figure covers all federal health R&D, not only NIH, so
+  the US share is a bit lower than a share of NIH's own budget would be. NABS07 also holds the budgets of government
+  research institutes, not only competitive grants. The Dutch 2026 figure is provisional and 24% below 2025; much of
+  the rise in the Dutch share in 2026 comes from this lower budget, not from more PAIS money.
+- The EU list is hand-read. Another analysis is labelling every Horizon Europe project to compare EU funding with
+  disease burden; once it exists, the EU line can use its labels.
 
 - Different kinds of figures. NIH's RCDC figures come from text mining of grants, and one grant can count in several
   categories; they are obligations per fiscal year. The Dutch figures are a budget per year, and how the money is

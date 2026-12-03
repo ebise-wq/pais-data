@@ -168,21 +168,15 @@ Notes: [`nih_funding/README.md`](nih_funding/README.md)
 
 ### ME/CFS and long COVID funding over time, US, Netherlands and EU
 
-Dedicated public research money per resident for ME/CFS and long COVID together: NIH rose from about €0.04 a year before 2021 to €1.18 in 2023 and €0.63 in 2025, mostly through RECOVER; the Netherlands from €0.43 (2021) to €0.81 (2023) and €0.69 (2026); the EU stayed under 1 cent a year. For ME/CFS alone the Netherlands spends €0.15–0.18 per resident a year, 3–6 times NIH. Dutch long COVID money ends in 2028; the EU's first dedicated ME/CFS project starts in 2026.
+Dedicated research money for ME/CFS and long COVID, as a share of each funder's grants budget for health research: the Netherlands 1.4–2.1% a year since 2021, NIH up to 0.86% (2023, mostly RECOVER) and 0.50% in 2025, the EU at most 0.16%. For ME/CFS alone the Netherlands spends about 0.4–0.5% of its grants budget, NIH about 0.03%. In money, NIH peaked at €400M (2023), the Netherlands at €15M and the EU at €4M a year. Dutch long COVID money ends in 2028.
 
 Page: https://data.howtosolveadisease.org/funding-time.html
 
-<a href="funding_over_time/per_resident_both.png"><img src="funding_over_time/per_resident_both.png" width="260" alt="ME/CFS and long COVID research funding per year"></a>
+<a href="funding_over_time/amounts.png"><img src="funding_over_time/amounts.png" width="260" alt="ME/CFS and long COVID research funding"></a> <a href="funding_over_time/grants_share_both.png"><img src="funding_over_time/grants_share_both.png" width="260" alt="Share of the grants budget for health research"></a>
 
-ME/CFS and long COVID research funding per year, per resident, me/cfs: [`funding_over_time/per_resident_mecfs.png`](funding_over_time/per_resident_mecfs.png)
+Share of the grants budget for health research, me/cfs: [`funding_over_time/grants_share_mecfs.png`](funding_over_time/grants_share_mecfs.png)
 
-ME/CFS and long COVID research funding per year, per resident, long covid: [`funding_over_time/per_resident_long_covid.png`](funding_over_time/per_resident_long_covid.png)
-
-ME/CFS and long COVID research funding per year, total, both: [`funding_over_time/total_both.png`](funding_over_time/total_both.png)
-
-ME/CFS and long COVID research funding per year, total, me/cfs: [`funding_over_time/total_mecfs.png`](funding_over_time/total_mecfs.png)
-
-ME/CFS and long COVID research funding per year, total, long covid: [`funding_over_time/total_long_covid.png`](funding_over_time/total_long_covid.png)
+Share of the grants budget for health research, long covid: [`funding_over_time/grants_share_long_covid.png`](funding_over_time/grants_share_long_covid.png)
 
 | File | What it is | Rows |
 |---|---|---|
