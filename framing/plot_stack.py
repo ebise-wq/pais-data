@@ -80,13 +80,16 @@ def chart(disease, what, number, name, version, wide=False):
         last = v[-1][j]
         b0 = sum(v[-1][:j])
         val = f"{last * 100:.0f}%" if not number else f"{last:,.0f}" + (" a year" if wide else "")
-        ends.append((b0 + last / 2, WRAP.get(lab, lab) if not wide else lab, val, col))
+        nm = WRAP.get(lab, lab) if not wide else lab
+        ends.append((b0 + last / 2, nm, val, col))
         base = y
-    hs = [(n.count("\n") + 2) * (fs - 1) * 1.18 * unit for _, n, _, _ in ends]
+    # at most two lines per label (user's request): the value ends the name's last line on phones
+    labs = [f"{nm}\n{val}" if wide or "\n" not in nm and len(nm) > 12 else f"{nm} {val}" for _, nm, val, _ in ends]
+    hs = [(l.count("\n") + 1) * (fs - 1) * 1.18 * unit for l in labs]
     ys = spread([y for y, _, _, _ in ends], hs, 0, top, 5 * unit)
     dx = (xmax - xmin) / (pos.width * W)
-    for (yv, nm, val, col), y in zip(ends, ys):
-        ax.text(xmax + 9 * dx, y, f"{nm}\n{val}", color=col, fontsize=fs - 1, fontweight="semibold", va="center",
+    for (yv, nm, val, col), l, y in zip(ends, labs, ys):
+        ax.text(xmax + 9 * dx, y, l, color=col, fontsize=fs - 1, fontweight="semibold", va="center",
                 ha="left", linespacing=1.12, zorder=6)
     span = xmax - xmin
     step = 10 if span > 25 else 5 if span > 9 else 1
@@ -118,4 +121,4 @@ if __name__ == "__main__":
                 e, v = values(d, what, number)
                 print(d, what, "number" if number else "share", e[-1], [f"{x:.2f}" for x in v[-1]])
                 for wide in (False, True):
-                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v1", wide)
+                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v2", wide)

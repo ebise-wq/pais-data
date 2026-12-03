@@ -192,17 +192,7 @@ Counting every paper with psychosomatic or rehab keywords and estimating the res
 
 Page: https://data.howtosolveadisease.org/framing.html
 
-<a href="framing/lines_trials.png"><img src="framing/lines_trials.png" width="260" alt="Psychosomatic/rehab research over time"></a> <a href="framing/stack_mecfs_papers.png"><img src="framing/stack_mecfs_papers.png" width="260" alt="All research by frame, one disease at a time"></a>
-
-Psychosomatic/rehab research over time, trials, number per year: [`framing/lines_trials_n.png`](framing/lines_trials_n.png)
-
-Psychosomatic/rehab research over time, papers, share: [`framing/lines_papers.png`](framing/lines_papers.png)
-
-Psychosomatic/rehab research over time, papers, number per year: [`framing/lines_papers_n.png`](framing/lines_papers_n.png)
-
-Psychosomatic/rehab research over time, citations, share: [`framing/lines_citations.png`](framing/lines_citations.png)
-
-Psychosomatic/rehab research over time, citations, number per year: [`framing/lines_citations_n.png`](framing/lines_citations_n.png)
+<a href="framing/lines_mecfs.png"><img src="framing/lines_mecfs.png" width="260" alt="Psychosomatic/rehab share of ME/CFS research"></a> <a href="framing/stack_mecfs_papers.png"><img src="framing/stack_mecfs_papers.png" width="260" alt="All research by frame, one disease at a time"></a>
 
 All research by frame, one disease at a time, me/cfs, papers, share: [`framing/stack_mecfs_papers_share.png`](framing/stack_mecfs_papers_share.png)
 

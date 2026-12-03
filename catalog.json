@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 69,
+  "page_version": 70,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -419,30 +419,12 @@
       "finding": "Counting every paper with psychosomatic or rehab keywords and estimating the rest from a random sample, 12% of ME/CFS papers and 6% of long COVID papers are psychosomatic/rehab: a psychosomatic frame, or exercise, activity or rehabilitation as the treatment. The ME/CFS share rose from 4% in 1986–1990 to 18% in 2011–2015 and fell to 10% in 2021–2025; long COVID stays at 3–8% per year. About half of both literatures is biomedical. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/rehab before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all rehabilitation and exercise trials.",
       "charts": [
         {
-          "file": "framing/lines_trials.png",
-          "title": "Psychosomatic/rehab research over time",
-          "caption": "Share of registered trials, papers or citations that are psychosomatic/rehab, or the number per year. ME/CFS and long COVID on the same axes; light band on papers: 95% range.",
+          "file": "framing/lines_mecfs.png",
+          "title": "Psychosomatic/rehab share of ME/CFS research",
+          "caption": "Share of registered trials, papers and citations that is psychosomatic/rehab, by period. Light band on papers: 95% range.",
           "script": "framing/plot_lines.py",
           "solid": true,
-          "wide": true,
-          "switches": [
-            [
-              "Trials",
-              "Papers",
-              "Citations"
-            ],
-            [
-              "Share",
-              "Number per year"
-            ]
-          ],
-          "views": {
-            "0,1": "framing/lines_trials_n.png",
-            "1,0": "framing/lines_papers.png",
-            "1,1": "framing/lines_papers_n.png",
-            "2,0": "framing/lines_citations.png",
-            "2,1": "framing/lines_citations_n.png"
-          }
+          "wide": true
         },
         {
           "file": "framing/stack_mecfs_papers.png",

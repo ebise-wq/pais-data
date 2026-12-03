@@ -1,10 +1,11 @@
-"""Chart A: psychosomatic/rehab research over time, ME/CFS and long COVID as two lines on the same axes.
+"""Chart A: psychosomatic/rehab share of ME/CFS trials, papers and citations over time, one line each.
 
 Run after census.py and merge_trial_labels.py, from the repo root: python3 -I framing/plot_lines.py
-Views (switches on the page): trials, papers or citations; share or number per year. Writes framing/lines_<what>
-[_n].png (what = trials, papers, citations; _n = number per year), each with a solid copy and a landscape copy.
-Papers and citations come from the keyword census (census_estimates_<date>.csv); trials are every registered trial
-(trials_frames_<date>.csv), so they have no sampling range. The papers views show the 95% range as a light band.
+Writes framing/lines_mecfs.png with a solid copy and a landscape copy. ME/CFS only and shares only (user's
+request, 2026-12-03; long COVID and numbers per year are in chart B, plot_stack.py). Papers and citations come
+from the keyword census (census_estimates_<date>.csv), with the 95% range for papers as a light band; trials are
+every registered trial (trials_frames_<date>.csv), so they have no sampling range. series() also handles long
+COVID and numbers per year; plot_stack.py imports spread, nice_ticks, TRIAL_BINS and trials from here.
 """
 import collections, csv, glob, os, sys
 import numpy as np
@@ -82,83 +83,62 @@ def nice_ticks(top):
     return [i * step for i in range(int(top / step + 1e-9) + 1)]
 
 
-TITLES = {"trials": "trials", "papers": "papers", "citations": "citations"}
+LINES = [("Trials", "trials", "#7fb2f0"), ("Papers", "papers", PEACH), ("Citations", "citations", VIOLET)]
 
 
-def chart(what, number, name, version, wide=False):
-    data = {d: series(what, d, number) for d, _ in DIS}
+def chart(name, version, wide=False):
+    """ME/CFS only: share of trials, papers and citations that is psychosomatic/rehab, one line each."""
+    data = [(lab, col, series(what, "ME/CFS", False)) for lab, what, col in LINES]
     fig = plt.figure(figsize=(14, 7.6) if wide else (5.2, 6.6))
     fs = 15 if wide else 12.5
     fig.text(M, 0.93 if wide else 0.955, "Psychosomatic/rehab research", fontsize=26 if wide else 19, fontweight="bold", va="baseline")
-    unit_word = TITLES[what]
-    sub = (f"{unit_word.capitalize()} per year" + (" (estimated)" if what != "trials" else "")) if number else f"Share of {unit_word}, by period"
-    fig.text(M, 0.885 if wide else 0.918, sub, fontsize=15 if wide else 12, color=MUTED, va="baseline")
-    allv = [x for d in data.values() for x in d[1]] + [b[1] for d in data.values() if d[2] for b in d[2]]
-    top = nice_top(max(allv) * 1.08) if not number else max(allv) * 1.12
-    ticks = [round(t, 2) for t in np.arange(0, top + 1e-9, 0.05 if top <= 0.3 else 0.1)] if not number else nice_ticks(top)
+    fig.text(M, 0.885 if wide else 0.918, "ME/CFS, share by period", fontsize=15 if wide else 12, color=MUTED, va="baseline")
+    allv = [x for _, _, d in data for x in d[1]] + [b[1] for _, _, d in data if d[2] for b in d[2]]
+    top = nice_top(max(allv) * 1.04)
+    ticks = [round(t, 2) for t in np.arange(0, top + 1e-9, 0.05 if top <= 0.3 else 0.1)]
     W = fig.get_figwidth() * 72
-    ylab = (4 if not number else len(f"{max(ticks):,.0f}") + 0.5) * (fs - 1.5) * 0.6 + 8
-    x0f = M + ylab / W
-    ax = fig.add_axes([x0f, 0.2 if not wide else 0.17, (0.66 if wide else 0.56) - ylab / W + M, 0.66 if not wide else 0.64])
-    xmin = min(d[0][0][0] for d in data.values()); xmax = max(d[0][-1][1] for d in data.values())
+    ylab = 4 * (fs - 1.5) * 0.6 + 8
+    ax = fig.add_axes([M + ylab / W, 0.255 if not wide else 0.19, (0.68 if wide else 0.6) - ylab / W + M, 0.6 if not wide else 0.62])
+    xmin = min(d[0][0][0] for _, _, d in data); xmax = max(d[0][-1][1] for _, _, d in data)
     ax.set_xlim(xmin, xmax); ax.set_ylim(0, top)
     for t in ticks:
         ax.axhline(t, color="#ffffff1f", lw=1, zorder=0)
-        ax.annotate(f"{t * 100:.0f}%" if not number else f"{t:,.0f}", (M, t), xycoords=("figure fraction", "data"),
+        ax.annotate(f"{t * 100:.0f}%", (M, t), xycoords=("figure fraction", "data"),
                     fontsize=fs - 1.5, color=MUTED, va="center", annotation_clip=False)
-    pos = ax.get_position(); ax_h = pos.height * fig.get_figheight() * 72
-    unit = top / ax_h
+    pos = ax.get_position(); unit = top / (pos.height * fig.get_figheight() * 72)
     ends = []
-    for d, col in DIS:
-        e, v, band, tot = data[d]
+    for lab, col, (e, v, band, tot) in data:
         x = np.linspace(e[0][0], e[-1][1], 900)
-        tr = 0.6 if e[0][1] - e[0][0] >= 5 else 0.25
+        tr = 0.6
         if band:
             ax.fill_between(x, smooth_steps(x, e, [b[0] for b in band], tr), smooth_steps(x, e, [b[1] for b in band], tr),
                             color=col, alpha=0.16, lw=0, zorder=1)
         ax.plot(x, smooth_steps(x, e, v, tr), color=col, lw=3.2, solid_capstyle="round", zorder=3)
-        if d == "ME/CFS":   # first value and the peak, small, in the line's colour
-            k = int(np.argmax(v))
-            for i, ha in ((0, "left"),) + (((k, "center"),) if k else ()):
-                yt = (band[i][1] if band else v[i]) + 5 * unit
-                xt = e[0][0] if i == 0 else (e[i][0] + e[i][1]) / 2
-                ax.text(xt, yt, f"{v[i] * 100:.0f}%" if not number else f"{v[i]:.0f}", color=col, fontsize=fs - 1.5,
-                        fontweight="semibold", ha=ha, va="bottom", zorder=4)
-        if number:
-            lab = f"{d}\n{v[-1]:,.0f} of {tot[-1]:,.0f}\n{unit_word} a year"
-        else:
-            lab = f"{d}\n{v[-1] * 100:.0f}%"
-        ends.append((v[-1], lab, col, e[-1][1]))
-    hs = [(l.count("\n") + 1) * fs * 1.2 * unit for _, l, _, _ in ends]
-    ys = spread([y for y, _, _, _ in ends], hs, 0, top, 4 * unit)
+        ends.append((v[-1], f"{lab} {v[-1] * 100:.0f}%", col))
+    hs = [fs * 1.25 * unit] * len(ends)
+    ys = spread([y for y, _, _ in ends], hs, 0, top, 3 * unit)
     dx = (xmax - xmin) / (pos.width * W)
-    for (yv, lab, col, xe), y in zip(ends, ys):
-        ax.text(xmax + 8 * dx, y, lab, color=col, fontsize=fs - (0.5 if not number else 1), fontweight="semibold",
-                va="center", ha="left", linespacing=1.1, zorder=4)
-    step = 10 if (xmax - xmin) > 25 else 5
-    for xt in range(int(np.ceil(xmin / step) * step), int(xmax) + 1, step):
+    for (yv, lab, col), y in zip(ends, ys):
+        ax.text(xmax + 8 * dx, y, lab, color=col, fontsize=fs - 0.5, fontweight="semibold", va="center", ha="left", zorder=4)
+    for xt in range(int(np.ceil(xmin / 10) * 10), int(xmax) + 1, 10):
         ax.text(xt, -6 * unit, str(xt), ha="center", va="top", fontsize=fs - 1, color=INK)
     for sp in ax.spines.values():
         sp.set_visible(False)
     ax.set_xticks([]); ax.set_yticks([]); ax.set_facecolor("none")
-    if what == "trials":
-        foot = "All registered trials (ClinicalTrials.gov, ISRCTN).\nLong COVID 2020 shown in 2021; 2026 so far."
-    else:
-        foot = ("Light band: 95% range. " if what == "papers" else "") + "All keyword papers counted,\nthe rest estimated from a random sample (PubMed" + (
-            "; citations: NIH iCite)." if what == "citations" else ").")
+    foot = ("Trials: all registered (ClinicalTrials.gov, ISRCTN); 2026 so far.\n"
+            "Papers: keyword papers counted, the rest from a random\n"
+            "sample (PubMed); light band: 95% range. Citations: NIH iCite.")
     if wide:
-        foot = foot.replace("\n", " ")
-    fig.text(M, 0.06 if wide else 0.075, foot, fontsize=12 if wide else 10, color=MUTED, va="baseline", linespacing=1.35)
+        foot = foot.replace("random\nsample", "random sample")
+    fig.text(M, 0.075 if not wide else 0.06, foot, fontsize=12 if wide else 10, color=MUTED, va="baseline", linespacing=1.35)
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide" if wide else "", name))
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    for what in ("trials", "papers", "citations"):
-        for number in (False, True):
-            for d, _ in DIS:
-                e, v, b, t = series(what, d, number)
-                print(what, "number" if number else "share", d, [f"{x * 100:.0f}%" if not number else f"{x:.1f}" for x in v])
-            for wide in (False, True):
-                chart(what, number, f"lines_{what}{'_n' if number else ''}.png", "v1", wide)
+    for lab, what, _ in LINES:
+        e, v, b, t = series(what, "ME/CFS", False)
+        print(lab, [f"{x * 100:.0f}%" for x in v])
+    for wide in (False, True):
+        chart("lines_mecfs.png", "v2", wide)

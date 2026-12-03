@@ -272,13 +272,13 @@ chart has no band; small periods (13 ME/CFS trials in 1995–2004) are still fra
 
 Two charts (redesigned 2026-12-03 at the user's request; the earlier stacked panels and study-type charts are gone).
 
-- Chart A (`plot_lines.py`): the psychosomatic/rehab share as one line per disease, ME/CFS (peach) and long COVID
-  (violet) on the same axes, with the latest value at the right end and, for ME/CFS, the first and highest value.
-  Switches: trials (default), papers or citations; share or number per year. The papers views show the 95% range as
-  a light band (keyword census, so only the non-keyword part is uncertain). Trials are every registered trial, so
-  no band. Citations have no band either (a few papers dominate; see below).
+- Chart A (`plot_lines.py`): ME/CFS only, the psychosomatic/rehab share of registered trials (blue), papers
+  (peach) and citations (violet) as three lines on the same axes, with each latest value at the right end
+  (user's request, 2026-12-03: one disease and shares only; long COVID and numbers per year are in chart B). The
+  papers line has a light band for its 95% range (keyword census, so only the non-keyword part is uncertain).
+  Trials are every registered trial, so no band. Citations have no band either (a few papers dominate; see below).
 - Chart B (`plot_stack.py`): all three frames stacked, one disease at a time, in the same style, with each frame's
-  name and latest value at the right end. Switches: ME/CFS or long COVID; papers or trials; number per year
+  name and latest value at the right end, on at most two lines. Switches: ME/CFS or long COVID; papers or trials; number per year
   (default, the volume view) or share.
 
 "Number per year" for papers is the census share times the real number of PubMed papers in that period
