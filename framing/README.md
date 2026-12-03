@@ -144,12 +144,12 @@ labelling by the "Activity as treatment" rule: any exercise or activity treatmen
   Haiku's 76 psychosomatic, Opus kept 59 (8 neutral, 5 mixed, 3 unclear, 1 biomedical). Of Haiku's 22 mixed,
   Opus kept 14 (5 biomedical, 3 psychosomatic).
 - Final labels (`study_type`, `frame`) are Opus's where Opus labelled the paper (298 papers), Haiku's otherwise.
-  `merge_labels.py` merges them and prints the checks; `plot_frames.py` draws the charts and prints the shares.
+  `merge_labels.py` merges them and prints the checks; `plot_frames.py` prints the shares; `plot_lines.py` and `plot_stack.py` draw the charts.
 - Registered trials: Haiku labelled the frame of all 772 trials from title, summary, interventions, arms and
   outcomes. Opus labelled 4 random batches (200 trials) blind: 94% agreement, kappa 0.89. Opus also relabelled
   the 58 other trials Haiku called psychosomatic or mixed: of 48 psychosomatic it kept 28 (18 neutral, 1 mixed,
   1 unclear), so Haiku over-calls psychosomatic for trials, unlike for papers. Final labels are Opus's where it
-  labelled the trial (258 trials). `merge_trial_labels.py` merges them; `plot_trials.py` draws the chart (trials only, by start year: ME/CFS in 5-year bins with 1995–2004 merged, long COVID by year with 2020 joined to 2021).
+  labelled the trial (258 trials). `merge_trial_labels.py` merges them; the charts group trials by start year ( ME/CFS in 5-year bins with 1995–2004 merged, long COVID by year with 2020 joined to 2021).
 - Design of treatment papers: Haiku labelled all 133; Opus labelled one random batch (50) blind: 92%, kappa 0.89.
 - Left out: NCT07320833 and NCT07713147, which matched the long COVID search only because "PASC" is also the
   name of a nerve block and a surgical checklist. The site's trials chart still counts them (2 of 591).
@@ -158,8 +158,8 @@ labelling by the "Activity as treatment" rule: any exercise or activity treatmen
 
 All results use the "activity as treatment" rule (any paper or trial whose treatment is physical activity or
 exercise counts as `psychosomatic`, shown in red on the charts as "Psychosomatic/rehab") and show `neutral` and
-`unclear` as one category, "neutral or unclear". Each chart names its categories to the right of the last column
-instead of a legend.
+`unclear` (and on the charts `mixed`) as one category, "neutral, mixed or unclear". The charts name their lines and
+categories at the right end instead of a legend.
 Haiku decided the activity rule for 193 candidate papers and 252 candidate trials picked by keyword (all
 others count as "no"); Opus checked one random batch of each blind: 93% agreement on papers (kappa 0.86), 95%
 on trials (kappa 0.89). It moved 50 papers and 133 trial rows to `psychosomatic` (`override` column).
@@ -270,11 +270,44 @@ chart has no band; small periods (13 ME/CFS trials in 1995–2004) are still fra
 
 ### Charts
 
-Stacked area charts with smooth steps, time on the x axis, one panel per disease (`plot_frames.py`,
-`plot_trials.py`). Switches: frame or study type, papers or citations, and share or number per year. "Number per
-year" is the share from the sample times the real number of PubMed papers in that period (`stratum_papers`, from the
-same title search), divided by its years, so it is an estimate; for citations it is the citations of the sampled papers scaled the same way. Long COVID's 2020 papers
-(56) and trials (16) are drawn with 2021, and 2026 is the year so far.
+Two charts (redesigned 2026-12-03 at the user's request; the earlier stacked panels and study-type charts are gone).
+
+- Chart A (`plot_lines.py`): the psychosomatic/rehab share as one line per disease, ME/CFS (peach) and long COVID
+  (violet) on the same axes, with the latest value at the right end and, for ME/CFS, the first and highest value.
+  Switches: trials (default), papers or citations; share or number per year. The papers views show the 95% range as
+  a light band (keyword census, so only the non-keyword part is uncertain). Trials are every registered trial, so
+  no band. Citations have no band either (a few papers dominate; see below).
+- Chart B (`plot_stack.py`): all three frames stacked, one disease at a time, in the same style, with each frame's
+  name and latest value at the right end. Switches: ME/CFS or long COVID; papers or trials; number per year
+  (default, the volume view) or share.
+
+"Number per year" for papers is the census share times the real number of PubMed papers in that period
+(`stratum_papers`, from the same title search), divided by its years, so it is an estimate; for citations it is
+the citation-weighted share times all the period's citations (NIH iCite). Long COVID's 2020 papers (56) and trials
+(16) are drawn with 2021, and 2026 is the year so far. `plot_frames.py` holds the shared style and prints the
+random-sample tables below.
+
+### Study type (random sample, not charted)
+
+% of 100 random papers per period (`study_type` in `frames_2026-11-29.csv`; qualitative counted as other):
+
+| Period | Epidemiological | Biological | Treatment | Clinical | Psychological | Review, opinion | Other |
+|---|---|---|---|---|---|---|---|
+| ME/CFS 1986–1990 | 1 | 21 | 6 | 9 | 1 | 60 | 2 |
+| ME/CFS 1991–1995 | 6 | 27 | 4 | 10 | 5 | 45 | 3 |
+| ME/CFS 1996–2000 | 10 | 31 | 6 | 10 | 4 | 36 | 3 |
+| ME/CFS 2001–2005 | 6 | 32 | 12 | 9 | 7 | 32 | 2 |
+| ME/CFS 2006–2010 | 4 | 27 | 16 | 14 | 2 | 32 | 5 |
+| ME/CFS 2011–2015 | 4 | 23 | 15 | 15 | 5 | 34 | 4 |
+| ME/CFS 2016–2020 | 7 | 31 | 14 | 8 | 4 | 31 | 5 |
+| ME/CFS 2021–2025 | 12 | 24 | 15 | 10 | 0 | 31 | 8 |
+| Long COVID 2020–2021 | 17 | 7 | 3 | 10 | 0 | 55 | 8 |
+| Long COVID 2022 | 16 | 16 | 9 | 9 | 0 | 46 | 4 |
+| Long COVID 2023 | 20 | 19 | 7 | 5 | 0 | 44 | 5 |
+| Long COVID 2024 | 26 | 20 | 11 | 10 | 1 | 29 | 3 |
+| Long COVID 2025 | 27 | 25 | 15 | 2 | 0 | 26 | 5 |
+
+With 100 papers per period, a share of 10% has a 95% range of about 6–17%.
 
 ### Weighted by citations
 

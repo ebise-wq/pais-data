@@ -1,0 +1,121 @@
+"""Chart B: all three frames as stacked areas, one disease at a time, in the style of chart A (plot_lines.py).
+
+Run after census.py and merge_trial_labels.py, from the repo root: python3 -I framing/plot_stack.py
+Views (switches on the page): ME/CFS or long COVID; papers or trials; number per year or share. Writes
+framing/stack_<disease>_<what>[_share].png (disease = mecfs, longcovid; what = papers, trials), each with a solid
+copy and a landscape copy. Papers come from the keyword census (census_estimates_<date>.csv), trials are every
+registered trial (trials_frames_<date>.csv). Neutral, mixed and unclear are drawn as one layer (MAPS).
+"""
+import collections, csv, glob, os, sys
+import numpy as np
+import matplotlib.pyplot as plt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+from plot_frames import FRAMES, MAPS, INK, MUTED, M, WRAP, save, smooth_steps, period_edges, STRATA
+from plot_lines import spread, nice_ticks, TRIAL_BINS, trials
+from chart_credit import add_credit
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+est = list(csv.DictReader(open(sorted(glob.glob(os.path.join(HERE, "census_estimates_*.csv")))[-1])))
+SLUG = {"ME/CFS": "mecfs", "Long COVID": "longcovid"}
+ALPHA = {"psychosomatic": 0.62, "neutral": 0.3, "biomedical": 0.5}
+
+
+def values(disease, what, number):
+    """edges and, per period, one value per frame (share, or papers/trials per year)."""
+    edges, vals = [], []
+    if what == "trials":
+        for y0, y1 in TRIAL_BINS[disease]:
+            rows = [r for r in trials if r["disease"] == disease and y0 <= int(r["start_year"]) <= y1]
+            c = collections.Counter(MAPS["frame"].get(r["frame"], r["frame"]) for r in rows)
+            x0 = 2021 if (disease, y0) == ("Long COVID", 2020) else y0
+            edges.append((x0, y1 + 1))
+            div = (y1 + 1 - x0) if number else max(len(rows), 1)
+            vals.append([c[k] / div for k, _, _ in FRAMES])
+        return edges, vals
+    edges = period_edges(disease)
+    for s, (x0, x1) in zip([s for s in STRATA if s[0] == disease], edges):
+        rs = [e for e in est if e["disease"] == disease and e["stratum"] == s[1]]
+        sh = collections.Counter()
+        for e in rs:
+            sh[MAPS["frame"].get(e["frame"], e["frame"])] += float(e["share"])
+        scale = float(rs[0]["papers"]) / (x1 - x0) if number else 1
+        vals.append([sh[k] * scale for k, _, _ in FRAMES])
+    return edges, vals
+
+
+def chart(disease, what, number, name, version, wide=False):
+    e, v = values(disease, what, number)
+    fig = plt.figure(figsize=(14, 7.6) if wide else (5.2, 6.6))
+    fs = 15 if wide else 12.5
+    fig.text(M, 0.93 if wide else 0.955, f"{disease} {what} by frame", fontsize=26 if wide else 19, fontweight="bold",
+             va="baseline")
+    sub = (f"{what.capitalize()} per year" + (" (estimated)" if what == "papers" else "")) if number else "Share, by period"
+    fig.text(M, 0.885 if wide else 0.918, sub, fontsize=15 if wide else 12, color=MUTED, va="baseline")
+    tot = [sum(x) for x in v]
+    if number:
+        ticks = nice_ticks(max(tot) * 1.05)
+        top = max(ticks[-1], max(tot) * 1.04)
+    else:
+        ticks, top = [0, 0.25, 0.5, 0.75, 1.0], 1.0
+    W = fig.get_figwidth() * 72
+    ylab = (4 if not number else len(f"{max(ticks):,.0f}") + 0.5) * (fs - 1.5) * 0.6 + 8
+    lab_w = 150 if wide else 104                       # room for the names at the right, in points
+    ax = fig.add_axes([M + ylab / W, 0.2 if not wide else 0.17, 1 - 2 * M - ylab / W - lab_w / W - (0.12 if wide else 0),
+                       0.66 if not wide else 0.64])
+    xmin, xmax = e[0][0], e[-1][1]
+    ax.set_xlim(xmin, xmax); ax.set_ylim(0, top)
+    for t in ticks:
+        ax.axhline(t, color="#ffffff1f", lw=1, zorder=0)
+        ax.annotate(f"{t * 100:.0f}%" if not number else f"{t:,.0f}", (M, t), xycoords=("figure fraction", "data"),
+                    fontsize=fs - 1.5, color=MUTED, va="center", annotation_clip=False)
+    pos = ax.get_position(); unit = top / (pos.height * fig.get_figheight() * 72)
+    x = np.linspace(xmin, xmax, 900)
+    tr = 0.6 if e[0][1] - e[0][0] >= 5 else 0.25
+    base = np.zeros_like(x); ends = []
+    for j, (k, lab, col) in enumerate(FRAMES):
+        y = base + smooth_steps(x, e, [r[j] for r in v], tr)
+        ax.fill_between(x, base, y, color=col, alpha=ALPHA[k], lw=0, zorder=1 + j)
+        ax.plot(x, y, color=col, lw=2.6, solid_capstyle="butt", zorder=5)
+        last = v[-1][j]
+        b0 = sum(v[-1][:j])
+        val = f"{last * 100:.0f}%" if not number else f"{last:,.0f}" + (" a year" if wide else "")
+        ends.append((b0 + last / 2, WRAP.get(lab, lab) if not wide else lab, val, col))
+        base = y
+    hs = [(n.count("\n") + 2) * (fs - 1) * 1.18 * unit for _, n, _, _ in ends]
+    ys = spread([y for y, _, _, _ in ends], hs, 0, top, 5 * unit)
+    dx = (xmax - xmin) / (pos.width * W)
+    for (yv, nm, val, col), y in zip(ends, ys):
+        ax.text(xmax + 9 * dx, y, f"{nm}\n{val}", color=col, fontsize=fs - 1, fontweight="semibold", va="center",
+                ha="left", linespacing=1.12, zorder=6)
+    span = xmax - xmin
+    step = 10 if span > 25 else 5 if span > 9 else 1
+    for xt in range(int(np.ceil(xmin / step) * step), int(xmax) + 1, step):
+        if xt == xmax and step == 1:
+            continue
+        ax.text(xt + (0.5 if step == 1 else 0), -6 * unit, str(xt), ha="center", va="top", fontsize=fs - 1, color=INK)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_xticks([]); ax.set_yticks([]); ax.set_facecolor("none")
+    if what == "trials":
+        foot = "All registered trials (ClinicalTrials.gov, ISRCTN).\n" + (
+            "2020 shown in 2021; 2026 so far." if disease == "Long COVID" else "2025–2026 so far.")
+    else:
+        foot = "All keyword papers counted, the rest estimated\nfrom a random sample (PubMed)." + (
+            " 2020 shown in 2021." if disease == "Long COVID" else "")
+    if wide:
+        foot = foot.replace("\n", " ")
+    fig.text(M, 0.06 if wide else 0.075, foot, fontsize=12 if wide else 10, color=MUTED, va="baseline", linespacing=1.35)
+    add_credit(fig, version)
+    save(fig, os.path.join(HERE, "wide" if wide else "", name))
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    for d in ("ME/CFS", "Long COVID"):
+        for what in ("papers", "trials"):
+            for number in (True, False):
+                e, v = values(d, what, number)
+                print(d, what, "number" if number else "share", e[-1], [f"{x:.2f}" for x in v[-1]])
+                for wide in (False, True):
+                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v1", wide)

@@ -192,27 +192,31 @@ Counting every paper with psychosomatic or rehab keywords and estimating the res
 
 Page: https://data.howtosolveadisease.org/framing.html
 
-<a href="framing/frames.png"><img src="framing/frames.png" width="260" alt="Frame of ME/CFS and long COVID papers over time"></a> <a href="framing/trials.png"><img src="framing/trials.png" width="260" alt="Frame of registered trials over time"></a>
+<a href="framing/lines_trials.png"><img src="framing/lines_trials.png" width="260" alt="Psychosomatic/rehab research over time"></a> <a href="framing/stack_mecfs_papers.png"><img src="framing/stack_mecfs_papers.png" width="260" alt="All research by frame, one disease at a time"></a>
 
-Frame of ME/CFS and long COVID papers over time, frame, papers, number per year: [`framing/frames_n.png`](framing/frames_n.png)
+Psychosomatic/rehab research over time, trials, number per year: [`framing/lines_trials_n.png`](framing/lines_trials_n.png)
 
-Frame of ME/CFS and long COVID papers over time, frame, citations, share: [`framing/frames_cited.png`](framing/frames_cited.png)
+Psychosomatic/rehab research over time, papers, share: [`framing/lines_papers.png`](framing/lines_papers.png)
 
-Frame of ME/CFS and long COVID papers over time, frame, citations, number per year: [`framing/frames_cited_n.png`](framing/frames_cited_n.png)
+Psychosomatic/rehab research over time, papers, number per year: [`framing/lines_papers_n.png`](framing/lines_papers_n.png)
 
-Frame of ME/CFS and long COVID papers over time, study type, papers, share: [`framing/study_types.png`](framing/study_types.png)
+Psychosomatic/rehab research over time, citations, share: [`framing/lines_citations.png`](framing/lines_citations.png)
 
-Frame of ME/CFS and long COVID papers over time, study type, papers, number per year: [`framing/study_types_n.png`](framing/study_types_n.png)
+Psychosomatic/rehab research over time, citations, number per year: [`framing/lines_citations_n.png`](framing/lines_citations_n.png)
 
-Frame of ME/CFS and long COVID papers over time, study type, citations, share: [`framing/study_types_cited.png`](framing/study_types_cited.png)
+All research by frame, one disease at a time, me/cfs, papers, share: [`framing/stack_mecfs_papers_share.png`](framing/stack_mecfs_papers_share.png)
 
-Frame of ME/CFS and long COVID papers over time, study type, citations, number per year: [`framing/study_types_cited_n.png`](framing/study_types_cited_n.png)
+All research by frame, one disease at a time, me/cfs, trials, number per year: [`framing/stack_mecfs_trials.png`](framing/stack_mecfs_trials.png)
 
-Frame of registered trials over time, randomised only, share: [`framing/trials_rct.png`](framing/trials_rct.png)
+All research by frame, one disease at a time, me/cfs, trials, share: [`framing/stack_mecfs_trials_share.png`](framing/stack_mecfs_trials_share.png)
 
-Frame of registered trials over time, all trials, number per year: [`framing/trials_n.png`](framing/trials_n.png)
+All research by frame, one disease at a time, long covid, papers, number per year: [`framing/stack_longcovid_papers.png`](framing/stack_longcovid_papers.png)
 
-Frame of registered trials over time, randomised only, number per year: [`framing/trials_rct_n.png`](framing/trials_rct_n.png)
+All research by frame, one disease at a time, long covid, papers, share: [`framing/stack_longcovid_papers_share.png`](framing/stack_longcovid_papers_share.png)
+
+All research by frame, one disease at a time, long covid, trials, number per year: [`framing/stack_longcovid_trials.png`](framing/stack_longcovid_trials.png)
+
+All research by frame, one disease at a time, long covid, trials, share: [`framing/stack_longcovid_trials_share.png`](framing/stack_longcovid_trials_share.png)
 
 | File | What it is | Rows |
 |---|---|---|
