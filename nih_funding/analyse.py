@@ -185,9 +185,9 @@ def analyse(R, view, rng):
     """As expanded/shortfalls.py, without counting noise (funding is not a count). Per row and trend: shortfall and
     90% range in r[view + "_" + ref]; r[view + "_rank"] against the default trend (common worldwide; all comparators for
     the low-income diseases): comparators and All ME/CFS among those, the other rows among the comparators + itself."""
-    ok = np.array([r[view][0] > 0 for r in R])
+    ok = np.array([r[view][0] > 0 and r["funding"] > 0 for r in R])   # no funding (Horizon Europe): no shortfall
     kind = np.array([r["kind"] for r in R])
-    d = np.array([max(r[view][0], 1e-9) for r in R]); f = np.array([r["funding"] for r in R])
+    d = np.array([max(r[view][0], 1e-9) for r in R]); f = np.array([max(r["funding"], 1e-9) for r in R])
     sig = np.array([math.log(r[view][2] / r[view][1]) / (2 * r[view][3]) if r[view][1] > 0 else 0 for r in R])
     x, y = np.log10(d), np.log10(f)
     xs = np.log10(d[None, :] * np.exp(rng.normal(0, 1, (DRAWS, len(R))) * sig[None, :]))
