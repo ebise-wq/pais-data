@@ -1,0 +1,99 @@
+"""Horizon Europe funding vs global disease burden: sum the EU contribution of the projects labelled with each disease
+(pipeline.py), fit the same trends as the NIH chart and place ME/CFS and long COVID.
+
+Run from the repo root: python3 -I horizon_europe/analyse.py   (after pipeline.py merge), then python3 -I tools/build_catalog.py
+Inputs: horizon_europe/labels_<pull date>.csv; burden as in the 120-disease chart (expanded/burden_interactive_2021-2025.json:
+GBD 2023 global DALYs, and the ME/CFS model for ME/CFS and long COVID).
+Output: horizon_europe/funding_vs_burden_he.csv, one row per disease or group, read by
+nih_funding/funding_burden_interactive.html (the funder picker).
+
+Method (see README):
+- Funding: the EU contribution (ecMaxContribution) of every signed project, summed over the projects whose main target
+  is the disease. A project with several diseases counts in full for each (as NIH's RCDC does); the split column
+  divides it equally instead.
+- ME/CFS and long COVID: the four groups of the 120-disease chart. Classic ME/CFS and all ME/CFS both use the projects
+  labelled ME/CFS; long COVID + classic ME/CFS uses every project labelled with either, each counted once.
+- Trends, shortfalls, 90% ranges: nih_funding/analyse.py (the same code), with global burden only. Diseases with no
+  project have no shortfall and are left out of the trends (a log scale has no zero); they rank below every disease
+  with funding.
+"""
+import collections, csv, glob, importlib.util, json, os
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+spec = importlib.util.spec_from_file_location("nih", os.path.join(ROOT, "nih_funding", "analyse.py"))
+nih = importlib.util.module_from_spec(spec); spec.loader.exec_module(nih)
+LABELS = sorted(glob.glob(os.path.join(HERE, "labels_20??-??-??.csv")))[-1]
+OUT = os.path.join(HERE, "funding_vs_burden_he.csv")
+SEED = 1401327035   # from a random number generator
+GROUPS = {   # label in the 120-disease chart: (project labels it covers, kind as in the NIH chart)
+    "Non-COVID (classic) ME/CFS": (["ME/CFS"], "m"),
+    "All ME/CFS (classic + post-COVID)": (["ME/CFS"], "m"),
+    "Long COVID, incl. post-COVID ME": (["Long COVID"], "l"),
+    "Long COVID + non-COVID ME/CFS": (["Long COVID", "ME/CFS"], "l"),
+}
+
+
+def rows():
+    P = [r for r in csv.DictReader(open(LABELS)) if r["labels"]]
+    for p in P:
+        p["L"] = p["labels"].split("; "); p["eur"] = float(p["eu_contribution_eur"])
+    bvr = json.load(open(nih.BVR))["rows"]
+    out = []
+    for b in bvr:
+        cover, kind = GROUPS.get(b["label"], ([b["label"]], "g" if b["gh"] else "c"))
+        ps = [p for p in P if set(p["L"]) & set(cover)]
+        model = b["label"] in GROUPS
+        top = sorted(ps, key=lambda p: -p["eur"])
+        out.append({"label": b["label"], "short": b["short"], "kind": kind,
+                    "cat": b["cat"], "funding": sum(p["eur"] for p in ps) / 1e6,
+                    "split": sum(p["eur"] / len(p["L"]) for p in ps) / 1e6,
+                    "projects": len(ps), "hard": sum(1 for p in ps if p["hard"]),
+                    "largest": "; ".join(f"{p['acronym']} (€{p['eur'] / 1e6:.1f}M)" for p in top[:3]),
+                    "global": (b["d"], b["lo"], b["hi"], 1.6449 if model else 1.96)})
+    return out
+
+
+def write(R):
+    g = lambda v: "" if v is None else float(f"{v:.4g}")
+    cols = ["disease", "short", "kind", "group", "eu_funding_meur", "eu_funding_split_meur", "projects", "hard_projects",
+            "global_dalys", "global_dalys_lo", "global_dalys_hi", "global_rank"]
+    for ref in nih.REFS:
+        cols += [f"global_shortfall_{ref}", f"global_p5_{ref}", f"global_p95_{ref}"]
+    cols += ["largest_projects"]
+    with open(OUT, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(cols)
+        for r in sorted(R, key=lambda r: -(r["global_common"] or (float("inf"),))[0]):
+            row = [r["label"], r["short"], r["kind"], r["cat"], g(r["funding"]), g(r["split"]), r["projects"], r["hard"],
+                   g(r["global"][0]), g(r["global"][1]), g(r["global"][2]), "" if r["global_rank"] is None else r["global_rank"]]
+            for ref in nih.REFS:
+                row += [g(x) for x in (r[f"global_{ref}"] or (None, None, None))]
+            w.writerow(row + [r["largest"]])
+
+
+if __name__ == "__main__":
+    R = rows()
+    fits = nih.analyse(R, "global", np.random.default_rng(SEED))
+    # no project: below every disease with funding (rank 1 = furthest below); ties share the rank after the funded ones
+    zero = [r for r in R if r["kind"] in "cg" and r["funding"] == 0]
+    for r in R:
+        if r["global_rank"] is not None:
+            r["global_rank"] += len(zero)
+    for r in zero:
+        r["global_rank"] = 1
+    print(f"labels: {os.path.relpath(LABELS, ROOT)}; {sum(r['projects'] for r in R if r['kind'] in 'cg')} disease labels")
+    for k, v in fits.items():
+        print(f"  trend {k} ({v['n']}): log10(EUR M) = {v['a']:.3f} + {v['b']:.3f} x log10(DALYs); R2 = {v['r2']:.3f}")
+    print("  no project:", [r["label"] for r in zero])
+    for r in R:
+        if r["kind"] in "ml":
+            c, al = r["global_common"], r["global_all"]
+            print(f"  {r['short']}: EUR {r['funding']:.1f}M ({r['projects']} projects; split {r['split']:.1f}M), "
+                  f"{r['global'][0]:.3g} DALYs; vs common {c[0]:.2f}x ({c[1]:.1f}-{c[2]:.1f}); vs all {al[0]:.2f}x; "
+                  f"rank {r['global_rank']}")
+    cs = sorted([r for r in R if r["kind"] == "c" and r["global_common"]], key=lambda r: -r["global_common"][0])
+    print("  below:", [(r["label"], round(r["global_common"][0], 1)) for r in cs[:8]])
+    print("  above:", [(r["label"], round(r["global_common"][0], 2)) for r in cs[-6:]])
+    write(R)

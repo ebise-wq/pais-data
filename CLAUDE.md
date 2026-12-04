@@ -203,6 +203,14 @@
   and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
   5; README explains). After a new RCDC pull (`fetch.py`) re-run `analyse.py` and rebuild.
 
+- Horizon Europe (v73, `horizon_europe/`, subsection `horizon-europe` of `nih-funding`): the funding chart has a funder
+  dropdown (NIH / Horizon Europe; `FUNDERS` in the fragment, data map {"nih", "he"}); Horizon Europe has global burden
+  only, so the burden switch hides. Every CORDIS project was labelled by Haiku agents with the 120 diseases + ME/CFS +
+  long COVID, following `labelling_rule.md` (fixed before the run); `pipeline.py` makes the chunks (pre-filter for the
+  projects not read in full), checks and merges them into `labels_<date>.csv`; `analyse.py` reuses the trend code of
+  `nih_funding/analyse.py`. Diseases with no project sit in a "0" lane (log view) and share one row in the list.
+  More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
+
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms

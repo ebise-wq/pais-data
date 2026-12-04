@@ -278,10 +278,10 @@
     },
     {
       "id": "nih-funding",
-      "title": "NIH funding vs disease burden, FY2025",
+      "title": "Funding vs disease burden, NIH and Horizon Europe",
       "folder": "nih_funding/",
       "readme": "nih_funding/README.md",
-      "finding": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend.",
+      "finding": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden, all 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6); long COVID gets €64.9M, above the trend. Pick the funder in the chart.",
       "charts": [],
       "data": [
         {
@@ -297,10 +297,35 @@
       ],
       "interactive": {
         "html": "nih_funding/funding_burden_interactive.html",
-        "data": "nih_funding/funding_vs_burden_fy2025.csv",
+        "data": {
+          "nih": "nih_funding/funding_vs_burden_fy2025.csv",
+          "he": "horizon_europe/funding_vs_burden_he.csv"
+        },
         "charts": 1,
         "more": "Shortfall list, data table and caveats"
-      }
+      },
+      "subsections": [
+        {
+          "id": "horizon-europe",
+          "title": "Horizon Europe, 2021–2026",
+          "folder": "horizon_europe/",
+          "readme": "horizon_europe/README.md",
+          "finding": "Every Horizon Europe project (24,419, signed July 2021 to October 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,091 projects (€4.8 billion of €65.5 billion) target at least one of the 120 diseases, ME/CFS or long COVID. ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. 14 of the 120 diseases have no project. Shown with the funder picker in the chart above.",
+          "charts": [],
+          "data": [
+            {
+              "file": "horizon_europe/funding_vs_burden_he.csv",
+              "about": "One row per disease or group: EU funding (in full and split between a project's diseases), number of projects and of unclear ones, global DALYs with range, rank, shortfall with 90% range against each trend, and the three largest projects.",
+              "script": "horizon_europe/analyse.py"
+            },
+            {
+              "file": "horizon_europe/labels_2026-12-03.csv",
+              "about": "Every project with a disease label or marked unclear (2,505 of 24,419): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease.",
+              "script": "horizon_europe/pipeline.py"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "burden-13",
