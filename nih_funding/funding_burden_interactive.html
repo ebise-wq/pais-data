@@ -74,7 +74,7 @@
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v7">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v8">
       <h3 id="nfb-t-sc">NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -84,7 +84,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v7">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v8">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
     <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -110,11 +110,12 @@
       <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden or budget stretch the axes; the 4× and 8× buttons zoom in on the bottom left.</li>
     </ul>
     <ul class="nfb-notes" data-f="he" hidden>
-      <li>How to read a shortfall: across diseases, Horizon Europe funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS and long COVID are not part of the trend.</li>
+      <li>How to read a shortfall: across diseases, Horizon Europe funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS is not part of the trend.</li>
       <li>Funding is the EU contribution to each Horizon Europe project signed from July 2021 to October 2026 (CORDIS open data, 5 November 2026). It covers the whole life of a project, usually several years, so these are not yearly amounts. Projects that ended early count with their signed amount. Horizon Europe runs until 2027.</li>
       <li>Which projects count: an AI model (Claude Haiku) read the title, keywords and summary of every project and gave it a disease only when that disease is a main target, following a rule written before the results were known. In a test of 108 projects it agreed 95–97% of the time with a slower reading by a larger model (Claude Opus). 2,091 of the 24,419 projects target one or more of these diseases. 835 projects were marked as unclear; they count as labelled. About 9,900 projects with no sign of health research (no medical field tag, not from a health call, no medical word) were not read; among the projects that were read, this check would have missed 1 in 578 with a disease.</li>
       <li>A project that targets several diseases counts in full for each, as NIH counts its grants. The data file also has a column that splits such projects equally.</li>
-      <li>ME/CFS: 4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Long COVID: 13 projects (€64.9M). Classic ME/CFS and all ME/CFS both use the ME/CFS projects; long COVID + classic ME/CFS counts each of its 15 projects once.</li>
+      <li>ME/CFS: 4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Classic ME/CFS and all ME/CFS both use the ME/CFS projects.</li>
+      <li>Long COVID is not shown for Horizon Europe. Most EU long COVID money is in COVID-19 projects (variants, cohorts, severe disease) that have long COVID as one aim among several. This chart counts a project in full for each disease it targets, which gives long COVID €64.9M from 13 projects. Giving such projects only a share of their money, one per listed aim, gives €32.6M from 11 Horizon Europe projects; that is the figure we prefer, and the one used in the funding-over-time charts. Giving one disease its own rule would make it incomparable with the others, so it is left out here.</li>
       <li>Diseases: all 120 of the papers and trials charts, because each project was read. 14 have no project at all (the “0” row at the bottom of the log chart; one row in the list). A log scale has no zero, so they are not part of the trend; they rank below every disease with funding.</li>
       <li>Disease burden is counted in DALYs (disability-adjusted life years) worldwide, from GBD 2023 (with its 95% interval). GBD has no figure for ME/CFS or long COVID, so theirs comes from the ME/CFS burden model on this site (CCC criteria, 2026, with its 90% range). Horizon Europe pays for research meant to help patients everywhere, and some of it is mainly for other regions; the GBD data used here has no EU total.</li>
       <li>Which trend: by default every disease is compared with the trend of the common worldwide diseases that have funding. You can pick the trend of all the diseases in the legend instead.</li>
@@ -122,7 +123,7 @@
     </ul>
   </details>
   <!-- more:end -->
-  <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v7</span></div>
+  <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v8</span></div>
 </div>
 <script>
 (function(){
@@ -200,7 +201,8 @@ const STATE={hi:'highlighted',bl:'same colour as common worldwide',off:'hidden'}
 function syncLegends(){ROOT.querySelectorAll('.nfb-legend button[data-k]').forEach(b=>{const k=b.dataset.k,off=HIDE.has(k),bl=BLEND.has(k);
   b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));
   const i=b.querySelector('i');if(i){i.style.background=bl?C.blue:CATS.find(c=>c[0]===k)[1];i.classList.toggle('bl',bl);}
-  if(k==='m'||k==='l')b.title=STATE[off?'off':bl?'bl':'hi']+' (tap to change)';});}
+  if(k==='m'||k==='l')b.title=STATE[off?'off':bl?'bl':'hi']+' (tap to change)';
+  if(k==='l')b.hidden=!R.some(r=>r.kind==='l');});}  // Horizon Europe has no long COVID rows
 function syncScale(){ROOT.querySelectorAll('.nfb-seg button[data-s]').forEach(b=>{const on=b.dataset.s===SCALE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.nfb-zoom').forEach(z=>z.hidden=SCALE!=='lin');
   ROOT.querySelectorAll('.nfb-seg button[data-z]').forEach(b=>{const on=+b.dataset.z===ZOOM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -245,7 +247,7 @@ function setFunder(f){FUND=f;R=RS[f];ME=R.find(r=>r.short==='All ME/CFS');
     const ps=c.querySelector('.pfoot-src');if(ps)ps.textContent='Data: '+FN().foot+(c.dataset.dlVer?' · '+c.dataset.dlVer:'');});
   const src=$('nfb-src');if(src)src.textContent='Data: '+FN().file;
   ROOT.querySelectorAll('.nfb-notes[data-f]').forEach(u=>u.hidden=u.dataset.f!==f);
-  rkTitles();syncScale();}
+  rkTitles();syncScale();syncLegends();}
 ROOT.querySelectorAll('.nfb-pk').forEach(pk=>{
   const pick=pk.querySelector('.nfb-sel'),pop=pk.querySelector('.nfb-pop');
   pop.innerHTML=Object.entries(FUNDERS).map(([f,o])=>`<button type="button" role="option" data-f="${f}" aria-selected="${f===FUND}">${esc(o.full)}<small>${esc(o.when)}</small></button>`).join('');

@@ -13,6 +13,9 @@ Method (see README):
   divides it equally instead.
 - ME/CFS and long COVID: the four groups of the 120-disease chart. Classic ME/CFS and all ME/CFS both use the projects
   labelled ME/CFS; long COVID + classic ME/CFS uses every project labelled with either, each counted once.
+  The two long COVID groups are computed and printed but not written to the CSV (user's request, 2026-12-04): most
+  of the long COVID money is in COVID-19 projects with long COVID as one aim, which this rule counts in full, while
+  funding_over_time/ counts them with a share. One rule can't fit both, so long COVID is left off this chart.
 - Trends, shortfalls, 90% ranges: nih_funding/analyse.py (the same code), with global burden only. Diseases with no
   project have no shortfall and are left out of the trends (a log scale has no zero); they rank below every disease
   with funding.
@@ -66,6 +69,8 @@ def write(R):
         w = csv.writer(fh)
         w.writerow(cols)
         for r in sorted(R, key=lambda r: -(r["global_common"] or (float("inf"),))[0]):
+            if r["kind"] == "l":   # long COVID: left off the chart (see the docstring)
+                continue
             row = [r["label"], r["short"], r["kind"], r["cat"], g(r["funding"]), g(r["split"]), r["projects"], r["hard"],
                    g(r["global"][0]), g(r["global"][1]), g(r["global"][2]), "" if r["global_rank"] is None else r["global_rank"]]
             for ref in nih.REFS:
