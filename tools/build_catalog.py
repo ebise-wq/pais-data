@@ -122,6 +122,22 @@ def toggles(c):
     return [{"file": f, "label": lab} for _, f, lab in views_of(c)[1:]]
 
 
+def png_size(f):
+    """(width, height) of a PNG in the repo, from its header; None if it can't be read. Written into the
+    <img> tags so the page keeps room for each chart before it loads (otherwise jumps to a section land short)."""
+    try:
+        with open(os.path.join(ROOT, f), "rb") as fh:
+            head = fh.read(24)
+        return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+    except OSError:
+        return None
+
+
+def dims(f):
+    wh = png_size(f)
+    return f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+
+
 def wide_of(f):
     """A chart's landscape copy for desktop topic pages: <folder>/wide/<name>."""
     return os.path.join(os.path.dirname(f), "wide", os.path.basename(f))
@@ -305,7 +321,7 @@ def chart_card(c, bare=False):
     return f"""
       <figure class="chart"{views}{wide_attrs}>{toggle}{sticky_strip(c)}
         <button class="chart-img" type="button" data-full="{e(IMG_BASE + f)}"{solid_attr} data-title="{e(c['title'])}" aria-label="Open {e(c['title'])} full size">
-          {f'<picture><source media="{WIDE_MQ}" srcset="{e(IMG_BASE + wide_of(f))}">' if wide else ""}<img src="{e(IMG_BASE + f)}" alt="{e(c['title'])}" loading="lazy" decoding="async">{"</picture>" if wide else ""}
+          {f'<picture><source media="{WIDE_MQ}" srcset="{e(IMG_BASE + wide_of(f))}"{dims(wide_of(f))}>' if wide else ""}<img src="{e(IMG_BASE + f)}"{dims(f)} alt="{e(c['title'])}" loading="lazy" decoding="async">{"</picture>" if wide else ""}
         </button>{"" if bare else f"""
         <figcaption>
           <h3>{e(c['title'])}</h3>
@@ -658,12 +674,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
 .overview .dl { display: none; }
-.dl { position: relative; display: flex; justify-content: flex-end; margin: 0.5rem 0 0; }
-.dl-btn { font: 500 0.88rem var(--f-body); color: var(--ocean); background: none; border: 1px solid var(--line);
-  border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; }
-.dl-btn::before { content: "↓ "; }
-.dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
-.dl-menu { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
+.dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
+/* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
+.dl:has(+ .stk.stuck) { z-index: 3; }
+.dl-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ocean); background: none;
+  border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.dl-btn:hover, .dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
+.dl .dl-btn svg { display: block; width: 18px !important; height: 18px !important; margin: 0 !important; }
+.dl-btn.busy { animation: dl-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes dl-pulse { to { opacity: 0.35; } }
+.dl-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
   background: #10302a; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
 .dl-menu[hidden] { display: none; }
 .dl-cover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 30, 24, 0.92);
@@ -804,6 +824,12 @@ a.fname:hover { color: var(--sunset); }
 .chart[data-views] { background: var(--surface); }
 .switches { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 1rem 0; align-items: center; }
 .switches .toggle { margin: 0; }
+@media (max-width: 560px) {  /* compact switches on phones, so short ones share a row (v72, user's request) */
+  .switches { gap: 0.4rem; margin-top: 0.6rem; }
+  .switches .toggle { padding: 2px; }
+  .switches .toggle button { font-size: 0.86rem; padding: 0.28rem 0.68rem; }
+  .switches .pill { font-size: 0.86rem; padding: 0.3rem 0.7rem; }
+}
 .pill { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.92rem var(--f-body); color: var(--muted);
   background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; }
 .pill i { width: 0.7rem; height: 0.7rem; border-radius: 2px; border: 1.5px solid var(--sunset); }
@@ -825,13 +851,20 @@ footer .licence { flex-basis: 100%; max-width: 44rem; line-height: 1.55; scroll-
 footer .licence p + p { margin-top: 0.6rem; }
 footer .licence b { color: var(--ink); font-weight: 600; }
 /* credit row under every interactive chart, as in the downloads */
-.credit-row { margin-top: 0.7rem; padding-top: 0.65rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 1rem; font: 500 0.95rem/1.45 var(--f-body); color: var(--muted); }
-.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; }
+.credit-row { margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font: 500 0.8rem/1.4 var(--f-body); color: var(--muted); }
+.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
 .credit-row b { font-weight: 600; color: var(--ink); }
 .credit-row i { font-style: normal; }
 .credit-row .pub { color: var(--ocean); }
-.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; }
+.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.94em; }
+/* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
+.pfoot { margin-top: 0.6rem; container-type: inline-size; }
+.pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot .credit-row { margin-top: 0.3rem; }
+/* narrow panels (phones): slightly smaller text, so the credit stays on one line */
+@container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
+@container (max-width: 312px) { .pfoot-src { font-size: 0.72rem; } .pfoot .credit-row { font-size: 0.72rem; } }
 .credit-row .lic:hover { color: var(--ink); }
 
 dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
@@ -891,6 +924,32 @@ document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(funct
   function setOpen(o) { drop.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
   btn.addEventListener("click", function () { setOpen(drop.hidden); });
   drop.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+  // Jump to a section and keep it under the bar while charts and images above it load and change height
+  // (they used to push it down, so the jump landed short). Stops as soon as the reader scrolls.
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var done = false, ro = null;
+    function align() {
+      if (done) return;
+      var off = (bar.classList.contains("toc-static") ? 0 : bar.getBoundingClientRect().height) + 12;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "auto" });
+    }
+    function stop() { done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); }
+    align();
+    if (window.ResizeObserver) { ro = new ResizeObserver(align); ro.observe(document.body); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    [200, 600, 1200].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(stop, 2500);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  drop.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    var h = a && a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
+  });
+  if (location.hash.length > 1) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
   document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
   var secs = [].slice.call(document.querySelectorAll("main.overview > section"));
@@ -935,6 +994,19 @@ window.dlFonts = function () {
 };
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
+// credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
+// download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
+(function () {
+  document.querySelectorAll("[data-dl], [data-foot]").forEach(function (root) {
+    if (root.querySelector(".credit-row")) return;
+    var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
+    f.className = "pfoot";
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.textContent = "Data: " + src + (d.dlVer ? " · " + d.dlVer : ""); f.appendChild(s); }
+    f.insertAdjacentHTML("beforeend", __CREDIT_JS__);
+    root.appendChild(f);
+  });
+})();
 (function () {
   var roots = document.querySelectorAll("[data-dl]");
   if (!roots.length) return;
@@ -958,7 +1030,7 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.credit-row" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
@@ -1031,10 +1103,14 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
   }
   roots.forEach(function (root) {
     var box = document.createElement("div"); box.className = "dl";
-    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true">Download</button>' +
+    // a small icon floated at the right of the panel's title (or its first row), so it takes no line of its own
+    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
       '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-fmt="square">Square image</button>' +
       '<button type="button" role="menuitem" data-fmt="screen">As on screen</button></div>';
-    root.appendChild(box);
+    var head = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); }) || root.firstElementChild;
+    root.insertBefore(box, head);
     var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
     function open(o) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
     btn.addEventListener("click", function (ev) { ev.stopPropagation(); open(menu.hidden); });
@@ -1042,8 +1118,8 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     menu.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
         open(false); var fmt = b.dataset.fmt, c = root.dataset.dlCustom;
-        btn.disabled = true; btn.textContent = "Preparing…";
-        var done = function () { btn.disabled = false; btn.textContent = "Download"; };
+        btn.disabled = true; btn.classList.add("busy");
+        var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
         Promise.resolve(c && window.DL_CUSTOM && window.DL_CUSTOM[c] ? window.DL_CUSTOM[c](fmt) : generic(root, fmt))
           .then(done, function (e) { done(); alert("Sorry, the image could not be made in this browser."); console.error(e); });
       });
@@ -1107,7 +1183,7 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
   });
   dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
 })();
-</script>"""
+</script>""".replace("__CREDIT_JS__", json.dumps(CREDIT_HTML))
 
 # Brand: the Substack's name, with "Data & Graphs" under it. The question mark takes the accent colour.
 # Title "Data & Graphs", very large; under it the Substack's name, whose question mark takes the accent colour.

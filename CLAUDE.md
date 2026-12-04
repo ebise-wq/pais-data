@@ -36,6 +36,8 @@
   labels, and a switch with one label is an on/off pill) and `"views"`, a map from the chosen option of each
   switch ("1,0") to its PNG; the default (all zeros) is `"file"`. The trials chart uses this: drug trials /
   all trial types, and a "Commercial sponsor" pill.
+  On phones (≤560px) the switches are compact (smaller text and padding, v72, user's request) so two short ones
+  share a row; the framing stacked chart's three switches take two rows at 390px.
 - `"solid": true` on a chart means each of its PNGs has a copy on the page's green glow at `<folder>/solid/<name>`
   (charts on the page are transparent). The page links it as "Solid background" under the chart and in the
   full-size view. Chart scripts write both with a `save(fig, path)` helper.
@@ -80,7 +82,7 @@
   the square version.
   Solid copies and downloads both paint the same glow as the page (light from the top left; `glow()` in
   the chart scripts, `paintBg()` in the fragment).
-- Downloads (v29): every interactive chart has one "Download" button (topic pages only) that opens a menu:
+- Downloads (v29): every interactive chart has one download button (topic pages only) that opens a menu:
   "Square image" (first; 1600 × 1600) or "As on screen". Mark the element to capture with `data-dl="<file
   stem>"`, plus optional `data-dl-skip` (selectors left out, e.g. controls), `data-dl-title` /
   `data-dl-title-from` / `data-dl-sub-from` (a header drawn above), `data-dl-source` and `data-dl-ver` (footer
@@ -96,6 +98,9 @@
   their own height add `window.dlExtra(el)` to it (the 131-disease chart and the funding scatter), so they
   fill the square instead of leaving bands above and below. Text in downloads is a bit larger than on the page
   (titles about 1.65rem; `.dl-capturing` rules in the page CSS; larger canvas header and footer).
+  The button is a small icon (v67, user's request, so it takes no line of its own): floated at the right of the
+  panel's heading (its first H2-H4 child, else its first child), z-index above the heading, but under it while a
+  sticky title is pinned (`.dl:has(+ .stk.stuck)`); the menu opens downwards.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
   download (`window.dlFonts()` inlines the page's Google Fonts, latin subset). The card's side padding is
@@ -194,7 +199,7 @@
   and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
   5; README explains). After a new RCDC pull (`fetch.py`) re-run `analyse.py` and rebuild.
 
-- Horizon Europe (v66, `horizon_europe/`, subsection `horizon-europe` of `nih-funding`): the funding chart has a funder
+- Horizon Europe (v73, `horizon_europe/`, subsection `horizon-europe` of `nih-funding`): the funding chart has a funder
   dropdown (NIH / Horizon Europe; `FUNDERS` in the fragment, data map {"nih", "he"}); Horizon Europe has global burden
   only, so the burden switch hides. Every CORDIS project was labelled by Haiku agents with the 120 diseases + ME/CFS +
   long COVID, following `labelling_rule.md` (fixed before the run); `pipeline.py` makes the chunks (pre-filter for the
@@ -210,9 +215,17 @@
   (bold, ink) · "How To Solve A Disease?" (mint) · "CC BY 4.0" (muted).
   - Chart PNGs: call `add_credit(fig, version)` from `tools/chart_credit.py` last, before `save()`. It ends
     the lowest text line (the source) with " · <version>" and draws the rule and credit under it.
-  - Interactive fragments: write `__CREDIT__` after their footer; the build puts in the credit row (`.credit-row`;
-    on the page "CC BY 4.0" sits at the right end with no dot and links to `#licence`). Downloads leave the
-    row out (`.credit-row` is in the skip list) and draw their own footer, which ends in "· CC BY 4.0".
+  - Panel footers (v66, user's request, so a screenshot of one panel carries the credit): the page script adds a
+    footer to every `[data-dl]` element and every `[data-foot]` element (panels without a download, e.g. the
+    comparator-set table, the global model's country table, the overview's two model cards): a small line
+    "Data: <source> · <version>" (from `data-dl-source`, or the shorter `data-foot-source` when the download's source
+    is too long for a phone, and `data-dl-ver`), then the credit row (`.pfoot`). Kept to two lines, about 45px, on
+    phones from 375px wide: keep `data-foot-source` short (one line at ~330px, 0.78rem Inter), and the credit
+    shrinks a little in narrow panels (container queries on `.pfoot`). Panels no longer write their own source line
+    or `__CREDIT__`. Downloads leave the footer out (`.pfoot` and `.credit-row` are in the skip list; the custom
+    scatter exporters draw from data) and draw their own footer, which ends in "· CC BY 4.0".
+  - `__CREDIT__` (the credit row alone; on the page "CC BY 4.0" sits at the right end with no dot and links to
+    `#licence`) is now only at the end of the global ME/CFS model fragment, under its method sections.
 - Old charts (`"old": true`) and the hidden 13-disease charts were not redrawn with the credit.
 
 ## Conventions
@@ -231,3 +244,15 @@
   `analysis/burden_vs_research.py`, `analysis/long_covid_trials.py`, `analysis/shortfall_ccc.py`) still
   use the old navy colours; that's fine while their charts stay old or hidden.
 - Each folder has a README with method, choices, results and caveats. Update it with the outputs.
+- Readable on phones (user's mother): the framing charts draw their phone copy at 5.2 in wide, so a point is about a
+  screen pixel (labels 12.5 pt, titles 19 pt), and name categories to the right of the last column instead of a legend, breaking lines only between words
+  (the red category is "Psychosomatic/rehab"; v65).
+  Chart <img> tags carry width and height (from the PNG header), and the contents menu holds the chosen section in
+  place for a moment while content above it loads (v64).
+- Framing section (`framing/`, v71, user's choice of 2026-12-03): chart A (`plot_lines.py`, `lines_mecfs.png`) is
+  ME/CFS only, the psychosomatic/rehab share of trials, papers and citations as three lines, no switches; chart B
+  (`plot_stack.py`) stacks the three frames for one disease, with switches disease / papers or trials / number per
+  year (default) or share, and labels of at most two lines at the right end (value after the name), allowed to reach below the zero line so a
+  thin bottom layer's label stays level with it (v72). Papers come from
+  the keyword census (`census.py`); study types are in the README only. Neutral, mixed and unclear are one layer on
+  the charts but separate in the data.

@@ -74,7 +74,7 @@
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v6">
       <h3 id="nfb-t-sc">NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -123,7 +123,6 @@
   </details>
   <!-- more:end -->
   <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v6</span></div>
-  __CREDIT__
 </div>
 <script>
 (function(){
@@ -134,13 +133,13 @@ const FUNDERS={
     fund:'NIH funding, FY2025',sub:v=>`NIH funding in FY2025. ${v==='us'?'US':'Global'} disease burden in DALYs (healthy years lost).`,
     note:v=>`NIH funding in FY2025 vs ${v==='us'?'US':'global'} disease burden (DALYs, GBD 2023)`,
     lx:{us:[5e2,3e7],global:[1e5,5e8]},ly:[1,1e4],zy:[4200,1050,525],stem:'nih-funding',
-    src:'NIH RCDC, GBD 2023, ME/CFS burden model',file:'nih_funding/funding_vs_burden_fy2025.csv',rcHead:'NIH category (RCDC)',
+    src:'NIH RCDC, GBD 2023, ME/CFS burden model',foot:'NIH RCDC, GBD 2023, ME/CFS burden model',file:'nih_funding/funding_vs_burden_fy2025.csv',rcHead:'NIH category (RCDC)',
     rc:r=>r.rcdc_categories},
   he:{name:'Horizon Europe',full:'Horizon Europe (EU)',when:'2021–2026',col:'eu_funding_meur',cur:'€',views:['global'],
     fund:'EU funding, projects signed 2021–2026',sub:()=>'EU funding for projects signed 2021–2026. Global disease burden in DALYs (healthy years lost).',
     note:()=>'EU contribution to Horizon Europe projects signed 2021–2026 vs global disease burden (DALYs, GBD 2023)',
     lx:{global:[1e4,5e8]},ly:[0.1,1e3],zy:[320,80,40],stem:'horizon-europe-funding',
-    src:'CORDIS (Horizon Europe), GBD 2023, ME/CFS burden model',file:'horizon_europe/funding_vs_burden_he.csv',rcHead:'Projects (largest)',
+    src:'CORDIS (Horizon Europe), GBD 2023, ME/CFS burden model',foot:'CORDIS, GBD 2023, ME/CFS burden model',file:'horizon_europe/funding_vs_burden_he.csv',rcHead:'Projects (largest)',
     rc:r=>r.projects?`${r.projects} project${r.projects>1?'s':''}${r.hard_projects?` (${r.hard_projects} flagged hard)`:''}: ${r.largest_projects}`:'none'}};
 let FUND='nih';
 const FN=()=>FUNDERS[FUND];
@@ -241,7 +240,9 @@ function setFunder(f){FUND=f;R=RS[f];ME=R.find(r=>r.short==='All ME/CFS');
   ROOT.querySelectorAll('.nfb-pop button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===f)));
   const t=$('nfb-t-sc');if(t)t.textContent=FN().name+' funding vs disease burden';
   const sc=$('nfb-c-sc');if(sc)sc.dataset.dl=FN().stem+'-vs-burden';
-  if(rkCard)rkCard.dataset.dlSource=FN().src;
+  // panel footers (added by the page): source line follows the funder
+  [sc,rkCard].forEach(c=>{if(!c)return;c.dataset.dlSource=FN().src;c.dataset.footSource=FN().foot;
+    const ps=c.querySelector('.pfoot-src');if(ps)ps.textContent='Data: '+FN().foot+(c.dataset.dlVer?' · '+c.dataset.dlVer:'');});
   const src=$('nfb-src');if(src)src.textContent='Data: '+FN().file;
   ROOT.querySelectorAll('.nfb-notes[data-f]').forEach(u=>u.hidden=u.dataset.f!==f);
   rkTitles();syncScale();}

@@ -17,7 +17,7 @@ harm the disease does, in the US or worldwide? And where do ME/CFS and long COVI
   the default trend, and shortfall (trend ÷ actual; above 1 = below the trend) with its 90% range against each trend
   (`_common`, `_all`, `_own` = the low-income diseases alone; blank where the burden is 0); then the RCDC categories,
   GBD causes.
-- `funding_burden_interactive.html`: the chart on the page (since v66 with a funder dropdown: NIH or Horizon Europe,
+- `funding_burden_interactive.html`: the chart on the page (since v73 with a funder dropdown: NIH or Horizon Europe,
   whose data comes from `../horizon_europe/`), built from the papers and trials chart
   (`../expanded/burden_interactive.html`) with the same trend lines and 90% bands, log/linear switch with zoom,
   legend groups, trend picker, shortfall list, data table and downloads, plus a US / global burden switch.

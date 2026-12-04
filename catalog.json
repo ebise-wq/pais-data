@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 66,
+  "page_version": 73,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -462,6 +462,76 @@
         },
         "charts": 1
       }
+    },
+    {
+      "id": "framing",
+      "title": "Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026",
+      "folder": "framing/",
+      "readme": "framing/README.md",
+      "finding": "Counting every paper with psychosomatic or rehab keywords and estimating the rest from a random sample, 12% of ME/CFS papers and 6% of long COVID papers are psychosomatic/rehab: a psychosomatic frame, or exercise, activity or rehabilitation as the treatment. The ME/CFS share rose from 4% in 1986–1990 to 18% in 2011–2015 and fell to 10% in 2021–2025; long COVID stays at 3–8% per year. About half of both literatures is biomedical. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/rehab before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all rehabilitation and exercise trials.",
+      "charts": [
+        {
+          "file": "framing/lines_mecfs.png",
+          "title": "Psychosomatic/rehab share of ME/CFS research",
+          "caption": "Share of registered trials, papers and citations that is psychosomatic/rehab, by period. Light band on papers: 95% range.",
+          "script": "framing/plot_lines.py",
+          "solid": true,
+          "wide": true
+        },
+        {
+          "file": "framing/stack_mecfs_papers.png",
+          "title": "All research by frame, one disease at a time",
+          "caption": "Psychosomatic/rehab, neutral (incl. mixed and unclear) or biomedical: papers (estimated) or registered trials per year, or the share.",
+          "script": "framing/plot_stack.py",
+          "solid": true,
+          "wide": true,
+          "switches": [
+            [
+              "ME/CFS",
+              "Long COVID"
+            ],
+            [
+              "Papers",
+              "Trials"
+            ],
+            [
+              "Number per year",
+              "Share"
+            ]
+          ],
+          "views": {
+            "0,0,1": "framing/stack_mecfs_papers_share.png",
+            "0,1,0": "framing/stack_mecfs_trials.png",
+            "0,1,1": "framing/stack_mecfs_trials_share.png",
+            "1,0,0": "framing/stack_longcovid_papers.png",
+            "1,0,1": "framing/stack_longcovid_papers_share.png",
+            "1,1,0": "framing/stack_longcovid_trials.png",
+            "1,1,1": "framing/stack_longcovid_trials_share.png"
+          }
+        }
+      ],
+      "data": [
+        {
+          "file": "framing/frames_2026-11-29.csv",
+          "about": "One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check).",
+          "script": "framing/merge_labels.py"
+        },
+        {
+          "file": "framing/trials_frames_2026-11-29.csv",
+          "about": "One row per registered ME/CFS or long COVID trial per disease (796 rows): registry (ClinicalTrials.gov or ISRCTN), start year, design from the registry (randomised or not, arms, masking, phase), frame, a hand `override` where set, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`.",
+          "script": "framing/merge_trial_labels.py"
+        },
+        {
+          "file": "framing/census_frames_2026-12-02.csv",
+          "about": "Every paper matching the psychosomatic or rehab keywords (3,146 rows, one per paper per disease): PMID, disease, period, title, frame (activity rule applied), activity_treatment, where the label came from (random sample, Haiku or Opus) and Haiku's reason.",
+          "script": "framing/census.py"
+        },
+        {
+          "file": "framing/census_estimates_2026-12-02.csv",
+          "about": "Per period and frame: papers, keyword papers, the estimated share with its 95% range, total citations and citation-weighted share. The frame charts are drawn from this table.",
+          "script": "framing/census.py"
+        }
+      ]
     },
     {
       "id": "sources",

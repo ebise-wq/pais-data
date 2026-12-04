@@ -37,11 +37,9 @@
 .mcc-hatch { background: repeating-linear-gradient(135deg, var(--faint) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--faint); }
 .mcc button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
 .mcc-hint { font-size: 0.85rem; color: var(--faint); margin: 0.5rem 0 0; }
-.mcc-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem;
-  flex-wrap: wrap; margin-top: 0.8rem; }
 </style>
 <div class="mcc" id="mcc">
-  <div class="mcc-card" data-dl="mecfs-papers-by-country" data-dl-skip=".mcc-bar,.mcc-hint,.mcc-foot,.mcc-tip" data-dl-source="PubMed, OpenAlex; TCM and rodent studies left out" data-dl-ver="v3">
+  <div class="mcc-card" data-dl="mecfs-papers-by-country" data-dl-skip=".mcc-bar,.mcc-hint,.mcc-tip" data-dl-source="PubMed, OpenAlex; TCM and rodent studies left out" data-dl-ver="v3" data-foot-source="PubMed, OpenAlex">
     <div class="mcc-bar">
       <div class="mcc-seg" role="group" aria-label="Measure" data-k="share">
         <button type="button" data-v="0" aria-pressed="true">Papers</button><button type="button" data-v="1" aria-pressed="false">Share</button>
@@ -52,8 +50,6 @@
     <div class="mcc-plot" id="mcc-plot"></div>
     <div class="mcc-leg" id="mcc-leg"></div>
     <!-- page-only:start --><p class="mcc-hint">Tap a country to move it to the bottom of the stack.</p><!-- page-only:end -->
-    <div class="mcc-foot"><span>PubMed (title search, by year added) · countries from PubMed and OpenAlex affiliations · TCM and rat/mouse studies left out</span><span>v3</span></div>
-    __CREDIT__
   </div>
 </div>
 <script>

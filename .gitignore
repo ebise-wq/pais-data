@@ -3,5 +3,6 @@ __pycache__/
 clinicaltrials/cache_sponsor/
 mecfs_countries/cache/
 burden_countries/cache/
+framing/cache/
 nih_funding/cache/
 horizon_europe/cache/
