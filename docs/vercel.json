@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": { "api/not-there.js": { "maxDuration": 5 } }
+  "functions": { "api/country.js": { "maxDuration": 5 } }
 }
