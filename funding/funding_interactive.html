@@ -39,6 +39,7 @@
 .fnd-lab { width: var(--lab); flex: none; padding-right: 0.6rem; text-align: right; font-size: 0.9rem; color: var(--muted);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fnd-lab.est, .fnd-lab.cn, .fnd-lab.eu { font-style: italic; }
+.fnd-row.pc .fnd-lab, .fnd-row.pc .fnd-v { color: var(--sunset); font-weight: 600; }
 .fnd-track { position: relative; flex: 1; height: 100%; min-width: 0; }
 .fnd-b { position: absolute; left: 0; top: 50%; height: 0.95rem; transform: translateY(-50%); border-radius: 0 4px 4px 0; display: flex; gap: 2px; overflow: hidden; }
 .fnd-b.rep { background: var(--ocean); }
@@ -132,6 +133,8 @@
 <script>
 (function () {
 const RAW = __DATA__;
+// country pages (window.PAGE_COUNTRY = ISO code): that country's bar is highlighted and the bars open on % of GDP
+const PCN = ((RAW.find((r) => r.iso2 === window.PAGE_COUNTRY) || {}).country) || null;
 const root = document.getElementById("fnd");
 if (!root) return;
 const q = (s) => root.querySelector(s);
@@ -143,7 +146,7 @@ const budgetRows = RAW.filter((r) => r.budget_mio_pps != null);
 const outRows = budgetRows.filter((r) => r.med_docs_2024 != null && r.iso2 !== "IE");
 // Two cards, each with its own state. use(k) makes one the current card for the drawing functions.
 const CARDS = {
-  bars: { el: q('[data-card="bars"]'), S: { view: "budget", unit: "abs", split: false, hideUS: false, hideCN: false, out: "docs" } },
+  bars: { el: q('[data-card="bars"]'), S: { view: "budget", unit: window.PAGE_COUNTRY ? "gdp" : "abs", split: false, hideUS: false, hideCN: false, out: "docs" } },
   scat: { el: q('[data-card="scat"]'), S: { view: "scatter", hideUS: false, hideCN: false, out: "docs", log: true } },
 };
 let S, C;
@@ -229,7 +232,7 @@ function bars(items, fmt, axisTitle) {
     }
     const wh = d.lo != null && !(d.k === "cn" && !d.ratio) ? `<span class="fnd-wh" style="left:${pct(d.lo)}%;width:${pct(d.hi - d.lo)}%"></span>` : "";
     const end = pct(Math.max(d.v, d.hi || 0));
-    return `<div class="fnd-row" data-i="${i}"><span class="fnd-lab ${d.k}">${esc(short(d.name))}</span>` +
+    return `<div class="fnd-row${d.name === PCN ? " pc" : ""}" data-i="${i}"><span class="fnd-lab ${d.k}">${esc(short(d.name))}</span>` +
       `<span class="fnd-track">${bar}${wh}<span class="fnd-v ${d.k}" style="left:${end}%">${d.label || fmt(d.v)}</span></span></div>`;
   }).join("");
   const plot = cq(".fnd-plot");

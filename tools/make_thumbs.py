@@ -1,0 +1,102 @@
+"""Small pictures of each page's main chart for the overview's cards: docs/thumbs/<section id>.png (340 x 220 px).
+
+Interactive pages: the largest chart (svg or canvas) inside the page's first downloadable panel ([data-dl]), as the
+browser draws it; catalog "thumb": {"dl": "<data-dl name>"} picks another panel and "whole": true takes the whole
+panel. PNG pages: the first chart, without its title and credit rows. Run after a chart changes, then rebuild:
+
+    python3 -I tools/build_catalog.py && python3 -I tools/make_thumbs.py && python3 -I tools/build_catalog.py
+
+Needs Playwright with Chromium and Pillow. Serves docs/ on a local port while it runs.
+"""
+import functools, http.server, io, json, os, socketserver, subprocess, sys, tempfile, threading
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+CAT = json.load(open("catalog.json"))
+OUT = "docs/thumbs"
+W, H = 340, 220
+BG = (16, 46, 38)
+
+
+def fit(im, bg):
+    """Fit inside W x H, centred, on the given background."""
+    r = min(W / im.width, H / im.height) * 0.94
+    im = im.resize((max(1, round(im.width * r)), max(1, round(im.height * r))), Image.LANCZOS)
+    out = Image.new("RGB", (W, H), bg)
+    out.paste(im, ((W - im.width) // 2, (H - im.height) // 2))
+    return out
+
+
+def from_png(path):
+    im = Image.open(path).convert("RGBA")
+    w, h = im.size
+    im = im.crop((0, int(h * 0.14), w, int(h * 0.82)))   # leave out the drawn title and the credit rows
+    base = Image.new("RGBA", im.size, BG + (255,))
+    base.alpha_composite(im)
+    return fit(base.convert("RGB"), BG)
+
+
+SHOT_JS = r"""
+const { chromium } = require('playwright');
+(async () => {
+  const jobs = JSON.parse(process.argv[2]), port = process.argv[3], out = process.argv[4];
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 420, height: 900 }, deviceScaleFactor: 2 });
+  for (const j of jobs) {
+    await p.goto(`http://127.0.0.1:${port}/${j.id}.html`, { waitUntil: 'networkidle' });
+    await p.waitForTimeout(1200);
+    const el = j.dl ? await p.$(`[data-dl="${j.dl}"]`) : await p.$('[data-dl]');
+    if (!el) { console.log('no panel', j.id); continue; }
+    let t = el;
+    if (!j.whole) {
+      let best = null, area = 0;
+      for (const c of await el.$$('svg, canvas')) { const bb = await c.boundingBox(); if (bb && bb.width * bb.height > area) { area = bb.width * bb.height; best = c; } }
+      if (best) t = best;
+    }
+    await t.scrollIntoViewIfNeeded();
+    await t.screenshot({ path: `${out}/${j.id}.png` });
+  }
+  await b.close();
+})();
+"""
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    jobs = []
+    for s in CAT["sections"]:
+        if s.get("hidden"):
+            continue
+        th = s.get("thumb", {})
+        if th.get("file"):
+            from_png(th["file"]).save(f"{OUT}/{s['id']}.png", optimize=True)
+        elif s.get("interactive"):
+            jobs.append({"id": s["id"], "dl": th.get("dl"), "whole": bool(th.get("whole"))})
+        else:
+            charts = [c for c in s.get("charts", []) if not c.get("old")]
+            if charts:
+                from_png(charts[0]["file"]).save(f"{OUT}/{s['id']}.png", optimize=True)
+    if jobs:
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+        handler = functools.partial(Quiet, directory="docs")
+        with socketserver.TCPServer(("127.0.0.1", 0), handler) as srv:
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            with tempfile.TemporaryDirectory() as tmp:
+                js = os.path.join(tmp, "shot.js")
+                open(js, "w").write(SHOT_JS)
+                subprocess.run(["node", js, json.dumps(jobs), str(srv.server_address[1]), tmp], check=True)
+                for j in jobs:
+                    f = os.path.join(tmp, f"{j['id']}.png")
+                    if os.path.exists(f):
+                        im = Image.open(f).convert("RGB")
+                        fit(im, im.getpixel((im.width - 4, im.height - 4))).save(f"{OUT}/{j['id']}.png", optimize=True)
+            srv.shutdown()
+    print(f"{len(os.listdir(OUT))} pictures in {OUT}/")
+
+
+if __name__ == "__main__":
+    main()

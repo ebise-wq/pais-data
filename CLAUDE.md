@@ -231,6 +231,28 @@
   this rule, €32.6M with a share per listed aim, preferred).
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
+- Topics (v82, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
+  title, lead, sections): How many people have it? / How much research is there? / Where does the money go? / What kind
+  of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
+  topic filter buttons in the mockup were dropped (user's request). A visible section no topic names lands in "More".
+  The contents bar lists topics with their pages. Cards use `docs/thumbs/<id>.png` (340 × 220), made by
+  `python3 -I tools/make_thumbs.py` from the built pages (largest svg/canvas in the first `[data-dl]`; catalog
+  `"thumb": {"dl": ..., "whole": true}` or `{"file": ...}` overrides); re-run it after a chart changes, then rebuild.
+- Country pages (v82): `docs/country-<iso>.html` for the 24 countries with a national model figure (not China, India,
+  Brazil). Numbers come from `country/profiles.py` → `country/country_profiles.csv`, which the build runs every time
+  (it reads the newest model output, papers-by-country, funding and R&D files), so a rebuild updates every page; no
+  number is typed in. Page: flag + name (h1 capitalises "The"), a downloadable panel (`data-dl="mecfs-<iso>"`, two by
+  two in the square image): people with ME/CFS (includes post-COVID ME) and severity, long COVID and limitation (both
+  lists least to most severe, with % and counts), papers shortfall ("than its burden warrants"), money (+ per patient)
+  and R&D % of GDP; then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
+  model, then the topic pages' own panels opened on the country via `window.PAGE_COUNTRY` (120-disease papers scatter,
+  ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL. The user's term is
+  "post-COVID ME". The model is cited as "Rozendal <year>, ME/CFS burden model <version>" (year from the model output's
+  file name, version from the global burden fragment's `data-dl-ver`).
+- Homepage country link: "ME/CFS in <country> →" with the flag, chosen from the browser's time zone, then `api/country.js`
+  (a Vercel function returning `x-vercel-ip-country`; stores nothing); otherwise "ME/CFS in your country" opens the list.
+  Flags are emoji with a Noto Color Emoji subset for Windows (as in the funding chart).
+
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms

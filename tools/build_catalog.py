@@ -29,7 +29,7 @@ Sizes, row counts and "updated" dates are read from the files and from git, so t
 need editing by hand. The script fails if a catalogued file is missing, and lists any chart
 or data file in the repo that is not in catalog.json yet.
 """
-import csv, datetime, glob, html, json, os, re, subprocess, sys
+import csv, datetime, glob, html, json, math, os, re, subprocess, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -217,6 +217,26 @@ n_data = sum(len(d["files"]) for sec in sections for s in units(sec) for d in s.
 last = max(i["updated"] for sec in sections for s in units(sec) for i in s.get("charts", []) + s.get("data", []))
 built = datetime.date.today().isoformat()
 version = CAT["page_version"]
+
+# Topics (v82): the overview groups the sections under four questions. Each topic shows its lead section's charts
+# and a small picture card for each of its other pages. A visible section that no topic names goes into "More".
+SEC = {s["id"]: s for s in sections}
+topics = [dict(t, sections=[i for i in t["sections"] if i in SEC]) for t in CAT.get("topics", [])]
+topics = [t for t in topics if t["sections"]]
+_named = {i for t in topics for i in t["sections"]}
+if any(s["id"] not in _named for s in sections):
+    topics.append({"id": "t-more", "title": "More", "sections": [s["id"] for s in sections if s["id"] not in _named]})
+for t in topics:
+    if t.get("lead") not in t["sections"]:
+        t["lead"] = t["sections"][0]
+
+# Country pages (v82): one row per country from country/profiles.py, re-read on every build so the pages follow
+# the model, papers and funding outputs.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("profiles", os.path.join("country", "profiles.py"))
+profiles = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(profiles)
+COUNTRIES, CMETA = profiles.build(write=True)
 
 
 def nice_date(iso):
@@ -464,14 +484,14 @@ def section_html(s, page=False):
     return "\n".join(parts)
 
 
-def overview_section(s):
+def overview_section(s, tag="h2"):
     """Overview: the title (a link to the topic page) and the charts, nothing else. Findings, captions,
     notes, data files and subsections are on the topic page."""
     href = page_href(s["id"])
     parts = [f"""
   <section id="{e(s['id'])}" class="ov">
     <header class="ov-head">
-      {title_html_of(s['title'], href=href)}
+      {title_html_of(s['title'], tag, href=href)}
       {page_link(s["id"], "Open page →", "open")}
     </header>"""]
     spec = s.get("interactive")
@@ -517,24 +537,30 @@ def short_title(t):
 
 
 def toc_html(current=None):
-    """Contents bar, collapsed by default: one link per section, with the part after the first comma set small.
-    On the overview (current=None) the links jump to the sections and the bar is sticky; on a topic page they
-    open the other topic pages, the bar names the current one and does not stick."""
-    items = []
-    for s in sections:
-        main, _, rest = s["title"].partition(", ")
-        sub = f' <span class="tsub">{e(rest)}</span>' if rest else ""
-        href = f"#{s['id']}" if current is None else page_href(s["id"])
-        ext = ' target="_blank" rel="noopener"' if current is not None and PAGE_BASE else ""
-        here = ' aria-current="true"' if s is current else ""
-        items.append(f'<li><a href="{e(href)}"{ext} data-toc="{e(s["id"])}"{here}>{e(main)}{sub}</a></li>')
-    cur = e(short_title(current["title"])) if current else ""
+    """Contents bar, collapsed by default: the four topics, each with its pages (the part after the first comma
+    set small). On the overview (current=None) the links jump within the page, the bar is sticky and names the
+    topic in view; elsewhere they open the pages, and the bar names the current page (or `current` if a string)."""
+    ext = ' target="_blank" rel="noopener"' if current is not None and PAGE_BASE else ""
+    groups = []
+    for t in topics:
+        th = f"#{t['id']}" if current is None else f"{PAGE_BASE}index.html#{t['id']}"
+        dt = f' data-toc="{e(t["id"])}"' if current is None else ""
+        subs = []
+        for sid in t["sections"]:
+            s = SEC[sid]
+            main, _, rest = s["title"].partition(", ")
+            sub = f' <span class="tsub">{e(rest)}</span>' if rest else ""
+            href = f"#{sid}" if current is None else page_href(sid)
+            here = ' aria-current="true"' if s is current else ""
+            subs.append(f'<li><a href="{e(href)}"{ext}{here}>{e(main)}{sub}</a></li>')
+        groups.append(f'<li class="toc-t"><a href="{e(th)}"{ext}{dt}>{e(t["title"])}</a><ol>{"".join(subs)}</ol></li>')
+    cur = e(current if isinstance(current, str) else short_title(current["title"])) if current else ""
     return f"""<nav class="toc{' toc-static' if current else ''}" id="toc" aria-label="Contents">
   <div class="wrap">
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">{cur}</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list">{"".join(items)}</ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list">{"".join(groups)}</ol></div>
   </div>
 </nav>"""
 
@@ -1269,9 +1295,11 @@ def body():
   <p class="byline">By {e(CAT['author']['name'])} · {" · ".join(link(l["url"], e(l["label"])) for l in CAT['author']['links'])}
     <span class="upd">Last updated {nice_date(built)}</span></p>
 </div>
+{FLAG_FONT}
+{country_cta()}
 {toc_html()}
 <main class="wrap overview">
-{"".join(section_html(s) for s in sections)}
+{topics_html()}
 </main>
 <footer class="wrap">
   {licence_html()}
@@ -1326,6 +1354,382 @@ def document(title, inner, path="", desc=None, ld=None):
 """
 
 
+# ---------- Topics on the overview, picture cards, and the "ME/CFS in <country>" pages (v82) ----------
+def thumb_card(s):
+    """A small picture of a page's main chart (docs/thumbs/<id>.png, made by tools/make_thumbs.py) and its title."""
+    f = f"docs/thumbs/{s['id']}.png"
+    ext = ' target="_blank" rel="noopener"' if PAGE_BASE else ""
+    img = (f'<img src="{e(PAGE_BASE + "thumbs/" + s["id"] + ".png")}" width="340" height="220" alt="" loading="lazy" decoding="async">'
+           if os.path.exists(f) else '<span class="tc-none" aria-hidden="true"></span>')
+    main, _, rest = s["title"].partition(", ")
+    sub = f'<span class="tc-s">{e(rest)}</span>' if rest else ""
+    return f'<a class="tcard" id="{e(s["id"])}" href="{e(page_href(s["id"]))}"{ext}>{img}<span class="tc-t">{e(main)}{sub}</span></a>'
+
+
+def topics_html():
+    out = []
+    for t in topics:
+        rest = [SEC[i] for i in t["sections"] if i != t["lead"]]
+        cards = f'\n    <div class="tcards">{"".join(thumb_card(s) for s in rest)}</div>' if rest else ""
+        out.append(f'\n<section id="{e(t["id"])}" class="tg">\n  <h2 class="tg-h">{e(t["title"])}</h2>'
+                   f'{overview_section(SEC[t["lead"]], "h3")}{cards}\n</section>')
+    return "".join(out)
+
+
+FLAG = lambda iso: "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in iso.upper())
+# Windows has no flag emoji: load a Noto Color Emoji subset holding only these flags (as the funding chart does).
+FLAG_FONT = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap&text='
+             + urllib.parse.quote("".join(FLAG(r["iso2"]) for r in COUNTRIES)) + '">' if COUNTRIES else "")
+
+
+def country_href(r):
+    return f"{PAGE_BASE}country-{r['iso2'].lower()}.html"
+
+
+def country_list_html(current=None):
+    ext = ' target="_blank" rel="noopener"' if PAGE_BASE else ""
+    here = lambda r: ' aria-current="true"' if r is current else ""
+    return '<ul class="cty-list">' + "".join(
+        f'<li><a href="{e(country_href(r))}"{ext}{here(r)}>'
+        f'<span class="flag" aria-hidden="true">{FLAG(r["iso2"])}</span>{e(r["country"])}</a></li>' for r in COUNTRIES) + "</ul>"
+
+
+def country_cta():
+    """Homepage: "ME/CFS in <country> →" for the visitor's country (Vercel's IP country, else the time zone), and the
+    list of all countries. Without either it reads "ME/CFS in your country" and opens the list."""
+    if not COUNTRIES:
+        return ""
+    data = {r["iso2"]: {"n": r["name_in"], "h": country_href(r)} for r in COUNTRIES}
+    pin = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>')
+    return f"""<div class="wrap cty-wrap">
+  <a class="cty" id="cty" href="#cty-list"><span class="flag cty-f">{pin}</span><span class="cty-t">ME/CFS in your country</span><span class="cty-a" aria-hidden="true">→</span></a>
+  <details class="cty-more" id="cty-list"><summary>Other countries ({len(COUNTRIES)})</summary>{country_list_html()}</details>
+</div>
+<script>
+(function () {{
+  var C = {json.dumps(data, ensure_ascii=False)};
+  var a = document.getElementById("cty"), more = document.getElementById("cty-list");
+  var flag = function (c) {{ return String.fromCodePoint.apply(null, c.split("").map(function (ch) {{ return 0x1f1e6 + ch.charCodeAt(0) - 65; }})); }};
+  var set = function (c) {{
+    c = (c || "").toUpperCase();
+    if (!C[c]) return false;
+    a.href = C[c].h; a.dataset.c = c;
+    a.querySelector(".cty-f").textContent = flag(c);
+    a.querySelector(".cty-t").textContent = "ME/CFS in " + C[c].n;
+    return true;
+  }};
+  a.addEventListener("click", function (ev) {{ if (!a.dataset.c) {{ ev.preventDefault(); more.open = true; }} }});
+  // First guess from the time zone (no network), then Vercel's country for this visitor's IP (api/country.js).
+  var TZ = {json.dumps(TZ_COUNTRY)};
+  try {{
+    var z = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    for (var k in TZ) if (new RegExp("^(" + TZ[k] + ")$").test(z)) {{ set(k); break; }}
+  }} catch (e) {{}}
+  if (location.protocol === "https:" && /howtosolveadisease|vercel\\.app/.test(location.hostname))
+    fetch("/api/country", {{ cache: "no-store" }}).then(function (r) {{ return r.ok ? r.json() : null; }})
+      .then(function (j) {{ if (j && j.country) set(j.country); }}).catch(function () {{}});
+}})();
+</script>"""
+
+
+# Time zone -> country, for the first guess on the homepage (regular expressions over IANA names).
+TZ_COUNTRY = {
+    "US": "America/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Menominee|"
+          "Indiana/.*|Kentucky/.*|North_Dakota/.*)|Pacific/Honolulu",
+    "CA": "America/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Glace_Bay|Whitehorse|"
+          "Yellowknife|Iqaluit|Swift_Current|Dawson_Creek|Fort_Nelson|Goose_Bay)",
+    "GB": "Europe/(London|Belfast)", "IE": "Europe/Dublin", "NL": "Europe/Amsterdam", "BE": "Europe/Brussels",
+    "FR": "Europe/Paris", "DE": "Europe/(Berlin|Busingen)", "CH": "Europe/Zurich", "AT": "Europe/Vienna",
+    "IT": "Europe/Rome", "ES": "Europe/Madrid|Atlantic/Canary|Africa/Ceuta", "PT": "Europe/Lisbon|Atlantic/(Azores|Madeira)",
+    "GR": "Europe/Athens", "DK": "Europe/Copenhagen", "NO": "Europe/Oslo", "SE": "Europe/Stockholm",
+    "FI": "Europe/Helsinki", "PL": "Europe/Warsaw", "AU": "Australia/.*", "NZ": "Pacific/(Auckland|Chatham)",
+    "JP": "Asia/Tokyo", "KR": "Asia/Seoul", "IL": "Asia/(Jerusalem|Tel_Aviv)"}
+
+
+def rnd_people(v, ref=None):
+    """People, rounded as the model's precision allows: ten thousands from a million, thousands from 10,000, hundreds below. With ref (the total
+    a row is part of), rounded as the total is, so the rows of one list match."""
+    v = float(v)
+    t = float(ref if ref is not None else v)
+    step = 10000 if t >= 1e6 else 1000 if t >= 10000 else 100
+    return f"{math.floor(v / step + 0.5) * step:,.0f}"   # halves up (round() takes them to even)
+
+
+def pct_txt(v):
+    v = float(v)
+    return f"{v:.2f}%" if v < 1 else f"{v:.1f}%"
+
+
+def times_txt(v):
+    v = float(v)
+    return f"{v:.0f}×" if v >= 10 else f"{v:.1f}×"
+
+
+def money_txt(v, cur):
+    sym = {"EUR": "€", "USD": "$"}.get(cur, cur + " ")
+    v = float(v)
+    return f"{sym}{v:.1f}M" if v < 10 else f"{sym}{v:,.0f}M"
+
+
+def bars_html(rows):
+    """Rows of (label, share in %, people): a bar per row, longest = 100%, getting brighter down the list."""
+    top = max(p for _, p, _ in rows) or 1
+    alphas = [0.25, 0.45, 0.65, 0.85][:len(rows)] if len(rows) == 4 else [0.25, 0.45, 0.75]
+    return '<div class="cp-sev">' + "".join(
+        f'<span>{e(l)}</span><i style="width:{100 * p / top:.0f}%;background:rgba(233,239,233,{a})"></i>'
+        f'<span class="cp-pc">{p:.0f}%</span><span class="cp-n">{n}</span>'
+        for (l, p, n), a in zip(rows, alphas)) + "</div>"
+
+
+MONEY_SOURCE = {"US": "NIH RCDC and RECOVER", "NL": "ZonMw"}
+
+
+def country_panel(r):
+    """The one-glance panel, downloadable (data-dl). Phone: one column; square image: two by two."""
+    me, lc = float(r["me_cases"]), float(r["lc_cases"])
+    sev = [("Mild", r["sev_mild_pct"]), ("Moderate", r["sev_moderate_pct"]), ("Severe", r["sev_severe_pct"]),
+           ("Very severe", r["sev_very_severe_pct"])]
+    lim = [("Not limited", r["lc_not_pct"]), ("Limited a little", r["lc_little_pct"]), ("Limited a lot", r["lc_lot_pct"])]
+    blocks = [f"""<div class="cp-b">
+      <div class="cp-l">People with ME/CFS</div>
+      <div class="cp-big">{rnd_people(me)}</div>
+      <div class="cp-t">{pct_txt(r["me_pct_of_people"])} of people · includes post-COVID ME</div>
+      <div class="cp-r">Range {rnd_people(r["me_lo"])}–{rnd_people(r["me_hi"])}</div>
+      {bars_html([(l, float(p), rnd_people(me * float(p) / 100, me)) for l, p in sev])}
+    </div>""", f"""<div class="cp-b">
+      <div class="cp-l">People with long COVID</div>
+      <div class="cp-big">{rnd_people(lc)}</div>
+      <div class="cp-t">{pct_txt(r["lc_pct_of_people"])} of people · overlaps with post-COVID ME</div>
+      <div class="cp-r">Range {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</div>
+      {bars_html([(l, float(p), rnd_people(lc * float(p) / 100, lc)) for l, p in lim])}
+    </div>"""]
+    src = [f"Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']} (people)"]
+    if r.get("papers_gap") not in (None, ""):
+        glob_note = " (global burden)" if r["papers_burden"] == "global" else ""
+        lc_part = f" · long COVID {times_txt(r['papers_gap_lc'])} fewer" if r.get("papers_gap_lc") not in (None, "") else ""
+        blocks.append(f"""<div class="cp-b">
+      <div class="cp-l">Research papers, 2021–2025</div>
+      <div class="cp-big">{times_txt(r["papers_gap"])} fewer</div>
+      <div class="cp-t">ME/CFS papers than its burden warrants{glob_note}</div>
+      <div class="cp-r">Range {times_txt(r["papers_gap_lo"])[:-1]}–{times_txt(r["papers_gap_hi"])}{lc_part}</div>
+    </div>""")
+        src.append("PubMed (papers)")
+    money = []
+    if r.get("money_mecfs_m") not in (None, ""):
+        cur = r["money_currency"]
+        sym = {"EUR": "€", "USD": "$"}.get(cur, "")
+        lc_m = (f'<div class="cp-r">Long COVID {money_txt(r["money_lc_m"], cur)} ({float(r["money_lc_pct_of_grants"]):.2f}%)</div>'
+                if r.get("money_lc_m") not in (None, "") else "")
+        money.append(f"""<div class="cp-l">Research money, {r["money_year"]}</div>
+      <div class="cp-big">{money_txt(r["money_mecfs_m"], cur)}</div>
+      <div class="cp-t">for ME/CFS: {float(r["money_mecfs_pct_of_grants"]):.2f}% of health research grants, about {sym}{int(float(r["money_mecfs_per_patient"])):,} per patient</div>
+      {lc_m}""")
+        src.append(f"{MONEY_SOURCE.get(r['iso2'], 'national funder')} (money)")
+    if r.get("rnd_pct_gdp") not in (None, ""):
+        if not money:
+            money.append('<div class="cp-l">Research money</div>\n      <div class="cp-t cp-none">No national figure for ME/CFS research yet</div>')
+        money.append(f'<div class="cp-t cp-gdp">All public biomedical R&amp;D: {float(r["rnd_pct_gdp"]):.2f}% of GDP</div>')
+        src.append("Eurostat, national budgets (R&D)")
+    if money:
+        blocks.append('<div class="cp-b">\n      ' + "\n      ".join(money) + "\n    </div>")
+    source = " · ".join(src)
+    short = ", ".join([f"Rozendal {CMETA['model_year']} (model {CMETA['model_version']})"] + [x.rsplit(" (", 1)[0] for x in src[1:]])
+    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v1">
+    <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
+    <div class="cp-grid">
+    {"".join(blocks)}
+    </div>
+  </div>"""
+
+
+def euler_svg(me, post, lc):
+    """Two circles with areas in proportion: ME/CFS (classic + post-COVID ME) and all long COVID; the overlap is
+    post-COVID ME. If post-COVID ME is as large as all long COVID, long COVID is drawn inside ME/CFS."""
+    def overlap(r1, r2, d):
+        if d >= r1 + r2: return 0.0
+        if d <= abs(r1 - r2): return math.pi * min(r1, r2) ** 2
+        a = r1 * r1 * math.acos((d * d + r1 * r1 - r2 * r2) / (2 * d * r1))
+        b = r2 * r2 * math.acos((d * d + r2 * r2 - r1 * r1) / (2 * d * r2))
+        return a + b - 0.5 * math.sqrt((-d + r1 + r2) * (d + r1 - r2) * (d - r1 + r2) * (d + r1 + r2))
+    k = 66 / math.sqrt(max(me, lc) / math.pi)
+    r1, r2 = math.sqrt(me / math.pi) * k, math.sqrt(lc / math.pi) * k
+    target = min(post, lc, me) * k * k
+    lo, hi = abs(r1 - r2), r1 + r2
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if overlap(r1, r2, m) > target: lo = m
+        else: hi = m
+    d = m
+    left = max(r1, r2 - d)                      # the leftmost point of either circle, from the ME/CFS centre
+    width = left + max(d + r2, r1)
+    cx1 = (300 - width) / 2 + left
+    cx2, cy = cx1 + d, 96
+    return f"""<svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+      <circle cx="{cx1:.1f}" cy="{cy}" r="{r1:.1f}" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
+      <circle cx="{cx2:.1f}" cy="{cy}" r="{r2:.1f}" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
+      <text x="{cx1 - r1 * 0.35:.1f}" y="{cy - r1 - 7:.1f}" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
+      <text x="{cx2 + r2 * 0.25:.1f}" y="{cy - r2 - 7:.1f}" text-anchor="middle" fill="#f2b880">Long COVID</text>
+    </svg>"""
+
+
+def country_body(r):
+    iso = r["iso2"]
+    name_h1 = r["name_in"][0].upper() + r["name_in"][1:]
+    me, post, lc = float(r["me_cases"]), float(r["me_post_covid"]), float(r["lc_cases"])
+    parts = [f"""<div class="topic cpage">
+<div class="wrap top top-sm">
+  <div class="top-row"><a class="back" href="index.html">← All topics</a>{blog_a('Blog <span aria-hidden="true">→</span>', "blog-link")}</div>
+  <p class="site">{title_html} {blog_a(sub_html, "kicker-sm")}</p>
+</div>
+{toc_html("ME/CFS in " + r["name_in"])}
+<main class="wrap">
+  <header class="cp-head">
+    <div class="cp-pre"><span>ME/CFS and long COVID in</span>
+      <details class="cp-change"><summary>Change</summary>{country_list_html(r)}</details></div>
+    <h1><span class="flag" aria-hidden="true">{FLAG(iso)}</span>{e(name_h1)}</h1>
+  </header>
+  {country_panel(r)}
+  <section class="cp-sec" data-foot data-foot-source="Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']}">
+    <h2>How the two overlap</h2>
+    {euler_svg(me, post, lc)}
+    <div class="cp-leg">
+      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>{rnd_people(r["me_classic"])}</b>
+      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>{rnd_people(post)}</b>
+      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about {rnd_people(r["lc_without_me"])}</b>
+    </div>
+    <div class="cp-note">
+      <p>No one counts people with ME/CFS in {e(r["name_in"])}. These are estimates from my model, adjusted for the country's ages, COVID waves and vaccination.</p>
+      <p class="cp-cite">Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']} · {page_link("global-burden", "How the model works →")}</p>
+    </div>
+  </section>
+<script>window.PAGE_COUNTRY = {json.dumps(iso)};</script>"""]
+    if r.get("papers_gap") not in (None, "") and "burden-120" in SEC:
+        parts.append(f'  <section class="cp-frag">{CFRAG["burden-120"]}</section>')
+    if "mecfs-countries" in SEC:
+        parts.append(f'  <section class="cp-frag">{CFRAG["mecfs-countries"]}</section>')
+    if r.get("rnd_pct_gdp") not in (None, "") and "funding" in SEC:
+        parts.append(f'  <section class="cp-frag">{CFRAG["funding"]}</section>')
+    amounts = f"funding_over_time/amounts_{iso.lower()}.png"
+    if os.path.exists(amounts) and "funding-time" in SEC:
+        c0 = next(c for c in SEC["funding-time"]["charts"] if c["file"].startswith("funding_over_time/amounts_"))
+        c = dict(c0, file=amounts, toggle=[], title=f"ME/CFS + long COVID funding, {r['country']}")
+        parts.append(f'  <section class="cp-frag cp-png">{chart_card(c, bare=True)}\n  <p class="cp-more">{page_link("funding-time", "Funding over time, US, Netherlands and EU →")}</p></section>')
+    parts.append(f"""  <details class="cp-cav"><summary>Caveats</summary><ul>
+    <li>Patient numbers are estimates from a model, not counts. The ranges show how uncertain they are.</li>
+    <li>The severity split is the same in every country (UK and European patient surveys); long COVID's comes from the UK's ONS survey.</li>
+    <li>Long COVID without ME is the median of all long COVID minus the median of post-COVID ME, so it is rough.</li>
+    <li>Research money counts dedicated programmes only{" (" + MONEY_SOURCE[iso] + ")" if iso in MONEY_SOURCE else ""}, not ME/CFS projects funded through general calls.</li>
+  </ul></details>
+</main>
+<footer class="wrap">
+  {licence_html()}
+  <span>{link(TREE, "Code and data on GitHub")}</span>
+  <span>Blog: {blog_a(e(CAT["subtitle"]))}</span>
+  <span class="ver">v{version} · built {built}</span>
+</footer>
+<dialog class="lb" id="lb" aria-label="Chart full size">
+  <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
+  <img alt="">
+</dialog>
+</div>
+{SCRIPT}""")
+    return FLAG_FONT + "\n" + "\n".join(parts)
+
+
+def country_desc(r):
+    return (f"About {rnd_people(r['me_cases'])} people in {r['name_in']} have ME/CFS ({pct_txt(r['me_pct_of_people'])}) "
+            f"and {rnd_people(r['lc_cases'])} long COVID. Estimates, research papers and research money.")
+
+
+COUNTRY_CSS = """
+/* Topics on the overview (v82): a question as the heading, the lead page's charts, then picture cards. */
+.tg { display: grid; gap: 1.1rem; min-width: 0; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
+.tg-h { font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.tg > section.ov .ov-head { border-top: 0; padding-top: 0; }
+.tg > section.ov .ov-head h3 { font: 600 clamp(1.15rem, 3vw, 1.35rem)/1.25 var(--f-display); margin: 0; }
+.tg > section.ov .ov-head h3 a { color: var(--ink); }
+.tcards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
+.tcard { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0.5rem 0.75rem; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.tcard:hover { background: var(--raise); border-color: rgba(159, 216, 181, 0.4); text-decoration: none; }
+.tcard img, .tc-none { display: block; width: 100%; height: auto; aspect-ratio: 34 / 22; border-radius: 8px; background: #10302a; object-fit: cover; }
+.tc-t { font: 500 0.95rem/1.3 var(--f-body); padding: 0 0.25rem; }
+.tc-s { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+.toc-list .toc-t > a { font-weight: 600; }
+.toc-list .toc-t ol { list-style: none; margin: 0 0 0.3rem; padding: 0 0 0 0.9rem; }
+.toc-list .toc-t ol a { padding: 0.35rem 0; font-size: 0.9rem; border-top: 0 !important; }
+.toc-list .toc-t + .toc-t > a { border-top: 1px solid var(--line); }
+/* Country link on the overview and the country pages */
+.flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
+.cty-wrap { margin-top: 1.3rem; display: grid; gap: 0.4rem; justify-items: start; }
+.cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
+  background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
+.cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
+.cty-f { font-size: 1.7rem; color: var(--ocean); display: grid; place-items: center; min-width: 1.9rem; }
+.cty-t { flex: 1; font: 600 1.2rem/1.2 var(--f-display); }
+.cty-a { color: var(--ocean); font-size: 1.2rem; }
+.cty-more summary, .cp-change summary { cursor: pointer; color: var(--ocean); font-size: 0.92rem; list-style: none; padding: 0.3rem 0.2rem; }
+.cty-more summary::-webkit-details-marker, .cp-change summary::-webkit-details-marker { display: none; }
+.cty-list { list-style: none; margin: 0.4rem 0 0; padding: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.1rem 0.5rem; background: #10302a; border: 1px solid var(--line); border-radius: 12px; max-width: 40rem; }
+.cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
+.cty-list a:hover { background: var(--raise); text-decoration: none; }
+.cty-list a[aria-current="true"] { color: var(--sunset); }
+.cpage main { display: grid; gap: 2rem; }
+.cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
+.cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
+.cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
+.cp-change summary::after { content: " ▾"; color: var(--muted); }
+.cp-change[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.cp-head h1 { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(2.2rem, 9vw, 3.2rem)/1.05 var(--f-display); letter-spacing: -0.01em; }
+.cp-head h1 .flag { font-size: 0.85em; }
+.cp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-h { font: 600 1.2rem/1.25 var(--f-display); margin: 0 0 1rem; }
+.cp-h .cp-dl { display: none; }
+.cp-h small { display: block; font: 400 1rem var(--f-body); color: var(--muted); margin-top: 0.2rem; }
+.dl-capturing .cp-h .cp-on { display: none; }
+.dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
+.cp-grid { display: grid; gap: 1.6rem; }
+.cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.cp-l { font-size: 0.9rem; color: var(--muted); }
+.cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
+.cp-t { font-size: 0.95rem; }
+.cp-r { font-size: 0.86rem; color: var(--muted); }
+.cp-none { color: var(--muted); }
+.cp-gdp { margin-top: 0.35rem; }
+.cp-sev { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 2.4rem 4rem; align-items: center; gap: 0.45rem 0.5rem; margin-top: 0.7rem; font-size: 0.92rem; }
+.cp-sev i { height: 10px; border-radius: 3px; }
+.cp-sev .cp-pc { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cp-sev .cp-n { text-align: right; font-variant-numeric: tabular-nums; }
+/* The square image: two by two, larger type */
+.dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
+.dl-sq .cp-big { font-size: 3rem; }
+.dl-sq .cp-t, .dl-sq .cp-sev { font-size: 1.05rem; }
+.dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
+.dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
+.cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
+.cp-euler { width: 100%; max-width: 30rem; height: auto; justify-self: center; }
+.cp-euler text { font: 600 11px var(--f-body); }
+.cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
+.cp-leg i { width: 12px; height: 12px; border-radius: 3px; }
+.cp-leg b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.cp-note { margin-top: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 0.95rem; }
+.cp-note p { margin: 0; color: #c9d6cf; }
+.cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
+.cp-frag { display: block; min-width: 0; }
+.cpage [data-dl="trials-vs-burden"], .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+.cp-cav summary { cursor: pointer; font-weight: 600; }
+.cp-cav ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: #c9d6cf; display: grid; gap: 0.35rem; }
+"""
+STYLE = STYLE.replace("</style>", COUNTRY_CSS + "</style>", 1)
+
+
 IMG_BASE, PAGE_BASE = RAW, ""
 os.makedirs("docs", exist_ok=True)
 open("docs/index.html", "w").write(document(FULL_TITLE, body(), "", None, SITE_LD))
@@ -1341,13 +1745,22 @@ for s in sections:
             f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">'
             f'<p>Moved to <a href="{target}">{e(s["title"])}</a>.</p>\n')
         pages.add(f"{sub['id']}.html")
+# Country pages: the 120-disease, ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
+# opened on the country through window.PAGE_COUNTRY.
+CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("burden-120", "mecfs-countries", "funding") if sid in SEC}
+for r in COUNTRIES:
+    path = f"country-{r['iso2'].lower()}.html"
+    open(f"docs/{path}", "w").write(document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),
+                                             {"@type": "WebPage", "name": f"ME/CFS in {r['name_in']}", "description": country_desc(r),
+                                              "url": SITE + path, "author": PERSON}))
+    pages.add(path)
 for old in glob.glob("docs/*.html"):  # pages of removed or hidden sections
     if os.path.basename(old) not in pages:
         os.remove(old)
 open("docs/.nojekyll", "w").close()
 # For search engines: the overview and topic pages (not the redirect stubs). robots.txt only counts at the root
 # of a domain, so it starts to matter once the site has its own domain; the sitemap can be sent to Search Console now.
-urls = [SITE] + [SITE + f"{s['id']}.html" for s in sections]
+urls = [SITE] + [SITE + f"{s['id']}.html" for s in sections] + [SITE + f"country-{r['iso2'].lower()}.html" for r in COUNTRIES]
 open("docs/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{e(u)}</loc><lastmod>{built}</lastmod></url>\n" for u in urls) + "</urlset>\n")

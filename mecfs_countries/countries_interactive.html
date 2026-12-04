@@ -83,7 +83,10 @@ D.year.forEach((y, i) => {
 });
 const TOP = Object.keys(recent).sort((a, b) => recent[b] - recent[a] || (last[b] || 0) - (last[a] || 0)).slice(0, 8)
   .sort((a, b) => (last[b] || 0) - (last[a] || 0) || recent[b] - recent[a]);
-const COL = {}; TOP.forEach((c, i) => { COL[c] = PAL[i]; });
+// country pages (window.PAGE_COUNTRY = ISO code): that country is always a band of its own, moved to the bottom
+const PC = window.PAGE_COUNTRY;
+if (PC && recent[PC] && !TOP.includes(PC)) TOP.push(PC);
+const COL = {}; TOP.forEach((c, i) => { COL[c] = PAL[i] || "#cfd8d3"; });
 const swatch = (k) => k === "UNK" ? `<i class="mcc-hatch"></i>` : `<i style="background:${COL[k] || NEUTRAL[k]}"></i>`;
 
 // counts[band][yearIndex], plus the countries inside "Other" per year for the tooltip
@@ -105,7 +108,7 @@ function tally() {
   return { bands, c, oth };
 }
 
-const S = { share: false, focus: null };
+const S = { share: false, focus: PC && TOP.includes(PC) ? PC : null };
 const fmtN = (v) => Number.isInteger(v) ? String(v) : v.toFixed(1);
 
 function legend(bands) {

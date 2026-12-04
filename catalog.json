@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 81,
+  "page_version": 82,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -274,6 +274,9 @@
         "data": "funding/biomedical_rnd_2024.csv",
         "charts": 3,
         "more": "Notes on every budget, caveats and the full data table"
+      },
+      "thumb": {
+        "dl": "funding-output-vs-budget"
       }
     },
     {
@@ -501,6 +504,10 @@
             "h_daly": "criteria/CCC/both/2026/h_daly"
           }
         }
+      },
+      "thumb": {
+        "dl": "global-mecfs-people",
+        "whole": true
       }
     },
     {
@@ -658,6 +665,62 @@
           "burden": "expanded/burden_interactive_2021-2025.json"
         }
       }
+    },
+    {
+      "id": "countries",
+      "hidden": true,
+      "title": "ME/CFS in each country",
+      "readme": "country/README.md",
+      "finding": "Country pages: people with ME/CFS and long COVID, the papers shortfall and research money, per country.",
+      "charts": [],
+      "data": [
+        {
+          "file": "country/country_profiles.csv",
+          "about": "One row per country for the ME/CFS in <country> pages: people with ME/CFS and long COVID, severity, papers shortfall, research money and biomedical R&D budget.",
+          "script": "country/profiles.py"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t-people",
+      "title": "How many people have it?",
+      "lead": "global-burden",
+      "sections": [
+        "global-burden",
+        "pais-burden"
+      ]
+    },
+    {
+      "id": "t-research",
+      "title": "How much research is there?",
+      "lead": "burden-120",
+      "sections": [
+        "burden-120",
+        "sources",
+        "sex",
+        "mecfs-countries"
+      ]
+    },
+    {
+      "id": "t-money",
+      "title": "Where does the money go?",
+      "lead": "funding-time",
+      "sections": [
+        "funding-time",
+        "funding",
+        "nih-funding"
+      ]
+    },
+    {
+      "id": "t-kind",
+      "title": "What kind of research?",
+      "lead": "framing",
+      "sections": [
+        "framing",
+        "trials"
+      ]
     }
   ]
 }

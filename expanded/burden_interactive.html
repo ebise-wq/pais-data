@@ -677,6 +677,8 @@ const drawnW={};
 function redrawAll(){for(const k in drawnW)delete drawnW[k];draw();table();}
 function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'');
   if(w<240||drawnW[id]===k)return;drawnW[id]=k;f();});}
+// country pages (window.PAGE_COUNTRY = ISO code) open with that country picked, as if chosen in the picker
+if(window.PAGE_COUNTRY&&CNAME[window.PAGE_COUNTRY]&&CT.n[window.PAGE_COUNTRY])setCode(window.PAGE_COUNTRY);
 draw();table();
 let to;const later=()=>{clearTimeout(to);to=setTimeout(draw,80);};
 if(window.ResizeObserver){const ro=new ResizeObserver(later);JOBS.forEach(([id])=>ro.observe($(id)));}
