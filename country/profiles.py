@@ -107,6 +107,7 @@ def build(write=True):
         pop = lc["pop"][0]
         tot, A, B = me["tot"]["both"], me["A"], me["B"]["both"]
         lcc = lc["2026"]["cases"]
+        Ad, Bd, Td, Ld = me["A_daly"], me["B_daly"]["both"], me["tot_daly"]["both"], me["lc_daly"]["both"]
         r = {"iso2": iso, "country": name, "name_in": ("the " if iso in THE else "") + name,
              "population_2026": round(pop),
              "me_cases": round(tot[1]), "me_lo": round(tot[0]), "me_hi": round(tot[2]),
@@ -119,6 +120,11 @@ def build(write=True):
                   "lc_without_me": max(0, round(lcc[1] - B[1]))})
         for k, s in zip(LIMITS, lim):
             r[f"lc_{k}_pct"] = round(100 * s, 1)
+        # disease burden (DALYs a year): all long COVID counts post-COVID ME at the ME/CFS weight, as the model does
+        r.update({"me_daly": round(Td[1]), "me_daly_lo": round(Td[0]), "me_daly_hi": round(Td[2]),
+                  "me_classic_daly": round(Ad[1]), "me_post_covid_daly": round(Bd[1]),
+                  "lc_daly": round(Ld[1]), "lc_daly_lo": round(Ld[0]), "lc_daly_hi": round(Ld[2]),
+                  "lc_without_me_daly": max(0, round(Ld[1] - Bd[1]))})
         if iso in gaps:
             view, g, l = gaps[iso]
             r.update({"papers_mecfs_2021_2025": counts.get(iso), "papers_burden": view,

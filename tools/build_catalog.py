@@ -1427,15 +1427,32 @@ def country_cta():
     return true;
   }};
   a.addEventListener("click", function (ev) {{ if (!a.dataset.c) {{ ev.preventDefault(); more.open = true; }} }});
-  // First guess from the time zone (no network), then Vercel's country for this visitor's IP (api/country.js).
-  var TZ = {json.dumps(TZ_COUNTRY)};
+  // Guess, before the IP country arrives: a time zone shared by several of these countries (Amsterdam, Berlin and
+  // Stockholm keep the same clock) says little, and tablets often carry another country's zone. So the guess is the
+  // browser's language region (nl-NL -> NL) when that country's clock matches the device's, else the time zone's
+  // country only when no other listed country keeps the same clock right now; otherwise no guess.
+  var TZ = {json.dumps(TZ_COUNTRY)}, ZONES = {json.dumps(TZ_ZONES)};
   try {{
-    var z = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    for (var k in TZ) if (new RegExp("^(" + TZ[k] + ")$").test(z)) {{ set(k); break; }}
+    var now = new Date(), utc = new Date(now.toLocaleString("en-US", {{ timeZone: "UTC" }}));
+    var off = function (z) {{ return Math.round((new Date(now.toLocaleString("en-US", {{ timeZone: z }})) - utc) / 6e4); }};
+    var mine = -now.getTimezoneOffset();
+    var fits = function (c) {{ return ZONES[c].some(function (z) {{ return off(z) === mine; }}); }};
+    var z = Intl.DateTimeFormat().resolvedOptions().timeZone || "", tzc = null, lc = null;
+    for (var k in TZ) if (new RegExp("^(" + TZ[k] + ")$").test(z)) {{ tzc = k; break; }}
+    (navigator.languages || [navigator.language || ""]).some(function (l) {{
+      var m = /^[a-z]{{2,3}}-([A-Z]{{2}})(?:-|$)/i.exec(l || ""); if (m && C[m[1].toUpperCase()]) {{ lc = m[1].toUpperCase(); return true; }} return false; }});
+    if (lc && (lc === tzc || fits(lc))) set(lc);
+    else if (tzc && Object.keys(ZONES).filter(fits).length === 1) set(tzc);
   }} catch (e) {{}}
+  // The country Vercel reads from the visitor's IP address (docs/api/country.js) decides; it also clears a wrong guess.
+  var reset = function () {{
+    delete a.dataset.c; a.href = "#cty-list";
+    a.querySelector(".cty-f").innerHTML = PIN; a.querySelector(".cty-t").textContent = "ME/CFS in your country";
+  }};
+  var PIN = a.querySelector(".cty-f").innerHTML;
   if (location.protocol === "https:" && /howtosolveadisease|vercel\\.app/.test(location.hostname))
     fetch("/api/country", {{ cache: "no-store" }}).then(function (r) {{ return r.ok ? r.json() : null; }})
-      .then(function (j) {{ if (j && j.country) set(j.country); }}).catch(function () {{}});
+      .then(function (j) {{ if (j && j.country && !set(j.country)) reset(); }}).catch(function () {{}});
 }})();
 </script>"""
 
@@ -1452,6 +1469,18 @@ TZ_COUNTRY = {
     "GR": "Europe/Athens", "DK": "Europe/Copenhagen", "NO": "Europe/Oslo", "SE": "Europe/Stockholm",
     "FI": "Europe/Helsinki", "PL": "Europe/Warsaw", "AU": "Australia/.*", "NZ": "Pacific/(Auckland|Chatham)",
     "JP": "Asia/Tokyo", "KR": "Asia/Seoul", "IL": "Asia/(Jerusalem|Tel_Aviv)"}
+# Each country's zones, to compare its clock with the visitor's
+TZ_ZONES = {"US": ["America/New_York", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles",
+                   "America/Anchorage", "Pacific/Honolulu"],
+            "CA": ["America/St_Johns", "America/Halifax", "America/Toronto", "America/Winnipeg", "America/Regina",
+                   "America/Edmonton", "America/Vancouver"],
+            "AU": ["Australia/Sydney", "Australia/Brisbane", "Australia/Adelaide", "Australia/Darwin", "Australia/Perth"],
+            "ES": ["Europe/Madrid", "Atlantic/Canary"], "PT": ["Europe/Lisbon", "Atlantic/Azores"],
+            "GB": ["Europe/London"], "IE": ["Europe/Dublin"], "NL": ["Europe/Amsterdam"], "BE": ["Europe/Brussels"],
+            "FR": ["Europe/Paris"], "DE": ["Europe/Berlin"], "CH": ["Europe/Zurich"], "AT": ["Europe/Vienna"],
+            "IT": ["Europe/Rome"], "GR": ["Europe/Athens"], "DK": ["Europe/Copenhagen"], "NO": ["Europe/Oslo"],
+            "SE": ["Europe/Stockholm"], "FI": ["Europe/Helsinki"], "PL": ["Europe/Warsaw"], "NZ": ["Pacific/Auckland"],
+            "JP": ["Asia/Tokyo"], "KR": ["Asia/Seoul"], "IL": ["Asia/Jerusalem"]}
 
 
 def rnd_people(v, ref=None):
@@ -1550,7 +1579,7 @@ def country_panel(r):
   </div>"""
 
 
-def euler_svg(me, post, lc):
+def euler_svg(me, post, lc, what="people"):
     """Two circles with areas in proportion: ME/CFS (classic + post-COVID ME) and all long COVID; the overlap is
     post-COVID ME. If post-COVID ME is as large as all long COVID, long COVID is drawn inside ME/CFS."""
     def overlap(r1, r2, d):
@@ -1572,7 +1601,7 @@ def euler_svg(me, post, lc):
     width = left + max(d + r2, r1)
     cx1 = (300 - width) / 2 + left
     cx2, cy = cx1 + d, 96
-    return f"""<svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+    return f"""<svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of {what}: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
       <circle cx="{cx1:.1f}" cy="{cy}" r="{r1:.1f}" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
       <circle cx="{cx2:.1f}" cy="{cy}" r="{r2:.1f}" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
       <text x="{cx1 - r1 * 0.35:.1f}" y="{cy - r1 - 7:.1f}" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
@@ -1599,12 +1628,31 @@ def country_body(r):
   {country_panel(r)}
   <section class="cp-sec" data-foot data-foot-source="Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']}">
     <h2>How the two overlap</h2>
+    <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
+    <div class="cp-eu" data-eu="p">
     {euler_svg(me, post, lc)}
     <div class="cp-leg">
       <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>{rnd_people(r["me_classic"])}</b>
       <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>{rnd_people(post)}</b>
       <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about {rnd_people(r["lc_without_me"])}</b>
     </div>
+    </div>
+    <div class="cp-eu" data-eu="b" hidden>
+    {euler_svg(float(r["me_daly"]), float(r["me_post_covid_daly"]), float(r["lc_daly"]), "disease burden")}
+    <div class="cp-leg">
+      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>{rnd_people(r["me_classic_daly"])}</b>
+      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>{rnd_people(r["me_post_covid_daly"])}</b>
+      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about {rnd_people(r["lc_without_me_daly"])}</b>
+    </div>
+    <p class="cp-unit">Healthy years lost each year (DALYs)</p>
+    </div>
+    <script>(function () {{
+      var t = document.currentScript.parentNode, bs = t.querySelectorAll(".cp-eu-t button");
+      bs.forEach(function (b) {{ b.addEventListener("click", function () {{
+        bs.forEach(function (x) {{ x.setAttribute("aria-pressed", String(x === b)); }});
+        t.querySelectorAll(".cp-eu").forEach(function (d) {{ d.hidden = d.dataset.eu !== b.dataset.eu; }});
+      }}); }});
+    }})();</script>
     <div class="cp-note">
       <p>No one counts people with ME/CFS in {e(r["name_in"])}. These are estimates from my model, adjusted for the country's ages, COVID waves and vaccination.</p>
       <p class="cp-cite">Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']} · {page_link("global-burden", "How the model works →")}</p>
@@ -1719,6 +1767,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
 .cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
+.cp-eu-t { margin: 0 0 0.2rem; justify-self: start; }
+.cp-eu { display: grid; gap: 0.8rem; }
+.cp-eu[hidden] { display: none; }
+.cp-unit { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .cp-euler { width: 100%; max-width: 30rem; height: auto; justify-self: center; }
 .cp-euler text { font: 600 11px var(--f-body); }
 .cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
@@ -1728,7 +1780,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note p { margin: 0; color: #c9d6cf; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
-.cpage [data-dl="trials-vs-burden"], .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }

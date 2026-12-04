@@ -23,6 +23,7 @@ country's research fall short of its burden, and how much does it spend? One pag
 | `lc_without_me` | Median of all long COVID minus median of post-COVID ME. Rough: the model does not give this per country |
 | `papers_*` | `../burden_countries/`: ME/CFS (classic + post-COVID) papers 2021–2025 with an author in the country, and how many times fewer than the trend of common worldwide diseases predicts for its burden, with 90% range. National burden where GBD has it, else global (`papers_burden`). `papers_gap_rank` is 1 for the smallest shortfall |
 | `money_*` | `../funding_over_time/`: dedicated ME/CFS and long COVID money in the last full year (US: NIH RCDC plus RECOVER spread evenly; Netherlands: ZonMw PAIS budget), its share of the health research grants budget, and ME/CFS money per person with ME/CFS |
+| `*_daly*` | Disease burden in healthy years lost a year (DALYs), same model: `me_daly` all ME/CFS, `me_classic_daly`, `me_post_covid_daly`, `lc_daly` all long COVID with post-COVID ME at the ME/CFS weight, `lc_without_me_daly` = `lc_daly` − `me_post_covid_daly` (medians, rough). For the Euler diagram's Disease burden view |
 | `rnd_*` | `../funding/biomedical_rnd_2024.csv`: public biomedical R&D budget as % of GDP |
 
 The page cites the model as "Rozendal 2026, ME/CFS burden model v11.6": author, the year of the model output and
@@ -37,9 +38,12 @@ have a figure for dedicated research money so far.
 
 ## Homepage link
 
-The homepage shows "ME/CFS in <country> →" for the visitor's country: first a guess from the browser's time zone,
-then the country Vercel reads from the visitor's IP address (`api/country.js`, which returns only the two-letter
-code and stores nothing). Without either it says "ME/CFS in your country" and opens the list of countries.
+The homepage shows "ME/CFS in <country> →" for the visitor's country. The country Vercel reads from the visitor's IP
+address decides (`docs/api/country.js`, which returns only the two-letter code and stores nothing). Until it answers,
+or if it fails, the page guesses only when the guess is safe: the browser's language region (for example nl-NL) if
+that country's clock matches the device's, or the time zone's country if no other listed country keeps the same clock.
+Time zones alone are not enough: Amsterdam, Berlin and Stockholm keep the same clock, and tablets often carry another
+country's zone. Without a safe guess it says "ME/CFS in your country" and opens the list of countries.
 
 ## Caveats
 

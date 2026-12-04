@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 83,
+  "page_version": 84,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -705,7 +705,7 @@
     },
     {
       "id": "t-money",
-      "title": "Where does the money go?",
+      "title": "How much funding does each disease get?",
       "lead": "funding-time",
       "sections": [
         "funding-time",

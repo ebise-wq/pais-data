@@ -12,8 +12,10 @@
 ## Catalog page
 - `docs/index.html` and the catalog section of `README.md` are generated. Do not edit them by hand.
 - The site lives at https://data.howtosolveadisease.org/ (v56; `"site"` in `catalog.json`). Vercel (project `pais-data`,
-  the user's account, where the domain was bought) deploys `main`; `vercel.json` sets `"outputDirectory": "docs"`, so
-  only `docs/` is served. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
+  the user's account, where the domain was bought) deploys `main`. The project's Root Directory (dashboard setting) is `docs`, so only `docs/` is served and Vercel
+  reads `docs/vercel.json`, not a file at the repo root (tested 2026-12-04 with deliberately broken configs on a branch).
+  Vercel functions go in `docs/api/`; `docs/vercel.json` names each one under `"functions"`, so a build fails if one
+  is not found. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
   https://www.howtosolveadisease.org/ so links keep working after that switch. (The project also lists
   viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.)
@@ -23,7 +25,8 @@
   had opened PR #1 that hand-edited the generated pages (lost on the next build); it is replaced by this.
 - Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
   https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../burden-120.html`); it needs the user's
-  Vercel login. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
+  Vercel login. Long branch names are cut and hashed: read the exact URL from the "Vercel Preview Comments" check run
+  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
   page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
   The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
@@ -176,6 +179,9 @@
   measured against the trend of the common worldwide diseases; the 30 "mainly low-income regions" diseases against the
   trend of all 120, or their own trend when common worldwide is hidden (legend toggles). `expanded/shortfalls.py`
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
+- Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
+  `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
+  Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
   countries. Part of the 120-disease interactive: the papers scatter plot has a country picker (a small panel, not a
   native <select>, whose phone list was too big; v54). Burden switch (v55, user's request): picking a country switches
@@ -236,7 +242,7 @@
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
 - Topics (v82–83, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
-  title, lead, sections): How many people have it? / How much research is there? / Where does the money go? / What kind
+  title, lead, sections): How many people have it? / How much research is there? / How much funding does each disease get? (v84) / What kind
   of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
   topic filter buttons in the mockup were dropped (user's request). A visible section no topic names lands in "More".
   The contents bar lists topics with their pages. Cards use `docs/thumbs/<id>.png` (340 × 220), made by
@@ -253,8 +259,13 @@
   ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL. The user's term is
   "post-COVID ME". The model is cited as "Rozendal <year>, ME/CFS burden model <version>" (year from the model output's
   file name, version from the global burden fragment's `data-dl-ver`).
-- Homepage country link: "ME/CFS in <country> →" with the flag, chosen from the browser's time zone, then `api/country.js`
-  (a Vercel function returning `x-vercel-ip-country`; stores nothing); otherwise "ME/CFS in your country" opens the list.
+- Homepage country link: "ME/CFS in <country> →" with the flag. The country Vercel reads from the IP address decides
+  (`docs/api/country.js`, returns `x-vercel-ip-country`, stores nothing; a country without a page resets the link). Before
+  it answers, a guess (v84, user's report: their Dutch tablet said Sweden): the browser's language region (nl-NL) if that
+  country's clock matches the device's now, else the time zone's country only if no other listed country keeps the same
+  clock (in practice Australia and New Zealand); otherwise "ME/CFS in your country", which opens the list.
+  The country page's Euler diagram has a People / Disease burden switch (v84); burden uses `lc_daly` (all long COVID,
+  post-COVID ME at the ME/CFS weight) minus post-COVID ME burden for "long COVID without ME", as the global diagram does.
   Flags are emoji with a Noto Color Emoji subset for Windows (as in the funding chart).
 
 ## Credit and licence (v42)

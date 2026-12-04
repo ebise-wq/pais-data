@@ -370,6 +370,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
 .cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
+.cp-eu-t { margin: 0 0 0.2rem; justify-self: start; }
+.cp-eu { display: grid; gap: 0.8rem; }
+.cp-eu[hidden] { display: none; }
+.cp-unit { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .cp-euler { width: 100%; max-width: 30rem; height: auto; justify-self: center; }
 .cp-euler text { font: 600 11px var(--f-body); }
 .cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
@@ -379,7 +383,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note p { margin: 0; color: #c9d6cf; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
-.cpage [data-dl="trials-vs-burden"], .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }
@@ -398,7 +402,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">ME/CFS in Greece</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects</a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-money">Where does the money go?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects</a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
   </div>
 </nav>
 <main class="wrap">
@@ -427,7 +431,9 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   </div>
   <section class="cp-sec" data-foot data-foot-source="Rozendal 2026, ME/CFS burden model v11.6">
     <h2>How the two overlap</h2>
-    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+    <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
+    <div class="cp-eu" data-eu="p">
+    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of people: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
       <circle cx="111.5" cy="96" r="50.4" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
       <circle cx="172.8" cy="96" r="66.0" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
       <text x="93.9" y="38.6" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
@@ -438,6 +444,28 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>25,000</b>
       <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about 67,000</b>
     </div>
+    </div>
+    <div class="cp-eu" data-eu="b" hidden>
+    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of disease burden: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+      <circle cx="121.8" cy="96" r="66.0" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
+      <circle cx="178.2" cy="96" r="66.0" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
+      <text x="98.7" y="23.0" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
+      <text x="194.7" y="23.0" text-anchor="middle" fill="#f2b880">Long COVID</text>
+    </svg>
+    <div class="cp-leg">
+      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>10,000</b>
+      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>9,800</b>
+      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about 11,000</b>
+    </div>
+    <p class="cp-unit">Healthy years lost each year (DALYs)</p>
+    </div>
+    <script>(function () {
+      var t = document.currentScript.parentNode, bs = t.querySelectorAll(".cp-eu-t button");
+      bs.forEach(function (b) { b.addEventListener("click", function () {
+        bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        t.querySelectorAll(".cp-eu").forEach(function (d) { d.hidden = d.dataset.eu !== b.dataset.eu; });
+      }); });
+    })();</script>
     <div class="cp-note">
       <p>No one counts people with ME/CFS in Greece. These are estimates from my model, adjusted for the country's ages, COVID waves and vaccination.</p>
       <p class="cp-cite">Rozendal 2026, ME/CFS burden model v11.6 · <a href="global-burden.html">How the model works →</a></p>
@@ -694,7 +722,7 @@ render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v83 · built 2026-12-04</span>
+  <span class="ver">v84 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

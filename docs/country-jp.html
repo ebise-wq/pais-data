@@ -370,6 +370,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
 .cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
+.cp-eu-t { margin: 0 0 0.2rem; justify-self: start; }
+.cp-eu { display: grid; gap: 0.8rem; }
+.cp-eu[hidden] { display: none; }
+.cp-unit { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .cp-euler { width: 100%; max-width: 30rem; height: auto; justify-self: center; }
 .cp-euler text { font: 600 11px var(--f-body); }
 .cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
@@ -379,7 +383,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note p { margin: 0; color: #c9d6cf; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
-.cpage [data-dl="trials-vs-burden"], .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }
@@ -398,7 +402,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">ME/CFS in Japan</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects</a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-money">Where does the money go?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects</a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
   </div>
 </nav>
 <main class="wrap">
@@ -436,7 +440,9 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   </div>
   <section class="cp-sec" data-foot data-foot-source="Rozendal 2026, ME/CFS burden model v11.6">
     <h2>How the two overlap</h2>
-    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+    <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
+    <div class="cp-eu" data-eu="p">
+    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of people: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
       <circle cx="111.8" cy="96" r="54.9" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
       <circle cx="177.1" cy="96" r="66.0" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
       <text x="92.6" y="34.1" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
@@ -447,6 +453,28 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>242,000</b>
       <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about 595,000</b>
     </div>
+    </div>
+    <div class="cp-eu" data-eu="b" hidden>
+    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of disease burden: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+      <circle cx="124.5" cy="96" r="66.0" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
+      <circle cx="180.8" cy="96" r="60.7" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
+      <text x="101.4" y="23.0" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
+      <text x="195.9" y="28.3" text-anchor="middle" fill="#f2b880">Long COVID</text>
+    </svg>
+    <div class="cp-leg">
+      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>123,000</b>
+      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>94,000</b>
+      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about 97,000</b>
+    </div>
+    <p class="cp-unit">Healthy years lost each year (DALYs)</p>
+    </div>
+    <script>(function () {
+      var t = document.currentScript.parentNode, bs = t.querySelectorAll(".cp-eu-t button");
+      bs.forEach(function (b) { b.addEventListener("click", function () {
+        bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        t.querySelectorAll(".cp-eu").forEach(function (d) { d.hidden = d.dataset.eu !== b.dataset.eu; });
+      }); });
+    })();</script>
     <div class="cp-note">
       <p>No one counts people with ME/CFS in Japan. These are estimates from my model, adjusted for the country's ages, COVID waves and vaccination.</p>
       <p class="cp-cite">Rozendal 2026, ME/CFS burden model v11.6 · <a href="global-burden.html">How the model works →</a></p>
@@ -503,7 +531,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .bvr-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0.35rem 0.6rem; }
 .bvr-ctl .bvr-seg { margin: 0; }
-.bvr-ctl .bvr-seg[hidden] { display: none; }
+.bvr-ctl .bvr-seg[hidden], .bvr-pk[hidden], .bvr-legend[hidden], .bvr-plot[hidden] { display: none; }
 .bvr-sel { font: 500 0.95rem var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
   padding: 0.3rem 2rem 0.3rem 0.85rem; appearance: none; -webkit-appearance: none; cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
@@ -535,20 +563,15 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v40">
+    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v41">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
-      <div class="bvr-ctl"><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
+      <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
       <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
       <div class="bvr-legend" id="bvr-lg1"></div>
+      <div class="bvr-legend" id="bvr-lg2" hidden></div>
       <div class="bvr-plot" id="bvr-sc-papers"></div>
-    </div>
-    <div class="bvr-card" data-dl="trials-vs-burden" data-dl-custom="bvr-sc-trials" data-dl-source="ClinicalTrials.gov, GBD 2023, ME/CFS burden model" data-dl-ver="v40" data-foot-source="ClinicalTrials.gov, GBD 2023, ME/CFS model">
-      <h3>Trials per year vs disease burden</h3>
-      <p class="bvr-sub">Interventional trials on ClinicalTrials.gov. <span class="bvr-scl">Log scales.</span></p>
-      <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
-      <div class="bvr-legend" id="bvr-lg2"></div>
-      <div class="bvr-plot" id="bvr-sc-trials"></div>
+      <div class="bvr-plot" id="bvr-sc-trials" hidden></div>
     </div>
   </div>
   
@@ -615,7 +638,7 @@ function syncScale(){ROOT.querySelectorAll('.bvr-seg button[data-s]').forEach(b=
   ROOT.querySelectorAll('.bvr-zoom').forEach(z=>z.hidden=SCALE!=='lin');
   ROOT.querySelectorAll('.bvr-seg button[data-z]').forEach(b=>{const on=+b.dataset.z===ZOOM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.bvr-seg button[data-v]').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
-  const vw=$('bvr-view');if(vw)vw.hidden=CODE==='WORLD'||!HAS_NAT;  // all countries: global burden only
+  const vw=$('bvr-view');if(vw)vw.hidden=CODE==='WORLD'||!HAS_NAT||PT==='trials';  // all countries: global burden only
   ROOT.querySelectorAll('.bvr-vw').forEach(e=>{if(e!==vw)e.hidden=!HAS_NAT;});
   ROOT.querySelectorAll('.bvr-scl').forEach(e=>e.textContent=SCALE==='log'?'Log scales.':'Linear scales.');}
 ROOT.querySelectorAll('.bvr-seg button[data-s]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{SCALE=b.dataset.s;syncScale();redrawAll();})));
@@ -641,6 +664,19 @@ function rkTitles(){const c=$('bvr-c-ctry'),h=c&&c.querySelector('h3[data-below]
   rkCard.querySelectorAll('.bvr-met button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
 if(rkCard)rkCard.querySelectorAll('.bvr-met button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{rkCard.dataset.m=b.dataset.m;rkTitles();redrawAll();})));
 rkTitles();
+// papers and trials share one card: a switch shows one scatter plot at a time. Trials have no country split, so the
+// country picker and burden switch hide in trials view.
+const ptCard=$('bvr-c-papers');let PT='papers';
+const PT_SRC={papers:['PubMed, GBD 2023, ME/CFS burden model',''],trials:['ClinicalTrials.gov, GBD 2023, ME/CFS burden model','ClinicalTrials.gov, GBD 2023, ME/CFS model']};
+function setPT(m){PT=m;if(!ptCard)return;const tr=m==='trials';ptCard.dataset.m=m;
+  ptCard.dataset.dl=m+'-vs-burden';ptCard.dataset.dlCustom='bvr-sc-'+m;ptCard.dataset.dlSource=PT_SRC[m][0];
+  if(PT_SRC[m][1])ptCard.dataset.footSource=PT_SRC[m][1];else delete ptCard.dataset.footSource;
+  const f=ptCard.querySelector('.pfoot-src');if(f)f.textContent='Data: '+(PT_SRC[m][1]||PT_SRC[m][0])+' · '+ptCard.dataset.dlVer;
+  $('bvr-sc-papers').hidden=tr;$('bvr-lg1').hidden=tr;$('bvr-sc-trials').hidden=!tr;$('bvr-lg2').hidden=!tr;
+  const pk=ptCard.querySelector('.bvr-pk');if(pk)pk.hidden=tr;
+  ptCard.querySelectorAll('.bvr-pt button').forEach(b=>{const on=b.dataset.p===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  syncScale();}
+if(ptCard)ptCard.querySelectorAll('.bvr-pt button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{setPT(b.dataset.p);redrawAll();})));
 // country picker (papers scatter plot): a small panel instead of the phone's full-screen list. All countries: global
 // burden. Picking a country switches to its national burden (when GBD has it); the burden switch can set it back to
 // global. In a national view the low-income diseases are hidden at first.
@@ -675,7 +711,7 @@ function logTicks(d0,d1,px,minGap){
     if(!gaps.length||Math.min(...gaps)>=minGap)return out;}
   return [1];}
 const fmtTick=v=>v===0?'0':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1000?(+(v/1000).toPrecision(3))+'k':String(+v.toPrecision(3));
-syncScale();
+setPT('papers');
 legend('bvr-lg1',true);legend('bvr-lg2',true);legend('bvr-lg3');syncLegends();
 
 // ---------- the numbers behind one chart: points, the three trends, each point's reference trend and shortfall
@@ -749,8 +785,11 @@ function trendItems(X){const out=[],F=X.F;
 function texts(m,X){
   const lg=$(m==='papers'?'bvr-lg1':'bvr-lg2'),tl=lg&&lg.querySelector('.bvr-tl');
   if(tl)tl.innerHTML=trendItems(X).map(it=>`<button type="button" data-t="${it.key}" aria-pressed="${it.on}" class="${it.on?'':'off'}"><i class="${it.k==='common'?'ln':'ln2'}"></i>${it.t}</button>`).join('')+(X.v==='national'?'<span><i class="es"></i>Burden estimated</span>':'');
-  if(m!=='papers')return;
-  const nm=CNAME[CODE],t=$('bvr-t-papers'),s=$('bvr-s-papers');
+  const t=$('bvr-t-papers'),s=$('bvr-s-papers');
+  if(m!==PT)return;
+  if(m==='trials'){if(t)t.textContent='Trials per year vs disease burden';
+    if(s)s.textContent='Interventional trials on ClinicalTrials.gov, 2021–2025 averages. Global disease burden (DALYs).';return;}
+  const nm=CNAME[CODE];
   if(t)t.textContent=X.ctry?`Papers per year vs disease burden, ${nm}`:'Papers per year vs disease burden';
   if(s)s.textContent=(X.ctry?`Papers with an author in ${nm}, 2021–2025 averages. `:'2021–2025 averages. ')+
     (X.v==='national'?`Disease burden in ${nm} (DALYs).`:'Global disease burden (DALYs).')+
@@ -1017,7 +1056,7 @@ function table(){const t=$('bvr-tbl');if(!t)return;
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
 // Square (the default for the scatter plots) redraws the chart at a size that makes the whole image square.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v40',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v41',side:640};
 // the page's background: an ellipse of light from the top left (CSS radial-gradient(120% 80% at 10% 0%, ...))
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
@@ -1832,7 +1871,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v83 · built 2026-12-04</span>
+  <span class="ver">v84 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
