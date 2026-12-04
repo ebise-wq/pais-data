@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 86,
+  "page_version": 87,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -351,11 +351,12 @@
             }
           ],
           "title": "ME/CFS + long COVID funding",
-          "caption": "€ million per year, long COVID stacked on ME/CFS, one funder at a time. Lighter: committed for later years.",
+          "caption": "€ million per year, long COVID stacked on ME/CFS, one funder at a time. Lighter: committed for later years. Tap a year for its amounts.",
           "script": "funding_over_time/analyse.py",
           "solid": true,
           "wide": true,
-          "square": true
+          "square": true,
+          "years": "funding_over_time/chart_years.json"
         },
         {
           "file": "funding_over_time/grants_share_both.png",
@@ -371,11 +372,12 @@
             }
           ],
           "title": "Share of the grants budget for health research",
-          "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2bn a year to 2020, €2.5bn from 2021).",
+          "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2bn a year to 2020, €2.5bn from 2021). Tap a year for its numbers.",
           "script": "funding_over_time/analyse.py",
           "solid": true,
           "wide": true,
-          "square": true
+          "square": true,
+          "years": "funding_over_time/chart_years.json"
         }
       ],
       "data": [
@@ -393,6 +395,12 @@
           "file": "funding_over_time/nl_pais_budget.csv",
           "about": "Dutch PAIS budget per year (ZonMw), as compiled by the author. Input to analyse.py.",
           "script": null,
+          "hidden": true
+        },
+        {
+          "file": "funding_over_time/chart_years.json",
+          "about": "Where each year sits in the two charts and what a tap on it shows (the page reads it). Same numbers as funding_by_year_2018-2030.csv.",
+          "script": "funding_over_time/analyse.py",
           "hidden": true
         }
       ]

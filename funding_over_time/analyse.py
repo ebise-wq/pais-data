@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from chart_credit import add_credit
 
-VERSION = "v6"
+VERSION = "v7"
 YEARS = list(range(2018, 2031))
 DIS = ("mecfs", "long_covid")
 
@@ -332,6 +332,19 @@ def amounts(rows, f, shape="tall"):
             t = f"{DNAME[d]}\nuntil {max(y for y, v in zip(years, vals) if v > 0)}"
         ends.append((base[-1] + last / 2, t, DCOL[d]))
     right_labels(ax, fig, fs, x1, ends, unit, W)
+    by = {(r["year"], r["disease"]): r for r in rows if r["funder"] == f}
+    tips = []
+    for y, a_, b_ in zip(years, me, lc):
+        later = y > LAST[f]
+        note = ("No dedicated money before 2021" if f == "nl" and y < 2021 else
+                "Committed so far" if later else "")
+        if f == "us" and not later:
+            usd = sum(by[(y, d)]["amount_m"] for d in DIS if (y, d) in by)
+            note = f"Fiscal year (Oct–Sep) · ${usd:,.0f}M" + (" · long COVID incl. RECOVER" if y in RECOVER else "")
+        tips.append([str(y), [[DNAME["mecfs"], tip_money(a_), DCOL["mecfs"]],
+                              [DNAME["long_covid"], tip_money(b_), DCOL["long_covid"]],
+                              ["Total", tip_money(a_ + b_), INK]], note])
+    hotspots(fig, ax, shape, f"amounts_{f}.png", x0, years, tips)
     save_shape(fig, shape, f"amounts_{f}.png")
 
 
@@ -369,7 +382,43 @@ def share(rows, view, shape="tall"):
     unit = finish(ax, fig, fs, x0, x1, ticks, fmt, shape,
                   "Grants budget: Eurostat GBARD, health (NABS07); EU\n€2bn a year to 2020, €2.5bn after. US: NIH + RECOVER.")
     right_labels(ax, fig, fs, x1, ends, unit, W, lo=0)
+    tips = []
+    for y in range(x0, x1):
+        line = []
+        for f in ("nl", "us", "eu"):
+            rr = [r for r in rows if r["funder"] == f and r["disease"] in dis and r["year"] == y and r["pct_of_grants"] != ""]
+            if rr:
+                pct, eur = sum(r["pct_of_grants"] for r in rr), sum(r["eur_m"] for r in rr)
+                line.append([FNAME[f], f"{tip_pct(pct)} ({tip_money(eur)})", FCOL[f]])
+        tips.append([str(y), line, "EU budget before 2021: an estimate" if y < 2021 else ""])
+    hotspots(fig, ax, shape, f"grants_share_{view}.png", x0, list(range(x0, x1)), tips)
     save_shape(fig, shape, f"grants_share_{view}.png")
+
+
+HS = {}   # chart image path -> year columns and tap pop-ups, for the page (chart_years.json)
+
+
+def tip_money(v):
+    return "€0" if v == 0 else f"€{v:,.0f}M" if v >= 100 else f"€{v:.1f}M" if v >= 10 else \
+        f"€{v:.2f}M" if v >= 0.005 else "<€0.01M"
+
+
+def tip_pct(v):
+    return "0%" if v == 0 else f"{v:.2f}%" if v >= 0.1 else f"{v:.3f}%" if v >= 0.001 else "<0.001%"
+
+
+def hotspots(fig, ax, shape, name, x0, years, tips):
+    """Where each year's column sits in the image (fractions of its width; plot top and bottom as fractions of its
+    height from the top), and what a tap on it shows: [year, [[name, value, colour], ...], note]. Tall and wide only
+    (square copies are downloads)."""
+    if shape == "square":
+        return
+    fig.canvas.draw()
+    to = ax.transData + fig.transFigure.inverted()
+    xs = [round(float(to.transform((x, 0))[0]), 4) for x in range(x0, x0 + len(years) + 1)]
+    p = ax.get_position()
+    path = "funding_over_time/" + ("" if shape == "tall" else shape + "/") + name
+    HS[path] = {"x": xs, "top": round(1 - p.y1, 4), "bottom": round(1 - p.y0, 4), "tips": tips}
 
 
 def save_shape(fig, shape, name):
@@ -384,6 +433,8 @@ def main():
             amounts(rows, f, shape)
         for view in VIEWS:
             share(rows, view, shape)
+    with open(os.path.join(HERE, "chart_years.json"), "w") as fh:
+        json.dump(HS, fh, ensure_ascii=False, separators=(",", ":"))
     for f in ("us", "nl", "eu"):
         for y in (2018, 2021, 2023, 2024, 2025, 2026, 2028, 2030):
             rr = [r for r in rows if r["funder"] == f and r["year"] == y]

@@ -26,6 +26,8 @@ through grants, while the US has no such stream. Comparing with the grants budge
   switch on the page) and `grants_share_both.png`, `_mecfs.png`, `_long_covid.png` (lines, % of the grants budget,
   2018–2025). Copies on solid green in `solid/`, landscape copies in `wide/` (and `wide/solid/`), and square copies on
   solid green for downloads in `square/solid/` (2400 × 2400 px).
+- `chart_years.json` (also from `analyse.py`): where each year sits in each tall and wide chart image, and what the
+  page's pop-up shows when a reader taps that year (amounts, or shares with amounts). Same numbers as the table.
 
 Run from the repo root: `python3 -I funding_over_time/fetch_eu.py`, then `python3 -I funding_over_time/analyse.py`,
 then `python3 -I tools/build_catalog.py`.
