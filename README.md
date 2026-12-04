@@ -197,7 +197,7 @@ Share of the grants budget for health research, long covid: [`funding_over_time/
 
 | File | What it is | Rows |
 |---|---|---|
-| [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money. | 66 |
+| [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money. | 72 |
 | [`funding_over_time/eu_projects_2026-12-04.csv`](funding_over_time/eu_projects_2026-12-04.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 15 |
 
 Notes: [`funding_over_time/README.md`](funding_over_time/README.md)

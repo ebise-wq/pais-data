@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 85,
+  "page_version": 86,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -371,7 +371,7 @@
             }
           ],
           "title": "Share of the grants budget for health research",
-          "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2.5bn a year).",
+          "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2bn a year to 2020, €2.5bn from 2021).",
           "script": "funding_over_time/analyse.py",
           "solid": true,
           "wide": true,

@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from chart_credit import add_credit
 
-VERSION = "v5"
+VERSION = "v6"
 YEARS = list(range(2018, 2031))
 DIS = ("mecfs", "long_covid")
 
@@ -46,9 +46,13 @@ LAST = {"us": 2025, "nl": 2026, "eu": 2026}   # later years: only money already 
 # "Health" (NABS07), the directed/project funding column of ../funding/biomedical_rnd_2024.csv. It leaves out medical
 # research paid from general university funds (NABS123). Years after the last one reported keep its value.
 # EU: about €2.5 billion a year in 2021-2027 for health research (Horizon Europe health cluster, IHI, EDCTP3 and the
-# health share of ERC and MSCA; the EU row of ../funding/biomedical_rnd_2024.csv); no figure before 2021.
+# health share of ERC and MSCA; the EU row of ../funding/biomedical_rnd_2024.csv). Before 2021 (Horizon 2020) about
+# €2.0 billion a year, the same parts from the programme totals for 2014-2020: health challenge (SC1) €7.47bn, IMI2 EU
+# share €1.64bn, EDCTP2 EU share €0.68bn (over 10 years), and 22.6% of ERC (€13.1bn) and MSCA (€6.16bn), / 7 years.
+# EU money for ME/CFS and long COVID was €0.05M in 2019 and €0.15M in 2020, so this figure hardly matters.
 GBARD = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/GBA_NABSFIN07?geo=NL&geo=US&nabs07=NABS07&unit=MIO_NAC&sinceTimePeriod=2015&format=JSON&lang=EN"
 EU_GRANTS = 2500
+EU_GRANTS_H2020 = 2000
 
 
 def grants():
@@ -64,7 +68,7 @@ def grants():
         known = {int(t): d["value"][str(geo[g] * nt + i)] for t, i in time.items() if str(geo[g] * nt + i) in d["value"]}
         last = max(known)
         out[f] = {y: known.get(y, known[last] if y > last else None) for y in YEARS}
-    out["eu"] = {y: EU_GRANTS if y >= 2021 else None for y in YEARS}
+    out["eu"] = {y: EU_GRANTS if y >= 2021 else EU_GRANTS_H2020 for y in YEARS}
     return out
 
 
@@ -83,13 +87,15 @@ def nih():
 def nl():
     """ZonMw PAIS budget per year, € million without ZonMw's 8% overhead. Columns of the source sheet: initial ad hoc,
     long COVID programme, other, PCNN extension, one extra round (all long COVID); ME/CFS programme, Drost
-    amendment (ME/CFS)."""
+    amendment (ME/CFS). Before 2021, when this money began, the Dutch government had no dedicated research money
+    for either disease: 0."""
     out = {}
     for r in csv.reader(open(os.path.join(HERE, "nl_pais_budget.csv"), encoding="utf-8")):
         if r and len(r[0]) == 4 and r[0].isascii() and r[0].isdigit() and r[1]:
             v = [float(x) if x else 0.0 for x in r[4:11]]
             out[int(r[0])] = {"long_covid": sum(v[0:5]), "mecfs": v[5] + v[6]}
-    return {y: out.get(y, {"mecfs": None, "long_covid": None}) for y in YEARS}
+    none = {"mecfs": 0.0, "long_covid": 0.0}
+    return {y: out.get(y, none if y < min(out) else {"mecfs": None, "long_covid": None}) for y in YEARS}
 
 
 def eu():
@@ -121,7 +127,8 @@ def table():
                 eur = v / USD_PER_EUR[min(y, 2025)] if f == "us" else v
                 basis = {"us": ("RECOVER plan only" if y > LAST["us"] else
                                 "RCDC" + (" + RECOVER (spread)" if d == "long_covid" and y in RECOVER else "")),
-                         "nl": "ZonMw budget" if y <= LAST["nl"] else "ZonMw budget, later year",
+                         "nl": ("no dedicated money before 2021" if y < 2021 else
+                                "ZonMw budget" if y <= LAST["nl"] else "ZonMw budget, later year"),
                          "eu": "CORDIS grants, spread over project dates"}[f]
                 rows.append({"year": y, "funder": f, "disease": d, "amount_m": round(v, 3),
                              "currency": "USD" if f == "us" else "EUR", "eur_m": round(eur, 3),
@@ -284,7 +291,7 @@ def amounts(rows, f, shape="tall"):
     money already committed. The US stops at its last RCDC year: NIH sets each year's budget, so a later stack would
     show only RECOVER and look like a cut."""
     val = {(r["year"], r["disease"]): r["eur_m"] for r in rows if r["funder"] == f}
-    x0 = 2018 if f != "nl" else 2021
+    x0 = 2018
     x1 = (LAST["us"] if f == "us" else max(y for y, _ in val)) + 1
     years = list(range(x0, x1))
     me = [val.get((y, "mecfs"), 0) for y in years]
@@ -360,7 +367,7 @@ def share(rows, view, shape="tall"):
         last = vs[-1]
         ends.append((last, f"{FNAME[f]} {last:.1f}%" if last >= 1 else f"{FNAME[f]} {last:.2f}%", FCOL[f]))
     unit = finish(ax, fig, fs, x0, x1, ticks, fmt, shape,
-                  "Grants budget: Eurostat GBARD, health (NABS07); EU about\n€2.5bn a year from 2021. US: NIH incl. RECOVER.")
+                  "Grants budget: Eurostat GBARD, health (NABS07); EU\n€2bn a year to 2020, €2.5bn after. US: NIH + RECOVER.")
     right_labels(ax, fig, fs, x1, ends, unit, W, lo=0)
     save_shape(fig, shape, f"grants_share_{view}.png")
 

@@ -43,8 +43,10 @@ then `python3 -I tools/build_catalog.py`.
 - **Netherlands.** The budget per calendar year of the government's PAIS money handled by ZonMw, without ZonMw's 8%
   overhead (NIH and EU figures don't include the funder's own running costs either). Long COVID: the initial ad hoc
   money (€16.8M), the long COVID programme including PCNN (€29.5M), other (€5.7M), the PCNN extension (€2.3M) and one
-  extra round (€2.8M). ME/CFS: the ME/CFS programme (€28.9M) and the Drost amendment (€4.4M). The data start in 2021,
-  when this money began; earlier Dutch funding is not included.
+  extra round (€2.8M). ME/CFS: the ME/CFS programme (€28.9M) and the Drost amendment (€4.4M). This money began in 2021.
+  Before that the Dutch government had no dedicated research money for ME/CFS or long COVID, so 2018–2020 show 0
+  (`basis` "no dedicated money before 2021"). Small projects inside general research rounds are not counted, in any
+  year.
 - **EU.** Every project in CORDIS whose title, keywords or summary mentions long COVID, post-COVID, ME/CFS, chronic
   fatigue syndrome, post-viral or post-infectious conditions, plus COVID-19 projects over €0.5M whose summary
   mentions long-term effects, read by hand. Rule:
@@ -96,8 +98,11 @@ then `python3 -I tools/build_catalog.py`.
   (2021), €683M (2023), €737M (2024), €804M (2025, provisional), €612M (2026, provisional). US: $40.7bn (2018),
   $44.9bn (2021), $50.5bn (2023), $49.0bn (2024), $48.5bn (2025, provisional). Later years keep the last value.
   EU: about €2.5bn a year in 2021–2027 for health research (Horizon Europe health cluster, IHI, EDCTP3 and the health
-  share of ERC and MSCA; the EU row of `../funding/biomedical_rnd_2024.csv`), kept for 2028–2030; no figure before 2021,
-  so the EU line starts then.
+  share of ERC and MSCA; the EU row of `../funding/biomedical_rnd_2024.csv`), kept for 2028–2030. Before 2021
+  (Horizon 2020), about €2.0bn a year, an estimate from the programme totals for 2014–2020 divided by 7: the health
+  challenge €7.47bn, the EU share of IMI2 €1.64bn, of EDCTP2 €0.68bn (over 10 years), and 22.6% of ERC (€13.1bn) and
+  MSCA (€6.16bn). EU money for ME/CFS and long COVID was only €0.05M in 2019 and €0.15M in 2020, so the EU line sits
+  at about 0 before 2021 whatever this figure is.
 - **Per resident** (column `eur_per_resident` only; no chart). One population per funder, for 2024: US 340.1 million (Census, 1 July 2024), Netherlands 17.94
   million (CBS, 1 January 2024), EU27 449.2 million (Eurostat, 1 January 2024). Populations changed by less than 4%
   over the period. Dutch residents are also EU residents, so they also benefit from the EU line.

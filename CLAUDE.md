@@ -226,7 +226,9 @@
   violet or pink (the user disliked them here). Later years lighter and dashed (committed only); the US stops at FY2025
   so RECOVER-only years don't look like a cut. (2) % of the grants budget for health research (`grants_share_*.png`,
   toggle both / ME/CFS / long COVID, 2018–2025; funders ink / mint / muted). Grants budget = Eurostat GBARD NABS07 per
-  year (the directed column of `funding/biomedical_rnd_2024.csv`), EU €2.5bn/yr from 2021. After a new RCDC pull, new
+  year (the directed column of `funding/biomedical_rnd_2024.csv`), EU €2.5bn/yr from 2021 and about €2.0bn/yr before
+  (Horizon 2020 estimate). The Netherlands and the EU show 0 before their money began (v86, user's request: the
+  lines and stacks start from zero, not in the air). After a new RCDC pull, new
   EU grants or a new GBARD release (delete `funding_over_time/cache/gbard_nabs07.json`), re-run both scripts. Another
   session labels all Horizon Europe projects (for an EU funding-vs-burden chart); the EU line could later use those labels.
 - Horizon Europe (v73, `horizon_europe/`, subsection `horizon-europe` of `nih-funding`): the funding chart has a funder
