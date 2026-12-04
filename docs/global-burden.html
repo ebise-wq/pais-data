@@ -333,9 +333,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cty-list { list-style: none; margin: 0.4rem 0 0; padding: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0.1rem 0.5rem; background: #10302a; border: 1px solid var(--line); border-radius: 12px; max-width: 40rem; }
 .cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
+.mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
 .cty-list a:hover { background: var(--raise); text-decoration: none; }
 .cty-list a[aria-current="true"] { color: var(--sunset); }
-.cpage main { display: grid; gap: 2rem; }
+.cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
 .cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
 .cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
@@ -1693,7 +1694,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v84 · built 2026-12-04</span>
+  <span class="ver">v85 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

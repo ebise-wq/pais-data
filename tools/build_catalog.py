@@ -1692,6 +1692,43 @@ def country_body(r):
     return FLAG_FONT + "\n" + "\n".join(parts)
 
 
+def mycountry_body():
+    """/mycountry (docs/mycountry.html, rewritten in docs/vercel.json): a link to share. It opens the visitor's own
+    country page, from the country Vercel reads from their IP address; without one it shows the list of countries."""
+    data = {r["iso2"]: country_href(r) for r in COUNTRIES}
+    return f"""{FLAG_FONT}
+<div class="topic cpage">
+<div class="wrap top top-sm">
+  <div class="top-row"><a class="back" href="index.html">← All topics</a>{blog_a('Blog <span aria-hidden="true">→</span>', "blog-link")}</div>
+  <p class="site">{title_html} {blog_a(sub_html, "kicker-sm")}</p>
+</div>
+<main class="wrap">
+  <header class="cp-head"><h1>ME/CFS in your country</h1></header>
+  <p class="mc-msg" id="mc-msg">Pick your country:</p>
+  <div id="mc-list">{country_list_html()}</div>
+</main>
+<footer class="wrap">
+  {licence_html()}
+  <span>Blog: {blog_a(e(CAT["subtitle"]))}</span>
+  <span class="ver">v{version} · built {built}</span>
+</footer>
+</div>
+<script>
+(function () {{
+  var C = {json.dumps(data)}, msg = document.getElementById("mc-msg"), list = document.getElementById("mc-list");
+  var show = function (t) {{ msg.textContent = t; list.hidden = false; }};
+  if (!/howtosolveadisease|vercel\\.app/.test(location.hostname)) return;
+  msg.textContent = "Finding your country…"; list.hidden = true;
+  var t = setTimeout(function () {{ show("Pick your country:"); }}, 4000);
+  fetch("/api/country", {{ cache: "no-store" }}).then(function (r) {{ return r.ok ? r.json() : null; }}).then(function (j) {{
+    clearTimeout(t);
+    if (j && C[j.country]) location.replace(C[j.country]);
+    else show("There is no page for your country yet. Pick a country:");
+  }}).catch(function () {{ clearTimeout(t); show("Pick your country:"); }});
+}})();
+</script>"""
+
+
 def country_desc(r):
     return (f"About {rnd_people(r['me_cases'])} people in {r['name_in']} have ME/CFS ({pct_txt(r['me_pct_of_people'])}) "
             f"and {rnd_people(r['lc_cases'])} long COVID. Estimates, research papers and research money.")
@@ -1730,9 +1767,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cty-list { list-style: none; margin: 0.4rem 0 0; padding: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: 0.1rem 0.5rem; background: #10302a; border: 1px solid var(--line); border-radius: 12px; max-width: 40rem; }
 .cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
+.mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
 .cty-list a:hover { background: var(--raise); text-decoration: none; }
 .cty-list a[aria-current="true"] { color: var(--sunset); }
-.cpage main { display: grid; gap: 2rem; }
+.cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
 .cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
 .cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
@@ -1813,6 +1851,10 @@ for r in COUNTRIES:
                                              {"@type": "WebPage", "name": f"ME/CFS in {r['name_in']}", "description": country_desc(r),
                                               "url": SITE + path, "author": PERSON}))
     pages.add(path)
+if COUNTRIES:
+    open("docs/mycountry.html", "w").write(document(f"ME/CFS in your country · {FULL_TITLE}", mycountry_body(), "mycountry",
+                                                    "ME/CFS and long COVID in your country: how many people have it, how much research there is, and how much money goes to it."))
+    pages.add("mycountry.html")
 for old in glob.glob("docs/*.html"):  # pages of removed or hidden sections
     if os.path.basename(old) not in pages:
         os.remove(old)

@@ -267,6 +267,10 @@
   The country page's Euler diagram has a People / Disease burden switch (v84); burden uses `lc_daly` (all long COVID,
   post-COVID ME at the ME/CFS weight) minus post-COVID ME burden for "long COVID without ME", as the global diagram does.
   Flags are emoji with a Noto Color Emoji subset for Windows (as in the funding chart).
+- Share link (v85, user's request): https://data.howtosolveadisease.org/mycountry opens the visitor's own country page
+  (`docs/mycountry.html`, `mycountry_body()`; `docs/vercel.json` rewrites /mycountry to it). It asks `/api/country` and
+  goes there with `location.replace`; a country without a page, an error or no answer in 4 s shows the list. Its own link
+  preview reads "ME/CFS in your country · Data & Graphs", so the card is the same for every recipient.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note

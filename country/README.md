@@ -45,6 +45,11 @@ that country's clock matches the device's, or the time zone's country if no othe
 Time zones alone are not enough: Amsterdam, Berlin and Stockholm keep the same clock, and tablets often carry another
 country's zone. Without a safe guess it says "ME/CFS in your country" and opens the list of countries.
 
+## Share link
+
+https://data.howtosolveadisease.org/mycountry opens the reader's own country page, from the same IP lookup
+(`docs/mycountry.html`). If there is no page for their country, or the lookup fails, it shows the list.
+
 ## Caveats
 
 - The patient numbers are model estimates for rich countries, adjusted for each country's ages, COVID waves and
