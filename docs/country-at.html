@@ -396,7 +396,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note p { margin: 0; color: #c9d6cf; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
-.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }
@@ -415,7 +415,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">ME/CFS in Austria</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects</a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects</a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
   </div>
 </nav>
 <main class="wrap">
@@ -504,7 +504,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      more:end, and between page-only:start and page-only:end, are shown on the topic page only. Colours and fonts come from the page's tokens. -->
 <style>
 .bvr { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
-.bvr-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); align-items: start; }
+.bvr-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); align-items: start; }  /* one card (papers / trials switch): the full width */
 .bvr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; }
 .bvr-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
 .bvr-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.6rem; }
@@ -572,7 +572,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .bvr-sort { position: absolute; top: 0; right: 0; z-index: 2; width: 26px; height: 24px; display: grid; place-items: center; padding: 0;
   font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
 .bvr-sort:hover { background: var(--raise); }
-.bvr-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 </style>
 <div class="bvr">
   <div class="bvr-grid">
@@ -588,7 +587,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </div>
   </div>
   
-  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v40</span></div>
 </div>
 <script>
 (function(){
@@ -814,7 +812,7 @@ const dlx=e=>window.dlExtra?window.dlExtra(e):0;
 // ---------- scatter
 function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into another element (square download)
   const host=opt?opt.host:$(id);host.innerHTML='';
-  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(W*0.62):Math.round(Math.max(420,Math.min(560,W*1.1))));  // landscape on desktop
+  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(Math.min(W*0.62,Math.max(440,innerHeight-380))):Math.round(Math.max(420,Math.min(560,W*1.1))));  // landscape on desktop, low enough that the whole card fits on the screen
   const M={l:50,r:14,t:12,b:46},fs=opt?15:(W<520?13:14),narrow=W<520;  // a little larger in the square download
   const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${m} per year against disease burden`},host);
   const X=ctx(m);if(!opt)texts(m,X);
@@ -1144,7 +1142,7 @@ const JOBS=[['bvr-sc-papers',()=>scatter('bvr-sc-papers','papers')],['bvr-sc-tri
   ['bvr-rk',()=>rank('bvr-rk',rkCard?rkCard.dataset.m:'papers')],['bvr-rk-ctry',crank]].filter(([id])=>$(id));
 const drawnW={};
 function redrawAll(){for(const k in drawnW)delete drawnW[k];draw();table();}
-function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'');
+function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'')+(w>=700?'h'+Math.round(innerHeight/20):'');
   if(w<240||drawnW[id]===k)return;drawnW[id]=k;f();});}
 // country pages (window.PAGE_COUNTRY = ISO code) open with that country picked, as if chosen in the picker
 if(window.PAGE_COUNTRY&&CNAME[window.PAGE_COUNTRY]&&CT.n[window.PAGE_COUNTRY])setCode(window.PAGE_COUNTRY);
@@ -1884,7 +1882,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v87 · built 2026-12-04</span>
+  <span class="ver">v88 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

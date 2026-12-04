@@ -1885,7 +1885,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note p { margin: 0; color: #c9d6cf; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
-.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }

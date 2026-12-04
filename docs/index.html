@@ -396,7 +396,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note p { margin: 0; color: #c9d6cf; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
-.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }
@@ -463,95 +463,11 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur"></span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="#t-people" data-toc="t-people">How many people have it?</a><ol><li><a href="#global-burden">Global ME/CFS burden</a></li><li><a href="#pais-burden">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="#t-research" data-toc="t-research">How much research is there?</a><ol><li><a href="#burden-120">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="#sources">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="#sex">Research by which sex a disease mostly affects</a></li><li><a href="#mecfs-countries">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="#t-money" data-toc="t-money">How much funding does each disease get?</a><ol><li><a href="#funding-time">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="#funding">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="#nih-funding">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="#t-kind" data-toc="t-kind">What kind of research?</a><ol><li><a href="#framing">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="#trials">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="#t-research" data-toc="t-research">How much research is there?</a><ol><li><a href="#burden-120">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="#sources">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="#sex">Research by which sex a disease mostly affects</a></li><li><a href="#mecfs-countries">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="#t-people" data-toc="t-people">How many people have it?</a><ol><li><a href="#global-burden">Global ME/CFS burden</a></li><li><a href="#pais-burden">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="#t-money" data-toc="t-money">How much funding does each disease get?</a><ol><li><a href="#funding-time">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="#funding">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="#nih-funding">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="#t-kind" data-toc="t-kind">What kind of research?</a><ol><li><a href="#framing">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="#trials">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
   </div>
 </nav>
 <main class="wrap overview">
 
-<section id="t-people" class="tg">
-  <h2 class="tg-h">How many people have it?</h2>
-  <section id="global-burden" class="ov">
-    <header class="ov-head">
-      <h3><a href="global-burden.html">Global ME/CFS burden</a></h3>
-      <a class="open" href="global-burden.html">Open page →</a>
-    </header>
-<!-- Overview snapshot of the Global ME/CFS burden model: the two distribution cards (people and DALYs,
-     CCC, both post-COVID routes, now, medians). tools/build_catalog.py puts a small extract of
-     global_burden/model_output_2026-11-28.json in place of the data placeholder (the paths are in
-     catalog.json under "overview": "pick"), so the overview does not load the whole 380 KB model.
-     The bars are drawn the same way as drawHist() in burden_interactive.html (no reference diseases).
-     Ids and classes start with gmo-. -->
-<style>
-.gmo { display: grid; gap: 10px; --azure: #9fd8b5; }
-@media (min-width: 640px) { .gmo { grid-template-columns: 1fr 1fr; } }
-.gmo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 14px 10px; min-width: 0; }
-.gmo-lab { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.gmo-big { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
-.gmo-big .n { font-size: 2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.gmo-big .u { font-size: 1rem; }
-.gmo-range { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
-.gmo svg { display: block; width: 100%; margin-top: 8px; }
-</style>
-<div class="gmo" id="gmo-root">
-  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
-    <div class="gmo-lab">People living with it now · CCC</div>
-    <div class="gmo-big"><span class="n" id="gmo-casesN"></span><span class="u">people</span></div>
-    <div class="gmo-range" id="gmo-casesR"></div>
-    <svg id="gmo-hCases" role="img" aria-label="Distribution of people living with ME/CFS"></svg>
-  </div>
-  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
-    <div class="gmo-lab">Disease burden per year now · CCC</div>
-    <div class="gmo-big"><span class="n" id="gmo-dalyN"></span><span class="u">DALYs</span></div>
-    <div class="gmo-range" id="gmo-dalyR"></div>
-    <svg id="gmo-hDaly" role="img" aria-label="Distribution of disability-adjusted life years"></svg>
-  </div>
-</div>
-<script>
-(function () {
-  const D = {"cases":[26984016.033445153,45052611.66319111,76881092.74831413,47623022.86395986],"daly":[9905600.607442169,17498943.265355013,31749527.274655078,18745894.8387555],"h_cases":{"edges":[0.0,2.7016,5.4032,8.1048,10.8064,13.508,16.2096,18.9112,21.6128,24.3144,27.016,29.7176,32.4192,35.1208,37.8224,40.524,43.2256,45.9272,48.6288,51.3304,54.032,56.7336,59.4351,62.1367,64.8383,67.5399,70.2415,72.9431,75.6447,78.3463,81.0479,83.7495,86.4511,89.1527,91.8543],"f":[0.0,0.0,0.0,0.0,4e-05,0.00043,0.00197,0.00638,0.01476,0.02677,0.04126,0.05501,0.06724,0.07538,0.07992,0.07913,0.07571,0.07101,0.0632,0.05657,0.04928,0.04153,0.03564,0.02959,0.02437,0.01988,0.0165,0.0133,0.01076,0.00871,0.00707,0.00569,0.00435,0.00357]},"h_daly":{"edges":[0.0,1.1374,2.2748,3.4123,4.5497,5.6871,6.8245,7.9619,9.0994,10.2368,11.3742,12.5116,13.649,14.7865,15.9239,17.0613,18.1987,19.3361,20.4736,21.611,22.7484,23.8858,25.0232,26.1607,27.2981,28.4355,29.5729,30.7103,31.8477,32.9852,34.1226,35.26,36.3974,37.5348,38.6723],"f":[0.0,0.0,0.0,3e-05,0.00046,0.00254,0.00817,0.01809,0.03156,0.04614,0.06032,0.07026,0.07679,0.07904,0.0776,0.0727,0.06687,0.05975,0.05236,0.0461,0.03932,0.03317,0.02747,0.02294,0.01963,0.01585,0.01295,0.01086,0.00875,0.00733,0.00597,0.00462,0.004,0.00339]}};
-  const $ = id => document.getElementById("gmo-" + id);
-  const fmt1 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 2 : 1);
-  const M = v => fmt1(v / 1e6) + "M";
-  function niceStep(max) {
-    const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
-    return (n < 1.5 ? 1 : n < 3.5 ? 2.5 : n < 7.5 ? 5 : 10) * p;
-  }
-  function drawHist(svg, h, sm) {
-    const W = Math.max(200, svg.clientWidth || 340), axis = 15, top = 4, H = 64 + top;
-    svg.style.height = H + "px";
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const e = h.edges, f = h.f, max = Math.max(...f), xmax = e[e.length - 1];
-    const x = v => (v / xmax) * W, y = v => (H - axis) - (v / max) * (H - axis - top);
-    const lo = sm[0] / 1e6, hi = sm[2] / 1e6, mid = sm[1] / 1e6;
-    let s = "";
-    for (let i = 0; i < f.length; i++) {
-      const c = (e[i] + e[i + 1]) / 2, inside = c >= lo && c <= hi;
-      const x0 = x(e[i]) + 0.6, w = Math.max(0.5, x(e[i + 1]) - x(e[i]) - 1.2);
-      s += `<rect x="${x0}" y="${y(f[i])}" width="${w}" height="${(H - axis) - y(f[i])}" fill="var(--azure)" fill-opacity="${inside ? 0.8 : 0.25}"/>`;
-    }
-    s += `<line x1="${x(mid)}" x2="${x(mid)}" y1="${top - 2}" y2="${H - axis}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2"/>`;
-    s += `<line x1="0" x2="${W}" y1="${H - axis + 0.5}" y2="${H - axis + 0.5}" stroke="var(--line)"/>`;
-    const step = niceStep(xmax);
-    for (let t = 0; t <= xmax + 1e-12; t += step) {
-      const tx = x(t), anchor = t === 0 ? "start" : (tx > W - 18 ? "end" : "middle");
-      const lab = t === 0 ? "0" : (+t.toPrecision(3)).toLocaleString("en") + "M";
-      s += `<text x="${tx}" y="${H - 2}" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--muted)" text-anchor="${anchor}">${lab}</text>`;
-    }
-    svg.innerHTML = s;
-  }
-  $("casesN").textContent = M(D.cases[1]);
-  $("dalyN").textContent = M(D.daly[1]);
-  $("casesR").textContent = `median · 90% range ${M(D.cases[0])}–${M(D.cases[2])}`;
-  $("dalyR").textContent = `median · 90% range ${M(D.daly[0])}–${M(D.daly[2])}`;
-  function draw() { drawHist($("hCases"), D.h_cases, D.cases); drawHist($("hDaly"), D.h_daly, D.daly); }
-  draw();
-  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
-})();
-</script>
-
-  </section>
-    <div class="tcards"><a class="tcard" id="pais-burden" href="pais-burden.html"><img src="thumbs/pais-burden.png" width="340" height="220" alt="" loading="lazy" decoding="async"><span class="tc-t">PAIS burden and ME</span></a></div>
-</section>
 <section id="t-research" class="tg">
   <h2 class="tg-h">How much research is there?</h2>
   <section id="burden-120" class="ov">
@@ -569,7 +485,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      more:end, and between page-only:start and page-only:end, are shown on the topic page only. Colours and fonts come from the page's tokens. -->
 <style>
 .bvr { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
-.bvr-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); align-items: start; }
+.bvr-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); align-items: start; }  /* one card (papers / trials switch): the full width */
 .bvr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; }
 .bvr-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
 .bvr-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.6rem; }
@@ -637,7 +553,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .bvr-sort { position: absolute; top: 0; right: 0; z-index: 2; width: 26px; height: 24px; display: grid; place-items: center; padding: 0;
   font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
 .bvr-sort:hover { background: var(--raise); }
-.bvr-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 </style>
 <div class="bvr">
   <div class="bvr-grid">
@@ -653,7 +568,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </div>
   </div>
   
-  <div class="bvr-foot"><span>Data: expanded/burden_interactive_2021-2025.json</span><span>v40</span></div>
 </div>
 <script>
 (function(){
@@ -879,7 +793,7 @@ const dlx=e=>window.dlExtra?window.dlExtra(e):0;
 // ---------- scatter
 function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into another element (square download)
   const host=opt?opt.host:$(id);host.innerHTML='';
-  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(W*0.62):Math.round(Math.max(420,Math.min(560,W*1.1))));  // landscape on desktop
+  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(Math.min(W*0.62,Math.max(440,innerHeight-380))):Math.round(Math.max(420,Math.min(560,W*1.1))));  // landscape on desktop, low enough that the whole card fits on the screen
   const M={l:50,r:14,t:12,b:46},fs=opt?15:(W<520?13:14),narrow=W<520;  // a little larger in the square download
   const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${m} per year against disease burden`},host);
   const X=ctx(m);if(!opt)texts(m,X);
@@ -1209,7 +1123,7 @@ const JOBS=[['bvr-sc-papers',()=>scatter('bvr-sc-papers','papers')],['bvr-sc-tri
   ['bvr-rk',()=>rank('bvr-rk',rkCard?rkCard.dataset.m:'papers')],['bvr-rk-ctry',crank]].filter(([id])=>$(id));
 const drawnW={};
 function redrawAll(){for(const k in drawnW)delete drawnW[k];draw();table();}
-function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'');
+function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'')+(w>=700?'h'+Math.round(innerHeight/20):'');
   if(w<240||drawnW[id]===k)return;drawnW[id]=k;f();});}
 // country pages (window.PAGE_COUNTRY = ISO code) open with that country picked, as if chosen in the picker
 if(window.PAGE_COUNTRY&&CNAME[window.PAGE_COUNTRY]&&CT.n[window.PAGE_COUNTRY])setCode(window.PAGE_COUNTRY);
@@ -1222,6 +1136,90 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
 
   </section>
     <div class="tcards"><a class="tcard" id="sources" href="sources.html"><img src="thumbs/sources.png" width="340" height="220" alt="" loading="lazy" decoding="async"><span class="tc-t">Papers and trials per year<span class="tc-s">131 diseases</span></span></a><a class="tcard" id="sex" href="sex.html"><img src="thumbs/sex.png" width="340" height="220" alt="" loading="lazy" decoding="async"><span class="tc-t">Research by which sex a disease mostly affects</span></a><a class="tcard" id="mecfs-countries" href="mecfs-countries.html"><img src="thumbs/mecfs-countries.png" width="340" height="220" alt="" loading="lazy" decoding="async"><span class="tc-t">ME/CFS papers by country<span class="tc-s">1996–2025</span></span></a></div>
+</section>
+<section id="t-people" class="tg">
+  <h2 class="tg-h">How many people have it?</h2>
+  <section id="global-burden" class="ov">
+    <header class="ov-head">
+      <h3><a href="global-burden.html">Global ME/CFS burden</a></h3>
+      <a class="open" href="global-burden.html">Open page →</a>
+    </header>
+<!-- Overview snapshot of the Global ME/CFS burden model: the two distribution cards (people and DALYs,
+     CCC, both post-COVID routes, now, medians). tools/build_catalog.py puts a small extract of
+     global_burden/model_output_2026-11-28.json in place of the data placeholder (the paths are in
+     catalog.json under "overview": "pick"), so the overview does not load the whole 380 KB model.
+     The bars are drawn the same way as drawHist() in burden_interactive.html (no reference diseases).
+     Ids and classes start with gmo-. -->
+<style>
+.gmo { display: grid; gap: 10px; --azure: #9fd8b5; }
+@media (min-width: 640px) { .gmo { grid-template-columns: 1fr 1fr; } }
+.gmo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 14px 10px; min-width: 0; }
+.gmo-lab { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.gmo-big { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
+.gmo-big .n { font-size: 2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.gmo-big .u { font-size: 1rem; }
+.gmo-range { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.gmo svg { display: block; width: 100%; margin-top: 8px; }
+</style>
+<div class="gmo" id="gmo-root">
+  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
+    <div class="gmo-lab">People living with it now · CCC</div>
+    <div class="gmo-big"><span class="n" id="gmo-casesN"></span><span class="u">people</span></div>
+    <div class="gmo-range" id="gmo-casesR"></div>
+    <svg id="gmo-hCases" role="img" aria-label="Distribution of people living with ME/CFS"></svg>
+  </div>
+  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
+    <div class="gmo-lab">Disease burden per year now · CCC</div>
+    <div class="gmo-big"><span class="n" id="gmo-dalyN"></span><span class="u">DALYs</span></div>
+    <div class="gmo-range" id="gmo-dalyR"></div>
+    <svg id="gmo-hDaly" role="img" aria-label="Distribution of disability-adjusted life years"></svg>
+  </div>
+</div>
+<script>
+(function () {
+  const D = {"cases":[26984016.033445153,45052611.66319111,76881092.74831413,47623022.86395986],"daly":[9905600.607442169,17498943.265355013,31749527.274655078,18745894.8387555],"h_cases":{"edges":[0.0,2.7016,5.4032,8.1048,10.8064,13.508,16.2096,18.9112,21.6128,24.3144,27.016,29.7176,32.4192,35.1208,37.8224,40.524,43.2256,45.9272,48.6288,51.3304,54.032,56.7336,59.4351,62.1367,64.8383,67.5399,70.2415,72.9431,75.6447,78.3463,81.0479,83.7495,86.4511,89.1527,91.8543],"f":[0.0,0.0,0.0,0.0,4e-05,0.00043,0.00197,0.00638,0.01476,0.02677,0.04126,0.05501,0.06724,0.07538,0.07992,0.07913,0.07571,0.07101,0.0632,0.05657,0.04928,0.04153,0.03564,0.02959,0.02437,0.01988,0.0165,0.0133,0.01076,0.00871,0.00707,0.00569,0.00435,0.00357]},"h_daly":{"edges":[0.0,1.1374,2.2748,3.4123,4.5497,5.6871,6.8245,7.9619,9.0994,10.2368,11.3742,12.5116,13.649,14.7865,15.9239,17.0613,18.1987,19.3361,20.4736,21.611,22.7484,23.8858,25.0232,26.1607,27.2981,28.4355,29.5729,30.7103,31.8477,32.9852,34.1226,35.26,36.3974,37.5348,38.6723],"f":[0.0,0.0,0.0,3e-05,0.00046,0.00254,0.00817,0.01809,0.03156,0.04614,0.06032,0.07026,0.07679,0.07904,0.0776,0.0727,0.06687,0.05975,0.05236,0.0461,0.03932,0.03317,0.02747,0.02294,0.01963,0.01585,0.01295,0.01086,0.00875,0.00733,0.00597,0.00462,0.004,0.00339]}};
+  const $ = id => document.getElementById("gmo-" + id);
+  const fmt1 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 2 : 1);
+  const M = v => fmt1(v / 1e6) + "M";
+  function niceStep(max) {
+    const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
+    return (n < 1.5 ? 1 : n < 3.5 ? 2.5 : n < 7.5 ? 5 : 10) * p;
+  }
+  function drawHist(svg, h, sm) {
+    const W = Math.max(200, svg.clientWidth || 340), axis = 15, top = 4, H = 64 + top;
+    svg.style.height = H + "px";
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const e = h.edges, f = h.f, max = Math.max(...f), xmax = e[e.length - 1];
+    const x = v => (v / xmax) * W, y = v => (H - axis) - (v / max) * (H - axis - top);
+    const lo = sm[0] / 1e6, hi = sm[2] / 1e6, mid = sm[1] / 1e6;
+    let s = "";
+    for (let i = 0; i < f.length; i++) {
+      const c = (e[i] + e[i + 1]) / 2, inside = c >= lo && c <= hi;
+      const x0 = x(e[i]) + 0.6, w = Math.max(0.5, x(e[i + 1]) - x(e[i]) - 1.2);
+      s += `<rect x="${x0}" y="${y(f[i])}" width="${w}" height="${(H - axis) - y(f[i])}" fill="var(--azure)" fill-opacity="${inside ? 0.8 : 0.25}"/>`;
+    }
+    s += `<line x1="${x(mid)}" x2="${x(mid)}" y1="${top - 2}" y2="${H - axis}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+    s += `<line x1="0" x2="${W}" y1="${H - axis + 0.5}" y2="${H - axis + 0.5}" stroke="var(--line)"/>`;
+    const step = niceStep(xmax);
+    for (let t = 0; t <= xmax + 1e-12; t += step) {
+      const tx = x(t), anchor = t === 0 ? "start" : (tx > W - 18 ? "end" : "middle");
+      const lab = t === 0 ? "0" : (+t.toPrecision(3)).toLocaleString("en") + "M";
+      s += `<text x="${tx}" y="${H - 2}" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--muted)" text-anchor="${anchor}">${lab}</text>`;
+    }
+    svg.innerHTML = s;
+  }
+  $("casesN").textContent = M(D.cases[1]);
+  $("dalyN").textContent = M(D.daly[1]);
+  $("casesR").textContent = `median · 90% range ${M(D.cases[0])}–${M(D.cases[2])}`;
+  $("dalyR").textContent = `median · 90% range ${M(D.daly[0])}–${M(D.daly[2])}`;
+  function draw() { drawHist($("hCases"), D.h_cases, D.cases); drawHist($("hDaly"), D.h_daly, D.daly); }
+  draw();
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
+})();
+</script>
+
+  </section>
+    <div class="tcards"><a class="tcard" id="pais-burden" href="pais-burden.html"><img src="thumbs/pais-burden.png" width="340" height="220" alt="" loading="lazy" decoding="async"><span class="tc-t">PAIS burden and ME</span></a></div>
 </section>
 <section id="t-money" class="tg">
   <h2 class="tg-h">How much funding does each disease get?</h2>
@@ -1285,7 +1283,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span class="stats">26 charts · 46 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v87 · built 2026-12-04</span>
+  <span class="ver">v88 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

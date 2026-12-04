@@ -188,6 +188,8 @@
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
+  The card takes the full width, also on the overview on desktop (v88); on desktop the plot is landscape and at most
+  the screen height minus 380px (at least 440px), so the whole card fits on screen.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
   countries. Part of the 120-disease interactive: the papers scatter plot has a country picker (a small panel, not a
   native <select>, whose phone list was too big; v54). Burden switch (v55, user's request): picking a country switches
@@ -250,8 +252,8 @@
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
 - Topics (v82–83, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
-  title, lead, sections): How many people have it? / How much research is there? / How much funding does each disease get? (v84) / What kind
-  of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
+  title, lead, sections): How much research is there? (first since v88: the papers scatter is the user's flagship chart) / How many
+  people have it? / How much funding does each disease get? (v84) / What kind of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
   topic filter buttons in the mockup were dropped (user's request). A visible section no topic names lands in "More".
   The contents bar lists topics with their pages. Cards use `docs/thumbs/<id>.png` (340 × 220), made by
   `python3 -I tools/make_thumbs.py` from the built pages (largest svg/canvas in the first `[data-dl]`; catalog
