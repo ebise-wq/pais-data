@@ -1160,7 +1160,7 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     function get(shape) {
       var cur = open.dataset.solid, i = Math.max(solids.indexOf(cur), wsolids.indexOf(cur), 0);
       var url = shape === "wide" ? wsolids[i] : solids[i];
-      var name = url.split("/").pop().replace(/\.png$/, "") + (shape === "wide" ? "-wide" : "") + ".png";
+      var name = url.split("/").pop().replace(/\\.png$/, "") + (shape === "wide" ? "-wide" : "") + ".png";
       btn.disabled = true; btn.classList.add("busy");
       var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
       fetchSave(url, name).then(done, function (e) { done(); window.open(url, "_blank"); console.error(e); });
