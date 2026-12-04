@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from chart_credit import add_credit
 
-VERSION = "v4"
+VERSION = "v5"
 YEARS = list(range(2018, 2031))
 DIS = ("mecfs", "long_covid")
 

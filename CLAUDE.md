@@ -210,7 +210,7 @@
   (RCDC + RECOVER spread evenly: $1.15B over FY2021–24, $662M over FY2025–29), the Netherlands (the user's ZonMw PAIS
   budget sheet, `nl_pais_budget.csv`, without the 8% overhead) and the EU (CORDIS, rule in `fetch_eu.py`; POINT added
   2026-12-04; since v78, user's request for accuracy, COVID-19 projects with long COVID as one listed aim count with an
-  equal share per aim, e.g. ORCHESTRA 1/4; the Horizon Europe funding-vs-burden chart keeps its own rule). v73, user's requests: charts in the framing charts' style (see-through fills with a line on top, rounded
+  equal share per aim, e.g. ORCHESTRA 1/4, and SilentFlame 1/4 for ME/CFS; the Horizon Europe funding-vs-burden chart keeps its own rule). v73, user's requests: charts in the framing charts' style (see-through fills with a line on top, rounded
   steps, names at the right end, no sharp corners); "ME/CFS + long COVID" with a plus. (1) Amounts: one image per funder
   behind a US / Netherlands / EU switch (`amounts_<us|nl|eu>.png`), long COVID (blue) stacked on ME/CFS (peach); no
   violet or pink (the user disliked them here). Later years lighter and dashed (committed only); the US stops at FY2025

@@ -50,16 +50,17 @@ then `python3 -I tools/build_catalog.py`.
   mentions long-term effects, read by hand. Rule:
   1. Main subject long COVID or ME/CFS: counted in full.
   2. A stated list of separate diseases (or pilots), ME/CFS or long COVID among them: an equal share per disease.
-  3. A COVID-19 project whose summary lists its aims (or the outcomes it studies), one of them long COVID or the
-     long-term effects of COVID-19: an equal share per listed aim, halved if that aim also covers something else.
+  3. A project whose summary lists its aims (or the outcomes it studies), one of them about long COVID (or the
+     long-term effects of COVID-19) or ME/CFS: an equal share per listed aim, halved if that aim also covers
+     something else.
 
   Rule 3 changed on 2026-12-04, after the totals were known: before, these projects were left out, which gave long
-  COVID €23.0M. The user asked for the more accurate figure in these charts. An equal share per aim is a rough guess
+  COVID €23.0M and ME/CFS €8.9M (SilentFlame now adds €0.63M). The user asked for the more accurate figure in these charts. An equal share per aim is a rough guess
   of how the money was split: summaries don't give budgets per aim. (The Horizon Europe funding-vs-burden chart,
   `../horizon_europe/`, uses its own rule for all diseases alike and is not changed.)
 
   The EU contribution (not the partners' own money) is spread evenly over each project's days, per calendar year.
-  Counted, €48.5M in all (ME/CFS €8.9M, long COVID €39.6M):
+  Counted, €49.1M in all (ME/CFS €9.5M, long COVID €39.6M):
 
   | Project | Programme | Dates | EU contribution | Counted as |
   |---|---|---|---|---|
@@ -76,11 +77,11 @@ then `python3 -I tools/build_catalog.py`.
   | ID-DarkMatter-NCD (infections and 6 immune diseases) | Horizon Europe | 2024–2028 | €7.19M | 1/6 ME/CFS, 1/6 long COVID |
   | CONTESTED BIOS (autobiographies of long COVID and ME/CFS) | MSCA fellowship | 2024–2026 | €0.14M | 1/2 each |
   | DISCOVER-ME (biomarkers and classification) | Horizon Europe | 2026–2030 | €7.59M | ME/CFS |
+  | SilentFlame (gut-bacteria flagellins; 2 aims, one antibodies in a panel of conditions incl. ME) | ERC Advanced Grant | 2025–2029 | €2.50M | 1/4 ME/CFS (€0.63M) |
   | NutriWell (AI nutrition; 3 pilots, one long COVID recovery) | Horizon Europe, EIC | 2026–2028 | €0.50M | 1/3 long COVID |
 
   Left out because the disease is only a setting, an example or a test case: CoVICIS (€10.0M, variant surveillance;
-  long COVID only as the setting of one reinfection question), SilentFlame (€2.5M, ERC; gut bacteria in a panel of
-  inflammatory and autoimmune conditions, with Crohn's and ME named as examples), MAHOD (€0.18M, data methods tested
+  long COVID only as the setting of one reinfection question), MAHOD (€0.18M, data methods tested
   on long COVID data), AI4Deliberation (€3.0M, long COVID one topic of a deliberation pilot). Left out as networking,
   not research: BRAINN (€1.09M, a twinning network on COVID-19 and the brain) and the COST Action EUROMENE
   (2016–2020). Also not counted: the 2026 Horizon Europe topic on post-infection
@@ -111,7 +112,7 @@ then `python3 -I tools/build_catalog.py`.
 - Share of the grants budget for health research, both diseases, 2025: the Netherlands 1.5% (1.4–2.1% a year since
   2021), NIH 0.50% (0.03–0.04% before 2021, up to 0.86% in 2023, mostly RECOVER), the EU 0.31% (up to 0.37% in
   2024; 0.22% under the old rule 3).
-- ME/CFS alone, 2025: the Netherlands 0.40% (0.38–0.49% a year since 2021), NIH 0.025%, the EU 0.011% (about
+- ME/CFS alone, 2025: the Netherlands 0.40% (0.38–0.49% a year since 2021), NIH 0.025%, the EU 0.016% (about
   0.05–0.09% in 2026–2029 with DISCOVER-ME).
 - Amounts: NIH €258–400M a year in 2021–2024 and €215M in 2025 (ME/CFS €11–14M of it); the Netherlands €8–15M a year;
   the EU up to €9.4M a year (2024).

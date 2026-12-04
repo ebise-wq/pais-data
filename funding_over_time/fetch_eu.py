@@ -9,10 +9,10 @@ Rule:
 1. A project whose main subject is long COVID (post-COVID condition) or ME/CFS counts in full.
 2. A project that studies a stated list of separate diseases (or pilots), one or more of them ME/CFS or long COVID,
    counts with an equal share per disease.
-3. A COVID-19 project whose summary lists its aims (or the outcomes it studies), one of them long COVID or the
-   long-term effects of COVID-19, counts with an equal share per listed aim; if that aim also covers something else,
-   its share is halved. (Until 2026-12-04 these projects were left out; the user asked for the more accurate figure
-   for the funding-over-time charts. The README lists each share.)
+3. A project whose summary lists its aims (or the outcomes it studies), one of them about long COVID (or the
+   long-term effects of COVID-19) or ME/CFS, counts with an equal share per listed aim; if that aim also covers
+   something else, its share is halved. (Until 2026-12-04 these projects were left out; the user asked for the more
+   accurate figure for the funding-over-time charts. The README lists each share.)
 Left out: projects where long COVID is only a setting, an example or a test case, and networking or twinning grants.
 Every search hit not in INCLUDE, LEFT_OUT or NOT_ABOUT is printed, so a new project shows up on the next run.
 """
@@ -49,13 +49,14 @@ INCLUDE = {
     "101046016": (0, 1 / 6, "Rule 3, 3 aims: immunity, clinical course and long-term follow-up incl. long COVID (half), schools"),
     "101057302": (0, 1 / 2, "Rule 3, 2 outcomes: severe COVID-19 and its long-term complications"),
     "101057100": (0, 1 / 4, "Rule 3, 4 outcomes: critical COVID-19, MIS-C/A, long COVID, vaccine failure"),
+    "101142834": (1 / 4, 0, "Rule 3, 2 aims: antibodies to gut-bacteria flagellins in a panel of conditions incl. ME (half), "
+                            "silent flagellin's role in the gut and immunity"),
 }
 # Long COVID or ME/CFS only as a setting, example or test case; networking grants
 LEFT_OUT = {
     "101046041": "CoVICIS: COVID-19 variant surveillance; long COVID only as the setting of one reinfection question",
     "101178806": "AI4Deliberation: long COVID only as a topic of a deliberation pilot",
     "101079001": "BRAINN: twinning network on COVID-19 and the brain (networking and training, like EUROMENE)",
-    "101142834": "SilentFlame: gut bacteria and immunity in a panel of inflammatory and autoimmune conditions; Crohn's and ME named as examples",
     "101106986": "MAHOD: data-analysis methods, tested on long COVID and narcolepsy data",
 }
 # Hits that are not about either disease (CFS as an abbreviation, "post-COVID" economy or education, post-infectious IBS ...)
