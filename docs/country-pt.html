@@ -334,6 +334,18 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 /* Country link on the overview and the country pages */
 .flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
 .cty-wrap { margin-top: 1.3rem; display: grid; gap: 0.4rem; justify-items: start; }
+/* Wider screens (v89, user's request): the header in two columns, the country link at the right, level with the byline;
+   the list of countries opens over the page so the header keeps its height. */
+@media (min-width: 820px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: 2.5rem; align-items: end; }
+  .hero h1 { font-size: min(5.2rem, 7vw); }               /* tablets: the title stays on one line beside the country link */
+  .hero .kicker { font-size: min(1.7rem, 2.7vw); }
+  .hero .cty-wrap { margin-top: 0; justify-items: stretch; }
+  .hero .cty { max-width: none; }
+  .hero .cty-more { position: relative; }
+  .hero .cty-more[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+}
 .cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
   background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
 .cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
@@ -1218,7 +1230,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v88 · built 2026-12-04</span>
+  <span class="ver">v89 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

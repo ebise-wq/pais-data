@@ -334,6 +334,18 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 /* Country link on the overview and the country pages */
 .flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
 .cty-wrap { margin-top: 1.3rem; display: grid; gap: 0.4rem; justify-items: start; }
+/* Wider screens (v89, user's request): the header in two columns, the country link at the right, level with the byline;
+   the list of countries opens over the page so the header keeps its height. */
+@media (min-width: 820px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: 2.5rem; align-items: end; }
+  .hero h1 { font-size: min(5.2rem, 7vw); }               /* tablets: the title stays on one line beside the country link */
+  .hero .kicker { font-size: min(1.7rem, 2.7vw); }
+  .hero .cty-wrap { margin-top: 0; justify-items: stretch; }
+  .hero .cty { max-width: none; }
+  .hero .cty-more { position: relative; }
+  .hero .cty-more[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+}
 .cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
   background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
 .cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
@@ -404,15 +416,16 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 </style>
 </head>
 <body>
-<div class="wrap top">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap&text=%F0%9F%87%A6%F0%9F%87%BA%F0%9F%87%A6%F0%9F%87%B9%F0%9F%87%A7%F0%9F%87%AA%F0%9F%87%A8%F0%9F%87%A6%F0%9F%87%A9%F0%9F%87%B0%F0%9F%87%AB%F0%9F%87%AE%F0%9F%87%AB%F0%9F%87%B7%F0%9F%87%A9%F0%9F%87%AA%F0%9F%87%AC%F0%9F%87%B7%F0%9F%87%AE%F0%9F%87%AA%F0%9F%87%AE%F0%9F%87%B1%F0%9F%87%AE%F0%9F%87%B9%F0%9F%87%AF%F0%9F%87%B5%F0%9F%87%B3%F0%9F%87%B1%F0%9F%87%B3%F0%9F%87%BF%F0%9F%87%B3%F0%9F%87%B4%F0%9F%87%B5%F0%9F%87%B1%F0%9F%87%B5%F0%9F%87%B9%F0%9F%87%B0%F0%9F%87%B7%F0%9F%87%AA%F0%9F%87%B8%F0%9F%87%B8%F0%9F%87%AA%F0%9F%87%A8%F0%9F%87%AD%F0%9F%87%AC%F0%9F%87%A7%F0%9F%87%BA%F0%9F%87%B8">
+<div class="wrap top hero">
+  <div class="hero-l">
   <h1>Data &amp; Graphs</h1>
   <p class="kicker"><a href="https://www.howtosolveadisease.org/">How To Solve A Disease<span>?</span></a><a class="blog-btn" href="https://www.howtosolveadisease.org/"><b class="bb-l">Read the blog</b><b class="bb-s">Blog</b> <span aria-hidden="true">→</span></a></p>
   <p class="tagline">Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.</p>
   <p class="byline">By Siebe Rozendal · <a href="https://x.com/PatientPersists" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/in/sieberozendal/" target="_blank" rel="noopener">LinkedIn</a>
     <span class="upd">Last updated 4 Dec 2026</span></p>
-</div>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap&text=%F0%9F%87%A6%F0%9F%87%BA%F0%9F%87%A6%F0%9F%87%B9%F0%9F%87%A7%F0%9F%87%AA%F0%9F%87%A8%F0%9F%87%A6%F0%9F%87%A9%F0%9F%87%B0%F0%9F%87%AB%F0%9F%87%AE%F0%9F%87%AB%F0%9F%87%B7%F0%9F%87%A9%F0%9F%87%AA%F0%9F%87%AC%F0%9F%87%B7%F0%9F%87%AE%F0%9F%87%AA%F0%9F%87%AE%F0%9F%87%B1%F0%9F%87%AE%F0%9F%87%B9%F0%9F%87%AF%F0%9F%87%B5%F0%9F%87%B3%F0%9F%87%B1%F0%9F%87%B3%F0%9F%87%BF%F0%9F%87%B3%F0%9F%87%B4%F0%9F%87%B5%F0%9F%87%B1%F0%9F%87%B5%F0%9F%87%B9%F0%9F%87%B0%F0%9F%87%B7%F0%9F%87%AA%F0%9F%87%B8%F0%9F%87%B8%F0%9F%87%AA%F0%9F%87%A8%F0%9F%87%AD%F0%9F%87%AC%F0%9F%87%A7%F0%9F%87%BA%F0%9F%87%B8">
-<div class="wrap cty-wrap">
+  </div>
+<div class="cty-wrap">
   <a class="cty" id="cty" href="#cty-list"><span class="flag cty-f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span><span class="cty-t">ME/CFS in your country</span><span class="cty-a" aria-hidden="true">→</span></a>
   <details class="cty-more" id="cty-list"><summary>Other countries (24)</summary><ul class="cty-list"><li><a href="country-au.html"><span class="flag" aria-hidden="true">🇦🇺</span>Australia</a></li><li><a href="country-at.html"><span class="flag" aria-hidden="true">🇦🇹</span>Austria</a></li><li><a href="country-be.html"><span class="flag" aria-hidden="true">🇧🇪</span>Belgium</a></li><li><a href="country-ca.html"><span class="flag" aria-hidden="true">🇨🇦</span>Canada</a></li><li><a href="country-dk.html"><span class="flag" aria-hidden="true">🇩🇰</span>Denmark</a></li><li><a href="country-fi.html"><span class="flag" aria-hidden="true">🇫🇮</span>Finland</a></li><li><a href="country-fr.html"><span class="flag" aria-hidden="true">🇫🇷</span>France</a></li><li><a href="country-de.html"><span class="flag" aria-hidden="true">🇩🇪</span>Germany</a></li><li><a href="country-gr.html"><span class="flag" aria-hidden="true">🇬🇷</span>Greece</a></li><li><a href="country-ie.html"><span class="flag" aria-hidden="true">🇮🇪</span>Ireland</a></li><li><a href="country-il.html"><span class="flag" aria-hidden="true">🇮🇱</span>Israel</a></li><li><a href="country-it.html"><span class="flag" aria-hidden="true">🇮🇹</span>Italy</a></li><li><a href="country-jp.html"><span class="flag" aria-hidden="true">🇯🇵</span>Japan</a></li><li><a href="country-nl.html"><span class="flag" aria-hidden="true">🇳🇱</span>Netherlands</a></li><li><a href="country-nz.html"><span class="flag" aria-hidden="true">🇳🇿</span>New Zealand</a></li><li><a href="country-no.html"><span class="flag" aria-hidden="true">🇳🇴</span>Norway</a></li><li><a href="country-pl.html"><span class="flag" aria-hidden="true">🇵🇱</span>Poland</a></li><li><a href="country-pt.html"><span class="flag" aria-hidden="true">🇵🇹</span>Portugal</a></li><li><a href="country-kr.html"><span class="flag" aria-hidden="true">🇰🇷</span>South Korea</a></li><li><a href="country-es.html"><span class="flag" aria-hidden="true">🇪🇸</span>Spain</a></li><li><a href="country-se.html"><span class="flag" aria-hidden="true">🇸🇪</span>Sweden</a></li><li><a href="country-ch.html"><span class="flag" aria-hidden="true">🇨🇭</span>Switzerland</a></li><li><a href="country-gb.html"><span class="flag" aria-hidden="true">🇬🇧</span>United Kingdom</a></li><li><a href="country-us.html"><span class="flag" aria-hidden="true">🇺🇸</span>United States</a></li></ul></details>
 </div>
@@ -458,6 +471,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       .then(function (j) { if (j && j.country && !set(j.country)) reset(); }).catch(function () {});
 })();
 </script>
+</div>
 <nav class="toc" id="toc" aria-label="Contents">
   <div class="wrap">
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
@@ -1283,7 +1297,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span class="stats">26 charts · 46 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v88 · built 2026-12-04</span>
+  <span class="ver">v89 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

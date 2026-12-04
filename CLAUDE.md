@@ -71,6 +71,9 @@
   row and the small Substack name links there too; every footer has "Blog: How To Solve A Disease?". Blog links open
   in the same tab (one site with the blog), except in the artifact copy. The user plans to move to their own domain
   (blog at www.howtosolveadisease.org on Substack, this site at data.howtosolveadisease.org on Vercel; done in v56).
+- Header in two columns from 820px wide (v89, user's request: it sat on the left while the chart below spans the page):
+  title, blog line and byline on the left (`.hero-l`), the country link at the right, level with the byline; the title
+  and blog line shrink with the screen on tablets so the title stays on one line; the country list opens over the page.
 - Under the overview header: "By Siebe Rozendal" with links to X and LinkedIn (from `"author"` in `catalog.json`)
   and "Last updated" (the build date).
 - Contents (v19): one slim bar under the header, sticky while scrolling and collapsed by default, in

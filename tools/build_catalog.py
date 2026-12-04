@@ -1355,15 +1355,17 @@ def blog_a(text, cls=""):
 
 
 def body():
-    return f"""<div class="wrap top">
+    return f"""{FLAG_FONT}
+<div class="wrap top hero">
+  <div class="hero-l">
   <h1>{title_html}</h1>
   <p class="kicker">{blog_a(sub_html)}{blog_a('<b class="bb-l">Read the blog</b><b class="bb-s">Blog</b> <span aria-hidden="true">→</span>', "blog-btn")}</p>
   <p class="tagline">{e(CAT['tagline'])}</p>
   <p class="byline">By {e(CAT['author']['name'])} · {" · ".join(link(l["url"], e(l["label"])) for l in CAT['author']['links'])}
     <span class="upd">Last updated {nice_date(built)}</span></p>
-</div>
-{FLAG_FONT}
+  </div>
 {country_cta()}
+</div>
 {toc_html()}
 <main class="wrap overview">
 {topics_html()}
@@ -1476,7 +1478,7 @@ def country_cta():
     data = {r["iso2"]: {"n": r["name_in"], "h": country_href(r)} for r in COUNTRIES}
     pin = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>')
-    return f"""<div class="wrap cty-wrap">
+    return f"""<div class="cty-wrap">
   <a class="cty" id="cty" href="#cty-list"><span class="flag cty-f">{pin}</span><span class="cty-t">ME/CFS in your country</span><span class="cty-a" aria-hidden="true">→</span></a>
   <details class="cty-more" id="cty-list"><summary>Other countries ({len(COUNTRIES)})</summary>{country_list_html()}</details>
 </div>
@@ -1823,6 +1825,18 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 /* Country link on the overview and the country pages */
 .flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
 .cty-wrap { margin-top: 1.3rem; display: grid; gap: 0.4rem; justify-items: start; }
+/* Wider screens (v89, user's request): the header in two columns, the country link at the right, level with the byline;
+   the list of countries opens over the page so the header keeps its height. */
+@media (min-width: 820px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: 2.5rem; align-items: end; }
+  .hero h1 { font-size: min(5.2rem, 7vw); }               /* tablets: the title stays on one line beside the country link */
+  .hero .kicker { font-size: min(1.7rem, 2.7vw); }
+  .hero .cty-wrap { margin-top: 0; justify-items: stretch; }
+  .hero .cty { max-width: none; }
+  .hero .cty-more { position: relative; }
+  .hero .cty-more[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+}
 .cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
   background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
 .cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
