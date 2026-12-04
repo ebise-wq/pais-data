@@ -24,7 +24,8 @@ through grants, while the US has no such stream. Comparing with the grants budge
 - Charts, in the style of the framing charts (`../framing/plot_stack.py`): `amounts_us.png`, `amounts_nl.png`,
   `amounts_eu.png` (ME/CFS with long COVID stacked on top, € million per year, one image per funder, chosen with a
   switch on the page) and `grants_share_both.png`, `_mecfs.png`, `_long_covid.png` (lines, % of the grants budget,
-  2018–2025). Copies on solid green in `solid/`, landscape copies in `wide/` (and `wide/solid/`).
+  2018–2025). Copies on solid green in `solid/`, landscape copies in `wide/` (and `wide/solid/`), and square copies on
+  solid green for downloads in `square/solid/` (2400 × 2400 px).
 
 Run from the repo root: `python3 -I funding_over_time/fetch_eu.py`, then `python3 -I funding_over_time/analyse.py`,
 then `python3 -I tools/build_catalog.py`.

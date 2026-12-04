@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 76,
+  "page_version": 77,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -351,7 +351,8 @@
           "caption": "€ million per year, long COVID stacked on ME/CFS, one funder at a time. Lighter: committed for later years.",
           "script": "funding_over_time/analyse.py",
           "solid": true,
-          "wide": true
+          "wide": true,
+          "square": true
         },
         {
           "file": "funding_over_time/grants_share_both.png",
@@ -370,7 +371,8 @@
           "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2.5bn a year).",
           "script": "funding_over_time/analyse.py",
           "solid": true,
-          "wide": true
+          "wide": true,
+          "square": true
         }
       ],
       "data": [

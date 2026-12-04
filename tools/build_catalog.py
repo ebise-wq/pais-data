@@ -146,6 +146,11 @@ def wide_of(f):
 WIDE_MQ = "(min-width: 800px)"
 
 
+def square_of(f):
+    """A chart's square copy, for downloads only (solid background): <folder>/square/<name>; see solid_of."""
+    return os.path.join(os.path.dirname(f), "square", os.path.basename(f))
+
+
 def solid_of(f):
     """A chart's copy on solid green, for sharing on white pages: <folder>/solid/<name>."""
     return os.path.join(os.path.dirname(f), "solid", os.path.basename(f))
@@ -179,7 +184,8 @@ for s in (u for sec in sections for u in units(sec)):
             catalogued.update(expand(t)["files"])
         for _, f, _ in views_of(item):
             extra = ([solid_of(f)] if item.get("solid") else []) + \
-                    ([wide_of(f)] + ([solid_of(wide_of(f))] if item.get("solid") else []) if item.get("wide") else [])
+                    ([wide_of(f)] + ([solid_of(wide_of(f))] if item.get("solid") else []) if item.get("wide") else []) + \
+                    ([solid_of(square_of(f))] if item.get("square") and item.get("solid") else [])
             for x in extra:
                 if not os.path.exists(x):
                     sys.exit(f"Missing chart copy: {x}")
@@ -298,10 +304,14 @@ def chart_card(c, bare=False):
     toggle, views = "", ""
     v = views_of(c)
     wide_attrs = ""
+    col = lambda fn: e("|".join(fn(x) for _, x, _ in v))
     if wide:
-        col = lambda fn: e("|".join(fn(x) for _, x, _ in v))
-        wide_attrs = (f' data-wide="{col(lambda x: IMG_BASE + wide_of(x))}" data-wraws="{col(lambda x: RAW + wide_of(x))}"'
-                      + (f' data-wsolids="{col(lambda x: RAW + solid_of(wide_of(x)))}"' if solid else ""))
+        wide_attrs = f' data-wide="{col(lambda x: IMG_BASE + wide_of(x))}" data-wraws="{col(lambda x: RAW + wide_of(x))}"'
+    # Download menu (also on the overview): the solid wide and square copies of each view.
+    if solid and c.get("wide"):
+        wide_attrs += f' data-wsolids="{col(lambda x: RAW + solid_of(wide_of(x)))}"'
+    if solid and c.get("square"):
+        wide_attrs += f' data-ssolids="{col(lambda x: RAW + solid_of(square_of(x)))}"'
     if len(v) > 1:
         # Images with the same layout; the switches pick which one shows.
         col = lambda fn: e("|".join(fn(x) for _, x, _ in v))
@@ -673,7 +683,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Portrait charts without a landscape copy: no taller than the screen on desktop. */
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
-.overview .dl { display: none; }
+.overview .dl:not(.dl-png) { display: none; }
 .dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
 /* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
 .dl:has(+ .stk.stuck) { z-index: 3; }
@@ -900,6 +910,7 @@ document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(funct
     var w = WIDE.matches && wides.length;
     img.src = srcs[i]; if (source) source.srcset = wides[i];
     open.dataset.full = w ? wides[i] : srcs[i];
+    fig.dataset.vi = i;   // the view on screen, for the download menu
     var so = w && wsolids.length ? wsolids[i] : solids[i];
     if (so) open.dataset.solid = so;
     if (path && paths[i]) path.textContent = paths[i];
@@ -1131,10 +1142,9 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     });
   });
 })();
-// Download for PNG charts (topic pages): the solid-background copy of the view on screen (it works on white pages,
-// e.g. Substack or X). Charts with a landscape copy get a menu: tall (phone) or wide.
+// Download for PNG charts (topic pages and overview): the solid-background copy of the view on screen (it works on
+// white pages, e.g. Substack or X). Charts with a landscape or square copy get a menu: tall (phone), wide, square.
 (function () {
-  if (document.querySelector("main.overview")) return;
   function fetchSave(url, name) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
       var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
@@ -1145,22 +1155,25 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     var open = fig.querySelector(".chart-img[data-solid]");
     if (!open) return;
     var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
-    var solids = sp("solids"), wsolids = sp("wsolids");
+    var solids = sp("solids"), wsolids = sp("wsolids"), ssolids = sp("ssolids");
     if (!solids.length) solids = [open.dataset.solid];
+    var shapes = [["tall", "Tall (phone)", solids, ""]];
+    if (wsolids.length) shapes.push(["wide", "Wide", wsolids, "-wide"]);
+    if (ssolids.length) shapes.push(["square", "Square", ssolids, "-square"]);
     var box = document.createElement("div"); box.className = "dl dl-png";
     box.innerHTML = '<button type="button" class="dl-btn" aria-label="Download" title="Download">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
-      (wsolids.length ? '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-shape="tall">Tall (phone)</button>' +
-        '<button type="button" role="menuitem" data-shape="wide">Wide</button></div>' : "");
+      (shapes.length > 1 ? '<div class="dl-menu" role="menu" hidden>' + shapes.map(function (s) {
+        return '<button type="button" role="menuitem" data-shape="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' : "");
     fig.insertBefore(box, fig.firstChild);
     var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
     function place() { box.style.top = (open.offsetTop + 4) + "px"; }
     place(); if (window.ResizeObserver) new ResizeObserver(place).observe(fig);
     function get(shape) {
-      var cur = open.dataset.solid, i = Math.max(solids.indexOf(cur), wsolids.indexOf(cur), 0);
-      var url = shape === "wide" ? wsolids[i] : solids[i];
-      var name = url.split("/").pop().replace(/\\.png$/, "") + (shape === "wide" ? "-wide" : "") + ".png";
+      var s = shapes.filter(function (x) { return x[0] === shape; })[0], i = +(fig.dataset.vi || 0);
+      var url = s[2][i] || s[2][0];
+      var name = url.split("/").pop().replace(/\\.png$/, "") + s[3] + ".png";
       btn.disabled = true; btn.classList.add("busy");
       var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
       fetchSave(url, name).then(done, function (e) { done(); window.open(url, "_blank"); console.error(e); });

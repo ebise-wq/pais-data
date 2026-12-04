@@ -93,7 +93,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Portrait charts without a landscape copy: no taller than the screen on desktop. */
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
-.overview .dl { display: none; }
+.overview .dl:not(.dl-png) { display: none; }
 .dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
 /* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
 .dl:has(+ .stk.stuck) { z-index: 3; }
@@ -323,7 +323,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
     </header>
     <p class="finding">Dedicated research money for ME/CFS and long COVID as a share of each funder&#x27;s grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.22%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.011%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €5.6M. Dutch long COVID money ends in 2028.</p>
     <div class="charts">
-      <figure class="chart" data-keys="0|1|2" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_eu.png" data-paths="funding_over_time/amounts_us.png|funding_over_time/amounts_nl.png|funding_over_time/amounts_eu.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_eu.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_eu.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_eu.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_eu.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_eu.png">
+      <figure class="chart" data-keys="0|1|2" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_eu.png" data-paths="funding_over_time/amounts_us.png|funding_over_time/amounts_nl.png|funding_over_time/amounts_eu.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_eu.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_eu.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_eu.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_eu.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_eu.png" data-ssolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/amounts_eu.png">
         <div class="switches"><div class="toggle" role="group" aria-label="Chart view"><button type="button" data-sw="0" data-v="0" aria-pressed="true">US</button><button type="button" data-sw="0" data-v="1" aria-pressed="false">Netherlands</button><button type="button" data-sw="0" data-v="2" aria-pressed="false">EU</button></div></div>
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_us.png" data-title="ME/CFS + long COVID funding" aria-label="Open ME/CFS + long COVID funding full size">
           <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png" width="4200" height="2329"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png" width="1560" height="2017" alt="ME/CFS + long COVID funding" loading="lazy" decoding="async"></picture>
@@ -338,7 +338,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
           </div>
         </figcaption>
       </figure>
-      <figure class="chart" data-keys="0|1|2" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_long_covid.png" data-paths="funding_over_time/grants_share_both.png|funding_over_time/grants_share_mecfs.png|funding_over_time/grants_share_long_covid.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_long_covid.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_long_covid.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_long_covid.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_long_covid.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_long_covid.png">
+      <figure class="chart" data-keys="0|1|2" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_long_covid.png" data-paths="funding_over_time/grants_share_both.png|funding_over_time/grants_share_mecfs.png|funding_over_time/grants_share_long_covid.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_long_covid.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_long_covid.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_long_covid.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_long_covid.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_long_covid.png" data-ssolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/grants_share_long_covid.png">
         <div class="switches"><div class="toggle" role="group" aria-label="Chart view"><button type="button" data-sw="0" data-v="0" aria-pressed="true">Both</button><button type="button" data-sw="0" data-v="1" aria-pressed="false">ME/CFS</button><button type="button" data-sw="0" data-v="2" aria-pressed="false">Long COVID</button></div></div>
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_both.png" data-title="Share of the grants budget for health research" aria-label="Open Share of the grants budget for health research full size">
           <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png" width="4200" height="2329"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png" width="1560" height="2017" alt="Share of the grants budget for health research" loading="lazy" decoding="async"></picture>
@@ -389,7 +389,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v76 · built 2026-12-04</span>
+  <span class="ver">v77 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -416,6 +416,7 @@ document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(funct
     var w = WIDE.matches && wides.length;
     img.src = srcs[i]; if (source) source.srcset = wides[i];
     open.dataset.full = w ? wides[i] : srcs[i];
+    fig.dataset.vi = i;   // the view on screen, for the download menu
     var so = w && wsolids.length ? wsolids[i] : solids[i];
     if (so) open.dataset.solid = so;
     if (path && paths[i]) path.textContent = paths[i];
@@ -647,10 +648,9 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     });
   });
 })();
-// Download for PNG charts (topic pages): the solid-background copy of the view on screen (it works on white pages,
-// e.g. Substack or X). Charts with a landscape copy get a menu: tall (phone) or wide.
+// Download for PNG charts (topic pages and overview): the solid-background copy of the view on screen (it works on
+// white pages, e.g. Substack or X). Charts with a landscape or square copy get a menu: tall (phone), wide, square.
 (function () {
-  if (document.querySelector("main.overview")) return;
   function fetchSave(url, name) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
       var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
@@ -661,22 +661,25 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     var open = fig.querySelector(".chart-img[data-solid]");
     if (!open) return;
     var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
-    var solids = sp("solids"), wsolids = sp("wsolids");
+    var solids = sp("solids"), wsolids = sp("wsolids"), ssolids = sp("ssolids");
     if (!solids.length) solids = [open.dataset.solid];
+    var shapes = [["tall", "Tall (phone)", solids, ""]];
+    if (wsolids.length) shapes.push(["wide", "Wide", wsolids, "-wide"]);
+    if (ssolids.length) shapes.push(["square", "Square", ssolids, "-square"]);
     var box = document.createElement("div"); box.className = "dl dl-png";
     box.innerHTML = '<button type="button" class="dl-btn" aria-label="Download" title="Download">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
-      (wsolids.length ? '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-shape="tall">Tall (phone)</button>' +
-        '<button type="button" role="menuitem" data-shape="wide">Wide</button></div>' : "");
+      (shapes.length > 1 ? '<div class="dl-menu" role="menu" hidden>' + shapes.map(function (s) {
+        return '<button type="button" role="menuitem" data-shape="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' : "");
     fig.insertBefore(box, fig.firstChild);
     var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
     function place() { box.style.top = (open.offsetTop + 4) + "px"; }
     place(); if (window.ResizeObserver) new ResizeObserver(place).observe(fig);
     function get(shape) {
-      var cur = open.dataset.solid, i = Math.max(solids.indexOf(cur), wsolids.indexOf(cur), 0);
-      var url = shape === "wide" ? wsolids[i] : solids[i];
-      var name = url.split("/").pop().replace(/\.png$/, "") + (shape === "wide" ? "-wide" : "") + ".png";
+      var s = shapes.filter(function (x) { return x[0] === shape; })[0], i = +(fig.dataset.vi || 0);
+      var url = s[2][i] || s[2][0];
+      var name = url.split("/").pop().replace(/\.png$/, "") + s[3] + ".png";
       btn.disabled = true; btn.classList.add("busy");
       var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
       fetchSave(url, name).then(done, function (e) { done(); window.open(url, "_blank"); console.error(e); });

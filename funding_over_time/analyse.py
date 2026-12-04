@@ -4,7 +4,7 @@ Run from the repo root, after fetch_eu.py: python3 -I funding_over_time/analyse.
 Writes funding_over_time/funding_by_year_2018-2030.csv and two charts: amounts_<funder>.png (ME/CFS with long COVID
 stacked on top, one image per funder: us, nl, eu) and grants_share_<view>.png (share of each funder's health research grants
 budget; both diseases, ME/CFS or long COVID). Each is transparent for the page, on solid green in solid/, and
-landscape in wide/. Reads Eurostat's GBARD table (cached in cache/).
+landscape in wide/, square copies for downloads in square/solid/. Reads Eurostat's GBARD table (cached in cache/).
 Method and choices: funding_over_time/README.md.
 """
 import csv
@@ -163,9 +163,12 @@ def glow(fig):
     return ax
 
 
-def save(fig, path):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=300, transparent=True)
+def save(fig, path, transparent=True):
+    """A transparent PNG (for the page) and a copy on the page's glow in solid/. Square copies are for downloads
+    only, so they get the solid copy alone."""
+    if transparent:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        fig.savefig(path, dpi=300, transparent=True)
     solid = os.path.join(os.path.dirname(path), "solid", os.path.basename(path))
     os.makedirs(os.path.dirname(solid), exist_ok=True)
     bg = glow(fig)
@@ -207,47 +210,60 @@ def nice_ticks(top):
     return [i * step for i in range(int(top / step + 1e-9) + 1)]
 
 
-def frame(wide, title, sub):
-    fig = plt.figure(figsize=(14, 7.6) if wide else (5.2, 6.6))
-    fs = 15 if wide else 12.5
-    t = fig.text(M, 0.93 if wide else 0.955, title, fontsize=26 if wide else 19, fontweight="bold", va="baseline")
+# Three shapes: tall (phone, on the page), wide (desktop topic pages) and square (download only).
+SHAPES = {
+    "tall": dict(size=(5.2, 6.6), fs=12.5, title=(0.955, 19), sub=(0.918, 12), ax=(0.2, 0.63), lab=(104, 112),
+                 foot=(0.075, 10), one_line=False, step1=5, pad=0),
+    "wide": dict(size=(14, 7.6), fs=15, title=(0.93, 26), sub=(0.885, 15), ax=(0.17, 0.64), lab=(150, 150),
+                 foot=(0.06, 12), one_line=True, step1=99, pad=0.02),
+    "square": dict(size=(8, 8), fs=14.5, title=(0.94, 24), sub=(0.902, 14), ax=(0.19, 0.64), lab=(150, 150),
+                   foot=(0.078, 11), one_line=False, step1=9, pad=0.01),
+}
+
+
+def frame(shape, title, sub):
+    S = SHAPES[shape]
+    fig = plt.figure(figsize=S["size"])
+    fs = S["fs"]
+    t = fig.text(M, S["title"][0], title, fontsize=S["title"][1], fontweight="bold", va="baseline")
     avail = (1 - 2 * M) * fig.get_figwidth() * fig.dpi
     tw = t.get_window_extent(fig.canvas.get_renderer()).width
     if tw > avail:
         t.set_fontsize(t.get_fontsize() * avail / tw)
-    fig.text(M, 0.885 if wide else 0.918, sub, fontsize=15 if wide else 12, color=MUTED, va="baseline")
+    fig.text(M, S["sub"][0], sub, fontsize=S["sub"][1], color=MUTED, va="baseline")
     return fig, fs
 
 
-def axes(fig, fs, wide, ticks, fmt, lab_w):
+def axes(fig, fs, shape, ticks, fmt, lab_w):
+    S = SHAPES[shape]
     W = fig.get_figwidth() * 72
     ylab = max(len(fmt(t)) for t in ticks) * (fs - 1.5) * 0.6 + 10
-    ax = fig.add_axes([M + ylab / W, 0.17 if wide else 0.2,
-                       1 - 2 * M - ylab / W - lab_w / W - (0.02 if wide else 0), 0.64 if wide else 0.63])
+    ax = fig.add_axes([M + ylab / W, S["ax"][0], 1 - 2 * M - ylab / W - lab_w / W - S["pad"], S["ax"][1]])
     return ax, W
 
 
-def finish(ax, fig, fs, x0, x1, ticks, fmt, wide, foot):
+def finish(ax, fig, fs, x0, x1, ticks, fmt, shape, foot):
+    S = SHAPES[shape]
     top = ax.get_ylim()[1]
     for t in ticks:
         ax.axhline(t, color="#ffffff1f", lw=1, zorder=0)
         ax.annotate(fmt(t), (M, t), xycoords=("figure fraction", "data"), fontsize=fs - 1.5, color=MUTED,
                     va="center", annotation_clip=False)
     pos = ax.get_position(); unit = top / (pos.height * fig.get_figheight() * 72)
-    step = 1 if wide or x1 - x0 <= 5 else 2
+    step = 1 if x1 - x0 <= S["step1"] else 2   # step1: most years labelled one by one
     for y in range(x0, x1, step):
-        ax.text(y + 0.5, -6 * unit, "’" + str(y)[2:] if not wide and step == 2 else str(y), ha="center", va="top",
+        ax.text(y + 0.5, -6 * unit, "’" + str(y)[2:] if step == 2 else str(y), ha="center", va="top",
                 fontsize=fs - 1, color=INK)
     for sp in ax.spines.values():
         sp.set_visible(False)
     ax.set_xticks([]); ax.set_yticks([]); ax.set_facecolor("none")
-    fig.text(M, 0.06 if wide else 0.075, foot.replace("\n", " ") if wide else foot, fontsize=12 if wide else 10,
+    fig.text(M, S["foot"][0], foot.replace("\n", " ") if S["one_line"] else foot, fontsize=S["foot"][1],
              color=MUTED, va="baseline", linespacing=1.35)
     add_credit(fig, VERSION)
     return unit
 
 
-def right_labels(ax, fig, fs, wide, x1, ends, unit, W, lo=None):
+def right_labels(ax, fig, fs, x1, ends, unit, W, lo=None):
     """ends: (y of the line or layer middle, text, colour). Names at the right end, kept apart."""
     top = ax.get_ylim()[1]
     hs = [(t.count("\n") + 1) * (fs - 1) * 1.18 * unit for _, t, _ in ends]
@@ -263,7 +279,7 @@ def money(v):
     return f"€{v:,.0f}M" if v >= 20 else f"€{v:.1f}M" if v >= 0.05 else "€0"
 
 
-def amounts(rows, f, wide=False):
+def amounts(rows, f, shape="tall"):
     """One funder: ME/CFS with long COVID stacked on top, € million per year. Later years (lighter, dashed): only
     money already committed. The US stops at its last RCDC year: NIH sets each year's budget, so a later stack would
     show only RECOVER and look like a cut."""
@@ -273,12 +289,12 @@ def amounts(rows, f, wide=False):
     years = list(range(x0, x1))
     me = [val.get((y, "mecfs"), 0) for y in years]
     lc = [val.get((y, "long_covid"), 0) for y in years]
-    fig, fs = frame(wide, "ME/CFS + long COVID funding", f"{PANEL[f]} · € million per year")
+    fig, fs = frame(shape, "ME/CFS + long COVID funding", f"{PANEL[f]} · € million per year")
     tot = max(a + b for a, b in zip(me, lc))
     ticks = nice_ticks(tot * 1.08)
     top = max(ticks[-1], tot * 1.06)
     fmt = lambda t: "0" if not t else (f"€{t:,.0f}M" if ticks[1] >= 1 else f"€{t:g}M")
-    ax, W = axes(fig, fs, wide, ticks, fmt, 150 if wide else 104)
+    ax, W = axes(fig, fs, shape, ticks, fmt, SHAPES[shape]["lab"][0])
     ax.set_xlim(x0, x1); ax.set_ylim(0, top)
     x = np.linspace(x0, x1, 1600)
     cut = LAST[f] + 1                       # first committed-only year starts here
@@ -296,7 +312,7 @@ def amounts(rows, f, wide=False):
         ax.axvline(cut, color=MUTED, lw=1, ls=(0, (3, 3)), zorder=2)
         ax.text(cut + 0.1, top * 0.99, "Committed\nso far", fontsize=fs - 2.5, color=MUTED, va="top", ha="left",
                 linespacing=1.1)
-    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, wide, {
+    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, shape, {
         "us": "Long COVID includes RECOVER, spread evenly; RECOVER plans\n\\$662M for 2025–2029. NIH RCDC; \\$ at ECB rates.",
         "nl": "Lighter: budget already set for later years. Without ZonMw's\n8% overhead. ZonMw PAIS budget.",
         "eu": "Lighter: signed grants running into later years. EU contribution,\nspread over each project's dates. CORDIS."}[f])
@@ -304,22 +320,22 @@ def amounts(rows, f, wide=False):
     for d, vals, base in (("mecfs", me, [0] * len(me)), ("long_covid", lc, me)):
         last = vals[-1]
         if last > 0 or not any(vals):
-            t = f"{DNAME[d]}\n{money(last)}" if not wide else f"{DNAME[d]}\n{money(last)} in {years[-1]}"
+            t = f"{DNAME[d]}\n{money(last)}" if shape == "tall" else f"{DNAME[d]}\n{money(last)} in {years[-1]}"
         else:
             t = f"{DNAME[d]}\nuntil {max(y for y, v in zip(years, vals) if v > 0)}"
         ends.append((base[-1] + last / 2, t, DCOL[d]))
-    right_labels(ax, fig, fs, wide, x1, ends, unit, W)
-    save(fig, os.path.join(HERE, "wide" if wide else "", f"amounts_{f}.png"))
+    right_labels(ax, fig, fs, x1, ends, unit, W)
+    save_shape(fig, shape, f"amounts_{f}.png")
 
 
 VIEWS = {"both": ("ME/CFS + long COVID funding", DIS), "mecfs": ("ME/CFS funding", ("mecfs",)),
          "long_covid": ("Long COVID funding", ("long_covid",))}
 
 
-def share(rows, view, wide=False):
+def share(rows, view, shape="tall"):
     """Lines: funding as a % of each funder's grants budget for health research, 2018-2025."""
     title, dis = VIEWS[view]
-    fig, fs = frame(wide, title, "% of the grants budget for health research")
+    fig, fs = frame(shape, title, "% of the grants budget for health research")
     x0, x1 = 2018, SHARE_END + 1
     data = {}
     for f in ("us", "nl", "eu"):
@@ -333,7 +349,7 @@ def share(rows, view, wide=False):
     ticks = nice_ticks(mx * 1.08)
     top = max(ticks[-1], mx * 1.06)
     fmt = lambda t: "0" if not t else (f"{t:.1f}%" if ticks[1] >= 0.1 else f"{t:.2f}%")
-    ax, W = axes(fig, fs, wide, ticks, fmt, 150 if wide else 112)
+    ax, W = axes(fig, fs, shape, ticks, fmt, SHAPES[shape]["lab"][1])
     ax.set_xlim(x0, x1); ax.set_ylim(0, top)
     ends = []
     for f in ("eu", "us", "nl"):
@@ -343,19 +359,24 @@ def share(rows, view, wide=False):
         ax.plot(x, y, color=FCOL[f], lw=2.8, solid_capstyle="butt", zorder=5 if f == "nl" else 4)
         last = vs[-1]
         ends.append((last, f"{FNAME[f]} {last:.1f}%" if last >= 1 else f"{FNAME[f]} {last:.2f}%", FCOL[f]))
-    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, wide,
+    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, shape,
                   "Grants budget: Eurostat GBARD, health (NABS07); EU about\n€2.5bn a year from 2021. US: NIH incl. RECOVER.")
-    right_labels(ax, fig, fs, wide, x1, ends, unit, W, lo=0)
-    save(fig, os.path.join(HERE, "wide" if wide else "", f"grants_share_{view}.png"))
+    right_labels(ax, fig, fs, x1, ends, unit, W, lo=0)
+    save_shape(fig, shape, f"grants_share_{view}.png")
+
+
+def save_shape(fig, shape, name):
+    """tall: <name> (+ solid/); wide: wide/<name> (+ wide/solid/); square: square/solid/<name> only."""
+    save(fig, os.path.join(HERE, "" if shape == "tall" else shape, name), transparent=shape != "square")
 
 
 def main():
     rows = table()
-    for wide in (False, True):
+    for shape in SHAPES:
         for f in ("us", "nl", "eu"):
-            amounts(rows, f, wide)
+            amounts(rows, f, shape)
         for view in VIEWS:
-            share(rows, view, wide)
+            share(rows, view, shape)
     for f in ("us", "nl", "eu"):
         for y in (2018, 2021, 2023, 2024, 2025, 2026, 2028, 2030):
             rr = [r for r in rows if r["funder"] == f and r["year"] == y]

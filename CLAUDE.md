@@ -103,7 +103,9 @@
   sticky title is pinned (`.dl:has(+ .stk.stuck)`); the menu opens downwards.
   PNG charts (v73, user's request) get the same icon (`.dl-png`, 28px) over the image's top right corner, level with the
   title drawn in the image: it downloads the solid copy of the view on screen (fetched from raw.githubusercontent.com);
-  charts with a wide copy get a menu "Tall (phone)" / "Wide" (file `<name>-wide.png`). Keep the top right of chart PNGs
+  charts with a wide copy get a menu "Tall (phone)" / "Wide" (file `<name>-wide.png`). v77 (user's request): the PNG icon
+  also shows on the overview, and `"square": true` on a chart adds "Square" to the menu: a solid copy only, for downloads,
+  at `<folder>/square/solid/<name>` (file `<name>-square.png`; the funding-over-time charts, drawn 8 × 8 in = 2400 px). Keep the top right of chart PNGs
   clear (about 30px square) so the icon doesn't cover a title or subtitle.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
@@ -115,7 +117,8 @@
   chart, the funding scatter and the 120-disease scatter plots. Long lists are cut to 15 rows
   in the square image only (user's request): the shortfall rankings show the top 12 plus the 3 other
   groups, the funding bars the largest 15 ("Largest 15 of N shown."); both check for `dl-sq` on their card. Downloads do nothing in
-  the claude.ai artifact copy (the viewer blocks them); the buttons are hidden on the overview anyway.
+  the claude.ai artifact copy (the viewer blocks them); interactive download buttons are hidden on the overview (PNG
+  icons show there since v77).
 - Sticky titles (v58, user's request; redone in v61 because a separate bar looked unnatural): when a chart is taller than
   90% of the screen, its own title stays at the top while scrolling through it, looking exactly as it normally does.
   Interactive charts: the heading that is a direct child of the `[data-dl]` element gets class `stk` (position: sticky);
