@@ -17,6 +17,10 @@
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
   https://www.howtosolveadisease.org/ so links keep working after that switch. (The project also lists
   viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.)
+- Analytics (v82): Vercel Web Analytics is on in the Vercel project. `ANALYTICS` in `tools/build_catalog.py` puts
+  Vercel's script (`/_vercel/insights/script.js`, served by Vercel on the site's domain) in every real page; not in
+  the redirect stubs or the artifact copy. Visits count only once the change is on `main` (production). Vercel's AI
+  had opened PR #1 that hand-edited the generated pages (lost on the next build); it is replaced by this.
 - Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
   https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../burden-120.html`); it needs the user's
   Vercel login. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
