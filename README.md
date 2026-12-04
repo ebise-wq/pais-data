@@ -218,6 +218,37 @@ Page: https://data.howtosolveadisease.org/mecfs-countries.html
 
 Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
+### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
+
+Counting every paper with psychosomatic or rehab keywords and estimating the rest from a random sample, 12% of ME/CFS papers and 6% of long COVID papers are psychosomatic/rehab: a psychosomatic frame, or exercise, activity or rehabilitation as the treatment. The ME/CFS share rose from 4% in 1986–1990 to 18% in 2011–2015 and fell to 10% in 2021–2025; long COVID stays at 3–8% per year. About half of both literatures is biomedical. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/rehab before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all rehabilitation and exercise trials.
+
+Page: https://data.howtosolveadisease.org/framing.html
+
+<a href="framing/lines_mecfs.png"><img src="framing/lines_mecfs.png" width="260" alt="Psychosomatic/rehab share of ME/CFS research"></a> <a href="framing/stack_mecfs_papers.png"><img src="framing/stack_mecfs_papers.png" width="260" alt="All research by frame, one disease at a time"></a>
+
+All research by frame, one disease at a time, me/cfs, papers, share: [`framing/stack_mecfs_papers_share.png`](framing/stack_mecfs_papers_share.png)
+
+All research by frame, one disease at a time, me/cfs, trials, number per year: [`framing/stack_mecfs_trials.png`](framing/stack_mecfs_trials.png)
+
+All research by frame, one disease at a time, me/cfs, trials, share: [`framing/stack_mecfs_trials_share.png`](framing/stack_mecfs_trials_share.png)
+
+All research by frame, one disease at a time, long covid, papers, number per year: [`framing/stack_longcovid_papers.png`](framing/stack_longcovid_papers.png)
+
+All research by frame, one disease at a time, long covid, papers, share: [`framing/stack_longcovid_papers_share.png`](framing/stack_longcovid_papers_share.png)
+
+All research by frame, one disease at a time, long covid, trials, number per year: [`framing/stack_longcovid_trials.png`](framing/stack_longcovid_trials.png)
+
+All research by frame, one disease at a time, long covid, trials, share: [`framing/stack_longcovid_trials_share.png`](framing/stack_longcovid_trials_share.png)
+
+| File | What it is | Rows |
+|---|---|---|
+| [`framing/frames_2026-11-29.csv`](framing/frames_2026-11-29.csv) | One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check). | 1,300 |
+| [`framing/trials_frames_2026-11-29.csv`](framing/trials_frames_2026-11-29.csv) | One row per registered ME/CFS or long COVID trial per disease (796 rows): registry (ClinicalTrials.gov or ISRCTN), start year, design from the registry (randomised or not, arms, masking, phase), frame, a hand `override` where set, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`. | 798 |
+| [`framing/census_frames_2026-12-02.csv`](framing/census_frames_2026-12-02.csv) | Every paper matching the psychosomatic or rehab keywords (3,146 rows, one per paper per disease): PMID, disease, period, title, frame (activity rule applied), activity_treatment, where the label came from (random sample, Haiku or Opus) and Haiku's reason. | 3,146 |
+| [`framing/census_estimates_2026-12-02.csv`](framing/census_estimates_2026-12-02.csv) | Per period and frame: papers, keyword papers, the estimated share with its 95% range, total citations and citation-weighted share. The frame charts are drawn from this table. | 65 |
+
+Notes: [`framing/README.md`](framing/README.md)
+
 ### Papers and trials per year, 131 diseases
 
 ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 120 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.

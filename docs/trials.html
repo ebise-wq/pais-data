@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/trials.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/trials.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Long COVID and ME/CFS trials", "description": "Long COVID trial starts peaked at 155 in 2023 and fell to 70 in 2025. ME/CFS stayed at 8–12 a year. Drug or biologic trials only: long COVID went from 47 in 2023 to 23 in 2025, and ME/CFS had 1–6 a year. In 2021–2025, 23% of long COVID drug trials had a commercial lead sponsor (32 of 141), and 8% of ME/CFS drug trials (1 of 13), against a median of 35% for 24 diseases with 10–30M DALYs.", "url": "https://data.howtosolveadisease.org/trials.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-03", "distribution": [{"@type": "DataDownload", "name": "sponsor_by_disease_2021-2025.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_by_disease_2021-2025.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "sponsor_by_year_2020-2026.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_by_year_2020-2026.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "sponsor_trials_2026-11-25.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_trials_2026-11-25.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "sponsor_all_types_2026-11-26.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_all_types_2026-11-26.csv", "encodingFormat": "text/csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Long COVID and ME/CFS trials", "description": "Long COVID trial starts peaked at 155 in 2023 and fell to 70 in 2025. ME/CFS stayed at 8–12 a year. Drug or biologic trials only: long COVID went from 47 in 2023 to 23 in 2025, and ME/CFS had 1–6 a year. In 2021–2025, 23% of long COVID drug trials had a commercial lead sponsor (32 of 141), and 8% of ME/CFS drug trials (1 of 13), against a median of 35% for 24 diseases with 10–30M DALYs.", "url": "https://data.howtosolveadisease.org/trials.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-04", "distribution": [{"@type": "DataDownload", "name": "sponsor_by_disease_2021-2025.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_by_disease_2021-2025.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "sponsor_by_year_2020-2026.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_by_year_2020-2026.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "sponsor_trials_2026-11-25.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_trials_2026-11-25.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "sponsor_all_types_2026-11-26.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_all_types_2026-11-26.csv", "encodingFormat": "text/csv"}]}</script>
 <style>
 /* Layout: one reading column. Header, topic chips, then one section per analysis:
    key finding, chart grid, then the data files in a collapsed block. Colours match the charts themselves. */
@@ -244,6 +244,12 @@ a.fname:hover { color: var(--sunset); }
 .chart[data-views] { background: var(--surface); }
 .switches { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 1rem 0; align-items: center; }
 .switches .toggle { margin: 0; }
+@media (max-width: 560px) {  /* compact switches on phones, so short ones share a row (v72, user's request) */
+  .switches { gap: 0.4rem; margin-top: 0.6rem; }
+  .switches .toggle { padding: 2px; }
+  .switches .toggle button { font-size: 0.86rem; padding: 0.28rem 0.68rem; }
+  .switches .pill { font-size: 0.86rem; padding: 0.3rem 0.7rem; }
+}
 .pill { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.92rem var(--f-body); color: var(--muted);
   background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; }
 .pill i { width: 0.7rem; height: 0.7rem; border-radius: 2px; border: 1.5px solid var(--sunset); }
@@ -300,7 +306,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">Long COVID and ME/CFS trials</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li><a href="burden-120.html" data-toc="burden-120">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="trials.html" data-toc="trials" aria-current="true">Long COVID and ME/CFS trials</a></li><li><a href="sex.html" data-toc="sex">Research by which sex a disease mostly affects</a></li><li><a href="funding.html" data-toc="funding">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html" data-toc="nih-funding">NIH funding vs disease burden <span class="tsub">FY2025</span></a></li><li><a href="funding-time.html" data-toc="funding-time">ME/CFS and long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="pais-burden.html" data-toc="pais-burden">PAIS burden and ME</a></li><li><a href="global-burden.html" data-toc="global-burden">Global ME/CFS burden</a></li><li><a href="mecfs-countries.html" data-toc="mecfs-countries">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li><li><a href="sources.html" data-toc="sources">Papers and trials per year <span class="tsub">131 diseases</span></a></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li><a href="burden-120.html" data-toc="burden-120">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="trials.html" data-toc="trials" aria-current="true">Long COVID and ME/CFS trials</a></li><li><a href="sex.html" data-toc="sex">Research by which sex a disease mostly affects</a></li><li><a href="funding.html" data-toc="funding">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html" data-toc="nih-funding">NIH funding vs disease burden <span class="tsub">FY2025</span></a></li><li><a href="funding-time.html" data-toc="funding-time">ME/CFS and long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="pais-burden.html" data-toc="pais-burden">PAIS burden and ME</a></li><li><a href="global-burden.html" data-toc="global-burden">Global ME/CFS burden</a></li><li><a href="mecfs-countries.html" data-toc="mecfs-countries">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li><li><a href="framing.html" data-toc="framing">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="sources.html" data-toc="sources">Papers and trials per year <span class="tsub">131 diseases</span></a></li></ol></div>
   </div>
 </nav>
 <main class="wrap">
@@ -315,7 +321,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
       <figure class="chart" data-keys="0,0|0,1|1,0|1,1" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_sponsor_per_year.png" data-paths="analysis/drug_trials_per_year.png|analysis/sponsor_per_year.png|analysis/all_trials_per_year.png|analysis/all_trials_sponsor_per_year.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_sponsor_per_year.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/all_trials_sponsor_per_year.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_sponsor_per_year.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_sponsor_per_year.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/all_trials_sponsor_per_year.png">
         <div class="switches"><div class="toggle" role="group" aria-label="Chart view"><button type="button" data-sw="0" data-v="0" aria-pressed="true">Drug trials</button><button type="button" data-sw="0" data-v="1" aria-pressed="false">All trial types</button></div><button type="button" class="pill" data-sw="1" aria-pressed="false"><i></i>Commercial sponsor</button></div>
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/drug_trials_per_year.png" data-title="Long COVID and ME/CFS trials per year" aria-label="Open Long COVID and ME/CFS trials per year full size">
-          <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/drug_trials_per_year.png"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png" alt="Long COVID and ME/CFS trials per year" loading="lazy" decoding="async"></picture>
+          <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/drug_trials_per_year.png" width="3000" height="1850"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png" width="1800" height="2270" alt="Long COVID and ME/CFS trials per year" loading="lazy" decoding="async"></picture>
         </button>
         <figcaption>
           <h3>Long COVID and ME/CFS trials per year</h3>
@@ -330,7 +336,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
       <figure class="chart">
         <div class="stk-img" aria-hidden="true" style="--img:url(&quot;https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_comparison.png&quot;);aspect-ratio:1800/222;margin-bottom:-12.333%"></div>
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_comparison.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/sponsor_comparison.png" data-title="Commercial drug trials vs similar-burden diseases" aria-label="Open Commercial drug trials vs similar-burden diseases full size">
-          <img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_comparison.png" alt="Commercial drug trials vs similar-burden diseases" loading="lazy" decoding="async">
+          <img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_comparison.png" width="1800" height="2979" alt="Commercial drug trials vs similar-burden diseases" loading="lazy" decoding="async">
         </button>
         <figcaption>
           <h3>Commercial drug trials vs similar-burden diseases</h3>
@@ -381,7 +387,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
     <details class="older"><summary>Earlier versions (1)</summary><div class="charts old">
       <figure class="chart">
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/long_covid_trials_per_year.png" data-title="Long COVID and ME/CFS trials" aria-label="Open Long COVID and ME/CFS trials full size">
-          <img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/long_covid_trials_per_year.png" alt="Long COVID and ME/CFS trials" loading="lazy" decoding="async">
+          <img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/long_covid_trials_per_year.png" width="1800" height="1800" alt="Long COVID and ME/CFS trials" loading="lazy" decoding="async">
         </button>
         <figcaption>
           <h3>Long COVID and ME/CFS trials</h3>
@@ -409,7 +415,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v69 · built 2026-12-03</span>
+  <span class="ver">v73 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -465,6 +471,32 @@ document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(funct
   function setOpen(o) { drop.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
   btn.addEventListener("click", function () { setOpen(drop.hidden); });
   drop.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+  // Jump to a section and keep it under the bar while charts and images above it load and change height
+  // (they used to push it down, so the jump landed short). Stops as soon as the reader scrolls.
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var done = false, ro = null;
+    function align() {
+      if (done) return;
+      var off = (bar.classList.contains("toc-static") ? 0 : bar.getBoundingClientRect().height) + 12;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "auto" });
+    }
+    function stop() { done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); }
+    align();
+    if (window.ResizeObserver) { ro = new ResizeObserver(align); ro.observe(document.body); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    [200, 600, 1200].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(stop, 2500);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  drop.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    var h = a && a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
+  });
+  if (location.hash.length > 1) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
   document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
   var secs = [].slice.call(document.querySelectorAll("main.overview > section"));
