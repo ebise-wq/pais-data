@@ -1,29 +1,49 @@
-"""Chart B: all three frames as stacked areas, one disease at a time, in the style of chart A (plot_lines.py).
+"""Charts B and C: stacked areas, one disease at a time, in the style of chart A (plot_lines.py).
 
 Run after census.py and merge_trial_labels.py, from the repo root: python3 -I framing/plot_stack.py
-Views (switches on the page): ME/CFS or long COVID; papers or trials; number per year or share. Writes
-framing/stack_<disease>_<what>[_share].png (disease = mecfs, longcovid; what = papers, trials), each with a solid
-copy and a landscape copy. Papers come from the keyword census (census_estimates_<date>.csv), trials are every
-registered trial (trials_frames_<date>.csv). Neutral, mixed and unclear are drawn as one layer (MAPS).
+Chart B, frames: ME/CFS or long COVID; papers or trials; number per year or share. Chart C, study type of papers
+(user's request, 2026-12-04): ME/CFS or long COVID; number per year or share. Writes
+framing/stack_<disease>_<what>[_share].png (disease = mecfs, longcovid; what = papers, trials, types), each with a
+solid copy and a landscape copy. Frames of papers come from the keyword census (census_estimates_<date>.csv), trials
+are every registered trial (trials_frames_<date>.csv). Neutral, mixed and unclear are drawn as one layer (MAPS).
+Study types come from the random sample only (100 papers per period, frames_<date>.csv), so their ranges are wider.
 """
 import collections, csv, glob, os, sys
 import numpy as np
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
-from plot_frames import FRAMES, MAPS, INK, MUTED, M, WRAP, save, smooth_steps, period_edges, STRATA
+from plot_frames import FRAMES, MAPS, INK, MUTED, M, WRAP, save, smooth_steps, period_edges, STRATA, shares, rows as sample_rows
+from plot_frames import BLUE, MINT, VIOLET, PEACH, GREY, DIM
 from plot_lines import spread, nice_ticks, TRIAL_BINS, trials
 from chart_credit import add_credit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 est = list(csv.DictReader(open(sorted(glob.glob(os.path.join(HERE, "census_estimates_*.csv")))[-1])))
 SLUG = {"ME/CFS": "mecfs", "Long COVID": "longcovid"}
-ALPHA = {"psychosomatic": 0.62, "neutral": 0.3, "biomedical": 0.5}
+ALPHA = {"psychosomatic": 0.62, "neutral": 0.3, "biomedical": 0.5, "review_opinion": 0.3, "clinical": 0.4, "other": 0.55}
+# Study types, bottom to top. "Other" includes qualitative studies (MAPS); its label is muted, its fill dim.
+TYPE_CATS = [("epidemiological", "Epidemiological", BLUE), ("biological", "Biological", MINT),
+             ("clinical", "Clinical", "#d6e6dc"), ("treatment", "Treatment", VIOLET),
+             ("psychological", "Psychological", PEACH), ("review_opinion", "Review, opinion", GREY), ("other", "Other", DIM)]
+LABEL_COL = {"other": MUTED}
+NOUN = {"papers": "papers", "trials": "trials", "types": "papers"}
+
+
+def cats_of(what):
+    return TYPE_CATS if what == "types" else FRAMES
 
 
 def values(disease, what, number):
     """edges and, per period, one value per frame (share, or papers/trials per year)."""
     edges, vals = [], []
+    if what == "types":                               # random sample: share per period, times the PubMed count
+        sh = shares("study_type", TYPE_CATS)
+        edges = period_edges(disease)
+        for st, (x0, x1) in zip([s for s in STRATA if s[0] == disease], edges):
+            n = int(next(r["stratum_papers"] for r in sample_rows if (r["disease"], r["stratum"]) == st))
+            vals.append([x * (n / (x1 - x0) if number else 1) for x in sh[st]])
+        return edges, vals
     if what == "trials":
         for y0, y1 in TRIAL_BINS[disease]:
             rows = [r for r in trials if r["disease"] == disease and y0 <= int(r["start_year"]) <= y1]
@@ -48,9 +68,10 @@ def chart(disease, what, number, name, version, wide=False):
     e, v = values(disease, what, number)
     fig = plt.figure(figsize=(14, 7.6) if wide else (5.2, 6.6))
     fs = 15 if wide else 12.5
-    fig.text(M, 0.93 if wide else 0.955, f"{disease} {what} by frame", fontsize=26 if wide else 19, fontweight="bold",
+    cats = cats_of(what)
+    fig.text(M, 0.93 if wide else 0.955, f"{disease} {NOUN[what]} by " + ("type" if what == "types" else "frame"), fontsize=26 if wide else 19, fontweight="bold",
              va="baseline")
-    sub = (f"{what.capitalize()} per year" + (" (estimated)" if what == "papers" else "")) if number else "Share, by period"
+    sub = (f"{NOUN[what].capitalize()} per year" + (" (estimated)" if what != "trials" else "")) if number else "Share, by period"
     fig.text(M, 0.885 if wide else 0.918, sub, fontsize=15 if wide else 12, color=MUTED, va="baseline")
     tot = [sum(x) for x in v]
     if number:
@@ -73,15 +94,15 @@ def chart(disease, what, number, name, version, wide=False):
     x = np.linspace(xmin, xmax, 900)
     tr = 0.6 if e[0][1] - e[0][0] >= 5 else 0.25
     base = np.zeros_like(x); ends = []
-    for j, (k, lab, col) in enumerate(FRAMES):
+    for j, (k, lab, col) in enumerate(cats):
         y = base + smooth_steps(x, e, [r[j] for r in v], tr)
-        ax.fill_between(x, base, y, color=col, alpha=ALPHA[k], lw=0, zorder=1 + j)
+        ax.fill_between(x, base, y, color=col, alpha=ALPHA.get(k, 0.5), lw=0, zorder=1 + j)
         ax.plot(x, y, color=col, lw=2.6, solid_capstyle="butt", zorder=5)
         last = v[-1][j]
         b0 = sum(v[-1][:j])
         val = f"{last * 100:.0f}%" if not number else f"{last:,.0f}" + (" a year" if wide else "")
         nm = WRAP.get(lab, lab) if not wide else lab
-        ends.append((b0 + last / 2, nm, val, col))
+        ends.append((b0 + last / 2, nm, val, LABEL_COL.get(k, col)))
         base = y
     # at most two lines per label (user's request): the value ends the name's last line on phones
     labs = [f"{nm}\n{val}" if wide or "\n" not in nm and len(nm) > 12 else f"{nm} {val}" for _, nm, val, _ in ends]
@@ -105,6 +126,9 @@ def chart(disease, what, number, name, version, wide=False):
     if what == "trials":
         foot = "All registered trials (ClinicalTrials.gov, ISRCTN).\n" + (
             "2020 shown in 2021; 2026 so far." if disease == "Long COVID" else "2025–2026 so far.")
+    elif what == "types":
+        foot = "Random sample, 100 papers per period (PubMed): a 10%\nshare has a 95% range of about 6–17%." + (
+            " 2020 shown in 2021." if disease == "Long COVID" else "")
     else:
         foot = "All keyword papers counted, the rest estimated\nfrom a random sample (PubMed)." + (
             " 2020 shown in 2021." if disease == "Long COVID" else "")
@@ -118,9 +142,9 @@ def chart(disease, what, number, name, version, wide=False):
 
 if __name__ == "__main__":
     for d in ("ME/CFS", "Long COVID"):
-        for what in ("papers", "trials"):
+        for what in ("papers", "trials", "types"):
             for number in (True, False):
                 e, v = values(d, what, number)
                 print(d, what, "number" if number else "share", e[-1], [f"{x:.2f}" for x in v[-1]])
                 for wide in (False, True):
-                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v3", wide)
+                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v4", wide)

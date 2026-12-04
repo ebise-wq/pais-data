@@ -258,5 +258,6 @@
   (`plot_stack.py`) stacks the three frames for one disease, with switches disease / papers or trials / number per
   year (default) or share, and labels of at most two lines at the right end (value after the name), allowed to reach below the zero line so a
   thin bottom layer's label stays level with it (v72). Papers come from
-  the keyword census (`census.py`); study types are in the README only. Neutral, mixed and unclear are one layer on
+  the keyword census (`census.py`). Chart C (v75, user's request) is the study type of papers from the random sample,
+  same style, switches disease / number per year or share (`stack_<disease>_types[_share].png`). Neutral, mixed and unclear are one layer on
   the charts but separate in the data.

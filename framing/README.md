@@ -270,7 +270,7 @@ chart has no band; small periods (13 ME/CFS trials in 1995–2004) are still fra
 
 ### Charts
 
-Two charts (redesigned 2026-12-03 at the user's request; the earlier stacked panels and study-type charts are gone).
+Three charts (redesigned 2026-12-03 at the user's request; study types came back as chart C on 2026-12-04).
 
 - Chart A (`plot_lines.py`): ME/CFS only, the psychosomatic/rehab share of registered trials (blue), papers
   (peach) and citations (violet) as three lines on the same axes, with each latest value at the right end
@@ -280,6 +280,10 @@ Two charts (redesigned 2026-12-03 at the user's request; the earlier stacked pan
 - Chart B (`plot_stack.py`): all three frames stacked, one disease at a time, in the same style, with each frame's
   name and latest value at the right end, on at most two lines. Switches: ME/CFS or long COVID; papers or trials; number per year
   (default, the volume view) or share.
+- Chart C (`plot_stack.py`, added 2026-12-04 at the user's request): study type of papers, stacked the same way,
+  one disease at a time. Switches: ME/CFS or long COVID; number per year (default) or share. It uses the random
+  sample only (100 papers per period; table below), times the real number of PubMed papers per period for "number
+  per year", so its ranges are wider than the frame charts': a 10% share has a 95% range of about 6–17%.
 
 "Number per year" for papers is the census share times the real number of PubMed papers in that period
 (`stratum_papers`, from the same title search), divided by its years, so it is an estimate; for citations it is
@@ -287,7 +291,7 @@ the citation-weighted share times all the period's citations (NIH iCite). Long C
 (16) are drawn with 2021, and 2026 is the year so far. `plot_frames.py` holds the shared style and prints the
 random-sample tables below.
 
-### Study type (random sample, not charted)
+### Study type (random sample; chart C)
 
 % of 100 random papers per period (`study_type` in `frames_2026-11-29.csv`; qualitative counted as other):
 

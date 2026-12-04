@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 74,
+  "page_version": 75,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -507,6 +507,29 @@
             "1,0,1": "framing/stack_longcovid_papers_share.png",
             "1,1,0": "framing/stack_longcovid_trials.png",
             "1,1,1": "framing/stack_longcovid_trials_share.png"
+          }
+        },
+        {
+          "file": "framing/stack_mecfs_types.png",
+          "title": "Study type of papers over time",
+          "caption": "Epidemiological, biological, clinical, treatment, psychological, review or opinion, or other: estimated papers per year, or the share. From the random sample (100 papers per period).",
+          "script": "framing/plot_stack.py",
+          "solid": true,
+          "wide": true,
+          "switches": [
+            [
+              "ME/CFS",
+              "Long COVID"
+            ],
+            [
+              "Number per year",
+              "Share"
+            ]
+          ],
+          "views": {
+            "1,0": "framing/stack_longcovid_types.png",
+            "0,1": "framing/stack_mecfs_types_share.png",
+            "1,1": "framing/stack_longcovid_types_share.png"
           }
         }
       ],
