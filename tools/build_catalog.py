@@ -1338,6 +1338,12 @@ def topic_body(s):
 {SCRIPT}"""
 
 
+# Vercel Web Analytics (turned on in the Vercel project): Vercel serves the script at /_vercel/insights/ on the
+# site's own domain. Only on the real pages: not in the artifact copy, not in the redirect stubs.
+ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n'
+             '<script defer src="/_vercel/insights/script.js"></script>')
+
+
 def document(title, inner, path="", desc=None, ld=None):
     return f"""<!doctype html>
 <html lang="en">
@@ -1345,6 +1351,7 @@ def document(title, inner, path="", desc=None, ld=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {head(title, path, desc, ld)}
+{ANALYTICS}
 {STYLE}
 </head>
 <body>
