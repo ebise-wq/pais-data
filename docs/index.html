@@ -1568,7 +1568,7 @@ if (tb) {
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v6">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v7">
       <h3 id="nfb-t-sc">NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -1578,7 +1578,7 @@ if (tb) {
     </div>
   </div>
   
-  <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v6</span></div>
+  <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v7</span></div>
 </div>
 <script>
 (function(){
@@ -1864,6 +1864,18 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   let placed=0;const cap=narrow?6:12;
   order.forEach(q=>{
     const isMe=q.p===me,big=isMe;if(!big&&placed>=cap)return;
+    if(isMe&&compact){  // short drop line: name and shortfall to the right of the dot (1, 2 or 3 lines), left only if none fits
+      const t=el('text',{'font-size':fs+1,'font-weight':650,class:'halo'},svg);t.style.fill=C.ink;
+      const x=fmtX(me.sf),opts=[[`All ME/CFS: ${x} shortfall`],['All ME/CFS',`${x} shortfall`],['All ME/CFS',x,'shortfall']];
+      const g0=q.rad+6,lh=fs+4;let side='start',L,w,sp;
+      const set=ls=>{t.textContent='';sp=ls.map(s=>{const e=el('tspan',{},t);e.textContent=s;return e;});
+        return Math.max(...sp.map(e=>e.getComputedTextLength()));};
+      for(L of opts){w=set(L);if(q.x+g0+w<=W-2)break;L=null;}
+      if(!L){L=opts[1];w=set(L);side='end';}
+      const tx=side==='start'?q.x+g0:q.x-g0,y1=q.y-(L.length-1)*lh/2+fs*.35;
+      t.setAttribute('x',tx);t.setAttribute('y',y1);t.setAttribute('text-anchor',side);
+      sp.forEach((e,i)=>{e.setAttribute('x',tx);if(i)e.setAttribute('dy',lh);});
+      boxes.push({x:side==='start'?tx-4:tx-w-4,y:y1-fs-4,w:w+8,h:(L.length-1)*lh+fs+8});return;}
     const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(big)t.setAttribute('class','halo');
     t.textContent=(isMe&&compact)?`All ME/CFS: ${fmtX(me.sf)} shortfall`:(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=big?C.ink:C.ink2;
     const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
@@ -1978,7 +1990,7 @@ function table(){const t=$('nfb-tbl');if(!t)return;
   `<tr><td colspan="8" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[X.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v6',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v7',side:640};
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
   x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();}
@@ -2935,7 +2947,7 @@ render();
   </div>
   <span class="stats">24 charts · 44 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v73 · built 2026-12-04</span>
+  <span class="ver">v74 · built 2026-12-04</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
