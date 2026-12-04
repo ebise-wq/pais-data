@@ -122,6 +122,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .dl-menu button { font: 500 0.92rem var(--f-body); color: var(--ink); background: none; border: 0; border-radius: 7px;
   padding: 0.5rem 0.7rem; text-align: left; cursor: pointer; }
 .dl-menu button:hover { background: var(--raise); }
+/* PNG charts (v73, user's request): the same icon, over the image's top right corner, level with the title drawn in it */
+.chart { position: relative; }
+.dl.dl-png { position: absolute; right: 6px; top: 4px; float: none; margin: 0; }
+.dl.dl-png .dl-btn { width: 28px; height: 28px; border-radius: 8px; background: rgba(14, 42, 34, 0.55); }
+.dl.dl-png .dl-btn svg { width: 16px !important; height: 16px !important; }
 .toc-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
   color: var(--muted); font: 400 0.95rem/1.3 var(--f-body); cursor: pointer; text-align: left; }
 .toc-btn .lab { flex: none; color: var(--ink); }
@@ -1033,7 +1038,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">counts_2026-11-11.csv</a><span class="folder">expanded/</span></div>
             <p>Raw papers and trials per year, 2021–2025, for the 111 fetched causes.</p>
-            <div class="meta">111 rows · 10 KB · updated 25 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
+            <div class="meta">111 rows · 10 KB · updated 20 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1041,7 +1046,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">queries_2026-11-11.csv</a><span class="folder">expanded/</span></div>
             <p>The exact PubMed and ClinicalTrials.gov search for each cause.</p>
-            <div class="meta">111 rows · 29 KB · updated 25 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
+            <div class="meta">111 rows · 29 KB · updated 20 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1121,7 +1126,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ictrp_vs_ctgov_2021-2025.csv" target="_blank" rel="noopener">ictrp_vs_ctgov_2021-2025.csv</a><span class="folder">expanded/ictrp/</span></div>
             <p>Trials per disease in all registries vs ClinicalTrials.gov, 31 diseases.</p>
-            <div class="meta">31 rows · 5 KB · updated 25 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
+            <div class="meta">31 rows · 5 KB · updated 20 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ictrp_vs_ctgov_2021-2025.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/ictrp_vs_ctgov_2021-2025.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1129,7 +1134,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">mecfs_trial_criteria.csv</a><span class="folder">expanded/ictrp/</span></div>
             <p>Every ME/CFS trial started 2021–2025, classified by diagnostic criteria. Checked by hand.</p>
-            <div class="meta">114 rows · 21 KB · updated 25 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
+            <div class="meta">114 rows · 21 KB · updated 20 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1137,7 +1142,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">ms_ra_trial_sample.csv</a><span class="folder">expanded/ictrp/</span></div>
             <p>Random sample of 60 MS and 60 RA trials, classified by hand for comparison.</p>
-            <div class="meta">120 rows · 24 KB · updated 25 Nov 2026</div>
+            <div class="meta">120 rows · 24 KB · updated 20 Nov 2026</div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1145,7 +1150,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><span class="fname">export*.xml.gz</span><span class="folder">expanded/ictrp/raw/</span></div>
             <p>Raw ICTRP XML exports (5 files), downloaded by hand on 19 Nov 2026. WHO ICTRP terms: no commercial use.</p>
-            <div class="meta">19.0 MB · updated 25 Nov 2026</div>
+            <div class="meta">19.0 MB · updated 20 Nov 2026</div>
           </div>
           <div class="actions"><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export1.xml.gz" target="_blank" rel="noopener">export1.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export2.xml.gz" target="_blank" rel="noopener">export2.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export3.xml.gz" target="_blank" rel="noopener">export3.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export4.xml.gz" target="_blank" rel="noopener">export4.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export5.xml.gz" target="_blank" rel="noopener">export5.xml.gz</a></div>
         </li>
@@ -1422,6 +1427,49 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
         Promise.resolve(c && window.DL_CUSTOM && window.DL_CUSTOM[c] ? window.DL_CUSTOM[c](fmt) : generic(root, fmt))
           .then(done, function (e) { done(); alert("Sorry, the image could not be made in this browser."); console.error(e); });
       });
+    });
+  });
+})();
+// Download for PNG charts (topic pages): the solid-background copy of the view on screen (it works on white pages,
+// e.g. Substack or X). Charts with a landscape copy get a menu: tall (phone) or wide.
+(function () {
+  if (document.querySelector("main.overview")) return;
+  function fetchSave(url, name) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+  }
+  document.querySelectorAll("figure.chart").forEach(function (fig) {
+    var open = fig.querySelector(".chart-img[data-solid]");
+    if (!open) return;
+    var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+    var solids = sp("solids"), wsolids = sp("wsolids");
+    if (!solids.length) solids = [open.dataset.solid];
+    var box = document.createElement("div"); box.className = "dl dl-png";
+    box.innerHTML = '<button type="button" class="dl-btn" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      (wsolids.length ? '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-shape="tall">Tall (phone)</button>' +
+        '<button type="button" role="menuitem" data-shape="wide">Wide</button></div>' : "");
+    fig.insertBefore(box, fig.firstChild);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function place() { box.style.top = (open.offsetTop + 4) + "px"; }
+    place(); if (window.ResizeObserver) new ResizeObserver(place).observe(fig);
+    function get(shape) {
+      var cur = open.dataset.solid, i = Math.max(solids.indexOf(cur), wsolids.indexOf(cur), 0);
+      var url = shape === "wide" ? wsolids[i] : solids[i];
+      var name = url.split("/").pop().replace(/\.png$/, "") + (shape === "wide" ? "-wide" : "") + ".png";
+      btn.disabled = true; btn.classList.add("busy");
+      var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+      fetchSave(url, name).then(done, function (e) { done(); window.open(url, "_blank"); console.error(e); });
+    }
+    function show(o) { if (menu) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); } }
+    if (menu) { btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); if (menu) show(menu.hidden); else get("tall"); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) show(false); });
+    if (menu) menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { show(false); get(b.dataset.shape); });
     });
   });
 })();
