@@ -235,7 +235,7 @@
   this rule, €32.6M with a share per listed aim, preferred).
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
-- Topics (v82, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
+- Topics (v82–83, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
   title, lead, sections): How many people have it? / How much research is there? / Where does the money go? / What kind
   of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
   topic filter buttons in the mockup were dropped (user's request). A visible section no topic names lands in "More".
