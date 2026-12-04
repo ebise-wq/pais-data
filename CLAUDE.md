@@ -114,6 +114,12 @@
   also shows on the overview, and `"square": true` on a chart adds "Square" to the menu: a solid copy only, for downloads,
   at `<folder>/square/solid/<name>` (file `<name>-square.png`; the funding-over-time charts, drawn 8 × 8 in = 2400 px). Keep the top right of chart PNGs
   clear (about 30px square) so the icon doesn't cover a title or subtitle.
+- Tap a year (v87, user's request): a PNG chart with `"years": "<folder>/chart_years.json"` gets per-year tap areas.
+  The chart script writes, for each tall and wide image, the year columns (fractions of the image width, from
+  `ax.transData` after `add_credit`), the plot's top and bottom, and per year `[title, [[name, value, colour], ...],
+  note]` (`hotspots()` in `funding_over_time/analyse.py`). The build embeds the chart's part as `data-years`; the page
+  script lights the column and shows a pop-up (`.hs-tip`) on click/tap inside the plot; taps on the title or labels
+  still open the full-size view. Used by both funding-over-time charts.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
   download (`window.dlFonts()` inlines the page's Google Fonts, latin subset). The card's side padding is
