@@ -46,17 +46,29 @@ then `python3 -I tools/build_catalog.py`.
   extra round (€2.8M). ME/CFS: the ME/CFS programme (€28.9M) and the Drost amendment (€4.4M). The data start in 2021,
   when this money began; earlier Dutch funding is not included.
 - **EU.** Every project in CORDIS whose title, keywords or summary mentions long COVID, post-COVID, ME/CFS, chronic
-  fatigue syndrome, post-viral or post-infectious conditions, read by hand. Rule, fixed before adding up amounts:
+  fatigue syndrome, post-viral or post-infectious conditions, plus COVID-19 projects over €0.5M whose summary
+  mentions long-term effects, read by hand. Rule:
   1. Main subject long COVID or ME/CFS: counted in full.
-  2. A stated list of separate diseases, ME/CFS or long COVID among them: an equal share per disease.
-  3. COVID-19 projects with long-term effects as one aim among others: left out.
+  2. A stated list of separate diseases (or pilots), ME/CFS or long COVID among them: an equal share per disease.
+  3. A COVID-19 project whose summary lists its aims (or the outcomes it studies), one of them long COVID or the
+     long-term effects of COVID-19: an equal share per listed aim, halved if that aim also covers something else.
+
+  Rule 3 changed on 2026-12-04, after the totals were known: before, these projects were left out, which gave long
+  COVID €23.0M. The user asked for the more accurate figure in these charts. An equal share per aim is a rough guess
+  of how the money was split: summaries don't give budgets per aim. (The Horizon Europe funding-vs-burden chart,
+  `../horizon_europe/`, uses its own rule for all diseases alike and is not changed.)
 
   The EU contribution (not the partners' own money) is spread evenly over each project's days, per calendar year.
-  Counted, €31.9M in all (ME/CFS €8.9M, long COVID €23.0M):
+  Counted, €48.5M in all (ME/CFS €8.9M, long COVID €39.6M):
 
   | Project | Programme | Dates | EU contribution | Counted as |
   |---|---|---|---|---|
   | Help4ME (probiotic for ME/CFS, feasibility) | Horizon 2020, SME | 2019 | €0.05M | ME/CFS |
+  | ORCHESTRA (European COVID-19 cohorts; 4 aims, one long-term consequences) | Horizon 2020 | 2020–2024 | €27.89M | 1/4 long COVID (€6.97M) |
+  | EuCARE (COVID-19 cohorts; 3 aims, one hospital course and long-term follow-up) | Horizon Europe | 2021–2026 | €10.00M | 1/6 long COVID (€1.67M) |
+  | END-VOC (variants; 4 aims, one long-term sequelae) | Horizon Europe | 2022–2025 | €10.50M | 1/4 long COVID (€2.62M) |
+  | UNDINE (genetics of 4 outcomes: critical COVID-19, MIS-C/A, long COVID, vaccine failure) | Horizon Europe | 2022–2026 | €6.72M | 1/4 long COVID (€1.68M) |
+  | HERVCOV (severe COVID-19 and its long-term complications) | Horizon Europe | 2022–2027 | €6.85M | 1/2 long COVID (€3.42M) |
   | Long Covid (prediction and management) | Horizon Europe | 2022–2026 | €6.55M | long COVID |
   | NEUROCOV (brain and cognition after COVID) | Horizon Europe | 2022–2027 | €8.38M | long COVID |
   | longCOVID-UVBtherapy (treatment trial) | ERC Proof of Concept | 2023–2026 | €0.15M | long COVID |
@@ -64,13 +76,14 @@ then `python3 -I tools/build_catalog.py`.
   | ID-DarkMatter-NCD (infections and 6 immune diseases) | Horizon Europe | 2024–2028 | €7.19M | 1/6 ME/CFS, 1/6 long COVID |
   | CONTESTED BIOS (autobiographies of long COVID and ME/CFS) | MSCA fellowship | 2024–2026 | €0.14M | 1/2 each |
   | DISCOVER-ME (biomarkers and classification) | Horizon Europe | 2026–2030 | €7.59M | ME/CFS |
+  | NutriWell (AI nutrition; 3 pilots, one long COVID recovery) | Horizon Europe, EIC | 2026–2028 | €0.50M | 1/3 long COVID |
 
-  Left out under rule 3, or because the disease is only an example or a test case: HERVCOV (€6.85M, severe COVID-19
-  and its complications), UNDINE (€6.72M, genetics of COVID-19 outcomes), END-VOC (€10.5M, variants), EuCARE (€10.0M,
-  cohorts), CoVICIS (€10.0M, variant surveillance), BRAINN (€1.09M, a twinning network on COVID-19 and the brain),
-  SilentFlame (€2.5M, ERC; gut bacteria in a panel of inflammatory and autoimmune conditions, with Crohn's and ME
-  named as examples), MAHOD (€0.18M, data methods tested on long COVID data). Also not counted: the COST Action
-  EUROMENE (2016–2020), which paid for networking, not research; and the 2026 Horizon Europe topic on post-infection
+  Left out because the disease is only a setting, an example or a test case: CoVICIS (€10.0M, variant surveillance;
+  long COVID only as the setting of one reinfection question), SilentFlame (€2.5M, ERC; gut bacteria in a panel of
+  inflammatory and autoimmune conditions, with Crohn's and ME named as examples), MAHOD (€0.18M, data methods tested
+  on long COVID data), AI4Deliberation (€3.0M, long COVID one topic of a deliberation pilot). Left out as networking,
+  not research: BRAINN (€1.09M, a twinning network on COVID-19 and the brain) and the COST Action EUROMENE
+  (2016–2020). Also not counted: the 2026 Horizon Europe topic on post-infection
   long-term conditions (HORIZON-HLTH-2026-01-DISEASE-03), which has no awards yet. Money that EU member states spend
   themselves is not EU money and is not included, except the Dutch line.
 - **Euros.** US dollars converted at the ECB's annual average rate for each year (2025's rate, 1.130, for later
@@ -96,11 +109,12 @@ then `python3 -I tools/build_catalog.py`.
 ## Results
 
 - Share of the grants budget for health research, both diseases, 2025: the Netherlands 1.5% (1.4–2.1% a year since
-  2021), NIH 0.50% (0.03–0.04% before 2021, up to 0.86% in 2023, mostly RECOVER), the EU 0.22%.
+  2021), NIH 0.50% (0.03–0.04% before 2021, up to 0.86% in 2023, mostly RECOVER), the EU 0.31% (up to 0.37% in
+  2024; 0.22% under the old rule 3).
 - ME/CFS alone, 2025: the Netherlands 0.40% (0.38–0.49% a year since 2021), NIH 0.025%, the EU 0.011% (about
   0.05–0.09% in 2026–2029 with DISCOVER-ME).
 - Amounts: NIH €258–400M a year in 2021–2024 and €215M in 2025 (ME/CFS €11–14M of it); the Netherlands €8–15M a year;
-  the EU up to €5.6M a year (2024–2025).
+  the EU up to €9.4M a year (2024).
 - Committed for later years: Dutch long COVID money ends in 2028, leaving the ME/CFS programme's €3.2M a year in
   2029–2030. The EU's signed long COVID grants mostly end in 2027; DISCOVER-ME brings about €1.9M a year for ME/CFS
   from mid-2026 to mid-2030. For NIH only RECOVER's $132M a year to FY2029 is known.
@@ -114,8 +128,9 @@ then `python3 -I tools/build_catalog.py`.
 - A looser EU rule would give a much larger long COVID figure. A search for projects over €0.5M that mention
   COVID-19 twice and long-term effects or long COVID anywhere in their summary finds 29, with €217M of EU money since
   2020: the counted ones, COVID-19 cohort, variant and vaccine projects (ORCHESTRA €27.9M, VACCELERATE €26.5M,
-  BY-COVID €12.0M, END-VOC, EuCARE, CoVICIS), and a few unrelated hits. How much of the COVID-19 projects' money went
-  to long COVID is not known. Rule 3 leaves them out.
+  BY-COVID €12.0M, END-VOC, EuCARE, CoVICIS), and a few unrelated hits. Only the ones that name long COVID or
+  long-term effects as an aim count, with a share (rule 3); how much of their money really went to long COVID is not
+  known. Counting them in full would give about €85M for long COVID; leaving them out, €23.0M.
 - The EU list is hand-read. Another analysis is labelling every Horizon Europe project to compare EU funding with
   disease burden; once it exists, the EU line can use its labels.
 
@@ -129,6 +144,6 @@ then `python3 -I tools/build_catalog.py`.
   ministry itself now uses lower figures, and little of it went to biomedical research. CONTESTED BIOS is humanities
   research; NIH's RECOVER includes large observational cohorts.
 - The EU rule depends on reading project summaries. A project with long COVID as a minor part may be missed, and
-  rule 3 leaves out COVID-19 projects that spend some of their money on long-term effects.
+  rule 3's equal shares are a guess: ORCHESTRA's share (€7.0M) alone is as large as some projects counted in full.
 - Only NIH for the US: other US funders (CDC, AHRQ, Department of Defense research programmes, which have funded
   ME/CFS) are not included.
