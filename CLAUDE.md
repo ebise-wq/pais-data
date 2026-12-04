@@ -36,6 +36,8 @@
   labels, and a switch with one label is an on/off pill) and `"views"`, a map from the chosen option of each
   switch ("1,0") to its PNG; the default (all zeros) is `"file"`. The trials chart uses this: drug trials /
   all trial types, and a "Commercial sponsor" pill.
+  On phones (≤560px) the switches are compact (smaller text and padding, v72, user's request) so two short ones
+  share a row; the framing stacked chart's three switches take two rows at 390px.
 - `"solid": true` on a chart means each of its PNGs has a copy on the page's green glow at `<folder>/solid/<name>`
   (charts on the page are transparent). The page links it as "Solid background" under the chart and in the
   full-size view. Chart scripts write both with a `save(fig, path)` helper.
@@ -242,6 +244,7 @@
 - Framing section (`framing/`, v71, user's choice of 2026-12-03): chart A (`plot_lines.py`, `lines_mecfs.png`) is
   ME/CFS only, the psychosomatic/rehab share of trials, papers and citations as three lines, no switches; chart B
   (`plot_stack.py`) stacks the three frames for one disease, with switches disease / papers or trials / number per
-  year (default) or share, and labels of at most two lines at the right end (value after the name). Papers come from
+  year (default) or share, and labels of at most two lines at the right end (value after the name), allowed to reach below the zero line so a
+  thin bottom layer's label stays level with it (v72). Papers come from
   the keyword census (`census.py`); study types are in the README only. Neutral, mixed and unclear are one layer on
   the charts but separate in the data.

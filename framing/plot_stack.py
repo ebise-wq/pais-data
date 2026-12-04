@@ -86,7 +86,9 @@ def chart(disease, what, number, name, version, wide=False):
     # at most two lines per label (user's request): the value ends the name's last line on phones
     labs = [f"{nm}\n{val}" if wide or "\n" not in nm and len(nm) > 12 else f"{nm} {val}" for _, nm, val, _ in ends]
     hs = [(l.count("\n") + 1) * (fs - 1) * 1.18 * unit for l in labs]
-    ys = spread([y for y, _, _, _ in ends], hs, 0, top, 5 * unit)
+    # labels may reach down to the bottom of the year labels (they sit right of the plot), so a thin bottom layer's
+    # label stays level with it (user's request, 2026-12-04)
+    ys = spread([y for y, _, _, _ in ends], hs, -(6 + fs) * unit, top, 5 * unit)
     dx = (xmax - xmin) / (pos.width * W)
     for (yv, nm, val, col), l, y in zip(ends, labs, ys):
         ax.text(xmax + 9 * dx, y, l, color=col, fontsize=fs - 1, fontweight="semibold", va="center",
@@ -121,4 +123,4 @@ if __name__ == "__main__":
                 e, v = values(d, what, number)
                 print(d, what, "number" if number else "share", e[-1], [f"{x:.2f}" for x in v[-1]])
                 for wide in (False, True):
-                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v2", wide)
+                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v3", wide)
