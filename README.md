@@ -166,13 +166,17 @@ Page: https://data.howtosolveadisease.org/nih-funding.html
 
 Notes: [`nih_funding/README.md`](nih_funding/README.md)
 
-### ME/CFS and long COVID funding over time, US, Netherlands and EU
+### ME/CFS + long COVID funding over time, US, Netherlands and EU
 
-Dedicated research money for ME/CFS and long COVID, as a share of each funder's grants budget for health research: the Netherlands 1.4–2.1% a year since 2021, NIH up to 0.86% (2023, mostly RECOVER) and 0.50% in 2025, the EU at most 0.16%. For ME/CFS alone the Netherlands spends about 0.4–0.5% of its grants budget, NIH about 0.03%. In money, NIH peaked at €400M (2023), the Netherlands at €15M and the EU at €4M a year. Dutch long COVID money ends in 2028.
+Dedicated research money for ME/CFS and long COVID as a share of each funder's grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.22%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.011%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €5.6M. Dutch long COVID money ends in 2028.
 
 Page: https://data.howtosolveadisease.org/funding-time.html
 
-<a href="funding_over_time/amounts.png"><img src="funding_over_time/amounts.png" width="260" alt="ME/CFS and long COVID research funding"></a> <a href="funding_over_time/grants_share_both.png"><img src="funding_over_time/grants_share_both.png" width="260" alt="Share of the grants budget for health research"></a>
+<a href="funding_over_time/amounts_us.png"><img src="funding_over_time/amounts_us.png" width="260" alt="ME/CFS + long COVID funding"></a> <a href="funding_over_time/grants_share_both.png"><img src="funding_over_time/grants_share_both.png" width="260" alt="Share of the grants budget for health research"></a>
+
+ME/CFS + long COVID funding, netherlands: [`funding_over_time/amounts_nl.png`](funding_over_time/amounts_nl.png)
+
+ME/CFS + long COVID funding, eu: [`funding_over_time/amounts_eu.png`](funding_over_time/amounts_eu.png)
 
 Share of the grants budget for health research, me/cfs: [`funding_over_time/grants_share_mecfs.png`](funding_over_time/grants_share_mecfs.png)
 
@@ -180,8 +184,8 @@ Share of the grants budget for health research, long covid: [`funding_over_time/
 
 | File | What it is | Rows |
 |---|---|---|
-| [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, and whether it is a later year with only committed money. | 66 |
-| [`funding_over_time/eu_projects_2026-12-03.csv`](funding_over_time/eu_projects_2026-12-03.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 7 |
+| [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money. | 66 |
+| [`funding_over_time/eu_projects_2026-12-04.csv`](funding_over_time/eu_projects_2026-12-04.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 8 |
 
 Notes: [`funding_over_time/README.md`](funding_over_time/README.md)
 

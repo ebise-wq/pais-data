@@ -11,7 +11,7 @@ through grants, while the US has no such stream. Comparing with the grants budge
 
 ## Files
 
-- `fetch_eu.py` → `eu_projects_2026-12-03.csv`: the EU projects counted, from CORDIS (Horizon Europe, Horizon 2020,
+- `fetch_eu.py` → `eu_projects_2026-12-04.csv`: the EU projects counted, from CORDIS (Horizon Europe, Horizon 2020,
   FP7), with dates, EU contribution and the share given to ME/CFS and to long COVID. CORDIS's project tables
   (about 125 MB) are kept in `cache/`, which git ignores.
 - `nl_pais_budget.csv`: the Dutch PAIS budget per year, in € million, as compiled by the user (based on
@@ -21,10 +21,10 @@ through grants, while the US has no such stream. Comparing with the grants budge
   `grants_budget_m` (the funder's grants budget for health research, same currency), `pct_of_grants`,
   `committed_only` (1 = a later year, only money already committed) and `basis`. Reads Eurostat's GBARD table
   (cached in `cache/`).
-- Charts: `amounts.png` (stacked areas, ME/CFS under long COVID, one panel per funder on its own scale) and
-  `grants_share_both.png`, `_mecfs.png`, `_long_covid.png` (lines, % of the grants budget). Copies on solid green in
-  `solid/`, landscape copies in `wide/` (and `wide/solid/`). The first version, `per_resident_*.png` and `total_*.png`
-  (three funders on one scale), is kept as an old chart.
+- Charts, in the style of the framing charts (`../framing/plot_stack.py`): `amounts_us.png`, `amounts_nl.png`,
+  `amounts_eu.png` (ME/CFS with long COVID stacked on top, € million per year, one image per funder, chosen with a
+  switch on the page) and `grants_share_both.png`, `_mecfs.png`, `_long_covid.png` (lines, % of the grants budget,
+  2018–2025). Copies on solid green in `solid/`, landscape copies in `wide/` (and `wide/solid/`).
 
 Run from the repo root: `python3 -I funding_over_time/fetch_eu.py`, then `python3 -I funding_over_time/analyse.py`,
 then `python3 -I tools/build_catalog.py`.
@@ -51,7 +51,7 @@ then `python3 -I tools/build_catalog.py`.
   3. COVID-19 projects with long-term effects as one aim among others: left out.
 
   The EU contribution (not the partners' own money) is spread evenly over each project's days, per calendar year.
-  Counted, €25.3M in all (ME/CFS €8.9M, long COVID €16.4M):
+  Counted, €31.9M in all (ME/CFS €8.9M, long COVID €23.0M):
 
   | Project | Programme | Dates | EU contribution | Counted as |
   |---|---|---|---|---|
@@ -59,6 +59,7 @@ then `python3 -I tools/build_catalog.py`.
   | Long Covid (prediction and management) | Horizon Europe | 2022–2026 | €6.55M | long COVID |
   | NEUROCOV (brain and cognition after COVID) | Horizon Europe | 2022–2027 | €8.38M | long COVID |
   | longCOVID-UVBtherapy (treatment trial) | ERC Proof of Concept | 2023–2026 | €0.15M | long COVID |
+  | POINT (organ disease after the post-acute phase of COVID-19) | Horizon Europe | 2024–2027 | €6.69M | long COVID |
   | ID-DarkMatter-NCD (infections and 6 immune diseases) | Horizon Europe | 2024–2028 | €7.19M | 1/6 ME/CFS, 1/6 long COVID |
   | CONTESTED BIOS (autobiographies of long COVID and ME/CFS) | MSCA fellowship | 2024–2026 | €0.14M | 1/2 each |
   | DISCOVER-ME (biomarkers and classification) | Horizon Europe | 2026–2030 | €7.59M | ME/CFS |
@@ -82,29 +83,26 @@ then `python3 -I tools/build_catalog.py`.
   EU: about €2.5bn a year in 2021–2027 for health research (Horizon Europe health cluster, IHI, EDCTP3 and the health
   share of ERC and MSCA; the EU row of `../funding/biomedical_rnd_2024.csv`), kept for 2028–2030; no figure before 2021,
   so the EU line starts then.
-- **Per resident** (first version only). One population per funder, for 2024: US 340.1 million (Census, 1 July 2024), Netherlands 17.94
+- **Per resident** (column `eur_per_resident` only; no chart). One population per funder, for 2024: US 340.1 million (Census, 1 July 2024), Netherlands 17.94
   million (CBS, 1 January 2024), EU27 449.2 million (Eurostat, 1 January 2024). Populations changed by less than 4%
   over the period. Dutch residents are also EU residents, so they also benefit from the EU line.
-- **Later years.** Solid lines: money for years that have passed or are under way (NIH up to FY2025, the latest RCDC
-  year; Netherlands and EU up to 2026). Dashed lines: only what is already committed. NIH sets its budget each year,
-  so for 2026 on only RECOVER's plan is known; NIH's regular ME/CFS and long COVID funding will come on top. The Dutch
-  budget for later years is as planned; the EU's is from signed grants.
+- **Later years.** The amounts charts show money for years that have passed or are under way (Netherlands and EU up
+  to 2026), then, lighter and dashed, only what is already committed: the Dutch budget as planned, and the EU's
+  signed grants. The US chart stops at FY2025, the latest RCDC year: NIH sets its budget each year, so a later stack
+  would hold only RECOVER's plan and look like a cut (the plan is in the table, `committed_only` = 1). The share chart
+  stops at 2025, the last year with funding and a grants budget for all three.
 
 ## Results
 
-- Share of the grants budget for health research, both diseases: the Netherlands 1.4–2.1% a year in 2021–2026; NIH
-  0.03–0.04% before 2021, then 0.68% (2021) to 0.86% (2023) and 0.50% (2025), mostly RECOVER; the EU at most 0.16%.
-- ME/CFS alone: the Netherlands 0.38–0.52% of its grants budget, NIH 0.025–0.038%, the EU 0.01% in 2024–2025 and
-  about 0.05–0.09% in 2026–2029 with DISCOVER-ME.
-
-- Both diseases, per resident: NIH rose from about €0.04 a year before 2021 to €1.18 in 2023, then fell to €0.63 in
-  2025, mostly through RECOVER. The Netherlands went from €0.43 (2021) to €0.81 (2023) and €0.69 (2026). The EU stayed
-  under 1 cent a year (at most €3.9M a year in total).
-- ME/CFS alone, per resident: the Netherlands €0.15–0.18 a year since 2021, 3–6 times NIH's €0.03–0.04. The EU paid
-  nothing for ME/CFS research until 2024; DISCOVER-ME brings about €1.9M a year from mid-2026.
-- Totals: NIH €258–400M a year in 2021–2024 and €215M in 2025; the Netherlands €8–15M a year; the EU €0–4M.
-- Committed for later years: Dutch long COVID money ends in 2028, leaving the ME/CFS programme's €3.2M a year
-  (€0.18 per resident) in 2029–2030. For NIH only RECOVER's $132M a year to FY2029 is known.
+- Share of the grants budget for health research, both diseases, 2025: the Netherlands 1.5% (1.4–2.1% a year since
+  2021), NIH 0.50% (0.03–0.04% before 2021, up to 0.86% in 2023, mostly RECOVER), the EU 0.22%.
+- ME/CFS alone, 2025: the Netherlands 0.40% (0.38–0.49% a year since 2021), NIH 0.025%, the EU 0.011% (about
+  0.05–0.09% in 2026–2029 with DISCOVER-ME).
+- Amounts: NIH €258–400M a year in 2021–2024 and €215M in 2025 (ME/CFS €11–14M of it); the Netherlands €8–15M a year;
+  the EU up to €5.6M a year (2024–2025).
+- Committed for later years: Dutch long COVID money ends in 2028, leaving the ME/CFS programme's €3.2M a year in
+  2029–2030. The EU's signed long COVID grants mostly end in 2027; DISCOVER-ME brings about €1.9M a year for ME/CFS
+  from mid-2026 to mid-2030. For NIH only RECOVER's $132M a year to FY2029 is known.
 
 ## Caveats
 
@@ -112,6 +110,11 @@ then `python3 -I tools/build_catalog.py`.
   the US share is a bit lower than a share of NIH's own budget would be. NABS07 also holds the budgets of government
   research institutes, not only competitive grants. The Dutch 2026 figure is provisional and 24% below 2025; much of
   the rise in the Dutch share in 2026 comes from this lower budget, not from more PAIS money.
+- A looser EU rule would give a much larger long COVID figure. A search for projects over €0.5M that mention
+  COVID-19 twice and long-term effects or long COVID anywhere in their summary finds 29, with €217M of EU money since
+  2020: the counted ones, COVID-19 cohort, variant and vaccine projects (ORCHESTRA €27.9M, VACCELERATE €26.5M,
+  BY-COVID €12.0M, END-VOC, EuCARE, CoVICIS), and a few unrelated hits. How much of the COVID-19 projects' money went
+  to long COVID is not known. Rule 3 leaves them out.
 - The EU list is hand-read. Another analysis is labelling every Horizon Europe project to compare EU funding with
   disease burden; once it exists, the EU line can use its labels.
 

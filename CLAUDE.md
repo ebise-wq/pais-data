@@ -201,14 +201,16 @@
 
 - Funding over time (v68, `funding_over_time/`, section `funding-time`): ME/CFS and long COVID money per year from NIH
   (RCDC + RECOVER spread evenly: $1.15B over FY2021–24, $662M over FY2025–29), the Netherlands (the user's ZonMw PAIS
-  budget sheet, `nl_pais_budget.csv`, without the 8% overhead) and the EU (CORDIS, rule in `fetch_eu.py`). v69, user's
-  request: absolute amounts as stacked areas (ME/CFS peach under long COVID violet), one panel per funder on its own
-  scale (`amounts.png`), and a "% of grants budget" line chart (`grants_share_*.png`, toggle both / ME/CFS / long COVID;
-  funder colours blue / mint / light ink, so peach stays ME/CFS). Grants budget = Eurostat GBARD NABS07 per year (the
-  directed column of `funding/biomedical_rnd_2024.csv`), EU €2.5bn/yr from 2021. The v68 line charts are `"old"`.
-  Hatched/dashed after the last known year: only money already committed. After a new RCDC pull, new EU grants or a
-  new GBARD release (delete `funding_over_time/cache/gbard_nabs07.json`), re-run both scripts. Another session labels
-  all Horizon Europe projects (for an EU funding-vs-burden chart); the EU line could later use those labels.
+  budget sheet, `nl_pais_budget.csv`, without the 8% overhead) and the EU (CORDIS, rule in `fetch_eu.py`; POINT added
+  2026-12-04). v73, user's requests: charts in the framing charts' style (see-through fills with a line on top, rounded
+  steps, names at the right end, no sharp corners); "ME/CFS + long COVID" with a plus. (1) Amounts: one image per funder
+  behind a US / Netherlands / EU switch (`amounts_<us|nl|eu>.png`), long COVID (blue) stacked on ME/CFS (peach); no
+  violet or pink (the user disliked them here). Later years lighter and dashed (committed only); the US stops at FY2025
+  so RECOVER-only years don't look like a cut. (2) % of the grants budget for health research (`grants_share_*.png`,
+  toggle both / ME/CFS / long COVID, 2018–2025; funders ink / mint / muted). Grants budget = Eurostat GBARD NABS07 per
+  year (the directed column of `funding/biomedical_rnd_2024.csv`), EU €2.5bn/yr from 2021. After a new RCDC pull, new
+  EU grants or a new GBARD release (delete `funding_over_time/cache/gbard_nabs07.json`), re-run both scripts. Another
+  session labels all Horizon Europe projects (for an EU funding-vs-burden chart); the EU line could later use those labels.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note

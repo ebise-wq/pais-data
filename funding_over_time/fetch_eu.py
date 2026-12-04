@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 PROGRAMMES = {"HORIZON": "Horizon Europe", "h2020": "Horizon 2020", "fp7": "FP7"}
 URL = "https://cordis.europa.eu/data/cordis-{}projects-csv.zip"
-SEARCH = re.compile(r"long[- ]?covid|post[- ]?covid|post[- ]acute (sequelae|covid)|\bPASC\b|myalgic|chronic fatigue"
+SEARCH = re.compile(r"long[- ]?covid|post[- ]?covid|post[- ]acute (sequelae|covid|phase)|\bPASC\b|myalgic|chronic fatigue"
                     r"|\bME/CFS\b|post[- ]?infect|post[- ]?viral|long[- ]term (effects?|consequences?|sequelae) of"
                     r" (the )?(covid|sars)|post[- ]exertional", re.I)
 
@@ -33,6 +33,7 @@ INCLUDE = {
     "101057553": (0, 1, "Main subject long COVID"),
     "101057775": (0, 1, "Main subject the brain and cognitive effects of post-COVID (NeuroCOVID)"),
     "101101051": (0, 1, "Main subject long COVID (UVB treatment trial)"),
+    "101137196": (0, 1, "Main subject the post-acute phase of COVID-19 and the organ disease that follows it"),
     "101287766": (1, 0, "Main subject ME/CFS"),
     "867223": (1, 0, "Main subject ME/CFS (feasibility study of a probiotic)"),
     "101130866": (0.5, 0.5, "Two diseases: autobiographies of long COVID and ME/CFS"),
@@ -54,7 +55,7 @@ NOT_ABOUT = set("""101060905 101051287 101040311 101096275 101095303 101113968 1
     101202847 101209539 101210204 101171856 101221279 101310280 768728 821926 835987 848228 101017857 964270 101007417
     101034321 101029512 101036038 101036006 101035820 249154 322693 260895 607652 655067 638898 655676 679068 844391
     886474 952376 101029972 101032906 275813 604168 604248 685844 725825 760779 769140 878000 946174 190167125
-    101148781 101209410 101113131 101296177 101192581""".split())
+    101148781 101209410 101113131 101296177 101192581 101172825""".split())
 
 
 def load(prog):

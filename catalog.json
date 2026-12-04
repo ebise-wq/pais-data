@@ -304,15 +304,26 @@
     },
     {
       "id": "funding-time",
-      "title": "ME/CFS and long COVID funding over time, US, Netherlands and EU",
+      "title": "ME/CFS + long COVID funding over time, US, Netherlands and EU",
       "folder": "funding_over_time/",
       "readme": "funding_over_time/README.md",
-      "finding": "Dedicated research money for ME/CFS and long COVID, as a share of each funder's grants budget for health research: the Netherlands 1.4–2.1% a year since 2021, NIH up to 0.86% (2023, mostly RECOVER) and 0.50% in 2025, the EU at most 0.16%. For ME/CFS alone the Netherlands spends about 0.4–0.5% of its grants budget, NIH about 0.03%. In money, NIH peaked at €400M (2023), the Netherlands at €15M and the EU at €4M a year. Dutch long COVID money ends in 2028.",
+      "finding": "Dedicated research money for ME/CFS and long COVID as a share of each funder's grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.22%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.011%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €5.6M. Dutch long COVID money ends in 2028.",
       "charts": [
         {
-          "file": "funding_over_time/amounts.png",
-          "title": "ME/CFS and long COVID research funding",
-          "caption": "€ million per year, stacked, one panel per funder on its own scale. Hatched: committed for later years.",
+          "file": "funding_over_time/amounts_us.png",
+          "label": "US",
+          "toggle": [
+            {
+              "file": "funding_over_time/amounts_nl.png",
+              "label": "Netherlands"
+            },
+            {
+              "file": "funding_over_time/amounts_eu.png",
+              "label": "EU"
+            }
+          ],
+          "title": "ME/CFS + long COVID funding",
+          "caption": "€ million per year, long COVID stacked on ME/CFS, one funder at a time. Lighter: committed for later years.",
           "script": "funding_over_time/analyse.py",
           "solid": true,
           "wide": true
@@ -331,47 +342,20 @@
             }
           ],
           "title": "Share of the grants budget for health research",
-          "caption": "Funding as a % of each funder's grants budget for health research (Eurostat GBARD, NABS07; EU about €2.5bn a year).",
+          "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2.5bn a year).",
           "script": "funding_over_time/analyse.py",
           "solid": true,
           "wide": true
-        },
-        {
-          "file": "funding_over_time/per_resident_both.png",
-          "switches": [
-            [
-              "Per resident",
-              "Total"
-            ],
-            [
-              "Both",
-              "ME/CFS",
-              "Long COVID"
-            ]
-          ],
-          "views": {
-            "0,1": "funding_over_time/per_resident_mecfs.png",
-            "0,2": "funding_over_time/per_resident_long_covid.png",
-            "1,0": "funding_over_time/total_both.png",
-            "1,1": "funding_over_time/total_mecfs.png",
-            "1,2": "funding_over_time/total_long_covid.png"
-          },
-          "title": "ME/CFS and long COVID research funding per year (lines)",
-          "caption": "First version: per resident or total, three funders on one scale.",
-          "script": "funding_over_time/analyse.py",
-          "solid": true,
-          "wide": true,
-          "old": true
         }
       ],
       "data": [
         {
           "file": "funding_over_time/funding_by_year_2018-2030.csv",
-          "about": "Per year, funder and disease: amount in US$ or € million, € million, € per resident, and whether it is a later year with only committed money.",
+          "about": "Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money.",
           "script": "funding_over_time/analyse.py"
         },
         {
-          "file": "funding_over_time/eu_projects_2026-12-03.csv",
+          "file": "funding_over_time/eu_projects_2026-12-04.csv",
           "about": "EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why.",
           "script": "funding_over_time/fetch_eu.py"
         },

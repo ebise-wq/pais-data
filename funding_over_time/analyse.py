@@ -1,8 +1,8 @@
 """ME/CFS and long COVID research funding per year: US (NIH), the Netherlands (ZonMw, PAIS programmes) and the EU.
 
 Run from the repo root, after fetch_eu.py: python3 -I funding_over_time/analyse.py
-Writes funding_over_time/funding_by_year_2018-2030.csv and two charts: amounts.png (stacked ME/CFS and long COVID
-per funder, each panel on its own scale) and grants_share_<view>.png (share of each funder's health research grants
+Writes funding_over_time/funding_by_year_2018-2030.csv and two charts: amounts_<funder>.png (ME/CFS with long COVID
+stacked on top, one image per funder: us, nl, eu) and grants_share_<view>.png (share of each funder's health research grants
 budget; both diseases, ME/CFS or long COVID). Each is transparent for the page, on solid green in solid/, and
 landscape in wide/. Reads Eurostat's GBARD table (cached in cache/).
 Method and choices: funding_over_time/README.md.
@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from chart_credit import add_credit
 
-VERSION = "v2"
+VERSION = "v3"
 YEARS = list(range(2018, 2031))
 DIS = ("mecfs", "long_covid")
 
@@ -135,15 +135,19 @@ def table():
     return rows
 
 
-# ---------- charts (Forest glass, as sex/plot_sex.py) ----------
-BG, INK, MUTED, GRID = "#0e2a22", "#e9efe9", "#a7bdb2", "#ffffff1f"
-COL = {"us": "#7fb2f0", "nl": "#9fd8b5", "eu": "#d9e2dc"}     # funders (lines)
-DCOL = {"mecfs": "#f2b880", "long_covid": "#b48cf0"}            # diseases (stacked areas)
+# ---------- charts: the style of the framing charts (framing/plot_stack.py) ----------
+# See-through fills with a line on top, rounded steps between years, names at the right end instead of a legend,
+# y numbers from the left edge. Phone copy 5.2 x 6.6 in (labels 12.5 pt, title 19 pt), landscape copy 14 x 7.6 in.
+BG, INK, MUTED = "#0e2a22", "#e9efe9", "#a7bdb2"
+M = 0.055
+DCOL = {"mecfs": "#f2b880", "long_covid": "#7fb2f0"}           # diseases: peach, blue
+DALPHA = {"mecfs": 0.5, "long_covid": 0.38}
 DNAME = {"mecfs": "ME/CFS", "long_covid": "Long COVID"}
+FCOL = {"us": INK, "nl": "#9fd8b5", "eu": MUTED}               # funders: ink, mint, muted
+FNAME = {"us": "US", "nl": "Netherlands", "eu": "EU"}
 PANEL = {"us": "United States (NIH)", "nl": "Netherlands (ZonMw)", "eu": "European Union (Horizon)"}
-NAME = {"us": "US (NIH)", "nl": "Netherlands (ZonMw)", "eu": "EU (Horizon)"}
-plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 13, "text.color": INK,
-                     "xtick.color": MUTED, "ytick.color": MUTED, "xtick.labelsize": 13, "ytick.labelsize": 13})
+SHARE_END = 2025          # the share chart stops at the last year with funding and budget for all three
+plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "text.color": INK})
 
 
 def glow(fig):
@@ -170,185 +174,192 @@ def save(fig, path):
     plt.close(fig)
 
 
-VIEWS = {"both": ("ME/CFS and long COVID research funding", DIS),
-         "mecfs": ("ME/CFS research funding", ("mecfs",)),
-         "long_covid": ("Long COVID research funding", ("long_covid",))}
-NOW = 2026.5      # vertical line: later years hold only money already committed
-SOURCE = "Funding: NIH RCDC + RECOVER (US $ at ECB rates) · ZonMw PAIS budget · CORDIS"
+def smooth_steps(x, x0, values, trans=0.32):
+    """One value per year (year y spans [y, y+1)), with S-shaped changes at the year boundaries (framing/plot_frames.py)."""
+    v = np.full_like(x, values[0], dtype=float)
+    for k in range(1, len(values)):
+        t = np.clip((x - (x0 + k)) / trans / 2 + 0.5, 0, 1)
+        v += (values[k] - values[k - 1]) * t * t * (3 - 2 * t)
+    return v
 
 
-def style(ax, wide, ticks_every=2):
-    ax.set_facecolor("none")
-    ax.set_xlim(2017.4, 2030.6)
-    xt = YEARS[::ticks_every]
-    ax.set_xticks(xt)
-    ax.set_xticklabels([str(y) if ticks_every == 1 else "’" + str(y)[2:] for y in xt])
-    ax.grid(True, axis="y", color=GRID, lw=1, zorder=0)
-    for s in ("top", "right"): ax.spines[s].set_visible(False)
-    for s in ("left", "bottom"): ax.spines[s].set_color(MUTED); ax.spines[s].set_linewidth(1.2)
-    ax.tick_params(length=5, width=1.2, color=MUTED, pad=4)
+def spread(ys, hs, lo, hi, pad):
+    """Positions for labels of heights hs near ys, kept apart and inside [lo, hi] (framing/plot_lines.py)."""
+    order = sorted(range(len(ys)), key=lambda i: ys[i])
+    out = dict(zip(order, [ys[i] for i in order]))
+    prev = None
+    for i in order:
+        y = max(out[i], lo + hs[i] / 2)
+        if prev is not None:
+            y = max(y, out[prev] + (hs[prev] + hs[i]) / 2 + pad)
+        out[i] = y; prev = i
+    if prev is not None and out[prev] + hs[prev] / 2 > hi:
+        out[prev] = hi - hs[prev] / 2
+        for a, b in zip(reversed(order[:-1]), reversed(order[1:])):
+            out[a] = min(out[a], out[b] - (hs[a] + hs[b]) / 2 - pad)
+    return [out[i] for i in range(len(ys))]
 
 
-def header(fig, W, H, title, sub):
-    X, Yt = (lambda i: i / W), (lambda i: 1 - i / H)
-    m = X(0.33)
-    t = fig.text(m, Yt(0.45), title, fontsize=20, fontweight="bold", color=INK, va="baseline")
-    tw = t.get_window_extent(fig.canvas.get_renderer()).width / fig.dpi
-    if tw > W - 2 * 0.33:                                       # shrink a long title to fit
-        t.set_fontsize(20 * (W - 2 * 0.33) / tw)
-    fig.text(m, Yt(0.78), sub, fontsize=12.5, color=MUTED, va="baseline")
-    return m
+def nice_ticks(top):
+    raw = top / 4
+    mag = 10 ** np.floor(np.log10(raw))
+    step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
+    return [i * step for i in range(int(top / step + 1e-9) + 1)]
 
 
-def legend(fig, W, m, y, items):
-    x = m
-    for lab, col, mark in items:
-        t = fig.text(x, y, mark + " " + lab, fontsize=12.5, color=col, va="baseline")
-        x += t.get_window_extent(fig.canvas.get_renderer()).width / (W * fig.dpi) + 0.25 / W
+def frame(wide, title, sub):
+    fig = plt.figure(figsize=(14, 7.6) if wide else (5.2, 6.6))
+    fs = 15 if wide else 12.5
+    t = fig.text(M, 0.93 if wide else 0.955, title, fontsize=26 if wide else 19, fontweight="bold", va="baseline")
+    avail = (1 - 2 * M) * fig.get_figwidth() * fig.dpi
+    tw = t.get_window_extent(fig.canvas.get_renderer()).width
+    if tw > avail:
+        t.set_fontsize(t.get_fontsize() * avail / tw)
+    fig.text(M, 0.885 if wide else 0.918, sub, fontsize=15 if wide else 12, color=MUTED, va="baseline")
+    return fig, fs
 
 
-def footer(fig, m, H, notes, sources):
-    lines = notes + sources
-    for i, line in enumerate(lines):
-        fig.text(m, (0.33 + 0.22 * (len(lines) - 1 - i)) / H, line, fontsize=9.5, color=MUTED, va="baseline")
+def axes(fig, fs, wide, ticks, fmt, lab_w):
+    W = fig.get_figwidth() * 72
+    ylab = max(len(fmt(t)) for t in ticks) * (fs - 1.5) * 0.6 + 10
+    ax = fig.add_axes([M + ylab / W, 0.17 if wide else 0.2,
+                       1 - 2 * M - ylab / W - lab_w / W - (0.02 if wide else 0), 0.64 if wide else 0.63])
+    return ax, W
 
 
-def plateau(years, vals, x, r=0.2):
-    """Each year's amount as a flat stretch over that year, with short ramps between years (as in the Dutch chart)."""
-    open_l, open_r = years[0] == YEARS[0], years[-1] == YEARS[-1]   # the data, not the money, start or end here
-    px, py = [years[0] - 0.5 - r], [vals[0] if open_l else 0.0]
-    for y, v in zip(years, vals):
-        px += [y - 0.5 + r, y + 0.5 - r]; py += [v, v]
-    px.append(years[-1] + 0.5 + r); py.append(vals[-1] if open_r else 0.0)
-    return np.interp(x, px, py)
-
-
-def amounts(rows, wide=False):
-    """Stacked areas, ME/CFS under long COVID, one panel per funder, each on its own scale (€ million)."""
-    W, H = (10, 6.6) if wide else (6, 10.2)
-    fig = plt.figure(figsize=(W, H), facecolor="none")
-    m = header(fig, W, H, "ME/CFS and long COVID research funding", "€ million per year · each panel on its own scale")
-    legend(fig, W, m, 1 - 1.15 / H, [(DNAME[d], DCOL[d], "■") for d in DIS])
-    top, bottom = 1 - (1.45 if wide else 1.3) / H, (1.55 if wide else 1.5) / H
-    left, right = 0.33 / W + 0.62 / W, 0.25 / W
-    funders = ("us", "nl", "eu")
-    x = np.linspace(2017.4, 2030.6, 4000)
-    for i, f in enumerate(funders):
-        if wide:
-            gap = 0.75 / W
-            w = (1 - left - right - 2 * gap) / 3
-            ax = fig.add_axes([left + i * (w + gap), bottom, w, top - bottom - 0.45 / H])
-        else:
-            gap = 0.55 / H
-            h = (top - bottom - 2 * gap) / 3
-            ax = fig.add_axes([left, top - (i + 1) * h - i * gap, 1 - left - right, h - 0.3 / H])
-        val = {(r["year"], r["disease"]): r["eur_m"] for r in rows if r["funder"] == f}
-        years = sorted({y for y, _ in val})
-        me = plateau(years, [val.get((y, "mecfs"), 0) for y in years], x)
-        lc = plateau(years, [val.get((y, "long_covid"), 0) for y in years], x)
-        cut = LAST[f] + 0.5
-        for lo, hi, d in ((0 * me, me, "mecfs"), (me, me + lc, "long_covid")):
-            c = DCOL[d]
-            ax.fill_between(x, lo, hi, where=x <= cut + 1e-9, color=c, lw=0, zorder=3)
-            ax.fill_between(x, lo, hi, where=x >= cut - 1e-9, facecolor=matplotlib.colors.to_rgba(c, 0.32),
-                            edgecolor=matplotlib.colors.to_rgba(c, 0.85), hatch="////", lw=0, zorder=3)
-        ymax = (me + lc).max()
-        ax.set_ylim(0, ymax * (1.12 if wide else 1.3))
-        ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4, steps=[1, 2, 2.5, 5, 10]))
-        ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"€{v:,.0f}M" if v else "0"))
-        style(ax, wide, ticks_every=4 if wide else 2)
-        ax.axvline(cut, color=MUTED, lw=1.1, ls=(0, (3, 3)), zorder=4)
-        if wide:   # narrow panels: the name goes above the plot
-            ax.set_title(PANEL[f].replace("European Union", "EU"), loc="left", fontsize=13.5, fontweight="bold",
-                         color=INK, pad=10, x=-0.02)
-        else:
-            ax.text(2017.6, ymax * 1.27, PANEL[f], fontsize=13.5, fontweight="bold", color=INK, va="top", ha="left",
-                    zorder=5)
-        if f == "us":
-            ax.text(2029.6, val[(2027, "long_covid")] + ymax * 0.05, "RECOVER\nplan only", fontsize=10.5,
-                    color=INK, va="bottom", ha="right", linespacing=1.05, zorder=5)
-        if f == "nl" and not wide:
-            ax.text(cut + 0.12, ymax * 1.27, "Committed\nso far", fontsize=10.5, color=MUTED, va="top", ha="left",
-                    linespacing=1.05, zorder=5)
-    footer(fig, m, H, ["Hatched: money already committed for later years."]
-           + (["NIH after 2025: only RECOVER's plan is known."] if not wide else
-              ["NIH after 2025: only RECOVER's plan is known. Not all of this is biomedical research."]),
-           [SOURCE])
+def finish(ax, fig, fs, x0, x1, ticks, fmt, wide, foot):
+    top = ax.get_ylim()[1]
+    for t in ticks:
+        ax.axhline(t, color="#ffffff1f", lw=1, zorder=0)
+        ax.annotate(fmt(t), (M, t), xycoords=("figure fraction", "data"), fontsize=fs - 1.5, color=MUTED,
+                    va="center", annotation_clip=False)
+    pos = ax.get_position(); unit = top / (pos.height * fig.get_figheight() * 72)
+    step = 1 if wide or x1 - x0 <= 5 else 2
+    for y in range(x0, x1, step):
+        ax.text(y + 0.5, -6 * unit, "’" + str(y)[2:] if not wide and step == 2 else str(y), ha="center", va="top",
+                fontsize=fs - 1, color=INK)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_xticks([]); ax.set_yticks([]); ax.set_facecolor("none")
+    fig.text(M, 0.06 if wide else 0.075, foot.replace("\n", " ") if wide else foot, fontsize=12 if wide else 10,
+             color=MUTED, va="baseline", linespacing=1.35)
     add_credit(fig, VERSION)
-    save(fig, os.path.join(HERE, "wide" if wide else "", "amounts.png"))
+    return unit
 
 
-def series(rows, f, dis, key):
-    by = {}
-    for r in rows:
-        if r["funder"] == f and r["disease"] in dis and r[key] != "":
-            by.setdefault(r["year"], []).append(r[key])
-    ys = sorted(y for y in by if len(by[y]) == len(dis) or (f == "us" and y > LAST["us"] and by[y]))
-    return ys, [sum(by[y]) for y in ys]
+def right_labels(ax, fig, fs, wide, x1, ends, unit, W, lo=None):
+    """ends: (y of the line or layer middle, text, colour). Names at the right end, kept apart."""
+    top = ax.get_ylim()[1]
+    hs = [(t.count("\n") + 1) * (fs - 1) * 1.18 * unit for _, t, _ in ends]
+    ys = spread([y for y, _, _ in ends], hs, -(6 + fs) * unit if lo is None else lo, top, 5 * unit)
+    pos = ax.get_position()
+    dx = (x1 - ax.get_xlim()[0]) / (pos.width * W)
+    for (yv, t, c), y in zip(ends, ys):
+        ax.text(x1 + 9 * dx, y, t, color=c, fontsize=fs - 1, fontweight="semibold", va="center", ha="left",
+                linespacing=1.12, zorder=6)
+
+
+def money(v):
+    return f"€{v:,.0f}M" if v >= 20 else f"€{v:.1f}M" if v >= 0.05 else "€0"
+
+
+def amounts(rows, f, wide=False):
+    """One funder: ME/CFS with long COVID stacked on top, € million per year. Later years (lighter, dashed): only
+    money already committed. The US stops at its last RCDC year: NIH sets each year's budget, so a later stack would
+    show only RECOVER and look like a cut."""
+    val = {(r["year"], r["disease"]): r["eur_m"] for r in rows if r["funder"] == f}
+    x0 = 2018 if f != "nl" else 2021
+    x1 = (LAST["us"] if f == "us" else max(y for y, _ in val)) + 1
+    years = list(range(x0, x1))
+    me = [val.get((y, "mecfs"), 0) for y in years]
+    lc = [val.get((y, "long_covid"), 0) for y in years]
+    fig, fs = frame(wide, "ME/CFS + long COVID funding", f"{PANEL[f]} · € million per year")
+    tot = max(a + b for a, b in zip(me, lc))
+    ticks = nice_ticks(tot * 1.08)
+    top = max(ticks[-1], tot * 1.06)
+    fmt = lambda t: "0" if not t else (f"€{t:,.0f}M" if ticks[1] >= 1 else f"€{t:g}M")
+    ax, W = axes(fig, fs, wide, ticks, fmt, 150 if wide else 104)
+    ax.set_xlim(x0, x1); ax.set_ylim(0, top)
+    x = np.linspace(x0, x1, 1600)
+    cut = LAST[f] + 1                       # first committed-only year starts here
+    a = smooth_steps(x, x0, me)
+    b = a + smooth_steps(x, x0, lc)
+    now, later = x <= cut + 1e-9, x >= cut - 1e-9
+    for lo, hi, d in ((0 * a, a, "mecfs"), (a, b, "long_covid")):
+        c = DCOL[d]
+        ax.fill_between(x, lo, hi, where=now, color=c, alpha=DALPHA[d], lw=0, zorder=1)
+        ax.plot(x[now], hi[now], color=c, lw=2.6, solid_capstyle="butt", zorder=5)
+        if later.sum() > 1:
+            ax.fill_between(x, lo, hi, where=later, color=c, alpha=DALPHA[d] * 0.4, lw=0, zorder=1)
+            ax.plot(x[later], hi[later], color=c, lw=2.2, ls=(0, (2, 1.6)), zorder=5)
+    if cut < x1:
+        ax.axvline(cut, color=MUTED, lw=1, ls=(0, (3, 3)), zorder=2)
+        ax.text(cut + 0.1, top * 0.99, "Committed\nso far", fontsize=fs - 2.5, color=MUTED, va="top", ha="left",
+                linespacing=1.1)
+    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, wide, {
+        "us": "Long COVID includes RECOVER, spread evenly; RECOVER plans\n\\$662M for 2025–2029. NIH RCDC; \\$ at ECB rates.",
+        "nl": "Lighter: budget already set for later years. Without ZonMw's\n8% overhead. ZonMw PAIS budget.",
+        "eu": "Lighter: signed grants running into later years. EU contribution,\nspread over each project's dates. CORDIS."}[f])
+    ends = []
+    for d, vals, base in (("mecfs", me, [0] * len(me)), ("long_covid", lc, me)):
+        last = vals[-1]
+        if last > 0 or not any(vals):
+            t = f"{DNAME[d]}\n{money(last)}" if not wide else f"{DNAME[d]}\n{money(last)} in {years[-1]}"
+        else:
+            t = f"{DNAME[d]}\nuntil {max(y for y, v in zip(years, vals) if v > 0)}"
+        ends.append((base[-1] + last / 2, t, DCOL[d]))
+    right_labels(ax, fig, fs, wide, x1, ends, unit, W)
+    save(fig, os.path.join(HERE, "wide" if wide else "", f"amounts_{f}.png"))
+
+
+VIEWS = {"both": ("ME/CFS + long COVID funding", DIS), "mecfs": ("ME/CFS funding", ("mecfs",)),
+         "long_covid": ("Long COVID funding", ("long_covid",))}
 
 
 def share(rows, view, wide=False):
-    """Lines: funding as a % of each funder's health research grants budget."""
+    """Lines: funding as a % of each funder's grants budget for health research, 2018-2025."""
     title, dis = VIEWS[view]
-    W, H = (10, 6.6) if wide else (6, 7.9)
-    fig = plt.figure(figsize=(W, H), facecolor="none")
-    m = header(fig, W, H, title, "% of the funder's grants budget for health research")
-    legend(fig, W, m, 1 - 1.15 / H, [(NAME[f], COL[f], "●") for f in ("us", "nl", "eu")])
-    left, right = 0.33 / W + 0.62 / W, (0.45 if wide else 0.3) / W
-    bottom, top = (1.5 if wide else 1.75) / H, 1 - 1.5 / H
-    ax = fig.add_axes([left, bottom, 1 - left - right, top - bottom])
-    ymax, peaks = 0, {}
-    for f in ("eu", "nl", "us"):
-        ys, vs = series(rows, f, dis, "pct_of_grants")
-        if not ys:
-            continue
-        peaks[f] = max(vs)
-        ymax = max(ymax, max(vs))
-        solid = [(y, v) for y, v in zip(ys, vs) if y <= LAST[f]]
-        later = [(y, v) for y, v in zip(ys, vs) if y >= LAST[f]]
-        kw = dict(color=COL[f], lw=2.6, solid_capstyle="round", zorder=4 if f == "us" else 3)
-        if solid:
-            ax.plot(*zip(*solid), **kw)
-            ax.scatter(*zip(*solid), s=26, color=COL[f], zorder=5, edgecolor="none")
-        if len(later) > 1:
-            ax.plot(*zip(*later), ls=(0, (2.2, 1.6)), **kw)
-        if f == "us" and "long_covid" in dis and len(later) > 1:
-            y1, v1 = later[-1]
-            ax.annotate("RECOVER" + (" plan only" if wide else "\nplan only"), (y1 + 0.3, v1), xytext=(0, 7),
-                        textcoords="offset points", fontsize=11, color=COL[f], ha="right", va="bottom", linespacing=1.1)
-    small = [(f, "under 0.01%" if p < 0.01 else f"at most {p:.2f}%") for f, p in peaks.items() if p < 0.05 * ymax]
-    small.sort(key=lambda t: ["us", "nl", "eu"].index(t[0]))
-    head = 1.12 + 0.08 * len(small)
-    for i, (f, txt) in enumerate(small):
-        ax.text(2017.7, ymax * (head - 0.02 - 0.075 * i), f"{NAME[f].split(' (')[0]}: {txt}", fontsize=11.5,
-                color=COL[f], va="top", ha="left")
-    ax.axvline(NOW, color=MUTED, lw=1.1, ls=(0, (3, 3)), zorder=1)
-    ax.set_ylim(0, ymax * head)
-    ax.text(NOW + 0.12, ymax * (head - 0.02), "Committed\nso far", fontsize=11, color=MUTED, va="top", ha="left",
-            linespacing=1.1)
-    ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5))
-    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(
-        lambda v, _: "0" if not v else f"{v:.1f}%" if ymax >= 1 else f"{v:.2f}%"))
-    style(ax, wide, ticks_every=1 if wide else 2)
-    notes = ["Dashed: money already committed for later years, against the latest budget.",
-             "NIH after 2025: only RECOVER's plan is known." if "long_covid" in dis else "NIH sets its budget each year."]
-    if wide:
-        notes = [notes[0] + " " + notes[1]]
-    footer(fig, m, H, notes, [SOURCE, "Grants budget: Eurostat GBARD, health (NABS07); EU about €2.5bn a year from 2021"])
-    add_credit(fig, VERSION)
+    fig, fs = frame(wide, title, "% of the grants budget for health research")
+    x0, x1 = 2018, SHARE_END + 1
+    data = {}
+    for f in ("us", "nl", "eu"):
+        by = {}
+        for r in rows:
+            if r["funder"] == f and r["disease"] in dis and r["pct_of_grants"] != "" and x0 <= r["year"] < x1:
+                by[r["year"]] = by.get(r["year"], 0) + r["pct_of_grants"]
+        ys = sorted(by)
+        data[f] = (ys, [by[y] for y in ys])
+    mx = max(max(v) for _, v in data.values())
+    ticks = nice_ticks(mx * 1.08)
+    top = max(ticks[-1], mx * 1.06)
+    fmt = lambda t: "0" if not t else (f"{t:.1f}%" if ticks[1] >= 0.1 else f"{t:.2f}%")
+    ax, W = axes(fig, fs, wide, ticks, fmt, 150 if wide else 112)
+    ax.set_xlim(x0, x1); ax.set_ylim(0, top)
+    ends = []
+    for f in ("eu", "us", "nl"):
+        ys, vs = data[f]
+        x = np.linspace(ys[0], x1, 1200)
+        y = smooth_steps(x, ys[0], vs)
+        ax.plot(x, y, color=FCOL[f], lw=2.8, solid_capstyle="butt", zorder=5 if f == "nl" else 4)
+        last = vs[-1]
+        ends.append((last, f"{FNAME[f]} {last:.1f}%" if last >= 1 else f"{FNAME[f]} {last:.2f}%", FCOL[f]))
+    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, wide,
+                  "Grants budget: Eurostat GBARD, health (NABS07); EU about\n€2.5bn a year from 2021. US: NIH incl. RECOVER.")
+    right_labels(ax, fig, fs, wide, x1, ends, unit, W, lo=0)
     save(fig, os.path.join(HERE, "wide" if wide else "", f"grants_share_{view}.png"))
 
 
 def main():
     rows = table()
     for wide in (False, True):
-        amounts(rows, wide)
+        for f in ("us", "nl", "eu"):
+            amounts(rows, f, wide)
         for view in VIEWS:
             share(rows, view, wide)
     for f in ("us", "nl", "eu"):
         for y in (2018, 2021, 2023, 2024, 2025, 2026, 2028, 2030):
             rr = [r for r in rows if r["funder"] == f and r["year"] == y]
-            print(f, y, {r["disease"]: (r["eur_m"], r["pct_of_grants"]) for r in rr}, rr[0]["grants_budget_m"] if rr else "")
+            print(f, y, {r["disease"]: (r["eur_m"], r["pct_of_grants"]) for r in rr})
 
 
 if __name__ == "__main__":
