@@ -101,6 +101,10 @@
   The button is a small icon (v67, user's request, so it takes no line of its own): floated at the right of the
   panel's heading (its first H2-H4 child, else its first child), z-index above the heading, but under it while a
   sticky title is pinned (`.dl:has(+ .stk.stuck)`); the menu opens downwards.
+  PNG charts (v73, user's request) get the same icon (`.dl-png`, 28px) over the image's top right corner, level with the
+  title drawn in the image: it downloads the solid copy of the view on screen (fetched from raw.githubusercontent.com);
+  charts with a wide copy get a menu "Tall (phone)" / "Wide" (file `<name>-wide.png`). Keep the top right of chart PNGs
+  clear (about 30px square) so the icon doesn't cover a title or subtitle.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
   download (`window.dlFonts()` inlines the page's Google Fonts, latin subset). The card's side padding is
