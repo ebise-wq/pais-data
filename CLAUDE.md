@@ -226,7 +226,8 @@
   projects not read in full), checks and merges them into `labels_<date>.csv`; `analyse.py` reuses the trend code of
   `nih_funding/analyse.py`. Diseases with no project sit in a "0" lane (log view) and share one row in the list. Long COVID is left off the
   Horizon Europe view (v79, user's request: one rule for all diseases there counts mixed COVID-19 projects in full;
-  `analyse.py` skips kind "l" rows in the CSV and the legend hides its button); the notes give both figures (€64.9M by
+  its rows stay in the CSV with `on_chart` = 0 and a `note`; the fragment drops rows with `on_chart` 0 and the
+  legend hides its button); the notes give both figures (€64.9M by
   this rule, €32.6M with a share per listed aim, preferred).
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 

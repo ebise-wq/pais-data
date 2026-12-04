@@ -174,7 +174,7 @@ Page: https://data.howtosolveadisease.org/nih-funding.html#horizon-europe
 
 | File | What it is | Rows |
 |---|---|---|
-| [`horizon_europe/funding_vs_burden_he.csv`](horizon_europe/funding_vs_burden_he.csv) | One row per disease or group: EU funding (in full and split between a project's diseases), number of projects and of unclear ones, global DALYs with range, rank, shortfall with 90% range against each trend, and the three largest projects. | 122 |
+| [`horizon_europe/funding_vs_burden_he.csv`](horizon_europe/funding_vs_burden_he.csv) | One row per disease or group: EU funding (in full and split between a project's diseases), number of projects and of unclear ones, global DALYs with range, rank, shortfall with 90% range against each trend, and the three largest projects. | 124 |
 | [`horizon_europe/labels_2026-12-03.csv`](horizon_europe/labels_2026-12-03.csv) | Every project with a disease label or marked unclear (2,505 of 24,419): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease. | 2,504 |
 
 Notes: [`horizon_europe/README.md`](horizon_europe/README.md)

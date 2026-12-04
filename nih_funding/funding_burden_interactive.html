@@ -151,7 +151,7 @@ const $=id=>document.getElementById(id);
 // ringed, not in the trends), m ME/CFS (classic, all), l long COVID (alone, + classic ME/CFS; ringed: RECOVER estimated).
 // Burden per view (us, global).
 const VIEWS=['us','global'];
-const mk=f=>DATA[f].map((r,i)=>({i,label:r.disease,short:r.short,kind:r.kind,vis:r.kind==='h'?'c':r.kind,cat:r.group,
+const mk=f=>DATA[f].filter(r=>r.on_chart!==0).map((r,i)=>({i,label:r.disease,short:r.short,kind:r.kind,vis:r.kind==='h'?'c':r.kind,cat:r.group,
   n:r[FUNDERS[f].col],est:f==='nih'&&r.kind==='l',rc:FUNDERS[f].rc(r),
   b:Object.fromEntries(VIEWS.map(v=>[v,{d:r[v+'_dalys'],lo:r[v+'_dalys_lo'],hi:r[v+'_dalys_hi'],
     ref:Object.fromEntries(['common','all','own'].map(k=>[k,[r[v+'_shortfall_'+k],r[v+'_p5_'+k],r[v+'_p95_'+k]]]))}]))}));
@@ -202,7 +202,7 @@ function syncLegends(){ROOT.querySelectorAll('.nfb-legend button[data-k]').forEa
   b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));
   const i=b.querySelector('i');if(i){i.style.background=bl?C.blue:CATS.find(c=>c[0]===k)[1];i.classList.toggle('bl',bl);}
   if(k==='m'||k==='l')b.title=STATE[off?'off':bl?'bl':'hi']+' (tap to change)';
-  if(k==='l')b.hidden=!R.some(r=>r.kind==='l');});}  // Horizon Europe has no long COVID rows
+  if(k==='l')b.hidden=!R.some(r=>r.kind==='l');});}  // Horizon Europe: long COVID rows have on_chart 0 (kept in the data, not plotted)
 function syncScale(){ROOT.querySelectorAll('.nfb-seg button[data-s]').forEach(b=>{const on=b.dataset.s===SCALE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.nfb-zoom').forEach(z=>z.hidden=SCALE!=='lin');
   ROOT.querySelectorAll('.nfb-seg button[data-z]').forEach(b=>{const on=+b.dataset.z===ZOOM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
