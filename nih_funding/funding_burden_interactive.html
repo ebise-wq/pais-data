@@ -1,7 +1,8 @@
-<!-- Interactive "NIH funding vs US disease burden" chart for the catalog pages, built from the papers and trials chart
+<!-- Interactive "funding vs disease burden" chart for the catalog pages, built from the papers and trials chart
      (expanded/burden_interactive.html): same trends with 90% bands, log/linear switch with zoom, legend groups, shortfall
-     list and pop-ups. tools/build_catalog.py replaces __DATA__ with nih_funding/funding_vs_burden_fy2025.csv
-     (one object per row; nih_funding/analyse.py). A switch picks US or global burden. ME/CFS, long COVID and the common worldwide diseases are measured
+     list and pop-ups. tools/build_catalog.py replaces __DATA__ with {"nih": nih_funding/funding_vs_burden_fy2025.csv,
+     "he": horizon_europe/funding_vs_burden_he.csv} (one object per row; analyse.py in each folder). A dropdown picks the
+     funder (FUNDERS below); for NIH a switch picks US or global burden, Horizon Europe has global burden only. ME/CFS, long COVID and the common worldwide diseases are measured
      against the trend of the common worldwide diseases by default; the reader can pick the trend of all 71 in the
      legend. ME/CFS and long COVID are the four groups of the 120-disease chart. Classes and ids start with nfb- so they don't clash with the 120-disease fragment on the overview.
      The parts between more:start and more:end are shown on the topic page only. -->
@@ -56,24 +57,37 @@
 .nfb-sort { position: absolute; top: 0; right: 0; z-index: 2; width: 26px; height: 24px; display: grid; place-items: center; padding: 0;
   font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
 .nfb-sort:hover { background: var(--raise); }
+.nfb-sel { font: 500 0.95rem var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.3rem 2rem 0.3rem 0.85rem; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.nfb-pk { position: relative; }
+.nfb-pop { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 15rem; display: grid; gap: 2px; padding: 6px;
+  background: #10302a; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
+.nfb-pop[hidden], .nfb-vw[hidden], .nfb-notes[hidden] { display: none; }
+.nfb-pop button { all: unset; box-sizing: border-box; font: 400 0.92rem/1.3 var(--f-body); color: var(--ink); padding: 0.45rem 0.6rem; border-radius: 7px; cursor: pointer; }
+.nfb-pop button small { display: block; color: var(--muted); font-size: 0.8rem; }
+.nfb-pop button:hover { background: var(--raise); }
+.nfb-pop button[aria-selected="true"] { background: var(--raise); color: var(--sunset); font-weight: 600; }
+.nfb-pop button:focus-visible { outline: 2px solid var(--sunset); outline-offset: -2px; }
 .nfb-foot { font: 400 0.78rem var(--f-mono); color: var(--faint); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v5">
-      <h3>NIH funding vs disease burden</h3>
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v7">
+      <h3 id="nfb-t-sc">NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
-      <div class="nfb-ctl"><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
+      <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
       <div class="nfb-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="nfb-seg nfb-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
       <div class="nfb-legend" id="nfb-lg1"></div>
       <div class="nfb-plot" id="nfb-sc"></div>
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v5">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, ME/CFS burden model" data-dl-ver="v7">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
-    <div class="nfb-ctl"><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
+    <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
     <div class="nfb-legend" id="nfb-lg3"></div>
     <div class="nfb-plot nfb-scroll" id="nfb-rk"></div>
   </div>
@@ -83,7 +97,7 @@
   </details>
   <details class="nfb-det">
     <summary>Caveats</summary>
-    <ul class="nfb-notes">
+    <ul class="nfb-notes" data-f="nih">
       <li>How to read a shortfall: across diseases, NIH funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS, long COVID and HIV/AIDS are not part of the trend.</li>
       <li>Funding is NIH's own estimate per research category (RCDC) for FY2025 (October 2024 to September 2025). NIH finds these categories by text-mining grant descriptions; one grant can count for several diseases. They are not budget lines. FY2025 is close to earlier years for most diseases (typically within about 15%); COVID-19 research halved.</li>
       <li>ME/CFS and long COVID, as in the papers and trials charts: classic ME/CFS and all ME/CFS (classic plus post-COVID) both use NIH's ME/CFS figure ($12M). Long COVID uses NIH's long COVID figure ($98M) plus an estimate for RECOVER, NIH's main long COVID programme, which NIH reports separately because it is paid from pandemic money. RECOVER started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for FY2025–2029, without a split by year; spread evenly, that is about $132M for FY2025, so long COVID gets about $230M (ringed: an estimate). Long COVID + classic ME/CFS adds the ME/CFS figure. The two ME/CFS figures overlap with the long COVID ones: post-COVID ME counts in both.</li>
@@ -95,13 +109,40 @@
       <li>The trend is rough. Burden explains about half of the differences in NIH funding with US burden and about a third with global burden (R² 0.52 and 0.37). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1825514938).</li>
       <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden or budget stretch the axes; the 4× and 8× buttons zoom in on the bottom left.</li>
     </ul>
+    <ul class="nfb-notes" data-f="he" hidden>
+      <li>How to read a shortfall: across diseases, Horizon Europe funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS and long COVID are not part of the trend.</li>
+      <li>Funding is the EU contribution to each Horizon Europe project signed from July 2021 to October 2026 (CORDIS open data, 5 November 2026). It covers the whole life of a project, usually several years, so these are not yearly amounts. Projects that ended early count with their signed amount. Horizon Europe runs until 2027.</li>
+      <li>Which projects count: an AI model (Claude Haiku) read the title, keywords and summary of every project and gave it a disease only when that disease is a main target, following a rule written before the results were known. In a test of 108 projects it agreed 95–97% of the time with a slower reading by a larger model (Claude Opus). 2,091 of the 24,419 projects target one or more of these diseases. 835 projects were marked as unclear; they count as labelled. About 9,900 projects with no sign of health research (no medical field tag, not from a health call, no medical word) were not read; among the projects that were read, this check would have missed 1 in 578 with a disease.</li>
+      <li>A project that targets several diseases counts in full for each, as NIH counts its grants. The data file also has a column that splits such projects equally.</li>
+      <li>ME/CFS: 4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Long COVID: 13 projects (€64.9M). Classic ME/CFS and all ME/CFS both use the ME/CFS projects; long COVID + classic ME/CFS counts each of its 15 projects once.</li>
+      <li>Diseases: all 120 of the papers and trials charts, because each project was read. 14 have no project at all (the “0” row at the bottom of the log chart; one row in the list). A log scale has no zero, so they are not part of the trend; they rank below every disease with funding.</li>
+      <li>Disease burden is counted in DALYs (disability-adjusted life years) worldwide, from GBD 2023 (with its 95% interval). GBD has no figure for ME/CFS or long COVID, so theirs comes from the ME/CFS burden model on this site (CCC criteria, 2026, with its 90% range). Horizon Europe pays for research meant to help patients everywhere, and some of it is mainly for other regions; the GBD data used here has no EU total.</li>
+      <li>Which trend: by default every disease is compared with the trend of the common worldwide diseases that have funding. You can pick the trend of all the diseases in the legend instead.</li>
+      <li>The trend is rough. Burden explains less than a third of the differences in Horizon Europe funding (R² 0.30). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1401327035).</li>
+    </ul>
   </details>
   <!-- more:end -->
-  <div class="nfb-foot"><span>Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v5</span></div>
+  <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v7</span></div>
 </div>
 <script>
 (function(){
-const D=__DATA__;
+const DATA=__DATA__;
+// funders: column with the money, currency, wording and axis ranges (log x per burden view, log y, linear zoom y)
+const FUNDERS={
+  nih:{name:'NIH',full:'NIH (US)',when:'FY2025',col:'nih_funding_musd_fy2025',cur:'$',views:['us','global'],
+    fund:'NIH funding, FY2025',sub:v=>`NIH funding in FY2025. ${v==='us'?'US':'Global'} disease burden in DALYs (healthy years lost).`,
+    note:v=>`NIH funding in FY2025 vs ${v==='us'?'US':'global'} disease burden (DALYs, GBD 2023)`,
+    lx:{us:[5e2,3e7],global:[1e5,5e8]},ly:[1,1e4],zy:[4200,1050,525],stem:'nih-funding',
+    src:'NIH RCDC, GBD 2023, ME/CFS burden model',foot:'NIH RCDC, GBD 2023, ME/CFS burden model',file:'nih_funding/funding_vs_burden_fy2025.csv',rcHead:'NIH category (RCDC)',
+    rc:r=>r.rcdc_categories},
+  he:{name:'Horizon Europe',full:'Horizon Europe (EU)',when:'2021–2026',col:'eu_funding_meur',cur:'€',views:['global'],
+    fund:'EU funding, projects signed 2021–2026',sub:()=>'EU funding for projects signed 2021–2026. Global disease burden in DALYs (healthy years lost).',
+    note:()=>'EU contribution to Horizon Europe projects signed 2021–2026 vs global disease burden (DALYs, GBD 2023)',
+    lx:{global:[1e4,5e8]},ly:[0.1,1e3],zy:[320,80,40],stem:'horizon-europe-funding',
+    src:'CORDIS (Horizon Europe), GBD 2023, ME/CFS burden model',foot:'CORDIS, GBD 2023, ME/CFS burden model',file:'horizon_europe/funding_vs_burden_he.csv',rcHead:'Projects (largest)',
+    rc:r=>r.projects?`${r.projects} project${r.projects>1?'s':''}${r.hard_projects?` (${r.hard_projects} flagged hard)`:''}: ${r.largest_projects}`:'none'}};
+let FUND='nih';
+const FN=()=>FUNDERS[FUND];
 const C={blue:'#9fd8b5',teal:'#7fb2f0',coral:'#f2b880',gold:'#b48cf0',ink:'#e9efe9',ink2:'#a7bdb2',muted:'#7e978b',grid:'#24463b',bg:'#133329',trend:'#dfe9e3'};
 const ROOT=document.querySelector('.nfb');
 const $=id=>document.getElementById(id);
@@ -109,23 +150,26 @@ const $=id=>document.getElementById(id);
 // ringed, not in the trends), m ME/CFS (classic, all), l long COVID (alone, + classic ME/CFS; ringed: RECOVER estimated).
 // Burden per view (us, global).
 const VIEWS=['us','global'];
-const R=D.map((r,i)=>({i,label:r.disease,short:r.short,kind:r.kind,vis:r.kind==='h'?'c':r.kind,cat:r.group,
-  n:r.nih_funding_musd_fy2025,est:r.kind==='l',rc:r.rcdc_categories,
+const mk=f=>DATA[f].map((r,i)=>({i,label:r.disease,short:r.short,kind:r.kind,vis:r.kind==='h'?'c':r.kind,cat:r.group,
+  n:r[FUNDERS[f].col],est:f==='nih'&&r.kind==='l',rc:FUNDERS[f].rc(r),
   b:Object.fromEntries(VIEWS.map(v=>[v,{d:r[v+'_dalys'],lo:r[v+'_dalys_lo'],hi:r[v+'_dalys_hi'],
     ref:Object.fromEntries(['common','all','own'].map(k=>[k,[r[v+'_shortfall_'+k],r[v+'_p5_'+k],r[v+'_p95_'+k]]]))}]))}));
+const RS={nih:mk('nih'),he:mk('he')};
+let R=RS.nih;
 const isComp=r=>r.kind==='c'||r.kind==='g';
-let VIEW='us';
-const live=r=>r.b[VIEW].d>0;  // malaria has no US burden
+let NV='us';                                  // the NIH burden switch; Horizon Europe is global only
+const V=()=>FN().views.includes(NV)?NV:'global';
+const live=r=>r.b[V()].d>0;  // malaria has no US burden
 const ncomp=()=>R.filter(r=>isComp(r)&&live(r)).length;
-const ME=R.find(r=>r.short==='All ME/CFS');
+let ME=R.find(r=>r.short==='All ME/CFS');
 const BLEND=new Set();
 const col=k=>k==='h'?C.blue:BLEND.has(k)?C.blue:k==='c'?C.blue:k==='g'?C.teal:k==='m'?C.coral:C.gold;
 const hl=k=>!BLEND.has(k)&&!HIDE.has(k);
 const NS='http://www.w3.org/2000/svg';
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
-const fmtN=v=>v>=1000?'$'+(+(v/1000).toPrecision(3))+'B':'$'+(v>=100?Math.round(v):+v.toPrecision(v>=10?3:2))+'M';
-const fmtX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const fmtN=v=>{const c=FN().cur;return v===0?c+'0':v>=1000?c+(+(v/1000).toPrecision(3))+'B':c+(v>=100?Math.round(v):+v.toPrecision(v>=10?3:2))+'M';};
+const fmtX=v=>v===Infinity?'∞':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
 const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -160,12 +204,13 @@ function syncLegends(){ROOT.querySelectorAll('.nfb-legend button[data-k]').forEa
 function syncScale(){ROOT.querySelectorAll('.nfb-seg button[data-s]').forEach(b=>{const on=b.dataset.s===SCALE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.nfb-zoom').forEach(z=>z.hidden=SCALE!=='lin');
   ROOT.querySelectorAll('.nfb-seg button[data-z]').forEach(b=>{const on=+b.dataset.z===ZOOM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
-  ROOT.querySelectorAll('.nfb-seg button[data-v]').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  ROOT.querySelectorAll('.nfb-seg button[data-v]').forEach(b=>{const on=b.dataset.v===V();b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.nfb-scl').forEach(e=>e.textContent=SCALE==='log'?'Log scales.':'Linear scales.');
-  const ss=$('nfb-s-sc');if(ss)ss.textContent=`NIH funding in FY2025. ${VIEW==='us'?'US':'Global'} disease burden in DALYs (healthy years lost).`;}
+  ROOT.querySelectorAll('.nfb-vw').forEach(e=>e.hidden=FN().views.length<2);
+  const ss=$('nfb-s-sc');if(ss)ss.textContent=FN().sub(V());}
 ROOT.querySelectorAll('.nfb-seg button[data-s]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{SCALE=b.dataset.s;syncScale();redrawAll();})));
 ROOT.querySelectorAll('.nfb-seg button[data-z]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{ZOOM=+b.dataset.z;syncScale();redrawAll();})));
-ROOT.querySelectorAll('.nfb-seg button[data-v]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{VIEW=b.dataset.v;syncScale();redrawAll();})));
+ROOT.querySelectorAll('.nfb-seg button[data-v]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{NV=b.dataset.v;syncScale();redrawAll();})));
 function hdr(host,W,h){const d=document.createElement('div');d.className='nfb-hdr';d.style.height=h+'px';d.style.marginBottom=-h+'px';
   host.appendChild(d);return [d,el('svg',{width:W,height:h,viewBox:`0 0 ${W} ${h}`,'aria-hidden':'true'},d)];}
 function sortBtn(host,box){const card=host.closest('.nfb-card');if(!card)return;const ab=card.dataset.o==='above';
@@ -177,7 +222,7 @@ function sortBtn(host,box){const card=host.closest('.nfb-card');if(!card)return;
 const rkCard=$('nfb-c-rk');if(rkCard)rkCard.dataset.o='below';
 function rkTitles(){if(!rkCard)return;const ab=rkCard.dataset.o==='above',t=$('nfb-t-rk');
   if(t)t.textContent=ab?'Funding furthest above the trend':'Largest funding shortfalls';
-  rkCard.dataset.dl=ab?'nih-funding-above-trend':'nih-funding-shortfalls';}
+  rkCard.dataset.dl=FN().stem+(ab?'-above-trend':'-shortfalls');}
 rkTitles();
 function linTicks(max){const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p,st=(n<1.5?1:n<3.5?2:5)*p,out=[];
   for(let v=0;v<=max*1.0001;v+=st)out.push(v);return out;}
@@ -186,22 +231,46 @@ function logTicks(d0,d1,px,minGap){
     for(let e=Math.floor(d0)-1;e<=Math.ceil(d1);e++)steps.forEach(s=>{const v=+(s*Math.pow(10,e)).toPrecision(2),l=Math.log10(v);if(l>=d0-1e-9&&l<=d1+1e-9)out.push(v);});
     const gaps=out.slice(1).map((v,i)=>(Math.log10(v)-Math.log10(out[i]))/(d1-d0)*px);
     if(!gaps.length||Math.min(...gaps)>=minGap)return out;}
-  return [1];}
+  const ev=[];for(let e=Math.ceil(d0);e<=Math.floor(d1);e++)if(e%2===0)ev.push(+Math.pow(10,e).toPrecision(2));  // every other decade
+  return ev.length?ev:[1];}
 const fmtTick=v=>v===0?'0':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1000?(+(v/1000).toPrecision(3))+'k':String(+v.toPrecision(3));
-syncScale();
+// funder picker (one in each card, kept in step): a small panel, as the country picker of the 120-disease chart
+function setFunder(f){FUND=f;R=RS[f];ME=R.find(r=>r.short==='All ME/CFS');
+  ROOT.querySelectorAll('.nfb-sel').forEach(b=>b.textContent=FN().name);
+  ROOT.querySelectorAll('.nfb-pop button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===f)));
+  const t=$('nfb-t-sc');if(t)t.textContent=FN().name+' funding vs disease burden';
+  const sc=$('nfb-c-sc');if(sc)sc.dataset.dl=FN().stem+'-vs-burden';
+  // panel footers (added by the page): source line follows the funder
+  [sc,rkCard].forEach(c=>{if(!c)return;c.dataset.dlSource=FN().src;c.dataset.footSource=FN().foot;
+    const ps=c.querySelector('.pfoot-src');if(ps)ps.textContent='Data: '+FN().foot+(c.dataset.dlVer?' · '+c.dataset.dlVer:'');});
+  const src=$('nfb-src');if(src)src.textContent='Data: '+FN().file;
+  ROOT.querySelectorAll('.nfb-notes[data-f]').forEach(u=>u.hidden=u.dataset.f!==f);
+  rkTitles();syncScale();}
+ROOT.querySelectorAll('.nfb-pk').forEach(pk=>{
+  const pick=pk.querySelector('.nfb-sel'),pop=pk.querySelector('.nfb-pop');
+  pop.innerHTML=Object.entries(FUNDERS).map(([f,o])=>`<button type="button" role="option" data-f="${f}" aria-selected="${f===FUND}">${esc(o.full)}<small>${esc(o.when)}</small></button>`).join('');
+  const close=()=>{pop.hidden=true;pick.setAttribute('aria-expanded','false');};
+  pick.addEventListener('click',e=>{e.stopPropagation();const open=pop.hidden;
+    ROOT.querySelectorAll('.nfb-pop').forEach(o=>o.hidden=true);pop.hidden=!open;pick.setAttribute('aria-expanded',String(open));
+    if(open){const sel=pop.querySelector('[aria-selected="true"]');if(sel)sel.focus();}});
+  pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;close();
+    if(b.dataset.f!==FUND)keep(pick,()=>{setFunder(b.dataset.f);redrawAll();});pick.focus({preventScroll:true});});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pk.contains(e.target))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){close();pick.focus();}});});
+setFunder(FUND);
 legend('nfb-lg1',true);legend('nfb-lg3');syncLegends();
 
 // ---------- the numbers behind the chart: points, the three trends, each point's shortfall against the selected trend
-function fitOf(P){const n=P.length;if(n<3)return null;
+function fitOf(P){P=P.filter(p=>p.yv>0);const n=P.length;if(n<3)return null;  // no funding: not in the trend
   const X=P.map(p=>Math.log10(p.d)),Y=P.map(p=>Math.log10(p.yv));
   const mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n,sxx=X.reduce((a,v)=>a+(v-mx)*(v-mx),0);
   const b=X.reduce((a,v,i)=>a+(v-mx)*(Y[i]-my),0)/sxx,a=my-b*mx,ss=X.reduce((a2,v,i)=>a2+Math.pow(Y[i]-a-b*v,2),0);
   return {a,b,mx,sxx,n,s2:ss/(n-2),r2:1-ss/Y.reduce((a2,v)=>a2+(v-my)*(v-my),0),t:x=>Math.pow(10,a+b*Math.log10(x))};}
 function ctx(){
-  const P=R.filter(live).map(r=>{const b=r.b[VIEW];return {r,n:r.n,yv:r.n,d:b.d,lo:b.lo,hi:b.hi,est:r.est};});
+  const P=R.filter(live).map(r=>{const b=r.b[V()];return {r,n:r.n,yv:r.n,d:b.d,lo:b.lo,hi:b.hi,est:r.est};});
   const F={common:fitOf(P.filter(p=>p.r.kind==='c')),all:fitOf(P.filter(p=>isComp(p.r))),own:fitOf(P.filter(p=>p.r.kind==='g'))};
   const k=F[refKey()]?refKey():'common';
-  P.forEach(p=>{p.ref=k;p.t=F[k].t(p.d);p.sf=p.t/p.yv;const o=p.r.b[VIEW].ref[k];p.p5=o[1];p.p95=o[2];});
+  P.forEach(p=>{p.ref=k;p.t=F[k].t(p.d);p.sf=p.t/p.yv;const o=p.r.b[V()].ref[k];p.p5=o[1];p.p95=o[2];});
   const comps=P.filter(p=>isComp(p.r));
   // rank (1 = furthest below the trend): comparators and ME/CFS among the shown comparators + ME/CFS; the others among
   // the shown comparators + itself
@@ -226,13 +295,13 @@ function showTip(t,host,x,y,html){
   t.style.left=l+'px';t.style.top=tp+'px';
 }
 function tipHtml(p,X){
-  const r=p.r,note=r.kind==='h'?'<br><span>Whole NIH AIDS budget, overhead included: not in the trend</span>':
-    r.kind==='m'?'<br><span>NIH ME/CFS funding; burden from the ME/CFS model</span>':r.kind==='l'?'<br><span>NIH long COVID funding + RECOVER estimate (about $132M: its FY2025–2029 plan spread evenly); burden from the ME/CFS model</span>':'';
+  const r=p.r,he=FUND==='he',note=(he?`<br><span>Projects:</span> ${esc(r.rc)}`:'')+(r.kind==='h'?'<br><span>Whole NIH AIDS budget, overhead included: not in the trend</span>':
+    r.kind==='m'?(he?'<br><span>Burden from the ME/CFS model</span>':'<br><span>NIH ME/CFS funding; burden from the ME/CFS model</span>'):r.kind==='l'?(he?'<br><span>Burden from the ME/CFS model</span>':'<br><span>NIH long COVID funding + RECOVER estimate (about $132M: its FY2025–2029 plan spread evenly); burden from the ME/CFS model</span>'):'');
   return `<b>${esc(r.label)}</b>
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
-  <span>${VIEW==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
-  <span>NIH funding, FY2025:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span><br>
-  <span>Shortfall:</span> ${fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
+  <span>${V()==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
+  <span>${FN().fund}:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span><br>
+  <span>Shortfall:</span> ${p.n===0?'no funding, so no shortfall can be computed (not in the trend)':fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span>`+(r.kind==='h'?'':`<br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}`)+note;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.nfb-tip').forEach(t=>t.style.display='none');});
@@ -247,7 +316,7 @@ function trendItems(X){const out=[],F=X.F;
 function texts(X){
   const lg=$('nfb-lg1'),tl=lg&&lg.querySelector('.nfb-tl');
   if(tl)tl.innerHTML=trendItems(X).map(it=>`<button type="button" data-t="${it.key}" aria-pressed="${it.on}" class="${it.on?'':'off'}"><i class="${it.k==='common'?'ln':'ln2'}"></i>${it.t}</button>`).join('')+
-    '<span><i class="es"></i>Ringed: estimate (RECOVER)</span>';
+    (FUND==='nih'?'<span><i class="es"></i>Ringed: estimate (RECOVER)</span>':'');
 }
 const dlx=e=>window.dlExtra?window.dlExtra(e):0;
 
@@ -256,21 +325,22 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   const host=opt?opt.host:$(id);host.innerHTML='';
   const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(W*0.62):Math.round(Math.max(420,Math.min(560,W*1.1))));
   const M={l:50,r:14,t:12,b:46},fs=opt?15:(W<520?13:14),narrow=W<520;
-  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'NIH funding a year against US disease burden'},host);
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':FN().name+' funding against disease burden'},host);
   const X=ctx();if(!opt)texts(X);
   const LOG=SCALE==='log',P=X.P,me=X.me;
   const vis=P.filter(p=>shown(p.r));
   let xd,yd;
-  if(LOG){xd=VIEW==='us'?[5e2,3e7]:[1e5,5e8];yd=[1,1e4];}else{xd=[0,ZX[VIEW][ZOOM]];yd=[0,ZY[ZOOM]];}
+  if(LOG){xd=FN().lx[V()];yd=FN().ly;}else{xd=[0,ZX[V()][ZOOM]];yd=[0,FN().zy[ZOOM]];}
+  const zeros=LOG&&vis.some(p=>p.n===0),lane=zeros?fs+14:0;  // log scale: diseases with no funding sit in a lane at the bottom
   const fx=v=>LOG?Math.log10(v):v,fy=v=>LOG?Math.log10(Math.max(v,1e-9)):v;
   const yTicks=[];
   if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(yd[0])));t<=yd[1]*1.0001;t*=10)yTicks.push(t);}else yTicks.push(...linTicks(yd[1]));
   const yLab=v=>v===0?'0':fmtN(v);
   {const mc=document.createElement('canvas').getContext('2d');mc.font=fs+'px '+getComputedStyle(host).fontFamily;
-   M.l=Math.ceil(Math.max(...yTicks.map(v=>mc.measureText(yLab(v)).width)))+10;}
+   M.l=Math.ceil(Math.max(...yTicks.concat(zeros?[0]:[]).map(v=>mc.measureText(yLab(v)).width)))+10;}
   const lx=v=>M.l+(fx(v)-fx(xd[0]))/(fx(xd[1])-fx(xd[0]))*(W-M.l-M.r);
-  const ly=v=>H-M.b-(fy(v)-fy(yd[0]))/(fy(yd[1])-fy(yd[0]))*(H-M.t-M.b);
-  const py=p=>ly(p.n);
+  const ly=v=>H-M.b-lane-(fy(v)-fy(yd[0]))/(fy(yd[1])-fy(yd[0]))*(H-M.t-M.b-lane);
+  const laneY=H-M.b-lane/2,py=p=>zeros&&p.n===0?laneY:ly(p.n);
   const xs=[],l0=Math.log10(LOG?xd[0]:Math.max(1,xd[1]/1e5)),l1=Math.log10(xd[1]);
   for(let i=0;i<=80;i++)xs.push(Math.pow(10,l0+i/80*(l1-l0)));
   if(!LOG)for(let i=1;i<=80;i++)xs.push(i/80*xd[1]);
@@ -284,8 +354,10 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   yTicks.forEach(v=>{
     el('line',{x1:M.l,x2:W-M.r,y1:ly(v),y2:ly(v),stroke:C.grid},svg);
     el('text',{x:0,y:ly(v)+4.5,'font-size':fs,fill:C.muted},svg).textContent=yLab(v);});
+  if(zeros){el('line',{x1:M.l,x2:W-M.r,y1:H-M.b-lane+2,y2:H-M.b-lane+2,stroke:C.grid,'stroke-dasharray':'3 4'},svg);
+    el('text',{x:0,y:laneY+4.5,'font-size':fs,fill:C.muted},svg).textContent=yLab(0);}
   {const xl=el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg);
-    const nm=VIEW==='us'?'US disease burden':'Global disease burden';
+    const nm=V()==='us'?'US disease burden':'Global disease burden';
     for(const o of [nm+' (DALYs per year)',nm+' (DALYs)',nm]){xl.textContent=o;if(xl.getComputedTextLength()<=W-8)break;}}
   // trends with their 90% confidence bands: common worldwide (solid), all comparators or low-income (dashed blue)
   const g=el('g',{'clip-path':`url(#${cid})`},svg),T=1.67;
@@ -330,12 +402,24 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   }
   // labels: All ME/CFS, then the comparators furthest from the trend; capped so the chart stays readable
   const trendBoxes=xs.map(v=>({x:lx(v)-4,y:ly(tr(v))-3,w:8,h:6}));
-  const cand=pts.filter(q=>isComp(q.r)||q.r.kind==='h').sort((a,b)=>(b.r.kind==='h')-(a.r.kind==='h')||Math.abs(Math.log(b.p.sf))-Math.abs(Math.log(a.p.sf)));
+  const cand=pts.filter(q=>(isComp(q.r)||q.r.kind==='h')&&q.p.n>0).sort((a,b)=>(b.r.kind==='h')-(a.r.kind==='h')||Math.abs(Math.log(b.p.sf))-Math.abs(Math.log(a.p.sf)));
   const mq=pts.find(q=>q.p===me);
   const order=(meHi&&mq?[mq]:[]).concat(cand);
   let placed=0;const cap=narrow?6:12;
   order.forEach(q=>{
     const isMe=q.p===me,big=isMe;if(!big&&placed>=cap)return;
+    if(isMe&&compact){  // short drop line: name and shortfall to the right of the dot (1, 2 or 3 lines), left only if none fits
+      const t=el('text',{'font-size':fs+1,'font-weight':650,class:'halo'},svg);t.style.fill=C.ink;
+      const x=fmtX(me.sf),opts=[[`All ME/CFS: ${x} shortfall`],['All ME/CFS',`${x} shortfall`],['All ME/CFS',x,'shortfall']];
+      const g0=q.rad+6,lh=fs+4;let side='start',L,w,sp;
+      const set=ls=>{t.textContent='';sp=ls.map(s=>{const e=el('tspan',{},t);e.textContent=s;return e;});
+        return Math.max(...sp.map(e=>e.getComputedTextLength()));};
+      for(L of opts){w=set(L);if(q.x+g0+w<=W-2)break;L=null;}
+      if(!L){L=opts[1];w=set(L);side='end';}
+      const tx=side==='start'?q.x+g0:q.x-g0,y1=q.y-(L.length-1)*lh/2+fs*.35;
+      t.setAttribute('x',tx);t.setAttribute('y',y1);t.setAttribute('text-anchor',side);
+      sp.forEach((e,i)=>{e.setAttribute('x',tx);if(i)e.setAttribute('dy',lh);});
+      boxes.push({x:side==='start'?tx-4:tx-w-4,y:y1-fs-4,w:w+8,h:(L.length-1)*lh+fs+8});return;}
     const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(big)t.setAttribute('class','halo');
     t.textContent=(isMe&&compact)?`All ME/CFS: ${fmtX(me.sf)} shortfall`:(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=big?C.ink:C.ink2;
     const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
@@ -378,17 +462,21 @@ function rank(id){
   const ord_=(a,b)=>above?a.sf-b.sf:b.sf-a.sf;
   const others=X.P.filter(p=>!isComp(p.r)&&p!==me&&shown(p.r)).sort(ord_);
   const sq=!!(card0&&card0.classList.contains('dl-sq')),nTop=sq?Math.max(5,15-others.length):Infinity;
-  const pool=X.comps.concat([me]),top=pool.filter(p=>shown(p.r)).sort(ord_).slice(0,nTop);
+  const pool=X.comps.concat([me]),srt=pool.filter(p=>shown(p.r)).sort(ord_);
+  // diseases with no funding (Horizon Europe) share one row: ∞, joint rank 1, their names in the pop-up
+  const zr=srt.filter(p=>p.n===0);let ent=srt.filter(p=>p.n>0).map(p=>({p}));
+  if(zr.length){const z={zero:zr,p:zr[0]};if(above)ent.push(z);else ent.unshift(z);}
+  ent=ent.slice(0,nTop);const top=ent.flatMap(o=>o.zero||[o.p]);
   const sub=$('nfb-s-rk');if(sub)sub.textContent=`${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}. Trend ÷ actual. Bars: 90% range.`;
-  const list=top.map(p=>({p})).concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
+  const list=ent.concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
   if(!list.length){host.innerHTML='<p class="nfb-sub">All categories are hidden.</p>';return;}
   const [hd,hs]=hdr(host,W,28);sortBtn(host,hd);
-  const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`NIH funding shortfall, ${top.length} of ${pool.length}`},host);
+  const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${FN().name} funding shortfall, ${top.length} of ${pool.length}`},host);
   const meas=el('text',{'font-size':fs,'font-weight':650},svg);
   const tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
   const filtered=HIDE.size>0;
   const colMax=Math.round(W*(narrow?(filtered?0.30:0.34):0.34)),rkW=filtered?(narrow?70:78):(narrow?30:34);
-  const lines=list.map(o=>{if(o.sep)return [o.sep];const t=o.p.r.short;if(tw(t)<=colMax)return [t];
+  const lines=list.map(o=>{if(o.sep)return [o.sep];const t=o.zero?`${o.zero.length} diseases with no project`:o.p.r.short;if(tw(t)<=colMax)return [t];
     const sp=[...t.matchAll(/ /g)].map(x=>x.index);if(!sp.length)return [t];let best=sp[0];
     sp.forEach(k=>{if(Math.abs(k-t.length/2)<Math.abs(best-t.length/2))best=k;});
     const two=[t.slice(0,best),t.slice(best+1)];if(Math.max(...two.map(tw))<=colMax)return two;
@@ -400,7 +488,7 @@ function rank(id){
   const rh=list.map((o,i)=>o.sep?34:30+14*(lines[i].length-1));
   const ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});const H=acc+6;
   svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const vals=list.filter(o=>o.p).flatMap(o=>[o.p.sf,o.p.p5==null?o.p.sf:o.p.p5,o.p.p95==null?o.p.sf:o.p.p95]);
+  const vals=list.filter(o=>o.p&&o.p.n>0).flatMap(o=>[o.p.sf,o.p.p5==null?o.p.sf:o.p.p5,o.p.p95==null?o.p.sf:o.p.p95]);
   const d0=Math.log10(Math.max(0.01,Math.min(1,...vals)/1.15)),d1=Math.log10(Math.min(100,Math.max(1,...vals)*1.1));
   const x=v=>L+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L);
   const ticks=logTicks(d0,d1,Rr-L,34).map(t=>[t,t+'×']);
@@ -425,13 +513,14 @@ function rank(id){
       }else{const rk=el('text',{x:rkW-2,y:cy+fs*.35,'text-anchor':'end','font-size':13,fill:C.muted},svg);rk.textContent=X.rankAll(p,above);}}
     ls.forEach((ln,k)=>{const t=el('text',{x:rkW+nameW+6,y:ty0+k*lh,'text-anchor':'end','font-size':fs,'font-weight':grp?650:400},svg);
       t.textContent=ln;t.style.fill=grp?C.ink:C.ink2;});
-    el('line',{x1:x(p.p5),x2:x(p.p95),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
+    if(p.n===0);  // no funding: no dot or bar, the value says ∞
+    else{el('line',{x1:x(p.p5),x2:x(p.p95),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
     if(p.est)el('circle',{cx:x(p.sf),cy:cy,r:grp?5.5:4.5,fill:C.bg,stroke:c,'stroke-width':2},svg);
-    else el('circle',{cx:x(p.sf),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);
+    else el('circle',{cx:x(p.sf),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);}
     const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':grp?700:400},svg);
     v.textContent=fmtX(p.sf);v.style.fill=grp?C.ink:C.ink2;
     const hr=el('rect',{x:0,y:y0,width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
-    const on=()=>showTip(tip,host,x(p.sf),cy,tipHtml(p,X));
+    const on=()=>showTip(tip,host,x(p.sf),cy,o.zero?`<b>No ${esc(FN().name)} project</b><span>Not in the trend (a log scale has no zero); joint rank 1.</span><br>${o.zero.map(q=>esc(q.r.label)).join(', ')}`:tipHtml(p,X));
     hr.addEventListener('click',on);
     hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
   });
@@ -440,12 +529,12 @@ function rank(id){
 // ---------- data table (against the selected trend)
 function table(){const t=$('nfb-tbl');if(!t)return;
   const X=ctx();
-  t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>${VIEW==='us'?'US':'Global'} burden (DALYs)</th><th>NIH funding FY2025</th><th>Trend</th><th>Shortfall</th><th>Rank</th><th>NIH category (RCDC)</th></tr>`+
+  t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>${V()==='us'?'US':'Global'} burden (DALYs)</th><th>${FN().fund}</th><th>Trend</th><th>Shortfall</th><th>Rank</th><th>${FN().rcHead}</th></tr>`+
   X.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r;return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(p.d)}</td><td>${fmtN(p.n)}</td><td>${fmtN(p.t)}</td><td>${fmtX(p.sf)}</td><td>${r.kind==='h'?'–':X.rankAll(p)}</td><td style="text-align:left">${esc(r.rc)}</td></tr>`;}).join('')+
   `<tr><td colspan="8" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[X.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v5',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v7',side:640};
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
   x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();}
@@ -468,7 +557,7 @@ function exportPng(pid,square){
   const card=host.closest('.nfb-card'),title=card.querySelector('h3').textContent;
   const S=square?2.5:3,pad=square?28:22,x0=document.createElement('canvas').getContext('2d');
   const XC=ctx();
-  const note=`NIH funding in FY2025 vs ${VIEW==='us'?'US':'global'} disease burden (DALYs, GBD 2023)`;
+  const note=FN().note(V());
   const items=CATS.filter(([k])=>!HIDE.has(k)).map(([k,,t])=>({c:col(k),t}));trendItems(XC).filter(it=>it.on).forEach(it=>items.push({c:null,dash:it.k!=='common',t:it.t}));
   const cwid=square?EXP.side-2*pad:+host.querySelector('svg').getAttribute('width')+8;
   const TS=square?28:24,NS_=15,NL=20,LS=15,LR=24;
@@ -492,14 +581,14 @@ function exportPng(pid,square){
       x.fillStyle=C.ink;x.fillText(it.t,cx+(it.c?18:22),y);cx+=x.measureText(it.t).width+32+(it.c?0:4);});y+=LR;});
     x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);
     x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;
-    x.fillText('Data: NIH RCDC, GBD 2023, ME/CFS burden model · '+EXP.ver,pad,ch-50);
+    x.fillText('Data: '+FN().src+' · '+EXP.ver,pad,ch-50);
     x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
     x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
     const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle=C.blue;x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
     const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
     const hid=CATS.some(([k])=>HIDE.has(k));
     cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
-      a.download=['nih-funding-vs-'+(VIEW==='us'?'us':'global')+'-burden',SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:''),hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
+      a.download=[FN().stem+'-vs-'+(V()==='us'?'us':'global')+'-burden',SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:''),hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');
   };
   img.src=url;

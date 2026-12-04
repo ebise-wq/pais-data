@@ -101,6 +101,10 @@
   The button is a small icon (v67, user's request, so it takes no line of its own): floated at the right of the
   panel's heading (its first H2-H4 child, else its first child), z-index above the heading, but under it while a
   sticky title is pinned (`.dl:has(+ .stk.stuck)`); the menu opens downwards.
+  PNG charts (v73, user's request) get the same icon (`.dl-png`, 28px) over the image's top right corner, level with the
+  title drawn in the image: it downloads the solid copy of the view on screen (fetched from raw.githubusercontent.com);
+  charts with a wide copy get a menu "Tall (phone)" / "Wide" (file `<name>-wide.png`). Keep the top right of chart PNGs
+  clear (about 30px square) so the icon doesn't cover a title or subtitle.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
   download (`window.dlFonts()` inlines the page's Google Fonts, latin subset). The card's side padding is
@@ -211,6 +215,13 @@
   year (the directed column of `funding/biomedical_rnd_2024.csv`), EU €2.5bn/yr from 2021. After a new RCDC pull, new
   EU grants or a new GBARD release (delete `funding_over_time/cache/gbard_nabs07.json`), re-run both scripts. Another
   session labels all Horizon Europe projects (for an EU funding-vs-burden chart); the EU line could later use those labels.
+- Horizon Europe (v73, `horizon_europe/`, subsection `horizon-europe` of `nih-funding`): the funding chart has a funder
+  dropdown (NIH / Horizon Europe; `FUNDERS` in the fragment, data map {"nih", "he"}); Horizon Europe has global burden
+  only, so the burden switch hides. Every CORDIS project was labelled by Haiku agents with the 120 diseases + ME/CFS +
+  long COVID, following `labelling_rule.md` (fixed before the run); `pipeline.py` makes the chunks (pre-filter for the
+  projects not read in full), checks and merges them into `labels_<date>.csv`; `analyse.py` reuses the trend code of
+  `nih_funding/analyse.py`. Diseases with no project sit in a "0" lane (log view) and share one row in the list.
+  More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
