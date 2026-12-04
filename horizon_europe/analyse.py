@@ -13,6 +13,9 @@ Method (see README):
   divides it equally instead.
 - ME/CFS and long COVID: the four groups of the 120-disease chart. Classic ME/CFS and all ME/CFS both use the projects
   labelled ME/CFS; long COVID + classic ME/CFS uses every project labelled with either, each counted once.
+  The two long COVID groups stay in the CSV with on_chart = 0 and a note, and the chart leaves them out (user's
+  request, 2026-12-04): most of the long COVID money is in COVID-19 projects with long COVID as one aim, which this
+  rule counts in full, while funding_over_time/ counts them with a share. One rule can't fit both.
 - Trends, shortfalls, 90% ranges: nih_funding/analyse.py (the same code), with global burden only. Diseases with no
   project have no shortfall and are left out of the trends (a log scale has no zero); they rank below every disease
   with funding.
@@ -26,6 +29,8 @@ spec = importlib.util.spec_from_file_location("nih", os.path.join(ROOT, "nih_fun
 nih = importlib.util.module_from_spec(spec); spec.loader.exec_module(nih)
 LABELS = sorted(glob.glob(os.path.join(HERE, "labels_20??-??-??.csv")))[-1]
 OUT = os.path.join(HERE, "funding_vs_burden_he.csv")
+NOTE = ("Not shown on the chart: most long COVID money is in COVID-19 projects with long COVID as one aim among several, which "
+        "this rule counts in full. With a share per listed aim (funding_over_time/), Horizon Europe gives long COVID EUR 32.6M from 11 projects, the preferred figure.")
 SEED = 1401327035   # from a random number generator
 GROUPS = {   # label in the 120-disease chart: (project labels it covers, kind as in the NIH chart)
     "Non-COVID (classic) ME/CFS": (["ME/CFS"], "m"),
@@ -61,7 +66,7 @@ def write(R):
             "global_dalys", "global_dalys_lo", "global_dalys_hi", "global_rank"]
     for ref in nih.REFS:
         cols += [f"global_shortfall_{ref}", f"global_p5_{ref}", f"global_p95_{ref}"]
-    cols += ["largest_projects"]
+    cols += ["largest_projects", "on_chart", "note"]
     with open(OUT, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(cols)
@@ -70,7 +75,8 @@ def write(R):
                    g(r["global"][0]), g(r["global"][1]), g(r["global"][2]), "" if r["global_rank"] is None else r["global_rank"]]
             for ref in nih.REFS:
                 row += [g(x) for x in (r[f"global_{ref}"] or (None, None, None))]
-            w.writerow(row + [r["largest"]])
+            lc = r["kind"] == "l"   # long COVID: kept for the record, not plotted (see the docstring)
+            w.writerow(row + [r["largest"], 0 if lc else 1, NOTE if lc else ""])
 
 
 if __name__ == "__main__":

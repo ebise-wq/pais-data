@@ -12,14 +12,21 @@
 ## Catalog page
 - `docs/index.html` and the catalog section of `README.md` are generated. Do not edit them by hand.
 - The site lives at https://data.howtosolveadisease.org/ (v56; `"site"` in `catalog.json`). Vercel (project `pais-data`,
-  the user's account, where the domain was bought) deploys `main`; `vercel.json` sets `"outputDirectory": "docs"`, so
-  only `docs/` is served. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
+  the user's account, where the domain was bought) deploys `main`. The project's Root Directory (dashboard setting) is `docs`, so only `docs/` is served and Vercel
+  reads `docs/vercel.json`, not a file at the repo root (tested 2026-12-04 with deliberately broken configs on a branch).
+  Vercel functions go in `docs/api/`; `docs/vercel.json` names each one under `"functions"`, so a build fails if one
+  is not found. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
   https://www.howtosolveadisease.org/ so links keep working after that switch. (The project also lists
   viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.)
+- Analytics (v82): Vercel Web Analytics is on in the Vercel project. `ANALYTICS` in `tools/build_catalog.py` puts
+  Vercel's script (`/_vercel/insights/script.js`, served by Vercel on the site's domain) in every real page; not in
+  the redirect stubs or the artifact copy. Visits count only once the change is on `main` (production). Vercel's AI
+  had opened PR #1 that hand-edited the generated pages (lost on the next build); it is replaced by this.
 - Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
   https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../burden-120.html`); it needs the user's
-  Vercel login. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
+  Vercel login. Long branch names are cut and hashed: read the exact URL from the "Vercel Preview Comments" check run
+  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
   page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
   The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
@@ -103,8 +110,16 @@
   sticky title is pinned (`.dl:has(+ .stk.stuck)`); the menu opens downwards.
   PNG charts (v73, user's request) get the same icon (`.dl-png`, 28px) over the image's top right corner, level with the
   title drawn in the image: it downloads the solid copy of the view on screen (fetched from raw.githubusercontent.com);
-  charts with a wide copy get a menu "Tall (phone)" / "Wide" (file `<name>-wide.png`). Keep the top right of chart PNGs
+  charts with a wide copy get a menu "Tall (phone)" / "Wide" (file `<name>-wide.png`). v77 (user's request): the PNG icon
+  also shows on the overview, and `"square": true` on a chart adds "Square" to the menu: a solid copy only, for downloads,
+  at `<folder>/square/solid/<name>` (file `<name>-square.png`; the funding-over-time charts, drawn 8 × 8 in = 2400 px). Keep the top right of chart PNGs
   clear (about 30px square) so the icon doesn't cover a title or subtitle.
+- Tap a year (v87, user's request): a PNG chart with `"years": "<folder>/chart_years.json"` gets per-year tap areas.
+  The chart script writes, for each tall and wide image, the year columns (fractions of the image width, from
+  `ax.transData` after `add_credit`), the plot's top and bottom, and per year `[title, [[name, value, colour], ...],
+  note]` (`hotspots()` in `funding_over_time/analyse.py`). The build embeds the chart's part as `data-years`; the page
+  script lights the column and shows a pop-up (`.hs-tip`) on click/tap inside the plot; taps on the title or labels
+  still open the full-size view. Used by both funding-over-time charts.
   The user's 70-year-old mother should be able to read the labels: in the square download, line and
   disease labels are about 15–17px (131-disease chart, rankings, funding). Inter is embedded in every
   download (`window.dlFonts()` inlines the page's Google Fonts, latin subset). The card's side padding is
@@ -115,7 +130,8 @@
   chart, the funding scatter and the 120-disease scatter plots. Long lists are cut to 15 rows
   in the square image only (user's request): the shortfall rankings show the top 12 plus the 3 other
   groups, the funding bars the largest 15 ("Largest 15 of N shown."); both check for `dl-sq` on their card. Downloads do nothing in
-  the claude.ai artifact copy (the viewer blocks them); the buttons are hidden on the overview anyway.
+  the claude.ai artifact copy (the viewer blocks them); interactive download buttons are hidden on the overview (PNG
+  icons show there since v77).
 - Sticky titles (v58, user's request; redone in v61 because a separate bar looked unnatural): when a chart is taller than
   90% of the screen, its own title stays at the top while scrolling through it, looking exactly as it normally does.
   Interactive charts: the heading that is a direct child of the `[data-dl]` element gets class `stk` (position: sticky);
@@ -169,6 +185,9 @@
   measured against the trend of the common worldwide diseases; the 30 "mainly low-income regions" diseases against the
   trend of all 120, or their own trend when common worldwide is hidden (legend toggles). `expanded/shortfalls.py`
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
+- Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
+  `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
+  Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
   countries. Part of the 120-disease interactive: the papers scatter plot has a country picker (a small panel, not a
   native <select>, whose phone list was too big; v54). Burden switch (v55, user's request): picking a country switches
@@ -203,13 +222,63 @@
   and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
   5; README explains). After a new RCDC pull (`fetch.py`) re-run `analyse.py` and rebuild.
 
+- Funding over time (v68, `funding_over_time/`, section `funding-time`): ME/CFS and long COVID money per year from NIH
+  (RCDC + RECOVER spread evenly: $1.15B over FY2021–24, $662M over FY2025–29), the Netherlands (the user's ZonMw PAIS
+  budget sheet, `nl_pais_budget.csv`, without the 8% overhead) and the EU (CORDIS, rule in `fetch_eu.py`; POINT added
+  2026-12-04; since v78, user's request for accuracy, COVID-19 projects with long COVID as one listed aim count with an
+  equal share per aim, e.g. ORCHESTRA 1/4, and SilentFlame 1/4 for ME/CFS; the Horizon Europe funding-vs-burden chart keeps its own rule). v73, user's requests: charts in the framing charts' style (see-through fills with a line on top, rounded
+  steps, names at the right end, no sharp corners); "ME/CFS + long COVID" with a plus. (1) Amounts: one image per funder
+  behind a US / Netherlands / EU switch (`amounts_<us|nl|eu>.png`), long COVID (blue) stacked on ME/CFS (peach); no
+  violet or pink (the user disliked them here). Later years lighter and dashed (committed only); the US stops at FY2025
+  so RECOVER-only years don't look like a cut. (2) % of the grants budget for health research (`grants_share_*.png`,
+  toggle both / ME/CFS / long COVID, 2018–2025; funders ink / mint / muted). Grants budget = Eurostat GBARD NABS07 per
+  year (the directed column of `funding/biomedical_rnd_2024.csv`), EU €2.5bn/yr from 2021 and about €2.0bn/yr before
+  (Horizon 2020 estimate). The Netherlands and the EU show 0 before their money began (v86, user's request: the
+  lines and stacks start from zero, not in the air). After a new RCDC pull, new
+  EU grants or a new GBARD release (delete `funding_over_time/cache/gbard_nabs07.json`), re-run both scripts. Another
+  session labels all Horizon Europe projects (for an EU funding-vs-burden chart); the EU line could later use those labels.
 - Horizon Europe (v73, `horizon_europe/`, subsection `horizon-europe` of `nih-funding`): the funding chart has a funder
   dropdown (NIH / Horizon Europe; `FUNDERS` in the fragment, data map {"nih", "he"}); Horizon Europe has global burden
   only, so the burden switch hides. Every CORDIS project was labelled by Haiku agents with the 120 diseases + ME/CFS +
   long COVID, following `labelling_rule.md` (fixed before the run); `pipeline.py` makes the chunks (pre-filter for the
   projects not read in full), checks and merges them into `labels_<date>.csv`; `analyse.py` reuses the trend code of
-  `nih_funding/analyse.py`. Diseases with no project sit in a "0" lane (log view) and share one row in the list.
+  `nih_funding/analyse.py`. Diseases with no project sit in a "0" lane (log view) and share one row in the list. Long COVID is left off the
+  Horizon Europe view (v79, user's request: one rule for all diseases there counts mixed COVID-19 projects in full;
+  its rows stay in the CSV with `on_chart` = 0 and a `note`; the fragment drops rows with `on_chart` 0 and the
+  legend hides its button); the notes give both figures (€64.9M by
+  this rule, €32.6M with a share per listed aim, preferred).
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
+
+- Topics (v82–83, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
+  title, lead, sections): How many people have it? / How much research is there? / How much funding does each disease get? (v84) / What kind
+  of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
+  topic filter buttons in the mockup were dropped (user's request). A visible section no topic names lands in "More".
+  The contents bar lists topics with their pages. Cards use `docs/thumbs/<id>.png` (340 × 220), made by
+  `python3 -I tools/make_thumbs.py` from the built pages (largest svg/canvas in the first `[data-dl]`; catalog
+  `"thumb": {"dl": ..., "whole": true}` or `{"file": ...}` overrides); re-run it after a chart changes, then rebuild.
+- Country pages (v82): `docs/country-<iso>.html` for the 24 countries with a national model figure (not China, India,
+  Brazil). Numbers come from `country/profiles.py` → `country/country_profiles.csv`, which the build runs every time
+  (it reads the newest model output, papers-by-country, funding and R&D files), so a rebuild updates every page; no
+  number is typed in. Page: flag + name (h1 capitalises "The"), a downloadable panel (`data-dl="mecfs-<iso>"`, two by
+  two in the square image): people with ME/CFS (includes post-COVID ME) and severity, long COVID and limitation (both
+  lists least to most severe, with % and counts), papers shortfall ("than its burden warrants"), money (+ per patient)
+  and R&D % of GDP; then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
+  model, then the topic pages' own panels opened on the country via `window.PAGE_COUNTRY` (120-disease papers scatter,
+  ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL. The user's term is
+  "post-COVID ME". The model is cited as "Rozendal <year>, ME/CFS burden model <version>" (year from the model output's
+  file name, version from the global burden fragment's `data-dl-ver`).
+- Homepage country link: "ME/CFS in <country> →" with the flag. The country Vercel reads from the IP address decides
+  (`docs/api/country.js`, returns `x-vercel-ip-country`, stores nothing; a country without a page resets the link). Before
+  it answers, a guess (v84, user's report: their Dutch tablet said Sweden): the browser's language region (nl-NL) if that
+  country's clock matches the device's now, else the time zone's country only if no other listed country keeps the same
+  clock (in practice Australia and New Zealand); otherwise "ME/CFS in your country", which opens the list.
+  The country page's Euler diagram has a People / Disease burden switch (v84); burden uses `lc_daly` (all long COVID,
+  post-COVID ME at the ME/CFS weight) minus post-COVID ME burden for "long COVID without ME", as the global diagram does.
+  Flags are emoji with a Noto Color Emoji subset for Windows (as in the funding chart).
+- Share link (v85, user's request): https://data.howtosolveadisease.org/mycountry opens the visitor's own country page
+  (`docs/mycountry.html`, `mycountry_body()`; `docs/vercel.json` rewrites /mycountry to it). It asks `/api/country` and
+  goes there with `location.replace`; a country without a page, an error or no answer in 4 s shows the list. Its own link
+  preview reads "ME/CFS in your country · Data & Graphs", so the card is the same for every recipient.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note

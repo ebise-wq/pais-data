@@ -155,7 +155,7 @@ Notes: [`funding/README.md`](funding/README.md)
 
 ### Funding vs disease burden, NIH and Horizon Europe
 
-NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden, all 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6); long COVID gets €64.9M, above the trend. Pick the funder in the chart.
+NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden, all 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6). Long COVID is left off the Horizon Europe view (see its notes). Pick the funder in the chart.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html
 
@@ -178,6 +178,29 @@ Page: https://data.howtosolveadisease.org/nih-funding.html#horizon-europe
 | [`horizon_europe/labels_2026-12-03.csv`](horizon_europe/labels_2026-12-03.csv) | Every project with a disease label or marked unclear (2,505 of 24,419): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease. | 2,504 |
 
 Notes: [`horizon_europe/README.md`](horizon_europe/README.md)
+
+### ME/CFS + long COVID funding over time, US, Netherlands and EU
+
+Dedicated research money for ME/CFS and long COVID as a share of each funder's grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.31%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.016%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €9.4M (2024). Dutch long COVID money ends in 2028.
+
+Page: https://data.howtosolveadisease.org/funding-time.html
+
+<a href="funding_over_time/amounts_us.png"><img src="funding_over_time/amounts_us.png" width="260" alt="ME/CFS + long COVID funding"></a> <a href="funding_over_time/grants_share_both.png"><img src="funding_over_time/grants_share_both.png" width="260" alt="Share of the grants budget for health research"></a>
+
+ME/CFS + long COVID funding, netherlands: [`funding_over_time/amounts_nl.png`](funding_over_time/amounts_nl.png)
+
+ME/CFS + long COVID funding, eu: [`funding_over_time/amounts_eu.png`](funding_over_time/amounts_eu.png)
+
+Share of the grants budget for health research, me/cfs: [`funding_over_time/grants_share_mecfs.png`](funding_over_time/grants_share_mecfs.png)
+
+Share of the grants budget for health research, long covid: [`funding_over_time/grants_share_long_covid.png`](funding_over_time/grants_share_long_covid.png)
+
+| File | What it is | Rows |
+|---|---|---|
+| [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money. | 72 |
+| [`funding_over_time/eu_projects_2026-12-04.csv`](funding_over_time/eu_projects_2026-12-04.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 15 |
+
+Notes: [`funding_over_time/README.md`](funding_over_time/README.md)
 
 ### PAIS burden and ME
 
@@ -218,7 +241,7 @@ Counting every paper with psychosomatic or rehab keywords and estimating the res
 
 Page: https://data.howtosolveadisease.org/framing.html
 
-<a href="framing/lines_mecfs.png"><img src="framing/lines_mecfs.png" width="260" alt="Psychosomatic/rehab share of ME/CFS research"></a> <a href="framing/stack_mecfs_papers.png"><img src="framing/stack_mecfs_papers.png" width="260" alt="All research by frame, one disease at a time"></a>
+<a href="framing/lines_mecfs.png"><img src="framing/lines_mecfs.png" width="260" alt="Psychosomatic/rehab share of ME/CFS research"></a> <a href="framing/stack_mecfs_papers.png"><img src="framing/stack_mecfs_papers.png" width="260" alt="All research by frame, one disease at a time"></a> <a href="framing/stack_mecfs_types.png"><img src="framing/stack_mecfs_types.png" width="260" alt="Study type of papers over time"></a>
 
 All research by frame, one disease at a time, me/cfs, papers, share: [`framing/stack_mecfs_papers_share.png`](framing/stack_mecfs_papers_share.png)
 
@@ -233,6 +256,12 @@ All research by frame, one disease at a time, long covid, papers, share: [`frami
 All research by frame, one disease at a time, long covid, trials, number per year: [`framing/stack_longcovid_trials.png`](framing/stack_longcovid_trials.png)
 
 All research by frame, one disease at a time, long covid, trials, share: [`framing/stack_longcovid_trials_share.png`](framing/stack_longcovid_trials_share.png)
+
+Study type of papers over time, long covid, number per year: [`framing/stack_longcovid_types.png`](framing/stack_longcovid_types.png)
+
+Study type of papers over time, me/cfs, share: [`framing/stack_mecfs_types_share.png`](framing/stack_mecfs_types_share.png)
+
+Study type of papers over time, long covid, share: [`framing/stack_longcovid_types_share.png`](framing/stack_longcovid_types_share.png)
 
 | File | What it is | Rows |
 |---|---|---|

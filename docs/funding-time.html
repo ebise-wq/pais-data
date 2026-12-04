@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(location.hostname==="ebise-wq.github.io")location.replace("https://data.howtosolveadisease.org/"+location.pathname.replace(/^\/pais-data\/?/,"")+location.search+location.hash);</script>
+<title>ME/CFS + long COVID funding over time, US, Netherlands and EU · Data &amp; Graphs · How To Solve A Disease?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dedicated research money for ME/CFS and long COVID as a share of each funder&#x27;s grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Data &amp; Graphs">
+<meta property="og:title" content="ME/CFS + long COVID funding over time, US, Netherlands and EU · Data &amp; Graphs">
+<meta property="og:description" content="by Siebe Rozendal">
+<meta property="og:image" content="https://data.howtosolveadisease.org/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scatter plot of papers per year against disease burden for 120 diseases, with ME/CFS and long COVID marked.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="canonical" href="https://data.howtosolveadisease.org/funding-time.html">
+<meta property="og:url" content="https://data.howtosolveadisease.org/funding-time.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "ME/CFS + long COVID funding over time, US, Netherlands and EU", "description": "Dedicated research money for ME/CFS and long COVID as a share of each funder's grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.31%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.016%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €9.4M (2024). Dutch long COVID money ends in 2028.", "url": "https://data.howtosolveadisease.org/funding-time.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-04", "distribution": [{"@type": "DataDownload", "name": "funding_by_year_2018-2030.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/funding_by_year_2018-2030.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "eu_projects_2026-12-04.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/eu_projects_2026-12-04.csv", "encodingFormat": "text/csv"}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* Layout: one reading column. Header, topic chips, then one section per analysis:
+   key finding, chart grid, then the data files in a collapsed block. Colours match the charts themselves. */
+:root {
+  /* Forest glass (v21): deep green with soft light from the top left; cards and charts are see-through.
+     --ocean and --sunset keep their names but are now mint and peach. */
+  --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
+  --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --ocean: #9fd8b5; --sunset: #f2b880;
+  --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { background: #0b231c; }
+body { margin: 0; background: radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; color: var(--ink); font: 400 17px/1.55 var(--f-body);
+  -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg); }
+a { color: var(--ocean); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--sunset); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { padding-block: 2.75rem 0; }
+.top h1 { font: 700 clamp(3rem, 14vw, 5.2rem)/1 var(--f-display); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.top h1 span { color: var(--sunset); }
+.top .tagline { color: var(--muted); font-size: 1.15rem; margin: 0.7rem 0 0; max-width: 40ch; text-wrap: balance; }
+.top .tagline { font-size: 1.05rem; }
+.top .kicker { margin: 0.5rem 0 0; font: 600 clamp(1.3rem, 5vw, 1.7rem)/1.2 var(--f-display); color: var(--ocean); letter-spacing: -0.005em; }
+.top .kicker span, .top-sm .kicker-sm span { color: var(--sunset); }
+/* The Substack's name links to the blog; a small mint outline button next to it says so plainly (v45). */
+.top .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.85rem; }
+.top .kicker a { color: inherit; text-decoration: none; border-bottom: 2px solid rgba(159, 216, 181, 0.35); transition: border-color 0.15s; }
+.top .kicker a:hover { border-bottom-color: var(--ocean); }
+.top .kicker .blog-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem 0.47rem; border: 0;
+  border-radius: 999px; background: transparent; color: var(--ocean); font: 600 0.9rem/1 var(--f-body); letter-spacing: 0; text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px rgba(159, 216, 181, 0.7); transition: background 0.15s; }
+.top .kicker .blog-btn:hover { background: rgba(159, 216, 181, 0.12); text-decoration: none; }
+.blog-btn b { font-weight: inherit; }
+.blog-btn .bb-s { display: none; }
+/* Phones: "Blog →" so the button stays on the line of the blog's name */
+@media (max-width: 520px) { .blog-btn .bb-l { display: none; } .blog-btn .bb-s { display: inline; }
+  .top .kicker { gap: 0.5rem 0.7rem; } .top .kicker .blog-btn { padding: 0.4rem 0.75rem 0.42rem; font-size: 0.88rem; } }
+.blog-btn span, .top .kicker .blog-btn span { color: inherit; transition: transform 0.15s; }
+.blog-btn:hover span { transform: translateX(3px); }
+.top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.blog-link { font-size: 0.95rem; font-weight: 600; color: var(--ocean); text-decoration: none; }
+.top-sm .site a.kicker-sm { text-decoration: none; border-bottom: 1px solid rgba(167, 189, 178, 0.4); }
+.top-sm .site a.kicker-sm:hover { color: var(--ocean); border-bottom-color: var(--ocean); }
+.top-sm .site .kicker-sm { font: 500 0.95rem var(--f-body); color: var(--muted); margin-left: 0.3rem; white-space: nowrap; }
+.byline { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
+.byline a { color: var(--ocean); }
+.byline .upd { display: block; margin-top: 0.15rem; color: var(--faint); font-size: 0.88rem; }
+/* Contents: one slim bar under the header, sticky while scrolling and collapsed by default. It names the
+   section in view; tapping it opens the list of sections over the page. */
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-top: 1.25rem;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc .wrap { position: relative; }
+.toc-static { position: relative; top: auto; margin-top: 0.6rem; }
+/* Topic pages: one reading column, one chart at a time (also on desktop), at the user's request. */
+.topic .wrap { max-width: 52rem; }
+.topic .charts, .topic .bvr-grid, .topic .nfb-grid, .topic .fnd-grid2, .topic .pme-panels { grid-template-columns: minmax(0, 1fr) !important; }
+/* Portrait charts without a landscape copy: no taller than the screen on desktop. */
+@media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
+.topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
+.overview .dl:not(.dl-png) { display: none; }
+.dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
+/* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
+.dl:has(+ .stk.stuck) { z-index: 3; }
+.dl-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ocean); background: none;
+  border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.dl-btn:hover, .dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
+.dl .dl-btn svg { display: block; width: 18px !important; height: 18px !important; margin: 0 !important; }
+.dl-btn.busy { animation: dl-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes dl-pulse { to { opacity: 0.35; } }
+.dl-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
+  background: #10302a; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+.dl-menu[hidden] { display: none; }
+.dl-cover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 30, 24, 0.92);
+  color: var(--ink); font: 500 1rem var(--f-body); }
+.dl-hidden { display: none !important; }
+/* Downloads: titles, labels and the lines under them larger than on the page (readable for older eyes) */
+.dl-capturing .fnd-bars { --lab: 9.5rem !important; }
+.dl-capturing .fnd-lab { font-size: 1.05rem !important; }
+.dl-capturing .fnd-v { font-size: 1rem !important; }
+.dl-capturing h3 { font-size: 1.65rem !important; line-height: 1.2 !important; }
+.dl-capturing .bvr-sub, .dl-capturing .nfb-sub, .dl-capturing .py-sub, .dl-capturing .fnd-sub, .dl-capturing .pme-lede { font-size: 1.05rem !important; }
+.dl-capturing .bvr-legend, .dl-capturing .nfb-legend, .dl-capturing .fnd-legend, .dl-capturing .plabel { font-size: 1rem !important; }
+.topic .pme-poster.dl-sq .pme-panels { grid-template-columns: 1fr 1fr !important; gap: 18px; }
+.dl-capturing { padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+  backdrop-filter: none !important; }
+.dl-menu button { font: 500 0.92rem var(--f-body); color: var(--ink); background: none; border: 0; border-radius: 7px;
+  padding: 0.5rem 0.7rem; text-align: left; cursor: pointer; }
+.dl-menu button:hover { background: var(--raise); }
+/* PNG charts (v73, user's request): the same icon, over the image's top right corner, level with the title drawn in it */
+.chart { position: relative; }
+.dl.dl-png { position: absolute; right: 6px; top: 4px; float: none; margin: 0; }
+.dl.dl-png .dl-btn { width: 28px; height: 28px; border-radius: 8px; background: rgba(14, 42, 34, 0.55); }
+.dl.dl-png .dl-btn svg { width: 16px !important; height: 16px !important; }
+/* PNG charts with data-years: tap a year column in the plot for its amounts */
+.hs-band { position: absolute; z-index: 3; pointer-events: none; background: rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.22); border-right: 1px solid rgba(255, 255, 255, 0.22); }
+.hs-tip { position: absolute; z-index: 6; min-width: 11rem; max-width: 17rem; padding: 0.55rem 0.7rem;
+  background: rgba(11, 35, 28, 0.96); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); font: 0.86rem/1.35 var(--f-body); color: var(--ink); }
+.hs-tip b { display: block; font: 600 1rem/1.2 var(--f-display); margin-bottom: 0.25rem; }
+.hs-tip .r { display: flex; gap: 0.6rem; justify-content: space-between; }
+.hs-tip .r span:first-child { display: flex; align-items: center; gap: 0.4rem; }
+.hs-tip .r i { width: 0.6rem; height: 0.6rem; border-radius: 3px; flex: none; }
+.hs-tip .r span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs-tip small { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.78rem; }
+.toc-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--muted); font: 400 0.95rem/1.3 var(--f-body); cursor: pointer; text-align: left; }
+.toc-btn .lab { flex: none; color: var(--ink); }
+.toc-btn .cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-btn .cur:not(:empty)::before { content: "· "; }
+.toc-btn .chev { flex: none; width: 0.45rem; height: 0.45rem; margin: 0 0.3rem 0.2rem; border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.15s; }
+.toc-btn[aria-expanded="true"] .chev { transform: rotate(225deg); margin-bottom: -0.1rem; }
+.toc-drop { position: absolute; left: 0; right: 0; top: 100%; margin-top: 1px; padding: 0.2rem max(16px, env(safe-area-inset-left, 0px)) 0.5rem;
+  background: #10302a; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  max-height: calc(100vh - 60px); overflow-y: auto; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list a { display: block; padding: 0.5rem 0; color: var(--ink); font: 400 0.95rem/1.35 var(--f-body); }
+.toc-list li + li a { border-top: 1px solid var(--line); }
+.toc-list a:hover { color: var(--ocean); text-decoration: none; }
+.toc-list a[aria-current="true"] { color: var(--sunset); }
+.toc-list .tsub { font: 400 0.82rem/1.2 var(--f-body); }
+.overview { gap: 2.75rem; }
+.ov-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem;
+  border-top: 1px solid var(--line); padding-top: 1.5rem; }
+section.ov:first-child .ov-head { border-top: 0; padding-top: 0; }
+.ov-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.ov-head h2 a { color: var(--ink); }
+.ov-head .open { flex: none; font-size: 0.95rem; white-space: nowrap; }
+.tsub { font: 500 0.95rem/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
+/* Overview shows charts only: hide the explanation lines inside the interactive fragments. */
+.overview .bvr-sub, .overview .nfb-sub, .overview .hint, .overview .fnd-sub, .overview .fnd-note, .overview .py-sub, .overview .pme-lede { display: none !important; }
+footer .stats { font-variant-numeric: tabular-nums; }
+/* Long charts (taller than the screen): the chart's own title stays at the top while scrolling through it (user's
+   request, v58; v61 keeps it exactly as it looks, just sticky). Interactive charts: their heading gets class stk.
+   PNG charts: the title is drawn in the image, so a strip with the top of the same image (catalog "sticky_title":
+   the share of the image height that holds the title) appears in its place once it is pinned. Only while pinned
+   does a background, matching the card, cover what scrolls under it. --stick-top: under the overview's contents bar. */
+.stk { position: sticky; top: calc(var(--stick-top, 0px) + 0.5rem); z-index: 4; }
+/* the cover is the page's own glow (fixed to the screen, like the body's) plus the card's tint, so it matches exactly */
+.stk::before { content: ""; position: absolute; z-index: -1; pointer-events: none; visibility: hidden;
+  inset: -0.5rem var(--stk-r, -0.75rem) -0.45rem var(--stk-l, -0.75rem);
+  background: linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent); mask-image: linear-gradient(#000 calc(100% - 8px), transparent); }
+.stk.stuck::before { visibility: visible; }
+.stk-img { position: sticky; top: var(--stick-top, 0px); z-index: 4; visibility: hidden; pointer-events: none;
+  background: var(--img) center top / 100% auto no-repeat; }
+.stk-img.stuck { visibility: visible; background: var(--img) center top / 100% auto no-repeat,
+  linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.7rem; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { flex: none; font-size: 0.92rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+.nav a:hover { border-color: var(--ocean); text-decoration: none; }
+
+main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
+section { display: grid; gap: 1.25rem; min-width: 0; }
+.sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
+section:first-child .sec-head { border-top: 0; padding-top: 0; }
+.sec-head { position: relative; }
+.sec-head .open { justify-self: start; font-size: 0.92rem; padding: 0.3rem 0.8rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); margin-top: 0.3rem; }
+.sec-head .open:hover { border-color: var(--ocean); text-decoration: none; }
+.back { font-size: 0.95rem; color: var(--muted); }
+.top-sm { padding-block: 1.4rem 0.6rem; }
+.top-sm .site { font: 600 1.35rem/1.2 var(--f-display); color: var(--ink); margin: 0.3rem 0 0; }
+.top-sm .site span { color: var(--sunset); }
+.nav a[aria-current="page"] { border-color: var(--sunset); color: var(--ink); background: var(--raise); }
+.bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
+.subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+
+.charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
+  display: flex; flex-direction: column; min-width: 0; }
+.chart-img { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.chart-img img { display: block; width: 100%; height: auto; max-width: 100%; }
+.chart figcaption { padding: 0.9rem 1rem 1rem; display: grid; gap: 0.35rem; border-top: 1px solid var(--line); flex: 1; align-content: start; }
+.chart h3 { margin: 0; font: 600 1.05rem/1.3 var(--f-body); }
+.chart p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; margin-top: 0.35rem; font-size: 0.92rem; }
+.links .path { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); overflow-wrap: anywhere; }
+.links .sep { flex: 1; }
+
+.datalist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.data { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; align-items: start;
+  padding: 0.9rem 1rem; background: var(--surface); }
+.data + .data { border-top: 1px solid var(--line); }
+.data-main { min-width: 0; display: grid; gap: 0.2rem; }
+.data-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+.fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
+a.fname:hover { color: var(--sunset); }
+.folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
+.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
+.actions a { font-size: 0.88rem; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); white-space: nowrap; }
+.actions a:hover { border-color: var(--ocean); text-decoration: none; }
+@media (max-width: 640px) {
+  .data { grid-template-columns: 1fr; }
+  .actions { justify-content: flex-start; max-width: none; }
+}
+
+.datablock { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.datablock > summary { cursor: pointer; padding: 0.8rem 1rem; font-weight: 500; list-style: none;
+  display: flex; align-items: center; gap: 0.6rem; }
+.datablock > summary::-webkit-details-marker { display: none; }
+.datablock > summary::before { content: ""; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s; flex: none; }
+.datablock[open] > summary::before { transform: rotate(45deg); }
+.datablock .count { font: 500 0.8rem var(--f-mono); color: var(--bg); background: var(--muted); border-radius: 999px; padding: 0.05rem 0.5rem; }
+.datablock .datalist { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+.toggle { display: flex; gap: 0; margin: 0.75rem 1rem 0; align-self: flex-start; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px; background: var(--bg); }
+.toggle button { font: 500 0.92rem var(--f-body); color: var(--muted); background: transparent; border: 0;
+  border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.chart[data-views] { background: var(--surface); }
+.switches { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 1rem 0; align-items: center; }
+.switches .toggle { margin: 0; }
+@media (max-width: 560px) {  /* compact switches on phones, so short ones share a row (v72, user's request) */
+  .switches { gap: 0.4rem; margin-top: 0.6rem; }
+  .switches .toggle { padding: 2px; }
+  .switches .toggle button { font-size: 0.86rem; padding: 0.28rem 0.68rem; }
+  .switches .pill { font-size: 0.86rem; padding: 0.3rem 0.7rem; }
+}
+.pill { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.92rem var(--f-body); color: var(--muted);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; }
+.pill i { width: 0.7rem; height: 0.7rem; border-radius: 2px; border: 1.5px solid var(--sunset); }
+.pill[aria-pressed="true"] { color: var(--ink); border-color: var(--sunset); background: rgba(242, 184, 128, 0.14); }
+.pill[aria-pressed="true"] i { background: var(--sunset); }
+dialog.lb .lb-solid { margin-left: auto; font-size: 0.92rem; white-space: nowrap; }
+.chart[data-views] figcaption { background: transparent; }
+.older { border: 1px dashed var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
+.older summary { cursor: pointer; color: var(--muted); font-size: 0.95rem; }
+.older[open] summary { margin-bottom: 1rem; }
+.older > * + * { margin-top: 1rem; }
+.charts.old .chart { opacity: 0.85; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.92rem;
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; }
+footer code { font: 400 0.85rem var(--f-mono); color: var(--ink); background: var(--surface); padding: 0.1rem 0.35rem; border-radius: 4px; }
+footer .ver { color: var(--faint); font: 400 0.78rem var(--f-mono); }
+footer .licence { flex-basis: 100%; max-width: 44rem; line-height: 1.55; scroll-margin-top: 4rem; }
+footer .licence p + p { margin-top: 0.6rem; }
+footer .licence b { color: var(--ink); font-weight: 600; }
+/* credit row under every interactive chart, as in the downloads */
+.credit-row { margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font: 500 0.8rem/1.4 var(--f-body); color: var(--muted); }
+.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
+.credit-row b { font-weight: 600; color: var(--ink); }
+.credit-row i { font-style: normal; }
+.credit-row .pub { color: var(--ocean); }
+.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.94em; }
+/* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
+.pfoot { margin-top: 0.6rem; container-type: inline-size; }
+.pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot .credit-row { margin-top: 0.3rem; }
+/* narrow panels (phones): slightly smaller text, so the credit stays on one line */
+@container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
+@container (max-width: 312px) { .pfoot-src { font-size: 0.72rem; } .pfoot .credit-row { font-size: 0.72rem; } }
+.credit-row .lic:hover { color: var(--ink); }
+
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(8, 30, 24, 0.97); }
+dialog.lb img { background: var(--bg); display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 8px; }
+dialog.lb .lb-bar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.5rem 0.1rem; color: var(--ink); }
+dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); background: var(--raise); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.35rem 0.8rem; cursor: pointer; }
+
+/* Topics on the overview (v82): a question as the heading, the lead page's charts, then picture cards. */
+.tg { display: grid; gap: 1.1rem; min-width: 0; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
+.tg-h { font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.tg > section.ov .ov-head { border-top: 0; padding-top: 0; }
+.tg > section.ov .ov-head h3 { font: 600 clamp(1.15rem, 3vw, 1.35rem)/1.25 var(--f-display); margin: 0; }
+.tg > section.ov .ov-head h3 a { color: var(--ink); }
+.tcards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
+.tcard { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0.5rem 0.75rem; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.tcard:hover { background: var(--raise); border-color: rgba(159, 216, 181, 0.4); text-decoration: none; }
+.tcard img, .tc-none { display: block; width: 100%; height: auto; aspect-ratio: 34 / 22; border-radius: 8px; background: #10302a; object-fit: cover; }
+.tc-t { font: 500 0.95rem/1.3 var(--f-body); padding: 0 0.25rem; }
+.tc-s { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+.toc-list .toc-t > a { font-weight: 600; }
+.toc-list .toc-t ol { list-style: none; margin: 0 0 0.3rem; padding: 0 0 0 0.9rem; }
+.toc-list .toc-t ol a { padding: 0.35rem 0; font-size: 0.9rem; border-top: 0 !important; }
+.toc-list .toc-t + .toc-t > a { border-top: 1px solid var(--line); }
+/* Country link on the overview and the country pages */
+.flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
+.cty-wrap { margin-top: 1.3rem; display: grid; gap: 0.4rem; justify-items: start; }
+.cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
+  background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
+.cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
+.cty-f { font-size: 1.7rem; color: var(--ocean); display: grid; place-items: center; min-width: 1.9rem; }
+.cty-t { flex: 1; font: 600 1.2rem/1.2 var(--f-display); }
+.cty-a { color: var(--ocean); font-size: 1.2rem; }
+.cty-more summary, .cp-change summary { cursor: pointer; color: var(--ocean); font-size: 0.92rem; list-style: none; padding: 0.3rem 0.2rem; }
+.cty-more summary::-webkit-details-marker, .cp-change summary::-webkit-details-marker { display: none; }
+.cty-list { list-style: none; margin: 0.4rem 0 0; padding: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.1rem 0.5rem; background: #10302a; border: 1px solid var(--line); border-radius: 12px; max-width: 40rem; }
+.cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
+.mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
+.cty-list a:hover { background: var(--raise); text-decoration: none; }
+.cty-list a[aria-current="true"] { color: var(--sunset); }
+.cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
+.cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
+.cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
+.cp-change summary::after { content: " ▾"; color: var(--muted); }
+.cp-change[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.cp-head h1 { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(2.2rem, 9vw, 3.2rem)/1.05 var(--f-display); letter-spacing: -0.01em; }
+.cp-head h1 .flag { font-size: 0.85em; }
+.cp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-h { font: 600 1.2rem/1.25 var(--f-display); margin: 0 0 1rem; }
+.cp-h .cp-dl { display: none; }
+.cp-h small { display: block; font: 400 1rem var(--f-body); color: var(--muted); margin-top: 0.2rem; }
+.dl-capturing .cp-h .cp-on { display: none; }
+.dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
+.cp-grid { display: grid; gap: 1.6rem; }
+.cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.cp-l { font-size: 0.9rem; color: var(--muted); }
+.cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
+.cp-t { font-size: 0.95rem; }
+.cp-r { font-size: 0.86rem; color: var(--muted); }
+.cp-none { color: var(--muted); }
+.cp-gdp { margin-top: 0.35rem; }
+.cp-sev { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 2.4rem 4rem; align-items: center; gap: 0.45rem 0.5rem; margin-top: 0.7rem; font-size: 0.92rem; }
+.cp-sev i { height: 10px; border-radius: 3px; }
+.cp-sev .cp-pc { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cp-sev .cp-n { text-align: right; font-variant-numeric: tabular-nums; }
+/* The square image: two by two, larger type */
+.dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
+.dl-sq .cp-big { font-size: 3rem; }
+.dl-sq .cp-t, .dl-sq .cp-sev { font-size: 1.05rem; }
+.dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
+.dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
+.cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
+.cp-eu-t { margin: 0 0 0.2rem; justify-self: start; }
+.cp-eu { display: grid; gap: 0.8rem; }
+.cp-eu[hidden] { display: none; }
+.cp-unit { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.cp-euler { width: 100%; max-width: 30rem; height: auto; justify-self: center; }
+.cp-euler text { font: 600 11px var(--f-body); }
+.cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
+.cp-leg i { width: 12px; height: 12px; border-radius: 3px; }
+.cp-leg b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.cp-note { margin-top: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 0.95rem; }
+.cp-note p { margin: 0; color: #c9d6cf; }
+.cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
+.cp-frag { display: block; min-width: 0; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .bvr-foot, .cpage .fnd-foot { display: none !important; }
+.cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+.cp-cav summary { cursor: pointer; font-weight: 600; }
+.cp-cav ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: #c9d6cf; display: grid; gap: 0.35rem; }
+</style>
+</head>
+<body>
+<div class="topic">
+<div class="wrap top top-sm">
+  <div class="top-row"><a class="back" href="index.html">← All topics</a><a class="blog-link" href="https://www.howtosolveadisease.org/">Blog <span aria-hidden="true">→</span></a></div>
+  <p class="site">Data &amp; Graphs <a class="kicker-sm" href="https://www.howtosolveadisease.org/">How To Solve A Disease<span>?</span></a></p>
+</div>
+<nav class="toc toc-static" id="toc" aria-label="Contents">
+  <div class="wrap">
+    <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
+      <span class="lab">Contents</span><span class="cur">ME/CFS + long COVID funding over time</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">120 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">131 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects</a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html" aria-current="true">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+  </div>
+</nav>
+<main class="wrap">
+
+  <section id="funding-time">
+    <header class="sec-head">
+      <h2>ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></h2>
+      <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/README.md" target="_blank" rel="noopener">funding_over_time/README.md</a></div>
+    </header>
+    <p class="finding">Dedicated research money for ME/CFS and long COVID as a share of each funder&#x27;s grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.31%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.016%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €9.4M (2024). Dutch long COVID money ends in 2028.</p>
+    <div class="charts">
+      <figure class="chart" data-keys="0|1|2" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_eu.png" data-paths="funding_over_time/amounts_us.png|funding_over_time/amounts_nl.png|funding_over_time/amounts_eu.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_eu.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_eu.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_eu.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_eu.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/amounts_eu.png" data-ssolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/amounts_us.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/amounts_nl.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/amounts_eu.png" data-years="{&quot;funding_over_time/amounts_us.png&quot;:{&quot;x&quot;:[0.1699,0.232,0.2942,0.3564,0.4185,0.4807,0.5429,0.6051,0.6672],&quot;top&quot;:0.1668,&quot;bottom&quot;:0.7851,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;ME/CFS&quot;,&quot;€11.9M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€11.9M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $14M&quot;],[&quot;2019&quot;,[[&quot;ME/CFS&quot;,&quot;€13.4M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€13.4M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $15M&quot;],[&quot;2020&quot;,[[&quot;ME/CFS&quot;,&quot;€13.1M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€13.1M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $15M&quot;],[&quot;2021&quot;,[[&quot;ME/CFS&quot;,&quot;€14.4M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€243M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€257M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $304M · long COVID incl. RECOVER&quot;],[&quot;2022&quot;,[[&quot;ME/CFS&quot;,&quot;€12.3M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€346M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€358M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $378M · long COVID incl. RECOVER&quot;],[&quot;2023&quot;,[[&quot;ME/CFS&quot;,&quot;€12.0M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€388M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€400M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $432M · long COVID incl. RECOVER&quot;],[&quot;2024&quot;,[[&quot;ME/CFS&quot;,&quot;€12.0M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€364M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€376M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $406M · long COVID incl. RECOVER&quot;],[&quot;2025&quot;,[[&quot;ME/CFS&quot;,&quot;€10.6M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€204M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€215M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $242M · long COVID incl. RECOVER&quot;]]},&quot;funding_over_time/wide/amounts_us.png&quot;:{&quot;x&quot;:[0.1051,0.189,0.2729,0.3568,0.4406,0.5245,0.6084,0.6923,0.7762],&quot;top&quot;:0.186,&quot;bottom&quot;:0.8125,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;ME/CFS&quot;,&quot;€11.9M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€11.9M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $14M&quot;],[&quot;2019&quot;,[[&quot;ME/CFS&quot;,&quot;€13.4M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€13.4M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $15M&quot;],[&quot;2020&quot;,[[&quot;ME/CFS&quot;,&quot;€13.1M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€13.1M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $15M&quot;],[&quot;2021&quot;,[[&quot;ME/CFS&quot;,&quot;€14.4M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€243M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€257M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $304M · long COVID incl. RECOVER&quot;],[&quot;2022&quot;,[[&quot;ME/CFS&quot;,&quot;€12.3M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€346M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€358M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $378M · long COVID incl. RECOVER&quot;],[&quot;2023&quot;,[[&quot;ME/CFS&quot;,&quot;€12.0M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€388M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€400M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $432M · long COVID incl. RECOVER&quot;],[&quot;2024&quot;,[[&quot;ME/CFS&quot;,&quot;€12.0M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€364M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€376M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $406M · long COVID incl. RECOVER&quot;],[&quot;2025&quot;,[[&quot;ME/CFS&quot;,&quot;€10.6M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€204M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€215M&quot;,&quot;#e9efe9&quot;]],&quot;Fiscal year (Oct–Sep) · $242M · long COVID incl. RECOVER&quot;]]},&quot;funding_over_time/amounts_nl.png&quot;:{&quot;x&quot;:[0.1522,0.1918,0.2315,0.2711,0.3107,0.3503,0.3899,0.4295,0.4691,0.5088,0.5484,0.588,0.6276,0.6672],&quot;top&quot;:0.1668,&quot;bottom&quot;:0.7851,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;No dedicated money before 2021&quot;],[&quot;2019&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;No dedicated money before 2021&quot;],[&quot;2020&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;No dedicated money before 2021&quot;],[&quot;2021&quot;,[[&quot;ME/CFS&quot;,&quot;€2.60M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€5.20M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.80M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;ME/CFS&quot;,&quot;€2.60M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€5.20M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.80M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;ME/CFS&quot;,&quot;€2.60M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€12.0M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€14.6M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€8.50M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€11.7M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€8.50M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€11.7M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2026&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€9.10M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€12.3M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2027&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€3.60M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€6.80M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2028&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0.50M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€3.70M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2029&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€3.20M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2030&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€3.20M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;]]},&quot;funding_over_time/wide/amounts_nl.png&quot;:{&quot;x&quot;:[0.0971,0.1493,0.2015,0.2538,0.306,0.3583,0.4105,0.4627,0.515,0.5672,0.6195,0.6717,0.7239,0.7762],&quot;top&quot;:0.186,&quot;bottom&quot;:0.8125,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;No dedicated money before 2021&quot;],[&quot;2019&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;No dedicated money before 2021&quot;],[&quot;2020&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;No dedicated money before 2021&quot;],[&quot;2021&quot;,[[&quot;ME/CFS&quot;,&quot;€2.60M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€5.20M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.80M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;ME/CFS&quot;,&quot;€2.60M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€5.20M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.80M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;ME/CFS&quot;,&quot;€2.60M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€12.0M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€14.6M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€8.50M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€11.7M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€8.50M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€11.7M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2026&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€9.10M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€12.3M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2027&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€3.60M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€6.80M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2028&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0.50M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€3.70M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2029&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€3.20M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2030&quot;,[[&quot;ME/CFS&quot;,&quot;€3.20M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€3.20M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;]]},&quot;funding_over_time/amounts_eu.png&quot;:{&quot;x&quot;:[0.1522,0.1918,0.2315,0.2711,0.3107,0.3503,0.3899,0.4295,0.4691,0.5088,0.5484,0.588,0.6276,0.6672],&quot;top&quot;:0.1668,&quot;bottom&quot;:0.7851,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2019&quot;,[[&quot;ME/CFS&quot;,&quot;€0.05M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0.05M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2020&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0.15M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0.15M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2021&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€1.81M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€1.81M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€4.69M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€4.69M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€7.26M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.26M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;ME/CFS&quot;,&quot;€0.25M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€9.10M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€9.35M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;ME/CFS&quot;,&quot;€0.40M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€7.38M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.77M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2026&quot;,[[&quot;ME/CFS&quot;,&quot;€1.34M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€5.45M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€6.80M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2027&quot;,[[&quot;ME/CFS&quot;,&quot;€2.26M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€3.44M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€5.71M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2028&quot;,[[&quot;ME/CFS&quot;,&quot;€2.27M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0.28M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€2.55M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2029&quot;,[[&quot;ME/CFS&quot;,&quot;€2.02M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€2.02M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2030&quot;,[[&quot;ME/CFS&quot;,&quot;€0.94M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0.94M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;]]},&quot;funding_over_time/wide/amounts_eu.png&quot;:{&quot;x&quot;:[0.0971,0.1493,0.2015,0.2538,0.306,0.3583,0.4105,0.4627,0.515,0.5672,0.6195,0.6717,0.7239,0.7762],&quot;top&quot;:0.186,&quot;bottom&quot;:0.8125,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2019&quot;,[[&quot;ME/CFS&quot;,&quot;€0.05M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0.05M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2020&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0.15M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0.15M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2021&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€1.81M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€1.81M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€4.69M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€4.69M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;ME/CFS&quot;,&quot;€0&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€7.26M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.26M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;ME/CFS&quot;,&quot;€0.25M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€9.10M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€9.35M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;ME/CFS&quot;,&quot;€0.40M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€7.38M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€7.77M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2026&quot;,[[&quot;ME/CFS&quot;,&quot;€1.34M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€5.45M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€6.80M&quot;,&quot;#e9efe9&quot;]],&quot;&quot;],[&quot;2027&quot;,[[&quot;ME/CFS&quot;,&quot;€2.26M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€3.44M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€5.71M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2028&quot;,[[&quot;ME/CFS&quot;,&quot;€2.27M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0.28M&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€2.55M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2029&quot;,[[&quot;ME/CFS&quot;,&quot;€2.02M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€2.02M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;],[&quot;2030&quot;,[[&quot;ME/CFS&quot;,&quot;€0.94M&quot;,&quot;#f2b880&quot;],[&quot;Long COVID&quot;,&quot;€0&quot;,&quot;#7fb2f0&quot;],[&quot;Total&quot;,&quot;€0.94M&quot;,&quot;#e9efe9&quot;]],&quot;Committed so far&quot;]]}}">
+        <div class="switches"><div class="toggle" role="group" aria-label="Chart view"><button type="button" data-sw="0" data-v="0" aria-pressed="true">US</button><button type="button" data-sw="0" data-v="1" aria-pressed="false">Netherlands</button><button type="button" data-sw="0" data-v="2" aria-pressed="false">EU</button></div></div>
+        <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_us.png" data-title="ME/CFS + long COVID funding" aria-label="Open ME/CFS + long COVID funding full size">
+          <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/amounts_us.png" width="4200" height="2329"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png" width="1560" height="2017" alt="ME/CFS + long COVID funding" loading="lazy" decoding="async"></picture>
+        </button>
+        <figcaption>
+          <h3>ME/CFS + long COVID funding</h3>
+          <p>€ million per year, long COVID stacked on ME/CFS, one funder at a time. Lighter: committed for later years. Tap a year for its amounts.</p>
+          <div class="links">
+            <span class="path">funding_over_time/amounts_us.png</span>
+            <span class="sep"></span>
+            <a class="full" href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/amounts_us.png" target="_blank" rel="noopener">Full size</a><a class="solid" href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/amounts_us.png" target="_blank" rel="noopener">Solid background</a><a href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/analyse.py" target="_blank" rel="noopener">Script</a>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="chart" data-keys="0|1|2" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_long_covid.png" data-paths="funding_over_time/grants_share_both.png|funding_over_time/grants_share_mecfs.png|funding_over_time/grants_share_long_covid.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_long_covid.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_long_covid.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_long_covid.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_long_covid.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/solid/grants_share_long_covid.png" data-ssolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/grants_share_both.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/grants_share_mecfs.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/square/solid/grants_share_long_covid.png" data-years="{&quot;funding_over_time/grants_share_both.png&quot;:{&quot;x&quot;:[0.1522,0.2139,0.2756,0.3373,0.399,0.4607,0.5224,0.5842,0.6459],&quot;top&quot;:0.1668,&quot;bottom&quot;:0.7851,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.034% (€11.9M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2019&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.035% (€13.4M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.003% (€0.05M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2020&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.031% (€13.1M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.007% (€0.15M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2021&quot;,[[&quot;Netherlands&quot;,&quot;1.46% (€7.80M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.68% (€257M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.073% (€1.81M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;Netherlands&quot;,&quot;1.43% (€7.80M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.76% (€358M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.19% (€4.69M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;Netherlands&quot;,&quot;2.14% (€14.6M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.86% (€400M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.29% (€7.26M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;Netherlands&quot;,&quot;1.59% (€11.7M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.83% (€376M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.37% (€9.35M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;Netherlands&quot;,&quot;1.46% (€11.7M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.50% (€215M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.31% (€7.77M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;]]},&quot;funding_over_time/wide/grants_share_both.png&quot;:{&quot;x&quot;:[0.0971,0.182,0.2668,0.3517,0.4366,0.5215,0.6064,0.6913,0.7762],&quot;top&quot;:0.186,&quot;bottom&quot;:0.8125,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.034% (€11.9M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2019&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.035% (€13.4M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.003% (€0.05M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2020&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.031% (€13.1M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.007% (€0.15M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2021&quot;,[[&quot;Netherlands&quot;,&quot;1.46% (€7.80M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.68% (€257M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.073% (€1.81M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;Netherlands&quot;,&quot;1.43% (€7.80M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.76% (€358M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.19% (€4.69M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;Netherlands&quot;,&quot;2.14% (€14.6M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.86% (€400M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.29% (€7.26M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;Netherlands&quot;,&quot;1.59% (€11.7M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.83% (€376M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.37% (€9.35M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;Netherlands&quot;,&quot;1.46% (€11.7M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.50% (€215M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.31% (€7.77M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;]]},&quot;funding_over_time/grants_share_mecfs.png&quot;:{&quot;x&quot;:[0.1522,0.2139,0.2756,0.3373,0.399,0.4607,0.5224,0.5842,0.6459],&quot;top&quot;:0.1668,&quot;bottom&quot;:0.7851,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.034% (€11.9M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2019&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.035% (€13.4M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.003% (€0.05M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2020&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.031% (€13.1M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2021&quot;,[[&quot;Netherlands&quot;,&quot;0.49% (€2.60M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.038% (€14.4M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;Netherlands&quot;,&quot;0.48% (€2.60M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.026% (€12.3M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;Netherlands&quot;,&quot;0.38% (€2.60M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.026% (€12.0M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;Netherlands&quot;,&quot;0.43% (€3.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.026% (€12.0M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.010% (€0.25M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;Netherlands&quot;,&quot;0.40% (€3.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.025% (€10.6M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.016% (€0.40M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;]]},&quot;funding_over_time/wide/grants_share_mecfs.png&quot;:{&quot;x&quot;:[0.0971,0.182,0.2668,0.3517,0.4366,0.5215,0.6064,0.6913,0.7762],&quot;top&quot;:0.186,&quot;bottom&quot;:0.8125,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.034% (€11.9M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2019&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.035% (€13.4M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.003% (€0.05M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2020&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.031% (€13.1M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2021&quot;,[[&quot;Netherlands&quot;,&quot;0.49% (€2.60M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.038% (€14.4M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;Netherlands&quot;,&quot;0.48% (€2.60M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.026% (€12.3M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;Netherlands&quot;,&quot;0.38% (€2.60M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.026% (€12.0M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;Netherlands&quot;,&quot;0.43% (€3.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.026% (€12.0M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.010% (€0.25M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;Netherlands&quot;,&quot;0.40% (€3.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.025% (€10.6M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.016% (€0.40M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;]]},&quot;funding_over_time/grants_share_long_covid.png&quot;:{&quot;x&quot;:[0.1522,0.2139,0.2756,0.3373,0.399,0.4607,0.5224,0.5842,0.6459],&quot;top&quot;:0.1668,&quot;bottom&quot;:0.7851,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0% (€0)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2019&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0% (€0)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2020&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0% (€0)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.007% (€0.15M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2021&quot;,[[&quot;Netherlands&quot;,&quot;0.97% (€5.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.64% (€243M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.073% (€1.81M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;Netherlands&quot;,&quot;0.95% (€5.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.74% (€346M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.19% (€4.69M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;Netherlands&quot;,&quot;1.76% (€12.0M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.83% (€388M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.29% (€7.26M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;Netherlands&quot;,&quot;1.15% (€8.50M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.80% (€364M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.36% (€9.10M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;Netherlands&quot;,&quot;1.06% (€8.50M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.48% (€204M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.29% (€7.38M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;]]},&quot;funding_over_time/wide/grants_share_long_covid.png&quot;:{&quot;x&quot;:[0.0971,0.182,0.2668,0.3517,0.4366,0.5215,0.6064,0.6913,0.7762],&quot;top&quot;:0.186,&quot;bottom&quot;:0.8125,&quot;tips&quot;:[[&quot;2018&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0% (€0)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2019&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0% (€0)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0% (€0)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2020&quot;,[[&quot;Netherlands&quot;,&quot;0% (€0)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0% (€0)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.007% (€0.15M)&quot;,&quot;#a7bdb2&quot;]],&quot;EU budget before 2021: an estimate&quot;],[&quot;2021&quot;,[[&quot;Netherlands&quot;,&quot;0.97% (€5.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.64% (€243M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.073% (€1.81M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2022&quot;,[[&quot;Netherlands&quot;,&quot;0.95% (€5.20M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.74% (€346M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.19% (€4.69M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2023&quot;,[[&quot;Netherlands&quot;,&quot;1.76% (€12.0M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.83% (€388M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.29% (€7.26M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2024&quot;,[[&quot;Netherlands&quot;,&quot;1.15% (€8.50M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.80% (€364M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.36% (€9.10M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;],[&quot;2025&quot;,[[&quot;Netherlands&quot;,&quot;1.06% (€8.50M)&quot;,&quot;#9fd8b5&quot;],[&quot;US&quot;,&quot;0.48% (€204M)&quot;,&quot;#e9efe9&quot;],[&quot;EU&quot;,&quot;0.29% (€7.38M)&quot;,&quot;#a7bdb2&quot;]],&quot;&quot;]]}}">
+        <div class="switches"><div class="toggle" role="group" aria-label="Chart view"><button type="button" data-sw="0" data-v="0" aria-pressed="true">Both</button><button type="button" data-sw="0" data-v="1" aria-pressed="false">ME/CFS</button><button type="button" data-sw="0" data-v="2" aria-pressed="false">Long COVID</button></div></div>
+        <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_both.png" data-title="Share of the grants budget for health research" aria-label="Open Share of the grants budget for health research full size">
+          <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/wide/grants_share_both.png" width="4200" height="2329"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png" width="1560" height="2017" alt="Share of the grants budget for health research" loading="lazy" decoding="async"></picture>
+        </button>
+        <figcaption>
+          <h3>Share of the grants budget for health research</h3>
+          <p>Funding as a % of each funder&#x27;s grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2bn a year to 2020, €2.5bn from 2021). Tap a year for its numbers.</p>
+          <div class="links">
+            <span class="path">funding_over_time/grants_share_both.png</span>
+            <span class="sep"></span>
+            <a class="full" href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/grants_share_both.png" target="_blank" rel="noopener">Full size</a><a class="solid" href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/solid/grants_share_both.png" target="_blank" rel="noopener">Solid background</a><a href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/analyse.py" target="_blank" rel="noopener">Script</a>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <details class="datablock"><summary>Data behind these charts <span class="count">2</span></summary>
+    <ul class="datalist">
+        <li class="data">
+          <div class="data-main">
+            <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/funding_by_year_2018-2030.csv" target="_blank" rel="noopener">funding_by_year_2018-2030.csv</a><span class="folder">funding_over_time/</span></div>
+            <p>Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money.</p>
+            <div class="meta">72 rows · 6 KB · updated 4 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/analyse.py" target="_blank" rel="noopener">funding_over_time/analyse.py</a></div>
+          </div>
+          <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/funding_by_year_2018-2030.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/funding_by_year_2018-2030.csv" target="_blank" rel="noopener">Download</a></div>
+        </li>
+        <li class="data">
+          <div class="data-main">
+            <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/eu_projects_2026-12-04.csv" target="_blank" rel="noopener">eu_projects_2026-12-04.csv</a><span class="folder">funding_over_time/</span></div>
+            <p>EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why.</p>
+            <div class="meta">15 rows · 4 KB · updated 4 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/fetch_eu.py" target="_blank" rel="noopener">funding_over_time/fetch_eu.py</a></div>
+          </div>
+          <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/eu_projects_2026-12-04.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/eu_projects_2026-12-04.csv" target="_blank" rel="noopener">Download</a></div>
+        </li>
+    </ul></details>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="licence" id="licence">
+    <p><b>Using these charts.</b> Charts, text and tables here are <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. You can share,
+    copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
+    conditions: credit &ldquo;Siebe Rozendal · How To Solve A Disease?&rdquo; with a link to <a href="https://data.howtosolveadisease.org/" target="_blank" rel="noopener">this site</a>,
+    and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
+    the work as your own, is not allowed.</p>
+    <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
+    so commercial users should check <a href="https://www.healthdata.org/node/822" target="_blank" rel="noopener">IHME&rsquo;s</a> and
+    <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
+    terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
+  </div>
+  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
+  <span class="ver">v88 · built 2026-12-04</span>
+</footer>
+<dialog class="lb" id="lb" aria-label="Chart full size">
+  <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
+  <img alt="">
+</dialog>
+</div>
+<script>
+// Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
+// data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.
+var WIDE = window.matchMedia ? window.matchMedia("(min-width: 800px)") : { matches: false };
+document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(function (fig) {
+  var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+  var keys = d.keys ? d.keys.split("|") : ["0"], srcs = d.views ? sp("views") : [fig.querySelector(".chart-img img").getAttribute("src")],
+      paths = sp("paths"), raws = sp("raws"), solids = sp("solids"), wides = sp("wide"), wraws = sp("wraws"), wsolids = sp("wsolids");
+  var img = fig.querySelector(".chart-img img"), source = fig.querySelector("picture source"), open = fig.querySelector(".chart-img");
+  var path = fig.querySelector(".path"), full = fig.querySelector("a.full"), solid = fig.querySelector("a.solid");
+  if (!raws.length && full) raws = [full.href];
+  if (!solids.length && solid) solids = [solid.href];
+  var st = keys[0].split(",").map(Number), btns = fig.querySelectorAll("[data-sw]");
+  (WIDE.matches && wides.length ? wides : srcs).slice(1).forEach(function (u) { new Image().src = u; });
+  function show() {
+    var i = keys.indexOf(st.join(","));
+    if (i < 0) return;
+    var w = WIDE.matches && wides.length;
+    img.src = srcs[i]; if (source) source.srcset = wides[i];
+    open.dataset.full = w ? wides[i] : srcs[i];
+    fig.dataset.vi = i;   // the view on screen, for the download menu
+    var so = w && wsolids.length ? wsolids[i] : solids[i];
+    if (so) open.dataset.solid = so;
+    if (path && paths[i]) path.textContent = paths[i];
+    if (full && raws[i]) full.href = w && wraws.length ? wraws[i] : raws[i];
+    if (solid && so) solid.href = so;
+    btns.forEach(function (b) {
+      var k = +b.dataset.sw, on = b.hasAttribute("data-v") ? st[k] === +b.dataset.v : st[k] === 1;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = +b.dataset.sw;
+      st[k] = b.hasAttribute("data-v") ? +b.dataset.v : 1 - st[k];
+      show();
+    });
+  });
+  if (WIDE.addEventListener) WIDE.addEventListener("change", show);
+  show();
+});
+(function () {
+  // Contents bar: collapsed list of sections; names the section in view.
+  var bar = document.getElementById("toc");
+  if (!bar) return;
+  var btn = bar.querySelector(".toc-btn"), drop = bar.querySelector(".toc-drop"), cur = bar.querySelector(".cur");
+  var links = drop.querySelectorAll("[data-toc]");
+  function setOpen(o) { drop.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+  btn.addEventListener("click", function () { setOpen(drop.hidden); });
+  drop.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+  // Jump to a section and keep it under the bar while charts and images above it load and change height
+  // (they used to push it down, so the jump landed short). Stops as soon as the reader scrolls.
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var done = false, ro = null;
+    function align() {
+      if (done) return;
+      var off = (bar.classList.contains("toc-static") ? 0 : bar.getBoundingClientRect().height) + 12;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "auto" });
+    }
+    function stop() { done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); }
+    align();
+    if (window.ResizeObserver) { ro = new ResizeObserver(align); ro.observe(document.body); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    [200, 600, 1200].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(stop, 2500);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  drop.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    var h = a && a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
+  });
+  if (location.hash.length > 1) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
+  document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
+  var secs = [].slice.call(document.querySelectorAll("main.overview > section"));
+  if (!secs.length) return;  // topic page: the bar already names the page
+  function spy() {
+    var y = bar.getBoundingClientRect().bottom + 48, id = "";
+    secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= y) id = sec.id; });
+    if (secs.length && id && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = secs[secs.length - 1].id;
+    var t = "";
+    links.forEach(function (a) {
+      var hit = a.dataset.toc === id;
+      a.setAttribute("aria-current", hit ? "true" : "false");
+      if (hit) t = a.firstChild.textContent.trim();
+    });
+    cur.textContent = t;
+  }
+  var raf = 0;
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true });
+  spy();
+})();
+// ---------- Download: one button per chart (elements with data-dl), with a small menu of formats.
+// The chart is rendered by the browser itself (html-to-image, loaded on first use), then placed on the page's
+// green glow with a footer. Charts with data-dl-custom call their own exporter in window.DL_CUSTOM instead.
+// The page's web fonts (latin subset) as @font-face rules with the font files inlined, so saved images
+// render in Inter instead of the device's fallback font. Loaded once, on the first download.
+window.dlFonts = function () {
+  if (window.dlFonts.p) return window.dlFonts.p;
+  var link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+  var asData = function (u) {
+    return fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+      return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.readAsDataURL(b); });
+    });
+  };
+  window.dlFonts.p = !link ? Promise.resolve("") : fetch(link.href).then(function (r) { return r.text(); }).then(function (css) {
+    var blocks = css.split("/* ").filter(function (b) { return b.indexOf("latin */") === 0; }).map(function (b) { return b.slice(9); });
+    var urls = {}; blocks.forEach(function (b) { (b.match(/url\((https:[^)]+)\)/g) || []).forEach(function (m) { urls[m.slice(4, -1)] = 1; }); });
+    return Promise.all(Object.keys(urls).map(function (u) { return asData(u).then(function (d) { urls[u] = d; }); })).then(function () {
+      return blocks.join(" ").replace(/url\((https:[^)]+)\)/g, function (m, u) { return "url(" + urls[u] + ")"; });
+    });
+  }).catch(function () { return ""; });
+  return window.dlFonts.p;
+};
+// Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
+window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
+// credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
+// download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
+(function () {
+  document.querySelectorAll("[data-dl], [data-foot]").forEach(function (root) {
+    if (root.querySelector(".credit-row")) return;
+    var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
+    f.className = "pfoot";
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.textContent = "Data: " + src + (d.dlVer ? " · " + d.dlVer : ""); f.appendChild(s); }
+    f.insertAdjacentHTML("beforeend", "<div class=\"credit-row\"><span class=\"who\"><b>Siebe Rozendal</b><i>\u00b7</i><span class=\"pub\">How To Solve A Disease?</span></span><a class=\"lic\" href=\"#licence\">CC BY 4.0</a></div>");
+    root.appendChild(f);
+  });
+})();
+(function () {
+  var roots = document.querySelectorAll("[data-dl]");
+  if (!roots.length) return;
+  var LIB = "https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js", lib = null;
+  var FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
+  function load() {
+    if (!lib) lib = new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = LIB; sc.onload = function () { ok(window.htmlToImage); }; sc.onerror = no; document.head.appendChild(sc); });
+    return lib;
+  }
+  function glow(x, w, h) {  // CSS radial-gradient(120% 80% at 10% 0%, ...) of the page
+    x.fillStyle = "#0b231c"; x.fillRect(0, 0, w, h); x.save(); x.translate(0.1 * w, 0); x.scale(1.2 * w, 0.8 * h);
+    var g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    [[0, "#1f4d3e"], [0.38, "#12342a"], [0.62, "#0e2a22"], [1, "#0b231c"]].forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+  }
+  function txt(sel) { var n = sel && document.querySelector(sel); return n ? n.textContent.trim() : ""; }
+  function save(cv, name) {
+    cv.toBlob(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, "image/png");
+  }
+  function generic(root, fmt) {
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row" + (d.dlSkip ? "," + d.dlSkip : "");
+    var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
+    var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
+      filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
+      var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
+      if (!src) return out;
+      var m = document.createElement("canvas").getContext("2d"); m.font = "400 12.5px " + FONT; var cur = "";
+      src.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (m.measureText(t).width > width && cur) { out.push(cur); cur = wd; } else cur = t; });
+      out.push(cur); return out;
+    }
+    var cover = document.createElement("div"); cover.className = "dl-cover"; cover.textContent = "Preparing image…";
+    return load().then(function (h2i) {
+      // Square: lay the chart out at a fixed width first (the charts redraw on resize), so it fills the square
+      // whatever the screen size. The card's own background and border would frame the chart: make them
+      // transparent while capturing. A cover hides the brief change.
+      var go = function () {
+        var css = root.getAttribute("style") || "";
+        document.body.appendChild(cover);
+        root.classList.add("dl-capturing");
+        // left-out parts are hidden on the page too, so the image is sized without them
+        var gone = Array.prototype.slice.call(root.querySelectorAll(skip));
+        gone.forEach(function (n) { n.classList.add("dl-hidden"); });
+        var un = function (v) { root.classList.remove("dl-capturing", "dl-sq"); root.setAttribute("style", css); cover.remove();
+          gone.forEach(function (n) { n.classList.remove("dl-hidden"); });
+          window.dispatchEvent(new Event("resize")); return v; };
+        var ready = wait(60);
+        if (fmt === "square") {  // data-dl-square-width: another layout width; class dl-sq lets CSS change the layout
+          var swn = +(d.dlSquareWidth || 560), sw = swn + "px"; root.classList.add("dl-sq");
+          root.style.width = sw; root.style.maxWidth = "none"; root.style.minWidth = sw; root.style.boxSizing = "content-box";
+          window.dispatchEvent(new Event("resize"));
+          // second pass: charts that read --dl-extra grow by the height left over in the square
+          ready = wait(450).then(function () {
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
+          });
+        }
+        return ready.then(function () { return h2i.toCanvas(root, opt); }).then(un, function (e) { un(); throw e; });
+      };
+      return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
+    }).then(function (shot) {
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
+      var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
+        mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
+        mc.font = "500 " + f + "px " + FONT; var b = mc.measureText("  ·  How To Solve A Disease?").width;
+        mc.font = "400 " + f + "px " + FONT; return [a, b, mc.measureText("  ·  CC BY 4.0").width]; };
+      var cws = cr(cf); while (cws[0] + cws[1] > cw && cf > 10) cws = cr(--cf);
+      var two = cws[0] + cws[1] + cws[2] > cw, ex = two ? 21 : 0, foot = 52 + ex + srcLines.length * 16;
+      var w = cw + 2 * pad, h = pad + head + chh + foot, ox = pad, oy = pad + head, S = 3;
+      if (fmt === "square") { var side = Math.max(w, h); ox += (side - w) / 2; oy += (side - h) / 2; w = h = side; S = 1600 / side; }
+      var cv = document.createElement("canvas"), x = cv.getContext("2d");
+      cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
+      var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
+      x.textBaseline = "alphabetic";
+      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
+      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      x.drawImage(shot, ox, oy, cw, chh);
+      var fy = (fmt === "square" ? oy + chh + foot : h);
+      x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";
+      srcLines.forEach(function (l, i) { x.fillText(l, tx, fy - 50 - ex - (srcLines.length - 1 - i) * 16); });
+      x.strokeStyle = "rgba(255,255,255,0.12)"; x.beginPath(); x.moveTo(tx, fy - 40 - ex); x.lineTo(tx + cw, fy - 40 - ex); x.stroke();
+      x.font = "600 " + cf + "px " + FONT; x.fillStyle = "#e9efe9"; x.fillText("Siebe Rozendal", tx, fy - 15 - ex);
+      x.font = "500 " + cf + "px " + FONT; x.fillStyle = "#9fd8b5"; x.fillText("  ·  How To Solve A Disease?", tx + cws[0], fy - 15 - ex);
+      x.font = "400 " + cf + "px " + FONT; x.fillStyle = "#a7bdb2";
+      if (two) x.fillText("CC BY 4.0", tx, fy - 15); else x.fillText("  ·  CC BY 4.0", tx + cws[0] + cws[1], fy - 15);
+      save(cv, d.dl + (fmt === "square" ? "-square" : ""));
+    });
+  }
+  roots.forEach(function (root) {
+    var box = document.createElement("div"); box.className = "dl";
+    // a small icon floated at the right of the panel's title (or its first row), so it takes no line of its own
+    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-fmt="square">Square image</button>' +
+      '<button type="button" role="menuitem" data-fmt="screen">As on screen</button></div>';
+    var head = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); }) || root.firstElementChild;
+    root.insertBefore(box, head);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function open(o) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); open(menu.hidden); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) open(false); });
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        open(false); var fmt = b.dataset.fmt, c = root.dataset.dlCustom;
+        btn.disabled = true; btn.classList.add("busy");
+        var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+        Promise.resolve(c && window.DL_CUSTOM && window.DL_CUSTOM[c] ? window.DL_CUSTOM[c](fmt) : generic(root, fmt))
+          .then(done, function (e) { done(); alert("Sorry, the image could not be made in this browser."); console.error(e); });
+      });
+    });
+  });
+})();
+// Download for PNG charts (topic pages and overview): the solid-background copy of the view on screen (it works on
+// white pages, e.g. Substack or X). Charts with a landscape or square copy get a menu: tall (phone), wide, square.
+(function () {
+  function fetchSave(url, name) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+  }
+  document.querySelectorAll("figure.chart").forEach(function (fig) {
+    var open = fig.querySelector(".chart-img[data-solid]");
+    if (!open) return;
+    var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+    var solids = sp("solids"), wsolids = sp("wsolids"), ssolids = sp("ssolids");
+    if (!solids.length) solids = [open.dataset.solid];
+    var shapes = [["tall", "Tall (phone)", solids, ""]];
+    if (wsolids.length) shapes.push(["wide", "Wide", wsolids, "-wide"]);
+    if (ssolids.length) shapes.push(["square", "Square", ssolids, "-square"]);
+    var box = document.createElement("div"); box.className = "dl dl-png";
+    box.innerHTML = '<button type="button" class="dl-btn" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      (shapes.length > 1 ? '<div class="dl-menu" role="menu" hidden>' + shapes.map(function (s) {
+        return '<button type="button" role="menuitem" data-shape="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' : "");
+    fig.insertBefore(box, fig.firstChild);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function place() { box.style.top = (open.offsetTop + 4) + "px"; }
+    place(); if (window.ResizeObserver) new ResizeObserver(place).observe(fig);
+    function get(shape) {
+      var s = shapes.filter(function (x) { return x[0] === shape; })[0], i = +(fig.dataset.vi || 0);
+      var url = s[2][i] || s[2][0];
+      var name = url.split("/").pop().replace(/\.png$/, "") + s[3] + ".png";
+      btn.disabled = true; btn.classList.add("busy");
+      var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+      fetchSave(url, name).then(done, function (e) { done(); window.open(url, "_blank"); console.error(e); });
+    }
+    function show(o) { if (menu) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); } }
+    if (menu) { btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); if (menu) show(menu.hidden); else get("tall"); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) show(false); });
+    if (menu) menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { show(false); get(b.dataset.shape); });
+    });
+  });
+})();
+// PNG charts with data-years (written by the chart script): tapping inside the plot shows that year's amounts in a
+// pop-up, with the year's column lit; a tap on the title or labels still opens the full-size view. Click/tap only.
+(function () {
+  document.querySelectorAll("figure.chart[data-years]").forEach(function (fig) {
+    var Y = JSON.parse(fig.dataset.years), btn = fig.querySelector(".chart-img"), img = btn.querySelector("img");
+    var band = document.createElement("div"), tip = document.createElement("div"), cur = -1;
+    band.className = "hs-band"; tip.className = "hs-tip"; band.hidden = tip.hidden = true;
+    tip.setAttribute("role", "status"); fig.appendChild(band); fig.appendChild(tip);
+    function data() {   // the image on screen (view and tall or wide)
+      var src = decodeURI(img.currentSrc || img.src);
+      for (var k in Y) if (src.slice(-k.length - 1) === "/" + k || src === k) return Y[k];
+      return null;
+    }
+    function hide() { band.hidden = tip.hidden = true; cur = -1; }
+    function at(ev) {
+      var d = data(); if (!d) return null;
+      var r = img.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+      // the plot plus the year labels under it
+      if (fy < d.top - 0.01 || fy > d.bottom + 0.05 || fx < d.x[0] || fx > d.x[d.x.length - 1]) return null;
+      for (var i = 0; i < d.x.length - 1; i++) if (fx < d.x[i + 1]) return { d: d, i: i, r: r, fy: fy };
+      return null;
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    btn.addEventListener("mousemove", function (ev) { btn.style.cursor = at(ev) ? "pointer" : ""; });
+    fig.addEventListener("click", function (ev) {
+      if (!btn.contains(ev.target)) return;
+      var h = at(ev); if (!h) { hide(); return; }
+      ev.stopPropagation(); ev.preventDefault();
+      if (h.i === cur) { hide(); return; }
+      cur = h.i;
+      var d = h.d, t = d.tips[h.i], fr = fig.getBoundingClientRect(), r = h.r;
+      var left = r.left - fr.left + d.x[h.i] * r.width, w = (d.x[h.i + 1] - d.x[h.i]) * r.width;
+      var top = r.top - fr.top + d.top * r.height, ht = (d.bottom - d.top) * r.height;
+      band.style.left = left + "px"; band.style.width = w + "px"; band.style.top = top + "px"; band.style.height = ht + "px";
+      tip.innerHTML = "<b>" + esc(t[0]) + "</b>" + t[1].map(function (x) {
+        return '<div class="r"><span><i style="background:' + esc(x[2]) + '"></i>' + esc(x[0]) + "</span><span>" + esc(x[1]) + "</span></div>";
+      }).join("") + (t[2] ? "<small>" + esc(t[2]) + "</small>" : "");
+      band.hidden = tip.hidden = false;
+      var tw = tip.offsetWidth, th = tip.offsetHeight, pad = 8;
+      // beside the column (right of it if there is room, else left), level with the tap, inside the card
+      var x = left + w + pad; if (x + tw > fr.width - pad) x = left - tw - pad; x = Math.max(pad, Math.min(x, fr.width - tw - pad));
+      var y = ev.clientY - fr.top - th / 2; y = Math.max(top, Math.min(y, top + ht - th)); y = Math.max(pad, Math.min(y, fr.height - th - pad));
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }, true);
+    document.addEventListener("click", function (ev) { if (!fig.contains(ev.target)) hide(); });
+    fig.querySelectorAll("[data-sw]").forEach(function (b) { b.addEventListener("click", hide); });
+    window.addEventListener("resize", hide);
+    if (window.matchMedia) { var mq = window.matchMedia("(min-width: 800px)"); if (mq.addEventListener) mq.addEventListener("change", hide); }
+  });
+})();
+// Long charts (taller than 90% of the screen): their own title stays at the top while scrolling (see .stk in the CSS).
+(function () {
+  var toc = document.querySelector(".toc:not(.toc-static)"), items = [], raf = 0;
+  document.querySelectorAll("[data-dl]").forEach(function (root) {
+    var h = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); });
+    if (h) items.push({ box: root, t: h, h: true });
+  });
+  document.querySelectorAll("figure.chart .stk-img").forEach(function (st) { items.push({ box: st.parentNode.querySelector(".chart-img"), fig: st.parentNode, t: st }); });
+  if (!items.length) return;
+  function layout() {
+    var top = toc ? toc.offsetHeight : 0, vh = window.innerHeight;
+    document.documentElement.style.setProperty("--stick-top", top + "px");
+    items.forEach(function (it) {
+      it.long = it.box.getBoundingClientRect().height > vh * 0.9;
+      if (it.h) {
+        it.t.classList.toggle("stk", it.long);
+        if (it.long) {  // the background reaches the card's edges
+          var b = it.box.getBoundingClientRect(), r = it.t.getBoundingClientRect(), cs = getComputedStyle(it.box);
+          it.t.style.setProperty("--stk-l", -(r.left - b.left - parseFloat(cs.borderLeftWidth)) + "px");
+          it.t.style.setProperty("--stk-r", -(b.right - r.right - parseFloat(cs.borderRightWidth)) + "px");
+        }
+      }
+    });
+    update();
+  }
+  function update() {
+    raf = 0;
+    var top = toc && toc.getBoundingClientRect().top <= 1 ? toc.offsetHeight : 0;
+    items.forEach(function (it) {
+      var on = false;
+      if (it.long) {
+        var b = (it.fig || it.box).getBoundingClientRect(), r = it.t.getBoundingClientRect();
+        on = b.top < top - 1 && r.top >= top - 1 && r.top <= top + 9 && b.bottom > r.bottom + 4;  // pinned, not pushed up
+      }
+      it.t.classList.toggle("stuck", on);
+    });
+  }
+  function later() { if (!raf) raf = requestAnimationFrame(update); }
+  var lt; function relayout() { clearTimeout(lt); lt = setTimeout(layout, 120); }
+  window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", relayout);
+  window.addEventListener("load", layout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(relayout); items.forEach(function (it) { ro.observe(it.box); }); }
+  layout();
+})();
+(function () {
+  var dlg = document.getElementById("lb");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  var img = dlg.querySelector("img"), title = dlg.querySelector(".lb-title"), sol = dlg.querySelector(".lb-solid");
+  document.querySelectorAll(".chart-img").forEach(function (b) {
+    b.addEventListener("click", function () {
+      img.src = b.dataset.full; img.alt = b.dataset.title; title.textContent = b.dataset.title;
+      sol.hidden = !b.dataset.solid; if (b.dataset.solid) sol.href = b.dataset.solid;
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
+})();
+</script>
+</body>
+</html>

@@ -19,12 +19,14 @@ Unlike NIH, the EU does not publish funding per disease. So every project was re
 - `labels_2026-12-03.csv`: every project that got a disease or was marked unclear (2,505): acronym, signing date,
   status, EU contribution in euros, diseases (`; ` between them), `hard` (yes = unclear) and why. Projects not
   listed have no disease.
-- `analyse.py` → `funding_vs_burden_he.csv`: one row per disease (the 120 of the papers chart) and the four ME/CFS and
-  long COVID groups. Columns: `kind` (c = common worldwide, g = mainly low-income regions, m = ME/CFS, l = long COVID),
+- `analyse.py` → `funding_vs_burden_he.csv`: one row per disease (the 120 of the papers chart) and the two ME/CFS
+  groups. The two long COVID groups are in the file too, with `on_chart` = 0 and a `note`; the chart leaves them out
+  (see "Long COVID" below). Columns: `kind` (c = common worldwide, g = mainly low-income regions, m = ME/CFS, l = long COVID),
   `group`, `eu_funding_meur` (millions of euros, a project counted in full for each of its diseases),
   `eu_funding_split_meur` (a project split equally between its diseases), `projects`, `hard_projects`, global DALYs
   with 95% (GBD) or 90% (model) range, rank (1 = furthest below the trend), shortfall (trend ÷ actual) with its 90%
-  range against each trend (`_common`, `_all`, `_own`; blank when there is no project), and the three largest projects.
+  range against each trend (`_common`, `_all`, `_own`; blank when there is no project), the three largest projects,
+  `on_chart` (1 = plotted) and `note`.
 
 Run from the repo root: `python3 -I horizon_europe/fetch.py`, `python3 -I horizon_europe/pipeline.py chunks`, label
 the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_europe/analyse.py`, then
@@ -83,8 +85,8 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
   |---|---|---|---|---|
   | All ME/CFS | 4 | €17.4M (€10.1M) | 17.5M | 2.4× (1.6–3.6); 45th of 121 on the page |
   | Classic ME/CFS | 4 | €17.4M (€10.1M) | 7.7M | 1.5× (0.9–2.7) |
-  | Long COVID | 13 | €64.9M (€58.6M) | 19.8M | 0.70× (0.48–0.99), above the trend |
-  | Long COVID + classic ME/CFS | 15 | €75.0M (€67.4M) | 28.3M | 0.74× (0.51–1.07) |
+
+  Long COVID is not on the chart (see below).
 
   (The `global_rank` column in the CSV compares the low-income diseases with the trend of all diseases, as the NIH
   table does, which puts ME/CFS 44th; the page compares every disease with the trend picked in the legend.)
@@ -93,8 +95,12 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
   profiles 6,000 patients with six immune-related diseases including ME/CFS and long COVID; SilentFlame (€2.5M), on
   antibodies to gut bacteria in Crohn's disease and ME; CONTESTED BIOS (€0.14M), a humanities study of autobiographies
   of long COVID and ME/CFS.
-- The largest long COVID projects are cohort studies of COVID-19 variants with a part on long-term effects
-  (END-VOC €10.5M, EuCARE €10.0M), and NEUROCOV (€8.4M) on the brain after COVID-19.
+- Long COVID (left off the chart since 2026-12-04, at the user's request; kept in the CSV with `on_chart` = 0). Under this rule, 13 projects
+  with €64.9M (€58.6M split) target long COVID. The largest are cohort studies of COVID-19 variants with long-term
+  effects as one aim among several (END-VOC €10.5M, EuCARE €10.0M), and NEUROCOV (€8.4M) on the brain after COVID-19.
+  Counting them in full overstates long COVID, so `../funding_over_time/` gives such projects a share, one per listed
+  aim. On that rule the Horizon Europe projects give long COVID €32.6M (11 projects), the figure we prefer. Using
+  that rule for one disease only would make it incomparable with the other 120, so long COVID is left out here.
 - Furthest below the common worldwide trend among diseases with funding: otitis media (80×), pancreatitis (40×),
   mesothelioma (17×), opioid use disorders (14×), alcohol use disorders (12×). Furthest above: Crohn's disease
   (0.04×), multiple sclerosis, brain and CNS cancer, ulcerative colitis, fatty liver disease and melanoma (0.1–0.16×).

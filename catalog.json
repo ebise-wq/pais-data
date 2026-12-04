@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 75,
+  "page_version": 88,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -274,6 +274,9 @@
         "data": "funding/biomedical_rnd_2024.csv",
         "charts": 3,
         "more": "Notes on every budget, caveats and the full data table"
+      },
+      "thumb": {
+        "dl": "funding-output-vs-budget"
       }
     },
     {
@@ -281,7 +284,7 @@
       "title": "Funding vs disease burden, NIH and Horizon Europe",
       "folder": "nih_funding/",
       "readme": "nih_funding/README.md",
-      "finding": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden, all 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6); long COVID gets €64.9M, above the trend. Pick the funder in the chart.",
+      "finding": "NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden, all 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6). Long COVID is left off the Horizon Europe view (see its notes). Pick the funder in the chart.",
       "charts": [],
       "data": [
         {
@@ -324,6 +327,81 @@
               "script": "horizon_europe/pipeline.py"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "funding-time",
+      "title": "ME/CFS + long COVID funding over time, US, Netherlands and EU",
+      "folder": "funding_over_time/",
+      "readme": "funding_over_time/README.md",
+      "finding": "Dedicated research money for ME/CFS and long COVID as a share of each funder's grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.31%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.016%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €9.4M (2024). Dutch long COVID money ends in 2028.",
+      "charts": [
+        {
+          "file": "funding_over_time/amounts_us.png",
+          "label": "US",
+          "toggle": [
+            {
+              "file": "funding_over_time/amounts_nl.png",
+              "label": "Netherlands"
+            },
+            {
+              "file": "funding_over_time/amounts_eu.png",
+              "label": "EU"
+            }
+          ],
+          "title": "ME/CFS + long COVID funding",
+          "caption": "€ million per year, long COVID stacked on ME/CFS, one funder at a time. Lighter: committed for later years. Tap a year for its amounts.",
+          "script": "funding_over_time/analyse.py",
+          "solid": true,
+          "wide": true,
+          "square": true,
+          "years": "funding_over_time/chart_years.json"
+        },
+        {
+          "file": "funding_over_time/grants_share_both.png",
+          "label": "Both",
+          "toggle": [
+            {
+              "file": "funding_over_time/grants_share_mecfs.png",
+              "label": "ME/CFS"
+            },
+            {
+              "file": "funding_over_time/grants_share_long_covid.png",
+              "label": "Long COVID"
+            }
+          ],
+          "title": "Share of the grants budget for health research",
+          "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2bn a year to 2020, €2.5bn from 2021). Tap a year for its numbers.",
+          "script": "funding_over_time/analyse.py",
+          "solid": true,
+          "wide": true,
+          "square": true,
+          "years": "funding_over_time/chart_years.json"
+        }
+      ],
+      "data": [
+        {
+          "file": "funding_over_time/funding_by_year_2018-2030.csv",
+          "about": "Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money.",
+          "script": "funding_over_time/analyse.py"
+        },
+        {
+          "file": "funding_over_time/eu_projects_2026-12-04.csv",
+          "about": "EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why.",
+          "script": "funding_over_time/fetch_eu.py"
+        },
+        {
+          "file": "funding_over_time/nl_pais_budget.csv",
+          "about": "Dutch PAIS budget per year (ZonMw), as compiled by the author. Input to analyse.py.",
+          "script": null,
+          "hidden": true
+        },
+        {
+          "file": "funding_over_time/chart_years.json",
+          "about": "Where each year sits in the two charts and what a tap on it shows (the page reads it). Same numbers as funding_by_year_2018-2030.csv.",
+          "script": "funding_over_time/analyse.py",
+          "hidden": true
         }
       ]
     },
@@ -434,6 +512,10 @@
             "h_daly": "criteria/CCC/both/2026/h_daly"
           }
         }
+      },
+      "thumb": {
+        "dl": "global-mecfs-people",
+        "whole": true
       }
     },
     {
@@ -614,6 +696,62 @@
           "burden": "expanded/burden_interactive_2021-2025.json"
         }
       }
+    },
+    {
+      "id": "countries",
+      "hidden": true,
+      "title": "ME/CFS in each country",
+      "readme": "country/README.md",
+      "finding": "Country pages: people with ME/CFS and long COVID, the papers shortfall and research money, per country.",
+      "charts": [],
+      "data": [
+        {
+          "file": "country/country_profiles.csv",
+          "about": "One row per country for the ME/CFS in <country> pages: people with ME/CFS and long COVID, severity, papers shortfall, research money and biomedical R&D budget.",
+          "script": "country/profiles.py"
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "t-people",
+      "title": "How many people have it?",
+      "lead": "global-burden",
+      "sections": [
+        "global-burden",
+        "pais-burden"
+      ]
+    },
+    {
+      "id": "t-research",
+      "title": "How much research is there?",
+      "lead": "burden-120",
+      "sections": [
+        "burden-120",
+        "sources",
+        "sex",
+        "mecfs-countries"
+      ]
+    },
+    {
+      "id": "t-money",
+      "title": "How much funding does each disease get?",
+      "lead": "funding-time",
+      "sections": [
+        "funding-time",
+        "funding",
+        "nih-funding"
+      ]
+    },
+    {
+      "id": "t-kind",
+      "title": "What kind of research?",
+      "lead": "framing",
+      "sections": [
+        "framing",
+        "trials"
+      ]
     }
   ]
 }
