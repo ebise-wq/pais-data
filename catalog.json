@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 89,
+  "page_version": 90,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -705,15 +705,6 @@
   ],
   "topics": [
     {
-      "id": "t-people",
-      "title": "How many people have it?",
-      "lead": "global-burden",
-      "sections": [
-        "global-burden",
-        "pais-burden"
-      ]
-    },
-    {
       "id": "t-research",
       "title": "How much research is there?",
       "lead": "burden-120",
@@ -722,6 +713,15 @@
         "sources",
         "sex",
         "mecfs-countries"
+      ]
+    },
+    {
+      "id": "t-people",
+      "title": "How many people have it?",
+      "lead": "global-burden",
+      "sections": [
+        "global-burden",
+        "pais-burden"
       ]
     },
     {
