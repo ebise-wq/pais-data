@@ -266,7 +266,8 @@
   to a lead page shows on the homepage only if it is the main one or listed there. The global burden overview fragment is
   one panel with a People / Disease burden switch.
   The contents bar lists topics with their pages. Cards use `docs/thumbs/<id>.png` (340 × 220), made by
-  `python3 -I tools/make_thumbs.py` from the built pages (largest svg/canvas in the first `[data-dl]`; catalog
+  `python3 -I tools/make_thumbs.py` from the built pages at desktop width, so charts are landscape (v92, user's request;
+  PNG charts use their `wide/` copy, cropped to the plot), (largest svg/canvas in the first `[data-dl]`; catalog
   `"thumb": {"dl": ..., "whole": true}` or `{"file": ...}` overrides); re-run it after a chart changes, then rebuild.
 - Country pages (v82): `docs/country-<iso>.html` for the 24 countries with a national model figure (not China, India,
   Brazil). Numbers come from `country/profiles.py` → `country/country_profiles.csv`, which the build runs every time
@@ -276,7 +277,9 @@
   lists least to most severe, with % and counts), papers shortfall ("than its burden warrants"), money (+ per patient)
   and R&D % of GDP; then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
   model, then the topic pages' own panels opened on the country via `window.PAGE_COUNTRY` (120-disease papers scatter,
-  ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL. The user's term is
+  ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL (with its landscape copy
+  from 800px, v92). The US page shows the NIH funding-vs-burden scatter (US burden) instead of the papers scatter (v92,
+  user's request). The user's term is
   "post-COVID ME". The model is cited as "Rozendal <year>, ME/CFS burden model <version>" (year from the model output's
   file name, version from the global burden fragment's `data-dl-ver`).
 - Homepage country link: "ME/CFS in <country> →" with the flag. The country Vercel reads from the IP address decides

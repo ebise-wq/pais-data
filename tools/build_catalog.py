@@ -1782,7 +1782,10 @@ def country_body(r):
     </div>
   </section>
 <script>window.PAGE_COUNTRY = {json.dumps(iso)};</script>"""]
-    if r.get("papers_gap") not in (None, "") and "burden-120" in SEC:
+    if iso == "US" and "nih-funding" in SEC:
+        # The US page shows NIH funding against US burden instead of papers (v92, user's request)
+        parts.append(f'  <section class="cp-frag">{CFRAG["nih-funding"]}</section>')
+    elif r.get("papers_gap") not in (None, "") and "burden-120" in SEC:
         parts.append(f'  <section class="cp-frag">{CFRAG["burden-120"]}</section>')
     if "mecfs-countries" in SEC:
         parts.append(f'  <section class="cp-frag">{CFRAG["mecfs-countries"]}</section>')
@@ -1792,7 +1795,7 @@ def country_body(r):
     if os.path.exists(amounts) and "funding-time" in SEC:
         c0 = next(c for c in SEC["funding-time"]["charts"] if c["file"].startswith("funding_over_time/amounts_"))
         c = dict(c0, file=amounts, toggle=[], title=f"ME/CFS + long COVID funding, {r['country']}")
-        parts.append(f'  <section class="cp-frag cp-png">{chart_card(c, bare=True)}\n  <p class="cp-more">{page_link("funding-time", "Funding over time, US, Netherlands and EU →")}</p></section>')
+        parts.append(f'  <section class="cp-frag cp-png">{chart_card(c, bare=True, wide_ok=True)}\n  <p class="cp-more">{page_link("funding-time", "Funding over time, US, Netherlands and EU →")}</p></section>')
     parts.append(f"""  <details class="cp-cav"><summary>Caveats</summary><ul>
     <li>Patient numbers are estimates from a model, not counts. The ranges show how uncertain they are.</li>
     <li>The severity split is the same in every country (UK and European patient surveys); long COVID's comes from the UK's ONS survey.</li>
@@ -1954,6 +1957,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note p { margin: 0; color: #c9d6cf; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
+.cp-frag .nfb-foot { display: none; }
 .cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
@@ -1978,9 +1982,9 @@ for s in sections:
             f'<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">'
             f'<p>Moved to <a href="{target}">{e(s["title"])}</a>.</p>\n')
         pages.add(f"{sub['id']}.html")
-# Country pages: the 120-disease, ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
+# Country pages: the 120-disease (US: NIH funding), ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
 # opened on the country through window.PAGE_COUNTRY.
-CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("burden-120", "mecfs-countries", "funding") if sid in SEC}
+CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("burden-120", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
 for r in COUNTRIES:
     path = f"country-{r['iso2'].lower()}.html"
     open(f"docs/{path}", "w").write(document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),
