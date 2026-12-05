@@ -328,5 +328,8 @@
   year (default) or share, and labels of at most two lines at the right end (value after the name), allowed to reach below the zero line so a
   thin bottom layer's label stays level with it (v72). Papers come from
   the keyword census (`census.py`). Chart C (v75, user's request) is the study type of papers from the random sample,
-  same style, switches disease / number per year or share (`stack_<disease>_types[_share].png`). Neutral, mixed and unclear are one layer on
-  the charts but separate in the data.
+  same style, switches disease / number per year or share. Neutral, mixed and unclear are one layer on
+  the charts but separate in the data. v89 (user's request): charts B and C are interactive (`framing/stack_interactive.html`,
+  classes `frs-`, data `stack_interactive.json` from `plot_stack.py`): tap a name to move that category to the bottom, tap
+  the chart for a period's numbers. The interactive has `"after_charts": true` (a builder option) so chart A's PNG comes
+  first; on the overview the three charts share one grid. Chart B's PNGs are `"old"`; `plot_stack.py --png` redraws them.

@@ -473,9 +473,12 @@ def section_html(s, page=False):
       <div class="sec-links"><span>Notes:</span>{readme_links(s)}</div>
     </header>
     <p class="finding">{e(s['finding'])}</p>"""]
+    fh = files_html(s)
     if s.get("interactive"):
-        parts.append(interactive_html(s, full=True))
-    parts += files_html(s)
+        # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
+        k = 1 if s["interactive"].get("after_charts") and any(not c.get("old") for c in s.get("charts", [])) else 0
+        fh.insert(k, interactive_html(s, full=True))
+    parts += fh
     for sub in s.get("subsections", []):
         parts.append(f"""    <div class="subsec" id="{e(sub['id'])}">
     <header class="sec-head">
@@ -500,15 +503,22 @@ def overview_section(s, tag="h2"):
       {page_link(s["id"], "Open page →", "open")}
     </header>"""]
     spec = s.get("interactive")
+    inter = []
     if spec:
         ov = spec.get("overview", True)
         if ov is True:
-            parts.append(interactive_html(s, full=False))
+            inter.append(interactive_html(s, full=False))
         elif isinstance(ov, dict):
-            parts.append(snapshot_html(s))
+            inter.append(snapshot_html(s))
     charts = [c for c in s.get("charts", []) if not c.get("old")]
+    if spec and spec.get("after_charts"):
+        inter, parts_after = [], inter
+    else:
+        parts_after = []
+    parts += inter
     if charts:
         parts.append('    <div class="charts">' + "".join(chart_card(c, bare=True) for c in charts) + "\n    </div>")
+    parts += parts_after
     parts.append("  </section>")
     return "\n".join(parts)
 

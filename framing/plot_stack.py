@@ -1,14 +1,15 @@
 """Charts B and C: stacked areas, one disease at a time, in the style of chart A (plot_lines.py).
 
 Run after census.py and merge_trial_labels.py, from the repo root: python3 -I framing/plot_stack.py
-Chart B, frames: ME/CFS or long COVID; papers or trials; number per year or share. Chart C, study type of papers
+It writes framing/stack_interactive.json, from which the page draws charts B and C (framing/stack_interactive.html).
+With --png it also redraws the earlier PNG version of chart B. Chart B, frames: ME/CFS or long COVID; papers or trials; number per year or share. Chart C, study type of papers
 (user's request, 2026-12-04): ME/CFS or long COVID; number per year or share. Writes
 framing/stack_<disease>_<what>[_share].png (disease = mecfs, longcovid; what = papers, trials, types), each with a
 solid copy and a landscape copy. Frames of papers come from the keyword census (census_estimates_<date>.csv), trials
 are every registered trial (trials_frames_<date>.csv). Neutral, mixed and unclear are drawn as one layer (MAPS).
 Study types come from the random sample only (100 papers per period, frames_<date>.csv), so their ranges are wider.
 """
-import collections, csv, glob, os, sys
+import collections, csv, glob, json, os, sys
 import numpy as np
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -140,11 +141,54 @@ def chart(disease, what, number, name, version, wide=False):
     plt.close(fig)
 
 
+def periods(disease, what):
+    """Per period: label, papers or trials in it (n) and the years its per-year number is spread over, as in values()."""
+    if what == "trials":
+        bins = TRIAL_BINS[disease]
+        out = []
+        for i, (y0, y1) in enumerate(bins):
+            n = sum(r["disease"] == disease and y0 <= int(r["start_year"]) <= y1 for r in trials)
+            x0 = 2021 if (disease, y0) == ("Long COVID", 2020) else y0
+            lab = f"{y0}–{y1}" if y1 > y0 else str(y0)
+            out.append({"label": lab + (" so far" if i == len(bins) - 1 else ""), "n": n, "years": y1 + 1 - x0})
+        return out
+    out = []
+    for s, (x0, x1) in zip([s for s in STRATA if s[0] == disease], period_edges(disease)):
+        if what == "types":
+            n = int(next(r["stratum_papers"] for r in sample_rows if (r["disease"], r["stratum"]) == s))
+        else:
+            n = round(float(next(e["papers"] for e in est if e["disease"] == disease and e["stratum"] == s[1])))
+        out.append({"label": s[1].replace("-", "–"), "n": n, "years": x1 - x0})
+    return out
+
+
+def export(path):
+    """The numbers behind charts B and C for the interactive version (framing/stack_interactive.html):
+    categories (bottom to top) and, per disease and chart, period edges, labels, counts and shares."""
+    cats = {w: [[k, lab, col, ALPHA.get(k, 0.5), LABEL_COL.get(k, col)] for k, lab, col in cats_of(w)]
+            for w in ("papers", "types")}
+    out = {"cats": {"frames": cats["papers"], "types": cats["types"]}, "series": {}}
+    for d in ("ME/CFS", "Long COVID"):
+        for what in ("papers", "trials", "types"):
+            e, v = values(d, what, False)
+            ps = periods(d, what)
+            for p, (x0, x1), sh in zip(ps, e, v):
+                p.update(x0=x0, x1=x1, share=[round(x, 4) for x in sh])
+            out["series"][f"{SLUG[d]}_{what}"] = ps
+    json.dump(out, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
+    open(path, "a").write("\n")
+
+
 if __name__ == "__main__":
+    # Since 2026-12-05 the page draws charts B and C itself from the JSON (stack_interactive.html, user's request:
+    # tap a year for the numbers, tap a name to move it to the bottom). --png redraws the earlier PNG version of
+    # chart B (kept as "old" in the catalog).
+    export(os.path.join(HERE, "stack_interactive.json"))
     for d in ("ME/CFS", "Long COVID"):
         for what in ("papers", "trials", "types"):
             for number in (True, False):
                 e, v = values(d, what, number)
                 print(d, what, "number" if number else "share", e[-1], [f"{x:.2f}" for x in v[-1]])
-                for wide in (False, True):
-                    chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v4", wide)
+                if "--png" in sys.argv and what != "types":
+                    for wide in (False, True):
+                        chart(d, what, number, f"stack_{SLUG[d]}_{what}{'' if number else '_share'}.png", "v4", wide)

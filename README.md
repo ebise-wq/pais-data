@@ -241,27 +241,7 @@ Counting every paper with psychosomatic or rehab keywords and estimating the res
 
 Page: https://data.howtosolveadisease.org/framing.html
 
-<a href="framing/lines_mecfs.png"><img src="framing/lines_mecfs.png" width="260" alt="Psychosomatic/rehab share of ME/CFS research"></a> <a href="framing/stack_mecfs_papers.png"><img src="framing/stack_mecfs_papers.png" width="260" alt="All research by frame, one disease at a time"></a> <a href="framing/stack_mecfs_types.png"><img src="framing/stack_mecfs_types.png" width="260" alt="Study type of papers over time"></a>
-
-All research by frame, one disease at a time, me/cfs, papers, share: [`framing/stack_mecfs_papers_share.png`](framing/stack_mecfs_papers_share.png)
-
-All research by frame, one disease at a time, me/cfs, trials, number per year: [`framing/stack_mecfs_trials.png`](framing/stack_mecfs_trials.png)
-
-All research by frame, one disease at a time, me/cfs, trials, share: [`framing/stack_mecfs_trials_share.png`](framing/stack_mecfs_trials_share.png)
-
-All research by frame, one disease at a time, long covid, papers, number per year: [`framing/stack_longcovid_papers.png`](framing/stack_longcovid_papers.png)
-
-All research by frame, one disease at a time, long covid, papers, share: [`framing/stack_longcovid_papers_share.png`](framing/stack_longcovid_papers_share.png)
-
-All research by frame, one disease at a time, long covid, trials, number per year: [`framing/stack_longcovid_trials.png`](framing/stack_longcovid_trials.png)
-
-All research by frame, one disease at a time, long covid, trials, share: [`framing/stack_longcovid_trials_share.png`](framing/stack_longcovid_trials_share.png)
-
-Study type of papers over time, long covid, number per year: [`framing/stack_longcovid_types.png`](framing/stack_longcovid_types.png)
-
-Study type of papers over time, me/cfs, share: [`framing/stack_mecfs_types_share.png`](framing/stack_mecfs_types_share.png)
-
-Study type of papers over time, long covid, share: [`framing/stack_longcovid_types_share.png`](framing/stack_longcovid_types_share.png)
+<a href="framing/lines_mecfs.png"><img src="framing/lines_mecfs.png" width="260" alt="Psychosomatic/rehab share of ME/CFS research"></a>
 
 | File | What it is | Rows |
 |---|---|---|

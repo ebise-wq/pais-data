@@ -1,0 +1,244 @@
+<!-- Interactive stacked charts of the framing section (charts B and C), for the catalog pages.
+     tools/build_catalog.py inserts this after the section's PNG chart (chart A), replacing __DATA__ with
+     framing/stack_interactive.json (written by framing/plot_stack.py): {"cats": {"frames", "types"}: [[key, name,
+     colour, fill opacity, label colour], ...] bottom to top, "series": {"<disease>_<papers|trials|types>": [{label, n,
+     years, x0, x1, share: [...]}, ...]}}. n = papers (PubMed) or registered trials in the period; the number per year
+     is share × n / years, as in the PNG charts. Tap a name to move that category to the bottom of the stack (user's
+     request, 2026-12-05, as in the ME/CFS papers by country chart); tap the chart for the numbers of that period.
+     Classes start with frs-. -->
+<style>
+.frs { font-family: var(--f-body); min-width: 0; display: grid; gap: 1.2rem; }
+/* overview: chart A and the two stacked charts flow in one grid, two across on wide screens */
+.overview section.ov:has(.frs) { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.overview section.ov:has(.frs) > .ov-head { grid-column: 1 / -1; }
+.overview section.ov:has(.frs) > .charts, .overview .frs { display: contents; }
+.frs-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1rem 0.9rem; min-width: 0; }
+.frs-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.7rem; }
+.frs-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); }
+.frs-seg button { font: 500 0.9rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px;
+  padding: 0.3rem 0.85rem; cursor: pointer; }
+.frs-seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 560px) {
+  .frs-bar { gap: 0.4rem; }
+  .frs-seg { padding: 2px; }
+  .frs-seg button { font-size: 0.86rem; padding: 0.28rem 0.68rem; }
+}
+.frs-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0.1rem 0 0.15rem; }
+.frs-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.5rem; }
+.frs-plot { position: relative; width: 100%; min-height: 280px; }
+.frs svg { display: block; max-width: 100%; overflow: visible; -webkit-tap-highlight-color: transparent; }
+.frs svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.frs svg .lab { cursor: pointer; }
+.frs svg .lab text { font-weight: 600; }
+.frs svg .hit { cursor: pointer; }
+.frs-tip { position: absolute; background: #0c2620; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.5rem 0.7rem; font-size: 0.95rem; line-height: 1.45; color: var(--ink); min-width: 210px; z-index: 5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); display: none; font-variant-numeric: tabular-nums; }
+.frs-tip b { display: block; }
+.frs-tip small { display: block; color: var(--muted); font-size: 0.82rem; margin-bottom: 0.25rem; }
+.frs-tip table { border-collapse: collapse; width: 100%; }
+.frs-tip td { padding: 0.05rem 0; }
+.frs-tip td + td { text-align: right; padding-left: 0.9rem; }
+.frs-tip th { font: 400 0.78rem var(--f-body); color: var(--faint); text-align: right; padding-left: 0.9rem; }
+.frs-tip tr.on td { font-weight: 600; }
+.frs-tip i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.frs button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+.frs-hint { font-size: 0.85rem; color: var(--faint); margin: 0.5rem 0 0; }
+.frs-note { font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 0; }
+</style>
+<div class="frs" id="frs">
+  <div class="frs-card" data-k="frames" data-dl="mecfs-papers-by-frame" data-dl-skip=".frs-bar,.frs-hint,.frs-tip" data-dl-source="" data-dl-ver="v1">
+    <div class="frs-bar">
+      <div class="frs-seg" role="group" aria-label="Disease" data-s="d"><button type="button" data-v="0" aria-pressed="true">ME/CFS</button><button type="button" data-v="1" aria-pressed="false">Long COVID</button></div>
+      <div class="frs-seg" role="group" aria-label="Papers or trials" data-s="w"><button type="button" data-v="0" aria-pressed="true">Papers</button><button type="button" data-v="1" aria-pressed="false">Trials</button></div>
+      <div class="frs-seg" role="group" aria-label="Measure" data-s="m"><button type="button" data-v="0" aria-pressed="true">Number per year</button><button type="button" data-v="1" aria-pressed="false">Share</button></div>
+    </div>
+    <h3 class="frs-title"></h3>
+    <p class="frs-sub"></p>
+    <div class="frs-plot"></div>
+    <!-- page-only:start --><p class="frs-note"></p>
+    <p class="frs-hint">Tap a name to move it to the bottom of the stack. Tap the chart for the numbers.</p><!-- page-only:end -->
+  </div>
+  <div class="frs-card" data-k="types" data-dl="mecfs-papers-by-type" data-dl-skip=".frs-bar,.frs-hint,.frs-tip" data-dl-source="" data-dl-ver="v1">
+    <div class="frs-bar">
+      <div class="frs-seg" role="group" aria-label="Disease" data-s="d"><button type="button" data-v="0" aria-pressed="true">ME/CFS</button><button type="button" data-v="1" aria-pressed="false">Long COVID</button></div>
+      <div class="frs-seg" role="group" aria-label="Measure" data-s="m"><button type="button" data-v="0" aria-pressed="true">Number per year</button><button type="button" data-v="1" aria-pressed="false">Share</button></div>
+    </div>
+    <h3 class="frs-title"></h3>
+    <p class="frs-sub"></p>
+    <div class="frs-plot"></div>
+    <!-- page-only:start --><p class="frs-note"></p>
+    <p class="frs-hint">Tap a name to move it to the bottom of the stack. Tap the chart for the numbers.</p><!-- page-only:end -->
+  </div>
+</div>
+<script>
+(function () {
+const root = document.getElementById("frs");
+if (!root) return;
+const D = __DATA__;
+const DIS = [["mecfs", "ME/CFS"], ["longcovid", "Long COVID"]];
+const WRAP = { "Psychosomatic/rehab": ["Psychosomatic/", "rehab"], "Neutral, mixed or unclear": ["Neutral, mixed", "or unclear"] };
+const SOURCE = { papers: "PubMed; keyword papers counted, the rest from a random sample", trials: "ClinicalTrials.gov, ISRCTN",
+  types: "PubMed; random sample of 100 papers per period" };
+const FOOT = { papers: "PubMed", trials: "ClinicalTrials.gov, ISRCTN", types: "PubMed, random sample" };
+const fmt = (v) => Math.round(v).toLocaleString("en-US");
+const fmtY = (v) => v >= 10 || v === 0 ? fmt(v) : v.toFixed(1);
+
+function card(el) {
+  const kind = el.dataset.k, cats = D.cats[kind];
+  const S = { d: 0, w: 0, m: 0, focus: null, sel: null };
+  const q = (s) => el.querySelector(s), plot = q(".frs-plot");
+  const what = () => kind === "types" ? "types" : S.w ? "trials" : "papers";
+  const noun = () => what() === "trials" ? "trials" : "papers";
+
+  function texts() {
+    const w = what(), dis = DIS[S.d][1], lc = S.d === 1;
+    q(".frs-title").textContent = `${dis} ${noun()} by ${kind === "types" ? "type" : "frame"}`;
+    q(".frs-sub").textContent = S.m ? "Share, by period" : `${noun() === "trials" ? "Trials" : "Papers"} per year` + (w === "trials" ? "" : " (estimated)");
+    const note = q(".frs-note");
+    if (note) note.textContent = w === "trials" ? "All registered trials. " + (lc ? "2020 shown in 2021; 2026 so far." : "2025–2026 so far.")
+      : (w === "types" ? "Random sample of 100 papers per period: a 10% share has a 95% range of about 6–17%."
+        : "Every paper with psychosomatic or rehab keywords is counted; the rest are estimated from a random sample.") +
+        (lc ? " 2020 shown in 2021." : "");
+    el.dataset.dl = `${DIS[S.d][0]}-${noun()}-by-${kind === "types" ? "type" : "frame"}`;
+    el.dataset.dlSource = SOURCE[w]; el.dataset.footSource = FOOT[w];
+    const f = el.querySelector(".pfoot-src");
+    if (f) f.textContent = "Data: " + FOOT[w] + " · " + el.dataset.dlVer;
+  }
+
+  function draw() {
+    const P = D.series[`${DIS[S.d][0]}_${what()}`];
+    const n = P.length, idx = cats.map((_, j) => j);
+    let order = idx.slice();
+    if (S.focus !== null) order = [S.focus, ...idx.filter((j) => j !== S.focus)];
+    // value per period and category: number per year, or share
+    const val = (i, j) => S.m ? P[i].share[j] : P[i].share[j] * P[i].n / P[i].years;
+    const tot = P.map((_, i) => idx.reduce((a, j) => a + val(i, j), 0));
+    const sq = !!plot.closest(".dl-sq"), W = plot.clientWidth || 640, narrow = W < 560 && !sq;
+    const LF = sq ? 17 : narrow ? 14 : 15.5, TF = sq ? 15 : 13;
+    const H = Math.round(narrow ? Math.max(300, W * 1.0) : Math.min(470, Math.max(320, W * 0.56))) + (window.dlExtra ? window.dlExtra(plot) : 0);
+    const mc = (draw.mc = draw.mc || document.createElement("canvas").getContext("2d"));
+    const ff = getComputedStyle(plot).fontFamily;
+    // labels at the right end: name and the last period's value, at most two lines
+    const last = n - 1, vtxt = (j) => S.m ? Math.round(100 * P[last].share[j]) + "%" : fmtY(val(last, j));
+    const lines = (j) => {
+      const nm = cats[j][1], v = vtxt(j);
+      if (!narrow) return [`${nm} ${v}`];
+      if (WRAP[nm]) return [WRAP[nm][0], `${WRAP[nm][1]} ${v}`];
+      return nm.length > 12 ? [nm, v] : [`${nm} ${v}`];
+    };
+    mc.font = `600 ${LF}px ${ff}`;
+    const labW = Math.max(...idx.map((j) => Math.max(...lines(j).map((l) => mc.measureText(l).width)))) + 14;
+    let ticks, top;
+    if (S.m) { ticks = [0, 0.25, 0.5, 0.75, 1]; top = 1; }
+    else {
+      const hi = Math.max(...tot) * 1.05, raw = hi / 4, mag = 10 ** Math.floor(Math.log10(raw));
+      const st = [1, 2, 2.5, 5, 10].map((x) => x * mag).find((x) => x >= raw);
+      ticks = []; for (let v = 0; v <= hi + 1e-9; v += st) ticks.push(v);
+      top = Math.max(ticks[ticks.length - 1], Math.max(...tot) * 1.04);
+    }
+    const tl = (t) => S.m ? Math.round(t * 100) + "%" : t.toLocaleString("en-US");
+    mc.font = `${TF}px ${ff}`;
+    const M = { l: Math.ceil(Math.max(...ticks.map((t) => mc.measureText(tl(t)).width))) + 10, r: Math.ceil(labW), t: 10, b: TF + 16 };
+    const x0 = P[0].x0, x1 = P[last].x1;
+    const X = (x) => M.l + (x - x0) / (x1 - x0) * (W - M.l - M.r);
+    const Y = (v) => H - M.b - (v / top) * (H - M.t - M.b);
+    // smooth steps, as smooth_steps() in plot_frames.py: S-shaped changes at the period boundaries
+    const tr = P[0].x1 - P[0].x0 >= 5 ? 0.6 : 0.25, N = 360;
+    const xs = Array.from({ length: N + 1 }, (_, k) => x0 + (x1 - x0) * k / N);
+    const curve = (vs) => xs.map((x) => {
+      let v = vs[0];
+      for (let k = 1; k < n; k++) { const t = Math.min(1, Math.max(0, (x - P[k].x0) / tr / 2 + 0.5)); v += (vs[k] - vs[k - 1]) * t * t * (3 - 2 * t); }
+      return v;
+    });
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${q(".frs-title").textContent}, stacked">`;
+    ticks.forEach((t) => { s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="0" y="${Y(t) + 4}" font-size="${TF}">${tl(t)}</text>`; });
+    // year labels: at the decades for 5-year periods; at the middle of each year for 1-year periods, every
+    // second year when they would touch
+    const span = x1 - x0, yearly = P[last].x1 - P[last].x0 === 1 && span < 12;
+    mc.font = `${TF}px ${ff}`;
+    const yw = mc.measureText("2020").width + 8, px = (W - M.l - M.r) / span;
+    const step = yearly ? (px >= yw ? 1 : 2) : span > 25 ? 10 : 5;
+    for (let y = yearly ? x0 : Math.ceil(x0 / step) * step; y <= x1; y += step) {
+      if (yearly && y === x1) continue;
+      s += `<text x="${X(y + (yearly ? 0.5 : 0))}" y="${H - M.b + TF + 7}" text-anchor="middle" font-size="${TF}" style="fill:var(--ink)">${y}</text>`;
+    }
+    if (S.sel !== null && S.sel < n) s += `<rect x="${X(P[S.sel].x0)}" y="${M.t}" width="${X(P[S.sel].x1) - X(P[S.sel].x0)}" height="${H - M.t - M.b}" fill="rgba(255,255,255,0.07)"/>`;
+    let base = xs.map(() => 0);
+    const mids = {};
+    const pts = (arr) => arr.map((v, k) => `${X(xs[k]).toFixed(1)},${Y(v).toFixed(1)}`);
+    const areas = [], tops = [];
+    order.forEach((j) => {
+      const up = curve(P.map((_, i) => val(i, j))).map((v, k) => v + base[k]);
+      const dim = S.focus !== null && j !== S.focus, c = cats[j];
+      areas.push(`<path d="M${pts(up).join("L")}L${pts(base).reverse().join("L")}Z" fill="${c[2]}" fill-opacity="${(dim ? 0.4 : 1) * c[3]}"/>`);
+      tops.push(`<path d="M${pts(up).join("L")}" fill="none" stroke="${c[2]}" stroke-width="2.2" stroke-opacity="${dim ? 0.35 : 1}" stroke-linejoin="round"/>`);
+      mids[j] = (base[N] + up[N]) / 2;
+      base = up;
+    });
+    s += areas.join("") + tops.join("");
+    // labels, kept apart; they may reach down beside the year labels so a thin bottom layer's label stays level with it
+    const lh = LF * 1.18;
+    const labs = order.map((j) => ({ j, ls: lines(j) })).map((L) => ({ ...L, h: L.ls.length * lh, want: Y(mids[L.j]) }));
+    const lo = M.t, hiY = H - 4;
+    labs.sort((a, b) => a.want - b.want);  // top to bottom on screen
+    let yy = lo; labs.forEach((L) => { L.y = Math.max(L.want - L.h / 2, yy); yy = L.y + L.h + 4; });
+    if (yy - 4 > hiY) { let b = hiY; for (let i = labs.length - 1; i >= 0; i--) { labs[i].y = Math.min(labs[i].y, b - labs[i].h); b = labs[i].y - 4; } }
+    labs.forEach((L) => {
+      const c = cats[L.j], dim = S.focus !== null && L.j !== S.focus, x = W - M.r + 8;
+      s += `<g class="lab" data-j="${L.j}" role="button" tabindex="0" aria-label="Move ${c[1]} to the bottom">` +
+        `<rect x="${x - 6}" y="${L.y - 2}" width="${M.r}" height="${L.h + 4}" fill="transparent"/>` +
+        L.ls.map((l, i) => `<text x="${x}" y="${L.y + lh * i + LF * 0.92}" font-size="${LF}" style="fill:${dim ? "var(--faint)" : c[4]}">${l}</text>`).join("") + `</g>`;
+    });
+    s += `<rect class="hit" x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}" fill="transparent"/></svg>`;
+    plot.innerHTML = s + `<div class="frs-tip" role="status"></div>`;
+    const svg = plot.querySelector("svg"), tip = plot.querySelector(".frs-tip");
+    if (S.sel !== null && S.sel < n) {
+      const i = S.sel, p = P[i], est = what() !== "trials";
+      const nm = noun(), py = p.n / p.years;
+      tip.innerHTML = `<b>${p.label}</b><small>${fmt(p.n)} ${nm}` + (p.years > 1 ? ` · ${fmtY(py)} a year` : "") +
+        (est ? " · shares estimated" : "") + `</small><table><tr><th></th><th>${nm}</th><th>share</th></tr>` +
+        order.slice().reverse().map((j) => `<tr class="${S.focus === j ? "on" : ""}"><td><i style="background:${cats[j][2]}"></i>${cats[j][1]}</td>` +
+          `<td>${est ? "≈ " : ""}${fmt(p.share[j] * p.n)}</td><td>${Math.round(100 * p.share[j])}%</td></tr>`).join("") + `</table>`;
+      tip.style.display = "block";
+      const w = tip.offsetWidth, cx = (X(p.x0) + X(p.x1)) / 2;
+      let left = X(p.x1) + 10 + w <= W ? X(p.x1) + 10 : X(p.x0) - 10 - w;
+      if (left < 0) left = cx - w / 2;
+      tip.style.left = Math.max(0, Math.min(W - w, left)) + "px";
+      tip.style.top = M.t + 4 + "px";
+    }
+    svg.querySelector(".hit").addEventListener("click", (ev) => {
+      ev.stopPropagation();  // the chart is redrawn, so the listeners below would not find the tapped element
+      const r = svg.getBoundingClientRect(), x = x0 + (ev.clientX - r.left - M.l) / (W - M.l - M.r) * (x1 - x0);
+      const i = P.findIndex((p) => x >= p.x0 && x < p.x1);
+      S.sel = i < 0 || i === S.sel ? null : i;
+      draw();
+    });
+    svg.querySelectorAll(".lab").forEach((g) => {
+      const go = (ev) => { ev.stopPropagation(); const j = +g.dataset.j; S.focus = S.focus === j ? null : j; draw(); };
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(ev); } });
+    });
+  }
+
+  function render() {
+    el.querySelectorAll(".frs-seg").forEach((g) => g.querySelectorAll("button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(+b.dataset.v === S[g.dataset.s]));
+    }));
+    texts(); draw();
+  }
+  el.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".frs-seg button");
+    if (b) { S[b.parentNode.dataset.s] = +b.dataset.v; S.sel = null; render(); return; }
+    if (S.sel !== null && !ev.target.closest(".frs-plot")) { S.sel = null; draw(); }
+  });
+  document.addEventListener("click", (ev) => { if (S.sel !== null && !el.contains(ev.target)) { S.sel = null; draw(); } });
+  let lastW = 0;
+  new ResizeObserver(() => { const w = plot.clientWidth; if (Math.abs(w - lastW) > 4) { lastW = w; draw(); } }).observe(plot);
+  let lastX = 0;  // the square download changes the height only: redraw when its extra height changes
+  addEventListener("resize", () => { const x = window.dlExtra ? window.dlExtra(plot) : 0; if (x !== lastX) { lastX = x; draw(); } });
+  render();
+}
+root.querySelectorAll(".frs-card").forEach(card);
+})();
+</script>
