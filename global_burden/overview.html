@@ -1,13 +1,17 @@
-<!-- Overview snapshot of the Global ME/CFS burden model: the two distribution cards (people and DALYs,
-     CCC, both post-COVID routes, now, medians). tools/build_catalog.py puts a small extract of
+<!-- Overview snapshot of the Global ME/CFS burden model: one distribution card with a People / Disease burden
+     switch (people and DALYs, CCC, both post-COVID routes, now, medians). tools/build_catalog.py puts a small extract of
      global_burden/model_output_2026-11-28.json in place of the data placeholder (the paths are in
      catalog.json under "overview": "pick"), so the overview does not load the whole 380 KB model.
      The bars are drawn the same way as drawHist() in burden_interactive.html (no reference diseases).
      Ids and classes start with gmo-. -->
 <style>
-.gmo { display: grid; gap: 10px; --azure: #9fd8b5; }
-@media (min-width: 640px) { .gmo { grid-template-columns: 1fr 1fr; } }
+.gmo { display: grid; --azure: #9fd8b5; }
 .gmo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 14px 10px; min-width: 0; }
+.gmo-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); margin-bottom: 10px; }
+.gmo-seg button { font: 500 0.9rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px;
+  padding: 0.3rem 0.85rem; cursor: pointer; }
+.gmo-seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.gmo-seg button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
 .gmo-lab { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .gmo-big { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
 .gmo-big .n { font-size: 2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
@@ -15,18 +19,14 @@
 .gmo-range { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
 .gmo svg { display: block; width: 100%; margin-top: 8px; }
 </style>
+<!-- One panel (v91, user's request: one panel per topic on the overview), people or disease burden behind a switch. -->
 <div class="gmo" id="gmo-root">
   <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
-    <div class="gmo-lab">People living with it now · CCC</div>
-    <div class="gmo-big"><span class="n" id="gmo-casesN"></span><span class="u">people</span></div>
-    <div class="gmo-range" id="gmo-casesR"></div>
-    <svg id="gmo-hCases" role="img" aria-label="Distribution of people living with ME/CFS"></svg>
-  </div>
-  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
-    <div class="gmo-lab">Disease burden per year now · CCC</div>
-    <div class="gmo-big"><span class="n" id="gmo-dalyN"></span><span class="u">DALYs</span></div>
-    <div class="gmo-range" id="gmo-dalyR"></div>
-    <svg id="gmo-hDaly" role="img" aria-label="Distribution of disability-adjusted life years"></svg>
+    <div class="gmo-seg" role="group" aria-label="Measure"><button type="button" data-v="cases" aria-pressed="true">People</button><button type="button" data-v="daly" aria-pressed="false">Disease burden</button></div>
+    <div class="gmo-lab" id="gmo-lab"></div>
+    <div class="gmo-big"><span class="n" id="gmo-n"></span><span class="u" id="gmo-u"></span></div>
+    <div class="gmo-range" id="gmo-r"></div>
+    <svg id="gmo-h" role="img"></svg>
   </div>
 </div>
 <script>
@@ -40,7 +40,7 @@
     return (n < 1.5 ? 1 : n < 3.5 ? 2.5 : n < 7.5 ? 5 : 10) * p;
   }
   function drawHist(svg, h, sm) {
-    const W = Math.max(200, svg.clientWidth || 340), axis = 15, top = 4, H = 64 + top;
+    const W = Math.max(200, svg.clientWidth || 340), axis = 15, top = 4, H = Math.round(Math.min(150, Math.max(64, W * 0.13))) + top;
     svg.style.height = H + "px";
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const e = h.edges, f = h.f, max = Math.max(...f), xmax = e[e.length - 1];
@@ -62,12 +62,20 @@
     }
     svg.innerHTML = s;
   }
-  $("casesN").textContent = M(D.cases[1]);
-  $("dalyN").textContent = M(D.daly[1]);
-  $("casesR").textContent = `median · 90% range ${M(D.cases[0])}–${M(D.cases[2])}`;
-  $("dalyR").textContent = `median · 90% range ${M(D.daly[0])}–${M(D.daly[2])}`;
-  function draw() { drawHist($("hCases"), D.h_cases, D.cases); drawHist($("hDaly"), D.h_daly, D.daly); }
-  draw();
-  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
+  const V = { cases: ["People living with it now · CCC", "people", "Distribution of people living with ME/CFS"],
+    daly: ["Disease burden per year now · CCC", "DALYs", "Distribution of disability-adjusted life years"] };
+  let k = "cases";
+  function show() {
+    document.querySelectorAll("#gmo-root .gmo-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === k)));
+    $("lab").textContent = V[k][0]; $("u").textContent = V[k][1]; $("h").setAttribute("aria-label", V[k][2]);
+    $("n").textContent = M(D[k][1]);
+    $("r").textContent = `median · 90% range ${M(D[k][0])}–${M(D[k][2])}`;
+    drawHist($("h"), D["h_" + k], D[k]);
+  }
+  document.querySelector("#gmo-root .gmo-seg").addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (b) { k = b.dataset.v; show(); }
+  });
+  show();
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(show, 120); });
 })();
 </script>

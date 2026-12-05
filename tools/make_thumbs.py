@@ -56,7 +56,7 @@ const { chromium } = require('playwright');
       if (best) t = best;
     }
     await t.scrollIntoViewIfNeeded();
-    await t.screenshot({ path: `${out}/${j.id}.png` });
+    await t.screenshot({ path: `${out}/${j.out}.png` });
   }
   await b.close();
 })();
@@ -73,11 +73,17 @@ def main():
         if th.get("file"):
             from_png(th["file"]).save(f"{OUT}/{s['id']}.png", optimize=True)
         elif s.get("interactive"):
-            jobs.append({"id": s["id"], "dl": th.get("dl"), "whole": bool(th.get("whole"))})
+            jobs.append({"id": s["id"], "out": s["id"], "dl": th.get("dl"), "whole": bool(th.get("whole"))})
         else:
             charts = [c for c in s.get("charts", []) if not c.get("old")]
             if charts:
                 from_png(charts[0]["file"]).save(f"{OUT}/{s['id']}.png", optimize=True)
+        for pn in s.get("more_panels", []):
+            name = f"{s['id']}--{pn['id']}"
+            if pn.get("file"):
+                from_png(pn["file"]).save(f"{OUT}/{name}.png", optimize=True)
+            else:
+                jobs.append({"id": s["id"], "out": name, "dl": pn["dl"], "whole": False})
     if jobs:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *a):
@@ -90,10 +96,10 @@ def main():
                 open(js, "w").write(SHOT_JS)
                 subprocess.run(["node", js, json.dumps(jobs), str(srv.server_address[1]), tmp], check=True)
                 for j in jobs:
-                    f = os.path.join(tmp, f"{j['id']}.png")
+                    f = os.path.join(tmp, f"{j['out']}.png")
                     if os.path.exists(f):
                         im = Image.open(f).convert("RGB")
-                        fit(im, im.getpixel((im.width - 4, im.height - 4))).save(f"{OUT}/{j['id']}.png", optimize=True)
+                        fit(im, im.getpixel((im.width - 4, im.height - 4))).save(f"{OUT}/{j['out']}.png", optimize=True)
             srv.shutdown()
     print(f"{len(os.listdir(OUT))} pictures in {OUT}/")
 

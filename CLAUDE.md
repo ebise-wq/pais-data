@@ -258,6 +258,13 @@
   title, lead, sections): How much research is there? (first since v88: the papers scatter is the user's flagship chart) / How many
   people have it? / How much funding does each disease get? (v84) / What kind of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
   topic filter buttons in the mockup were dropped (user's request). A visible section no topic names lands in "More".
+  One main panel per topic (v91, user's request, phone and desktop alike): the lead page shows only its main panel at the
+  full width (`overview_lead()`: its interactive, unless `"overview": false` or `"after_charts"`, else its first chart with
+  the landscape copy on desktop); its other panels become picture cards before the other pages' cards, listed in the
+  section's `"more_panels"` ({id of the element on the page, title, sub, "file" PNG or "dl" panel}; picture
+  `docs/thumbs/<section>--<id>.png`, made by `make_thumbs.py`; chart figures have id `c-<file stem>`). A chart or panel added
+  to a lead page shows on the homepage only if it is the main one or listed there. The global burden overview fragment is
+  one panel with a People / Disease burden switch.
   The contents bar lists topics with their pages. Cards use `docs/thumbs/<id>.png` (340 × 220), made by
   `python3 -I tools/make_thumbs.py` from the built pages (largest svg/canvas in the first `[data-dl]`; catalog
   `"thumb": {"dl": ..., "whole": true}` or `{"file": ...}` overrides); re-run it after a chart changes, then rebuild.
@@ -336,5 +343,6 @@
   same style, switches disease / number per year or share. Neutral, mixed and unclear are one layer on
   the charts but separate in the data. v89 (user's request): charts B and C are interactive (`framing/stack_interactive.html`,
   classes `frs-`, data `stack_interactive.json` from `plot_stack.py`): tap a name to move that category to the bottom, tap
-  the chart for a period's numbers. The interactive has `"after_charts": true` (a builder option) so chart A's PNG comes
-  first; on the overview the three charts share one grid. Chart B's PNGs are `"old"`; `plot_stack.py --png` redraws them.
+  the chart for a period's numbers (count, share and, for papers, the 95% range; `ranges()` in `plot_stack.py`). The
+  interactive has `"after_charts": true` (a builder option) so chart A's PNG comes first on the topic page. Chart B's PNGs
+  are `"old"`; `plot_stack.py --png` redraws them.

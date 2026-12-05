@@ -318,6 +318,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
 main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .tg-h { font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .tg > section.ov .ov-head { border-top: 0; padding-top: 0; }
+.charts.one { grid-template-columns: minmax(0, 1fr); }   /* a topic's main chart: the full width */
 .tg > section.ov .ov-head h3 { font: 600 clamp(1.15rem, 3vw, 1.35rem)/1.25 var(--f-display); margin: 0; }
 .tg > section.ov .ov-head h3 a { color: var(--ink); }
 .tcards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
@@ -743,7 +744,7 @@ render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v90 · built 2026-12-05</span>
+  <span class="ver">v91 · built 2026-12-05</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

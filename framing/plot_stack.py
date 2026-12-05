@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 from plot_frames import FRAMES, MAPS, INK, MUTED, M, WRAP, save, smooth_steps, period_edges, STRATA, shares, rows as sample_rows
-from plot_frames import BLUE, MINT, VIOLET, PEACH, GREY, DIM
+from plot_frames import BLUE, MINT, VIOLET, PEACH, GREY, DIM, wilson
 from plot_lines import spread, nice_ticks, TRIAL_BINS, trials
 from chart_credit import add_credit
 
@@ -162,6 +162,49 @@ def periods(disease, what):
     return out
 
 
+def ranges(disease, what):
+    """95% range of each category's share per period, or None (trials: every registered trial is counted).
+    Study types: Wilson interval of the random sample (about 100 papers per period). Paper frames: the keyword census
+    range (keyword papers counted, Wilson interval for the sampled rest), rebuilt from census_estimates for the merged
+    neutral layer: per frame, the sample count k and the non-keyword part b are recovered from share, low95 and high95
+    (checked to reproduce all three), then the merged layer gets the Wilson interval of its summed k."""
+    if what == "trials":
+        return None
+    out = []
+    strata = [s for s in STRATA if s[0] == disease]
+    if what == "types":
+        sh = shares("study_type", TYPE_CATS)
+        for st in strata:
+            n = sum((r["disease"], r["stratum"]) == st for r in sample_rows)
+            out.append([wilson(round(x * n), n) for x in sh[st]])
+        return out
+    for s in strata:
+        rs = {e["frame"]: e for e in est if e["disease"] == disease and e["stratum"] == s[1]}
+        nk = int(next(iter(rs.values()))["non_keyword_sample"])
+        parts = {}
+        for f, e in rs.items():
+            sh_, lo_s, hi_s = float(e["share"]), float(e["low95"]), float(e["high95"])
+            best = None
+            for k in range(nk + 1):
+                lo, hi = wilson(k, nk)
+                b = (hi_s - lo_s) / (hi - lo)
+                a = lo_s - lo * b
+                err = abs(a + k / nk * b - sh_)
+                if best is None or err < best[0]:
+                    best = (err, k, a, b)
+            assert best[0] < 0.002, (disease, s, f, best)
+            parts[f] = best[1:]
+        row = []
+        for k_, _, _ in FRAMES:
+            fs = [f for f in rs if MAPS["frame"].get(f, f) == k_]
+            k = sum(parts[f][0] for f in fs); a = sum(parts[f][1] for f in fs)
+            b = sum(parts[f][2] for f in fs) / len(fs)
+            lo, hi = wilson(k, nk)
+            row.append((a + lo * b, a + hi * b))
+        out.append(row)
+    return out
+
+
 def export(path):
     """The numbers behind charts B and C for the interactive version (framing/stack_interactive.html):
     categories (bottom to top) and, per disease and chart, period edges, labels, counts and shares."""
@@ -172,8 +215,11 @@ def export(path):
         for what in ("papers", "trials", "types"):
             e, v = values(d, what, False)
             ps = periods(d, what)
-            for p, (x0, x1), sh in zip(ps, e, v):
+            rg = ranges(d, what)
+            for i, (p, (x0, x1), sh) in enumerate(zip(ps, e, v)):
                 p.update(x0=x0, x1=x1, share=[round(x, 4) for x in sh])
+                if rg:
+                    p["range"] = [[round(lo, 4), round(hi, 4)] for lo, hi in rg[i]]
             out["series"][f"{SLUG[d]}_{what}"] = ps
     json.dump(out, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     open(path, "a").write("\n")

@@ -318,6 +318,7 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
 main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .tg-h { font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .tg > section.ov .ov-head { border-top: 0; padding-top: 0; }
+.charts.one { grid-template-columns: minmax(0, 1fr); }   /* a topic's main chart: the full width */
 .tg > section.ov .ov-head h3 { font: 600 clamp(1.15rem, 3vw, 1.35rem)/1.25 var(--f-display); margin: 0; }
 .tg > section.ov .ov-head h3 a { color: var(--ink); }
 .tcards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
@@ -438,7 +439,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </header>
     <p class="finding">After adjusting for burden, the share of patients who are women shows no detectable link with research volume across 120 diseases: 0.94× papers per +10 percentage points female (95% CI 0.79–1.11) and 0.99× trials (0.81–1.21). The female shares are hand-coded approximations.</p>
     <div class="charts">
-      <figure class="chart" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/wide/sex_scatter.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/wide/sex_scatter.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/wide/solid/sex_scatter.png">
+      <figure class="chart" id="c-sex_scatter" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/wide/sex_scatter.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/wide/sex_scatter.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/wide/solid/sex_scatter.png">
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/sex_scatter.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/solid/sex_scatter.png" data-title="Research vs burden, by sex" aria-label="Open Research vs burden, by sex full size">
           <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/wide/sex_scatter.png" width="3000" height="2004"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/sex_scatter.png" width="1800" height="2901" alt="Research vs burden, by sex" loading="lazy" decoding="async"></picture>
         </button>
@@ -452,7 +453,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
           </div>
         </figcaption>
       </figure>
-      <figure class="chart">
+      <figure class="chart" id="c-sex_groups">
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/sex_groups.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/solid/sex_groups.png" data-title="Research by sex group" aria-label="Open Research by sex group full size">
           <img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/sex_groups.png" width="1800" height="2071" alt="Research by sex group" loading="lazy" decoding="async">
         </button>
@@ -502,7 +503,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v90 · built 2026-12-05</span>
+  <span class="ver">v91 · built 2026-12-05</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

@@ -288,7 +288,10 @@ Three charts (redesigned 2026-12-03 at the user's request; study types came back
 Since 2026-12-05 (user's request) the page draws charts B and C itself (`stack_interactive.html`, from
 `stack_interactive.json`, which `plot_stack.py` writes): tap a name to move that category to the bottom of the stack
 (to see whether it grew), and tap the chart for a period's numbers (papers or trials in the period, per category with
-its share; "≈" where the split is estimated). The PNG version of chart B is kept as an earlier version
+its share and, for papers, the 95% range of the share; "≈" where the split is estimated). The ranges: study types
+use the Wilson interval of the random sample; paper frames use the keyword census range (keyword papers counted,
+Wilson interval for the sampled rest), rebuilt for the merged neutral layer by `ranges()` in `plot_stack.py`. Trials
+have no range: every registered trial is counted. The PNG version of chart B is kept as an earlier version
 (`python3 -I framing/plot_stack.py --png` redraws it); chart C had no PNG on the published site, so its PNGs were dropped.
 
 "Number per year" for papers is the census share times the real number of PubMed papers in that period

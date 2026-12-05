@@ -314,12 +314,17 @@ def sticky_strip(c):
             f'aspect-ratio:{w}/{th};margin-bottom:-{th / w * 100:.3f}%"></div>')
 
 
-def chart_card(c, bare=False):
-    """A chart with its title, caption and links; bare=True (overview) shows the image and switches only."""
+def chart_id(c):
+    return "c-" + os.path.splitext(os.path.basename(c["file"]))[0]
+
+
+def chart_card(c, bare=False, wide_ok=False):
+    """A chart with its title, caption and links; bare=True (overview) shows the image and switches only.
+    wide_ok: the overview's main chart, which also uses its landscape copy on desktop."""
     f = c["file"]
     script = link(BLOB + c["script"], "Script") if c.get("script") else ""
     solid = c.get("solid")
-    wide = c.get("wide") and not bare   # landscape copies on desktop topic pages
+    wide = c.get("wide") and (not bare or wide_ok)   # landscape copies on desktop topic pages
     solid_link = link(RAW + solid_of(f), "Solid background", "solid") if solid else ""
     toggle, views = "", ""
     v = views_of(c)
@@ -354,7 +359,7 @@ def chart_card(c, bare=False):
         yrs = {k: yrs[k] for _, x, _ in v for k in (x, wide_of(x)) if k in yrs}
         wide_attrs += f' data-years="{e(json.dumps(yrs, ensure_ascii=False, separators=(",", ":")))}"'
     return f"""
-      <figure class="chart"{views}{wide_attrs}>{toggle}{sticky_strip(c)}
+      <figure class="chart" id="{e(chart_id(c))}"{views}{wide_attrs}>{toggle}{sticky_strip(c)}
         <button class="chart-img" type="button" data-full="{e(IMG_BASE + f)}"{solid_attr} data-title="{e(c['title'])}" aria-label="Open {e(c['title'])} full size">
           {f'<picture><source media="{WIDE_MQ}" srcset="{e(IMG_BASE + wide_of(f))}"{dims(wide_of(f))}>' if wide else ""}<img src="{e(IMG_BASE + f)}"{dims(f)} alt="{e(c['title'])}" loading="lazy" decoding="async">{"</picture>" if wide else ""}
         </button>{"" if bare else f"""
@@ -490,6 +495,43 @@ def section_html(s, page=False):
         parts.append("    </div>")
     parts.append("  </section>")
     return "\n".join(parts)
+
+
+def main_is_interactive(s):
+    spec = s.get("interactive")
+    return bool(spec) and spec.get("overview", True) is not False and not spec.get("after_charts")
+
+
+def overview_lead(s):
+    """A topic's lead page on the overview (v91, user's request): one main panel at the full width (the interactive,
+    or else the first chart, with its landscape copy on desktop); the page's other panels become picture cards
+    ("more_panels" in the catalog, see panel_card)."""
+    href = page_href(s["id"])
+    parts = [f"""
+  <section id="{e(s['id'])}" class="ov">
+    <header class="ov-head">
+      {title_html_of(s['title'], "h3", href=href)}
+      {page_link(s["id"], "Open page →", "open")}
+    </header>"""]
+    if main_is_interactive(s):
+        ov = s["interactive"].get("overview", True)
+        parts.append(interactive_html(s, full=False) if ov is True else snapshot_html(s))
+    else:
+        c = next(c for c in s.get("charts", []) if not c.get("old"))
+        parts.append('    <div class="charts one">' + chart_card(c, bare=True, wide_ok=True) + "\n    </div>")
+    parts.append("  </section>")
+    return "\n".join(parts)
+
+
+def panel_card(s, p):
+    """A picture card for another panel of a lead page: docs/thumbs/<section>--<panel id>.png (tools/make_thumbs.py),
+    linking to the panel on that page. p = {"id": element id on the page, "title", "sub", "file" (a PNG) or "dl"}."""
+    name = f"{s['id']}--{p['id']}.png"
+    ext = ' target="_blank" rel="noopener"' if PAGE_BASE else ""
+    img = (f'<img src="{e(PAGE_BASE + "thumbs/" + name)}" width="340" height="220" alt="" loading="lazy" decoding="async">'
+           if os.path.exists("docs/thumbs/" + name) else '<span class="tc-none" aria-hidden="true"></span>')
+    sub = f'<span class="tc-s">{e(p["sub"])}</span>' if p.get("sub") else ""
+    return f'<a class="tcard" href="{e(page_href(s["id"]) + "#" + p["id"])}"{ext}>{img}<span class="tc-t">{e(p["title"])}{sub}</span></a>'
 
 
 def overview_section(s, tag="h2"):
@@ -1455,10 +1497,12 @@ def thumb_card(s):
 def topics_html():
     out = []
     for t in topics:
+        lead = SEC[t["lead"]]
         rest = [SEC[i] for i in t["sections"] if i != t["lead"]]
-        cards = f'\n    <div class="tcards">{"".join(thumb_card(s) for s in rest)}</div>' if rest else ""
+        items = [panel_card(lead, p) for p in lead.get("more_panels", [])] + [thumb_card(s) for s in rest]
+        cards = f'\n    <div class="tcards">{"".join(items)}</div>' if items else ""
         out.append(f'\n<section id="{e(t["id"])}" class="tg">\n  <h2 class="tg-h">{e(t["title"])}</h2>'
-                   f'{overview_section(SEC[t["lead"]], "h3")}{cards}\n</section>')
+                   f'{overview_lead(lead)}{cards}\n</section>')
     return "".join(out)
 
 
@@ -1819,6 +1863,7 @@ COUNTRY_CSS = """
 main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .tg-h { font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .tg > section.ov .ov-head { border-top: 0; padding-top: 0; }
+.charts.one { grid-template-columns: minmax(0, 1fr); }   /* a topic's main chart: the full width */
 .tg > section.ov .ov-head h3 { font: 600 clamp(1.15rem, 3vw, 1.35rem)/1.25 var(--f-display); margin: 0; }
 .tg > section.ov .ov-head h3 a { color: var(--ink); }
 .tcards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }

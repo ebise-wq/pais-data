@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 90,
+  "page_version": 91,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -403,6 +403,14 @@
           "script": "funding_over_time/analyse.py",
           "hidden": true
         }
+      ],
+      "more_panels": [
+        {
+          "id": "c-grants_share_both",
+          "file": "funding_over_time/grants_share_both.png",
+          "title": "Share of the grants budget for health research",
+          "sub": "US, Netherlands and EU"
+        }
       ]
     },
     {
@@ -626,7 +634,21 @@
         "data": "framing/stack_interactive.json",
         "after_charts": true,
         "charts": 2
-      }
+      },
+      "more_panels": [
+        {
+          "id": "frs-frames",
+          "dl": "mecfs-papers-by-frame",
+          "title": "Research by frame",
+          "sub": "Papers and trials, one disease at a time"
+        },
+        {
+          "id": "frs-types",
+          "dl": "mecfs-papers-by-type",
+          "title": "Study type of papers",
+          "sub": "Over time, one disease at a time"
+        }
+      ]
     },
     {
       "id": "sources",
