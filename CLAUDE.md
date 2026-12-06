@@ -280,8 +280,7 @@
   ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL (with its landscape copy
   from 800px, v92). The US page shows the NIH funding-vs-burden scatter (US burden) instead of the papers scatter (v92,
   user's request). The user's term is
-  "post-COVID ME". The model is cited as "Rozendal <year>, ME/CFS burden model <version>" (year from the model output's
-  file name, version from the global burden fragment's `data-dl-ver`).
+  "post-COVID ME". The model is cited as "Rozendal, 2026. ME/CFS burden model." (see "Model citation" below).
 - Homepage country link: "ME/CFS in <country> →" with the flag. The country Vercel reads from the IP address decides
   (`docs/api/country.js`, returns `x-vercel-ip-country`, stores nothing; a country without a page resets the link). Before
   it answers, a guess (v84, user's report: their Dutch tablet said Sweden): the browser's language region (nl-NL) if that
@@ -294,6 +293,14 @@
   (`docs/mycountry.html`, `mycountry_body()`; `docs/vercel.json` rewrites /mycountry to it). It asks `/api/country` and
   goes there with `location.replace`; a country without a page, an error or no answer in 4 s shows the list. Its own link
   preview reads "ME/CFS in your country · Data & Graphs", so the card is the same for every recipient.
+
+## Model citation (v93, user's request)
+- Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
+  `tools/build_catalog.py`), linked to `global-burden.html` wherever the page can link: fragments write `__MODEL__` in
+  their text (filled by `fill_credit()`), findings get it linked by `finding_html()`, and panel footers link it when their
+  source names it (`window.srcHTML()`; fragments that change a footer's source use it too). Put it last in a source list,
+  since it ends in a full stop. Chart PNGs and downloads carry the same text without a link; READMEs link to
+  https://data.howtosolveadisease.org/global-burden.html. The country pages no longer show the model version.
 
 ## Credit and licence (v42)
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note

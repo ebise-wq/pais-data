@@ -63,7 +63,7 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
   projects labelled ME/CFS (the label covers ME/CFS whether or not it followed COVID-19); long COVID uses the projects
   labelled long COVID; long COVID + classic ME/CFS uses the projects with either label, each once.
 - Burden: global DALYs, as in the 120-disease chart (`../expanded/burden_interactive_2021-2025.json`: GBD 2023, and
-  the ME/CFS model for ME/CFS and long COVID). The GBD files in `../gbd/` have no EU total, and Horizon Europe
+  for ME/CFS and long COVID [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html)) The GBD files in `../gbd/` have no EU total, and Horizon Europe
   funds research meant for patients everywhere (malaria and tuberculosis are among its largest diseases).
 - Trends and shortfalls: the code of `../nih_funding/analyse.py` (least squares of log funding on log DALYs over the
   common worldwide diseases, all comparators, or the low-income ones; 90% ranges from 4,000 draws that resample the

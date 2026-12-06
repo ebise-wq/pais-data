@@ -256,8 +256,26 @@ CREDIT_HTML = (f'<div class="credit-row"><span class="who"><b>{e(CAT["author"]["
                f'<span class="pub">{e(PUB)}</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>')
 
 
+# One citation for the ME/CFS burden model everywhere (user's request, v93), linked to the model's page. Fragments
+# write __MODEL__ in their text; panel footers link it when their source names it (srcHTML() in SCRIPT).
+MODEL_CITE = "Rozendal, 2026. ME/CFS burden model."
+
+
+def model_link():
+    return page_link("global-burden", e(MODEL_CITE), "cite")
+
+
 def fill_credit(frag):
-    return frag.replace("__CREDIT__", CREDIT_HTML)
+    return frag.replace("__CREDIT__", CREDIT_HTML).replace("__MODEL__", model_link())
+
+
+def finding_html(t):
+    return e(t).replace(e(MODEL_CITE), model_link())
+
+
+def page_script():
+    return (SCRIPT.replace("__MODEL_HREF__", json.dumps(page_href("global-burden")))
+            .replace("__MODEL_EXT__", "true" if PAGE_BASE else "false"))
 
 
 def licence_html():
@@ -477,7 +495,7 @@ def section_html(s, page=False):
       {title_html_of(s['title'])}
       <div class="sec-links"><span>Notes:</span>{readme_links(s)}</div>
     </header>
-    <p class="finding">{e(s['finding'])}</p>"""]
+    <p class="finding">{finding_html(s['finding'])}</p>"""]
     fh = files_html(s)
     if s.get("interactive"):
         # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
@@ -490,7 +508,7 @@ def section_html(s, page=False):
       {title_html_of(sub['title'], "h3")}
       <div class="sec-links"><span>Notes:</span>{readme_links(sub)}</div>
     </header>
-    <p class="finding">{e(sub['finding'])}</p>""")
+    <p class="finding">{finding_html(sub['finding'])}</p>""")
         parts += files_html(sub)
         parts.append("    </div>")
     parts.append("  </section>")
@@ -971,6 +989,7 @@ footer .licence b { color: var(--ink); font-weight: 600; }
 /* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
 .pfoot { margin-top: 0.6rem; container-type: inline-size; }
 .pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot-src a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .pfoot .credit-row { margin-top: 0.3rem; }
 /* narrow panels (phones): slightly smaller text, so the credit stays on one line */
 @container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
@@ -1105,6 +1124,15 @@ window.dlFonts = function () {
 };
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
+// source call this too.
+window.MODEL_CITE = __MODEL_CITE__;
+window.srcHTML = function (t) {
+  var esc = function (x) { return x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, i = t.indexOf(MODEL_CITE);
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<a class="cite" href=' + JSON.stringify(__MODEL_HREF__) + (__MODEL_EXT__ ? ' target="_blank" rel="noopener"' : "") + ">" +
+    esc(MODEL_CITE) + "</a>" + esc(t.slice(i + MODEL_CITE.length));
+};
 // Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
 // credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
 // download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
@@ -1113,7 +1141,7 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     if (root.querySelector(".credit-row")) return;
     var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
     f.className = "pfoot";
-    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.textContent = "Data: " + src + (d.dlVer ? " · " + d.dlVer : ""); f.appendChild(s); }
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.innerHTML = srcHTML("Data: " + src + (d.dlVer ? " · " + d.dlVer : "")); f.appendChild(s); }
     f.insertAdjacentHTML("beforeend", __CREDIT_JS__);
     root.appendChild(f);
   });
@@ -1389,7 +1417,7 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
   });
   dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
 })();
-</script>""".replace("__CREDIT_JS__", json.dumps(CREDIT_HTML))
+</script>""".replace("__CREDIT_JS__", json.dumps(CREDIT_HTML)).replace("__MODEL_CITE__", json.dumps(MODEL_CITE))
 
 # Brand: the Substack's name, with "Data & Graphs" under it. The question mark takes the accent colour.
 # Title "Data & Graphs", very large; under it the Substack's name, whose question mark takes the accent colour.
@@ -1432,7 +1460,7 @@ def body():
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
   <img alt="">
 </dialog>
-{SCRIPT}"""
+{page_script()}"""
 
 
 def topic_body(s):
@@ -1456,7 +1484,7 @@ def topic_body(s):
   <img alt="">
 </dialog>
 </div>
-{SCRIPT}"""
+{page_script()}"""
 
 
 # Vercel Web Analytics (turned on in the Vercel project): Vercel serves the script at /_vercel/insights/ on the
@@ -1663,7 +1691,7 @@ def country_panel(r):
       <div class="cp-r">Range {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</div>
       {bars_html([(l, float(p), rnd_people(lc * float(p) / 100, lc)) for l, p in lim])}
     </div>"""]
-    src = [f"Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']} (people)"]
+    src = []
     if r.get("papers_gap") not in (None, ""):
         glob_note = " (global burden)" if r["papers_burden"] == "global" else ""
         lc_part = f" · long COVID {times_txt(r['papers_gap_lc'])} fewer" if r.get("papers_gap_lc") not in (None, "") else ""
@@ -1673,7 +1701,7 @@ def country_panel(r):
       <div class="cp-t">ME/CFS papers than its burden warrants{glob_note}</div>
       <div class="cp-r">Range {times_txt(r["papers_gap_lo"])[:-1]}–{times_txt(r["papers_gap_hi"])}{lc_part}</div>
     </div>""")
-        src.append("PubMed (papers)")
+        src.append(("Papers", "PubMed"))
     money = []
     if r.get("money_mecfs_m") not in (None, ""):
         cur = r["money_currency"]
@@ -1684,16 +1712,17 @@ def country_panel(r):
       <div class="cp-big">{money_txt(r["money_mecfs_m"], cur)}</div>
       <div class="cp-t">for ME/CFS: {float(r["money_mecfs_pct_of_grants"]):.2f}% of health research grants, about {sym}{int(float(r["money_mecfs_per_patient"])):,} per patient</div>
       {lc_m}""")
-        src.append(f"{MONEY_SOURCE.get(r['iso2'], 'national funder')} (money)")
+        src.append(("Money", MONEY_SOURCE.get(r['iso2'], 'national funder')))
     if r.get("rnd_pct_gdp") not in (None, ""):
         if not money:
             money.append('<div class="cp-l">Research money</div>\n      <div class="cp-t cp-none">No national figure for ME/CFS research yet</div>')
         money.append(f'<div class="cp-t cp-gdp">All public biomedical R&amp;D: {float(r["rnd_pct_gdp"]):.2f}% of GDP</div>')
-        src.append("Eurostat, national budgets (R&D)")
+        src.append(("R&D", "Eurostat, national budgets"))
     if money:
         blocks.append('<div class="cp-b">\n      ' + "\n      ".join(money) + "\n    </div>")
-    source = " · ".join(src)
-    short = ", ".join([f"Rozendal {CMETA['model_year']} (model {CMETA['model_version']})"] + [x.rsplit(" (", 1)[0] for x in src[1:]])
+    src.append(("People", MODEL_CITE))  # last: the citation ends in a full stop
+    source = " · ".join(f"{k}: {v}" for k, v in src)
+    short = ", ".join(v for k, v in src)
     return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v1">
     <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
@@ -1749,7 +1778,7 @@ def country_body(r):
     <h1><span class="flag" aria-hidden="true">{FLAG(iso)}</span>{e(name_h1)}</h1>
   </header>
   {country_panel(r)}
-  <section class="cp-sec" data-foot data-foot-source="Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']}">
+  <section class="cp-sec" data-foot data-foot-source="{e(MODEL_CITE)}">
     <h2>How the two overlap</h2>
     <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
     <div class="cp-eu" data-eu="p">
@@ -1778,7 +1807,7 @@ def country_body(r):
     }})();</script>
     <div class="cp-note">
       <p>No one counts people with ME/CFS in {e(r["name_in"])}. These are estimates from my model, adjusted for the country's ages, COVID waves and vaccination.</p>
-      <p class="cp-cite">Rozendal {CMETA['model_year']}, ME/CFS burden model {CMETA['model_version']} · {page_link("global-burden", "How the model works →")}</p>
+      <p class="cp-cite">{model_link()} · {page_link("global-burden", "How the model works →")}</p>
     </div>
   </section>
 <script>window.PAGE_COUNTRY = {json.dumps(iso)};</script>"""]
@@ -1814,7 +1843,7 @@ def country_body(r):
   <img alt="">
 </dialog>
 </div>
-{SCRIPT}""")
+{page_script()}""")
     return FLAG_FONT + "\n" + "\n".join(parts)
 
 

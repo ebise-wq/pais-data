@@ -7,7 +7,7 @@ Made by `shortfall_ccc.py` (pais-data repo, `analysis/`). One row per disease or
 
 - 13 `comparator` rows: diseases with a GBD 2023 cause (global, both sexes, all ages, 2023).
   These define the trend line.
-- 4 `ME/CFS or long COVID group` rows: burden from the ME/CFS Burden model v11.2, CCC criteria,
+- 4 `ME/CFS or long COVID group` rows: burden from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html) (v11.2), CCC criteria,
   year 2026 (median and 90% range). Not used in the trend. The plots show only
   "All ME/CFS (classic + post-COVID)".
 

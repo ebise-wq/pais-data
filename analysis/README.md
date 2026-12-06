@@ -18,7 +18,7 @@ against global DALYs from GBD 2023 (`../gbd/`: one level-3 and one level-4 cause
 ## Shortfall with CCC burden estimates
 
 `shortfall_ccc.py` gives the shortfall (expected / actual papers or trials per year, 2021–2025) for four
-ways of grouping ME/CFS and long COVID, using the CCC column of the Global ME/CFS Burden model v11.2
+ways of grouping ME/CFS and long COVID, using the CCC column of [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html) (v11.2)
 (Monte Carlo, 300,000 draws, year 2026). Output: `shortfall_ccc_2021-2025.csv`.
 
 - Expected = the log-log trend through the 13 GBD comparison diseases, read off at the group's DALYs.

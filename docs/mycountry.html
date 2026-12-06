@@ -299,6 +299,7 @@ footer .licence b { color: var(--ink); font-weight: 600; }
 /* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
 .pfoot { margin-top: 0.6rem; container-type: inline-size; }
 .pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot-src a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .pfoot .credit-row { margin-top: 0.3rem; }
 /* narrow panels (phones): slightly smaller text, so the credit stays on one line */
 @container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
@@ -441,7 +442,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v92 · built 2026-12-05</span>
+  <span class="ver">v93 · built 2026-12-06</span>
 </footer>
 </div>
 <script>

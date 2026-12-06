@@ -9,7 +9,7 @@ Scripts: `clinicaltrials/sponsor_class.py` (fetch, one row per trial) → `analy
   Long COVID, ME/CFS, schizophrenia and epilepsy use the NCT IDs in `nct_ids_2026-11-08.json` (same as the
   drug-trial chart). The other 22 comparators use the queries in `expanded/diseases.py`.
 - **Comparators**: the 24 causes in `expanded/burden_vs_research_expanded_2021-2025.csv` with 10–30M
-  DALYs (GBD 2023). Long COVID (19.8M) and all ME/CFS (17.5M) are in the same range (ME/CFS model v11.2).
+  DALYs (GBD 2023). Long COVID (19.8M) and all ME/CFS (17.5M) are in the same range ([Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), v11.2).
 - `large_pharma_led`: commercial trials whose lead sponsor matches one of the ~20 largest drug companies
   (name regex in `sponsor_summary.py`; approximate).
 

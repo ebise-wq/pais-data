@@ -32,8 +32,8 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   ±16%); only 7 differ from their FY2023–2025 average by more than about 15%: COVID-19 (0.6×), psoriasis (1.4×),
   uterine fibroids, atopic dermatitis, endometriosis (about 1.2×), thalassaemia and bipolar disorder (about 0.8×).
 - Burden: GBD 2023 DALYs, 2023, all ages, both sexes, for the United States or the world (files in `../gbd/`).
-- ME/CFS and long COVID: the four groups of the papers and trials charts. Burden from the ME/CFS model (CCC criteria,
-  2026, both post-COVID routes averaged): US from `../global_burden/model_output_2026-11-28.json` (the US national view
+- ME/CFS and long COVID: the four groups of the papers and trials charts. Burden (CCC criteria,
+  2026, both post-COVID routes averaged) from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html): US from `../global_burden/model_output_2026-11-28.json` (the US national view
   of the 120-disease chart), global from `../expanded/burden_interactive_2021-2025.json`.
 
   | Group | Funding | US DALYs (90% range) | Global DALYs (90% range) |

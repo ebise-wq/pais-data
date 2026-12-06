@@ -176,8 +176,9 @@ def comparison(version):
     fig.text(M, 0.902, "Drug or biologic trials, 2021–2025. Disease burden 10–30M DALYs.", fontsize=12.5, color=MUTED, va="baseline")
     fig.text(M, 0.875, "● Commercial sponsor", fontsize=12.5, color=SUNSET, va="baseline")
     fig.text(M + 0.42, 0.875, "● Other sponsor", fontsize=12.5, color=OCEAN, va="baseline")
-    fig.text(M, 0.03, "ClinicalTrials.gov, Nov 2026. DALYs: GBD 2023; ME/CFS, long COVID: model.",
+    fig.text(M, 0.03, "DALYs: GBD 2023; ME/CFS, long COVID: Rozendal, 2026. ME/CFS burden model.",
              fontsize=9.5, color=MUTED, va="baseline")
+    fig.text(M, 0.012, "ClinicalTrials.gov, Nov 2026.", fontsize=9.5, color=MUTED, va="baseline")
     add_credit(fig, version)
     save(fig, "analysis/sponsor_comparison.png")
 
@@ -187,4 +188,4 @@ for wide in (False, True):
     per_year("v8", "drug", True, wide)
     per_year("v6", "all", False, wide)
     per_year("v5", "all", True, wide)
-comparison("v6")
+comparison("v7")

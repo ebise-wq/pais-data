@@ -145,7 +145,7 @@ Crohn's, glaucoma and lymphomas.
   included. Summed uncertainty bounds are approximate.
 - Comparator DALYs are global GBD 2023. Most research is funded in high-income countries, so diseases
   that mostly affect poor countries will sit low for reasons that have nothing to do with ME/CFS.
-- ME/CFS burden is from the ME/CFS model (2026, CCC), not GBD. ME/CFS papers and trials are the
+- ME/CFS burden (2026, CCC) is from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), not GBD. ME/CFS papers and trials are the
   "All ME/CFS" counts from `../analysis/`.
 
 ## Automatic clean-up (sensitivity check)

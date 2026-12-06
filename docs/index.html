@@ -300,6 +300,7 @@ footer .licence b { color: var(--ink); font-weight: 600; }
 /* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
 .pfoot { margin-top: 0.6rem; container-type: inline-size; }
 .pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot-src a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .pfoot .credit-row { margin-top: 0.3rem; }
 /* narrow panels (phones): slightly smaller text, so the credit stays on one line */
 @container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
@@ -425,7 +426,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   <p class="kicker"><a href="https://www.howtosolveadisease.org/">How To Solve A Disease<span>?</span></a><a class="blog-btn" href="https://www.howtosolveadisease.org/"><b class="bb-l">Read the blog</b><b class="bb-s">Blog</b> <span aria-hidden="true">→</span></a></p>
   <p class="tagline">Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.</p>
   <p class="byline">By Siebe Rozendal · <a href="https://x.com/PatientPersists" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/in/sieberozendal/" target="_blank" rel="noopener">LinkedIn</a>
-    <span class="upd">Last updated 5 Dec 2026</span></p>
+    <span class="upd">Last updated 6 Dec 2026</span></p>
   </div>
 <div class="cty-wrap">
   <a class="cty" id="cty" href="#cty-list"><span class="flag cty-f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span><span class="cty-t">ME/CFS in your country</span><span class="cty-a" aria-hidden="true">→</span></a>
@@ -572,7 +573,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v41">
+    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -675,11 +676,11 @@ rkTitles();
 // papers and trials share one card: a switch shows one scatter plot at a time. Trials have no country split, so the
 // country picker and burden switch hide in trials view.
 const ptCard=$('bvr-c-papers');let PT='papers';
-const PT_SRC={papers:['PubMed, GBD 2023, ME/CFS burden model',''],trials:['ClinicalTrials.gov, GBD 2023, ME/CFS burden model','ClinicalTrials.gov, GBD 2023, ME/CFS model']};
+const PT_SRC={papers:['PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model.',''],trials:['ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.','']};
 function setPT(m){PT=m;if(!ptCard)return;const tr=m==='trials';ptCard.dataset.m=m;
   ptCard.dataset.dl=m+'-vs-burden';ptCard.dataset.dlCustom='bvr-sc-'+m;ptCard.dataset.dlSource=PT_SRC[m][0];
   if(PT_SRC[m][1])ptCard.dataset.footSource=PT_SRC[m][1];else delete ptCard.dataset.footSource;
-  const f=ptCard.querySelector('.pfoot-src');if(f)f.textContent='Data: '+(PT_SRC[m][1]||PT_SRC[m][0])+' · '+ptCard.dataset.dlVer;
+  const f=ptCard.querySelector('.pfoot-src');if(f)f.innerHTML=window.srcHTML('Data: '+(PT_SRC[m][1]||PT_SRC[m][0])+' · '+ptCard.dataset.dlVer);
   $('bvr-sc-papers').hidden=tr;$('bvr-lg1').hidden=tr;$('bvr-sc-trials').hidden=!tr;$('bvr-lg2').hidden=!tr;
   const pk=ptCard.querySelector('.bvr-pk');if(pk)pk.hidden=tr;
   ptCard.querySelectorAll('.bvr-pt button').forEach(b=>{const on=b.dataset.p===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -769,7 +770,7 @@ function showTip(t,host,x,y,html){
 }
 function tipHtml(p,m,X){
   const r=p.r,unit=m==='papers'?'Papers':'Trials';
-  const est=p.est===1?' <span>(ME/CFS model, national)</span>':'';
+  const est=p.est===1?'<br><span>Burden: Rozendal, 2026. ME/CFS burden model.</span>':'';
   const cnt=X.ctry?`<span>${unit} 2021–2025:</span> ${p.cnt.toLocaleString('en-US')} <span>(${fmtN(p.n)} a year, trend ${fmtN(p.t)})</span>`
                   :`<span>${unit} a year:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span>`;
   return `<b>${esc(r.label)}</b>
@@ -1120,7 +1121,7 @@ function exportPng(pid,square){
     x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);  // the SVG has 8px spare on its left: line its edge up with the title
     // footer: source and version, then the credit
     x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;
-    x.fillText((XC.v==='national'?'Data: PubMed, GBD 2023, ME/CFS burden model · ':'Data: PubMed, ClinicalTrials.gov, GBD 2023 · ')+EXP.ver,pad,ch-50);
+    x.fillText((XC.v==='national'?'Data: PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model. · ':'Data: PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model. · ')+EXP.ver,pad,ch-50);
     x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
     x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
     const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle=C.blue;x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
@@ -1183,7 +1184,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
 </style>
 <!-- One panel (v91, user's request: one panel per topic on the overview), people or disease burden behind a switch. -->
 <div class="gmo" id="gmo-root">
-  <div class="gmo-panel" data-foot data-dl-source="Global ME/CFS burden model" data-dl-ver="v11.6">
+  <div class="gmo-panel" data-foot data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.6">
     <div class="gmo-seg" role="group" aria-label="Measure"><button type="button" data-v="cases" aria-pressed="true">People</button><button type="button" data-v="daly" aria-pressed="false">Disease burden</button></div>
     <div class="gmo-lab" id="gmo-lab"></div>
     <div class="gmo-big"><span class="n" id="gmo-n"></span><span class="u" id="gmo-u"></span></div>
@@ -1295,7 +1296,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span class="stats">27 charts · 46 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v92 · built 2026-12-05</span>
+  <span class="ver">v93 · built 2026-12-06</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1421,6 +1422,15 @@ window.dlFonts = function () {
 };
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
+// source call this too.
+window.MODEL_CITE = "Rozendal, 2026. ME/CFS burden model.";
+window.srcHTML = function (t) {
+  var esc = function (x) { return x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, i = t.indexOf(MODEL_CITE);
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<a class="cite" href=' + JSON.stringify("global-burden.html") + (false ? ' target="_blank" rel="noopener"' : "") + ">" +
+    esc(MODEL_CITE) + "</a>" + esc(t.slice(i + MODEL_CITE.length));
+};
 // Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
 // credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
 // download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
@@ -1429,7 +1439,7 @@ window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? 
     if (root.querySelector(".credit-row")) return;
     var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
     f.className = "pfoot";
-    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.textContent = "Data: " + src + (d.dlVer ? " · " + d.dlVer : ""); f.appendChild(s); }
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.innerHTML = srcHTML("Data: " + src + (d.dlVer ? " · " + d.dlVer : "")); f.appendChild(s); }
     f.insertAdjacentHTML("beforeend", "<div class=\"credit-row\"><span class=\"who\"><b>Siebe Rozendal</b><i>\u00b7</i><span class=\"pub\">How To Solve A Disease?</span></span><a class=\"lic\" href=\"#licence\">CC BY 4.0</a></div>");
     root.appendChild(f);
   });

@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 92,
+  "page_version": 93,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -90,7 +90,7 @@
           "title": "By country (25 countries)",
           "folder": "burden_countries/",
           "readme": "burden_countries/README.md",
-          "finding": "Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from the ME/CFS model, which covers 22 of the 25 countries (not China, India or Brazil).",
+          "finding": "Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil).",
           "charts": [],
           "data": [
             {
@@ -176,7 +176,7 @@
         },
         {
           "file": "analysis/sponsor_comparison.png",
-          "sticky_title": 0.0745,
+          "sticky_title": 0.0732,
           "title": "Commercial drug trials vs similar-burden diseases",
           "caption": "Commercial share and trials per year, 26 diseases with 10–30M DALYs.",
           "script": "analysis/sponsor_charts.py",
@@ -423,13 +423,13 @@
         {
           "file": "analysis/papers_vs_dalys_ccc_2021-2025.png",
           "title": "Papers vs disease burden (13 diseases)",
-          "caption": "ME/CFS burden from the ME/CFS model (CCC). 20.3× shortfall.",
+          "caption": "20.3× shortfall. ME/CFS burden (CCC): Rozendal, 2026. ME/CFS burden model.",
           "script": "analysis/shortfall_ccc.py"
         },
         {
           "file": "analysis/trials_vs_dalys_ccc_2021-2025.png",
           "title": "Trials vs disease burden (13 diseases)",
-          "caption": "ME/CFS burden from the ME/CFS model (CCC). 13.4× shortfall.",
+          "caption": "13.4× shortfall. ME/CFS burden (CCC): Rozendal, 2026. ME/CFS burden model.",
           "script": "analysis/shortfall_ccc.py"
         },
         {

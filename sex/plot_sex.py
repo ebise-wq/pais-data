@@ -39,7 +39,8 @@ ME = {}
 for _m in ("papers", "trials"):
     _b, _a = np.polyfit(np.log10(_all["dalys"]), np.log10(_all[f"{_m}_per_year"]), 1)
     ME[_m] = float(_me[f"{_m}_per_year"]) / 10 ** (_a + _b * np.log10(float(_me["dalys"])))
-ME_FOOT = "ME/CFS (about 70% women): not in trend or averages. Burden from a model."
+ME_FOOT = "ME/CFS (about 70% women): not in trend or averages."
+MODEL_FOOT = "ME/CFS burden: Rozendal, 2026. ME/CFS burden model."  # the model's one citation (site v93)
 
 
 def me_dot(ax, x, y, label_side="right", **dot):
@@ -139,7 +140,8 @@ def scatter(version, wide=False):
         fig.text(0.6, 0.062, "Share of patients who are women", fontsize=12.5, color=INK, ha="center", va="baseline")
         fig.text(M, 0.845, note, fontsize=11.5, color=MUTED, va="baseline")
         fig.text(M, 0.034, ME_FOOT, fontsize=9.5, color=MUTED, va="baseline")
-        fig.text(M, 0.016, FOOT, fontsize=9.5, color=MUTED, va="baseline")
+        fig.text(M, 0.016, MODEL_FOOT, fontsize=9.5, color=MUTED, va="baseline")
+        fig.text(M, -0.002, FOOT, fontsize=9.5, color=MUTED, va="baseline")  # add_credit grows the figure
         add_credit(fig, version)
         save(fig, os.path.join(HERE, "sex_scatter.png"))
         return
@@ -158,7 +160,7 @@ def scatter(version, wide=False):
         scatter_panel(ax, name, m, ylabels=k == 0)
         fig.text(X(left + k * (pw + gap) + pw / 2), Yb(0.6), "Share of patients who are women", fontsize=12.5,
                  color=INK, ha="center", va="baseline")
-    fig.text(X(0.33), Yb(0.3), ME_FOOT, fontsize=9.5, color=MUTED, va="baseline")
+    fig.text(X(0.33), Yb(0.3), ME_FOOT[:-1] + "; " + MODEL_FOOT, fontsize=9.5, color=MUTED, va="baseline")
     fig.text(X(0.33), Yb(0.14), FOOT, fontsize=9.5, color=MUTED, va="baseline")
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "wide", "sex_scatter.png"))
@@ -201,11 +203,12 @@ def groups(version):
         fig.text(ax.get_position().x0, top + 0.015, title, fontsize=13, fontweight="bold", color=INK, va="bottom")
     fig.text(M, 0.072, "Women-only and men-only groups include cancers, which get more research", fontsize=10.5, color=MUTED, va="baseline")
     fig.text(M, 0.045, ME_FOOT, fontsize=10.5, color=MUTED, va="baseline")
-    fig.text(M, 0.018, FOOT, fontsize=9.5, color=MUTED, va="baseline")
+    fig.text(M, 0.018, MODEL_FOOT, fontsize=10.5, color=MUTED, va="baseline")
+    fig.text(M, -0.006, FOOT, fontsize=9.5, color=MUTED, va="baseline")  # add_credit grows the figure
     add_credit(fig, version)
     save(fig, os.path.join(HERE, "sex_groups.png"))
 
 
-scatter("v12")
-scatter("v12", wide=True)
-groups("v9")
+scatter("v13")
+scatter("v13", wide=True)
+groups("v10")

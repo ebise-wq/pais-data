@@ -17,7 +17,7 @@ country's research fall short of its burden, and how much does it spend? One pag
 
 | Column | Source |
 |---|---|
-| `me_*`, `me_classic`, `me_post_covid` | ME/CFS burden model (`../global_burden/`), CCC, 2026, both post-COVID routes averaged: median and 90% range |
+| `me_*`, `me_classic`, `me_post_covid` | [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html) (`../global_burden/`), CCC, 2026, both post-COVID routes averaged: median and 90% range |
 | `sev_*_pct` | The model's severity mix for CCC (`MIX` in `../global_burden/me_model.py`; DecodeME and European ME Alliance surveys). The same in every country |
 | `lc_*` | The model's all long COVID for the country; `lc_*_pct` is its split by limitation (ONS survey, winter 2023–24), the same in every country |
 | `lc_without_me` | Median of all long COVID minus median of post-COVID ME. Rough: the model does not give this per country |
@@ -26,8 +26,8 @@ country's research fall short of its burden, and how much does it spend? One pag
 | `*_daly*` | Disease burden in healthy years lost a year (DALYs), same model: `me_daly` all ME/CFS, `me_classic_daly`, `me_post_covid_daly`, `lc_daly` all long COVID with post-COVID ME at the ME/CFS weight, `lc_without_me_daly` = `lc_daly` − `me_post_covid_daly` (medians, rough). For the Euler diagram's Disease burden view |
 | `rnd_*` | `../funding/biomedical_rnd_2024.csv`: public biomedical R&D budget as % of GDP |
 
-The page cites the model as "Rozendal 2026, ME/CFS burden model v11.6": author, the year of the model output and
-the version the global burden page shows. Both come from the files, so they change with a new run.
+The page cites the model as "Rozendal, 2026. ME/CFS burden model.", linked to the global burden page: the one
+citation used everywhere on the site (`MODEL_CITE` in `../tools/build_catalog.py`).
 
 ## Countries
 

@@ -19,7 +19,7 @@ imperfect in both directions. 35 studies are counted under both ME/CFS and long 
 column) for these 24 diseases, `../expanded/per_year_*.csv` for the other 107 of the 120 diseases
 (it skips the 4 causes left out of that comparison), and
 DALYs from `../expanded/burden_interactive_2021-2025.json` (GBD 2023; ME/CFS 17.5M and long COVID
-19.8M from the ME/CFS model, as in the 120-disease comparison). Fibromyalgia, POTS, Gulf War illness,
+19.8M from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), as in the 120-disease comparison). Fibromyalgia, POTS, Gulf War illness,
 Sjögren's, lupus, celiac disease, IBS, post-treatment Lyme and cystic fibrosis are not GBD causes, so
 they have no DALYs. It shows 1996–2025, since 2026 is a partial year. The two sources were pulled on
 different dates (8 and 26 Nov 2026) with their own searches, so the 24 and the 111 are comparable in

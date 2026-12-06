@@ -79,7 +79,7 @@
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v41">
+    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -91,21 +91,21 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, ME/CFS burden model" data-foot-source="PubMed, GBD 2023, ME/CFS burden model" data-dl-ver="v41">
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk-ctry"></div>
     <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country for details.</p>
   </div>
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023" data-dl-ver="v41">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
     <h3 id="bvr-t-rk">Largest papers shortfalls</h3>
     <p class="bvr-sub" id="bvr-s-rk">All 121, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div></div>
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
   </div>
-  <div class="bvr-card" data-foot data-dl-source="PubMed, ClinicalTrials.gov, GBD, ME/CFS model" data-dl-ver="v41">
+  <div class="bvr-card" data-foot data-dl-source="PubMed, ClinicalTrials.gov, GBD, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
     <h3>Does the choice of diseases matter?</h3>
     <p class="bvr-sub">All ME/CFS shortfall and rank, by comparator set.</p>
     <table class="bvr-sens" id="bvr-sens"></table>
@@ -118,13 +118,13 @@
     <summary>Caveats</summary>
     <ul class="bvr-notes">
       <li>How to read a shortfall: across diseases, the number of papers rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the papers the trend predicts for its burden. ME/CFS and long COVID are not part of the trend.</li>
-      <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval). GBD has no figure for ME/CFS or long COVID, so theirs comes from the ME/CFS burden model on this site (v11.2, CCC criteria, 2026, with its 90% range).</li>
+      <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval). GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__</li>
       <li>Which trend: by default every disease is compared with the trend of the 90 common worldwide diseases. You can pick the trend of all 120 in the legend instead. Diseases found mainly in low-income regions get few papers for their burden, because most of that burden falls where little research is done, so including them pulls the trend down and makes every shortfall smaller. Whichever trend you pick is used for every number on the page.</li>
       <li>“Mainly low-income regions” (blue) means diseases much less common in high-income countries: all neglected tropical diseases, plus malaria, tuberculosis, typhoid, measles, rabies, dengue, yellow fever, meningitis, pertussis, hepatitis B, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, maternal haemorrhage, sickle cell disease and thalassaemia. The table “Does the choice of diseases matter?” shows the ME/CFS result against other sets of diseases.</li>
       <li>The trend is rough. Burden explains a bit under half of the differences between diseases (R² 0.43 for papers, 0.41 for trials). A typical disease sits about 3 times (papers) or 4 times (trials) above or below the line; cancers mostly sit above it. The bars show the 90% range: they allow for uncertainty in the burden, in the line itself and in the counts (random seeds 2558632273 and 3208154413).</li>
       <li>Papers are counted by searching titles in PubMed, 2021–2025. Papers titled only “long COVID” are not counted for ME/CFS, so the ME/CFS shortfall is slightly too large. Trials are interventional trials on ClinicalTrials.gov only; trials in other registries are covered further down this page.</li>
       <li>Trial labels are rough. To check them, we read all 51 ME/CFS trials on ClinicalTrials.gov (started 2021–2025) and a random 60 each for multiple sclerosis and rheumatoid arthritis. Many were not mainly about patients with the disease they were listed under (for example cancer fatigue or long COVID trials, or healthy volunteers): 29% for ME/CFS, 17% for MS and 38% for rheumatoid arthritis. In this small sample the error was similar for ME/CFS and the other two diseases, so it should not change the comparison much.</li>
-      <li>Countries: a paper counts for every country with at least one author there (from the author addresses in PubMed). Each country is compared with its own trend. When you pick a country, its own disease burden is used, and the low-income diseases are hidden at first. Its ME/CFS and long COVID burden comes from the ME/CFS model (ringed dots). The model has no figure for China, India or Brazil, so they have no ME/CFS point and drop out of the country list when it uses national burden. GBD has no national data for Brazil yet, so Brazil always uses global burden. Diseases with no papers in a country sit on the “0” line and still count towards its trend.</li>
+      <li>Countries: a paper counts for every country with at least one author there (from the author addresses in PubMed). Each country is compared with its own trend. When you pick a country, its own disease burden is used, and the low-income diseases are hidden at first. Its ME/CFS and long COVID burden (ringed dots) comes from __MODEL__ The model has no figure for China, India or Brazil, so they have no ME/CFS point and drop out of the country list when it uses national burden. GBD has no national data for Brazil yet, so Brazil always uses global burden. Diseases with no papers in a country sit on the “0” line and still count towards its trend.</li>
       <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden stretch the axes and most dots crowd near zero; the 4× and 8× buttons zoom in on the bottom left.</li>
     </ul>
   </details>
@@ -220,11 +220,11 @@ rkTitles();
 // papers and trials share one card: a switch shows one scatter plot at a time. Trials have no country split, so the
 // country picker and burden switch hide in trials view.
 const ptCard=$('bvr-c-papers');let PT='papers';
-const PT_SRC={papers:['PubMed, GBD 2023, ME/CFS burden model',''],trials:['ClinicalTrials.gov, GBD 2023, ME/CFS burden model','ClinicalTrials.gov, GBD 2023, ME/CFS model']};
+const PT_SRC={papers:['PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model.',''],trials:['ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.','']};
 function setPT(m){PT=m;if(!ptCard)return;const tr=m==='trials';ptCard.dataset.m=m;
   ptCard.dataset.dl=m+'-vs-burden';ptCard.dataset.dlCustom='bvr-sc-'+m;ptCard.dataset.dlSource=PT_SRC[m][0];
   if(PT_SRC[m][1])ptCard.dataset.footSource=PT_SRC[m][1];else delete ptCard.dataset.footSource;
-  const f=ptCard.querySelector('.pfoot-src');if(f)f.textContent='Data: '+(PT_SRC[m][1]||PT_SRC[m][0])+' · '+ptCard.dataset.dlVer;
+  const f=ptCard.querySelector('.pfoot-src');if(f)f.innerHTML=window.srcHTML('Data: '+(PT_SRC[m][1]||PT_SRC[m][0])+' · '+ptCard.dataset.dlVer);
   $('bvr-sc-papers').hidden=tr;$('bvr-lg1').hidden=tr;$('bvr-sc-trials').hidden=!tr;$('bvr-lg2').hidden=!tr;
   const pk=ptCard.querySelector('.bvr-pk');if(pk)pk.hidden=tr;
   ptCard.querySelectorAll('.bvr-pt button').forEach(b=>{const on=b.dataset.p===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
@@ -314,7 +314,7 @@ function showTip(t,host,x,y,html){
 }
 function tipHtml(p,m,X){
   const r=p.r,unit=m==='papers'?'Papers':'Trials';
-  const est=p.est===1?' <span>(ME/CFS model, national)</span>':'';
+  const est=p.est===1?'<br><span>Burden: Rozendal, 2026. ME/CFS burden model.</span>':'';
   const cnt=X.ctry?`<span>${unit} 2021–2025:</span> ${p.cnt.toLocaleString('en-US')} <span>(${fmtN(p.n)} a year, trend ${fmtN(p.t)})</span>`
                   :`<span>${unit} a year:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span>`;
   return `<b>${esc(r.label)}</b>
@@ -665,7 +665,7 @@ function exportPng(pid,square){
     x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);  // the SVG has 8px spare on its left: line its edge up with the title
     // footer: source and version, then the credit
     x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;
-    x.fillText((XC.v==='national'?'Data: PubMed, GBD 2023, ME/CFS burden model · ':'Data: PubMed, ClinicalTrials.gov, GBD 2023 · ')+EXP.ver,pad,ch-50);
+    x.fillText((XC.v==='national'?'Data: PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model. · ':'Data: PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model. · ')+EXP.ver,pad,ch-50);
     x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
     x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
     const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle=C.blue;x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
