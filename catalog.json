@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 93,
+  "page_version": 94,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -493,6 +493,7 @@
       "title": "Global ME/CFS burden",
       "folder": "global_burden/",
       "readme": "global_burden/README.md",
+      "author_note": ["Figuring out how many people have a disease is remarkably hard. Despite the fact that there are hundreds of studies, none can be trusted as a single best estimate. Many lack (proper) control groups or have other methodological weaknesses. However, I needed an estimate of the burden of ME/CFS and Long Covid for many of my analyses, and didn't like the lack of rigor in existing estimates.", "Here, I've taken a few of the better studies as reference and attempted to compensate for their weaknesses through various adjustments through extensive back-and-forth with Claude. Any model like this is full of assumptions and judgement calls, all susceptible to bias. As a patient, I have a bias towards not low-balling the disease burden. But I also care about my reputation as someone who values truth and attempts to be accurate. The model is a living work. If I come across relevant evidence (through my own reading or criticism), I will update it."],
       "finding": "A model of how many people worldwide have ME/CFS and how much disease burden it causes, since nobody has counted it. With the Canadian Consensus Criteria, about 45 million people have ME/CFS now (90% range 27–77 million), about half of them post-COVID. That is 17.5 million DALYs a year (9.9–31.7 million), the ME/CFS burden used in the research-vs-burden charts. Strict ICC gives 27 million people, broad Fukuda 80 million. The two routes for post-COVID ME differ 2.4-fold.",
       "charts": [],
       "data": [

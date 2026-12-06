@@ -213,6 +213,10 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+.anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
+  border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
+.anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
+.anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
@@ -439,6 +443,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <h2>Global ME/CFS burden</h2>
       <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/global_burden/README.md" target="_blank" rel="noopener">global_burden/README.md</a></div>
     </header>
+    <aside class="anote" aria-label="Author's note"><div class="anote-h">Author's note</div><p>Figuring out how many people have a disease is remarkably hard. Despite the fact that there are hundreds of studies, none can be trusted as a single best estimate. Many lack (proper) control groups or have other methodological weaknesses. However, I needed an estimate of the burden of ME/CFS and Long Covid for many of my analyses, and didn&#x27;t like the lack of rigor in existing estimates.</p><p>Here, I&#x27;ve taken a few of the better studies as reference and attempted to compensate for their weaknesses through various adjustments through extensive back-and-forth with Claude. Any model like this is full of assumptions and judgement calls, all susceptible to bias. As a patient, I have a bias towards not low-balling the disease burden. But I also care about my reputation as someone who values truth and attempts to be accurate. The model is a living work. If I come across relevant evidence (through my own reading or criticism), I will update it.</p></aside>
     <p class="finding">A model of how many people worldwide have ME/CFS and how much disease burden it causes, since nobody has counted it. With the Canadian Consensus Criteria, about 45 million people have ME/CFS now (90% range 27–77 million), about half of them post-COVID. That is 17.5 million DALYs a year (9.9–31.7 million), the ME/CFS burden used in the research-vs-burden charts. Strict ICC gives 27 million people, broad Fukuda 80 million. The two routes for post-COVID ME differ 2.4-fold.</p>
 <!-- Interactive "Global ME/CFS burden" model for the catalog topic page.
      Made as a stand-alone page in a separate session (v11.2) and moved into the catalog (v11.3: "How it's built" moved from a tab to the bottom;
@@ -1721,7 +1726,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v93 · built 2026-12-06</span>
+  <span class="ver">v94 · built 2026-12-06</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

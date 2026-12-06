@@ -486,6 +486,15 @@ def title_html_of(t, tag="h2", href=None):
     return f"<{tag}>{inner}</{tag}>"
 
 
+def author_note_html(s):
+    """Optional "author_note" (list of paragraphs): a signed note from the author at the top of a topic page."""
+    note = s.get("author_note")
+    if not note:
+        return ""
+    ps = "".join(f"<p>{e(t)}</p>" for t in note)
+    return f'<aside class="anote" aria-label="Author\'s note"><div class="anote-h">Author\'s note</div>{ps}</aside>\n    '
+
+
 def section_html(s, page=False):
     if not page:
         return overview_section(s)
@@ -495,7 +504,7 @@ def section_html(s, page=False):
       {title_html_of(s['title'])}
       <div class="sec-links"><span>Notes:</span>{readme_links(s)}</div>
     </header>
-    <p class="finding">{finding_html(s['finding'])}</p>"""]
+    {author_note_html(s)}<p class="finding">{finding_html(s['finding'])}</p>"""]
     fh = files_html(s)
     if s.get("interactive"):
         # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
@@ -902,6 +911,10 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+.anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
+  border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
+.anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
+.anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;

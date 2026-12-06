@@ -294,6 +294,10 @@
   goes there with `location.replace`; a country without a page, an error or no answer in 4 s shows the list. Its own link
   preview reads "ME/CFS in your country · Data & Graphs", so the card is the same for every recipient.
 
+- Author's note (v94, user's request): a section's `"author_note"` (list of paragraphs, the user's own words; don't
+  reword them) shows as a boxed "Author's note" under the title of its topic page, above the finding (`author_note_html()`).
+  Used on the global ME/CFS burden model page.
+
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
   `tools/build_catalog.py`), linked to `global-burden.html` wherever the page can link: fragments write `__MODEL__` in
