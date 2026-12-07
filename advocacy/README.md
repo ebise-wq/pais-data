@@ -69,7 +69,7 @@ Keep every question optional except 1 and 9, so people with little energy can se
 | Long COVID Moonshot, United States, 2023–2024 | Lisa Kava's reflection in The Sick Times (19 May 2026) | Summary, lessons and links. The Sick Times lets outlets republish its articles free with credit, so the full text could be hosted |
 | Why activism in Germany has been relatively successful, Jan 2026 | Timo Strotmann's blog, parts 1 and 2 (the S4ME forum spells him "Strottman") | Summary, lessons and links. The blog is "all rights reserved": no full text without his permission |
 | 'Recognise ME' citizens' initiative, Netherlands, 2011–2013 | A 2026 conversation between Siebe Rozendal and organisers Mieke Steinberg and Michelle Ouendag; Tweede Kamer documents; Siebe's own timeline | Summary, timeline, lessons and links |
-| ME and long COVID protest, Norway, 28 Oct 2026 | Email from Stine Aasheim (ME-foreldrene) | In `pending/` (git-ignored) until she agrees; not published |
+| A protest in Norway, Oct 2026 | The organisers | In `pending/` (git-ignored) until they agree; not published |
 
 ## Caveats
 

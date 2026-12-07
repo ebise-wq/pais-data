@@ -379,5 +379,5 @@
   Berlin body bags (Oct 2025, from two newspaper previews), the Long COVID Moonshot (US, Lisa Kava in The Sick Times) and
   Timo Strotmann's two-part blog on German activism (spelled "Strottman" on S4ME; all rights reserved, so no full text).
   v96: the Dutch 'Recognise ME' citizens' initiative (2011–2013, through to the ZonMw programme; with a milestones
-  timeline). The Norwegian protest (28 Oct 2026, ME-foreldrene, Stine Aasheim's email) waits in `advocacy/pending/`
-  (git-ignored; preview with `--pending <folder>`) until the user has her permission.
+  timeline). A Norwegian protest (Oct 2026, from the organisers) waits in `advocacy/pending/`
+  (git-ignored; preview with `--pending <folder>`) until the user has their permission.
