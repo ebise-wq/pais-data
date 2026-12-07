@@ -26,14 +26,18 @@ e = html.escape
 
 
 # ---------- content ----------
-def load_entries():
+def load_entries(pending=False):
+    """Entries in advocacy/entries/; with pending=True also those in advocacy/pending/ (git-ignored: entries that wait
+    for the organisers' permission; built only into a local preview with --pending OUTDIR, never into docs/)."""
     out = []
-    for f in sorted(glob.glob("advocacy/entries/*.json")):
+    files = glob.glob("advocacy/entries/*.json") + (glob.glob("advocacy/pending/*.json") if pending else [])
+    for f in sorted(files):
         slug = os.path.basename(f)[:-5]
         en = json.load(open(f))
         en["slug"] = slug
+        en["pending"] = "/pending/" in f
         en["texts"] = {lang: open(p).read() for lang in en.get("text", {})
-                       for p in [f"advocacy/entries/{slug}.{lang}.md"] if os.path.exists(p)}
+                       for p in [f"{os.path.dirname(f)}/{slug}.{lang}.md"] if os.path.exists(p)}
         out.append(en)
     return sorted(out, key=lambda x: x["date"], reverse=True)
 
@@ -212,6 +216,8 @@ details.jump li { margin: 0.2rem 0; break-inside: avoid; }
 .tl h3 { margin: 0; font-size: 1.08rem; color: var(--mint); }
 .tl ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
 .tl li { margin: 0.3rem 0; }
+.tl p.ms { margin: 0.15rem 0 0; }
+.tl p.ms b { font-weight: 600; }
 .theme { margin-top: 1.4rem; }
 .theme h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.7rem; margin: 0; }
 .theme h3 .n { font: 400 0.88rem var(--f-body); color: var(--faint); }
@@ -343,7 +349,7 @@ def hub(entries):
     for en in entries:
         n = len(en.get("lessons", []))
         cards.append(f"""<a class="card" href="{en['slug']}.html">
-  <div class="row"><span class="chip">{e(en['type'])}</span>{overall(en)}{'<span class="chip">Draft</span>' if en.get('draft') else ''}</div>
+  <div class="row"><span class="chip">{e(en['type'])}</span>{overall(en)}{'<span class="chip">Draft</span>' if en.get('draft') else ''}{'<span class="chip s-not">Waiting for permission</span>' if en.get('pending') else ''}</div>
   <h3>{e(en['title'])}</h3>
   <p class="meta">{e(en['date_label'])} · {e(en['place'])}</p>
   <p class="sum">{e(en['summary'])}</p>
@@ -378,10 +384,12 @@ def entry_page(en):
   <h1 class="page">{e(en['title'])}</h1>
   <p class="meta">{e(en['place'])}</p>
   <p class="by">By {e(en['by'])}</p>
+  {'<p class="draft">Not published: waiting for the organisers&rsquo; permission. Local preview only.</p>' if en.get('pending') else ''}
   {'<p class="draft">Draft: the organisers are still finishing this write-up.</p>' if en.get('draft') else ''}
   <p class="lede">{e(en['summary'])}</p>
   <div class="facts">{facts}</div>
   {f'<h2>Goals and outcomes</h2>{goals}' if goals else ''}
+  {milestones(en)}
   <h2>{e(en.get("happened_title", "What happened"))}</h2><ul class="plain">{happened}</ul>"""]
     if top:
         parts.append(f'<h2>Main lessons</h2><ul class="plain">{"".join(f"<li>{e(l["text"])}</li>" for l in top)}</ul>'
@@ -506,8 +514,21 @@ def submit_page():
                     {"@type": "WebPage", "name": "Share your campaign", "url": SITE + "submit.html", "description": desc, "author": PERSON})
 
 
+def milestones(en):
+    """Dated steps from campaign to result ([date, title, detail]), drawn like the lessons page's timeline."""
+    if not en.get("milestones"):
+        return ""
+    secs = "".join(f'<section><h3>{e(d)}</h3><p class="ms"><b>{e(t)}</b>{f"<br>{e(x)}" if x else ""}</p></section>'
+                   for d, t, x in en["milestones"])
+    head = f'<h2>{e(en.get("milestones_title", "Timeline"))}</h2>'
+    return head + f'<div class="tl">{secs}</div>'
+
+
 def main():
-    entries = load_entries()
+    import sys
+    pending = "--pending" in sys.argv   # local preview with entries that wait for permission: --pending OUTDIR
+    out_dir = sys.argv[sys.argv.index("--pending") + 1] if pending else OUT
+    entries = load_entries(pending)
     for en in entries:
         for l in en.get("lessons", []):
             assert l["theme"] in THEMES, (en["slug"], l["theme"])
@@ -515,19 +536,19 @@ def main():
             assert t["phase"] in PHASES, (en["slug"], t["phase"])
         for g in en.get("goals", []):
             assert g["status"] in ADV["outcomes"], (en["slug"], g["status"])
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(out_dir, exist_ok=True)
     pages = {"index.html": hub(entries), "lessons.html": lessons_page(entries), "submit.html": submit_page()}
     pages.update({f"{en['slug']}.html": entry_page(en) for en in entries})
-    for old in glob.glob(f"{OUT}/*.html"):
+    for old in glob.glob(f"{out_dir}/*.html"):
         if os.path.basename(old) not in pages:
             os.remove(old)
     for name, doc in pages.items():
-        open(f"{OUT}/{name}", "w").write(doc)
+        open(f"{out_dir}/{name}", "w").write(doc)
     urls = [SITE] + [SITE + p for p in sorted(pages) if p != "index.html"]
-    open(f"{OUT}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    open(f"{out_dir}/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                          + "".join(f"  <url><loc>{e(u)}</loc><lastmod>{BUILT}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-    open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
-    print(f"Wrote {OUT}/: {len(entries)} campaigns, {len(pages)} pages.")
+    open(f"{out_dir}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    print(f"Wrote {out_dir}/: {len(entries)} campaigns, {len(pages)} pages.")
 
 
 if __name__ == "__main__":

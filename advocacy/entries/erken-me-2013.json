@@ -1,0 +1,62 @@
+{
+  "title": "'Recognise ME' citizens' initiative, Netherlands",
+  "short": "Recognise ME, NL 2013",
+  "date": "2013-10-16",
+  "date_label": "2011–2013",
+  "place": "Netherlands (online and in the street)",
+  "type": "Citizens' initiative (petition)",
+  "by": "patient organisers, among them Mieke Steinberg and Michelle Ouendag. Account from a conversation with Siebe Rozendal (2026) and parliamentary documents",
+  "summary": "A small group of ME patients spent two years collecting signatures for a citizens' initiative, \"Erken Myalgische Encefalomyelitis (ME)\". They asked parliament to recognise ME as a biomedical neuro-immune disease. It was ruled inadmissible on a technicality, but the 54,000 signatures kept it alive. Nine and a half years later the first grants came from a €28.5 million research programme, the one demand that became policy.",
+  "facts": [
+    ["Signatures", "53,958", "validated; about 56,000 in the end"],
+    ["Collecting", "2 years", "autumn 2011 to October 2013"],
+    ["To first grants", "9.5 years", "from submission to April 2023"],
+    ["Programme", "€28.5 million", "over 10 years, to 2031"]
+  ],
+  "goals": [
+    {"goal": "Biomedical research", "status": "achieved", "view": "",
+     "known": "ZonMw's ME/CFS research programme launched in December 2021 (€28.5 million over ten years); the first grants were awarded in April 2023."},
+    {"goal": "Recognition as a neuro-immune disease, distinct from CFS, with the ICC criteria", "status": "not",
+     "known": "The Health Council advised the IOM criteria in 2018, not the ICC.", "view": ""},
+    {"goal": "Training for doctors and a protocol for benefit assessments", "status": "not",
+     "known": "The Health Council advised training for clinicians, clinics at academic hospitals and no CBT/GET requirement in assessments (2018). So far, of its recommendations, only the research programme has been carried out.", "view": ""}
+  ],
+  "milestones_title": "From initiative to research programme",
+  "milestones": [
+    ["Autumn 2011", "First (online) meeting", "Everything still to be worked out, except that there had to be a petition."],
+    ["16 Oct 2013", "Initiative submitted", "53,958 validated signatures. Six demands: recognition as a neuro-immune disease, ME is not CFS, biomedical research, the ICC criteria, training for doctors, an assessment protocol."],
+    ["Feb 2014", "Ruled inadmissible", "Parliament's health committee had discussed the subject in the two years before, which the rules for citizens' initiatives don't allow. The committee still asked the minister for a reply."],
+    ["Mar 2015", "Parliament asks the Health Council for advice", ""],
+    ["Mar 2018", "Health Council advises", "A research programme, training for clinicians, clinics at academic hospitals, the IOM criteria, no CBT/GET requirement in assessments."],
+    ["Dec 2018", "Minister asks ZonMw for a research agenda", ""],
+    ["Dec 2020", "Research agenda completed", ""],
+    ["Dec 2021", "Research programme launches", "Ten years (to 2031), €28.5 million."],
+    ["Apr 2023", "First research grants awarded", ""]
+  ],
+  "happened_title": "How they collected the signatures",
+  "happened": [
+    "Supporters online were asked to get the people around them to sign, and to pass it on.",
+    "The group wrote to doctors and doctors' associations, political parties, MPs, celebrities and civil-society organisations, including many churches (found by searching church websites for email addresses).",
+    "They approached the media actively and persistently.",
+    "Volunteers collected signatures at shopping centres, at running races and at De Kuip, Feyenoord's stadium.",
+    "One healthy volunteer, René Robert, collected many thousands of handwritten signatures by himself, often at his local shopping centre. The patients involved were too ill to do this.",
+    "At first signatures came in slowly. As the petition got more attention it suddenly went fast."
+  ],
+  "lessons": [
+    {"theme": "participation", "top": true, "text": "Ask supporters to collect signatures from the people around them, and to pass the request on."},
+    {"theme": "partners", "text": "Write to everyone with a reason to care: doctors and their associations, parties, MPs, celebrities and civil-society groups such as churches."},
+    {"theme": "media", "text": "Approach the media actively and persistently. The short lines to media and politicians built then still help, years later."},
+    {"theme": "team", "top": true, "text": "Healthy helpers matter: one volunteer collected thousands of signatures in the street, which the patients could not do."},
+    {"theme": "participation", "text": "Combine online and offline signatures: shopping centres, running races and a football stadium."},
+    {"theme": "focus", "text": "Expect a long haul. Signatures came slowly at first and only sped up once the petition got attention."},
+    {"theme": "politics", "top": true, "text": "A formal setback need not end it: ruled inadmissible on a technicality, the initiative still led to a reply, advice and a research programme because of its signatures."},
+    {"theme": "politics", "text": "Check your parliament's rules first. A Dutch citizens' initiative is inadmissible if the subject was debated in the previous two years."},
+    {"theme": "timing", "text": "Policy takes years: 9.5 years from submission to the first research grants."},
+    {"theme": "message", "text": "Of six demands, biomedical research is the one that became policy; recognition and care demands did not."},
+    {"theme": "timing", "text": "A PAIS petition would likely go faster now: long COVID has made the illness known to far more people (Mieke Steinberg)."}
+  ],
+  "links": [
+    {"label": "Tweede Kamer: burgerinitiatief Erken ME (Dutch)", "url": "https://www.tweedekamer.nl/kamerstukken/burgerinitiatieven/erken-me"},
+    {"label": "Committee report on admissibility, Kamerstuk 33758 nr. 21 (Dutch, PDF)", "url": "https://zoek.officielebekendmakingen.nl/dossier/kst-33758-21.pdf"}
+  ]
+}

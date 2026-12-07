@@ -14,7 +14,7 @@ Build: `python3 -I tools/build_advocacy.py` (also run by `tools/build_catalog.py
 - `entries/<slug>.json`: one campaign or reflection. Fields: `title`, `short` (for tags), `date` (for sorting), `date_label`, `place`,
   `type`, `by`, `draft`, `summary`, `facts` ([label, value, detail]), `goals` (goal, `status`, organisers' `view`, what is
   `known`), `happened` (and `happened_title`), `lessons` (`theme`, `text`, `top` for the main ones), `timeline` (`phase`, `text`), `text`
-  (languages of the full text, original first), `text_default`, `translation_note`, `text_licence`, `text_note` (where the full text is, when it isn't hosted), `links`, `missing`. A reflection on a whole movement can leave `goals` empty.
+  (languages of the full text, original first), `text_default`, `translation_note`, `text_licence`, `text_note` (where the full text is, when it isn't hosted), `milestones` ([date, title, detail], shown as a timeline on the entry page) with `milestones_title`, `links`, `missing`. A reflection on a whole movement can leave `goals` empty.
 - `entries/<slug>.<lang>.md`: the full write-up. Markdown subset: `##` / `###` headings, numbered and `-` lists nested
   by indentation (nested numbered lists show as a, b, c), `**bold**`, `*italic*`, `[text](url)`.
 
@@ -28,6 +28,12 @@ Build: `python3 -I tools/build_advocacy.py` (also run by `tools/build_catalog.py
 - Full texts are hosted as HTML (readable on phones, findable, translatable), in the original language and in English.
   Machine translations are marked until the authors check them.
 - Outside material without the organisers' permission gets a summary and links only (e.g. the Berlin body bags).
+
+## Entries waiting for permission
+
+Entries whose organisers haven't agreed yet go in `advocacy/pending/` (same files as `entries/`). It is git-ignored,
+because the repo is public: nothing there is published. `python3 -I tools/build_advocacy.py --pending <folder>`
+builds a local preview with them (marked "Not published"). Once permission comes, move the files to `entries/`.
 
 ## Moderation
 
@@ -62,6 +68,8 @@ Keep every question optional except 1 and 9, so people with little energy can se
 | 100 body bags at the research ministry, Berlin, Oct 2025 | Berliner Kurier (13 Oct 2025), Berliner Zeitung (12 Oct 2025), a Reddit post | Summary and links only |
 | Long COVID Moonshot, United States, 2023–2024 | Lisa Kava's reflection in The Sick Times (19 May 2026) | Summary, lessons and links. The Sick Times lets outlets republish its articles free with credit, so the full text could be hosted |
 | Why activism in Germany has been relatively successful, Jan 2026 | Timo Strotmann's blog, parts 1 and 2 (the S4ME forum spells him "Strottman") | Summary, lessons and links. The blog is "all rights reserved": no full text without his permission |
+| 'Recognise ME' citizens' initiative, Netherlands, 2011–2013 | A 2026 conversation between Siebe Rozendal and organisers Mieke Steinberg and Michelle Ouendag; Tweede Kamer documents; Siebe's own timeline | Summary, timeline, lessons and links |
+| ME and long COVID protest, Norway, 28 Oct 2026 | Email from Stine Aasheim (ME-foreldrene) | In `pending/` (git-ignored) until she agrees; not published |
 
 ## Caveats
 

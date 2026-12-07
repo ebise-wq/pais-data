@@ -359,7 +359,7 @@
   interactive has `"after_charts": true` (a builder option) so chart A's PNG comes first on the topic page. Chart B's PNGs
   are `"old"`; `plot_stack.py --png` redraws them.
 
-## Advocacy pages (v94-95, user's request)
+## Advocacy pages (v94-96, user's request)
 - Campaign write-ups and lessons for organisers, in `advocacy/` (README there: fields, moderation, Tally form questions),
   built by `tools/build_advocacy.py` into `docs/advocacy/` (hub, one page per campaign, `lessons.html`, `submit.html`,
   own sitemap and robots.txt). `build_catalog.py` runs it at the end, and leaves `advocacy/` out of the catalog check.
@@ -378,3 +378,6 @@
 - Entries so far (v95): the PAIS Protestwake (25 Oct 2026, the user's own team; draft, outcomes to be added by them), the
   Berlin body bags (Oct 2025, from two newspaper previews), the Long COVID Moonshot (US, Lisa Kava in The Sick Times) and
   Timo Strotmann's two-part blog on German activism (spelled "Strottman" on S4ME; all rights reserved, so no full text).
+  v96: the Dutch 'Recognise ME' citizens' initiative (2011–2013, through to the ZonMw programme; with a milestones
+  timeline). The Norwegian protest (28 Oct 2026, ME-foreldrene, Stine Aasheim's email) waits in `advocacy/pending/`
+  (git-ignored; preview with `--pending <folder>`) until the user has her permission.
