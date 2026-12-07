@@ -1,0 +1,32 @@
+{
+  "title": "100 body bags at the research ministry, Berlin",
+  "short": "Body bags, Berlin 2025",
+  "date": "2025-10-15",
+  "date_label": "October 2025",
+  "place": "Federal Ministry of Research (BMFTR), Berlin, Germany",
+  "type": "Silent protest",
+  "by": "Parents of children with ME/CFS (#mein-kind-kann-nicht-mehr)",
+  "summary": "Parents of children with ME/CFS and post-COVID hung a hundred empty body bags on a construction fence outside Germany's research ministry, next to photos of patients. The bags stood for the most severely ill, who feel \"buried alive\". They asked for more money for research and medicines, and for a meeting with the minister.",
+  "facts": [
+    ["Body bags", "100", "on a 50 m construction fence"],
+    ["Banner", "“Staatsversagen”", "“state failure”"],
+    ["Their figures", "1.5 million", "ill, €63 billion in damage, zero medicines"]
+  ],
+  "goals": [
+    {"goal": "More money for research into ME/CFS and post-COVID, and for medicines", "status": "unknown", "view": "",
+     "known": "The organiser said only €15 million a year was planned for basic and drug research. We found no report of what followed."},
+    {"goal": "A meeting with research minister Dorothee Bär or her state secretary", "status": "unknown", "view": "",
+     "known": "The organiser had asked for weeks without getting an appointment. We found no report of a meeting."}
+  ],
+  "happened": [
+    "Two Berlin newspapers announced the protest beforehand (12 and 13 October 2025).",
+    "We found no report of the day itself: how many people came, or how the ministry responded."
+  ],
+  "lessons": [],
+  "missing": "The organisers haven't published lessons yet. If you know them, ask them to share their story.",
+  "links": [
+    {"label": "Berliner Kurier, 13 Oct 2025: Hundert Leichensäcke für die Ministerin (German)", "url": "https://www.berliner-kurier.de/berlin/hundert-leichensaecke-fuer-die-ministerin-staatsversagen-li.2361728"},
+    {"label": "Berliner Zeitung, 12 Oct 2025: „Lebendig begraben“ (German, paywall)", "url": "https://www.berliner-zeitung.de/mensch-metropole/lebendig-begraben-patienten-mit-post-covid-und-fatigue-haengen-in-berlin-leichensaecke-auf-li.2361540"},
+    {"label": "Post on Reddit (r/cfs)", "url": "https://www.reddit.com/r/cfs/comments/1o7hmph/demonstration_in_front_of_the_german_ministery_of/"}
+  ]
+}

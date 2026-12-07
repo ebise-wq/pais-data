@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://advocacy.howtosolveadisease.org/sitemap.xml

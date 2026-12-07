@@ -1,0 +1,52 @@
+{
+  "site": "https://advocacy.howtosolveadisease.org/",
+  "title": "Advocacy",
+  "tagline": "What organisers learned from their campaigns for ME/CFS, long COVID and other PAIS.",
+  "tally_form": "",
+  "outcomes": {
+    "achieved": "Achieved",
+    "partly": "Partly achieved",
+    "not": "Not achieved",
+    "early": "Too early to tell",
+    "unknown": "Outcome unknown",
+    "pending": "To be added by the organisers"
+  },
+  "themes": [
+    ["focus", "Focus and capacity"],
+    ["team", "Team"],
+    ["message", "Message and form"],
+    ["timing", "Timing"],
+    ["place", "Location and permits"],
+    ["money", "Money"],
+    ["partners", "Patient organisations"],
+    ["politics", "Politicians"],
+    ["media", "Press"],
+    ["social", "Social media"],
+    ["participation", "Involving patients and loved ones"],
+    ["access", "Health, safety and access"],
+    ["day", "On the day"]
+  ],
+  "phases": [
+    ["3m", "3 months before"],
+    ["early", "Early on"],
+    ["2w", "Last 2 weeks"],
+    ["1w", "Last week"],
+    ["3d", "Last few days"],
+    ["day", "On the day"],
+    ["after", "Right after"]
+  ],
+  "synthesis": [
+    {"text": "Keep it simple and stick to the plan. Energy and time run out long before money does.", "from": ["protestwake-2026"]},
+    {"text": "Split the work: patients on the message and content, healthy allies on the practical tasks.", "from": ["protestwake-2026"]},
+    {"text": "Time the action to politics, for example right after a budget debate, not to what is convenient.", "from": ["protestwake-2026"]},
+    {"text": "Journalists decide in the last three days. Have patients ready to tell their own story.", "from": ["protestwake-2026"]},
+    {"text": "Loved ones bring the crowd, so speak to them directly.", "from": ["protestwake-2026"]},
+    {"text": "Keep taking part simple for patients with brain fog, and ask consent before using names and photos.", "from": ["protestwake-2026"]},
+    {"text": "Both actions so far used a strong image of loss (flowers and names; empty body bags), not only slogans.", "from": ["protestwake-2026", "bodybags-berlin-2025"]}
+  ],
+  "wanted": [
+    {"title": "NietHersteld protest, The Hague, 2025", "note": "About 1,500 people came; €46,000 raised."},
+    {"title": "Liegenddemos, Germany", "note": "Lying-down protests held around ME/CFS Awareness Day (12 May) in many cities."},
+    {"title": "#MillionsMissing (#MEAction)", "note": "Empty shoes for the people missing from public life."}
+  ]
+}

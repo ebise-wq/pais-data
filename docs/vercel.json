@@ -1,8 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": { "api/country.js": { "maxDuration": 5 } },
-  "rewrites": [
-    { "source": "/mycountry", "destination": "/mycountry.html" },
-    { "source": "/mycountry/", "destination": "/mycountry.html" }
+  "routes": [
+    { "src": "/", "has": [{ "type": "host", "value": "advocacy.howtosolveadisease.org" }], "dest": "/advocacy/index.html" },
+    { "src": "/(?!advocacy/|_vercel/|api/)(.+)", "has": [{ "type": "host", "value": "advocacy.howtosolveadisease.org" }], "dest": "/advocacy/$1" },
+    { "handle": "filesystem" },
+    { "src": "/mycountry/?", "dest": "/mycountry.html" }
   ]
 }

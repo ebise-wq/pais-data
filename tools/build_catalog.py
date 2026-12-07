@@ -42,7 +42,7 @@ SITE = CAT["site"]
 # File types that count as outputs. Anything with these extensions must be in the catalog.
 OUTPUT_EXT = (".png", ".svg", ".csv", ".json", ".gz", ".txt")
 NOT_OUTPUTS = {"catalog.json", "LICENSE", "vercel.json"}
-NOT_OUTPUT_DIRS = ("tools/", "docs/", ".claude/", ".github/")
+NOT_OUTPUT_DIRS = ("tools/", "docs/", ".claude/", ".github/", "advocacy/")  # advocacy/: page content, built by tools/build_advocacy.py
 
 
 def git_date(paths):
@@ -1426,6 +1426,13 @@ sub_html = e(CAT["subtitle"]).replace("?", "<span>?</span>", 1)
 FULL_TITLE = f"{CAT['title']} · {CAT['subtitle']}"
 
 
+def adv_a():
+    """Footer link to the advocacy pages (tools/build_advocacy.py). Relative on the site, so it works on branch previews;
+    the advocacy pages' canonical tags name advocacy.howtosolveadisease.org."""
+    tab = ' target="_blank" rel="noopener"' if PAGE_BASE else ""
+    return f'<a href="{e(PAGE_BASE)}advocacy/"{tab}>Campaign lessons</a>'
+
+
 def blog_a(text, cls=""):
     """A link to the Substack. Same tab on the site (it is one site with the blog); a new tab in the
     claude.ai artifact copy, whose viewer blocks leaving the page."""
@@ -1453,7 +1460,7 @@ def body():
 <footer class="wrap">
   {licence_html()}
   <span class="stats">{n_charts} charts · {n_data} data files · {link(TREE, "code and data on GitHub")}</span>
-  <span>Blog: {blog_a(e(CAT["subtitle"]))}</span>
+  <span>Blog: {blog_a(e(CAT["subtitle"]))} · {adv_a()}</span>
   <span class="ver">v{version} · built {built}</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
@@ -1476,7 +1483,7 @@ def topic_body(s):
 <footer class="wrap">
   {licence_html()}
   <span>{link(TREE, "Code and data on GitHub")}</span>
-  <span>Blog: {blog_a(e(CAT["subtitle"]))}</span>
+  <span>Blog: {blog_a(e(CAT["subtitle"]))} · {adv_a()}</span>
   <span class="ver">v{version} · built {built}</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
@@ -1835,7 +1842,7 @@ def country_body(r):
 <footer class="wrap">
   {licence_html()}
   <span>{link(TREE, "Code and data on GitHub")}</span>
-  <span>Blog: {blog_a(e(CAT["subtitle"]))}</span>
+  <span>Blog: {blog_a(e(CAT["subtitle"]))} · {adv_a()}</span>
   <span class="ver">v{version} · built {built}</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
@@ -1864,7 +1871,7 @@ def mycountry_body():
 </main>
 <footer class="wrap">
   {licence_html()}
-  <span>Blog: {blog_a(e(CAT["subtitle"]))}</span>
+  <span>Blog: {blog_a(e(CAT["subtitle"]))} · {adv_a()}</span>
   <span class="ver">v{version} · built {built}</span>
 </footer>
 </div>
@@ -2079,4 +2086,5 @@ gen = (f"{START}\n<!-- Made by tools/build_catalog.py from catalog.json. Do not 
 head, rest = readme.split(START, 1)
 open("README.md", "w").write(head + gen + rest.split(END, 1)[1])
 
+subprocess.run([sys.executable, "-I", os.path.join("tools", "build_advocacy.py")], check=True)
 print(f"Wrote docs/index.html, {len(sections)} topic pages and README.md: {n_charts} charts, {n_data} data files, page v{version}.")

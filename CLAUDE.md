@@ -358,3 +358,22 @@
   the chart for a period's numbers (count, share and, for papers, the 95% range; `ranges()` in `plot_stack.py`). The
   interactive has `"after_charts": true` (a builder option) so chart A's PNG comes first on the topic page. Chart B's PNGs
   are `"old"`; `plot_stack.py --png` redraws them.
+
+## Advocacy pages (v94, user's request)
+- Campaign write-ups and lessons for organisers, in `advocacy/` (README there: fields, moderation, Tally form questions),
+  built by `tools/build_advocacy.py` into `docs/advocacy/` (hub, one page per campaign, `lessons.html`, `submit.html`,
+  own sitemap and robots.txt). `build_catalog.py` runs it at the end, and leaves `advocacy/` out of the catalog check.
+- Address: https://advocacy.howtosolveadisease.org/ (chosen over moving everything to paths: Substack can't serve a
+  /blog path). `docs/vercel.json` uses `routes` (not `rewrites`, which lose to files on disk such as `index.html`):
+  requests for that host go to `/advocacy/...`, except `_vercel/` and `api/`; then the filesystem; then /mycountry.
+  The user has to add the domain to the Vercel project. Pages are also served at data.../advocacy/ (canonical tags
+  name the advocacy host); data-site footers link there relatively ("Campaign lessons"). Once the domain works, a
+  redirect from data.../advocacy/ to it could be added.
+- Same Forest glass look, its own compact CSS (one 46rem column); the version in its footer is `page_version`.
+- Each goal gets an outcome (achieved / partly / not / too early / unknown / to be added), with the organisers' view
+  next to what is known; no single success verdict. The lessons page says how many campaigns each point rests on.
+- Full texts are in the original language plus English (`<slug>.<lang>.md`); machine translations are marked.
+  Contact lists, contact details and patients' photos stay out; outside material without permission gets a summary
+  and links only. The repo is public, so anything committed here is published.
+- Entries so far: the PAIS Protestwake (25 Oct 2026, the user's own team; draft, outcomes to be added by them) and the
+  Berlin body bags (Oct 2025, from two newspaper previews).
