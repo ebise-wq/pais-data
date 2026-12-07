@@ -18,7 +18,9 @@
   is not found. Vercel domains: howtosolveadisease.org redirects (308) to data; www redirects (307) to the
   Substack until the user pays for Substack's custom domain, which will then take over www. `"blog"` is
   https://www.howtosolveadisease.org/ so links keep working after that switch. (The project also lists
-  viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.)
+  viralpersistence.substack.com, added by the user as the redirect target; it can never verify, which is harmless.
+  The Substack was renamed to howtosolveadisease.substack.com (seen 2026-12-07); the old address 301-redirects there,
+  so www currently takes two hops until its redirect in the Vercel dashboard is pointed at the new address.)
 - Analytics (v82): Vercel Web Analytics is on in the Vercel project. `ANALYTICS` in `tools/build_catalog.py` puts
   Vercel's script (`/_vercel/insights/script.js`, served by Vercel on the site's domain) in every real page; not in
   the redirect stubs or the artifact copy. Visits count only once the change is on `main` (production). Vercel's AI
@@ -64,7 +66,7 @@
 - Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
   user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
   accent colour.
-- Blog links (v43): the blog is the Substack (https://viralpersistence.substack.com/; siebepersists.substack.com is only the
+- Blog links (v43): the blog is the Substack (https://howtosolveadisease.substack.com/, formerly viralpersistence.substack.com; siebepersists.substack.com is only the
   user's profile), linked through `"blog"` in `catalog.json` = https://www.howtosolveadisease.org/, which redirects there. "How To Solve A Disease?" under the title links to it, and a
   small "Read the blog →" button with a mint outline (v45, chosen from six options) sits on the same line, right after it (v44, user's request; "Blog →" below 520px
   wide so it stays on that line on phones). Topic pages have "Blog →" at the right of the "← All topics"
