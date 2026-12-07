@@ -97,93 +97,134 @@
   ],
   "synthesis": [
     {
-      "text": "Keep it simple: one clear ask, one plan. Energy runs out long before money does.",
-      "from": [
-        "protestwake-2026",
-        "long-covid-moonshot-us"
+      "title": "What the results suggest",
+      "note": "From the goals with a known result. Too few to be sure.",
+      "points": [
+        {
+          "text": "The wins came through routes that already existed: a vote on the budget, an existing research programme, freedom-of-information law. Asks for a new law or a big new budget stalled. An existing route is no guarantee: a planned CDC increase was lost to border-wall spending.",
+          "from": [
+            "nl-longcovid-clinics-2024",
+            "solve-me-funding-plan-us",
+            "pace-data-foi-2016",
+            "long-covid-moonshot-us"
+          ]
+        },
+        {
+          "text": "Every win was money or data. No campaign has yet won a change in how doctors and benefit assessors see the illness, or training for them.",
+          "from": [
+            "erken-me-2013",
+            "nl-longcovid-clinics-2024",
+            "solve-me-funding-plan-us",
+            "liegenddemo-germany"
+          ]
+        },
+        {
+          "text": "Make the ask binding, and say where the money comes from. The minister ignored motions for clinics; an amendment, paid from the ministry's underspend, passed.",
+          "from": [
+            "nl-longcovid-clinics-2024"
+          ]
+        },
+        {
+          "text": "Timing can make or break a campaign. A budget vote gave the clinics petition its moment. Elections and a gridlocked Congress slowed or stopped both US campaigns.",
+          "from": [
+            "nl-longcovid-clinics-2024",
+            "long-covid-moonshot-us",
+            "solve-me-funding-plan-us"
+          ]
+        },
+        {
+          "text": "Most wins took years: 2 for the Defense research programme, 2.5 for the PACE data, 9.5 for the first Dutch research grants. The fast one, 10 days of signatures for the clinics, built on motions passed earlier.",
+          "from": [
+            "solve-me-funding-plan-us",
+            "pace-data-foi-2016",
+            "erken-me-2013",
+            "nl-longcovid-clinics-2024"
+          ]
+        },
+        {
+          "text": "Cross-party support came with the wins: equal co-sponsors from both parties in the US, hesitant parties won over in the Dutch vote.",
+          "from": [
+            "solve-me-funding-plan-us",
+            "nl-longcovid-clinics-2024"
+          ]
+        },
+        {
+          "text": "A win can run out. The clinics' money ends after 2026, and the Dutch long COVID research fund was nearly empty by late 2025. Plan the follow-up.",
+          "from": [
+            "nl-longcovid-clinics-2024",
+            "niethersteld-2025",
+            "erken-me-2013"
+          ]
+        }
       ]
     },
     {
-      "text": "Pace yourself and share the load. Healthy allies, paid advocates and good collaborators keep patients from burning out.",
-      "from": [
-        "protestwake-2026",
-        "long-covid-moonshot-us",
-        "erken-me-2013",
-        "plrc-reflection-2025",
-        "solve-me-funding-plan-us"
-      ]
-    },
-    {
-      "text": "Ask for something concrete, with money attached, in a form that binds: an amendment rather than a motion. Research funding was won more often than recognition or care.",
-      "from": [
-        "nl-longcovid-clinics-2024",
-        "erken-me-2013",
-        "liegenddemo-germany"
-      ]
-    },
-    {
-      "text": "Stay out of party politics: approach every party and keep cross-party support.",
-      "from": [
-        "solve-me-funding-plan-us",
-        "protestwake-2026",
-        "nl-longcovid-clinics-2024"
-      ]
-    },
-    {
-      "text": "Work together: treat ME/CFS and long COVID as one group of post-infectious illnesses, and learn from other illnesses.",
-      "from": [
-        "germany-strotmann-2026",
-        "protestwake-2026",
-        "plrc-reflection-2025"
-      ]
-    },
-    {
-      "text": "Use a strong image of who is missing: flowers and names, empty wheelchairs, beds, body bags, people lying down.",
-      "from": [
-        "protestwake-2026",
-        "niethersteld-2025",
-        "bodybags-berlin-2025",
-        "liegenddemo-germany",
-        "germany-strotmann-2026"
-      ]
-    },
-    {
-      "text": "Let people take part from bed: livestreams, speeches by video, online signatures and legal routes that need no travel.",
-      "from": [
-        "niethersteld-2025",
-        "protestwake-2026",
-        "pace-data-foi-2016"
-      ]
-    },
-    {
-      "text": "Make it easy for the press: patients ready to tell their story at short notice, photos and fact sheets at hand. Local media reach decision-makers too.",
-      "from": [
-        "protestwake-2026",
-        "long-covid-moonshot-us",
-        "germany-strotmann-2026"
-      ]
-    },
-    {
-      "text": "Time it to politics, such as a budget debate or a vote. Elections and coalition talks can open or close the window.",
-      "from": [
-        "protestwake-2026",
-        "long-covid-moonshot-us",
-        "nl-longcovid-clinics-2024",
-        "solve-me-funding-plan-us"
-      ]
-    },
-    {
-      "text": "Expect a long haul, and plan the follow-up: wins often take years, and temporary money runs out.",
-      "from": [
-        "erken-me-2013",
-        "nl-longcovid-clinics-2024",
-        "pace-data-foi-2016"
-      ]
-    },
-    {
-      "text": "Loved ones bring the crowd, so speak to them directly.",
-      "from": [
-        "protestwake-2026"
+      "title": "What organisers advise",
+      "note": "Advice that comes back across write-ups. Not tested against results.",
+      "points": [
+        {
+          "text": "Plan around energy, not money. Keep to one simple ask and one plan, and say no to the rest.",
+          "from": [
+            "protestwake-2026",
+            "long-covid-moonshot-us",
+            "plrc-reflection-2025"
+          ]
+        },
+        {
+          "text": "Share the load. Healthy helpers do the practical work, paid advocates carry what ill volunteers can't. Several organisers burned out.",
+          "from": [
+            "protestwake-2026",
+            "erken-me-2013",
+            "solve-me-funding-plan-us",
+            "plrc-reflection-2025",
+            "long-covid-moonshot-us"
+          ]
+        },
+        {
+          "text": "Have the lobbying ready. Ask for meetings, which are rarely refused, and do the homework for policymakers. Media attention opens a short window.",
+          "from": [
+            "solve-me-funding-plan-us",
+            "long-covid-moonshot-us",
+            "protestwake-2026"
+          ]
+        },
+        {
+          "text": "Build media attention on purpose: local papers, science journalists, TV, and patients ready to tell their story at short notice.",
+          "from": [
+            "germany-strotmann-2026",
+            "protestwake-2026",
+            "long-covid-moonshot-us",
+            "erken-me-2013",
+            "nl-longcovid-clinics-2024"
+          ]
+        },
+        {
+          "text": "Show who is missing: flowers with names, empty wheelchairs, beds, body bags, people lying down. Whether these images changed decisions is not known.",
+          "from": [
+            "protestwake-2026",
+            "niethersteld-2025",
+            "bodybags-berlin-2025",
+            "liegenddemo-germany",
+            "germany-strotmann-2026"
+          ]
+        },
+        {
+          "text": "Let people take part from bed: livestreams, speeches by video, online signatures and legal routes that need no travel.",
+          "from": [
+            "niethersteld-2025",
+            "protestwake-2026",
+            "erken-me-2013",
+            "pace-data-foi-2016"
+          ]
+        },
+        {
+          "text": "Work together across post-infectious illnesses, and learn from patients who have been ill longer.",
+          "from": [
+            "germany-strotmann-2026",
+            "protestwake-2026",
+            "plrc-reflection-2025"
+          ]
+        }
       ]
     }
   ],

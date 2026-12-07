@@ -9,8 +9,8 @@ Build: `python3 -I tools/build_advocacy.py` (also run by `tools/build_catalog.py
 ## Files
 
 - `site.json`: the site address, the Tally form id (`tally_form`, empty until the form exists), outcome labels, the
-  themes and timeline phases that lessons are tagged with, the cross-campaign summary (`synthesis`, each point with the
-  campaigns it comes from) and the "write-ups we'd like to add" list.
+  themes and timeline phases that lessons are tagged with, the cross-campaign summary (`synthesis`: groups, each with a title, a note and points that name the
+  campaigns they come from) and the "write-ups we'd like to add" list.
 - `entries/<slug>.json`: one campaign or reflection. Fields: `title`, `short` (for tags), `date` (for sorting), `date_label`, `place`,
   `type`, `by`, `draft`, `summary`, `facts` ([label, value, detail]), `goals` (goal, `status`, organisers' `view`, what is
   `known`), `happened` (and `happened_title`), `lessons` (`theme`, `text`, `top` for the main ones), `timeline` (`phase`, `text`), `text`

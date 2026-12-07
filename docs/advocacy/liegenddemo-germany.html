@@ -117,7 +117,10 @@ details.jump ol { margin: 0.5rem 0 0; padding-left: 1.2rem; columns: 2 14rem; }
 details.jump li { margin: 0.2rem 0; break-inside: avoid; }
 .tr-note { font-size: 0.88rem; color: var(--faint); margin: 0.2rem 0 0; }
 /* lessons page */
-.synth { list-style: none; padding: 0; margin: 1rem 0 0; counter-reset: s; }
+.synth-wrap { counter-reset: s; }
+.synth-wrap h3 { margin: 1.6rem 0 0; }
+.synth-wrap > .note { margin: 0.2rem 0 0; }
+.synth { list-style: none; padding: 0; margin: 0.6rem 0 0; }
 .synth li { position: relative; padding: 0.85rem 1rem 0.85rem 3.1rem; margin-top: 0.6rem; border-radius: 12px; background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line); counter-increment: s; font-size: 1.04rem; }
 .synth li::before { content: counter(s); position: absolute; left: 1rem; top: 0.8rem; font: 700 1.25rem/1.3 var(--f-display); color: var(--peach); }
@@ -184,7 +187,7 @@ footer .ver { color: var(--faint); font: 400 0.78rem var(--f-mono); }
   translations here are <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: share them with credit to
   &ldquo;Siebe Rozendal · How To Solve A Disease?&rdquo; and the organisers. Nothing here is legal advice; rules differ by country and city.</p>
   <span><a href="https://data.howtosolveadisease.org/">Data &amp; Graphs</a> · Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v97 · built 2026-12-07</span>
+  <span class="ver">v98 · built 2026-12-07</span>
 </footer>
 
 </body>

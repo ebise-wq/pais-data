@@ -203,7 +203,10 @@ details.jump ol { margin: 0.5rem 0 0; padding-left: 1.2rem; columns: 2 14rem; }
 details.jump li { margin: 0.2rem 0; break-inside: avoid; }
 .tr-note { font-size: 0.88rem; color: var(--faint); margin: 0.2rem 0 0; }
 /* lessons page */
-.synth { list-style: none; padding: 0; margin: 1rem 0 0; counter-reset: s; }
+.synth-wrap { counter-reset: s; }
+.synth-wrap h3 { margin: 1.6rem 0 0; }
+.synth-wrap > .note { margin: 0.2rem 0 0; }
+.synth { list-style: none; padding: 0; margin: 0.6rem 0 0; }
 .synth li { position: relative; padding: 0.85rem 1rem 0.85rem 3.1rem; margin-top: 0.6rem; border-radius: 12px; background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line); counter-increment: s; font-size: 1.04rem; }
 .synth li::before { content: counter(s); position: absolute; left: 1rem; top: 0.8rem; font: 700 1.25rem/1.3 var(--f-display); color: var(--peach); }
@@ -431,7 +434,15 @@ def src_chips(slugs, by_slug):
 def lessons_page(entries):
     by_slug = {en["slug"]: en for en in entries}
     n_text = sum(1 for en in entries if en.get("lessons"))
-    synth = "".join(f'<li>{e(s["text"])}<div class="src">{src_chips(s["from"], by_slug)}</div></li>' for s in ADV["synthesis"])
+    synth = "".join(
+        f'<h3>{e(g["title"])}</h3><p class="note">{e(g["note"])}</p><ol class="synth">'
+        + "".join(f'<li>{e(s["text"])}<div class="src">{src_chips(s["from"], by_slug)}</div></li>' for s in g["points"])
+        + "</ol>" for g in ADV["synthesis"])
+    goals = [g["status"] for en in entries if not en.get("pending") for g in en.get("goals", [])]
+    known = {k: goals.count(k) for k in ("achieved", "partly", "not")}
+    tally = (f'{len(goals)} goals in {sum(1 for en in entries if en.get("goals") and not en.get("pending"))} campaigns: '
+             f'{known["achieved"]} achieved, {known["partly"]} partly, {known["not"]} not; '
+             f'the other {len(goals) - sum(known.values())} unknown or too early.')
     phases = []
     for pid, label in ADV["phases"]:
         items = [(en, t) for en in entries for t in en.get("timeline", []) if t["phase"] == pid]
@@ -453,7 +464,8 @@ def lessons_page(entries):
   <h1 class="page">Lessons across campaigns</h1>
   <p class="meta">From {len(entries)} campaigns and reflections so far, {n_text} with lessons. Read them as experiences, not proven rules.</p>
   <h2>In short</h2>
-  <ol class="synth">{synth}</ol>
+  <p class="meta">{tally} Write-ups of failures are rare, so the picture leans towards what worked.</p>
+  <div class="synth-wrap">{synth}</div>
   <h2>When to do what</h2>
   <p class="note">The run-up to a protest, from {" and ".join(by_slug[s]["title"] for s in tl_from)}.</p>
   <div class="tl">{"".join(phases)}</div>
