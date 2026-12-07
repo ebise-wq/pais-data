@@ -1,0 +1,97 @@
+{
+  "title": "Solve ME's plan for federal ME/CFS funding, United States",
+  "short": "Solve ME plan, US",
+  "date": "2020-02-20",
+  "date_label": "2017–2020",
+  "place": "United States",
+  "type": "Lobbying campaign",
+  "by": "Emily Taylor, advocacy director of the Solve ME/CFS Initiative, interviewed by Cort Johnson (Health Rising, February 2020)",
+  "summary": "A paid, full-time advocate ran a five-year plan to raise federal funding for ME/CFS, with an annual advocacy day and patients lobbying their own representatives. Three years in, there were symbolic wins (a unanimous Senate resolution), a real one (ME/CFS added to a $350 million Defense Department research programme) and setbacks (a planned increase for the CDC lost to border-wall spending).",
+  "facts": [
+    [
+      "Meetings",
+      "185",
+      "with Congress in 2019, 23 with members"
+    ],
+    [
+      "Advocates",
+      "240",
+      "registered for Advocacy Day 2019"
+    ],
+    [
+      "Refused",
+      "2%",
+      "of 239 meeting requests"
+    ],
+    [
+      "Florida",
+      "27 of 27",
+      "House members signed a letter to NIH"
+    ]
+  ],
+  "goals": [
+    {
+      "goal": "A bill that greatly increases funding for ME/CFS",
+      "status": "unknown",
+      "view": "Taylor said the campaign was further along than she expected in year three.",
+      "known": "No such bill had passed by February 2020; we haven't checked what happened since."
+    },
+    {
+      "goal": "ME/CFS in the Defense Department's Peer-Reviewed Medical Research Program",
+      "status": "achieved",
+      "view": "",
+      "known": "Added after about two years of work."
+    },
+    {
+      "goal": "Raise the CDC's ME/CFS budget to about $10 million",
+      "status": "not",
+      "view": "",
+      "known": "The line was kept, but the increase was lost when funds were moved to the border wall."
+    }
+  ],
+  "happened": [
+    "The Senate passed a resolution on ME/CFS unanimously in May 2019. It has no force of law.",
+    "Its co-sponsors were kept at one Democrat for every Republican.",
+    "The House required the health department to submit a plan on ME/CFS care and drug development within 90 days.",
+    "Attempts to attach ME/CFS language to other bills all failed."
+  ],
+  "lessons": [
+    {
+      "theme": "politics",
+      "top": true,
+      "text": "Keep the issue non-partisan on purpose, for example with equal numbers of co-sponsors from both parties."
+    },
+    {
+      "theme": "politics",
+      "top": true,
+      "text": "A few strong relationships matter more than many contacts. Building a champion in the Senate took years."
+    },
+    {
+      "theme": "politics",
+      "text": "Ask for meetings: only 2% of 239 requests were refused."
+    },
+    {
+      "theme": "participation",
+      "text": "A handful of patients and carers emailing and calling for a week got all 27 Florida representatives to sign a letter."
+    },
+    {
+      "theme": "timing",
+      "text": "Election years slow progress and weaken cross-party support."
+    },
+    {
+      "theme": "politics",
+      "text": "New laws need evidence, champions, grassroots support, timing and money all at once."
+    },
+    {
+      "theme": "team",
+      "text": "A paid, full-time advocate can carry work that ill volunteers can't."
+    }
+  ],
+  "links": [
+    {
+      "label": "Health Rising, 20 Feb 2020: Hitting the Wall, Unexpected Allies and Momentum Building",
+      "url": "https://www.healthrising.org/blog/2020/02/20/wall-allies-emily-taylor-chronic-fatigue-syndrome-advocacy-plan/"
+    }
+  ],
+  "text_note": "The full interview is on Health Rising (linked below)."
+}

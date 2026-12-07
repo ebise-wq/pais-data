@@ -69,9 +69,24 @@ Keep every question optional except 1 and 9, so people with little energy can se
 | Long COVID Moonshot, United States, 2023–2024 | Lisa Kava's reflection in The Sick Times (19 May 2026) | Summary, lessons and links. The Sick Times lets outlets republish its articles free with credit, so the full text could be hosted |
 | Why activism in Germany has been relatively successful, Jan 2026 | Timo Strotmann's blog, parts 1 and 2 (the S4ME forum spells him "Strottman") | Summary, lessons and links. The blog is "all rights reserved": no full text without his permission |
 | 'Recognise ME' citizens' initiative, Netherlands, 2011–2013 | A 2026 conversation between Siebe Rozendal and organisers Mieke Steinberg and Michelle Ouendag; Tweede Kamer documents; Siebe's own timeline | Summary, timeline, lessons and links |
+| Petition for long COVID clinics, Netherlands, 2024 | NOS (13 and 15 Feb 2024, 30 Nov 2025), Kassa (20 Jan 2024) | Summary, lessons, links |
+| #NietHersteld PAIS protest, The Hague, 30 Nov 2025 | The Sick Times, Mette Maria van Dijk's blog (observer), NOS, the Protestwake write-up | Summary and links; no organiser lessons yet |
+| #LiegendDemo lie-in protests, Germany, 2022–2026 | The Sick Times (12 May 2026), Ärzteblatt | Summary and links; no organiser lessons yet |
+| Solve ME's plan for federal ME/CFS funding, US, 2017–2020 | Emily Taylor interviewed in Health Rising (20 Feb 2020) | Summary, lessons, links |
+| Five years of PLRC, 2020–2025 | Lisa McCorkell interviewed in The Sick Times (7 Apr 2025) | Summary, lessons, links |
+| PACE trial data request, UK, 2014–2016 | QMUL statement, Retraction Watch | Summary, lessons, links |
 | A protest in Norway, Oct 2026 | The organisers | In `pending/` (git-ignored) until they agree; not published |
 
+## Leads not yet added
+
+On the hub's "write-ups we'd like to add" list: the NICE guideline (UK, 2021), England's delivery plan (2025), Australia's
+guideline funding (2024), Norway's fatigue guideline (2026) and #MillionsMissing. Also found but not used: a 2024 opinion
+piece by Sally Callow in The Canary on a decade of ME/CFS advocacy (the site refused automated reading).
+
 ## Caveats
+
+- Entries built from news reports have no organisers' view, and their lessons are drawn from what the reports
+  describe, not from the organisers themselves. Each page says where it comes from.
 
 - The Berlin entry rests on two newspaper previews written before the protest. Turnout, the ministry's reaction and
   any outcome are not known.

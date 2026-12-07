@@ -359,7 +359,7 @@
   interactive has `"after_charts": true` (a builder option) so chart A's PNG comes first on the topic page. Chart B's PNGs
   are `"old"`; `plot_stack.py --png` redraws them.
 
-## Advocacy pages (v94-96, user's request)
+## Advocacy pages (v94-97, user's request)
 - Campaign write-ups and lessons for organisers, in `advocacy/` (README there: fields, moderation, Tally form questions),
   built by `tools/build_advocacy.py` into `docs/advocacy/` (hub, one page per campaign, `lessons.html`, `submit.html`,
   own sitemap and robots.txt). `build_catalog.py` runs it at the end, and leaves `advocacy/` out of the catalog check.
@@ -381,3 +381,6 @@
   v96: the Dutch 'Recognise ME' citizens' initiative (2011–2013, through to the ZonMw programme; with a milestones
   timeline). A Norwegian protest (Oct 2026, from the organisers) waits in `advocacy/pending/`
   (git-ignored; preview with `--pending <folder>`) until the user has their permission.
+  v97 (user's request to search for more): Dutch long COVID clinics petition (2024), #NietHersteld (30 Nov 2025),
+  #LiegendDemo, Solve ME's US funding plan (Emily Taylor), PLRC (Lisa McCorkell) and the PACE data FOI (Alem Matthees);
+  leads without a write-up go on the hub's "wanted" list (`site.json`).

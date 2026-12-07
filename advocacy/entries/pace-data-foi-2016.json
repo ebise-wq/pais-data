@@ -1,0 +1,67 @@
+{
+  "title": "Freedom-of-information request for the PACE trial data",
+  "short": "PACE data request",
+  "date": "2016-08-16",
+  "date_label": "2014–2016",
+  "place": "United Kingdom (requester in Australia)",
+  "type": "Freedom-of-information request",
+  "by": "Alem Matthees, a patient in Australia. From the tribunal ruling as reported by Queen Mary University of London, Retraction Watch and MEAction",
+  "summary": "One patient asked Queen Mary University of London for anonymised data from the PACE trial, which had backed graded exercise and CBT for ME/CFS, to check the results against the trial's own protocol. The university refused, the Information Commissioner ordered disclosure, and the university appealed. In August 2016 a tribunal ordered the data released, by a 2-to-1 majority.",
+  "facts": [
+    [
+      "Request",
+      "Mar 2014",
+      "for anonymised trial data"
+    ],
+    [
+      "Ruling",
+      "Aug 2016",
+      "tribunal, 2 to 1"
+    ],
+    [
+      "Lawyer",
+      "none",
+      "written submissions only"
+    ]
+  ],
+  "goals": [
+    {
+      "goal": "Release of the anonymised PACE trial data",
+      "status": "achieved",
+      "view": "",
+      "known": "The First-tier Tribunal ordered release in August 2016. It found the risk of identifying participants remote, and a strong public interest in disclosure."
+    }
+  ],
+  "happened": [
+    "The university refused the request, so Matthees complained to the Information Commissioner, who ordered disclosure in October 2015.",
+    "The university appealed, arguing participants could be identified and harassed.",
+    "The tribunal noted the trial team had already shared the data with chosen colleagues, which weakened that argument.",
+    "Matthees had no lawyer and did not attend the hearing; he made written submissions."
+  ],
+  "lessons": [
+    {
+      "theme": "politics",
+      "top": true,
+      "text": "Freedom-of-information law works from bed: one patient, without a lawyer, won through the Information Commissioner and a tribunal."
+    },
+    {
+      "theme": "message",
+      "top": true,
+      "text": "Ask for something specific and reasonable: anonymised data, to run the analyses the trial's own protocol promised."
+    },
+    {
+      "theme": "focus",
+      "text": "Expect years, not months: from request to ruling took two and a half years."
+    }
+  ],
+  "links": [
+    {
+      "label": "Queen Mary University of London: statement on the disclosure of PACE trial data (2016)",
+      "url": "https://www.qmul.ac.uk/media/news/2016/smd/statement-disclosure-of-pace-trial-data-under-the-freedom-of-information-act.html"
+    },
+    {
+      "label": "Retraction Watch, 17 Aug 2016: UK tribunal orders release of data from controversial chronic fatigue syndrome study",
+      "url": "https://retractionwatch.com/2016/08/17/uk-tribunal-orders-release-of-data-from-controversial-chronic-fatigue-syndrome-study/"
+    }
+  ]
+}

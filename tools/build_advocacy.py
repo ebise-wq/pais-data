@@ -413,7 +413,7 @@ def entry_page(en):
     if en.get("text_note"):
         parts.append(f'<p class="note" style="margin-top:1.6rem">{e(en["text_note"])}</p>')
     if en.get("links"):
-        parts.append(f'<h2>Links</h2><ul class="plain">{"".join(f"<li>{ext(l["url"], e(l["label"]))}</li>" for l in en["links"])}</ul>')
+        parts.append(f'<h2>Links</h2><ul class="plain">{"".join(f"<li>{ext(l['url'], e(l['label'])) if l['url'].startswith('http') else f'<a href=\"{e(l['url'])}\">{e(l['label'])}</a>'}</li>" for l in en["links"])}</ul>')
     if en.get("text_licence"):
         parts.append(f'<p class="note" style="margin-top:2rem">{e(en["text_licence"])} Questions for the organisers: contact '
                      f'{e(AUTHOR["name"])} on {" or ".join(ext(l["url"], e(l["label"])) for l in AUTHOR["links"])}.</p>')

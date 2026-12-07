@@ -1,0 +1,72 @@
+{
+  "title": "#NietHersteld PAIS protest, Malieveld",
+  "short": "#NietHersteld 2025",
+  "date": "2025-11-30",
+  "date_label": "30 November 2025",
+  "place": "Malieveld, The Hague, Netherlands",
+  "type": "Protest (on site and online)",
+  "by": "#NietHersteld (Not Recovered), part of #HetPAISProtest; initiator Guus Liebrand. From news reports, an observer's blog and the Protestwake write-up",
+  "summary": "The first national PAIS protest in the Netherlands put 100 empty wheelchairs on the Malieveld, each with a photo of someone too ill to come. Speakers who couldn't leave home, including the initiator, spoke from bed on a big screen, and thousands took part on site and online. It asked for recognition, better care and long-term research funding, as the long COVID research money ran out.",
+  "facts": [
+    [
+      "Wheelchairs",
+      "100",
+      "each with a photo of someone who couldn't come"
+    ],
+    [
+      "Raised",
+      "€46,000",
+      "crowdfunding"
+    ],
+    [
+      "Turnout",
+      "~1,500",
+      "on site; thousands including online"
+    ]
+  ],
+  "goals": [
+    {
+      "goal": "Recognition, better care, fitting policy and long-term research funding",
+      "status": "unknown",
+      "view": "",
+      "known": "On the day, NOS reported that the long COVID research fund of over €40 million was nearly empty, with no new money in sight."
+    }
+  ],
+  "happened": [
+    "Speakers who could not travel, among them initiator Guus Liebrand, spoke from home or from bed, shown on a large screen.",
+    "There was a moment of silence for those who died, and the moderator asked the crowd to wear masks.",
+    "An observer who came to study the symbolism found it felt like a funeral service. A friend of hers saw it as an impulse for the lobby.",
+    "According to the Protestwake write-up, about 1,500 people came, and the crowdfunding raised €46,000, helped by the group's existing online following."
+  ],
+  "lessons": [
+    {
+      "theme": "access",
+      "top": true,
+      "text": "Make the protest hybrid: speeches from bed on a big screen and a livestream let the most severely ill take part."
+    },
+    {
+      "theme": "message",
+      "top": true,
+      "text": "Empty wheelchairs, each with a photo of someone who couldn't come, make the missing people visible."
+    },
+    {
+      "theme": "money",
+      "text": "A group with an existing online following could raise €46,000 by crowdfunding."
+    }
+  ],
+  "links": [
+    {
+      "label": "The Sick Times, 2 Dec 2025: “Not Recovered” protest takes over The Hague",
+      "url": "https://thesicktimes.org/2025/12/02/not-recovered-protest-for-long-covid-me-and-related-diseases-takes-over-the-hague/"
+    },
+    {
+      "label": "Mette Maria van Dijk, 30 Dec 2025: A Peaceful Protest (an observer's view)",
+      "url": "https://mettemariavandijk.substack.com/p/a-peacful-protest"
+    },
+    {
+      "label": "NOS, 30 Nov 2025: Geld voor longcovidonderzoek raakt op (Dutch)",
+      "url": "https://nos.nl/l/2592582"
+    }
+  ],
+  "missing": "The organisers haven't published lessons yet. If you know them, ask them to share their story."
+}

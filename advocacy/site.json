@@ -104,26 +104,55 @@
       ]
     },
     {
-      "text": "Pace yourself and share the load. Healthy allies, a project manager and good collaborators keep patients from burning out.",
+      "text": "Pace yourself and share the load. Healthy allies, paid advocates and good collaborators keep patients from burning out.",
       "from": [
         "protestwake-2026",
         "long-covid-moonshot-us",
-        "erken-me-2013"
+        "erken-me-2013",
+        "plrc-reflection-2025",
+        "solve-me-funding-plan-us"
       ]
     },
     {
-      "text": "Work together: frame ME/CFS and long COVID as one group of post-infectious illnesses, and coordinate with patient organisations.",
+      "text": "Ask for something concrete, with money attached, in a form that binds: an amendment rather than a motion. Research funding was won more often than recognition or care.",
+      "from": [
+        "nl-longcovid-clinics-2024",
+        "erken-me-2013",
+        "liegenddemo-germany"
+      ]
+    },
+    {
+      "text": "Stay out of party politics: approach every party and keep cross-party support.",
+      "from": [
+        "solve-me-funding-plan-us",
+        "protestwake-2026",
+        "nl-longcovid-clinics-2024"
+      ]
+    },
+    {
+      "text": "Work together: treat ME/CFS and long COVID as one group of post-infectious illnesses, and learn from other illnesses.",
       "from": [
         "germany-strotmann-2026",
-        "protestwake-2026"
+        "protestwake-2026",
+        "plrc-reflection-2025"
       ]
     },
     {
-      "text": "Use a strong image of loss, not only slogans: flowers and names, empty body bags, beds, empty shoes.",
+      "text": "Use a strong image of who is missing: flowers and names, empty wheelchairs, beds, body bags, people lying down.",
       "from": [
         "protestwake-2026",
+        "niethersteld-2025",
         "bodybags-berlin-2025",
+        "liegenddemo-germany",
         "germany-strotmann-2026"
+      ]
+    },
+    {
+      "text": "Let people take part from bed: livestreams, speeches by video, online signatures and legal routes that need no travel.",
+      "from": [
+        "niethersteld-2025",
+        "protestwake-2026",
+        "pace-data-foi-2016"
       ]
     },
     {
@@ -135,16 +164,20 @@
       ]
     },
     {
-      "text": "Time it to politics, such as a budget debate. An election or a gridlocked parliament can close the window.",
+      "text": "Time it to politics, such as a budget debate or a vote. Elections and coalition talks can open or close the window.",
       "from": [
         "protestwake-2026",
-        "long-covid-moonshot-us"
+        "long-covid-moonshot-us",
+        "nl-longcovid-clinics-2024",
+        "solve-me-funding-plan-us"
       ]
     },
     {
-      "text": "Persistence pays, slowly: a petition ruled inadmissible still led to a research programme, 9.5 years later. Of its six demands, the concrete, fundable one (research) became policy.",
+      "text": "Expect a long haul, and plan the follow-up: wins often take years, and temporary money runs out.",
       "from": [
-        "erken-me-2013"
+        "erken-me-2013",
+        "nl-longcovid-clinics-2024",
+        "pace-data-foi-2016"
       ]
     },
     {
@@ -152,26 +185,28 @@
       "from": [
         "protestwake-2026"
       ]
-    },
-    {
-      "text": "Keep taking part simple for patients with brain fog, and ask consent before using names and photos.",
-      "from": [
-        "protestwake-2026"
-      ]
     }
   ],
   "wanted": [
     {
-      "title": "NietHersteld protest, The Hague, 2025",
-      "note": "About 1,500 people came; €46,000 raised."
+      "title": "NICE guideline for ME/CFS, UK, 2021",
+      "note": "Graded exercise dropped after years of campaigning; the campaign's tactics are not written up."
     },
     {
-      "title": "Liegenddemos, Germany",
-      "note": "Lying-down protests held around ME/CFS Awareness Day (12 May) in many cities."
+      "title": "England's ME/CFS delivery plan, 2025",
+      "note": "Charities asked for ring-fenced research funding; the plan has no new money."
+    },
+    {
+      "title": "ME/CFS guidelines, Australia, 2024",
+      "note": "$1.1 million for new guidelines after Emerge Australia's advocacy."
+    },
+    {
+      "title": "Norway's guideline on long-lasting fatigue, 2026",
+      "note": "Patient organisations dissent; a decision is due in December 2026."
     },
     {
       "title": "#MillionsMissing (#MEAction)",
-      "note": "Empty shoes for the people missing from public life."
+      "note": "Empty shoes for the people missing from public life, since 2016."
     }
   ]
 }

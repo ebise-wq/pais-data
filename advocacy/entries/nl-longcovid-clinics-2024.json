@@ -1,0 +1,100 @@
+{
+  "title": "Petition for long COVID clinics, Netherlands",
+  "short": "Long COVID clinics, NL 2024",
+  "date": "2024-02-15",
+  "date_label": "January–February 2024",
+  "place": "Netherlands",
+  "type": "Petition and amendment",
+  "by": "patient organisations including Long Covid Nederland, with MP Julian Bushoff (GroenLinks-PvdA). From news reports (NOS, Kassa)",
+  "summary": "The outgoing health minister refused to carry out parliament's motions for long COVID clinics. So an MP filed an amendment to the health budget instead, and patient organisations collected over 100,000 signatures in ten days to win over the parties in doubt. The amendment passed with a large majority, freeing €27 million. Two years on, the clinics' money runs out after 2026.",
+  "facts": [
+    [
+      "Signatures",
+      "100,000+",
+      "in ten days, on petities.nl"
+    ],
+    [
+      "Money",
+      "€27 million",
+      "for specialised long COVID clinics"
+    ],
+    [
+      "Vote",
+      "15 Feb 2024",
+      "passed with a large majority"
+    ],
+    [
+      "Covered by",
+      "underspend",
+      "money the ministry had left over"
+    ]
+  ],
+  "goals": [
+    {
+      "goal": "Money for specialised long COVID clinics and expertise centres",
+      "status": "achieved",
+      "view": "",
+      "known": "Parliament freed €27 million on 15 February 2024, against the minister's wishes. PVV and BBB, hesitant because of coalition talks, voted for it in the end."
+    },
+    {
+      "goal": "Lasting care for people with long COVID",
+      "status": "unknown",
+      "view": "",
+      "known": "In November 2025 PostCovidNL warned that the money for the temporary clinics and expertise centres runs out after 2026. We haven't found whether follow-up money was agreed."
+    }
+  ],
+  "happened": [
+    "Parliament had passed motions for clinics before, but minister Ernst Kuipers refused to carry them out: he said organising care was up to hospitals and insurers.",
+    "Julian Bushoff filed an amendment to the health budget in January 2024. Unlike a motion, an amendment binds the government.",
+    "Patient organisations set up a petition in a hurry and collected over 100,000 signatures in ten days. They handed it on 13 February to Fleur Agema (PVV), chair of the health committee.",
+    "Two days later the amendment passed. The money came from what the ministry had left over the year before.",
+    "On 30 November 2025 NOS reported that the long COVID research fund of over €40 million was nearly empty too, with no new money in sight."
+  ],
+  "lessons": [
+    {
+      "theme": "politics",
+      "top": true,
+      "text": "Ask for an amendment, not a motion: a minister can ignore a motion, but an amendment moves money."
+    },
+    {
+      "theme": "politics",
+      "text": "Show where the money can come from. The ministry's underspend covered the €27 million."
+    },
+    {
+      "theme": "participation",
+      "top": true,
+      "text": "A petition can be fast and targeted: over 100,000 signatures in ten days, aimed at the parties still in doubt."
+    },
+    {
+      "theme": "politics",
+      "text": "Hand the petition to the right person at the right time: the chair of the health committee, from a hesitant party, two days before the vote."
+    },
+    {
+      "theme": "media",
+      "text": "Television kept the vote in the news: the consumer programme Kassa explained the amendment, and a patient on the talk show Op1 announced the PVV's support."
+    },
+    {
+      "theme": "timing",
+      "top": true,
+      "text": "Temporary money needs a follow-up campaign: two years later the clinics' funding was running out."
+    }
+  ],
+  "links": [
+    {
+      "label": "NOS, 13 Feb 2024: Longcovidpatiënten vrezen dat 'unieke' kans voor behandelcentra verloren gaat (Dutch)",
+      "url": "https://nos.nl/l/2508675"
+    },
+    {
+      "label": "NOS, 15 Feb 2024: Longcovidklinieken kunnen toch van start: Kamer maakt miljoenen vrij (Dutch)",
+      "url": "https://nos.nl/l/2508975"
+    },
+    {
+      "label": "Kassa, 20 Jan 2024: the amendment explained (Dutch)",
+      "url": "https://www.bnnvara.nl/kassa/artikelen/amendement-moet-minister-vws-tot-actie-dwingen-zo-snel-mogelijk-behandelcentra-long-covid"
+    },
+    {
+      "label": "NOS, 30 Nov 2025: Geld voor longcovidonderzoek raakt op (Dutch)",
+      "url": "https://nos.nl/l/2592582"
+    }
+  ]
+}

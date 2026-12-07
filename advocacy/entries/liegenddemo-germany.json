@@ -1,0 +1,68 @@
+{
+  "title": "#LiegendDemo lie-in protests, Germany",
+  "short": "#LiegendDemo",
+  "date": "2026-05-09",
+  "date_label": "2022–2026",
+  "place": "Germany, many cities at once",
+  "type": "Recurring protests",
+  "by": "the #LiegendDemo initiative. From The Sick Times and German news reports",
+  "summary": "Since 2022 the #LiegendDemo initiative has held nearly 100 lie-in protests across Germany, where people with ME/CFS lie down in public squares. Around ME Awareness Day in May 2026 they protested in 42 cities, with over 12,000 people on site and 700 online. In November 2025 the federal research ministry announced about €500 million for research into post-infectious diseases over ten years.",
+  "facts": [
+    [
+      "Protests",
+      "~100",
+      "since 2022"
+    ],
+    [
+      "May 2026",
+      "42 cities",
+      "on 8 and 9 May"
+    ],
+    [
+      "People",
+      "12,000+",
+      "on site, plus 700 online"
+    ]
+  ],
+  "goals": [
+    {
+      "goal": "An end to treating ME as psychosomatic, by doctors and health insurers",
+      "status": "unknown",
+      "view": "",
+      "known": "We found no source on progress."
+    },
+    {
+      "goal": "Mandatory training for medical staff, and large public health campaigns",
+      "status": "unknown",
+      "view": "",
+      "known": "We found no source on progress."
+    },
+    {
+      "goal": "More research",
+      "status": "partly",
+      "view": "",
+      "known": "In November 2025 the federal research ministry announced a 'National Decade against Post-Infectious Diseases': about €500 million for 2026–2035. We found no source linking it directly to the protests."
+    }
+  ],
+  "happened": [
+    "In Berlin a thousand people gathered at the Brandenburg Gate on 9 May 2026; researcher Carmen Scheibenbogen spoke.",
+    "In Munich, Bavaria's former health minister Klaus Holetschek spoke and then posted: \"ME/CFS is a serious physical illness\". He added that it was \"not enough yet\".",
+    "The group also runs actions for people with severe ME, information stands and poster campaigns."
+  ],
+  "lessons": [],
+  "missing": "The organisers haven't published lessons yet. Timo Strotmann's reflection on German activism covers the protests' role in media attention.",
+  "links": [
+    {
+      "label": "The Sick Times, 12 May 2026: Thousands lie in for German ME protests",
+      "url": "https://thesicktimes.org/2026/05/12/thousands-lie-in-for-german-me-protests/"
+    },
+    {
+      "label": "Ärzteblatt, Jan 2026: Bund startet Nationale Dekade gegen postinfektiöse Erkrankungen (German)",
+      "url": "https://www.aerzteblatt.de/news/bund-startet-nationale-dekade-gegen-postinfektiose-erkrankungen-f594e72d-0208-4be0-8e51-2743d3def916"
+    },
+    {
+      "label": "Why activism in Germany has been relatively successful (Strotmann)",
+      "url": "germany-strotmann-2026.html"
+    }
+  ]
+}
