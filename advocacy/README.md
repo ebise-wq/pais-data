@@ -11,10 +11,10 @@ Build: `python3 -I tools/build_advocacy.py` (also run by `tools/build_catalog.py
 - `site.json`: the site address, the Tally form id (`tally_form`, empty until the form exists), outcome labels, the
   themes and timeline phases that lessons are tagged with, the cross-campaign summary (`synthesis`, each point with the
   campaigns it comes from) and the "write-ups we'd like to add" list.
-- `entries/<slug>.json`: one campaign. Fields: `title`, `short` (for tags), `date` (for sorting), `date_label`, `place`,
+- `entries/<slug>.json`: one campaign or reflection. Fields: `title`, `short` (for tags), `date` (for sorting), `date_label`, `place`,
   `type`, `by`, `draft`, `summary`, `facts` ([label, value, detail]), `goals` (goal, `status`, organisers' `view`, what is
-  `known`), `happened`, `lessons` (`theme`, `text`, `top` for the main ones), `timeline` (`phase`, `text`), `text`
-  (languages of the full text, original first), `text_default`, `translation_note`, `text_licence`, `links`, `missing`.
+  `known`), `happened` (and `happened_title`), `lessons` (`theme`, `text`, `top` for the main ones), `timeline` (`phase`, `text`), `text`
+  (languages of the full text, original first), `text_default`, `translation_note`, `text_licence`, `text_note` (where the full text is, when it isn't hosted), `links`, `missing`. A reflection on a whole movement can leave `goals` empty.
 - `entries/<slug>.<lang>.md`: the full write-up. Markdown subset: `##` / `###` headings, numbered and `-` lists nested
   by indentation (nested numbered lists show as a, b, c), `**bold**`, `*italic*`, `[text](url)`.
 
@@ -60,6 +60,8 @@ Keep every question optional except 1 and 9, so people with little energy can se
 |---|---|---|
 | PAIS Protestwake, Malieveld, 25 Oct 2026 | The organisers' lessons-learned document (Dutch; public version with contact details and the example photo template left out) | Draft |
 | 100 body bags at the research ministry, Berlin, Oct 2025 | Berliner Kurier (13 Oct 2025), Berliner Zeitung (12 Oct 2025), a Reddit post | Summary and links only |
+| Long COVID Moonshot, United States, 2023–2024 | Lisa Kava's reflection in The Sick Times (19 May 2026) | Summary, lessons and links. The Sick Times lets outlets republish its articles free with credit, so the full text could be hosted |
+| Why activism in Germany has been relatively successful, Jan 2026 | Timo Strotmann's blog, parts 1 and 2 (the S4ME forum spells him "Strottman") | Summary, lessons and links. The blog is "all rights reserved": no full text without his permission |
 
 ## Caveats
 

@@ -353,7 +353,7 @@ def hub(entries):
     body = f"""{header("index.html", big=True)}
 <main class="wrap wide">
   <div class="ctas"><a class="btn solid" href="lessons.html">Lessons across campaigns →</a><a class="btn" href="submit.html">Share your campaign</a></div>
-  <h2>Campaigns</h2>
+  <h2>Campaigns and reflections</h2>
   <div class="cards">{"".join(cards)}</div>
   <h2>Write-ups we&rsquo;d like to add</h2>
   <p class="note">Did you organise one of these, or another campaign? <a href="submit.html">Share what you learned</a>, also if it went badly.</p>
@@ -381,11 +381,11 @@ def entry_page(en):
   {'<p class="draft">Draft: the organisers are still finishing this write-up.</p>' if en.get('draft') else ''}
   <p class="lede">{e(en['summary'])}</p>
   <div class="facts">{facts}</div>
-  <h2>Goals and outcomes</h2>{goals}
-  <h2>What happened</h2><ul class="plain">{happened}</ul>"""]
+  {f'<h2>Goals and outcomes</h2>{goals}' if goals else ''}
+  <h2>{e(en.get("happened_title", "What happened"))}</h2><ul class="plain">{happened}</ul>"""]
     if top:
         parts.append(f'<h2>Main lessons</h2><ul class="plain">{"".join(f"<li>{e(l["text"])}</li>" for l in top)}</ul>'
-                     f'<p class="note">All {len(en["lessons"])} lessons, next to those of other campaigns: <a href="lessons.html">Lessons</a>.</p>')
+                     f'<p class="note">All {len(en["lessons"])} lessons, next to those from other campaigns: <a href="lessons.html">Lessons</a>.</p>')
     elif en.get("missing"):
         parts.append(f'<h2>Lessons</h2><p class="note">{e(en["missing"])} <a href="submit.html">Share a campaign</a>.</p>')
     if en.get("texts"):
@@ -402,6 +402,8 @@ def entry_page(en):
   {h}
 </div>""")
         parts.append(f'<h2 id="text">Full write-up</h2><div class="switch" role="group" aria-label="Language">{btns}</div>{"".join(blocks)}')
+    if en.get("text_note"):
+        parts.append(f'<p class="note" style="margin-top:1.6rem">{e(en["text_note"])}</p>')
     if en.get("links"):
         parts.append(f'<h2>Links</h2><ul class="plain">{"".join(f"<li>{ext(l["url"], e(l["label"]))}</li>" for l in en["links"])}</ul>')
     if en.get("text_licence"):
@@ -436,12 +438,12 @@ def lessons_page(entries):
         if not items:
             continue
         k = len({en["slug"] for en, _ in items})
-        lis = "".join(f'<li>{e(l["text"])}{src_chips([en["slug"]], by_slug) if len(entries) > 1 else ""}</li>' for en, l in items)
-        themes.append(f'<div class="theme"><h3>{e(label)} <span class="n">from {k} campaign{"s" if k != 1 else ""}</span></h3><ul>{lis}</ul></div>')
+        lis = "".join(f'<li>{e(l["text"])} {src_chips([en["slug"]], by_slug) if len(entries) > 1 else ""}</li>' for en, l in items)
+        themes.append(f'<div class="theme"><h3>{e(label)} <span class="n">from {k} source{"s" if k != 1 else ""}</span></h3><ul>{lis}</ul></div>')
     body = f"""{header("lessons.html")}
 <main class="wrap">
   <h1 class="page">Lessons across campaigns</h1>
-  <p class="meta">From {len(entries)} campaigns so far, {n_text} with a detailed write-up. Read them as experiences, not proven rules.</p>
+  <p class="meta">From {len(entries)} campaigns and reflections so far, {n_text} with lessons. Read them as experiences, not proven rules.</p>
   <h2>In short</h2>
   <ol class="synth">{synth}</ol>
   <h2>When to do what</h2>

@@ -1,0 +1,47 @@
+{
+  "title": "Long COVID Moonshot, United States",
+  "short": "Long COVID Moonshot",
+  "date": "2024-08-01",
+  "date_label": "2023–2024",
+  "place": "United States, run online from home",
+  "type": "Lobbying campaign",
+  "by": "Reflection by Lisa Kava, a volunteer with long COVID, in The Sick Times (19 May 2026)",
+  "summary": "About half a dozen people with long COVID, working from their sickbeds, campaigned for a US research \"moonshot\" of $1 billion a year for 10 years, building on a 2023 Nature commentary. Senator Bernie Sanders introduced a Long COVID Moonshot bill in summer 2024, but it stalled. Many of the team burned out, and their planned break became permanent after the 2024 election.",
+  "facts": [
+    ["Team", "about 6", "people with long COVID, working remotely"],
+    ["The ask", "$1 billion", "a year for 10 years, for research"],
+    ["Campaigning", "about 6 months", "a \"six-month or so journey\""],
+    ["Bill", "summer 2024", "introduced by Senator Sanders"]
+  ],
+  "goals": [
+    {"goal": "$1 billion a year for 10 years for long COVID research", "status": "not",
+     "view": "The author writes that the bill is \"still stalled\", and credits the early momentum partly to timing and luck, partly to choices such as a simple ask and strong branding.",
+     "known": "A bill was introduced in summer 2024, a few months before the presidential election, with Congress gridlocked. It has not passed."}
+  ],
+  "happened": [
+    "The campaign's first action asked the community to contact their members of Congress.",
+    "Senator Bernie Sanders held a Senate hearing on long COVID in January 2024, and introduced a Long COVID Moonshot bill in summer 2024.",
+    "The team planned to bring the bill back the next year with more sponsors, but many were burned out. The break became permanent after the 2024 election."
+  ],
+  "lessons": [
+    {"theme": "message", "top": true, "text": "Make the ask simple and easy to remember: $1 billion for long COVID research."},
+    {"theme": "message", "top": true, "text": "Strong branding and a creative director made a small team look professional."},
+    {"theme": "message", "text": "Have arguments from several angles, both human and economic, and know what has been tried before."},
+    {"theme": "social", "text": "Founders who were well known in the community, especially on social media, built trust early."},
+    {"theme": "media", "top": true, "text": "Find spokespeople well enough to do interviews at short notice, spread across the country for local media."},
+    {"theme": "media", "text": "Write a short press release with a new angle, such as an anniversary or a key study. Have quotes, open photos and fact sheets ready."},
+    {"theme": "politics", "text": "Have people who can attend meetings with officials and appropriations committees, and know which members and staff support you."},
+    {"theme": "politics", "text": "Do policymakers' homework for them: statistics, model legislation and comparisons."},
+    {"theme": "team", "text": "Recruit community connectors to keep people updated, gather input, work with other groups and organise events."},
+    {"theme": "team", "text": "A good project manager and good collaborators make the work lighter; poor collaboration makes everything take longer."},
+    {"theme": "focus", "top": true, "text": "Pace yourself: advocacy is \"a marathon made up of a thousand sprints\". Guard against scope creep; coordination takes more energy than expected."},
+    {"theme": "focus", "text": "You don't have to do it perfectly or forever: do what you can, when you can."},
+    {"theme": "timing", "text": "Timing and luck matter. The window came just before an election, with Congress gridlocked."}
+  ],
+  "links": [
+    {"label": "The Sick Times, 19 May 2026: A toolkit for new advocates: What I learned from the Long COVID Moonshot campaign", "url": "https://thesicktimes.org/2026/05/19/a-toolkit-for-new-advocates-what-i-learned-from-the-long-covid-moonshot-campaign/"},
+    {"label": "Nature, 2023: the commentary calling for a long COVID moonshot", "url": "https://www.nature.com/articles/d41586-023-03225-w"},
+    {"label": "The Sick Times, 6 Aug 2024: Sanders introduces Long COVID Moonshot legislation", "url": "https://thesicktimes.org/2024/08/06/sen-bernie-sanders-introduces-10-billion-long-covid-moonshot-legislation-to-support-research-healthcare-education/"}
+  ],
+  "text_note": "The full reflection is on The Sick Times (linked below)."
+}
