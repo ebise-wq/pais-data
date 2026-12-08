@@ -51,7 +51,7 @@
 .frs-note { font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 0; }
 </style>
 <div class="frs" id="frs">
-  <div class="frs-card" id="frs-frames" data-k="frames" data-dl="mecfs-papers-by-frame" data-dl-skip=".frs-bar,.frs-hint,.frs-tip" data-dl-source="" data-dl-ver="v1">
+  <div class="frs-card" id="frs-frames" data-k="frames" data-dl="mecfs-papers-by-frame" data-dl-skip=".frs-bar,.frs-hint,.frs-tip" data-dl-source="" data-dl-ver="v2">
     <div class="frs-bar">
       <div class="frs-seg" role="group" aria-label="Disease" data-s="d"><button type="button" data-v="0" aria-pressed="true">ME/CFS</button><button type="button" data-v="1" aria-pressed="false">Long COVID</button></div>
       <div class="frs-seg" role="group" aria-label="Papers or trials" data-s="w"><button type="button" data-v="0" aria-pressed="true">Papers</button><button type="button" data-v="1" aria-pressed="false">Trials</button></div>
@@ -63,7 +63,7 @@
     <!-- page-only:start --><p class="frs-note"></p>
     <p class="frs-hint">Tap a name to move it to the bottom of the stack. Tap the chart for the numbers.</p><!-- page-only:end -->
   </div>
-  <div class="frs-card" id="frs-types" data-k="types" data-dl="mecfs-papers-by-type" data-dl-skip=".frs-bar,.frs-hint,.frs-tip" data-dl-source="" data-dl-ver="v1">
+  <div class="frs-card" id="frs-types" data-k="types" data-dl="mecfs-papers-by-type" data-dl-skip=".frs-bar,.frs-hint,.frs-tip" data-dl-source="" data-dl-ver="v2">
     <div class="frs-bar">
       <div class="frs-seg" role="group" aria-label="Disease" data-s="d"><button type="button" data-v="0" aria-pressed="true">ME/CFS</button><button type="button" data-v="1" aria-pressed="false">Long COVID</button></div>
       <div class="frs-seg" role="group" aria-label="Measure" data-s="m"><button type="button" data-v="0" aria-pressed="true">Number per year</button><button type="button" data-v="1" aria-pressed="false">Share</button></div>
@@ -203,10 +203,11 @@ function card(el) {
       // the 95% range of each share (sampling: keyword census or random sample); trials are all counted, so none
       const pc = (x) => Math.round(100 * x);
       const rg = (j) => p.range ? `${pc(p.range[j][0])}–${pc(p.range[j][1])}%` : "";
-      tip.innerHTML = `<b>${p.label}</b><small>${fmt(p.n)} ${nm}` + (p.years > 1 ? ` · ${fmtY(py)} a year` : "") + `</small>` +
-        `<table><tr><th></th><th>${nm}</th><th>share</th>${p.range ? "<th>95% range</th>" : ""}</tr>` +
+      // numbers per year, as the chart and its labels (user's report, 2026-12-08: the period totals did not match them)
+      tip.innerHTML = `<b>${p.label}</b><small>${fmt(p.n)} ${nm}` + (p.years > 1 ? ` in ${p.years} years · ${fmtY(py)} a year` : "") + `</small>` +
+        `<table><tr><th></th><th>${p.years > 1 ? "a year" : nm}</th><th>share</th>${p.range ? "<th>95% range</th>" : ""}</tr>` +
         order.slice().reverse().map((j) => `<tr class="${S.focus === j ? "on" : ""}"><td><span class="nm"><i style="background:${cats[j][2]}"></i><span>${cats[j][1].replace("/", "/<wbr>")}</span></span></td>` +
-          `<td>${est ? "≈ " : ""}${fmt(p.share[j] * p.n)}</td><td>${pc(p.share[j])}%</td>${p.range ? `<td class="rg">${rg(j)}</td>` : ""}</tr>`).join("") +
+          `<td>${est ? "≈ " : ""}${fmtY(p.share[j] * p.n / p.years)}</td><td>${pc(p.share[j])}%</td>${p.range ? `<td class="rg">${rg(j)}</td>` : ""}</tr>`).join("") +
         `</table><small class="tn">${p.range ? (what() === "types" ? "Estimated from a random sample of 100 papers." :
           "Keyword papers counted, the rest estimated from a random sample.") : "Every registered trial counted, so no sampling range."}</small>`;
       tip.style.display = "block";
