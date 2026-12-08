@@ -277,9 +277,16 @@
   Brazil). Numbers come from `country/profiles.py` → `country/country_profiles.csv`, which the build runs every time
   (it reads the newest model output, papers-by-country, funding and R&D files), so a rebuild updates every page; no
   number is typed in. Page: flag + name (h1 capitalises "The"), a downloadable panel (`data-dl="mecfs-<iso>"`, two by
-  two in the square image): people with ME/CFS (includes post-COVID ME) and severity, long COVID and limitation (both
-  lists least to most severe, with % and counts), papers shortfall ("than its burden warrants"), money (+ per patient)
-  and R&D % of GDP; then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
+  two in the square image): people with ME/CFS and with long COVID (both "includes post-COVID ME"), each as a
+  full-width bar split by severity / limitation with labels spaced evenly under it (level + %, count, a child figure +
+  the number under 15; placed by `CP_BAR_JS`, which reruns on resize and uses a smaller font if labels would touch),
+  then "Children under 15: N (1 in M)"; papers shortfall as one dashed bar (what its burden warrants) with the published
+  part filled; and in the last corner money (bars ME/CFS vs long COVID, per patient, R&D % of GDP) where there is a
+  money figure (US, NL), else "Disease burden, 2026": DALYs of both together (`both_daly`) with a small Euler diagram
+  in DALYs, its lines matching the papers block so the square lines up. v98 (user's choice from mockups): severity
+  colours yellow, orange, red, dark red `#7a2030` (`SEV_COL`); long COVID mint, darker = more limited (`LIM_COL`);
+  Euler diagrams ME/CFS orange, long COVID mint. Children: the model's first age band (`u15` in the model output,
+  added 2026-12-08 without changing any other number); then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
   model, then the topic pages' own panels opened on the country via `window.PAGE_COUNTRY` (120-disease papers scatter,
   ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL (with its landscape copy
   from 800px, v92). The US page shows the NIH funding-vs-burden scatter (US burden) instead of the papers scatter (v92,

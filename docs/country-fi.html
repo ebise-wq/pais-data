@@ -390,14 +390,38 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
 .cp-none { color: var(--muted); }
 .cp-gdp { margin-top: 0.35rem; }
-.cp-sev { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 2.4rem 4rem; align-items: center; gap: 0.45rem 0.5rem; margin-top: 0.7rem; font-size: 0.92rem; }
-.cp-sev i { height: 10px; border-radius: 3px; }
-.cp-sev .cp-pc { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
-.cp-sev .cp-n { text-align: right; font-variant-numeric: tabular-nums; }
+.cp-hc { position: relative; margin-top: 0.9rem; }
+.cp-bar { display: flex; gap: 1.5px; height: 28px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 239, 233, 0.2); }
+.cp-hc > svg { display: block; width: 100%; height: 22px; overflow: visible; }
+.cp-labs { position: relative; height: 4.6rem; }
+.cp-lab { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
+.cp-hc.tight .cp-lab { font-size: 0.7rem; }
+.cp-lab .nm { display: block; color: var(--muted); }
+.cp-lab .nm em { font-style: normal; opacity: 0.85; }
+.cp-lab b { display: block; font: 600 1.05rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); }
+.cp-lab .k { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 0.15rem; color: var(--muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.ki { width: 7px; height: 10.5px; fill: var(--muted); flex: none; display: inline-block; vertical-align: -1px; }
+.cp-k { font-size: 0.88rem; color: var(--muted); margin-top: 0.7rem; }
+.cp-k .ki { margin-right: 6px; }
+.cp-k b { color: var(--ink); font-weight: 600; }
+.cp-pbar { position: relative; height: 24px; border-radius: 6px; border: 1.5px dashed rgba(233, 239, 233, 0.45); margin-top: 0.7rem; overflow: hidden; }
+.cp-pbar i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(233, 239, 233, 0.85); border-radius: 4px 0 0 4px; }
+.cp-pl { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; margin-top: 0.3rem; }
+.cp-pl span:last-child { color: var(--muted); text-align: right; }
+.cp-hb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.6rem; align-items: center; margin-top: 0.6rem; font-size: 0.9rem; }
+.cp-hb .bar { height: 14px; border-radius: 4px; }
+.cp-hb .lab { grid-column: 1 / -1; color: var(--muted); font-size: 0.84rem; margin-bottom: -0.15rem; }
+.cp-hb .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cp-euler-sm { margin-top: 0.7rem; max-width: 15rem; }
+.dl-sq .cp-euler-sm { max-width: 13rem; }
+.cp-b .cp-leg { margin-top: 0.3rem; font-size: 0.92rem; }
+.dl-sq .cp-lab { font-size: 0.86rem; }
+.dl-sq .cp-hc.tight .cp-lab { font-size: 0.78rem; }
+.dl-sq .cp-k, .dl-sq .cp-pl, .dl-sq .cp-hb { font-size: 0.98rem; }
 /* The square image: two by two, larger type */
 .dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
 .dl-sq .cp-big { font-size: 3rem; }
-.dl-sq .cp-t, .dl-sq .cp-sev { font-size: 1.05rem; }
+.dl-sq .cp-t { font-size: 1.05rem; }
 .dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
@@ -444,7 +468,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <details class="cp-change"><summary>Change</summary><ul class="cty-list"><li><a href="country-au.html"><span class="flag" aria-hidden="true">🇦🇺</span>Australia</a></li><li><a href="country-at.html"><span class="flag" aria-hidden="true">🇦🇹</span>Austria</a></li><li><a href="country-be.html"><span class="flag" aria-hidden="true">🇧🇪</span>Belgium</a></li><li><a href="country-ca.html"><span class="flag" aria-hidden="true">🇨🇦</span>Canada</a></li><li><a href="country-dk.html"><span class="flag" aria-hidden="true">🇩🇰</span>Denmark</a></li><li><a href="country-fi.html" aria-current="true"><span class="flag" aria-hidden="true">🇫🇮</span>Finland</a></li><li><a href="country-fr.html"><span class="flag" aria-hidden="true">🇫🇷</span>France</a></li><li><a href="country-de.html"><span class="flag" aria-hidden="true">🇩🇪</span>Germany</a></li><li><a href="country-gr.html"><span class="flag" aria-hidden="true">🇬🇷</span>Greece</a></li><li><a href="country-ie.html"><span class="flag" aria-hidden="true">🇮🇪</span>Ireland</a></li><li><a href="country-il.html"><span class="flag" aria-hidden="true">🇮🇱</span>Israel</a></li><li><a href="country-it.html"><span class="flag" aria-hidden="true">🇮🇹</span>Italy</a></li><li><a href="country-jp.html"><span class="flag" aria-hidden="true">🇯🇵</span>Japan</a></li><li><a href="country-nl.html"><span class="flag" aria-hidden="true">🇳🇱</span>Netherlands</a></li><li><a href="country-nz.html"><span class="flag" aria-hidden="true">🇳🇿</span>New Zealand</a></li><li><a href="country-no.html"><span class="flag" aria-hidden="true">🇳🇴</span>Norway</a></li><li><a href="country-pl.html"><span class="flag" aria-hidden="true">🇵🇱</span>Poland</a></li><li><a href="country-pt.html"><span class="flag" aria-hidden="true">🇵🇹</span>Portugal</a></li><li><a href="country-kr.html"><span class="flag" aria-hidden="true">🇰🇷</span>South Korea</a></li><li><a href="country-es.html"><span class="flag" aria-hidden="true">🇪🇸</span>Spain</a></li><li><a href="country-se.html"><span class="flag" aria-hidden="true">🇸🇪</span>Sweden</a></li><li><a href="country-ch.html"><span class="flag" aria-hidden="true">🇨🇭</span>Switzerland</a></li><li><a href="country-gb.html"><span class="flag" aria-hidden="true">🇬🇧</span>United Kingdom</a></li><li><a href="country-us.html"><span class="flag" aria-hidden="true">🇺🇸</span>United States</a></li></ul></details></div>
     <h1><span class="flag" aria-hidden="true">🇫🇮</span>Finland</h1>
   </header>
-  <div class="cp-panel" data-dl="mecfs-fi" data-dl-square-width="800" data-dl-source="Papers: PubMed · R&amp;D: Eurostat, national budgets · People: Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, Eurostat, national budgets, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v1">
+  <div class="cp-panel" data-dl="mecfs-fi" data-dl-square-width="800" data-dl-source="Papers: PubMed · People: Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v2">
     <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">🇫🇮</span> ME/CFS in Finland <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
     <div class="cp-b">
@@ -452,52 +476,90 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <div class="cp-big">28,000</div>
       <div class="cp-t">0.50% of people · includes post-COVID ME</div>
       <div class="cp-r">Range 17,000–47,000</div>
-      <div class="cp-sev"><span>Mild</span><i style="width:52%;background:rgba(233,239,233,0.25)"></i><span class="cp-pc">28%</span><span class="cp-n">8,000</span><span>Moderate</span><i style="width:100%;background:rgba(233,239,233,0.45)"></i><span class="cp-pc">54%</span><span class="cp-n">15,000</span><span>Severe</span><i style="width:26%;background:rgba(233,239,233,0.65)"></i><span class="cp-pc">14%</span><span class="cp-n">4,000</span><span>Very severe</span><i style="width:7%;background:rgba(233,239,233,0.85)"></i><span class="cp-pc">4%</span><span class="cp-n">1,000</span></div>
+      <div class="cp-hc" data-shares="28.00,54.00,14.00,4.00"><div class="cp-bar"><i style="flex:28.00;background:#f5d77e"></i><i style="flex:54.00;background:#f2a35e"></i><i style="flex:14.00;background:#e3604f"></i><i style="flex:4.00;background:#7a2030"></i></div><svg aria-hidden="true"></svg><div class="cp-labs"><div class="cp-lab"><span class="nm">Mild <em>28%</em></span><b>8,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>400</span></div><div class="cp-lab"><span class="nm">Moderate <em>54%</em></span><b>15,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>800</span></div><div class="cp-lab"><span class="nm">Severe <em>14%</em></span><b>4,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>200</span></div><div class="cp-lab"><span class="nm">Very severe <em>4%</em></span><b>1,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>100</span></div></div></div>
+      <div class="cp-k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>Children under 15: <b>1,400</b> (1 in 550)</div>
     </div><div class="cp-b">
       <div class="cp-l">People with long COVID</div>
       <div class="cp-big">43,000</div>
-      <div class="cp-t">0.77% of people · overlaps with post-COVID ME</div>
+      <div class="cp-t">0.77% of people · includes post-COVID ME</div>
       <div class="cp-r">Range 27,000–70,000</div>
-      <div class="cp-sev"><span>Not limited</span><i style="width:25%;background:rgba(233,239,233,0.25)"></i><span class="cp-pc">14%</span><span class="cp-n">6,000</span><span>Limited a little</span><i style="width:100%;background:rgba(233,239,233,0.45)"></i><span class="cp-pc">55%</span><span class="cp-n">24,000</span><span>Limited a lot</span><i style="width:57%;background:rgba(233,239,233,0.75)"></i><span class="cp-pc">31%</span><span class="cp-n">14,000</span></div>
+      <div class="cp-hc" data-shares="13.80,54.80,31.40"><div class="cp-bar"><i style="flex:13.80;background:#d4f1df"></i><i style="flex:54.80;background:#8fcfa8"></i><i style="flex:31.40;background:#44916a"></i></div><svg aria-hidden="true"></svg><div class="cp-labs"><div class="cp-lab"><span class="nm">Not limited <em>14%</em></span><b>6,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>200</span></div><div class="cp-lab"><span class="nm">Limited a little <em>55%</em></span><b>24,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>1,000</span></div><div class="cp-lab"><span class="nm">Limited a lot <em>31%</em></span><b>14,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>600</span></div></div></div>
+      <div class="cp-k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>Children under 15: <b>1,800</b> (1 in 440)</div>
     </div><div class="cp-b">
       <div class="cp-l">Research papers, 2021–2025</div>
       <div class="cp-big">21× fewer</div>
       <div class="cp-t">ME/CFS papers than its burden warrants</div>
       <div class="cp-r">Range 9.6–70× · long COVID 2.1× fewer</div>
+      <div class="cp-pbar" role="img" aria-label="3 published of about 63"><i style="width:4.8%"></i></div>
+      <div class="cp-pl"><span>3 published</span><span>about 63 if it matched its burden</span></div>
     </div><div class="cp-b">
-      <div class="cp-l">Research money</div>
-      <div class="cp-t cp-none">No national figure for ME/CFS research yet</div>
-      <div class="cp-t cp-gdp">All public biomedical R&amp;D: 0.14% of GDP</div>
+      <div class="cp-l">Disease burden, 2026</div>
+      <div class="cp-big">16,000</div>
+      <div class="cp-t">healthy years lost each year (DALYs)</div>
+      <div class="cp-r">ME/CFS and long COVID, overlap counted once</div>
+      <svg class="cp-euler cp-euler-sm" viewBox="0 0 300 140" role="img" aria-label="Euler diagram of disease burden: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+      <circle cx="123.4" cy="70" r="66.0" fill="#f2a35e" fill-opacity="0.3" stroke="#f2a35e" stroke-width="1"></circle>
+      <circle cx="179.8" cy="70" r="62.9" fill="#8fcfa8" fill-opacity="0.28" stroke="#8fcfa8" stroke-width="1"></circle>
+    </svg>
+      <div class="cp-leg">
+      <i style="background:#f2a35e"></i><span>ME/CFS, not after COVID</span><b>6,000</b>
+      <i style="background:linear-gradient(90deg,#f2a35e 50%,#8fcfa8 50%)"></i><span>Post-COVID ME (both)</span><b>5,000</b>
+      <i style="background:#8fcfa8"></i><span>Long COVID without ME</span><b>5,100</b>
+    </div>
     </div>
     </div>
   </div>
+  <script>(function () {
+  if (window.cpBars) return;
+  window.cpBars = function (el) {
+    var W = el.clientWidth, sh = el.dataset.shares.split(",").map(Number), n = sh.length, labs = el.querySelectorAll(".cp-lab");
+    if (!W) return;
+    var x = 0, mids = sh.map(function (s) { var w = W * s / 100, m = x + w / 2; x += w; return m; });
+    var place = function () { return Array.prototype.map.call(labs, function (l, i) { var w = l.offsetWidth;
+      return Math.min(Math.max((i + 0.5) * W / n, w / 2), W - w / 2); }); };
+    var clash = function (c) { for (var i = 1; i < n; i++) if (c[i] - c[i - 1] < (labs[i].offsetWidth + labs[i - 1].offsetWidth) / 2 + 4) return true; return false; };
+    el.classList.remove("tight");
+    var c = place();
+    if (clash(c)) { el.classList.add("tight"); c = place(); }
+    var h = 0;
+    labs.forEach(function (l, i) { l.style.left = c[i] + "px"; h = Math.max(h, l.offsetHeight); });
+    el.querySelector(".cp-labs").style.height = h + "px";
+    el.querySelector("svg").innerHTML = mids.map(function (m, i) { return '<polyline points="' + m.toFixed(1) + ',0 ' + m.toFixed(1) +
+      ',6 ' + c[i].toFixed(1) + ',17 ' + c[i].toFixed(1) + ',22" fill="none" stroke="rgba(233,239,233,.35)" stroke-width="1"></polyline>'; }).join("");
+  };
+  var all = function () { document.querySelectorAll(".cp-hc").forEach(window.cpBars); };
+  var ro = new ResizeObserver(function (es) { es.forEach(function (e) { window.cpBars(e.target); }); });
+  document.querySelectorAll(".cp-hc").forEach(function (el) { ro.observe(el); });
+  if (document.fonts) document.fonts.ready.then(all);
+  all();
+})();</script>
   <section class="cp-sec" data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h2>How the two overlap</h2>
     <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
     <div class="cp-eu" data-eu="p">
     <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of people: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
-      <circle cx="111.6" cy="96" r="53.0" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
-      <circle cx="175.4" cy="96" r="66.0" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
-      <text x="93.1" y="36.0" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
-      <text x="191.9" y="23.0" text-anchor="middle" fill="#f2b880">Long COVID</text>
+      <circle cx="111.6" cy="96" r="53.0" fill="#f2a35e" fill-opacity="0.3" stroke="#f2a35e" stroke-width="1"></circle>
+      <circle cx="175.4" cy="96" r="66.0" fill="#8fcfa8" fill-opacity="0.28" stroke="#8fcfa8" stroke-width="1"></circle>
+      <text x="93.1" y="36.0" text-anchor="middle" fill="#f2a35e">ME/CFS</text>
+      <text x="191.9" y="23.0" text-anchor="middle" fill="#8fcfa8">Long COVID</text>
     </svg>
     <div class="cp-leg">
-      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>15,000</b>
-      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>12,000</b>
-      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about 31,000</b>
+      <i style="background:#f2a35e"></i><span>ME/CFS, not after COVID</span><b>15,000</b>
+      <i style="background:linear-gradient(90deg,#f2a35e 50%,#8fcfa8 50%)"></i><span>Post-COVID ME (both)</span><b>12,000</b>
+      <i style="background:#8fcfa8"></i><span>Long COVID without ME</span><b>about 31,000</b>
     </div>
     </div>
     <div class="cp-eu" data-eu="b" hidden>
     <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of disease burden: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
-      <circle cx="123.4" cy="96" r="66.0" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
-      <circle cx="179.8" cy="96" r="62.9" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
-      <text x="100.3" y="23.0" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
-      <text x="195.5" y="26.1" text-anchor="middle" fill="#f2b880">Long COVID</text>
+      <circle cx="123.4" cy="96" r="66.0" fill="#f2a35e" fill-opacity="0.3" stroke="#f2a35e" stroke-width="1"></circle>
+      <circle cx="179.8" cy="96" r="62.9" fill="#8fcfa8" fill-opacity="0.28" stroke="#8fcfa8" stroke-width="1"></circle>
+      <text x="100.3" y="23.0" text-anchor="middle" fill="#f2a35e">ME/CFS</text>
+      <text x="195.5" y="26.1" text-anchor="middle" fill="#8fcfa8">Long COVID</text>
     </svg>
     <div class="cp-leg">
-      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>5,700</b>
-      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>4,800</b>
-      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about 5,100</b>
+      <i style="background:#f2a35e"></i><span>ME/CFS, not after COVID</span><b>6,000</b>
+      <i style="background:linear-gradient(90deg,#f2a35e 50%,#8fcfa8 50%)"></i><span>Post-COVID ME (both)</span><b>5,000</b>
+      <i style="background:#8fcfa8"></i><span>Long COVID without ME</span><b>about 5,100</b>
     </div>
     <p class="cp-unit">Healthy years lost each year (DALYs)</p>
     </div>
@@ -1884,6 +1946,7 @@ if (tb) {
   <details class="cp-cav"><summary>Caveats</summary><ul>
     <li>Patient numbers are estimates from a model, not counts. The ranges show how uncertain they are.</li>
     <li>The severity split is the same in every country (UK and European patient surveys); long COVID's comes from the UK's ONS survey.</li>
+    <li>Children under 15 come from the model's age profile (fewer children than adults are ill). Their split by severity is the adults' split; there are no good data for children alone.</li>
     <li>Long COVID without ME is the median of all long COVID minus the median of post-COVID ME, so it is rough.</li>
     <li>Research money counts dedicated programmes only, not ME/CFS projects funded through general calls.</li>
   </ul></details>
@@ -1902,7 +1965,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v97 · built 2026-12-08</span>
+  <span class="ver">v98 · built 2026-12-08</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
