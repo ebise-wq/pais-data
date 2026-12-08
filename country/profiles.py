@@ -9,7 +9,8 @@ country/country_profiles.csv; it can also be run alone:
     python3 -I country/profiles.py
 
 Severity: the model draws ME/CFS disability weights over a fixed severity mix (MIX in global_burden/me_model.py),
-the same in every country; it is read from that file. Long COVID by limitation is the model's lc_share (ONS survey).
+the same in every country and at every age; it is read from that file. Long COVID by limitation is the model's
+lv_share (ONS survey). Children under 15 are the model's first age band ("u15" in the model output).
 """
 import ast, csv, datetime, glob, json, os, re
 
@@ -115,6 +116,10 @@ def build(write=True):
              "me_classic": round(A[1]), "me_post_covid": round(B[1])}
         for k, s in zip(SEVERITY, mix):
             r[f"sev_{k}_pct"] = s
+        # children under 15 (the model's first age band): ME/CFS (classic + post-COVID) and long COVID
+        ku, lu = nat_me[name]["u15"], nat_lc[name]["u15"]
+        r.update({"children_u15": round(ku["pop"]), "me_u15": round(ku["tot"][1]), "me_u15_lo": round(ku["tot"][0]),
+                  "me_u15_hi": round(ku["tot"][2]), "lc_u15": round(lu[1]), "lc_u15_lo": round(lu[0]), "lc_u15_hi": round(lu[2])})
         r.update({"lc_cases": round(lcc[1]), "lc_lo": round(lcc[0]), "lc_hi": round(lcc[2]),
                   "lc_pct_of_people": round(100 * lcc[1] / pop, 2),
                   "lc_without_me": max(0, round(lcc[1] - B[1]))})
@@ -124,7 +129,8 @@ def build(write=True):
         r.update({"me_daly": round(Td[1]), "me_daly_lo": round(Td[0]), "me_daly_hi": round(Td[2]),
                   "me_classic_daly": round(Ad[1]), "me_post_covid_daly": round(Bd[1]),
                   "lc_daly": round(Ld[1]), "lc_daly_lo": round(Ld[0]), "lc_daly_hi": round(Ld[2]),
-                  "lc_without_me_daly": max(0, round(Ld[1] - Bd[1]))})
+                  "lc_without_me_daly": max(0, round(Ld[1] - Bd[1])),
+                  "both_daly": round(me["mix_daly"]["both"][1])})   # ME/CFS + long COVID, post-COVID ME counted once
         if iso in gaps:
             view, g, l = gaps[iso]
             r.update({"papers_mecfs_2021_2025": counts.get(iso), "papers_burden": view,

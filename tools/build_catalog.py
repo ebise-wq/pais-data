@@ -1659,79 +1659,165 @@ def money_txt(v, cur):
     return f"{sym}{v:.1f}M" if v < 10 else f"{sym}{v:,.0f}M"
 
 
-def bars_html(rows):
-    """Rows of (label, share in %, people): a bar per row, longest = 100%, getting brighter down the list."""
-    top = max(p for _, p, _ in rows) or 1
-    alphas = [0.25, 0.45, 0.65, 0.85][:len(rows)] if len(rows) == 4 else [0.25, 0.45, 0.75]
-    return '<div class="cp-sev">' + "".join(
-        f'<span>{e(l)}</span><i style="width:{100 * p / top:.0f}%;background:rgba(233,239,233,{a})"></i>'
-        f'<span class="cp-pc">{p:.0f}%</span><span class="cp-n">{n}</span>'
-        for (l, p, n), a in zip(rows, alphas)) + "</div>"
+# Severity colours (v94, user's choice): ME/CFS yellow, orange, red, dark red; long COVID mint, darker = more limited.
+SEV_COL = ["#f5d77e", "#f2a35e", "#e3604f", "#7a2030"]
+LIM_COL = ["#d4f1df", "#8fcfa8", "#44916a"]
+ME_COL, LC_COL = "#f2a35e", "#8fcfa8"   # the two diseases in the overlap diagrams
+KID_ICON = ('<svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle>'
+            '<path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>')
+
+
+def sig2(x):
+    """Two significant figures (370, 3,300), for 'about 1 in 540' and the papers a burden warrants."""
+    x = float(x)
+    if x <= 0:
+        return 0
+    e10 = 10 ** max(0, int(math.floor(math.log10(x))) - 1)
+    return int(math.floor(x / e10 + 0.5) * e10)
+
+
+def stack_bar(rows, kid_total):
+    """A full-width bar split by level, labels spaced evenly under it, each joined to its part by a line (placed by
+    the script in country_panel). rows: (label, share in %, people, children, colour)."""
+    segs = "".join(f'<i style="flex:{p:.2f};background:{c}"></i>' for _, p, _, _, c in rows)
+    labs = "".join(
+        f'<div class="cp-lab"><span class="nm">{e(l)} <em>{p:.0f}%</em></span><b>{n}</b>'
+        f'<span class="k">{KID_ICON}{k}</span></div>' for l, p, n, k, _ in rows)
+    shares = ",".join(f"{p:.2f}" for _, p, _, _, _ in rows)
+    return f'<div class="cp-hc" data-shares="{shares}"><div class="cp-bar">{segs}</div><svg aria-hidden="true"></svg><div class="cp-labs">{labs}</div></div>'
+
+
+def kid_line(n, children):
+    n = float(n)
+    return (f'<div class="cp-k">{KID_ICON}Children under 15: <b>{rnd_people(n)}</b> (1 in '
+            f'{sig2(float(children) / n):,})</div>')
+
+
+def overlap_legend(classic, post, lcx, ref_me, ref_lc, about=True):
+    return f"""<div class="cp-leg">
+      <i style="background:{ME_COL}"></i><span>ME/CFS, not after COVID</span><b>{rnd_people(classic, ref_me)}</b>
+      <i style="background:linear-gradient(90deg,{ME_COL} 50%,{LC_COL} 50%)"></i><span>Post-COVID ME (both)</span><b>{rnd_people(post, ref_me)}</b>
+      <i style="background:{LC_COL}"></i><span>Long COVID without ME</span><b>{"about " if about else ""}{rnd_people(lcx, ref_lc)}</b>
+    </div>"""
 
 
 MONEY_SOURCE = {"US": "NIH RCDC and RECOVER", "NL": "ZonMw"}
 
+# Places the labels under each stacked bar: evenly spaced, each joined to the middle of its part. Runs again when the
+# panel changes width (phone, desktop, the 800px square download); a smaller font if neighbours would touch.
+CP_BAR_JS = """<script>(function () {
+  if (window.cpBars) return;
+  window.cpBars = function (el) {
+    var W = el.clientWidth, sh = el.dataset.shares.split(",").map(Number), n = sh.length, labs = el.querySelectorAll(".cp-lab");
+    if (!W) return;
+    var x = 0, mids = sh.map(function (s) { var w = W * s / 100, m = x + w / 2; x += w; return m; });
+    var place = function () { return Array.prototype.map.call(labs, function (l, i) { var w = l.offsetWidth;
+      return Math.min(Math.max((i + 0.5) * W / n, w / 2), W - w / 2); }); };
+    var clash = function (c) { for (var i = 1; i < n; i++) if (c[i] - c[i - 1] < (labs[i].offsetWidth + labs[i - 1].offsetWidth) / 2 + 4) return true; return false; };
+    el.classList.remove("tight");
+    var c = place();
+    if (clash(c)) { el.classList.add("tight"); c = place(); }
+    var h = 0;
+    labs.forEach(function (l, i) { l.style.left = c[i] + "px"; h = Math.max(h, l.offsetHeight); });
+    el.querySelector(".cp-labs").style.height = h + "px";
+    el.querySelector("svg").innerHTML = mids.map(function (m, i) { return '<polyline points="' + m.toFixed(1) + ',0 ' + m.toFixed(1) +
+      ',6 ' + c[i].toFixed(1) + ',17 ' + c[i].toFixed(1) + ',22" fill="none" stroke="rgba(233,239,233,.35)" stroke-width="1"></polyline>'; }).join("");
+  };
+  var all = function () { document.querySelectorAll(".cp-hc").forEach(window.cpBars); };
+  var ro = new ResizeObserver(function (es) { es.forEach(function (e) { window.cpBars(e.target); }); });
+  document.querySelectorAll(".cp-hc").forEach(function (el) { ro.observe(el); });
+  if (document.fonts) document.fonts.ready.then(all);
+  all();
+})();</script>"""
+
 
 def country_panel(r):
-    """The one-glance panel, downloadable (data-dl). Phone: one column; square image: two by two."""
+    """The one-glance panel, downloadable (data-dl). Phone: one column; square image: two by two.
+    Every number comes from country/country_profiles.csv, which the build remakes from the newest model output."""
     me, lc = float(r["me_cases"]), float(r["lc_cases"])
-    sev = [("Mild", r["sev_mild_pct"]), ("Moderate", r["sev_moderate_pct"]), ("Severe", r["sev_severe_pct"]),
-           ("Very severe", r["sev_very_severe_pct"])]
-    lim = [("Not limited", r["lc_not_pct"]), ("Limited a little", r["lc_little_pct"]), ("Limited a lot", r["lc_lot_pct"])]
+    km, kl = float(r["me_u15"]), float(r["lc_u15"])
+    sev = [float(r[f"sev_{k}_pct"]) for k in ("mild", "moderate", "severe", "very_severe")]
+    lim = [float(r[f"lc_{k}_pct"]) for k in ("not", "little", "lot")]
+    me_rows = [(l, p, rnd_people(me * p / 100, me), rnd_people(km * p / 100, km), c)
+               for l, p, c in zip(["Mild", "Moderate", "Severe", "Very severe"], sev, SEV_COL)]
+    lc_rows = [(l, p, rnd_people(lc * p / 100, lc), rnd_people(kl * p / 100, kl), c)
+               for l, p, c in zip(["Not limited", "Limited a little", "Limited a lot"], lim, LIM_COL)]
     blocks = [f"""<div class="cp-b">
       <div class="cp-l">People with ME/CFS</div>
       <div class="cp-big">{rnd_people(me)}</div>
       <div class="cp-t">{pct_txt(r["me_pct_of_people"])} of people · includes post-COVID ME</div>
       <div class="cp-r">Range {rnd_people(r["me_lo"])}–{rnd_people(r["me_hi"])}</div>
-      {bars_html([(l, float(p), rnd_people(me * float(p) / 100, me)) for l, p in sev])}
+      {stack_bar(me_rows, km)}
+      {kid_line(km, r["children_u15"])}
     </div>""", f"""<div class="cp-b">
       <div class="cp-l">People with long COVID</div>
       <div class="cp-big">{rnd_people(lc)}</div>
-      <div class="cp-t">{pct_txt(r["lc_pct_of_people"])} of people · overlaps with post-COVID ME</div>
+      <div class="cp-t">{pct_txt(r["lc_pct_of_people"])} of people · includes post-COVID ME</div>
       <div class="cp-r">Range {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</div>
-      {bars_html([(l, float(p), rnd_people(lc * float(p) / 100, lc)) for l, p in lim])}
+      {stack_bar(lc_rows, kl)}
+      {kid_line(kl, r["children_u15"])}
     </div>"""]
     src = []
     if r.get("papers_gap") not in (None, ""):
         glob_note = " (global burden)" if r["papers_burden"] == "global" else ""
         lc_part = f" · long COVID {times_txt(r['papers_gap_lc'])} fewer" if r.get("papers_gap_lc") not in (None, "") else ""
+        pub, gap = int(r["papers_mecfs_2021_2025"]), float(r["papers_gap"])
         blocks.append(f"""<div class="cp-b">
       <div class="cp-l">Research papers, 2021–2025</div>
-      <div class="cp-big">{times_txt(r["papers_gap"])} fewer</div>
+      <div class="cp-big">{times_txt(gap)} fewer</div>
       <div class="cp-t">ME/CFS papers than its burden warrants{glob_note}</div>
       <div class="cp-r">Range {times_txt(r["papers_gap_lo"])[:-1]}–{times_txt(r["papers_gap_hi"])}{lc_part}</div>
+      <div class="cp-pbar" role="img" aria-label="{pub:,} published of about {sig2(pub * gap):,}"><i style="width:{100 / gap:.1f}%"></i></div>
+      <div class="cp-pl"><span>{pub:,} published</span><span>about {sig2(pub * gap):,} if it matched its burden</span></div>
     </div>""")
         src.append(("Papers", "PubMed"))
-    money = []
     if r.get("money_mecfs_m") not in (None, ""):
+        # countries with a money figure: money for ME/CFS and long COVID side by side, and the R&D budget
         cur = r["money_currency"]
         sym = {"EUR": "€", "USD": "$"}.get(cur, "")
-        lc_m = (f'<div class="cp-r">Long COVID {money_txt(r["money_lc_m"], cur)} ({float(r["money_lc_pct_of_grants"]):.2f}%)</div>'
-                if r.get("money_lc_m") not in (None, "") else "")
-        money.append(f"""<div class="cp-l">Research money, {r["money_year"]}</div>
-      <div class="cp-big">{money_txt(r["money_mecfs_m"], cur)}</div>
-      <div class="cp-t">for ME/CFS: {float(r["money_mecfs_pct_of_grants"]):.2f}% of health research grants, about {sym}{int(float(r["money_mecfs_per_patient"])):,} per patient</div>
-      {lc_m}""")
+        m_me = float(r["money_mecfs_m"])
+        m_lc = float(r["money_lc_m"]) if r.get("money_lc_m") not in (None, "") else None
+        top = max(m_me, m_lc or 0)
+        bars = (f'<span class="lab">ME/CFS · about {sym}{int(float(r["money_mecfs_per_patient"])):,} per patient</span>'
+                f'<div class="bar" style="width:{max(1.5, 100 * m_me / top):.1f}%;background:rgba(233,239,233,.85)"></div><span class="num">{money_txt(m_me, cur)}</span>')
+        if m_lc is not None:
+            bars += (f'<span class="lab">Long COVID · about {sym}{round(m_lc * 1e6 / lc):,} per patient</span>'
+                     f'<div class="bar" style="width:{100 * m_lc / top:.1f}%;background:{LIM_COL[2]}"></div><span class="num">{money_txt(m_lc, cur)}</span>')
+        gdp = (f'<div class="cp-r cp-gdp">All public biomedical R&amp;D: {float(r["rnd_pct_gdp"]):.2f}% of GDP</div>'
+               if r.get("rnd_pct_gdp") not in (None, "") else "")
+        blocks.append(f"""<div class="cp-b">
+      <div class="cp-l">Research money, {r["money_year"]}</div>
+      <div class="cp-big">{money_txt(m_me, cur)}</div>
+      <div class="cp-t">for ME/CFS: {float(r["money_mecfs_pct_of_grants"]):.2f}% of health research grants</div>
+      <div class="cp-hb">{bars}</div>
+      {gdp}
+    </div>""")
         src.append(("Money", MONEY_SOURCE.get(r['iso2'], 'national funder')))
-    if r.get("rnd_pct_gdp") not in (None, ""):
-        if not money:
-            money.append('<div class="cp-l">Research money</div>\n      <div class="cp-t cp-none">No national figure for ME/CFS research yet</div>')
-        money.append(f'<div class="cp-t cp-gdp">All public biomedical R&amp;D: {float(r["rnd_pct_gdp"]):.2f}% of GDP</div>')
-        src.append(("R&D", "Eurostat, national budgets"))
-    if money:
-        blocks.append('<div class="cp-b">\n      ' + "\n      ".join(money) + "\n    </div>")
+        if gdp:
+            src.append(("R&D", "Eurostat, national budgets"))
+    else:
+        # no money figure (most countries): disease burden, with the overlap of the two, in the same lines as papers
+        blocks.append(f"""<div class="cp-b">
+      <div class="cp-l">Disease burden, 2026</div>
+      <div class="cp-big">{rnd_people(r["both_daly"])}</div>
+      <div class="cp-t">healthy years lost each year (DALYs)</div>
+      <div class="cp-r">ME/CFS and long COVID, overlap counted once</div>
+      {euler_svg(float(r["me_daly"]), float(r["me_post_covid_daly"]), float(r["lc_daly"]), "disease burden", labels=False)}
+      {overlap_legend(r["me_classic_daly"], r["me_post_covid_daly"], r["lc_without_me_daly"], float(r["me_daly"]), float(r["lc_daly"]), about=False)}
+    </div>""")
     src.append(("People", MODEL_CITE))  # last: the citation ends in a full stop
     source = " · ".join(f"{k}: {v}" for k, v in src)
     short = ", ".join(v for k, v in src)
-    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v1">
+    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v2">
     <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
     {"".join(blocks)}
     </div>
-  </div>"""
+  </div>
+  {CP_BAR_JS}"""
 
 
-def euler_svg(me, post, lc, what="people"):
+def euler_svg(me, post, lc, what="people", labels=True):
     """Two circles with areas in proportion: ME/CFS (classic + post-COVID ME) and all long COVID; the overlap is
     post-COVID ME. If post-COVID ME is as large as all long COVID, long COVID is drawn inside ME/CFS."""
     def overlap(r1, r2, d):
@@ -1752,12 +1838,13 @@ def euler_svg(me, post, lc, what="people"):
     left = max(r1, r2 - d)                      # the leftmost point of either circle, from the ME/CFS centre
     width = left + max(d + r2, r1)
     cx1 = (300 - width) / 2 + left
-    cx2, cy = cx1 + d, 96
-    return f"""<svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of {what}: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
-      <circle cx="{cx1:.1f}" cy="{cy}" r="{r1:.1f}" fill="#9fd8b5" fill-opacity="0.32" stroke="#9fd8b5" stroke-width="1"></circle>
-      <circle cx="{cx2:.1f}" cy="{cy}" r="{r2:.1f}" fill="#f2b880" fill-opacity="0.26" stroke="#f2b880" stroke-width="1"></circle>
-      <text x="{cx1 - r1 * 0.35:.1f}" y="{cy - r1 - 7:.1f}" text-anchor="middle" fill="#9fd8b5">ME/CFS</text>
-      <text x="{cx2 + r2 * 0.25:.1f}" y="{cy - r2 - 7:.1f}" text-anchor="middle" fill="#f2b880">Long COVID</text>
+    cx2, cy = cx1 + d, (96 if labels else 70)
+    text = (f"""
+      <text x="{cx1 - r1 * 0.35:.1f}" y="{cy - r1 - 7:.1f}" text-anchor="middle" fill="{ME_COL}">ME/CFS</text>
+      <text x="{cx2 + r2 * 0.25:.1f}" y="{cy - r2 - 7:.1f}" text-anchor="middle" fill="{LC_COL}">Long COVID</text>""" if labels else "")
+    return f"""<svg class="cp-euler{"" if labels else " cp-euler-sm"}" viewBox="0 0 300 {176 if labels else 140}" role="img" aria-label="Euler diagram of {what}: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+      <circle cx="{cx1:.1f}" cy="{cy}" r="{r1:.1f}" fill="{ME_COL}" fill-opacity="0.3" stroke="{ME_COL}" stroke-width="1"></circle>
+      <circle cx="{cx2:.1f}" cy="{cy}" r="{r2:.1f}" fill="{LC_COL}" fill-opacity="0.28" stroke="{LC_COL}" stroke-width="1"></circle>{text}
     </svg>"""
 
 
@@ -1783,19 +1870,11 @@ def country_body(r):
     <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
     <div class="cp-eu" data-eu="p">
     {euler_svg(me, post, lc)}
-    <div class="cp-leg">
-      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>{rnd_people(r["me_classic"])}</b>
-      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>{rnd_people(post)}</b>
-      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about {rnd_people(r["lc_without_me"])}</b>
-    </div>
+    {overlap_legend(r["me_classic"], post, r["lc_without_me"], me, lc)}
     </div>
     <div class="cp-eu" data-eu="b" hidden>
     {euler_svg(float(r["me_daly"]), float(r["me_post_covid_daly"]), float(r["lc_daly"]), "disease burden")}
-    <div class="cp-leg">
-      <i style="background:#9fd8b5"></i><span>Classic ME/CFS</span><b>{rnd_people(r["me_classic_daly"])}</b>
-      <i style="background:linear-gradient(90deg,#9fd8b5 50%,#f2b880 50%)"></i><span>Post-COVID ME</span><b>{rnd_people(r["me_post_covid_daly"])}</b>
-      <i style="background:#f2b880"></i><span>Long COVID without ME</span><b>about {rnd_people(r["lc_without_me_daly"])}</b>
-    </div>
+    {overlap_legend(r["me_classic_daly"], r["me_post_covid_daly"], r["lc_without_me_daly"], float(r["me_daly"]), float(r["lc_daly"]))}
     <p class="cp-unit">Healthy years lost each year (DALYs)</p>
     </div>
     <script>(function () {{
@@ -1828,6 +1907,7 @@ def country_body(r):
     parts.append(f"""  <details class="cp-cav"><summary>Caveats</summary><ul>
     <li>Patient numbers are estimates from a model, not counts. The ranges show how uncertain they are.</li>
     <li>The severity split is the same in every country (UK and European patient surveys); long COVID's comes from the UK's ONS survey.</li>
+    <li>Children under 15 come from the model's age profile (fewer children than adults are ill). Their split by severity is the adults' split; there are no good data for children alone.</li>
     <li>Long COVID without ME is the median of all long COVID minus the median of post-COVID ME, so it is rough.</li>
     <li>Research money counts dedicated programmes only{" (" + MONEY_SOURCE[iso] + ")" if iso in MONEY_SOURCE else ""}, not ME/CFS projects funded through general calls.</li>
   </ul></details>
@@ -1961,14 +2041,38 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
 .cp-none { color: var(--muted); }
 .cp-gdp { margin-top: 0.35rem; }
-.cp-sev { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) 2.4rem 4rem; align-items: center; gap: 0.45rem 0.5rem; margin-top: 0.7rem; font-size: 0.92rem; }
-.cp-sev i { height: 10px; border-radius: 3px; }
-.cp-sev .cp-pc { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
-.cp-sev .cp-n { text-align: right; font-variant-numeric: tabular-nums; }
+.cp-hc { position: relative; margin-top: 0.9rem; }
+.cp-bar { display: flex; gap: 1.5px; height: 28px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 239, 233, 0.2); }
+.cp-hc > svg { display: block; width: 100%; height: 22px; overflow: visible; }
+.cp-labs { position: relative; height: 4.6rem; }
+.cp-lab { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
+.cp-hc.tight .cp-lab { font-size: 0.7rem; }
+.cp-lab .nm { display: block; color: var(--muted); }
+.cp-lab .nm em { font-style: normal; opacity: 0.85; }
+.cp-lab b { display: block; font: 600 1.05rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); }
+.cp-lab .k { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 0.15rem; color: var(--muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.ki { width: 7px; height: 10.5px; fill: var(--muted); flex: none; display: inline-block; vertical-align: -1px; }
+.cp-k { font-size: 0.88rem; color: var(--muted); margin-top: 0.7rem; }
+.cp-k .ki { margin-right: 6px; }
+.cp-k b { color: var(--ink); font-weight: 600; }
+.cp-pbar { position: relative; height: 24px; border-radius: 6px; border: 1.5px dashed rgba(233, 239, 233, 0.45); margin-top: 0.7rem; overflow: hidden; }
+.cp-pbar i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(233, 239, 233, 0.85); border-radius: 4px 0 0 4px; }
+.cp-pl { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; margin-top: 0.3rem; }
+.cp-pl span:last-child { color: var(--muted); text-align: right; }
+.cp-hb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.6rem; align-items: center; margin-top: 0.6rem; font-size: 0.9rem; }
+.cp-hb .bar { height: 14px; border-radius: 4px; }
+.cp-hb .lab { grid-column: 1 / -1; color: var(--muted); font-size: 0.84rem; margin-bottom: -0.15rem; }
+.cp-hb .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cp-euler-sm { margin-top: 0.7rem; max-width: 15rem; }
+.dl-sq .cp-euler-sm { max-width: 13rem; }
+.cp-b .cp-leg { margin-top: 0.3rem; font-size: 0.92rem; }
+.dl-sq .cp-lab { font-size: 0.86rem; }
+.dl-sq .cp-hc.tight .cp-lab { font-size: 0.78rem; }
+.dl-sq .cp-k, .dl-sq .cp-pl, .dl-sq .cp-hb { font-size: 0.98rem; }
 /* The square image: two by two, larger type */
 .dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
 .dl-sq .cp-big { font-size: 3rem; }
-.dl-sq .cp-t, .dl-sq .cp-sev { font-size: 1.05rem; }
+.dl-sq .cp-t { font-size: 1.05rem; }
 .dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
