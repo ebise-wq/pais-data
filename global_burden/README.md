@@ -13,8 +13,13 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
 
 ## Files
 
-- `burden_interactive.html`: the interactive page (v11.3). Tabs: distribution, by age, countries;
-  "How it's built" follows below them rather than as a tab. `tools/build_catalog.py` inserts it into
+- `burden_interactive.html`: the interactive page (v11.7). Tabs: distribution, by age, countries;
+  "How it's built" follows below them rather than as a tab. Since v11.7 a sticky "Sections" menu in the
+  page header names the part in view and jumps to any part; "How it's built" opens with a flowchart of the
+  model (every box opens its steps); the sections run results → building the estimate → people to burden →
+  testing the model (sensitivity, uncertainty, checks) → the 2040 projection (folded by default) → sources.
+  Rows in the sensitivity analyses open the step they refer to, with a "Back" button. The sensitivity
+  analyses use the US study route only (as `me_model.py` computes them); the page says so. `tools/build_catalog.py` inserts it into
   `docs/global-burden.html` only, because its data are large (about 380 KB). Ids start with `gme-` and all styles sit under `.gme`. Text, sources and reasoning for every step
   are in this file.
 - `overview.html`: the snapshot on the catalog overview: the two distribution charts (people and

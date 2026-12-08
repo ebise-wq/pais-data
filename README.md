@@ -212,7 +212,7 @@ Notes: [`pais/README.md`](pais/README.md)
 
 ### Global ME/CFS burden
 
-A model of how many people worldwide have ME/CFS and how much disease burden it causes, since nobody has counted it. With the Canadian Consensus Criteria, about 45 million people have ME/CFS now (90% range 27–77 million), about half of them post-COVID. That is 17.5 million DALYs a year (9.9–31.7 million), the ME/CFS burden used in the research-vs-burden charts. Strict ICC gives 27 million people, broad Fukuda 80 million. The two routes for post-COVID ME differ 2.4-fold.
+A model of how many people worldwide have ME/CFS and how much disease burden it causes. With the Canadian Consensus Criteria, *about 45 million people have ME/CFS now* (90% range 27–77 million), about half of them post-COVID. That is 17.5 million Disability-Adjusted Life Years lost per year (9.9–31.7 million). Because there are no reliable estimates measuring how many people develop ME/CFS post-COVID, I used two different routes to estimate this and averaged between them. Their estimate differs 2.4-fold.
 
 Page: https://data.howtosolveadisease.org/global-burden.html
 

@@ -270,7 +270,14 @@ def fill_credit(frag):
 
 
 def finding_html(t):
-    return e(t).replace(e(MODEL_CITE), model_link())
+    """*text* is shown bold (the user's emphasis); the model citation becomes a link."""
+    h = re.sub(r"\*([^*]+)\*", r"<strong>\1</strong>", e(t))
+    return h.replace(e(MODEL_CITE), model_link())
+
+
+def plain(t):
+    """Finding without the *emphasis* marks, for meta descriptions and JSON-LD."""
+    return t.replace("*", "")
 
 
 def page_script():
@@ -685,7 +692,7 @@ SITE_LD = {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], 
 def topic_ld(s):
     """A topic page with data files is a schema.org Dataset (Google Dataset Search reads these); without, a WebPage."""
     files = [f for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
-    base = {"name": s["title"], "description": s["finding"], "url": SITE + f"{s['id']}.html", "author": PERSON,
+    base = {"name": s["title"], "description": plain(s["finding"]), "url": SITE + f"{s['id']}.html", "author": PERSON,
             "isPartOf": {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], "url": SITE}}
     if not files:
         return {"@type": "WebPage", **base}
@@ -2015,7 +2022,7 @@ open("docs/index.html", "w").write(document(FULL_TITLE, body(), "", None, SITE_L
 pages = {"index.html"}
 for s in sections:
     open(f"docs/{s['id']}.html", "w").write(document(f"{s['title']} · {FULL_TITLE}", topic_body(s), f"{s['id']}.html",
-                                                    short_desc(s["finding"]), topic_ld(s)))
+                                                    short_desc(plain(s["finding"])), topic_ld(s)))
     pages.add(f"{s['id']}.html")
     for sub in s.get("subsections", []):  # old topic pages of what is now a subsection
         target = f"{s['id']}.html#{sub['id']}"

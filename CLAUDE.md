@@ -296,7 +296,14 @@
 
 - Author's note (v94, user's request): a section's `"author_note"` (list of paragraphs, the user's own words; don't
   reword them) shows as a boxed "Author's note" under the title of its topic page, above the finding (`author_note_html()`).
-  Used on the global ME/CFS burden model page.
+  Used on the global ME/CFS burden model page. A finding may mark words as `*bold*` (`finding_html()`; `plain()` strips
+  the marks for meta descriptions and JSON-LD).
+- Global burden page navigation (v95, fragment v11.7, user's request): sticky "Sections" menu in the `.gme-top` header
+  (`SECTIONS` in the fragment; names the part in view), a flowchart at the top of "How it's built" (`renderFlow()`, HTML
+  boxes, live numbers for the chosen criteria and route; boxes jump to their steps), the 2040 projection folded in a
+  `<details class="fold">`, and sensitivity rows (tornado, dropped steps, uncertainty bars) that open their step
+  (`SENS` map; step ids `gme-s-<A|B|LC|LR>-<key>`) with a floating "Back" button. Jumps scroll with behavior "instant"
+  (the page's smooth scrolling made the old fallback fire mid-scroll).
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
