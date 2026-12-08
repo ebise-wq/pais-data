@@ -1099,7 +1099,8 @@ document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(funct
     var h = a && a.getAttribute("href") || "";
     if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
   });
-  if (location.hash.length > 1) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
+  // links into the global burden model (#gme-...) are handled by its own script, which opens the step and clears its sticky header
+  if (location.hash.length > 1 && !/^#gme-/.test(location.hash)) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
   document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
   var secs = [].slice.call(document.querySelectorAll("main.overview > section"));

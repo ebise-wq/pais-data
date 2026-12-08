@@ -1,7 +1,8 @@
 <!-- Interactive "Global ME/CFS burden" model for the catalog topic page.
      Made as a stand-alone page in a separate session (v11.2) and moved into the catalog (v11.3: "How it's built" moved from a tab to the bottom;
      v11.6: Japan, South Korea and Israel added to the countries; v11.7: sticky Sections menu,
-     flowchart, 2040 folded, sensitivity rows link to their steps, sections reordered). The Monte Carlo code is global_burden/me_model.py.
+     flowchart, 2040 folded, sensitivity rows link to their steps, sections reordered;
+     v11.8: one method for every sensitivity analysis, YLD/YLL, data/judgement marks, step links, changelog). The Monte Carlo code is global_burden/me_model.py.
      tools/build_catalog.py puts the model output
      (global_burden/model_output_2026-11-28.json) in place of the data placeholder. Shown on the topic page only.
      Element ids start with gme- and all styles sit under .gme, so they don't clash with the page.
@@ -366,6 +367,35 @@
 .gme .flow-cap { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
 @media (min-width: 640px) { .gme .fb { font-size: 13.5px; padding: 8px 10px 9px; } .gme .fh { font-size: 14px; } .gme .fv { font-size: 22px; } .gme .fk { font-size: 14px; } }
 
+/* v11.8: data / judgement marks, sensitivity panels, folded flowchart adjustments, step links, changes */
+.gme .tag { display: inline-block; font: 500 10.5px/1.45 var(--display); padding: 0 5px; border-radius: 4px; border: 1px solid; margin-left: 5px; vertical-align: 1px; white-space: nowrap; }
+.gme .tag.d { color: var(--azure); border-color: rgba(159, 216, 181, 0.5); }
+.gme .tag.j { color: var(--gold); border-color: rgba(232, 208, 140, 0.5); }
+.gme .tag.dj { color: #c9d6ce; border-color: rgba(201, 214, 206, 0.4); }
+.gme .pt { font-size: 11.5px; color: var(--muted); margin-left: 3px; }
+.gme .pt::before { content: "· "; }
+.gme .sens { display: flex; flex-direction: column; gap: 9px; }
+.gme .sens-v, .gme .sens-out { max-width: 340px; }
+.gme .sens-note { font-size: 12.5px; color: var(--muted); margin: 0; max-width: 62ch; }
+.gme .sens-all { align-self: flex-start; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--azure); font: 500 12.5px var(--display); cursor: pointer; }
+.gme details.fold.fsub { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; margin-top: 4px; min-width: 0; }
+.gme details.fold.fsub > .sens { margin-top: 10px; }
+.gme details.fold > summary h2, .gme details.fold > summary h3 { flex: 1; min-width: 0; }
+.gme details.fold.fsub > summary h3 { font-size: 15px; font-weight: 600; margin: 0; line-height: 1.3; }
+.gme details.fold.fsub .fold-hint { font-size: 12px; padding: 1px 9px; }
+.gme .cplink { display: block; margin-top: 8px; background: none; border: 0; padding: 0; color: var(--azure); font: 400 12px var(--display); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; overflow-wrap: anywhere; text-align: left; }
+.gme .fb.tg { cursor: pointer; }
+.gme .fb.tg .fa-h { color: var(--fg); font-size: 12.5px; margin-bottom: 0; }
+.gme .fb.tg .fa-h::after { content: " ▾"; color: var(--muted); }
+.gme .fb.tg .fa.open .fa-h { margin-bottom: 4px; color: var(--muted); font-size: 11.5px; }
+.gme .fb.tg .fa.open .fa-h::after { content: " ▴"; }
+.gme .fb.tg .fa i { display: none; }
+.gme .fb.tg .fa.open i { display: block; }
+.gme .fa i[data-go] { cursor: pointer; border-radius: 4px; }
+.gme .fa i[data-go]:hover { background: var(--azure-soft); }
+.gme .chg .row .q { font-family: var(--mono); font-size: 12.5px; }
+@media (min-width: 640px) { .gme .fb.tg .fa-h { font-size: 13.5px; } }
+
 </style>
 
 <div class="gme" id="gme-root">
@@ -443,7 +473,7 @@
   </div>
 
   <div class="dists">
-    <div class="panel" data-dl="global-mecfs-people" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.7" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+    <div class="panel" data-dl="global-mecfs-people" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-casesLabel">People living with it</div>
       <div class="big"><span class="n" id="gme-casesN"></span><span class="u" id="gme-casesU"></span></div>
       <div class="range" id="gme-casesR"></div>
@@ -451,7 +481,7 @@
       <div class="ages" id="gme-aCases" hidden></div>
       <div class="note" id="gme-casesNote"></div>
     </div>
-    <div class="panel" data-dl="global-mecfs-dalys" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.7" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+    <div class="panel" data-dl="global-mecfs-dalys" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-dalyLabel">Disease burden per year</div>
       <div class="big"><span class="n" id="gme-dalyN"></span><span class="u" id="gme-dalyU"></span></div>
       <div class="range" id="gme-dalyR"></div>
@@ -462,7 +492,7 @@
   </div>
 
   <div id="gme-results" class="stack">
-  <section id="gme-splitSec" data-dl="global-mecfs-where-cases-come-from" data-dl-title="" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.7" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <section id="gme-splitSec" data-dl="global-mecfs-where-cases-come-from" data-dl-title="" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h2 id="gme-splitTitle">Where the cases come from</h2>
     <div class="split" id="gme-split"></div>
     <div class="legend" id="gme-legend"></div>
@@ -473,14 +503,14 @@
     <h2 id="gme-eulerTitle">How the conditions overlap</h2>
     <p class="lede" id="gme-eulerLede"></p>
     <div class="eulers">
-      <figure class="panel eufig" data-dl="global-mecfs-overlap-people" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.7" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">People</div><svg class="euler" id="gme-euP" role="img" aria-label="Overlap of ME/CFS and long COVID, people"></svg><div class="euleg" id="gme-euPl"></div></figure>
-      <figure class="panel eufig" data-dl="global-mecfs-overlap-dalys" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.7" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">Disease burden per year</div><svg class="euler" id="gme-euB" role="img" aria-label="Overlap of ME/CFS and long COVID, disease burden"></svg><div class="euleg" id="gme-euBl"></div></figure>
+      <figure class="panel eufig" data-dl="global-mecfs-overlap-people" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">People</div><svg class="euler" id="gme-euP" role="img" aria-label="Overlap of ME/CFS and long COVID, people"></svg><div class="euleg" id="gme-euPl"></div></figure>
+      <figure class="panel eufig" data-dl="global-mecfs-overlap-dalys" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">Disease burden per year</div><svg class="euler" id="gme-euB" role="img" aria-label="Overlap of ME/CFS and long COVID, disease burden"></svg><div class="euleg" id="gme-euBl"></div></figure>
     </div>
     <div class="note" id="gme-eulerNote"></div>
   </section>
   </div>
 
-  <section id="gme-countries" hidden data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.7">
+  <section id="gme-countries" hidden data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8">
     <p class="lede" id="gme-ctryLede"></p>
     <div class="ctab" id="gme-ctryTable"></div>
     <div class="note" id="gme-ctryNote"></div>
@@ -490,6 +520,7 @@
     <section id="gme-built" class="anchor">
       <h2>How the estimate is built</h2>
       <p class="lede">Nobody has counted people with ME/CFS worldwide. So the model starts from the best studies in a few countries and corrects them step by step. Each correction is a range, not a single number. The computer draws from all the ranges 300,000 times, which gives the spread you see in the charts.</p>
+      <p class="lede">Each step is marked <span class="tag d">data</span>, <span class="tag j">judgement</span> or <span class="tag dj">data + judgement</span>.</p>
       <figure class="flow" id="gme-flow" role="img" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></figure>
       <p class="flow-cap" id="gme-flowCap"></p>
     </section>
@@ -498,12 +529,14 @@
       <h2>Classic ME, step by step</h2>
       <p class="lede">Start with everyone alive today and apply each step in turn, using the middle value of each range. Tap a step to see where it comes from.</p>
       <div class="steps" id="gme-chainA"></div>
+      <details class="fold fsub anchor" id="gme-sensA"><summary><h3>Sensitivity analysis: classic ME</h3><span class="fold-hint"></span></summary><div class="sens" id="gme-sensA-body"></div></details>
     </section>
 
     <section id="gme-postcovid" class="anchor">
       <h2>Post-COVID ME, route 1: US study</h2>
       <p class="lede">The first of two routes. It starts from a US study that compared infected and uninfected people. Route 2 builds on all long COVID, so it comes after that section.</p>
       <div class="steps" id="gme-chain"></div>
+      <details class="fold fsub anchor" id="gme-sensB"><summary><h3>Sensitivity analysis: post-COVID ME, US study route</h3><span class="fold-hint"></span></summary><div class="sens" id="gme-sensB-body"></div></details>
     </section>
 
     <section id="gme-longcovid" class="anchor">
@@ -511,12 +544,14 @@
       <p class="lede">A separate route for long COVID of any kind, built from a large UK survey rather than from RECOVER. Post-COVID ME is part of this total.</p>
       <div class="steps" id="gme-chainLC"></div>
       <div id="gme-lcdw"></div>
+      <details class="fold fsub anchor" id="gme-sensLC"><summary><h3>Sensitivity analysis: all long COVID</h3><span class="fold-hint"></span></summary><div class="sens" id="gme-sensLC-body"></div></details>
     </section>
 
     <section id="gme-lcroute" class="anchor">
       <h2>Post-COVID ME, route 2: UK survey</h2>
       <p class="lede">The second route. It starts from the all-long-COVID estimate above and asks how many of those people meet ME/CFS criteria.</p>
       <div class="steps" id="gme-chainLR"></div>
+      <details class="fold fsub anchor" id="gme-sensLR"><summary><h3>Sensitivity analysis: post-COVID ME, UK survey route</h3><span class="fold-hint"></span></summary><div class="sens" id="gme-sensLR-body"></div></details>
     </section>
 
     <section id="gme-routes" class="anchor">
@@ -524,12 +559,14 @@
       <div id="gme-routeCmp"></div>
       <div class="callout" id="gme-routeNote"></div>
       <div class="callout" id="gme-overviewNote"></div>
+      <details class="fold fsub anchor" id="gme-sensBoth"><summary><h3>Sensitivity analysis: post-COVID ME, both routes averaged</h3><span class="fold-hint"></span></summary><div class="sens" id="gme-sensBoth-body"></div></details>
     </section>
 
     <section id="gme-dalys" class="anchor">
       <h2>From people to disease burden</h2>
       <p class="lede">Disease burden is counted in disability-adjusted life years (DALYs): healthy years lost in one year, to illness and to early death. For each group the model multiplies three things: the number of people living with it, the health each loses in a year (the disability weight), and an addition for early death.</p>
       <div id="gme-dalyCalc"></div>
+      <div id="gme-yldyll" class="anchor"></div>
       <div class="callout" id="gme-dalyExpl"></div>
     </section>
 
@@ -555,26 +592,20 @@
       <div id="gme-geo"></div>
     </section>
 
-    <section id="gme-national" class="anchor">
-      <h2>National figures</h2>
+    <details id="gme-national" class="anchor fold">
+      <summary><h2>National figures</h2><span class="fold-hint"></span></summary>
       <p class="lede">For 24 rich countries the model uses the same rates as for rich countries in general, and changes three things: the number of people in each age group (UN World Population Prospects 2024), the share of first infections that came before Omicron, and the share of people vaccinated when Omicron arrived. Countries that kept COVID out until Omicron, like Japan, South Korea, Australia and New Zealand, get fewer post-COVID cases per person.</p>
       <div id="gme-natRows"></div>
       <div class="callout">The share infected before Omicron comes from confirmed cases up to mid-December 2021 (Our World in Data), multiplied by IHME's estimate of infections per confirmed case where it gives one for that country (Barber 2022), and by 1.9–3.0 otherwise. Vaccination is the share fully vaccinated in mid-January 2022 (Our World in Data); for Switzerland we use 66%. Long COVID starts from the UK survey, adjusted for each country's ages and its infection history compared with the UK. Not included: real differences in classic ME/CFS between countries, which nobody has measured with the same method, and differences in how many reinfections people have had since 2022.</div>
-    </section>
+    </details>
 
     <section id="gme-sens" class="anchor">
-      <h2>Which steps matter most for post-COVID ME</h2>
-      <p class="lede">For the US study route. Each bar shows the post-COVID total when one step is set to the low or high end of its range and the rest stay in the middle. Tap a step to see it.</p>
-      <div class="torn" id="gme-torn"></div>
-      <div class="callout" id="gme-tornNote"></div>
-      <p class="lede">And if one step were dropped entirely (tap one to see it):</p>
-      <div class="chain" id="gme-alts"></div>
-    </section>
-
-    <section id="gme-unc" class="anchor">
-      <h2>What drives the uncertainty overall</h2>
-      <p class="lede">Share of the spread in today's disease burden that each step explains, for the criteria you picked and the US study route. Tap a step to see it.</p>
-      <div class="bars" id="gme-var"></div>
+      <h2>Sensitivity analysis: whole model</h2>
+      <p class="lede" id="gme-sensWLede"></p>
+      <div class="seg small sens-out" id="gme-sensOut" role="group" aria-label="Result">
+        <button data-v="cases">People</button><button data-v="daly">Disease burden</button>
+      </div>
+      <div class="sens" id="gme-sensW-body"></div>
     </section>
 
     <section id="gme-checksec" class="anchor">
@@ -588,8 +619,8 @@
       <div class="steps" id="gme-futureSteps"></div>
     </details>
 
-    <section id="gme-sources" class="anchor">
-      <h2>Why these sources</h2>
+    <details id="gme-sources" class="anchor fold">
+      <summary><h2>Why these sources</h2><span class="fold-hint"></span></summary>
       <p class="lede">For each input we looked for the study least likely to be biased, and passed over figures that are often quoted but weakly founded.</p>
       <div>
         <div class="row"><div class="q">Chicago community study (Jason 1999)</div><div class="val">classic ME/CFS</div><div class="why">The researchers phoned a random sample of 28,673 households, then had doctors examine everyone who screened positive. Very few studies do both. It found 0.42% of adults. We passed over the often-quoted 0.89% from a 2020 review (Lim 2020), because it pools questionnaire surveys with doctors' diagnoses and its studies disagree tenfold. We also passed over a 2007 Georgia study whose broad definition counted many people with depression.</div></div>
@@ -605,13 +636,25 @@
         <div class="row"><div class="q">London health records study (Roberts 2016)</div><div class="val">early death</div><div class="why">The largest study of deaths among diagnosed patients. It found no excess deaths overall but more suicides, though based on few deaths. We passed over US memorial lists, which only count deaths that someone chose to report.</div></div>
         <div class="row"><div class="q">UN World Population Prospects 2024 and Global Burden of Disease 2021</div><div class="val">population, comparisons</div><div class="why">The standard sources for population by age and for the burden of other diseases.</div></div>
       </div>
-    </section>
+    </details>
+
+    <details id="gme-changes" class="anchor fold">
+      <summary><h2>Changes</h2><span class="fold-hint"></span></summary>
+      <p class="lede">The model is a living work: it changes when new evidence or criticism comes in.</p>
+      <div class="chg">
+        <div class="row"><div class="q">v11.8 · 8 Dec 2026</div><div class="why">Sensitivity analyses redone with one method, for each part and for the whole model; before, they covered only the US study route. Years lived with disability and years of life lost shown apart. Each step marked as data, judgement, or both. Steps can be linked to. No numbers changed.</div></div>
+        <div class="row"><div class="q">v11.7 · 8 Dec 2026</div><div class="why">Sections menu, flowchart of the model, and sections regrouped. The 2040 projection, national figures and sources are folded. No numbers changed.</div></div>
+        <div class="row"><div class="q">v11.6 · 28 Nov 2026</div><div class="why">Japan, South Korea and Israel added to the national figures. The model code is published with the page. Other numbers unchanged.</div></div>
+        <div class="row"><div class="q">v11.3 · 26 Nov 2026</div><div class="why">Moved onto this site; "How it's built" moved below the charts.</div></div>
+        <div class="row"><div class="q">v11.2 · Nov 2026</div><div class="why">First published version, built as a stand-alone page. Its CCC estimate for now is the ME/CFS burden used in the research-vs-burden charts.</div></div>
+      </div>
+    </details>
 
   </div>
 
   <div class="gme-foot">
     <span>Population by age: UN World Population Prospects 2024. Reference diseases: people from GBD 2021 studies and WHO; disease burden from GBD 2023. No population study has ever applied ICC, so the ICC figures rest on ratios from patient samples. Seed 20260821.</span>
-    <span class="ver">v11.7</span>
+    <span class="ver">v11.8</span>
   </div>
   __CREDIT__
 </div>
@@ -669,6 +712,8 @@ const SEV = {
 const SEVCOL = ["#d3f0de", "#9fd8b5", "#5fae85", "#3b7d5c"];
 const POP2021 = 7.95e9;
 
+const sensView = {}, sensAll = new Set();
+let sensOut = "cases";
 const st = { cond: "me", route: "both", crit: "CCC", year: "2026", stat: "median", unit: "count", view: "dist", refs: new Set(["ms", "hiv"]) };
 try {
   const saved = JSON.parse(localStorage.getItem("meBurden3") || "null");
@@ -761,8 +806,26 @@ function drawAges(el, bands, kind, year) {
       <div class="v">${txt(v[1])}</div></div>`).join("");
 }
 
-function row(q, val, sub, why, cls) {
-  return `<div class="row${cls ? " " + cls : ""}"><div class="q">${q}</div><div class="val">${val}<small>${sub}</small></div><div class="why">${why}</div></div>`;
+// data / judgement marks for steps
+const TAGW = { d: "data", j: "judgement", dj: "data + judgement" };
+const tag = t => t ? ` <span class="tag ${t}">${TAGW[t]}</span>` : "";
+const TAGS = {
+  "A:pop": "d", "A:prev": "dj", "A:age": "dj", "A:missed": "j", "A:trend": "dj", "A:world": "j",
+  "B:pop": "d", "B:age": "dj", "B:inf": "d", "B:recover": "dj", "B:volunteers": "j", "B:confirm": "j", "B:variant": "dj", "B:reinf": "dj", "B:persist": "j", "B:world": "j",
+  "LC:pop": "d", "LC:uk": "d", "LC:age": "dj", "LC:att": "dj", "LC:recov": "dj", "LC:newinf": "dj", "LC:world": "j",
+  "LR:plot": "dj", "LR:lit": "j", "W:dw": "dj", "W:yll": "dj", "G:lchist": "dj"
+};
+function tagOf(key) {
+  const c = st.crit;
+  if (key === "A:crit") return c === "Fukuda" ? "" : "dj";
+  if (key === "B:crit" || key === "LR:crit") return c === "IOM" ? "" : c === "Fukuda" ? "j" : "d";
+  return TAGS[key] || "";
+}
+// a link to a step, offered only inside an opened step
+const cpLink = id => `<button class="cplink" data-cp="${id}">Copy link to this step</button>`;
+
+function row(q, val, sub, why, cls, tg) {
+  return `<div class="row${cls ? " " + cls : ""}"><div class="q">${q}${tag(tg)}</div><div class="val">${val}<small>${sub}</small></div><div class="why">${why}</div></div>`;
 }
 
 function setPressed(segId, v) {
@@ -960,7 +1023,7 @@ function render() {
   const stepsHTML = (chain, info, finalLabel, finalVal, pre) => chain.map(s => {
     const [k, m, run, r] = s, inf = info[k];
     const range = r ? `<div class="range2">Range used: ${k === "newinf" || k === "recov" ? pct(r[0]) + "–" + pct(r[1]) : k === "prev" || k === "recover" ? pct(r[0], k === "prev" ? 2 : 1) + "–" + pct(r[1], k === "prev" ? 2 : 1) : rngX(r)}</div>` : "";
-    return `<details class="stepd" id="gme-s-${pre}-${k}"><summary><span class="l">${inf[0]}</span><span class="x">${multX(k, m)}</span><span class="t">${fb(run)}</span></summary><div class="body">${inf[1]}${range}</div></details>`;
+    return `<details class="stepd" id="gme-s-${pre}-${k}"><summary><span class="l">${inf[0]}${tag(tagOf(pre + ":" + k))}</span><span class="x">${multX(k, m)}</span><span class="t">${fb(run)}</span></summary><div class="body">${inf[1]}${range}${cpLink("s-" + pre + "-" + k)}</div></details>`;
   }).join("") + `<div class="stepd final"><div class="sumrow"><span class="l">${finalLabel}</span><span class="x"></span><span class="t">${fb(finalVal)}</span></div><div class="body small">The simulation median of ${fb(finalVal)} differs a little from the last step, because it mixes all the ranges.</div></div>`;
   byId("chainA").innerHTML = stepsHTML(C.chainA, INFO_A, "Classic ME worldwide", C["2026"].A[1], "A");
   ROOT.querySelector("#gme-chainA .stepd.final").classList.add("azure");
@@ -979,7 +1042,7 @@ function render() {
     const [k, m, run, r, add] = s, inf = INFO_LR[k];
     const x = m === null ? "" : k === "lit" ? "+" + fb(add) : k === "crit" ? "×" + m.toFixed(2) : pct(m);
     const range = r ? `<div class="range2">Range used: ${k === "crit" ? r[0].toFixed(2) + "–" + r[1].toFixed(2) : pct(r[0]) + "–" + pct(r[1])}</div>` : "";
-    return `<details class="stepd" id="gme-s-LR-${k}"><summary><span class="l">${inf[0]}</span><span class="x">${x}</span><span class="t">${fb(run)}</span></summary><div class="body">${inf[1]}${range}</div></details>`;
+    return `<details class="stepd" id="gme-s-LR-${k}"><summary><span class="l">${inf[0]}${tag(tagOf("LR:" + k))}</span><span class="x">${x}</span><span class="t">${fb(run)}</span></summary><div class="body">${inf[1]}${range}${cpLink("s-LR-" + k)}</div></details>`;
   }).join("");
   byId("chainLR").innerHTML = lrSteps +
     `<div class="stepd final"><div class="sumrow"><span class="l">Post-COVID ME worldwide</span><span class="x"></span><span class="t">${fb(C.lcroute["2026"].B[1])}</span></div><div class="body small">Simulation median.</div></div>`;
@@ -990,54 +1053,6 @@ function render() {
     `For ${c}, the US study route gives about ${(C["2026"].B[1] / C.lcroute["2026"].B[1]).toFixed(1)} times as many people as the UK survey route. The US route would make post-COVID ME ${pct(D.lc.me_share[c])} of all long COVID; the UK route makes it ${pct(D.lc.me_share_lc[c])}. The US route probably runs high, because questionnaire answers overstate ME: 0.93 per 100 uninfected RECOVER participants a year met the criteria, far above the rate of diagnosis. The UK route may run low, because the survey misses people too ill to take part and people who no longer link their illness to COVID, and because the share meeting the criteria is judgement. "Both" averages the two on a multiplying scale for each simulation, which lands between them. The page uses this average by default. Choose another route under the settings button.`;
   byId("lcdw").innerHTML = row("Health lost per person with long COVID", C.lcx[st.route]["2026"].per_case[1].toFixed(2), `${c}, ${st.route === "both" ? "both routes" : st.route === "lc" ? "UK survey route" : "US study route"}`,
     `People with post-COVID ME count at the ME/CFS weight for ${c} (${C.dw[1].toFixed(2)}). Everyone else is weighted by how much long COVID limits them in the UK survey: limited a lot ${r2(D.lc.dw_lv[0])}, a little ${r2(D.lc.dw_lv[1])}, not limited ${r2(D.lc.dw_lv[2])}. Judgement, on the Global Burden of Disease scale: mild depression is 0.15, moderate breathing problems 0.23. The Global Burden of Disease study's own long COVID average is 0.23, but its definition only counts people with clear symptom clusters (Wulf Hanson 2022).`);
-
-  const NAME = {
-    "Extra cases after infection (RECOVER)": INFO_B.recover[0], "RECOVER volunteers vs all infected": INFO_B.volunteers[0],
-    "Self-report vs clinician-confirmed": INFO_B.confirm[0], "Share meeting the chosen criteria": `How many meet ${c}`,
-    "Post-COVID cases meeting the criteria": `How many post-COVID cases meet ${c}`, "Variant and vaccination mix": INFO_B.variant[0], "How fast reinfection risk falls": "How fast reinfection risk falls",
-    "Second and later infections": INFO_B.reinf[0], "Still ill in 2026": INFO_B.persist[0], "Rich countries to the world": "Rich countries to the world",
-    "Children and older people less affected": INFO_B.age[0], "People who have had COVID": INFO_B.inf[0],
-    "Broad ME/CFS prevalence in rich countries": "How common broad ME/CFS is (classic)", "Share also meeting the chosen criteria": `How many meet ${c} (classic)`,
-    "Rich countries to the world (classic)": "Rich countries to the world (classic)", "Disability weight": "Disability weight",
-    "Rise in diagnoses since the 1990s": INFO_A.trend[0], "Early death on top of disability": "Early death",
-    "Phone surveys miss the severely ill": INFO_A.missed[0]
-  };
-  const nm = k => NAME[k] || k;
-  // where each step of the sensitivity analyses is explained (ids without the gme- prefix)
-  const SENS = {
-    "Extra cases after infection (RECOVER)": "s-B-recover", "Self-report vs clinician-confirmed": "s-B-confirm",
-    "Share meeting the chosen criteria": "s-B-crit", "Post-COVID cases meeting the criteria": "s-B-crit",
-    "Variant and vaccination mix": "s-B-variant", "Still ill in 2026": "s-B-persist", "Second and later infections": "s-B-reinf",
-    "How fast reinfection risk falls": "s-B-reinf", "RECOVER volunteers vs all infected": "s-B-volunteers",
-    "Rich countries to the world": "s-B-world", "People who have had COVID": "s-B-inf", "Children and older people less affected": "s-B-age",
-    "Broad ME/CFS prevalence in rich countries": "s-A-prev", "Share also meeting the chosen criteria": "s-A-crit",
-    "Rich countries to the world (classic)": "s-A-world", "Disability weight": "weights", "Rise in diagnoses since the 1990s": "s-A-trend",
-    "Early death on top of disability": "yll", "Phone surveys miss the severely ill": "s-A-missed",
-    "First infections only, no reinfection risk": "s-B-reinf", "No discount for RECOVER volunteers": "s-B-volunteers",
-    "No discount for self-report": "s-B-confirm", "Everyone still ill in 2026": "s-B-persist", "No rich-to-world adjustment": "s-B-world"
-  };
-  const goAttr = k => SENS[k] ? ` data-go="${SENS[k]}" role="link" tabindex="0"` : "";
-
-  const B26 = C["2026"].B[1];
-  const tmax = Math.max(...C.torn.map(t => t[2])) * 1.22;
-  byId("torn").innerHTML = C.torn.map(t => {
-    const a = 100 * t[1] / tmax, b = 100 * t[2] / tmax, md = 100 * B26 / tmax;
-    return `<div class="tr${SENS[t[0]] ? " go" : ""}"${goAttr(t[0])}><div class="t">${nm(t[0])}</div><div class="track">
-      <span class="lo" style="right:${100 - a + 1.5}%">${fmt1(t[1] / 1e6)}M</span>
-      <div class="bar" style="left:${a}%;width:${Math.max(0.6, b - a)}%"></div>
-      <div class="mid" style="left:${md}%"></div>
-      <span class="hi" style="left:${b + 1.5}%">${fmt1(t[2] / 1e6)}M</span></div></div>`;
-  }).join("");
-  const top4 = C.var_b.slice(0, 4);
-  byId("tornNote").innerHTML =
-    `Four steps explain ${top4.reduce((s, v) => s + v[1], 0).toFixed(0)}% of the spread: ${top4.map(v => { const n = nm(v[0]); return /^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n; }).join("; ")}. Each spans roughly a factor of three. Two are judgement, and the other two each rest on a single study.`;
-  const ALT = {
-    "First infections only, no reinfection risk": "Ignore reinfections", "No discount for RECOVER volunteers": "Treat study volunteers as typical",
-    "No discount for self-report": "Count every questionnaire case", "Everyone still ill in 2026": "Assume nobody recovered",
-    "No rich-to-world adjustment": "Skip the rich-to-world adjustment"
-  };
-  byId("alts").innerHTML = C.alts.map((a, i) =>
-    `<div class="step${i === 0 ? " final" : SENS[a[0]] ? " go" : ""}"${i === 0 ? "" : goAttr(a[0])}><div class="l">${i === 0 ? "Post-COVID ME, as modelled" : (ALT[a[0]] || a[0])}</div><div class="x">${i === 0 ? "" : "×" + (a[1] / C.alts[0][1]).toFixed(2)}</div><div class="t">${fmt1(a[1] / 1e6)}M</div></div>`).join("");
 
   const strict = ["ICC", "CCC"].includes(c), lim = strict ? 0.0063 : 0.025;
   byId("checks").innerHTML =
@@ -1064,28 +1079,83 @@ function render() {
     })();
 
   // 2040
-  const fstep = (title, val, rng, body) => `<details class="stepd fs"><summary><span class="l">${title}</span><span class="x"></span><span class="t" style="white-space:nowrap">${val}</span></summary><div class="body">${body}${rng ? `<div class="range2">Range used: ${rng}</div>` : ""}</div></details>`;
+  const fstep = (title, val, rng, body, tg) => `<details class="stepd fs"><summary><span class="l">${title}${tag(tg)}</span><span class="x"></span><span class="t" style="white-space:nowrap">${val}</span></summary><div class="body">${body}${rng ? `<div class="range2">Range used: ${rng}</div>` : ""}</div></details>`;
   byId("futureSteps").innerHTML =
-    fstep("World population in 2040", (D.pop["2040"] / 1e9).toFixed(2) + "bn", "", "UN World Population Prospects 2024, medium variant. 14.4% will be 65 or older, against 10.7% now.") +
-    fstep("Classic ME: change after 2026", x2(S.drift40[1]), r2(S.drift40), "Diagnosis may keep improving, or the rise since the 1990s may level off. Judgement.") +
-    fstep("Post-COVID ME: still ill in 2040", pct(S.surv14[1]), pct(S.surv14[0]) + "–" + pct(S.surv14[2]), "Of people ill in 2026. Full recovery from ME/CFS is uncommon: a review found a median of 5% recovered at follow-up (Cairns and Hotopf 2005).") +
-    fstep("COVID infections per person per year", S.attack[1].toFixed(2), r2(S.attack), "From 2024 on. About one infection every five years on average, with a range of one every three to eight years. For comparison, England averaged almost two infections per person in the three years to March 2023, when the virus was new. Judgement.") +
-    fstep("Each reinfection carries less risk than the one before", pct(S.decay[1]), pct(S.decay[0]) + "–" + pct(S.decay[2]), "The same decline as before 2026. By then most people have had two or three infections, so new ones carry much less risk than a first infection.") +
-    fstep("Variant changes and vaccine updates", x2(S.atten[1]), r2(S.atten), "Future variants may be milder, and updated vaccines may help, or not. Judgement.") +
-    fstep("New post-COVID cases still ill in 2040", pct(S.persist_new[1]), pct(S.persist_new[0]) + "–" + pct(S.persist_new[2]), "Averaged over cases that start anywhere between 2026 and 2040.") +
-    fstep("Other long COVID: still ill in 2040", pct(D.lc.surv_other[1]), pct(D.lc.surv_other[0]) + "–" + pct(D.lc.surv_other[2]), `Long COVID in 2040 has two parts. People with post-COVID ME, by the broadest definition (Fukuda) for the route you picked, follow the post-COVID ME projection above. Of everyone else with long COVID in 2026, this share is still ill in 2040: most of it clears. In the Global Burden of Disease analysis, 15% of people with long COVID at three months still had it at a year (Wulf Hanson 2022). This keeps long COVID in 2040 at least as large as post-COVID ME.`) +
-    fstep("New long COVID per reinfection", pct(D.lc.lc_re2[1], 1), pct(D.lc.lc_re2[0], 1) + "–" + pct(D.lc.lc_re2[2], 1), "For a second infection, after removing cases not caused by infection; later infections carry less. Based on 2.4% of adults reporting long COVID after a second infection (ONS 2023).") +
-    fstep("How long a new long COVID case lasts", D.lc.dur_lc[1].toFixed(1) + " years", D.lc.dur_lc[0].toFixed(1) + "–" + D.lc.dur_lc[2].toFixed(1) + " years", "On average. Most cases clear within months, but a minority last years (Wulf Hanson 2022).") +
-    fstep("Chance of another pandemic like COVID", pct(S.p_pand[1]), pct(S.p_pand[0]) + "–" + pct(S.p_pand[2]), "A study of 400 years of epidemics put the chance of a COVID-scale pandemic at about 2% a year, possibly doubling as new diseases emerge more often (Marani 2021). Over 14 years that adds up to about one in four.") +
-    fstep("Share of people infected in that pandemic", pct(S.pand_inf[1]), pct(S.pand_inf[0]) + "–" + pct(S.pand_inf[2]), "Judgement.") +
-    fstep("Its risk of ME, compared with COVID", x2(S.pand_rel[1]), r2(S.pand_rel), "Relative to a first COVID infection. Unknown, so the range is wide. The Dubbo study found similar rates after very different infections, but a milder pandemic would cause less.") +
+    fstep("World population in 2040", (D.pop["2040"] / 1e9).toFixed(2) + "bn", "", "UN World Population Prospects 2024, medium variant. 14.4% will be 65 or older, against 10.7% now.", "d") +
+    fstep("Classic ME: change after 2026", x2(S.drift40[1]), r2(S.drift40), "Diagnosis may keep improving, or the rise since the 1990s may level off. Judgement.", "j") +
+    fstep("Post-COVID ME: still ill in 2040", pct(S.surv14[1]), pct(S.surv14[0]) + "–" + pct(S.surv14[2]), "Of people ill in 2026. Full recovery from ME/CFS is uncommon: a review found a median of 5% recovered at follow-up (Cairns and Hotopf 2005).", "dj") +
+    fstep("COVID infections per person per year", S.attack[1].toFixed(2), r2(S.attack), "From 2024 on. About one infection every five years on average, with a range of one every three to eight years. For comparison, England averaged almost two infections per person in the three years to March 2023, when the virus was new. Judgement.", "j") +
+    fstep("Each reinfection carries less risk than the one before", pct(S.decay[1]), pct(S.decay[0]) + "–" + pct(S.decay[2]), "The same decline as before 2026. By then most people have had two or three infections, so new ones carry much less risk than a first infection.", "dj") +
+    fstep("Variant changes and vaccine updates", x2(S.atten[1]), r2(S.atten), "Future variants may be milder, and updated vaccines may help, or not. Judgement.", "j") +
+    fstep("New post-COVID cases still ill in 2040", pct(S.persist_new[1]), pct(S.persist_new[0]) + "–" + pct(S.persist_new[2]), "Averaged over cases that start anywhere between 2026 and 2040.", "j") +
+    fstep("Other long COVID: still ill in 2040", pct(D.lc.surv_other[1]), pct(D.lc.surv_other[0]) + "–" + pct(D.lc.surv_other[2]), `Long COVID in 2040 has two parts. People with post-COVID ME, by the broadest definition (Fukuda) for the route you picked, follow the post-COVID ME projection above. Of everyone else with long COVID in 2026, this share is still ill in 2040: most of it clears. In the Global Burden of Disease analysis, 15% of people with long COVID at three months still had it at a year (Wulf Hanson 2022). This keeps long COVID in 2040 at least as large as post-COVID ME.`, "dj") +
+    fstep("New long COVID per reinfection", pct(D.lc.lc_re2[1], 1), pct(D.lc.lc_re2[0], 1) + "–" + pct(D.lc.lc_re2[2], 1), "For a second infection, after removing cases not caused by infection; later infections carry less. Based on 2.4% of adults reporting long COVID after a second infection (ONS 2023).", "d") +
+    fstep("How long a new long COVID case lasts", D.lc.dur_lc[1].toFixed(1) + " years", D.lc.dur_lc[0].toFixed(1) + "–" + D.lc.dur_lc[2].toFixed(1) + " years", "On average. Most cases clear within months, but a minority last years (Wulf Hanson 2022).", "dj") +
+    fstep("Chance of another pandemic like COVID", pct(S.p_pand[1]), pct(S.p_pand[0]) + "–" + pct(S.p_pand[2]), "A study of 400 years of epidemics put the chance of a COVID-scale pandemic at about 2% a year, possibly doubling as new diseases emerge more often (Marani 2021). Over 14 years that adds up to about one in four.", "dj") +
+    fstep("Share of people infected in that pandemic", pct(S.pand_inf[1]), pct(S.pand_inf[0]) + "–" + pct(S.pand_inf[2]), "Judgement.", "j") +
+    fstep("Its risk of ME, compared with COVID", x2(S.pand_rel[1]), r2(S.pand_rel), "Relative to a first COVID infection. Unknown, so the range is wide. The Dubbo study found similar rates after very different infections, but a milder pandemic would cause less.", "j") +
     fstep(`${c} cases in 2040, without and with a pandemic`, `${fmt1(C.nopand[1] / 1e6)}M / ${fmt1(C.withpand[1] / 1e6)}M`, "", "Medians. A pandemic adds far more to the upper end of the range than to the middle.");
 
   byId("yllRow").innerHTML = row("Early death, added on top of disability", "+" + pct(S.yllr[1]), pct(S.yllr[0]) + "–" + pct(S.yllr[2]),
-    "A London study of 2,147 patients found no excess deaths overall, but more suicides, based on few deaths (Roberts 2016).");
+    "A London study of 2,147 patients found no excess deaths overall, but more suicides, based on few deaths (Roberts 2016).", "", "dj");
 
-  byId("var").innerHTML = C.var.map(([k, v]) =>
-    `<div class="vb${SENS[k] ? " go" : ""}"${goAttr(k)}><div class="t">${nm(k)}</div><div class="track"><div class="fill" style="width:${Math.min(100, v * 4)}%"></div></div><div class="p">${v.toFixed(0)}%</div></div>`).join("");
+  // ---- sensitivity analyses: the same three views for every part of the model ----
+  const SLAB = {
+    A: k => INFO_A[k][0], B: k => INFO_B[k][0], LC: k => INFO_LC[k][0], LR: k => INFO_LR[k][0],
+    W: k => ({ dw: "Health lost, by severity (disability weight)", yll: "Early death, added on top of disability" })[k],
+    G: k => ({ lchist: "Riskier infection history than the UK" })[k]
+  };
+  const PART = { A: "classic", B: "US study", LC: "UK survey", LR: "UK survey", G: "UK survey", W: "burden" };
+  const sTarget = key => { const [p, k] = key.split(":"); return p === "W" ? (k === "dw" ? "weights" : "yll") : p === "G" ? "g-lchist" : `s-${p}-${k}`; };
+  const sName = (key, mixed) => { const [p, k] = key.split(":"); const pt = (key === "B:crit" || key === "B:world") ? "post-COVID" : PART[p]; return SLAB[p](k) + (mixed ? ` <span class="pt">${pt}</span>` : "") + tag(tagOf(key)); };
+  const VIEWS = [["lohi", "Low / high"], ["share", "Share"], ["left", "Left out"]];
+  const VNOTE = {
+    lohi: "The result with one step at the low or high end of its range, the rest as usual. The line is the middle value.",
+    share: "Share of the uncertainty in the result that each step explains.",
+    left: "The result if one step were left out. Steps that can't be left out are not listed."
+  };
+  function sensHTML(id, P, unit, mixed) {
+    const view = sensView[id] || "lohi", all = sensAll.has(id), mid = P.mid;
+    const fmtU = v => unit === "daly" ? fmt1(v / 1e6) + "M" : fmt1(v / 1e6) + "M";
+    let rows = P.rows.slice();
+    if (view === "lohi") rows.sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]));
+    else if (view === "share") rows.sort((a, b) => b[4] - a[4]);
+    else rows = rows.filter(r => r[3] != null).sort((a, b) => Math.abs(Math.log(b[3] / mid)) - Math.abs(Math.log(a[3] / mid)));
+    const n = rows.length, shown = all ? rows : rows.slice(0, 10);
+    const go = r => ` data-go="${sTarget(r[0])}" role="link" tabindex="0"`;
+    let body;
+    if (view === "lohi") {
+      const tmax = Math.max(...rows.map(r => r[2]), mid) * 1.22;
+      body = shown.map(r => {
+        const a = 100 * r[1] / tmax, b = 100 * r[2] / tmax, md = 100 * mid / tmax;
+        return `<div class="tr go"${go(r)}><div class="t">${sName(r[0], mixed)}</div><div class="track">
+          <span class="lo" style="right:${100 - a + 1.5}%">${fmtU(r[1])}</span>
+          <div class="bar" style="left:${a}%;width:${Math.max(0.6, b - a)}%"></div>
+          <div class="mid" style="left:${md}%"></div>
+          <span class="hi" style="left:${b + 1.5}%">${fmtU(r[2])}</span></div></div>`;
+      }).join("");
+    } else if (view === "share") {
+      const top = Math.max(...rows.map(r => r[4]));
+      body = shown.map(r => `<div class="vb go"${go(r)}><div class="t">${sName(r[0], mixed)}</div><div class="track"><div class="fill" style="width:${100 * r[4] / top}%"></div></div><div class="p">${r[4] < 1 ? "<1" : r[4].toFixed(0)}%</div></div>`).join("");
+    } else {
+      body = `<div class="step final"><div class="l">As modelled</div><div class="x"></div><div class="t">${fmtU(mid)}</div></div>` +
+        shown.map(r => `<div class="step go"${go(r)}><div class="l">${sName(r[0], mixed)}</div><div class="x">×${(r[3] / mid).toFixed(2)}</div><div class="t">${fmtU(r[3])}</div></div>`).join("");
+    }
+    return `<div class="seg small sens-v" data-sens="${id}" role="group" aria-label="View">${VIEWS.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === view}">${l}</button>`).join("")}</div>
+      <p class="sens-note">${VNOTE[view]} Middle value: ${fmtU(mid)}. Tap a step to see it.</p>
+      <div class="${view === "lohi" ? "torn" : view === "share" ? "bars" : "chain"}">${body}</div>
+      ${n > 10 ? `<button class="sens-all" data-sensall="${id}">${all ? "Show the top 10" : `Show all ${n} steps`}</button>` : ""}`;
+  }
+  const SW = C.sens.whole[st.route][sensOut];
+  byId("sensA-body").innerHTML = sensHTML("sensA", C.sens.A, "cases", false);
+  byId("sensB-body").innerHTML = sensHTML("sensB", C.sens.B, "cases", false);
+  byId("sensLC-body").innerHTML = sensHTML("sensLC", D.lc.sens, "cases", false);
+  byId("sensLR-body").innerHTML = sensHTML("sensLR", { mid: C.sens.LR.mid, rows: C.sens.LR.rows.map(r => r[0] === "B:crit" ? ["LR:crit", ...r.slice(1)] : r) }, "cases", false);
+  byId("sensBoth-body").innerHTML = sensHTML("sensBoth", C.sens.both, "cases", true);
+  byId("sensW-body").innerHTML = sensHTML("sensW", SW, sensOut, true);
+  setPressed("sensOut", sensOut);
+  byId("sensWLede").textContent = `People with ME/CFS or their disease burden, for ${c} and ${{ rec: "the US study route", lc: "the UK survey route", both: "both routes averaged" }[st.route]}, now. Every step of every part.`;
+
   save();
   linkCites(ROOT);
 }
@@ -1144,10 +1214,12 @@ function drawEuler(svg, meOnly, ov, lcTotal, kind, pop) {
 }
 
 // High-level flowchart of the model (in "How the estimate is built"). Every box opens its part of the page.
+const flowOpen = new Set();
 function renderFlow(C0, RT, bR, bL, bB, c) {
   const mM = v => fmt1(v / 1e6) + "M";
-  const box = (cls, go, head, body, val) => `<div class="fb ${cls}" data-go="${go}" role="link" tabindex="0">${head ? `<div class="fh">${head}</div>` : ""}${body ? `<div class="fx">${body}</div>` : ""}${val ? `<div class="fv">${val}</div>` : ""}</div>`;
-  const adj = items => `<div class="fa"><span>Adjusted for</span>${items.map(i => `<i>${i}</i>`).join("")}</div>`;
+  const box = (cls, go, head, body, val) => `<div class="fb ${cls}"${go ? ` data-go="${go}" role="link"` : ""} tabindex="0">${head ? `<div class="fh">${head}</div>` : ""}${body ? `<div class="fx">${body}</div>` : ""}${val ? `<div class="fv">${val}</div>` : ""}</div>`;
+  // adjustments are folded; tap to unfold, tap an adjustment to see its step
+  const adj = (col, items) => `<div class="fa${flowOpen.has(col) ? " open" : ""}" data-fcol="${col}"><span class="fa-h">${items.length} adjustments</span>${items.map(([l, go]) => `<i data-go="${go}" role="link" tabindex="0">${l}</i>`).join("")}</div>`;
   const ar = `<div class="farr" aria-hidden="true"></div>`;
   const line = `<div class="fline" aria-hidden="true"></div>`;
   const used = { rec: "Route 1 only (your setting)", lc: "Route 2 only (your setting)", both: "Average of the two routes" }[st.route];
@@ -1158,19 +1230,19 @@ function renderFlow(C0, RT, bR, bL, bB, c) {
       <div class="fcol a">
         <div class="fk">Classic ME</div>
         ${box("src", "s-A-prev", "Chicago study", "0.42% of adults had broad ME/CFS")}${ar}
-        ${box("adj", "classic", "", adj(["age", `${c} criteria`, "missed severe cases", "more diagnoses now", "rest of the world"]))}${line}${ar}
+        ${box("adj tg", "", "", adj("a", [["age", "s-A-age"], [`${c} criteria`, "s-A-crit"], ["missed severe cases", "s-A-missed"], ["more diagnoses now", "s-A-trend"], ["rest of the world", "s-A-world"]]))}${line}${ar}
         ${box("res a", "classic", "Classic ME", "", mM(RT["2026"].A[1]))}
       </div>
       <div class="fcol b">
         <div class="fk">Post-COVID ME, route 1</div>
         ${box("src", "s-B-recover", "US RECOVER study", "extra ME/CFS after infection, against uninfected people")}${ar}
-        ${box("adj", "postcovid", "", adj(["people infected", "self-report, volunteers", `${c} criteria`, "variants, vaccines", "reinfections", "recovery", "rest of the world"]))}${line}${ar}
+        ${box("adj tg", "", "", adj("b", [["age", "s-B-age"], ["people infected", "s-B-inf"], ["volunteers", "s-B-volunteers"], ["self-report", "s-B-confirm"], [`${c} criteria`, "s-B-crit"], ["variants, vaccines", "s-B-variant"], ["reinfections", "s-B-reinf"], ["recovery", "s-B-persist"], ["rest of the world", "s-B-world"]]))}${line}${ar}
         ${box("res b", "postcovid", "Route 1", "", mM(bR))}
       </div>
       <div class="fcol c">
         <div class="fk">Post-COVID ME, route 2</div>
         ${box("src", "s-LC-uk", "UK survey", "people with long COVID")}${ar}
-        ${box("adj", "longcovid", "", adj(["not caused by COVID", "recovery, new cases", "rest of the world"]))}${ar}
+        ${box("adj tg", "", "", adj("c", [["age", "s-LC-age"], ["not caused by COVID", "s-LC-att"], ["recovery", "s-LC-recov"], ["new cases", "s-LC-newinf"], ["rest of the world", "s-LC-world"]]))}${ar}
         ${box("res lc", "longcovid", "All long COVID", "", mM(D.lc["2026"].cases[1]))}${ar}
         ${box("adj", "lcroute", "", `<div class="fa"><span>Share meeting</span><i>${c} criteria</i></div>`)}${line}${ar}
         ${box("res b", "lcroute", "Route 2", "", mM(bL))}
@@ -1216,6 +1288,13 @@ function renderExplain(c) {
           rowC("Long COVID: the rest", rC, rC > 0 ? rD / rC / k1 : 0, rD, "longcovid") +
           ln("All long COVID", "", mM(LX.daly[1]), null, "final");
       })();
+    {
+      const T = RT["2026"], rngM = v => `${mM(v[0])}–${mM(v[2])}`;
+      byId("yldyll").innerHTML =
+        row("Years lived with disability (YLD)", mM(T.yld[1]), rngM(T.yld), `ME/CFS, ${c}, ${RN}. People × disability weight.`) +
+        row("Years of life lost to early death (YLL)", mM(T.yll[1]), rngM(T.yll), `Added as a share of YLD (${pct(S0.yllr[1])}, ${pct(S0.yllr[0])}–${pct(S0.yllr[2])}), from the one large study of deaths in ME/CFS (Roberts 2016), not from counting deaths and years of life left. Treat it as rough.`) +
+        row("Disease burden (DALYs = YLD + YLL)", mM(T.daly[1]), rngM(T.daly), "Ranges don't add up: each is the simulation's own 90% range.", "", "");
+    }
     byId("dalyExpl").innerHTML =
       `Now, middle values. The DALY figures are the simulation's own middle values, so they differ a little from multiplying the middle values shown. The ME/CFS weight, ${w.toFixed(2)}, is the average over the ${c} severity mix: <a class="jump" href="#sev" data-go="sev">how severe ME/CFS is</a> and <a class="jump" href="#weights" data-go="weights">how much health is lost</a> explain it. Classic and post-COVID ME get the same weight. Within long COVID, people with post-COVID ME count at the ME/CFS weight; the rest of long COVID gets lighter weights, set by how much it limits people (<a class="jump" href="#longcovid" data-go="longcovid">long COVID weights</a>). Early death adds ${pct(S0.yllr[1])} (${pct(S0.yllr[0])}–${pct(S0.yllr[2])}) on top, for every group, based on the one large study of deaths in ME/CFS (Roberts 2016); for long COVID this is a simplification. Each DALY figure is the burden of a single year. For 2040 the same weights are applied to the people projected for 2040.`;
   }
@@ -1224,7 +1303,7 @@ function renderExplain(c) {
   byId("sevRows").innerHTML = SEV.tiers.map((t, i) =>
     `<div class="row"><div class="q"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${SEVCOL[i]};margin-right:7px"></i>${t[0]}</div><div class="val">${mix[i]}%<small>of ${c} cases</small></div><div class="why">${t[1]}</div></div>`).join("");
   byId("dwRows").innerHTML = SEV.tiers.map(t =>
-    `<div class="row"><div class="q">${t[0]}</div><div class="val">${t[2].toFixed(2)}</div><div class="why">Similar to ${t[3]}. Weights from the Global Burden of Disease 2010 study.</div></div>`).join("");
+    `<div class="row"><div class="q">${t[0]}${tag("dj")}</div><div class="val">${t[2].toFixed(2)}</div><div class="why">Similar to ${t[3]}. Weights from the Global Burden of Disease 2010 study.</div></div>`).join("");
   const C = D.criteria[c];
   byId("dwNote").innerHTML =
     `With the ${c} severity mix, the average weight is ${C.dw[1].toFixed(2)} (${C.dw[0].toFixed(2)}–${C.dw[2].toFixed(2)}). The range allows for two kinds of error: each matched weight could be 20% too high or too low, and the share of severe and very severe cases could be 30% lower or 40% higher than assumed (${pct(C.sev_share[0])}–${pct(C.sev_share[2])} instead of ${pct(C.sev_share[1])}). The first matters more. Shifting the severe share moves the average by only about 5%, because most people sit in the moderate level. We left out quality-of-life scores (EQ-5D) measured in ME/CFS patients, because they are on a different scale and there is no reliable way to convert them. They point the same way, though: on the same questionnaire, ME/CFS scored worse than multiple sclerosis and stroke (Hvidberg 2015).`;
@@ -1303,17 +1382,17 @@ function linkCites(root) {
 function renderGeo() {
   byId("geo").innerHTML =
     row("More infections that can trigger ME", x2(S.pathogen[1]), r2(S.pathogen),
-        "More dengue, chikungunya, typhoid and other triggers. But glandular fever, a common Western trigger, is rare where everyone catches the virus in early childhood.") +
+        "More dengue, chikungunya, typhoid and other triggers. But glandular fever, a common Western trigger, is rare where everyone catches the virus in early childhood.", "", "j") +
     row("Worm infections calming the immune system", x2(S.helminth[1]), r2(S.helminth),
-        "Shown for allergy and autoimmune disease, never tested for ME. Only a minority of people carry worms, so the effect is small.") +
+        "Shown for allergy and autoimmune disease, never tested for ME. Only a minority of people carry worms, so the effect is small.", "", "j") +
     row("Classic ME: combined, weighted by income group", x2(S.gA[1]), r2(S.gA),
-        "Includes people dying of the infection before ME can develop, and shorter time living with the illness where life expectancy is lower. The infection effect explains most of the uncertainty.") +
+        "Includes people dying of the infection before ME can develop, and shorter time living with the illness where life expectancy is lower. The infection effect explains most of the uncertainty.", "", "j") +
     row("Poorer baseline health raises the risk after infection", x2(S.base_health[1]), r2(S.base_health),
-        "For the poorest countries; less for middle-income ones. In UK primary care, with uninfected comparison groups, long COVID risk was 11% higher in the most deprived fifth of areas, 21% higher in Black people, 10% higher with obesity and 55% higher with COPD (Subramanian 2022). Crude survey gradients are much larger: in England, long COVID was reported almost twice as often in the most deprived areas (Pagel 2024). But poorer health also means more symptoms without COVID, so most of that gap is not caused by infection.") +
-    row("Riskier infection history than the UK (long COVID only)", x2(S.lc_hist[1]), r2(S.lc_hist),
-        "More of the world's first infections came before Omicron or without vaccination than in the UK. The same four groups as in the post-COVID ME vaccination step, compared with the UK's own history. For post-COVID ME this is already in that step.") +
-    row("Post-COVID ME: combined, weighted by income group", x2(S.gB[1]), r2(S.gB), "Baseline health, worm infections and shorter lives together.") +
-    row("All long COVID: combined, weighted by income group", x2(S.gLC[1]), r2(S.gLC), "As for post-COVID ME, plus the riskier infection history.") +
+        "For the poorest countries; less for middle-income ones. In UK primary care, with uninfected comparison groups, long COVID risk was 11% higher in the most deprived fifth of areas, 21% higher in Black people, 10% higher with obesity and 55% higher with COPD (Subramanian 2022). Crude survey gradients are much larger: in England, long COVID was reported almost twice as often in the most deprived areas (Pagel 2024). But poorer health also means more symptoms without COVID, so most of that gap is not caused by infection.", "", "dj") +
+    `<div id="gme-g-lchist" class="anchor">` + row("Riskier infection history than the UK (long COVID only)", x2(S.lc_hist[1]), r2(S.lc_hist),
+        "More of the world's first infections came before Omicron or without vaccination than in the UK. The same four groups as in the post-COVID ME vaccination step, compared with the UK's own history. For post-COVID ME this is already in that step.", "", "dj") + `</div>` +
+    row("Post-COVID ME: combined, weighted by income group", x2(S.gB[1]), r2(S.gB), "Baseline health, worm infections and shorter lives together.", "", "j") +
+    row("All long COVID: combined, weighted by income group", x2(S.gLC[1]), r2(S.gLC), "As for post-COVID ME, plus the riskier infection history.", "", "j") +
     `<div class="callout">Is long COVID more common in poorer countries? Direct estimates exist, but none we found can answer it. A survey of older Europeans found lingering COVID effects in 84% of infected people in four central European countries against 70% elsewhere, but it had no uninfected comparison group and no question about duration (SHARE survey, JECH 2023). A hospital study on four continents found less long COVID reported in poorer countries (45% against 69%), again without a comparison group (Pazukhina 2024). An African review pooled 25 studies to 49%, but the studies disagreed wildly and none had uninfected controls (Frallonardo 2023). So we rely on within-country studies that did have comparison groups, and on what is known about vaccination.</div>`;
 }
 
@@ -1322,6 +1401,27 @@ function bindSeg(id, key) {
 }
 bindSeg("condSeg", "cond"); bindSeg("routeSeg", "route"); bindSeg("critSeg", "crit"); bindSeg("yearSeg", "year"); bindSeg("statSeg", "stat"); bindSeg("unitSeg", "unit");
 ROOT.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { st.view = b.dataset.v; render(); }));
+ROOT.addEventListener("click", e => {
+  const v = e.target.closest(".sens-v button");
+  if (v) { sensView[v.parentElement.dataset.sens] = v.dataset.v; render(); return; }
+  const a = e.target.closest("[data-sensall]");
+  if (a) { const id = a.dataset.sensall; sensAll.has(id) ? sensAll.delete(id) : sensAll.add(id); render(); return; }
+  const o = e.target.closest("#gme-sensOut button");
+  if (o) { sensOut = o.dataset.v; render(); return; }
+  const f = e.target.closest(".fb.tg");
+  if (f) { const col = f.querySelector("[data-fcol]").dataset.fcol; flowOpen.has(col) ? flowOpen.delete(col) : flowOpen.add(col); f.querySelector(".fa").classList.toggle("open", flowOpen.has(col)); return; }
+  const cp = e.target.closest("[data-cp]");
+  if (cp) {
+    const url = location.href.split("#")[0] + "#gme-" + cp.dataset.cp;
+    try { history.replaceState(null, "", url); } catch (err) {}
+    const done = () => { cp.textContent = "Link copied"; setTimeout(() => { cp.textContent = "Copy link to this step"; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => { cp.textContent = url; }); else cp.textContent = url;
+  }
+});
+ROOT.addEventListener("keydown", e => {
+  const f = e.target.closest && e.target.closest(".fb.tg");
+  if (f && e.target === f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); f.click(); }
+});
 ROOT.querySelectorAll(".refs button").forEach(b => b.addEventListener("click", () => {
   const k = b.dataset.r; st.refs.has(k) ? st.refs.delete(k) : st.refs.add(k); render();
 }));
@@ -1357,8 +1457,8 @@ const SECTIONS = [
   ["How it's built", [["built", "Flowchart of the model"], ["classic", "Classic ME"], ["postcovid", "Post-COVID ME: US study"], ["longcovid", "All long COVID"],
     ["lcroute", "Post-COVID ME: UK survey"], ["routes", "Averaging the two routes"], ["dalys", "From people to disease burden"], ["sev", "How severe ME/CFS is"],
     ["weights", "How much health is lost"], ["world", "From rich countries to the world"], ["national", "National figures"]]],
-  ["Testing the model", [["sens", "Which steps matter most"], ["unc", "What drives the uncertainty"], ["checksec", "Checks against other evidence"]]],
-  ["More", [["future", "The 2040 projection"], ["sources", "Why these sources"]]]
+  ["Testing the model", [["sens", "Sensitivity analysis: whole model"], ["checksec", "Checks against other evidence"]]],
+  ["More", [["future", "The 2040 projection"], ["sources", "Why these sources"], ["changes", "Changes"]]]
 ];
 const secBtn = byId("secBtn"), secMenu = byId("secMenu"), secCur = byId("secCur");
 secMenu.innerHTML = SECTIONS.map(([g, items]) => `<div class="sg">${g}</div>` + items.map(([id, l]) => `<button data-sec="${id}">${l}</button>`).join("")).join("");
@@ -1368,6 +1468,7 @@ secMenu.addEventListener("click", e => {
   const b = e.target.closest("[data-sec]"); if (!b) return;
   setSecMenu(false);
   const id = b.dataset.sec;
+  try { history.replaceState(null, "", location.href.split("#")[0] + (id === "top" ? "" : "#gme-" + id)); } catch (err) {}
   if (id === "top") { scrollToEl(ROOT); return; }
   goTo(id, { back: false, flash: false });
 });
@@ -1400,6 +1501,15 @@ renderGeo();
 render();
 fixJumps();
 trackSec();
+window.addEventListener("hashchange", () => { if (/^#gme-[\w-]+$/.test(location.hash) && byId(location.hash.slice(5))) goTo(location.hash.slice(5), { back: false }); });
+if (/^#gme-[\w-]+$/.test(location.hash) && byId(location.hash.slice(5))) {
+  const id = location.hash.slice(5);
+  setTimeout(() => goTo(id, { back: false }), 350);
+  // the page above may still shift while fonts and charts load: settle on the step again, unless the reader has scrolled
+  let moved = false; const stop = () => { moved = true; };
+  ["wheel", "touchmove", "keydown"].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
+  [700, 1200, 2500].forEach(ms => setTimeout(() => { const t = byId(id); if (!moved && t) scrollToEl(t); }, ms));
+}
 const gear = byId("gear"), panel = byId("settings");
 function setPanel(open) { panel.hidden = !open; gear.setAttribute("aria-expanded", open); }
 gear.addEventListener("click", () => { setSecMenu(false); setPanel(panel.hidden); });

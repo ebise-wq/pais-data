@@ -1,4 +1,4 @@
-"""ME/CFS and long COVID global burden model, v11 (matches page v11.2).
+"""ME/CFS and long COVID global burden model, v11.8 (page v11.8; the numbers are those of v11.2, plus Japan, South Korea and Israel).
 Monte Carlo, 300,000 draws, seed 20260821. Reads model_inputs_<date>.json (made by build_inputs.py) and
 writes model_output_<date>.json, which global_burden/burden_interactive.html reads.
 Run from the repo root: python3 -I global_burden/me_model.py   (about 1 minute; needs numpy and scipy)"""
@@ -218,6 +218,51 @@ p_lit = cl(logn(0.03, 0.15))        # 'limited a little' long COVID meeting IOM 
 me_lc_iom = lc_lot26 * p_lot + lc_lit26 * p_lit
 route_mix = rng.random(N) < 0.5
 
+# ---------- sensitivity analyses (v12): one method for every part of the model ----------
+# Each part is written as a function of its steps. For every step: the result with that step held at the
+# low (5th percentile) or high (95th percentile) end of its range while all other steps vary as usual; the
+# result with the step left out (set to "no adjustment"), where that means something; and the step's share
+# of the uncertainty (Spearman r squared, scaled to add up to 100%). Results are simulation medians.
+# Steps that share an underlying number (e.g. reinfection risk in two routes) are each treated as one input.
+age_lc_s = ((lc_rates(2026) * (SH[2026] * POP[2026])[:, None]).sum(0) / POP[2026]) / lc_uk
+new_abs = new24_pp * present                    # new attributable long COVID per person since early 2024, still ill
+def f_classic(e): return POP[2026] * e["p_fukuda"] * e["f_ageA"] * e["rA"] * e["sev"] * e["secular"] * e["g_A"]
+def f_route1(e): return (POP[2026] * e["f_ageB"] * e["ever_inf"] * e["exc_iom"] * e["s_recov"] * e["s_confrm"] * e["rB"]
+                         * e["era"] * e["reinf"] * e["persist"] * e["g_B"])
+def att_avg_of(e): return (LC_SPLIT[:, None] * e["att"]).sum(0)
+def g_lc_of(e): return e["g_LC"] if "g_LC" in e else e["g_B"] * e["lc_hist"]
+def f_lc(e): return POP[2026] * e["age_lc"] * g_lc_of(e) * (e["lc_uk"] * att_avg_of(e) * e["s24"] + e["new_abs"])
+def f_route2(e):
+    me_share = (LC_SPLIT[0] * e["att"][0] * e["p_lot"] + LC_SPLIT[1] * e["att"][1] * e["p_lit"]) / att_avg_of(e)
+    return f_lc(e) * me_share * e["rB"]
+def f_both(e): return np.sqrt(f_route1(e) * f_route2(e))
+POST = {"rec": f_route1, "lc": f_route2, "both": f_both}
+# step -> (key on the page, value when left out or None)
+STEP = {"p_fukuda": ("A:prev", None), "f_ageA": ("A:age", 1.0), "rA": ("A:crit", None), "sev": ("A:missed", 1.0),
+        "secular": ("A:trend", 1.0), "g_A": ("A:world", 1.0),
+        "f_ageB": ("B:age", 1.0), "ever_inf": ("B:inf", None), "exc_iom": ("B:recover", None), "s_recov": ("B:volunteers", 1.0),
+        "s_confrm": ("B:confirm", 1.0), "rB": ("B:crit", None), "era": ("B:variant", 1.0), "reinf": ("B:reinf", 1.0),
+        "persist": ("B:persist", 1.0), "g_B": ("B:world", 1.0),
+        "lc_uk": ("LC:uk", None), "age_lc": ("LC:age", 1.0), "att": ("LC:att", np.ones((3, 1))), "s24": ("LC:recov", 1.0),
+        "new_abs": ("LC:newinf", 0.0), "g_LC": ("LC:world", 1.0), "lc_hist": ("G:lchist", 1.0),
+        "p_lot": ("LR:plot", None), "p_lit": ("LR:lit", 0.0), "dw": ("W:dw", None), "yllr": ("W:yll", 0.0)}
+
+def sens(f, env, names):
+    """Rows [page key, low, high, left out or None, share %] for the steps in names, and the middle value."""
+    base = f(env); mid = float(np.median(base)); rows = []
+    for nm in names:
+        v = env[nm]
+        if np.ptp(v) == 0: continue
+        lo, hi = np.percentile(v, [5, 95], axis=-1, keepdims=v.ndim > 1) if v.ndim > 1 else np.percentile(v, [5, 95])
+        r_lo = float(np.median(f({**env, nm: lo}))); r_hi = float(np.median(f({**env, nm: hi})))
+        key, neutral = STEP[nm]
+        left = float(np.median(f({**env, nm: neutral}))) if neutral is not None else None
+        idx = (LC_SPLIT[:, None] * v).sum(0) if nm == "att" else v
+        rows.append([key, r_lo, r_hi, left, stats.spearmanr(idx[sub], base[sub]).statistic ** 2])
+    tot = sum(r[4] for r in rows)
+    return {"mid": float(f"{mid:.7g}"), "rows": [[r[0], *rnd4([r[1], r[2]]), None if r[3] is None else float(f"{r[3]:.4g}"),
+                                                round(100 * r[4] / tot, 1)] for r in rows]}
+
 KEEP_A = {}
 KEEP_PU, KEEP_RATIO, NAT_LC40 = {}, {}, {}
 NAT_LC = {}
@@ -291,6 +336,7 @@ for name, c in CRIT.items():
         res[str(y)] = {
             "cases": summ(cases), "daly": summ(daly), "A": summ(A), "B": summ(B),
             "A_daly": summ(A * k), "B_daly": summ(B * k),
+            "yld": summ(cases * dw), "yll": summ(cases * dw * yllr),
             "share_B": float(np.median(B / cases)),
             "h_cases": hist(cases / 1e6), "h_daly": hist(daly / 1e6),
             "band_cases": [summ(cases_b[i]) for i in range(5)],
@@ -313,6 +359,7 @@ for name, c in CRIT.items():
             KEEP_B.setdefault(name, {}).setdefault(rname, {})[str(y)] = B
             cases_b = A_b + B_b; cases = A + B
             rr[str(y)] = {"cases": summ(cases), "daly": summ(cases * k), "A": summ(A), "B": summ(B), "A_daly": summ(A * k), "B_daly": summ(B * k),
+                          "yld": summ(cases * dw), "yll": summ(cases * dw * yllr),
                           "share_B": float(np.median(B / cases)), "h_cases": hist(cases / 1e6), "h_daly": hist(cases * k / 1e6),
                           "band_cases": [summ(cases_b[i]) for i in range(5)], "band_daly": [summ(cases_b[i] * k) for i in range(5)]}
         sv, nw, pd = keep["parts"]
@@ -356,45 +403,36 @@ for name, c in CRIT.items():
         mv = float(np.median(v)); runA *= mv
         chainA.append([k_, mv, runA, [float(x) for x in np.percentile(v, [5, 95])]])
     KEYS = ["pop", "age", "inf", "recover", "volunteers", "confirm", "crit", "variant", "reinf", "persist", "world"]
-    Bmed = float(np.median(B26))
-    chain, torn, run = [], [], POP[2026]
+    chain, run = [], POP[2026]
     for lbl, v in steps:
         if v is None:
             chain.append([KEYS[len(chain)], None, run]); continue
         mv = float(np.median(v)); run *= mv
         chain.append([KEYS[len(chain)], mv, run, [float(x) for x in np.percentile(v, [5, 95])]])
-        if np.ptp(v) > 0:
-            lo, hi = np.percentile(v, [5, 95])
-            torn.append([lbl, Bmed * lo / mv, Bmed * hi / mv])
-    torn.sort(key=lambda t: -(t[2] - t[1]))
-    rows = [[lbl, stats.spearmanr(v[sub], B26[sub]).statistic ** 2] for lbl, v in steps[1:] if np.ptp(v) > 0]
-    tot = sum(r for _, r in rows)
-    var_b = sorted([[k_, round(100 * r / tot, 1)] for k_, r in rows], key=lambda t: -t[1])
-    alts = [
-        ["Central estimate", Bmed],
-        ["First infections only, no reinfection risk", float(np.median(B26 / reinf))],
-        ["No discount for RECOVER volunteers", float(np.median(B26 / s_recov))],
-        ["No discount for self-report", float(np.median(B26 / s_confrm))],
-        ["Everyone still ill in 2026", float(np.median(B26 / persist))],
-        ["No rich-to-world adjustment", float(np.median(B26 / g_B))],
-    ]
-    # variance of total DALYs, 2026
-    allp = {
-        "Broad ME/CFS prevalence in rich countries": p_fukuda, "Share also meeting the chosen criteria": rA,
-        "Rich countries to the world (classic)": g_A, "Disability weight": dw,
-        "RECOVER volunteers vs all infected": s_recov, "Extra cases after infection (RECOVER)": exc_iom,
-        "Post-COVID cases meeting the criteria": rB, "Self-report vs clinician-confirmed": s_confrm,
-        "Variant and vaccination mix": era, "Second and later infections": reinf,
-        "Rise in diagnoses since the 1990s": secular, "Still ill in 2026": persist, "How fast reinfection risk falls": decay,
-        "Early death on top of disability": yllr, "Phone surveys miss the severely ill": sev,
-    }
-    rows = [[k_, stats.spearmanr(v[sub], daly26[sub]).statistic ** 2] for k_, v in allp.items() if np.ptp(v) > 0]
-    tot = sum(r for _, r in rows)
-    var = sorted([[k_, round(100 * r / tot, 1)] for k_, r in rows], key=lambda t: -t[1])[:8]
+    # sensitivity analyses for each part and for the whole model
+    env = {"p_fukuda": p_fukuda, "f_ageA": f_ageA, "rA": rA, "sev": sev, "secular": secular, "g_A": g_A,
+           "f_ageB": f_ageB, "ever_inf": ever_inf, "exc_iom": exc_iom, "s_recov": s_recov, "s_confrm": s_confrm, "rB": rB,
+           "era": era, "reinf": reinf, "persist": persist, "g_B": g_B,
+           "lc_uk": lc_uk, "age_lc": age_lc_s, "att": att, "s24": s24, "new_abs": new_abs, "lc_hist": lc_hist,
+           "p_lot": p_lot, "p_lit": p_lit, "dw": dw, "yllr": yllr}
+    envLC = {**{k_: v for k_, v in env.items() if k_ not in ("g_B", "lc_hist")}, "g_LC": g_LC}
+    assert np.allclose(f_classic(env), A26) and np.allclose(f_route1(env), B26) and np.allclose(f_route2(env), B_lc26)
+    nA = ["p_fukuda", "f_ageA", "rA", "sev", "secular", "g_A"]
+    nB = ["f_ageB", "ever_inf", "exc_iom", "s_recov", "s_confrm", "rB", "era", "reinf", "persist", "g_B"]
+    nLR = ["lc_uk", "age_lc", "att", "s24", "new_abs", "g_LC", "p_lot", "p_lit", "rB"]
+    nL2 = ["lc_uk", "age_lc", "att", "s24", "new_abs", "lc_hist", "p_lot", "p_lit"]
+    nPost = {"rec": nB, "lc": [n if n != "g_LC" else "g_B" for n in nLR] + ["lc_hist"], "both": nB + nL2}
+    sn = {"A": sens(f_classic, env, nA), "B": sens(f_route1, env, nB), "LR": sens(f_route2, envLC, nLR),
+          "both": sens(f_both, env, nB + nL2), "whole": {}}
+    for rname, fp in POST.items():
+        def f_cases(e, fp=fp): return f_classic(e) + fp(e)
+        def f_daly(e, fp=fp): return f_cases(e) * e["dw"] * (1 + e["yllr"])
+        sn["whole"][rname] = {"cases": sens(f_cases, env, nA + nPost[rname]), "daly": sens(f_daly, env, nA + nPost[rname] + ["dw", "yllr"])}
+    assert abs(sn["whole"]["both"]["cases"]["mid"] / res["both"]["2026"]["cases"][1] - 1) < 1e-3
 
     first_risk = per_unit * first_w            # per first infection, world mix
     res.update({
-        "chain": chain, "chainA": chainA, "torn": torn, "var_b": var_b, "alts": alts, "var": var,
+        "chain": chain, "chainA": chainA, "sens": sn,
         "per_inf": summ(first_risk), "hic_B": float(np.median(B26 / (POP[2026] * g_B))),
         "rA": summ(rA), "rB": summ(rB), "dw": summ(dw), "sev_share": summ(sev_share), "sev": summ(sev),
         "ms_ratio": float(np.median(cases26) / 1.89e6),
@@ -468,7 +506,8 @@ for y in (2026, 2040):
     LC_KEEP[y] = LC_b
     LC = LC_b.sum(0)
     k = dw_lc * (1 + yllr)
-    lc_res[str(y)] = {"cases": summ(LC), "daly": summ(LC * k), "h_cases": hist(LC / 1e6), "h_daly": hist(LC * k / 1e6),
+    lc_res[str(y)] = {"cases": summ(LC), "daly": summ(LC * k), "yld": summ(LC * dw_lc), "yll": summ(LC * dw_lc * yllr),
+                      "h_cases": hist(LC / 1e6), "h_daly": hist(LC * k / 1e6),
                       "band_cases": [summ(LC_b[i]) for i in range(5)], "band_daly": [summ(LC_b[i] * k) for i in range(5)]}
     if y == 2026:
         LC26 = LC
@@ -487,6 +526,9 @@ for k_, v in stepsLC:
     run *= mv
     chainLC.append([k_, mv, run, rr])
 lc_res["chain"] = chainLC
+envLC0 = {"lc_uk": lc_uk, "age_lc": age_lc_s, "att": att, "s24": s24, "new_abs": new_abs, "g_LC": g_LC}
+assert np.allclose(f_lc(envLC0), LC26)
+lc_res["sens"] = sens(f_lc, envLC0, ["lc_uk", "age_lc", "att", "s24", "new_abs", "g_LC"])
 lc_res["dw"] = summ(dw_lc); lc_res["surv_other"] = summ(surv_other)
 lc_res["lc_uk"] = summ(lc_uk); lc_res["lc_trend"] = summ(lc_trend); lc_res["s24"] = summ(s24); lc_res["new_ratio"] = summ(new_ratio); lc_res["new24_pp"] = summ(new24_pp); lc_res["present"] = summ(present); lc_res["lc_re2"] = summ(lc_re2); lc_res["dur_lc"] = summ(dur_lc); lc_res["att_avg"] = summ(att_avg)
 lc_res["att"] = [summ(att[i]) for i in range(3)]

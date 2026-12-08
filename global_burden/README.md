@@ -13,13 +13,13 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
 
 ## Files
 
-- `burden_interactive.html`: the interactive page (v11.7). Tabs: distribution, by age, countries;
-  "How it's built" follows below them rather than as a tab. Since v11.7 a sticky "Sections" menu in the
-  page header names the part in view and jumps to any part; "How it's built" opens with a flowchart of the
-  model (every box opens its steps); the sections run results → building the estimate → people to burden →
-  testing the model (sensitivity, uncertainty, checks) → the 2040 projection (folded by default) → sources.
-  Rows in the sensitivity analyses open the step they refer to, with a "Back" button. The sensitivity
-  analyses use the US study route only (as `me_model.py` computes them); the page says so. `tools/build_catalog.py` inserts it into
+- `burden_interactive.html`: the interactive page (v11.8). Tabs: distribution, by age, countries;
+  "How it's built" follows below them rather than as a tab. A sticky "Sections" menu in the page header
+  names the part in view and jumps to any part; "How it's built" opens with a flowchart of the model (its
+  adjustments folded; tap to unfold, tap one to see its step). The sections run results → building the
+  estimate → people to burden → testing the model → the 2040 projection → sources → changes (the last three
+  folded). Each step is marked data, judgement, or data + judgement (`TAGS` and `tagOf()` in the fragment),
+  and an opened step offers a link to itself (`#gme-s-<part>-<step>`). A list of changes sits at the end. `tools/build_catalog.py` inserts it into
   `docs/global-burden.html` only, because its data are large (about 380 KB). Ids start with `gme-` and all styles sit under `.gme`. Text, sources and reasoning for every step
   are in this file.
 - `overview.html`: the snapshot on the catalog overview: the two distribution charts (people and
@@ -54,6 +54,22 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
   over a severity mix based on DecodeME and the European ME Alliance survey. The CCC average is 0.36
   (0.28–0.45).
 - Each step is a range. The model draws from all ranges 300,000 times (seed 20260821).
+- Sensitivity analyses (v11.8): one method for each part (classic ME, post-COVID ME by each route and
+  averaged, all long COVID) and for the whole model (people and DALYs, for each route choice). Each part is
+  written as a function of its steps (`f_classic()`, `f_route1()`, `f_lc()`, `f_route2()` in `me_model.py`,
+  checked against the main simulation). For every step: the median result with that step held at the 5th or
+  95th percentile of its range while the rest vary as usual; the median result with the step left out (no
+  adjustment), where that means something; and its share of the uncertainty (Spearman r², scaled to 100%).
+  Steps that share an underlying number (e.g. reinfection risk) count as separate inputs. Up to v11.7 the
+  page showed three different analyses for the US study route only. For the whole model with both routes
+  averaged (CCC, DALYs), the classic ME prevalence step (Jason 1999 range) now explains the most uncertainty
+  (26%), then the disability weight (16%) and the extra ME after infection in RECOVER (12%).
+- YLD and YLL (v11.8): reported apart (`yld`, `yll` in the output). YLL is the early-death addition, a
+  share of YLD (7%, 2–25%), not a count of deaths times years of life left. CCC, both routes, now:
+  YLD 16.1M (9.2–28.7M), YLL 1.1M (0.28–4.6M), DALYs 17.5M.
+- The classic ME prevalence step has a middle value of 0.37%, below the Chicago figure of 0.42%: like every
+  range in the model it is a lognormal between the ends given (0.20–0.70%), whose middle is the geometric
+  mean of the two ends.
 - Criteria: ICC, CCC, IOM and Fukuda. No population study has applied ICC, so ICC rests on ratios
   from patient samples.
 - Reference diseases: people from GBD 2021 studies and WHO; DALYs from GBD 2023. Population by age:

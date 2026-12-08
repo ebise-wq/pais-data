@@ -304,6 +304,14 @@
   `<details class="fold">`, and sensitivity rows (tornado, dropped steps, uncertainty bars) that open their step
   (`SENS` map; step ids `gme-s-<A|B|LC|LR>-<key>`) with a floating "Back" button. Jumps scroll with behavior "instant"
   (the page's smooth scrolling made the old fallback fire mid-scroll).
+- v96 (fragment v11.8, user's requests): sensitivity analyses are one component, titled "Sensitivity analysis: <part>"
+  (folded panels at the end of classic ME, route 1, all long COVID, route 2, averaging; "whole model" as its own section
+  with a People / Disease burden switch, following the route setting). Views Low / high, Share, Left out; numbers from
+  `sens()` in `me_model.py` (`C.sens`, `D.lc.sens`; page keys like `B:recover`, target ids from `sTarget()`). Steps carry
+  data / judgement marks (`TAGS`, `tagOf()`). Opened steps offer "Copy link to this step"; `#gme-...` hashes open their
+  step (the page script's own hash handler skips them). Flowchart adjustments folded (`flowOpen`). National figures,
+  sources and the new "Changes" list (update it with every model or page change) are folded. YLD and YLL shown apart.
+  Rerunning `me_model.py` must leave every earlier number unchanged (it did on 2026-12-08: only keys were added).
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
