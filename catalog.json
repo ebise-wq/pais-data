@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 96,
+  "page_version": 97,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -515,10 +515,13 @@
         "overview": {
           "html": "global_burden/overview.html",
           "pick": {
+            "A": "criteria/CCC/2026/A",
+            "R1": "criteria/CCC/2026/B",
+            "R2": "criteria/CCC/lcroute/2026/B",
+            "LC": "lc/2026/cases",
+            "B": "criteria/CCC/both/2026/B",
             "cases": "criteria/CCC/both/2026/cases",
-            "daly": "criteria/CCC/both/2026/daly",
-            "h_cases": "criteria/CCC/both/2026/h_cases",
-            "h_daly": "criteria/CCC/both/2026/h_daly"
+            "daly": "criteria/CCC/both/2026/daly"
           }
         }
       },

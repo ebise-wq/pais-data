@@ -22,8 +22,11 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
   and an opened step offers a link to itself (`#gme-s-<part>-<step>`). A list of changes sits at the end. `tools/build_catalog.py` inserts it into
   `docs/global-burden.html` only, because its data are large (about 380 KB). Ids start with `gme-` and all styles sit under `.gme`. Text, sources and reasoning for every step
   are in this file.
-- `overview.html`: the snapshot on the catalog overview: the two distribution charts (people and
-  DALYs, CCC, both routes, now). The build gives it only those four parts of the model output.
+- `overview.html`: the snapshot on the catalog overview: since v11.8 the flowchart of the model (CCC, both
+  routes averaged, now; medians and 90% ranges), downloadable, every box linking to its part of the model page.
+  The build gives it only the seven parts of the model output it shows.
+- `flowchart.html`: the flowchart itself (`window.gmeFlow()`), shared by the model page and the overview; the
+  build puts it in place of their `<!-- include:global_burden/flowchart.html -->` comment.
 - `model_output_2026-11-28.json`: the model output the page reads: ranges for people and DALYs by
   criteria, post-COVID route, age group, year and country, and the inputs of each step.
 - `me_model.py`: the Monte Carlo model. Reads the inputs file and writes the output file. Run it from

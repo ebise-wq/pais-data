@@ -150,7 +150,11 @@
   (text from `"more"`). With `"overview": {"html": ..., "pick": {"name": "a/b/c", ...}}` the overview
   shows that small fragment instead, given only the picked parts of the data (slash paths into the JSON).
   The Global ME/CFS burden model (`global_burden/`, data about 380 KB, ids `gme-`, styles under `.gme`)
-  uses this: `global_burden/overview.html` shows its two distribution charts (CCC, now).
+  uses this: `global_burden/overview.html` shows the model's flowchart (v97, user's request; CCC, both routes, now, medians
+  and 90% ranges, downloadable: `data-dl-keep` shows its download button on the overview). The flowchart is one shared file,
+  `global_burden/flowchart.html` (`window.gmeFlow()`, classes `gfl-`), put into both fragments by the build's
+  `<!-- include:path -->` (in `fill_credit()`, which also fills `__MODEL_URL__`). It must fit on one phone screen (about
+  660px at 390px wide, footer included): keep box texts to one or two short lines.
   Its Monte Carlo code is in the repo (`global_burden/me_model.py`, inputs from `build_inputs.py`). Countries added
   later (Japan, South Korea, Israel) draw from their own random generator, so the published numbers don't move.
 - A section can carry `"subsections"` (same fields as a section, minus interactive). They show at the end
@@ -264,7 +268,7 @@
   section's `"more_panels"` ({id of the element on the page, title, sub, "file" PNG or "dl" panel}; picture
   `docs/thumbs/<section>--<id>.png`, made by `make_thumbs.py`; chart figures have id `c-<file stem>`). A chart or panel added
   to a lead page shows on the homepage only if it is the main one or listed there. The global burden overview fragment is
-  one panel with a People / Disease burden switch.
+  its flowchart (v97).
   The contents bar lists topics with their pages. Cards use `docs/thumbs/<id>.png` (340 × 220), made by
   `python3 -I tools/make_thumbs.py` from the built pages at desktop width, so charts are landscape (v92, user's request;
   PNG charts use their `wide/` copy, cropped to the plot), (largest svg/canvas in the first `[data-dl]`; catalog

@@ -96,6 +96,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
 .overview .dl:not(.dl-png) { display: none; }
+.overview [data-dl-keep] .dl:not(.dl-png) { display: block; }
 .dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
 /* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
 .dl:has(+ .stk.stuck) { z-index: 3; }
@@ -755,7 +756,9 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .gme .gme-foot { padding-bottom: 0; }
 .gme .gme-explain { margin-top: 22px; padding-top: 6px; border-top: 1px solid var(--line); }
 
-/* v11.7: sections menu, 2040 folded, clickable sensitivity rows, flowchart */
+/* v11.7: sections menu, 2040 folded, clickable sensitivity rows */
+.gme .flow-cap { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+.gme .gfl-panel { padding: 12px 10px 8px; }
 .gme .secbar { position: relative; margin-top: 8px; }
 .gme .secbtn { width: 100%; display: flex; align-items: center; gap: 8px; background: transparent; border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; font: 400 14px var(--display); color: var(--fg); cursor: pointer; text-align: left; }
 .gme .secbtn .k { color: var(--muted); }
@@ -784,35 +787,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .gme .fold-hint::before { content: "Show"; }
 .gme details.fold[open] .fold-hint::before { content: "Hide"; }
 .gme details.fold[open] { gap: 10px; }
-.gme .flow { margin: 6px 0 0; display: flex; flex-direction: column; color: rgba(233, 239, 233, 0.38); }
-.gme .fcols, .gme .frow2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.gme .fcol { display: flex; flex-direction: column; padding: 0 4px; min-width: 0; }
-.gme .fk { min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.25; padding-bottom: 6px; }
-.gme .fcol.a .fk { color: var(--azure); } .gme .fcol.b .fk, .gme .fcol.c .fk { color: var(--cyan); }
-.gme .fb { position: relative; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); padding: 7px 7px 8px; cursor: pointer; text-align: center; font-size: 12.5px; line-height: 1.3; color: var(--muted); overflow-wrap: break-word; }
-.gme .fb:hover { border-color: var(--azure); }
-.gme .fb:focus-visible { outline: 2px solid var(--azure); outline-offset: 1px; }
-.gme .fh { font-weight: 600; color: var(--fg); font-size: 13px; }
-.gme .fv { font: 700 19px/1.15 var(--display); font-variant-numeric: tabular-nums; color: var(--fg); margin-top: 2px; }
-.gme .fa > span { display: block; font-size: 11.5px; margin-bottom: 3px; }
-.gme .fa i { display: block; font-style: normal; color: var(--fg); }
-.gme .fa i + i { margin-top: 2px; }
-.gme .fb.adj { background: transparent; border-style: dashed; }
-.gme .fb.res.a { border-color: var(--azure); } .gme .fb.res.a .fv { color: var(--azure); }
-.gme .fb.res.b { border-color: var(--cyan); } .gme .fb.res.b .fv { color: var(--cyan); }
-.gme .fb.res.lc .fv { color: #c3d6cb; }
-.gme .fb.tot { border-color: var(--fg); background: var(--raise, rgba(255,255,255,0.08)); width: min(100%, 360px); margin: 0 auto; }
-.gme .fb.wide { width: min(100%, 360px); margin: 0 auto; }
-.gme .frow2 .fb.mid { grid-column: 2 / 4; margin: 0 4px; }
-.gme .fb.mid::before, .gme .fb.in::before { content: ""; position: absolute; left: 50%; top: -7px; transform: translateX(-50%); border: 5px solid transparent; border-top: 6px solid currentColor; border-bottom: 0; color: rgba(233, 239, 233, 0.38); }
-.gme .farr { height: 16px; position: relative; flex: none; }
-.gme .farr::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 6px; border-left: 1.4px solid currentColor; transform: translateX(-0.7px); }
-.gme .farr::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border: 5px solid transparent; border-top: 6px solid currentColor; border-bottom: 0; }
-.gme .fline { flex: 1; align-self: center; border-left: 1.4px solid currentColor; min-height: 0; }
-.gme .frow2 .fline { justify-self: center; align-self: stretch; }
-.gme .fj { display: block; width: 100%; height: 22px; }
-.gme .flow-cap { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
-@media (min-width: 640px) { .gme .fb { font-size: 13.5px; padding: 8px 10px 9px; } .gme .fh { font-size: 14px; } .gme .fv { font-size: 22px; } .gme .fk { font-size: 14px; } }
 
 /* v11.8: data / judgement marks, sensitivity panels, folded flowchart adjustments, step links, changes */
 .gme .tag { display: inline-block; font: 500 10.5px/1.45 var(--display); padding: 0 5px; border-radius: 4px; border: 1px solid; margin-left: 5px; vertical-align: 1px; white-space: nowrap; }
@@ -831,19 +805,114 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .gme details.fold.fsub > summary h3 { font-size: 15px; font-weight: 600; margin: 0; line-height: 1.3; }
 .gme details.fold.fsub .fold-hint { font-size: 12px; padding: 1px 9px; }
 .gme .cplink { display: block; margin-top: 8px; background: none; border: 0; padding: 0; color: var(--azure); font: 400 12px var(--display); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; overflow-wrap: anywhere; text-align: left; }
-.gme .fb.tg { cursor: pointer; }
-.gme .fb.tg .fa-h { color: var(--fg); font-size: 12.5px; margin-bottom: 0; }
-.gme .fb.tg .fa-h::after { content: " ▾"; color: var(--muted); }
-.gme .fb.tg .fa.open .fa-h { margin-bottom: 4px; color: var(--muted); font-size: 11.5px; }
-.gme .fb.tg .fa.open .fa-h::after { content: " ▴"; }
-.gme .fb.tg .fa i { display: none; }
-.gme .fb.tg .fa.open i { display: block; }
-.gme .fa i[data-go] { cursor: pointer; border-radius: 4px; }
-.gme .fa i[data-go]:hover { background: var(--azure-soft); }
 .gme .chg .row .q { font-family: var(--mono); font-size: 12.5px; }
-@media (min-width: 640px) { .gme .fb.tg .fa-h { font-size: 13.5px; } }
 
 </style>
+
+<!-- Flowchart of the Global ME/CFS burden model, shared by the model page (burden_interactive.html) and the overview
+     (overview.html); tools/build_catalog.py puts this file in place of their "include" comment. window.gmeFlow(el, V, o)
+     draws it into el. V holds [5th percentile, median, 95th percentile] for each box (A classic ME, R1 and R2 the two
+     post-COVID routes, LC all long COVID, B post-COVID ME as used, cases, daly), V.crit the criteria and V.merge the label
+     of the post-COVID box. o.link(target) gives the attributes that make a box a link (target: a section or step id of the
+     model page), o.tag the element for links ("a" or "div"), o.title and o.sub an optional heading (both pages put theirs in the panel instead, so the download button sits beside it). The adjustments are folded;
+     a tap unfolds them. Classes start with gfl-. -->
+<style>
+.gfl { --gfl-a: #9fd8b5; --gfl-b: #f2b880; --gfl-lc: #c3d6cb; --gfl-line: rgba(233, 239, 233, 0.38);
+  display: flex; flex-direction: column; color: var(--gfl-line); max-width: 760px; width: 100%; margin: 0 auto; font-family: var(--f-body); }
+.gfl-h { margin: 0; font: 600 1.15rem/1.25 var(--f-display, var(--f-body)); color: var(--ink); }
+.gfl-sub { margin: 2px 0 10px; font-size: 0.85rem; color: var(--muted); }
+.gfl-heads, .gfl-cols, .gfl-mid, .gfl-fin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gfl-fin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gfl-col { display: flex; flex-direction: column; padding: 0 4px; min-width: 0; }
+.gfl-k { text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.25; padding: 0 4px 5px; }
+.gfl-k.a { color: var(--gfl-a); } .gfl-k.b { color: var(--gfl-b); grid-column: 2 / 4; }
+.gfl .fb { position: relative; display: block; border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+  padding: 6px 6px 7px; text-align: center; font-size: 12px; line-height: 1.28; color: var(--muted); overflow-wrap: break-word;
+  text-decoration: none; }
+.gfl [data-go], .gfl a.fb, .gfl .fb.tg { cursor: pointer; }
+.gfl a.fb:hover, .gfl .fb[data-go]:hover, .gfl .fb.tg:hover { border-color: var(--gfl-a); text-decoration: none; }
+.gfl .fb:focus-visible { outline: 2px solid var(--gfl-a); outline-offset: 1px; }
+.gfl .fh { font-weight: 600; color: var(--ink); font-size: 12.5px; }
+.gfl .fv { font: 700 18px/1.15 var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); margin-top: 1px; }
+.gfl .fr { font: 400 11px/1.3 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.gfl .fb.adj, .gfl .fb.mul { background: transparent; border-style: dashed; }
+.gfl .fb.mul { padding: 4px 6px 5px; }
+.gfl .fb.tg .fa-h { color: var(--ink); }
+.gfl .fb.tg .fa-h::after { content: " ▾"; color: var(--muted); }
+.gfl .fb.tg .fa i, .gfl .fb.tg .fa a { display: none; font-style: normal; color: var(--ink); text-decoration: none; border-radius: 4px; }
+.gfl .fb.tg .fa.open .fa-h { color: var(--muted); font-size: 11px; display: block; margin-bottom: 3px; }
+.gfl .fb.tg .fa.open .fa-h::after { content: " ▴"; }
+.gfl .fb.tg .fa.open i, .gfl .fb.tg .fa.open a { display: block; }
+.gfl .fa i[data-go]:hover, .gfl .fa a:hover { background: rgba(159, 216, 181, 0.26); }
+.gfl .fb.res.a { border-color: var(--gfl-a); } .gfl .fb.res.a .fv { color: var(--gfl-a); }
+.gfl .fb.res.b { border-color: var(--gfl-b); } .gfl .fb.res.b .fv { color: var(--gfl-b); }
+.gfl .fb.res.lc .fv { color: var(--gfl-lc); }
+.gfl .fb.tot { border-color: var(--ink); background: var(--raise, rgba(255, 255, 255, 0.08)); }
+.gfl-mid .fb { grid-column: 2 / 4; margin: 0 4px; }
+.gfl-fin .fb { margin: 0 4px; }
+.gfl .fb.in::before { content: ""; position: absolute; left: 50%; top: -7px; transform: translateX(-50%); border: 5px solid transparent;
+  border-top: 6px solid var(--gfl-line); border-bottom: 0; }
+.gfl .fb.right::after { content: ""; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); border: 5px solid transparent;
+  border-left: 6px solid var(--gfl-line); border-right: 0; }
+.gfl .farr { height: 14px; position: relative; flex: none; }
+.gfl .farr::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 6px; border-left: 1.4px solid currentColor; transform: translateX(-0.7px); }
+.gfl .farr::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border: 5px solid transparent; border-top: 6px solid currentColor; border-bottom: 0; }
+.gfl .fline { flex: 1; align-self: center; border-left: 1.4px solid currentColor; min-height: 0; }
+.gfl-mid .fline { justify-self: center; align-self: stretch; }
+.gfl .fj { display: block; width: 100%; height: 18px; }
+.dl-capturing .gfl .fb.tg .fa-h::after { content: ""; }
+@media (min-width: 640px) {
+  .gfl .fb { font-size: 13px; padding: 7px 9px 8px; } .gfl .fh { font-size: 13.5px; } .gfl .fv { font-size: 21px; }
+  .gfl-k { font-size: 13.5px; } .gfl .fr { font-size: 12px; } .gfl .fj { height: 22px; } .gfl .farr { height: 16px; }
+}
+</style>
+<script>
+window.gmeFlow = window.gmeFlow || function (el, V, o) {
+  const f1 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 2 : 1);
+  const fr = x => x >= 10 ? x.toFixed(0) : x.toFixed(1);
+  const M = v => f1(v / 1e6) + "M", RG = v => `${fr(v[0] / 1e6)}–${fr(v[2] / 1e6)}M`;
+  const tag = o.tag || "div";
+  const box = (cls, go, head, body, v, unit) => {
+    const t = go ? tag : "div", at = go ? o.link(go) : "";
+    return `<${t} class="fb ${cls}"${at}${cls.includes("tg") ? ' tabindex="0" role="button"' : ""}>${head ? `<div class="fh">${head}</div>` : ""}${body ? `<div class="fx">${body}</div>` : ""}${v ? `<div class="fv">${M(v[1])}${unit ? ` <span class="fr">${unit}</span>` : ""}</div><div class="fr">${RG(v)}</div>` : ""}</${t}>`;
+  };
+  if (!el._gflOpen) el._gflOpen = new Set();
+  const OPEN = el._gflOpen;
+  const adj = (col, items) => `<div class="fa${OPEN.has(col) ? " open" : ""}" data-fcol="${col}"><span class="fa-h">${items.length} adjustments</span>${items.map(([l, go]) => tag === "a" ? `<a${o.link(go)}>${l}</a>` : `<i${o.link(go)}>${l}</i>`).join("")}</div>`;
+  const ar = `<div class="farr" aria-hidden="true"></div>`, line = `<div class="fline" aria-hidden="true"></div>`;
+  const P = d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
+  const join = d => `<svg class="fj" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">${P(d)}</svg>`;
+  const c = V.crit;
+  el.innerHTML = (o.title ? `<h3 class="gfl-h">${o.title}</h3>` : "") + (o.sub ? `<p class="gfl-sub">${o.sub}</p>` : "") +
+    `<div class="gfl-heads"><div class="gfl-k a">Classic ME</div><div class="gfl-k b">Post-COVID ME, two routes</div></div>
+    <div class="gfl-cols">
+      <div class="gfl-col a">
+        ${box("src", "s-A-prev", "Chicago study", "0.42% of adults")}${ar}
+        ${box("adj tg", "", "", adj("a", [["age", "s-A-age"], [`${c} criteria`, "s-A-crit"], ["missed severe cases", "s-A-missed"], ["more diagnoses now", "s-A-trend"], ["rest of the world", "s-A-world"]]))}${line}${ar}
+        ${box("res a", "classic", "Classic ME", "", V.A)}</div>
+      <div class="gfl-col b">
+        ${box("src", "s-B-recover", "RECOVER, US", "extra ME after infection")}${ar}
+        ${box("adj tg", "", "", adj("b", [["age", "s-B-age"], ["people infected", "s-B-inf"], ["volunteers", "s-B-volunteers"], ["self-report", "s-B-confirm"], [`${c} criteria`, "s-B-crit"], ["variants, vaccines", "s-B-variant"], ["reinfections", "s-B-reinf"], ["recovery", "s-B-persist"], ["rest of the world", "s-B-world"]]))}${line}${ar}
+        ${box("res b", "postcovid", "Route 1", "", V.R1)}</div>
+      <div class="gfl-col c">
+        ${box("src", "s-LC-uk", "UK survey", "long COVID")}${ar}
+        ${box("adj tg", "", "", adj("c", [["age", "s-LC-age"], ["not caused by COVID", "s-LC-att"], ["recovery", "s-LC-recov"], ["new cases", "s-LC-newinf"], ["rest of the world", "s-LC-world"]]))}${ar}
+        ${box("res lc", "longcovid", "All long COVID", "", V.LC)}${ar}
+        ${box("mul", "s-LR-plot", "", `× meets ${c}`)}${line}${ar}
+        ${box("res b", "lcroute", "Route 2", "", V.R2)}</div>
+    </div>
+    ${join("M50 0V26M150 0V11H250V0M200 11V26")}
+    <div class="gfl-mid">${line}${box("res b in", "routes", V.merge, "", V.B)}</div>
+    ${join("M50 0V11H200V0M75 11V26")}
+    <div class="gfl-fin">${box("res tot in", "dalys", "People with ME/CFS", "", V.cases)}${box("res tot right", "dalys", "Disease burden", "health lost + early death", V.daly, "DALYs")}</div>`;
+  if (!el._gflBound) {
+    el._gflBound = true;
+    const toggle = f => { const fa = f.querySelector("[data-fcol]"), col = fa.dataset.fcol; OPEN.has(col) ? OPEN.delete(col) : OPEN.add(col); fa.classList.toggle("open", OPEN.has(col)); };
+    el.addEventListener("click", e => { if (e.target.closest("a, [data-go]")) return; const f = e.target.closest(".fb.tg"); if (f) toggle(f); });
+    el.addEventListener("keydown", e => { const f = e.target.closest && e.target.closest(".fb.tg"); if (f && e.target === f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(f); } });
+  }
+};
+</script>
 
 <div class="gme" id="gme-root">
   <button class="gme-back" id="gme-back" hidden>↩ Back</button>
@@ -968,7 +1037,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <h2>How the estimate is built</h2>
       <p class="lede">Nobody has counted people with ME/CFS worldwide. So the model starts from the best studies in a few countries and corrects them step by step. Each correction is a range, not a single number. The computer draws from all the ranges 300,000 times, which gives the spread you see in the charts.</p>
       <p class="lede">Each step is marked <span class="tag d">data</span>, <span class="tag j">judgement</span> or <span class="tag dj">data + judgement</span>.</p>
-      <figure class="flow" id="gme-flow" role="img" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></figure>
+      <div class="panel gfl-panel" data-dl="mecfs-model-flowchart" data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8"><h3 class="gfl-h">The model at a glance</h3><p class="gfl-sub" id="gme-flowSub"></p><div class="gfl" id="gme-flow" role="figure" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></div></div>
       <p class="flow-cap" id="gme-flowCap"></p>
     </section>
 
@@ -1089,7 +1158,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <summary><h2>Changes</h2><span class="fold-hint"></span></summary>
       <p class="lede">The model is a living work: it changes when new evidence or criticism comes in.</p>
       <div class="chg">
-        <div class="row"><div class="q">v11.8 · 8 Dec 2026</div><div class="why">Sensitivity analyses redone with one method, for each part and for the whole model; before, they covered only the US study route. Years lived with disability and years of life lost shown apart. Each step marked as data, judgement, or both. Steps can be linked to. No numbers changed.</div></div>
+        <div class="row"><div class="q">v11.8 · 8 Dec 2026</div><div class="why">Sensitivity analyses redone with one method, for each part and for the whole model; before, they covered only the US study route. Years lived with disability and years of life lost shown apart. Each step marked as data, judgement, or both. Steps can be linked to. The flowchart shows 90% ranges, can be downloaded and replaces the distribution chart on the homepage. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.7 · 8 Dec 2026</div><div class="why">Sections menu, flowchart of the model, and sections regrouped. The 2040 projection, national figures and sources are folded. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.6 · 28 Nov 2026</div><div class="why">Japan, South Korea and Israel added to the national figures. The model code is published with the page. Other numbers unchanged.</div></div>
         <div class="row"><div class="q">v11.3 · 26 Nov 2026</div><div class="why">Moved onto this site; "How it's built" moved below the charts.</div></div>
@@ -1661,47 +1730,14 @@ function drawEuler(svg, meOnly, ov, lcTotal, kind, pop) {
 }
 
 // High-level flowchart of the model (in "How the estimate is built"). Every box opens its part of the page.
-const flowOpen = new Set();
 function renderFlow(C0, RT, bR, bL, bB, c) {
-  const mM = v => fmt1(v / 1e6) + "M";
-  const box = (cls, go, head, body, val) => `<div class="fb ${cls}"${go ? ` data-go="${go}" role="link"` : ""} tabindex="0">${head ? `<div class="fh">${head}</div>` : ""}${body ? `<div class="fx">${body}</div>` : ""}${val ? `<div class="fv">${val}</div>` : ""}</div>`;
-  // adjustments are folded; tap to unfold, tap an adjustment to see its step
-  const adj = (col, items) => `<div class="fa${flowOpen.has(col) ? " open" : ""}" data-fcol="${col}"><span class="fa-h">${items.length} adjustments</span>${items.map(([l, go]) => `<i data-go="${go}" role="link" tabindex="0">${l}</i>`).join("")}</div>`;
-  const ar = `<div class="farr" aria-hidden="true"></div>`;
-  const line = `<div class="fline" aria-hidden="true"></div>`;
-  const used = { rec: "Route 1 only (your setting)", lc: "Route 2 only (your setting)", both: "Average of the two routes" }[st.route];
-  const join = (d1, d2) => `<svg class="fj" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">${d1}${d2}</svg>`;
-  const P = d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
-  byId("flow").innerHTML =
-    `<div class="fcols">
-      <div class="fcol a">
-        <div class="fk">Classic ME</div>
-        ${box("src", "s-A-prev", "Chicago study", "0.42% of adults had broad ME/CFS")}${ar}
-        ${box("adj tg", "", "", adj("a", [["age", "s-A-age"], [`${c} criteria`, "s-A-crit"], ["missed severe cases", "s-A-missed"], ["more diagnoses now", "s-A-trend"], ["rest of the world", "s-A-world"]]))}${line}${ar}
-        ${box("res a", "classic", "Classic ME", "", mM(RT["2026"].A[1]))}
-      </div>
-      <div class="fcol b">
-        <div class="fk">Post-COVID ME, route 1</div>
-        ${box("src", "s-B-recover", "US RECOVER study", "extra ME/CFS after infection, against uninfected people")}${ar}
-        ${box("adj tg", "", "", adj("b", [["age", "s-B-age"], ["people infected", "s-B-inf"], ["volunteers", "s-B-volunteers"], ["self-report", "s-B-confirm"], [`${c} criteria`, "s-B-crit"], ["variants, vaccines", "s-B-variant"], ["reinfections", "s-B-reinf"], ["recovery", "s-B-persist"], ["rest of the world", "s-B-world"]]))}${line}${ar}
-        ${box("res b", "postcovid", "Route 1", "", mM(bR))}
-      </div>
-      <div class="fcol c">
-        <div class="fk">Post-COVID ME, route 2</div>
-        ${box("src", "s-LC-uk", "UK survey", "people with long COVID")}${ar}
-        ${box("adj tg", "", "", adj("c", [["age", "s-LC-age"], ["not caused by COVID", "s-LC-att"], ["recovery", "s-LC-recov"], ["new cases", "s-LC-newinf"], ["rest of the world", "s-LC-world"]]))}${ar}
-        ${box("res lc", "longcovid", "All long COVID", "", mM(D.lc["2026"].cases[1]))}${ar}
-        ${box("adj", "lcroute", "", `<div class="fa"><span>Share meeting</span><i>${c} criteria</i></div>`)}${line}${ar}
-        ${box("res b", "lcroute", "Route 2", "", mM(bL))}
-      </div>
-    </div>
-    ${join(P("M50 0V26"), P("M150 0V11H250V0M200 11V26"))}
-    <div class="frow2">${line}${box("res b mid", "routes", used, "", mM(RT["2026"].B[1]))}</div>
-    ${join(P("M50 0V11H200V0"), P("M150 11V26"))}
-    ${box("res tot in", "dalys", "People with ME/CFS", "classic + post-COVID", mM(RT["2026"].cases[1]))}${ar}
-    ${box("adj wide", "sev", "", `<div class="fa"><span>Times</span><i>health lost, by severity</i><i>plus early death</i></div>`)}${ar}
-    ${box("res tot", "dalys", "Disease burden per year", "DALYs", mM(RT["2026"].daly[1]))}`;
-  byId("flowCap").innerHTML = `${c}, now, middle values. Tap a box to see its steps. Also: <a class="jump" href="#gme-national" data-go="national">national figures</a> · <a class="jump" href="#gme-future" data-go="future">2040 projection</a>`;
+  const merge = { rec: "Route 1 only (your setting)", lc: "Route 2 only (your setting)", both: "Average of the two routes" }[st.route];
+  const RNs = { rec: "US study route", lc: "UK survey route", both: "both routes averaged" }[st.route];
+  window.gmeFlow(byId("flow"), { crit: c, merge, A: RT["2026"].A, R1: C0["2026"].B, R2: C0.lcroute["2026"].B, LC: D.lc["2026"].cases,
+    B: RT["2026"].B, cases: RT["2026"].cases, daly: RT["2026"].daly },
+    { link: go => ` data-go="${go}" role="link" tabindex="0"` });
+  byId("flowSub").textContent = `${c}, ${RNs}, now · 90% ranges`;
+  byId("flowCap").innerHTML = `Tap a box to see its steps. Also: <a class="jump" href="#gme-national" data-go="national">national figures</a> · <a class="jump" href="#gme-future" data-go="future">2040 projection</a>`;
 }
 
 function renderExplain(c) {
@@ -1855,8 +1891,6 @@ ROOT.addEventListener("click", e => {
   if (a) { const id = a.dataset.sensall; sensAll.has(id) ? sensAll.delete(id) : sensAll.add(id); render(); return; }
   const o = e.target.closest("#gme-sensOut button");
   if (o) { sensOut = o.dataset.v; render(); return; }
-  const f = e.target.closest(".fb.tg");
-  if (f) { const col = f.querySelector("[data-fcol]").dataset.fcol; flowOpen.has(col) ? flowOpen.delete(col) : flowOpen.add(col); f.querySelector(".fa").classList.toggle("open", flowOpen.has(col)); return; }
   const cp = e.target.closest("[data-cp]");
   if (cp) {
     const url = location.href.split("#")[0] + "#gme-" + cp.dataset.cp;
@@ -1864,10 +1898,6 @@ ROOT.addEventListener("click", e => {
     const done = () => { cp.textContent = "Link copied"; setTimeout(() => { cp.textContent = "Copy link to this step"; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => { cp.textContent = url; }); else cp.textContent = url;
   }
-});
-ROOT.addEventListener("keydown", e => {
-  const f = e.target.closest && e.target.closest(".fb.tg");
-  if (f && e.target === f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); f.click(); }
 });
 ROOT.querySelectorAll(".refs button").forEach(b => b.addEventListener("click", () => {
   const k = b.dataset.r; st.refs.has(k) ? st.refs.delete(k) : st.refs.add(k); render();
@@ -1972,7 +2002,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/global_burden/model_output_2026-11-28.json" target="_blank" rel="noopener">model_output_2026-11-28.json</a><span class="folder">global_burden/</span></div>
             <p>Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step&#x27;s inputs.</p>
-            <div class="meta">6 rows · 471 KB · updated 28 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/global_burden/me_model.py" target="_blank" rel="noopener">global_burden/me_model.py</a></div>
+            <div class="meta">6 rows · 471 KB · updated 8 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/global_burden/me_model.py" target="_blank" rel="noopener">global_burden/me_model.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/global_burden/model_output_2026-11-28.json" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -2001,7 +2031,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v96 · built 2026-12-08</span>
+  <span class="ver">v97 · built 2026-12-08</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

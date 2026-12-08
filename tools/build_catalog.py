@@ -266,7 +266,10 @@ def model_link():
 
 
 def fill_credit(frag):
-    return frag.replace("__CREDIT__", CREDIT_HTML).replace("__MODEL__", model_link())
+    # <!-- include:path --> puts a shared file in place (the global burden flowchart, on the model page and the overview)
+    frag = re.sub(r"<!-- include:([\w./-]+) -->", lambda m: open(m.group(1)).read(), frag)
+    return (frag.replace("__CREDIT__", CREDIT_HTML).replace("__MODEL__", model_link())
+            .replace("__MODEL_URL__", page_href("global-burden")))
 
 
 def finding_html(t):
@@ -801,6 +804,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
 .overview .dl:not(.dl-png) { display: none; }
+.overview [data-dl-keep] .dl:not(.dl-png) { display: block; }
 .dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
 /* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
 .dl:has(+ .stk.stuck) { z-index: 3; }

@@ -96,6 +96,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
 .topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
 .overview .dl:not(.dl-png) { display: none; }
+.overview [data-dl-keep] .dl:not(.dl-png) { display: block; }
 .dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
 /* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
 .dl:has(+ .stk.stuck) { z-index: 3; }
@@ -1165,85 +1166,134 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
       <h3><a href="global-burden.html">Global ME/CFS burden</a></h3>
       <a class="open" href="global-burden.html">Open page →</a>
     </header>
-<!-- Overview snapshot of the Global ME/CFS burden model: one distribution card with a People / Disease burden
-     switch (people and DALYs, CCC, both post-COVID routes, now, medians). tools/build_catalog.py puts a small extract of
-     global_burden/model_output_2026-11-28.json in place of the data placeholder (the paths are in
-     catalog.json under "overview": "pick"), so the overview does not load the whole 380 KB model.
-     The bars are drawn the same way as drawHist() in burden_interactive.html (no reference diseases).
-     Ids and classes start with gmo-. -->
+<!-- Overview snapshot of the Global ME/CFS burden model: the flowchart of the model (v96, user's request; it replaced
+     the distribution card), CCC, both post-COVID routes averaged, now, with medians and 90% ranges. tools/build_catalog.py
+     puts a small extract of the model output in place of the data placeholder (the paths are in catalog.json under
+     "overview": "pick") and the shared flowchart (global_burden/flowchart.html) in place of the include comment.
+     Every box links to its part of the model page. Ids and classes start with gmo- (flowchart: gfl-). -->
+<!-- Flowchart of the Global ME/CFS burden model, shared by the model page (burden_interactive.html) and the overview
+     (overview.html); tools/build_catalog.py puts this file in place of their "include" comment. window.gmeFlow(el, V, o)
+     draws it into el. V holds [5th percentile, median, 95th percentile] for each box (A classic ME, R1 and R2 the two
+     post-COVID routes, LC all long COVID, B post-COVID ME as used, cases, daly), V.crit the criteria and V.merge the label
+     of the post-COVID box. o.link(target) gives the attributes that make a box a link (target: a section or step id of the
+     model page), o.tag the element for links ("a" or "div"), o.title and o.sub an optional heading (both pages put theirs in the panel instead, so the download button sits beside it). The adjustments are folded;
+     a tap unfolds them. Classes start with gfl-. -->
 <style>
-.gmo { display: grid; --azure: #9fd8b5; }
-.gmo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 14px 10px; min-width: 0; }
-.gmo-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); margin-bottom: 10px; }
-.gmo-seg button { font: 500 0.9rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px;
-  padding: 0.3rem 0.85rem; cursor: pointer; }
-.gmo-seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.gmo-seg button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
-.gmo-lab { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.gmo-big { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
-.gmo-big .n { font-size: 2rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-.gmo-big .u { font-size: 1rem; }
-.gmo-range { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
-.gmo svg { display: block; width: 100%; margin-top: 8px; }
+.gfl { --gfl-a: #9fd8b5; --gfl-b: #f2b880; --gfl-lc: #c3d6cb; --gfl-line: rgba(233, 239, 233, 0.38);
+  display: flex; flex-direction: column; color: var(--gfl-line); max-width: 760px; width: 100%; margin: 0 auto; font-family: var(--f-body); }
+.gfl-h { margin: 0; font: 600 1.15rem/1.25 var(--f-display, var(--f-body)); color: var(--ink); }
+.gfl-sub { margin: 2px 0 10px; font-size: 0.85rem; color: var(--muted); }
+.gfl-heads, .gfl-cols, .gfl-mid, .gfl-fin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gfl-fin { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gfl-col { display: flex; flex-direction: column; padding: 0 4px; min-width: 0; }
+.gfl-k { text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.25; padding: 0 4px 5px; }
+.gfl-k.a { color: var(--gfl-a); } .gfl-k.b { color: var(--gfl-b); grid-column: 2 / 4; }
+.gfl .fb { position: relative; display: block; border: 1px solid var(--line); border-radius: 9px; background: var(--surface);
+  padding: 6px 6px 7px; text-align: center; font-size: 12px; line-height: 1.28; color: var(--muted); overflow-wrap: break-word;
+  text-decoration: none; }
+.gfl [data-go], .gfl a.fb, .gfl .fb.tg { cursor: pointer; }
+.gfl a.fb:hover, .gfl .fb[data-go]:hover, .gfl .fb.tg:hover { border-color: var(--gfl-a); text-decoration: none; }
+.gfl .fb:focus-visible { outline: 2px solid var(--gfl-a); outline-offset: 1px; }
+.gfl .fh { font-weight: 600; color: var(--ink); font-size: 12.5px; }
+.gfl .fv { font: 700 18px/1.15 var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); margin-top: 1px; }
+.gfl .fr { font: 400 11px/1.3 var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.gfl .fb.adj, .gfl .fb.mul { background: transparent; border-style: dashed; }
+.gfl .fb.mul { padding: 4px 6px 5px; }
+.gfl .fb.tg .fa-h { color: var(--ink); }
+.gfl .fb.tg .fa-h::after { content: " ▾"; color: var(--muted); }
+.gfl .fb.tg .fa i, .gfl .fb.tg .fa a { display: none; font-style: normal; color: var(--ink); text-decoration: none; border-radius: 4px; }
+.gfl .fb.tg .fa.open .fa-h { color: var(--muted); font-size: 11px; display: block; margin-bottom: 3px; }
+.gfl .fb.tg .fa.open .fa-h::after { content: " ▴"; }
+.gfl .fb.tg .fa.open i, .gfl .fb.tg .fa.open a { display: block; }
+.gfl .fa i[data-go]:hover, .gfl .fa a:hover { background: rgba(159, 216, 181, 0.26); }
+.gfl .fb.res.a { border-color: var(--gfl-a); } .gfl .fb.res.a .fv { color: var(--gfl-a); }
+.gfl .fb.res.b { border-color: var(--gfl-b); } .gfl .fb.res.b .fv { color: var(--gfl-b); }
+.gfl .fb.res.lc .fv { color: var(--gfl-lc); }
+.gfl .fb.tot { border-color: var(--ink); background: var(--raise, rgba(255, 255, 255, 0.08)); }
+.gfl-mid .fb { grid-column: 2 / 4; margin: 0 4px; }
+.gfl-fin .fb { margin: 0 4px; }
+.gfl .fb.in::before { content: ""; position: absolute; left: 50%; top: -7px; transform: translateX(-50%); border: 5px solid transparent;
+  border-top: 6px solid var(--gfl-line); border-bottom: 0; }
+.gfl .fb.right::after { content: ""; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); border: 5px solid transparent;
+  border-left: 6px solid var(--gfl-line); border-right: 0; }
+.gfl .farr { height: 14px; position: relative; flex: none; }
+.gfl .farr::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 6px; border-left: 1.4px solid currentColor; transform: translateX(-0.7px); }
+.gfl .farr::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border: 5px solid transparent; border-top: 6px solid currentColor; border-bottom: 0; }
+.gfl .fline { flex: 1; align-self: center; border-left: 1.4px solid currentColor; min-height: 0; }
+.gfl-mid .fline { justify-self: center; align-self: stretch; }
+.gfl .fj { display: block; width: 100%; height: 18px; }
+.dl-capturing .gfl .fb.tg .fa-h::after { content: ""; }
+@media (min-width: 640px) {
+  .gfl .fb { font-size: 13px; padding: 7px 9px 8px; } .gfl .fh { font-size: 13.5px; } .gfl .fv { font-size: 21px; }
+  .gfl-k { font-size: 13.5px; } .gfl .fr { font-size: 12px; } .gfl .fj { height: 22px; } .gfl .farr { height: 16px; }
+}
 </style>
-<!-- One panel (v91, user's request: one panel per topic on the overview), people or disease burden behind a switch. -->
+<script>
+window.gmeFlow = window.gmeFlow || function (el, V, o) {
+  const f1 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 2 : 1);
+  const fr = x => x >= 10 ? x.toFixed(0) : x.toFixed(1);
+  const M = v => f1(v / 1e6) + "M", RG = v => `${fr(v[0] / 1e6)}–${fr(v[2] / 1e6)}M`;
+  const tag = o.tag || "div";
+  const box = (cls, go, head, body, v, unit) => {
+    const t = go ? tag : "div", at = go ? o.link(go) : "";
+    return `<${t} class="fb ${cls}"${at}${cls.includes("tg") ? ' tabindex="0" role="button"' : ""}>${head ? `<div class="fh">${head}</div>` : ""}${body ? `<div class="fx">${body}</div>` : ""}${v ? `<div class="fv">${M(v[1])}${unit ? ` <span class="fr">${unit}</span>` : ""}</div><div class="fr">${RG(v)}</div>` : ""}</${t}>`;
+  };
+  if (!el._gflOpen) el._gflOpen = new Set();
+  const OPEN = el._gflOpen;
+  const adj = (col, items) => `<div class="fa${OPEN.has(col) ? " open" : ""}" data-fcol="${col}"><span class="fa-h">${items.length} adjustments</span>${items.map(([l, go]) => tag === "a" ? `<a${o.link(go)}>${l}</a>` : `<i${o.link(go)}>${l}</i>`).join("")}</div>`;
+  const ar = `<div class="farr" aria-hidden="true"></div>`, line = `<div class="fline" aria-hidden="true"></div>`;
+  const P = d => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
+  const join = d => `<svg class="fj" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">${P(d)}</svg>`;
+  const c = V.crit;
+  el.innerHTML = (o.title ? `<h3 class="gfl-h">${o.title}</h3>` : "") + (o.sub ? `<p class="gfl-sub">${o.sub}</p>` : "") +
+    `<div class="gfl-heads"><div class="gfl-k a">Classic ME</div><div class="gfl-k b">Post-COVID ME, two routes</div></div>
+    <div class="gfl-cols">
+      <div class="gfl-col a">
+        ${box("src", "s-A-prev", "Chicago study", "0.42% of adults")}${ar}
+        ${box("adj tg", "", "", adj("a", [["age", "s-A-age"], [`${c} criteria`, "s-A-crit"], ["missed severe cases", "s-A-missed"], ["more diagnoses now", "s-A-trend"], ["rest of the world", "s-A-world"]]))}${line}${ar}
+        ${box("res a", "classic", "Classic ME", "", V.A)}</div>
+      <div class="gfl-col b">
+        ${box("src", "s-B-recover", "RECOVER, US", "extra ME after infection")}${ar}
+        ${box("adj tg", "", "", adj("b", [["age", "s-B-age"], ["people infected", "s-B-inf"], ["volunteers", "s-B-volunteers"], ["self-report", "s-B-confirm"], [`${c} criteria`, "s-B-crit"], ["variants, vaccines", "s-B-variant"], ["reinfections", "s-B-reinf"], ["recovery", "s-B-persist"], ["rest of the world", "s-B-world"]]))}${line}${ar}
+        ${box("res b", "postcovid", "Route 1", "", V.R1)}</div>
+      <div class="gfl-col c">
+        ${box("src", "s-LC-uk", "UK survey", "long COVID")}${ar}
+        ${box("adj tg", "", "", adj("c", [["age", "s-LC-age"], ["not caused by COVID", "s-LC-att"], ["recovery", "s-LC-recov"], ["new cases", "s-LC-newinf"], ["rest of the world", "s-LC-world"]]))}${ar}
+        ${box("res lc", "longcovid", "All long COVID", "", V.LC)}${ar}
+        ${box("mul", "s-LR-plot", "", `× meets ${c}`)}${line}${ar}
+        ${box("res b", "lcroute", "Route 2", "", V.R2)}</div>
+    </div>
+    ${join("M50 0V26M150 0V11H250V0M200 11V26")}
+    <div class="gfl-mid">${line}${box("res b in", "routes", V.merge, "", V.B)}</div>
+    ${join("M50 0V11H200V0M75 11V26")}
+    <div class="gfl-fin">${box("res tot in", "dalys", "People with ME/CFS", "", V.cases)}${box("res tot right", "dalys", "Disease burden", "health lost + early death", V.daly, "DALYs")}</div>`;
+  if (!el._gflBound) {
+    el._gflBound = true;
+    const toggle = f => { const fa = f.querySelector("[data-fcol]"), col = fa.dataset.fcol; OPEN.has(col) ? OPEN.delete(col) : OPEN.add(col); fa.classList.toggle("open", OPEN.has(col)); };
+    el.addEventListener("click", e => { if (e.target.closest("a, [data-go]")) return; const f = e.target.closest(".fb.tg"); if (f) toggle(f); });
+    el.addEventListener("keydown", e => { const f = e.target.closest && e.target.closest(".fb.tg"); if (f && e.target === f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(f); } });
+  }
+};
+</script>
+
+<style>
+.gmo-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 10px 10px; min-width: 0; }
+.gmo-panel .gfl-h { font-size: 1.25rem; }
+.gmo-panel .gfl-sub { margin-bottom: 8px; }
+</style>
 <div class="gmo" id="gmo-root">
-  <div class="gmo-panel" data-foot data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.6">
-    <div class="gmo-seg" role="group" aria-label="Measure"><button type="button" data-v="cases" aria-pressed="true">People</button><button type="button" data-v="daly" aria-pressed="false">Disease burden</button></div>
-    <div class="gmo-lab" id="gmo-lab"></div>
-    <div class="gmo-big"><span class="n" id="gmo-n"></span><span class="u" id="gmo-u"></span></div>
-    <div class="gmo-range" id="gmo-r"></div>
-    <svg id="gmo-h" role="img"></svg>
+  <div class="gmo-panel" data-dl="mecfs-model-flowchart" data-dl-keep data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8">
+    <h3 class="gfl-h">How the estimate is built</h3>
+    <p class="gfl-sub">Canadian criteria (CCC), now · 90% ranges</p>
+    <div class="gfl" id="gmo-flow" role="figure" aria-label="Flowchart of the ME/CFS burden model"></div>
   </div>
 </div>
 <script>
 (function () {
-  const D = {"cases":[26984016.033445153,45052611.66319111,76881092.74831413,47623022.86395986],"daly":[9905600.607442169,17498943.265355013,31749527.274655078,18745894.8387555],"h_cases":{"edges":[0.0,2.7016,5.4032,8.1048,10.8064,13.508,16.2096,18.9112,21.6128,24.3144,27.016,29.7176,32.4192,35.1208,37.8224,40.524,43.2256,45.9272,48.6288,51.3304,54.032,56.7336,59.4351,62.1367,64.8383,67.5399,70.2415,72.9431,75.6447,78.3463,81.0479,83.7495,86.4511,89.1527,91.8543],"f":[0.0,0.0,0.0,0.0,4e-05,0.00043,0.00197,0.00638,0.01476,0.02677,0.04126,0.05501,0.06724,0.07538,0.07992,0.07913,0.07571,0.07101,0.0632,0.05657,0.04928,0.04153,0.03564,0.02959,0.02437,0.01988,0.0165,0.0133,0.01076,0.00871,0.00707,0.00569,0.00435,0.00357]},"h_daly":{"edges":[0.0,1.1374,2.2748,3.4123,4.5497,5.6871,6.8245,7.9619,9.0994,10.2368,11.3742,12.5116,13.649,14.7865,15.9239,17.0613,18.1987,19.3361,20.4736,21.611,22.7484,23.8858,25.0232,26.1607,27.2981,28.4355,29.5729,30.7103,31.8477,32.9852,34.1226,35.26,36.3974,37.5348,38.6723],"f":[0.0,0.0,0.0,3e-05,0.00046,0.00254,0.00817,0.01809,0.03156,0.04614,0.06032,0.07026,0.07679,0.07904,0.0776,0.0727,0.06687,0.05975,0.05236,0.0461,0.03932,0.03317,0.02747,0.02294,0.01963,0.01585,0.01295,0.01086,0.00875,0.00733,0.00597,0.00462,0.004,0.00339]}};
-  const $ = id => document.getElementById("gmo-" + id);
-  const fmt1 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 2 : 1);
-  const M = v => fmt1(v / 1e6) + "M";
-  function niceStep(max) {
-    const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p;
-    return (n < 1.5 ? 1 : n < 3.5 ? 2.5 : n < 7.5 ? 5 : 10) * p;
-  }
-  function drawHist(svg, h, sm) {
-    const W = Math.max(200, svg.clientWidth || 340), axis = 15, top = 4, H = Math.round(Math.min(150, Math.max(64, W * 0.13))) + top;
-    svg.style.height = H + "px";
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const e = h.edges, f = h.f, max = Math.max(...f), xmax = e[e.length - 1];
-    const x = v => (v / xmax) * W, y = v => (H - axis) - (v / max) * (H - axis - top);
-    const lo = sm[0] / 1e6, hi = sm[2] / 1e6, mid = sm[1] / 1e6;
-    let s = "";
-    for (let i = 0; i < f.length; i++) {
-      const c = (e[i] + e[i + 1]) / 2, inside = c >= lo && c <= hi;
-      const x0 = x(e[i]) + 0.6, w = Math.max(0.5, x(e[i + 1]) - x(e[i]) - 1.2);
-      s += `<rect x="${x0}" y="${y(f[i])}" width="${w}" height="${(H - axis) - y(f[i])}" fill="var(--azure)" fill-opacity="${inside ? 0.8 : 0.25}"/>`;
-    }
-    s += `<line x1="${x(mid)}" x2="${x(mid)}" y1="${top - 2}" y2="${H - axis}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2"/>`;
-    s += `<line x1="0" x2="${W}" y1="${H - axis + 0.5}" y2="${H - axis + 0.5}" stroke="var(--line)"/>`;
-    const step = niceStep(xmax);
-    for (let t = 0; t <= xmax + 1e-12; t += step) {
-      const tx = x(t), anchor = t === 0 ? "start" : (tx > W - 18 ? "end" : "middle");
-      const lab = t === 0 ? "0" : (+t.toPrecision(3)).toLocaleString("en") + "M";
-      s += `<text x="${tx}" y="${H - 2}" font-size="11" font-family="IBM Plex Mono, monospace" fill="var(--muted)" text-anchor="${anchor}">${lab}</text>`;
-    }
-    svg.innerHTML = s;
-  }
-  const V = { cases: ["People living with it now · CCC", "people", "Distribution of people living with ME/CFS"],
-    daly: ["Disease burden per year now · CCC", "DALYs", "Distribution of disability-adjusted life years"] };
-  let k = "cases";
-  function show() {
-    document.querySelectorAll("#gmo-root .gmo-seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === k)));
-    $("lab").textContent = V[k][0]; $("u").textContent = V[k][1]; $("h").setAttribute("aria-label", V[k][2]);
-    $("n").textContent = M(D[k][1]);
-    $("r").textContent = `median · 90% range ${M(D[k][0])}–${M(D[k][2])}`;
-    drawHist($("h"), D["h_" + k], D[k]);
-  }
-  document.querySelector("#gmo-root .gmo-seg").addEventListener("click", ev => {
-    const b = ev.target.closest("button"); if (b) { k = b.dataset.v; show(); }
-  });
-  show();
-  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(show, 120); });
+  const D = {"A":[8476042.910135983,19720552.699857615,46124854.722887,22546437.54651664],"R1":[13672946.769630544,35962580.21104808,94755988.41086096,42739928.522204116],"R2":[8408224.172299666,15228402.319050543,27498052.637812953,16231762.701960456],"LC":[56331895.70237451,87845756.96944854,137406165.13260826,91151772.11098446],"B":[12706828.454372207,23377030.91419381,43235361.3280612,25076585.317443214],"cases":[26984016.033445153,45052611.66319111,76881092.74831413,47623022.86395986],"daly":[9905600.607442169,17498943.265355013,31749527.274655078,18745894.8387555]}, URL0 = "global-burden.html";
+  window.gmeFlow(document.getElementById("gmo-flow"),
+    { crit: "CCC", merge: "Average of the two routes", A: D.A, R1: D.R1, R2: D.R2, LC: D.LC, B: D.B, cases: D.cases, daly: D.daly },
+    { tag: "a", link: go => ` href="${URL0}#gme-${go}"` });
 })();
 </script>
 
@@ -1300,7 +1350,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span class="stats">27 charts · 46 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v96 · built 2026-12-08</span>
+  <span class="ver">v97 · built 2026-12-08</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
