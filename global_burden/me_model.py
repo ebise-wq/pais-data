@@ -227,7 +227,8 @@ for nm in NAT:
     pop_avg = (bp26.sum() + bp40.sum()) / 2
     newL = pop_avg * lc_re2 * decay ** m26 * geo_sum(attack * 14, decay) * atten / 14 * cl(dur_lc, 0, 14)
     pandL = pand_on * bp40.sum() * pand_inf * lc_first * pand_rel * pand_persist_lc
-    NAT_LC[nm] = {2026: L26, 2040: L26 * surv_lc + newL + pandL}
+    NAT_LC[nm] = {2026: L26, 2040: L26 * surv_lc + newL + pandL,
+                  "u15": lc_rates(2026)[0] * att_avg0 * lc_trend * (rk / risk_uk) * bp26[0]}   # children under 15, 2026
 KEEP_B = {}
 me_lot_share = lc_lot26 * p_lot / me_lc_iom      # share of post-COVID ME among 'limited a lot'
 
@@ -421,6 +422,10 @@ for name, c in CRIT.items():
             NAT_LC40[nm] = {r: lc_2040(L26, B26c * f, rec[2040] * f, per_unit * f, pop_avg, bp40.sum(), 1.0)[0] for r, f in FR.items()}
         LCy = {2026: {r: L26 for r in FR}, 2040: NAT_LC40[nm]}
         nat[nm] = {}
+        # children under 15 in 2026 (first age band): classic, post-COVID (both routes averaged), all
+        A0 = rA_rich[0] * bp26[0]
+        B0 = band_rates(profB, ever_inf * base * Wc / k_rec * persist, 2026)[0] * bp26[0] * FR["both"]
+        nat[nm]["u15"] = {"pop": float(bp26[0]), "A": rnd4(summ(A0)), "B": rnd4(summ(B0)), "tot": rnd4(summ(A0 + B0))}
         for y in (2026, 2040):
             Bs = {r: rec[y] * f for r, f in FR.items()}
             nat[nm][str(y)] = {"A": rnd4(summ(A_[y])), "A_daly": rnd4(summ(A_[y] * k_me)),
@@ -498,7 +503,7 @@ for c in CRIT:
 out["lc"] = lc_res
 lc_res["nat"] = {nm: {"pop": [float(sum(CTRY[nm]["2026"])), float(sum(CTRY[nm]["2040"]))],
                       "q": rnd4(summ(CH[nm][0])), "v": rnd4(summ(CH[nm][1])), "rel": rnd4(summ(CH[nm][2] / risk_uk)),
-                      "2026": {"cases": rnd4(summ(NAT_LC[nm][2026]))},
+                      "2026": {"cases": rnd4(summ(NAT_LC[nm][2026]))}, "u15": rnd4(summ(NAT_LC[nm]["u15"])),
                       "2040r": {r: rnd4(summ(v)) for r, v in NAT_LC40[nm].items()}}
                  for nm in NAT}
 lc_res["reg"] = {"names": REG, "w": REG_W.tolist(), "q": [rnd4(summ(q_reg[i])) for i in range(4)], "v": [rnd4(summ(v_reg[i])) for i in range(4)]}

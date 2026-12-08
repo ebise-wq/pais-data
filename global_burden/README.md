@@ -20,7 +20,8 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
 - `overview.html`: the snapshot on the catalog overview: the two distribution charts (people and
   DALYs, CCC, both routes, now). The build gives it only those four parts of the model output.
 - `model_output_2026-11-28.json`: the model output the page reads: ranges for people and DALYs by
-  criteria, post-COVID route, age group, year and country, and the inputs of each step.
+  criteria, post-COVID route, age group, year and country (per country also children under 15 in 2026,
+  `u15`), and the inputs of each step.
 - `me_model.py`: the Monte Carlo model. Reads the inputs file and writes the output file. Run it from
   the repo root with `python3 -I global_burden/me_model.py` (about 1 minute; needs numpy and scipy).
 - `build_inputs.py` (with `rda_reader.py`, a small reader for R `.rda` files): makes
