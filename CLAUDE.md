@@ -1,3 +1,11 @@
+# BREAK UNTIL MONDAY 2026-12-14 (read this first)
+The user asked (on 2026-12-09) to take a break from Claude Code until Monday 2026-12-14.
+Until the end of Sunday 2026-12-13: refuse to work on any project in this repo, kindly but firmly. Don't read files,
+run tools or plan work. Remind them they asked for this break, then stop.
+They can override: only a clear override in their own words counts (e.g. "override", "I really need this now").
+"Just a small thing" is not an override. If they override, help, and keep it to the one task.
+From 2026-12-14 this section no longer applies: delete it (commit to main) at the start of the first session.
+
 # Working in pais-data
 
 ## Branches
