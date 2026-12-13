@@ -10,13 +10,20 @@ Unlike NIH, the EU does not publish funding per disease. So every project was re
 
 - `fetch.py`: downloads the CORDIS open data for Horizon Europe
   (https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip) and unpacks `project.csv` and `euroSciVoc.csv` into
-  `cache/<pull date>/` (git-ignored). The copy used here was downloaded on 3 December 2026; its files are dated
-  5 November 2026 and list 24,419 projects signed from 7 July 2021 to 29 October 2026.
+  `cache/<pull date>/` (git-ignored). The first copy was downloaded on 3 December 2026; its files are dated
+  5 November 2026 and list 24,419 projects signed from 7 July 2021 to 29 October 2026. `fetch.py --since <date>` also
+  asks CORDIS's search API for every project added to CORDIS since that date, because the zip lags the website by
+  weeks. The update of 13 December 2026 used both: the zip of that day (24,628 projects) and the API list of the 493
+  projects added since 6 November 2026 (283 of them not yet in the zip). In all, 24,911 projects signed from 7 July
+  2021 to 8 December 2026.
 - `labelling_rule.md`: the rule the labelling followed, fixed before the full run, and the instructions each
   labelling agent got.
 - `pipeline.py`: `chunks` writes the list of labels and the input chunks (150 projects each: title, keywords,
-  summary) into `cache/work/`; `check` tests the agents' output; `merge` writes `labels_2026-12-03.csv`.
-- `labels_2026-12-03.csv`: every project that got a disease or was marked unclear (2,505): acronym, signing date,
+  summary) into `cache/work/`; `check` tests the agents' output; `merge` writes `labels_<pull date>.csv`. For an
+  update, `newchunks` puts only the projects added since the last pull through the same pre-filter, and
+  `check --update` / `merge --update` add their labels to the last labels file, taking each listed project's amount,
+  status and signing date from the new download.
+- `labels_2026-12-13.csv`: every project that got a disease or was marked unclear (2,547): acronym, signing date,
   status, EU contribution in euros, diseases (`; ` between them), `hard` (yes = unclear) and why. Projects not
   listed have no disease.
 - `analyse.py` → `funding_vs_burden_he.csv`: one row per disease (the 120 of the papers chart) and the two ME/CFS
@@ -57,6 +64,15 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
 - Review: the summary of every project that mentions ME/CFS or long COVID (33) was read again by Claude Opus; all
   labels follow the rule. The 30 largest labelled projects were checked the same way. The other unclear projects were
   not reviewed; they count as labelled.
+- Update of 13 December 2026 (after the results of the 2026 call on post-infection long-term conditions,
+  HORIZON-HLTH-2026-01-DISEASE-03, were announced): the 493 projects added to CORDIS since the first pull went through
+  the same pre-filter (287 kept, 206 count as having no disease). Claude Opus read them, following the same rule, in
+  one pass: titles, keywords and the start of every summary, then the whole summary of every project that might
+  target a disease, then a search of all summaries for disease names. 43 got a disease, 16 of them marked unclear.
+  Of the call's four projects, only REALIGN (€7.9M) gets a label, long COVID; LINGER (recurrent urinary tract
+  infections), SAFEBONE (prosthetic joint infections) and REVIVE-CAP (heart disease after pneumonia; labelled lower
+  respiratory infections, marked unclear) target nothing on the ME/CFS or long COVID side. None mentions ME/CFS.
+  Four earlier projects changed status or amount in the new download (one, TinyTrend, rose by €15k).
 - Counting: a project counts in full for each disease it targets, as NIH's RCDC counts a grant under every category.
   `eu_funding_split_meur` splits it equally instead.
 - ME/CFS and long COVID: the four groups of the papers and trials charts. Classic ME/CFS and all ME/CFS both use the
@@ -73,36 +89,42 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
 
 ## Results
 
-- 2,091 projects (€4.84 billion) target at least one of the 122 diseases; 835 projects were marked unclear (422 of
-  them with a disease, 413 without).
-- 14 of the 120 diseases have no project: neonatal encephalopathy, scabies, typhoid and paratyphoid, measles, peptic
-  ulcer disease, trachoma, urticaria, maternal hemorrhage, gallstones and biliary disease, abdominal hernia,
-  endocarditis, varicella and herpes zoster, alopecia areata and cystic echinococcosis.
-- Trend of the 83 common worldwide diseases with funding: 10× the burden goes with 3.7× the money (slope 0.57;
-  R² 0.30). All 106 diseases with funding: slope 0.48, R² 0.25.
+- 2,134 projects (€5.06 billion of €67.6 billion) target at least one of the 122 diseases; 851 projects were marked
+  unclear (438 of them with a disease, 413 without).
+- 13 of the 120 diseases have no project: neonatal encephalopathy, scabies, typhoid and paratyphoid, measles, peptic
+  ulcer disease, trachoma, urticaria, maternal hemorrhage, gallstones and biliary disease, endocarditis, varicella
+  and herpes zoster, alopecia areata and cystic echinococcosis. (Abdominal hernia got its first project in the update:
+  BioMuscle, a doctoral network on muscle grafts for hernia repair.)
+- Trend of the 84 common worldwide diseases with funding: 10× the burden goes with 3.8× the money (slope 0.58;
+  R² 0.31). All 107 diseases with funding: slope 0.49, R² 0.26.
 
   | Group | Projects | EU funding (split) | Global DALYs | Shortfall vs common worldwide (90% range) |
   |---|---|---|---|---|
-  | All ME/CFS | 4 | €17.4M (€10.1M) | 17.5M | 2.4× (1.6–3.6); 45th of 121 on the page |
-  | Classic ME/CFS | 4 | €17.4M (€10.1M) | 7.7M | 1.5× (0.9–2.7) |
+  | All ME/CFS | 4 | €17.4M (€10.1M) | 17.5M | 2.5× (1.7–3.8) |
+  | Classic ME/CFS | 4 | €17.4M (€10.1M) | 7.7M | 1.6× (0.9–2.8) |
+
+  ME/CFS's money did not change in the update; the shortfall grew a little because the trend moved up.
 
   Long COVID is not on the chart (see below).
 
   (The `global_rank` column in the CSV compares the low-income diseases with the trend of all diseases, as the NIH
-  table does, which puts ME/CFS 44th; the page compares every disease with the trend picked in the legend.)
+  table does, which puts ME/CFS 43rd (44th before the update); the page compares every disease with the trend
+  picked in the legend.)
 
 - The ME/CFS projects: DISCOVER-ME (€7.6M), the only one about ME/CFS alone; ID-DarkMatter-NCD (€7.2M), which
   profiles 6,000 patients with six immune-related diseases including ME/CFS and long COVID; SilentFlame (€2.5M), on
   antibodies to gut bacteria in Crohn's disease and ME; CONTESTED BIOS (€0.14M), a humanities study of autobiographies
   of long COVID and ME/CFS.
 - Long COVID (left off the chart since 2026-12-04, at the user's request; kept in the CSV with `on_chart` = 0). Under this rule, 13 projects
-  with €64.9M (€58.6M split) target long COVID. The largest are cohort studies of COVID-19 variants with long-term
-  effects as one aim among several (END-VOC €10.5M, EuCARE €10.0M), and NEUROCOV (€8.4M) on the brain after COVID-19.
+  with €72.8M (€66.5M split) target long COVID (13 with €64.9M before the update). The largest are cohort studies of
+  COVID-19 variants with long-term effects as one aim among several (END-VOC €10.5M, EuCARE €10.0M), NEUROCOV
+  (€8.4M) on the brain after COVID-19, and REALIGN (€7.9M, 2027–2030), the 2026 call's only long COVID project.
   Counting them in full overstates long COVID, so `../funding_over_time/` gives such projects a share, one per listed
-  aim. On that rule the Horizon Europe projects give long COVID €32.6M (11 projects), the figure we prefer. Using
+  aim. On that rule the Horizon Europe projects give long COVID €40.5M (12 projects; €32.6M from 11 before
+  REALIGN), the figure we prefer. Using
   that rule for one disease only would make it incomparable with the other 120, so long COVID is left out here.
-- Furthest below the common worldwide trend among diseases with funding: otitis media (80×), pancreatitis (40×),
-  mesothelioma (17×), opioid use disorders (14×), alcohol use disorders (12×). Furthest above: Crohn's disease
+- Furthest below the common worldwide trend among diseases with funding: otitis media (82×), pancreatitis (41×),
+  mesothelioma (18×), opioid use disorders (15×), eating disorders and alcohol use disorders (9×). Furthest above: Crohn's disease
   (0.04×), multiple sclerosis, brain and CNS cancer, ulcerative colitis, fatty liver disease and melanoma (0.1–0.16×).
 
 ## Caveats
@@ -110,8 +132,12 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
 - Labels come from a model reading short summaries. A summary can oversell or undersell a disease, and the
   boundary of "main target" is a judgement. The rule was fixed before the full run; unclear cases were kept, not
   dropped.
-- 9,862 projects were not read because nothing in them looked medical. A few projects with a disease may be among
+- 10,068 projects were not read because nothing in them looked medical. A few projects with a disease may be among
   them (about 1 in 578 projects with a disease, judging from the projects read in full).
+- The projects added in the update were labelled by a different model (Claude Opus, which was the reference in the
+  test) than the rest (Claude Haiku). They are 2% of all projects.
+- CORDIS adds projects with a delay. Projects signed in late 2026 that CORDIS did not list by 13 December 2026 are
+  missing.
 - The amounts are what the EU committed, not what was spent, and they cover several years. Horizon Europe is not
   over; projects signed in 2027 are missing.
 - Horizon Europe is only part of EU research money: national funders, EU4Health and the Innovative Health

@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 99,
+  "page_version": 100,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -313,7 +313,7 @@
           "title": "Horizon Europe, 2021–2026",
           "folder": "horizon_europe/",
           "readme": "horizon_europe/README.md",
-          "finding": "Every Horizon Europe project (24,419, signed July 2021 to October 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,091 projects (€4.8 billion of €65.5 billion) target at least one of the 120 diseases, ME/CFS or long COVID. ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. 14 of the 120 diseases have no project. Shown with the funder picker in the chart above.",
+          "finding": "Every Horizon Europe project (24,911, signed July 2021 to early December 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,134 projects (€5.1 billion of €67.6 billion) target at least one of the 120 diseases, ME/CFS or long COVID. ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. The 2026 call on post-infection long-term conditions funded four projects; one is about long COVID (REALIGN, €7.9M) and none about ME/CFS. 13 of the 120 diseases have no project. Shown with the funder picker in the chart above.",
           "charts": [],
           "data": [
             {
@@ -322,8 +322,8 @@
               "script": "horizon_europe/analyse.py"
             },
             {
-              "file": "horizon_europe/labels_2026-12-03.csv",
-              "about": "Every project with a disease label or marked unclear (2,505 of 24,419): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease.",
+              "file": "horizon_europe/labels_2026-12-13.csv",
+              "about": "Every project with a disease label or marked unclear (2,547 of 24,911): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease.",
               "script": "horizon_europe/pipeline.py"
             }
           ]
@@ -387,7 +387,7 @@
           "script": "funding_over_time/analyse.py"
         },
         {
-          "file": "funding_over_time/eu_projects_2026-12-04.csv",
+          "file": "funding_over_time/eu_projects_2026-12-13.csv",
           "about": "EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why.",
           "script": "funding_over_time/fetch_eu.py"
         },

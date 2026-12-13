@@ -11,9 +11,11 @@ through grants, while the US has no such stream. Comparing with the grants budge
 
 ## Files
 
-- `fetch_eu.py` → `eu_projects_2026-12-04.csv`: the EU projects counted, from CORDIS (Horizon Europe, Horizon 2020,
+- `fetch_eu.py` → `eu_projects_2026-12-13.csv`: the EU projects counted, from CORDIS (Horizon Europe, Horizon 2020,
   FP7), with dates, EU contribution and the share given to ME/CFS and to long COVID. CORDIS's project tables
-  (about 125 MB) are kept in `cache/`, which git ignores.
+  (about 125 MB) are kept in `cache/`, which git ignores. The zips lag the website by weeks, so it also searches the
+  Horizon Europe projects that CORDIS's search API lists but the zip does not yet hold (saved by
+  `../horizon_europe/fetch.py --since`; run that first).
 - `nl_pais_budget.csv`: the Dutch PAIS budget per year, in € million, as compiled by the user (based on
   https://x.com/riendebock/status/1982185734053274033, with footnotes in Dutch). Input only.
 - `analyse.py` → `funding_by_year_2018-2030.csv` and the charts. One row per year, funder (`us`, `nl`, `eu`) and
@@ -64,7 +66,7 @@ then `python3 -I tools/build_catalog.py`.
   `../horizon_europe/`, uses its own rule for all diseases alike and is not changed.)
 
   The EU contribution (not the partners' own money) is spread evenly over each project's days, per calendar year.
-  Counted, €49.1M in all (ME/CFS €9.5M, long COVID €39.6M):
+  Counted, €57.0M in all (ME/CFS €9.5M, long COVID €47.5M):
 
   | Project | Programme | Dates | EU contribution | Counted as |
   |---|---|---|---|---|
@@ -83,13 +85,16 @@ then `python3 -I tools/build_catalog.py`.
   | DISCOVER-ME (biomarkers and classification) | Horizon Europe | 2026–2030 | €7.59M | ME/CFS |
   | SilentFlame (gut-bacteria flagellins; 2 aims, one antibodies in a panel of conditions incl. ME) | ERC Advanced Grant | 2025–2029 | €2.50M | 1/4 ME/CFS (€0.63M) |
   | NutriWell (AI nutrition; 3 pilots, one long COVID recovery) | Horizon Europe, EIC | 2026–2028 | €0.50M | 1/3 long COVID |
+  | REALIGN (long COVID, with comparator post-infection conditions; added 2026-12-13) | Horizon Europe | 2027–2030 | €7.92M | long COVID |
 
   Left out because the disease is only a setting, an example or a test case: CoVICIS (€10.0M, variant surveillance;
   long COVID only as the setting of one reinfection question), MAHOD (€0.18M, data methods tested
   on long COVID data), AI4Deliberation (€3.0M, long COVID one topic of a deliberation pilot). Left out as networking,
   not research: BRAINN (€1.09M, a twinning network on COVID-19 and the brain) and the COST Action EUROMENE
-  (2016–2020). Also not counted: the 2026 Horizon Europe topic on post-infection
-  long-term conditions (HORIZON-HLTH-2026-01-DISEASE-03), which has no awards yet. Money that EU member states spend
+  (2016–2020). The 2026 Horizon Europe topic on post-infection long-term conditions (HORIZON-HLTH-2026-01-DISEASE-03)
+  funded four projects of about €8M each (signed November 2026): REALIGN counts above; LINGER (recurrent urinary tract
+  infections), SAFEBONE (prosthetic joint infections) and REVIVE-CAP (heart disease after pneumonia) are not about
+  either disease, and none of the four mentions ME/CFS. Money that EU member states spend
   themselves is not EU money and is not included, except the Dutch line.
 - **Euros.** US dollars converted at the ECB's annual average rate for each year (2025's rate, 1.130, for later
   years). Not adjusted for inflation.
@@ -124,8 +129,8 @@ then `python3 -I tools/build_catalog.py`.
 - Amounts: NIH €258–400M a year in 2021–2024 and €215M in 2025 (ME/CFS €11–14M of it); the Netherlands €8–15M a year;
   the EU up to €9.4M a year (2024).
 - Committed for later years: Dutch long COVID money ends in 2028, leaving the ME/CFS programme's €3.2M a year in
-  2029–2030. The EU's signed long COVID grants mostly end in 2027; DISCOVER-ME brings about €1.9M a year for ME/CFS
-  from mid-2026 to mid-2030. For NIH only RECOVER's $132M a year to FY2029 is known.
+  2029–2030. The EU's signed long COVID grants mostly end in 2027; REALIGN then keeps about €2.0M a year for long
+  COVID in 2027–2030, and DISCOVER-ME brings about €1.9M a year for ME/CFS from mid-2026 to mid-2030. For NIH only RECOVER's $132M a year to FY2029 is known.
 
 ## Caveats
 

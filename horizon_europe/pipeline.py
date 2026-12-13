@@ -7,6 +7,13 @@ Run from the repo root, after fetch.py:
   python3 -I horizon_europe/pipeline.py merge    # -> labels_<pull date>.csv
 Then horizon_europe/analyse.py.
 
+Update (first done 2026-12-13): fetch.py --since <day after the last pull> saves the projects CORDIS added since then;
+  python3 -I horizon_europe/pipeline.py newchunks   # the same pre-filter, chunks in cache/work_<pull date>/
+  (label them as above; check and merge read that folder when given --update)
+  python3 -I horizon_europe/pipeline.py check --update
+  python3 -I horizon_europe/pipeline.py merge --update   # earlier labels + new ones -> labels_<pull date>.csv
+merge --update also takes each listed project's amount, status and signing date from the new download.
+
 How the projects were read (see README): CORDIS lists the projects in a fixed order; it was cut into chunks of 150.
 The first chunks were labelled in full, project by project. When the usage limit of the plan ran out, 43 of them were
 complete: c001-c040, c042, c044 and c046 (FULL below). The other projects went through a pre-filter first: a project
@@ -19,7 +26,8 @@ import csv, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SRC = (sorted(glob.glob(os.path.join(HERE, "cache", "20??-??-??"))) or [None])[-1]   # the latest download
-WORK = os.path.join(HERE, "cache", "work")
+UPDATE = "--update" in sys.argv or sys.argv[1:2] == ["newchunks"]
+WORK = os.path.join(HERE, "cache", "work_" + os.path.basename(SRC) if UPDATE else "work")
 N = 150
 FULL = [f"c{k:03d}" for k in list(range(1, 41)) + [42, 44, 46]]
 FILTER = re.compile(
@@ -113,6 +121,82 @@ def check():
     return not bad
 
 
+def api_new():
+    """The projects CORDIS added since the last pull (fetch.py --since), in the shape of project.csv rows,
+    with "med" (a EuroSciVoc field under medical and health sciences)."""
+    f = sorted(glob.glob(os.path.join(SRC, "api_since_*.json")))[-1]
+    out = []
+    for h in json.load(open(f)):
+        rel = h.get("relations", {})
+        call = [a["identifier"] for a in rel.get("associations", []) if a.get("contenttype") == "call"
+                and a.get("attributes", {}).get("type") == "relatedMasterCall"]
+        med = any(c.get("attributes", {}).get("classification") == "euroSciVoc"
+                  and c.get("displayCode", "").startswith("/medical and health sciences") for c in rel.get("categories", []))
+        out.append({"id": h["id"], "acronym": h["acronym"], "title": h["title"], "objective": h.get("objective", ""),
+                    "keywords": h.get("keywords", ""), "status": h["status"], "ecSignatureDate": h["ecSignatureDate"],
+                    "ecMaxContribution": h.get("ecMaxContribution", "0"), "masterCall": (call or [""])[0], "med": med})
+    return out
+
+
+def previous():
+    """The labels file of the last pull (the newest one older than this download)."""
+    L = [f for f in sorted(glob.glob(os.path.join(HERE, "labels_20??-??-??.csv")))
+         if os.path.basename(f)[7:17] < os.path.basename(SRC)]
+    return L[-1]
+
+
+def newchunks():
+    os.makedirs(os.path.join(WORK, "in"), exist_ok=True)
+    os.makedirs(os.path.join(WORK, "out"), exist_ok=True)
+    open(os.path.join(WORK, "labels.txt"), "w").write("\n".join(labels()))
+    old = {r["project_id"] for r in csv.DictReader(open(previous()))}
+    P = [p for p in api_new() if p["id"] not in old]
+    keep = [p for p in P if p["med"] or p["masterCall"].startswith("HORIZON-HLTH")
+            or FILTER.search(p["title"] + " " + p["objective"] + " " + p["keywords"])]
+    kept = {p["id"] for p in keep}
+    open(os.path.join(WORK, "filtered_out.txt"), "w").write("\n".join(p["id"] for p in P if p["id"] not in kept))
+    for k in range(0, len(keep), N):
+        write_chunk(f"n{k // N + 1:03d}", keep[k:k + N])
+    print(f"{len(P)} new projects: {len(keep)} kept by the filter ({-(-len(keep) // N)} chunks), "
+          f"{len(P) - len(keep)} filtered out")
+
+
+def merge_update():
+    if not check():
+        sys.exit("fix the chunks above first")
+    new = {p["id"]: p for p in api_new()}
+    P = {p["id"]: p for p in projects()}
+    P.update({i: p for i, p in new.items() if i not in P})
+    lab = {}
+    for got, _ in read_out().values():
+        lab.update(got)
+    filt = set(open(os.path.join(WORK, "filtered_out.txt")).read().split())
+    if set(lab) | filt != set(new) or set(lab) & filt:
+        sys.exit("labelled + filtered out must be every new project exactly once")
+    rows = []
+    for r in csv.DictReader(open(previous())):
+        p = P.get(r["project_id"])
+        if p is None:
+            print("no longer in CORDIS, dropped:", r["project_id"], r["acronym"])
+            continue
+        rows.append([r["project_id"], p["acronym"], p["ecSignatureDate"], p["status"],
+                     f"{float(p['ecMaxContribution'].replace(',', '.') or 0):.2f}", r["labels"], r["hard"], r["why"]])
+    for i, j in lab.items():
+        if j["labels"] or j.get("hard"):
+            p = P[i]
+            rows.append([i, p["acronym"], p["ecSignatureDate"], p["status"],
+                         f"{float(p['ecMaxContribution'].replace(',', '.') or 0):.2f}",
+                         "; ".join(j["labels"]), "yes" if j.get("hard") else "", j.get("why", "")])
+    out = os.path.join(HERE, f"labels_{os.path.basename(SRC)}.csv")
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["project_id", "acronym", "signed", "status", "eu_contribution_eur", "labels", "hard", "why"])
+        w.writerows(sorted(rows, key=lambda x: (not x[5], x[0])))
+    n = sum(1 for j in lab.values() if j["labels"])
+    print(f"{len(new)} new projects: {len(lab)} read, {len(filt)} filtered out; {n} with a label; "
+          f"{len(rows)} rows in all -> {os.path.relpath(out, ROOT)}")
+
+
 def merge():
     if not check():
         sys.exit("fix the chunks above first")
@@ -142,4 +226,5 @@ def merge():
 
 
 if __name__ == "__main__":
-    {"chunks": chunks, "check": check, "merge": merge}[sys.argv[1]]()
+    {"chunks": chunks, "newchunks": newchunks, "check": check,
+     "merge": merge_update if UPDATE else merge}[sys.argv[1]]()

@@ -168,14 +168,14 @@ Notes: [`nih_funding/README.md`](nih_funding/README.md)
 
 #### Horizon Europe, 2021–2026
 
-Every Horizon Europe project (24,419, signed July 2021 to October 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,091 projects (€4.8 billion of €65.5 billion) target at least one of the 120 diseases, ME/CFS or long COVID. ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. 14 of the 120 diseases have no project. Shown with the funder picker in the chart above.
+Every Horizon Europe project (24,911, signed July 2021 to early December 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,134 projects (€5.1 billion of €67.6 billion) target at least one of the 120 diseases, ME/CFS or long COVID. ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. The 2026 call on post-infection long-term conditions funded four projects; one is about long COVID (REALIGN, €7.9M) and none about ME/CFS. 13 of the 120 diseases have no project. Shown with the funder picker in the chart above.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html#horizon-europe
 
 | File | What it is | Rows |
 |---|---|---|
 | [`horizon_europe/funding_vs_burden_he.csv`](horizon_europe/funding_vs_burden_he.csv) | One row per disease or group: EU funding (in full and split between a project's diseases), number of projects and of unclear ones, global DALYs with range, rank, shortfall with 90% range against each trend, and the three largest projects. | 124 |
-| [`horizon_europe/labels_2026-12-03.csv`](horizon_europe/labels_2026-12-03.csv) | Every project with a disease label or marked unclear (2,505 of 24,419): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease. | 2,504 |
+| [`horizon_europe/labels_2026-12-13.csv`](horizon_europe/labels_2026-12-13.csv) | Every project with a disease label or marked unclear (2,547 of 24,911): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease. | 2,547 |
 
 Notes: [`horizon_europe/README.md`](horizon_europe/README.md)
 
@@ -198,7 +198,7 @@ Share of the grants budget for health research, long covid: [`funding_over_time/
 | File | What it is | Rows |
 |---|---|---|
 | [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money. | 72 |
-| [`funding_over_time/eu_projects_2026-12-04.csv`](funding_over_time/eu_projects_2026-12-04.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 15 |
+| [`funding_over_time/eu_projects_2026-12-13.csv`](funding_over_time/eu_projects_2026-12-13.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 16 |
 
 Notes: [`funding_over_time/README.md`](funding_over_time/README.md)
 

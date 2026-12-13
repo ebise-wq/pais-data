@@ -15,10 +15,15 @@ Rule:
    accurate figure for the funding-over-time charts. The README lists each share.)
 Left out: projects where long COVID is only a setting, an example or a test case, and networking or twinning grants.
 Every search hit not in INCLUDE, LEFT_OUT or NOT_ABOUT is printed, so a new project shows up on the next run.
+The CORDIS zips lag the website by weeks, so Horizon Europe projects that CORDIS's search API lists but the zip does
+not yet hold are searched too: the newest horizon_europe/cache/<date>/api_since_<date>.json (made by
+horizon_europe/fetch.py --since), if there is one.
 """
 import csv
 import datetime
+import glob
 import io
+import json
 import os
 import re
 import urllib.request
@@ -43,6 +48,7 @@ INCLUDE = {
     "101130866": (0.5, 0.5, "Two diseases: autobiographies of long COVID and ME/CFS"),
     "101136582": (1 / 6, 1 / 6, "Six diseases, among them post-COVID condition and ME/CFS"),
     "101310280": (0, 1 / 3, "Three pilots: type 2 diabetes, long COVID recovery, nutrition literacy"),
+    "101342991": (0, 1, "Main subject long COVID, with comparator post-infection conditions (REALIGN, signed 2026-11-14)"),
     # Rule 3: COVID-19 projects with long COVID or long-term effects as one listed aim
     "101016167": (0, 1 / 4, "Rule 3, 4 aims: risk factors and progression, long-term consequences, vaccine response, variants"),
     "101046314": (0, 1 / 4, "Rule 3, 4 aims: variants' spread, vaccines, treatment, long-term sequelae (with a long COVID prediction tool)"),
@@ -64,7 +70,7 @@ NOT_ABOUT = set("""101060905 101051287 101040311 101096275 101095303 101113968 1
     101202847 101209539 101210204 101171856 101221279 768728 821926 835987 848228 101017857 964270 101007417
     101034321 101029512 101036038 101036006 101035820 249154 322693 260895 607652 655067 638898 655676 679068 844391
     886474 952376 101029972 101032906 275813 604168 604248 685844 725825 760779 769140 878000 946174 190167125
-    101148781 101209410 101113131 101296177 101192581 101172825""".split()) - set(LEFT_OUT)
+    101148781 101209410 101113131 101296177 101192581 101172825 101343622 101303128 101344053""".split()) - set(LEFT_OUT)
 
 
 def load(prog):
@@ -77,10 +83,30 @@ def load(prog):
         return list(csv.DictReader(io.TextIOWrapper(z.open("project.csv"), encoding="utf-8"), delimiter=";"))
 
 
+def api_rows(have):
+    """Horizon Europe projects from the latest API download of ../horizon_europe that the zip does not hold yet,
+    in the shape of project.csv rows."""
+    f = sorted(glob.glob(os.path.join(HERE, "..", "horizon_europe", "cache", "20??-??-??", "api_since_*.json")))
+    rows = []
+    for h in (json.load(open(f[-1])) if f else []):
+        if h["id"] in have:
+            continue
+        scheme = [c["code"] for c in h.get("relations", {}).get("categories", [])
+                  if c.get("attributes", {}).get("classification") == "projectFundingSchemeCategory"]
+        rows.append({"id": h["id"], "acronym": h["acronym"], "title": h["title"], "keywords": h.get("keywords", ""),
+                     "objective": h.get("objective", ""), "fundingScheme": (scheme or [""])[0],
+                     "startDate": h["startDate"], "endDate": h["endDate"],
+                     "ecMaxContribution": h.get("ecMaxContribution", "0")})
+    return rows
+
+
 def main():
     out, found = [], set()
     for prog, name in PROGRAMMES.items():
-        for r in load(prog):
+        R = load(prog)
+        if prog == "HORIZON":
+            R += api_rows({r["id"] for r in R})
+        for r in R:
             if not SEARCH.search(" ".join([r["title"], r.get("keywords", ""), r["objective"]])) and r["id"] not in INCLUDE:
                 continue
             found.add(r["id"])

@@ -29,8 +29,18 @@ spec = importlib.util.spec_from_file_location("nih", os.path.join(ROOT, "nih_fun
 nih = importlib.util.module_from_spec(spec); spec.loader.exec_module(nih)
 LABELS = sorted(glob.glob(os.path.join(HERE, "labels_20??-??-??.csv")))[-1]
 OUT = os.path.join(HERE, "funding_vs_burden_he.csv")
+
+
+def _share_per_aim():
+    """Long COVID money in Horizon Europe by the share-per-aim rule of funding_over_time/ (EUR M, projects)."""
+    f = sorted(glob.glob(os.path.join(ROOT, "funding_over_time", "eu_projects_20??-??-??.csv")))[-1]
+    P = [r for r in csv.DictReader(open(f)) if r["programme"] == "Horizon Europe" and float(r["share_long_covid"]) > 0]
+    return sum(float(r["eu_contribution_eur"]) * float(r["share_long_covid"]) for r in P) / 1e6, len(P)
+
+
 NOTE = ("Not shown on the chart: most long COVID money is in COVID-19 projects with long COVID as one aim among several, which "
-        "this rule counts in full. With a share per listed aim (funding_over_time/), Horizon Europe gives long COVID EUR 32.6M from 11 projects, the preferred figure.")
+        "this rule counts in full. With a share per listed aim (funding_over_time/), Horizon Europe gives long COVID "
+        "EUR {:.1f}M from {} projects, the preferred figure.".format(*_share_per_aim()))
 SEED = 1401327035   # from a random number generator
 GROUPS = {   # label in the 120-disease chart: (project labels it covers, kind as in the NIH chart)
     "Non-COVID (classic) ME/CFS": (["ME/CFS"], "m"),
