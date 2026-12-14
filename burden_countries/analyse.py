@@ -14,6 +14,8 @@ Method, per country and burden view:
 - 90% range for the groups: 4,000 draws, each with a bootstrap resample of the 120 comparators, a burden drawn
   from a lognormal fitted to the group's 90% range, and a paper count drawn from Gamma(count + 0.5) (counting noise,
   which matters for small countries).
+- 90% ranges for the 120 comparators too (for the shortfall list when a country is picked): the same method, burden
+  from the GBD 95% interval, drawn from a second random stream (RANGE_SEED) so the numbers above stay as they were.
 """
 import csv, glob, json, math, os, sys
 import numpy as np
@@ -211,6 +213,44 @@ def analyse(n, d, lo, hi, rng):
             "zeros": int(((n == 0) & ok).sum()), "ncomp": int(ok.sum()), "ncommon": int(masks["common"].sum())}, groups, refs
 
 
+RANGE_SEED = 3977988209   # from a random number generator; a stream of its own, so the numbers above don't move
+
+
+def ranges(n, d, lo, hi, rng):
+    """90% ranges of every comparator's shortfall against each trend, for the shortfall list when a country is picked.
+    Same method as the groups' ranges in analyse() (bootstrap of the trend's diseases, burden from a lognormal fitted
+    to the GBD 95% interval, count from Gamma(count + 0.5)). Returns {ref: [p5 list, p95 list]} over all rows, with
+    None for the groups (their ranges are in refs) and for diseases with no burden there. Stored as round(100 x log10)
+    (shortfall = 10 ** (v / 100), within about 1%) to keep the page light: these are only drawn as bars."""
+    n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
+    lo = np.array([np.nan if v is None else v for v in lo], float); hi = np.array([np.nan if v is None else v for v in hi], float)
+    ok = COMP & np.isfinite(d) & (d > 0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        x = np.log10(d)
+        sig = np.where(ok & (lo > 0), np.log(hi / lo) / (2 * 1.96), 0.0)
+    y = np.log10((n + 0.5) / 5)
+    idx_ok = np.where(ok)[0]
+    dd = d[None, idx_ok] * np.exp(rng.normal(0, 1, (DRAWS, len(idx_ok))) * sig[None, idx_ok])
+    nn = rng.gamma(n[idx_ok] + 0.5, 1.0, (DRAWS, len(idx_ok))) / 5
+    out = {}
+    for k, m in {"common": ok & COMMON, "all": ok, "own": ok & ~COMMON}.items():
+        if m.sum() < 3:
+            continue
+        idx = np.where(m)[0]
+        B = rng.integers(0, len(idx), size=(DRAWS, len(idx)))
+        xs, ys = x[idx][B], y[idx][B]
+        mx, my = xs.mean(1, keepdims=True), ys.mean(1, keepdims=True)
+        bb = ((xs - mx) * (ys - my)).sum(1) / ((xs - mx) ** 2).sum(1)
+        aa = my[:, 0] - bb * mx[:, 0]
+        sd = 10 ** (aa[:, None] + bb[:, None] * np.log10(dd)) / nn
+        p5, p95 = [None] * len(ROWS), [None] * len(ROWS)
+        for j, i in enumerate(idx_ok):
+            p5[i] = int(round(100 * math.log10(np.percentile(sd[:, j], 5))))
+            p95[i] = int(round(100 * math.log10(np.percentile(sd[:, j], 95))))
+        out[k] = [p5, p95]
+    return out
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(SEED)
     NAT = national()
@@ -222,6 +262,13 @@ if __name__ == "__main__":
         if NAT and c in NAT:
             f, g, rf = analyse(P[c], NAT[c]["d"], NAT[c]["lo"], NAT[c]["hi"], rng)
             res["national"][c] = {"fit": f, "groups": g, "refs": rf}
+    rng2 = np.random.default_rng(RANGE_SEED)
+    for c in CODES:
+        if c == "WORLD":   # the world list uses expanded/'s own ranges
+            continue
+        res["global"][c]["rng"] = ranges(P[c], gd, glo, ghi, rng2)
+        if c in res["national"]:
+            res["national"][c]["rng"] = ranges(P[c], NAT[c]["d"], NAT[c]["lo"], NAT[c]["hi"], rng2)
     out = {"countries": [[c, NAMES[c]] for c in CODES],
            "rows": [{k: r[k] for k in ("label", "short", "kind", "cat", "d", "lo", "hi")} for r in ROWS],
            "n": P, "nat": NAT, "res": res, "seed": SEED, "draws": DRAWS,

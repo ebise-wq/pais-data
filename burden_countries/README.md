@@ -300,6 +300,17 @@ added to the model on 2026-11-28, without changing its other numbers). China, In
 get no ME/CFS or long COVID point in the national view (no population-share estimate, at the user's request), so
 they are left off the national ME/CFS ranking. The points are drawn as rings and marked as estimates. All 120 comparator diseases have GBD estimates.
 
+## Shortfall list by country (added 2026-12-14)
+
+The "Largest papers shortfalls" list on the topic page has its own country picker and burden switch (they share the
+scatter plot's choice). For a country it lists every disease against that country's trend. `analyse.py` also gives
+the 120 diseases 90% ranges there (`rng` in the JSON), with the method used for ME/CFS above: bootstrap of the trend's
+diseases, burden from a lognormal fitted to the GBD 95% interval, count from Gamma(count + 0.5). They come from a second
+random stream (`RANGE_SEED`), so every earlier number stayed the same. They are stored as round(100 × log10) to keep
+the page light, and the build leaves them out of the homepage and the country pages, which don't show the list
+(`"page_only_keys"` in `catalog.json`). The world list keeps the ranges from `../expanded/shortfalls.py`, which
+also redraws the burden and counts of the diseases behind the trend, so the two methods differ a little.
+
 ## European Union (added 2026-12-14)
 
 The picker also offers the **European Union** as one unit. It is 14 member states: Austria, Belgium, Denmark, Finland,

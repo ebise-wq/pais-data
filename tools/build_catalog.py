@@ -459,7 +459,19 @@ def interactive_html(s, full):
     if spec.get("data"):  # optional: some fragments hold their own numbers
         d = spec["data"]
         d = {k: load_spec(v) for k, v in d.items()} if isinstance(d, dict) and "file" not in d else load_spec(d)
+        if not full and spec.get("page_only_keys"):   # data only the topic page's parts use, e.g. the per-country
+            drop = set(spec["page_only_keys"])         # ranges of the shortfall list ("rng"): left out of other pages
+
+            def walk(v):
+                if isinstance(v, dict):
+                    return {k: walk(x) for k, x in v.items() if k not in drop}
+                return [walk(x) for x in v] if isinstance(v, list) else v
+            d = walk(d)
         data = json.dumps(d, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+        # fragments name the placeholder in their header comment: fill only the code, or every page carries a
+        # second copy of the data inside that comment (it did until v102)
+        frag = re.sub(r"<!--.*?-->", lambda m: m.group(0).replace("__BVR_DATA__", "(data)").replace("__DATA__", "(data)"),
+                      frag, flags=re.S)
         frag = frag.replace("__BVR_DATA__", data).replace("__DATA__", data)
     if not full:  # the overview: the charts only; the title links to the topic page for the rest
         frag = re.sub(r"<!-- more:start -->.*?<!-- more:end -->", "", frag, flags=re.S)

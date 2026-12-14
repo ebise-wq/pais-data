@@ -221,7 +221,11 @@
   redirects. European Union (v101, user's request): picker option `EU` (second, after "All countries") = 14 members with
   national GBD data and a model figure (`countries.EU`); papers from one ORed search (`fetch.py --eu`, rows appended to
   the papers CSV, pulled 2026-12-14), burden summed. Not a country: `country/profiles.py` leaves it out of rankings;
-  sentences use `inN()` ("14 EU countries"). National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
+  sentences use `inN()` ("14 EU countries"). Shortfall list by country (v102, user's request): the list card has its own
+  picker and burden switch (`PICKS`, `#bvr-view2`), sharing `CODE` with the scatter plot (papers only); comparator ranges
+  per country are `rng` from `analyse.py` (100 × log10), dropped from pages without the list by the interactive's
+  `"page_only_keys"`. The build no longer fills `__DATA__` inside HTML comments (every fragment's header comment had
+  carried a second copy of its data; pages are 10–40% smaller since v102). National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
   causes). National ME/CFS and long COVID burden is the ME/CFS model's country figure (`global_burden/model_output_*.json`,
   22 countries; China, India and Brazil get none, at the user's request: no population-share estimates). After a new
   download or model run, update the path in `burden_countries/analyse.py` if needed, re-run it and rebuild.
