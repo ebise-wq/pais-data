@@ -2,7 +2,7 @@
 
 Question: within each country, how many papers does ME/CFS get compared with the other diseases that country
 studies, given their burden? This repeats the 120-disease papers-vs-burden chart (`../expanded/`) once per
-country, for 25 countries, 2021–2025.
+country, for 25 countries and the European Union (see below), 2021–2025.
 
 **Whole counting.** A paper counts for every country with at least one author affiliation there. A paper by a
 US and a UK team counts once for each. So the countries' counts add up to more than the world total. This is a
@@ -31,7 +31,8 @@ then `python3 -I burden_countries/analyse.py`. Needs numpy.
 ## Columns of `papers_by_country_<date>.csv`
 
 - `disease`, `group`: as in the 120-disease chart. The 4 ME/CFS and long COVID groups are rows too.
-- `country_code` (ISO 3166, or `WORLD` for the title search with no country filter), `country`.
+- `country_code` (ISO 3166, `WORLD` for the title search with no country filter, or `EU` for the 14 EU members as one;
+  see "European Union"), `country`.
 - `papers`: PubMed papers 2021–2025 (by date added, `[edat]`) with the disease in the title and at least one
   author affiliation in the country.
 - `papers_no_animal`: the same with PubMed's animal filter (see "Animal filter").
@@ -298,6 +299,41 @@ infection history before Omicron and vaccination. It covers 22 of the 25 countri
 added to the model on 2026-11-28, without changing its other numbers). China, India and Brazil are not in the model and
 get no ME/CFS or long COVID point in the national view (no population-share estimate, at the user's request), so
 they are left off the national ME/CFS ranking. The points are drawn as rings and marked as estimates. All 120 comparator diseases have GBD estimates.
+
+## European Union (added 2026-12-14)
+
+The picker also offers the **European Union** as one unit. It is 14 member states: Austria, Belgium, Denmark, Finland,
+France, Germany, Greece, Ireland, Italy, the Netherlands, Poland, Portugal, Spain and Sweden. These are the members
+with both a national GBD file in `gbd/` and a figure in the ME/CFS model, about 85% of the EU's people. The other 13
+(Bulgaria, Croatia, Cyprus, Czechia, Estonia, Hungary, Latvia, Lithuania, Luxembourg, Malta, Romania, Slovakia,
+Slovenia) have neither, so they are left out of both papers and burden. This was the user's shortcut: use the data
+already here.
+
+- **Papers**: one PubMed search per disease that ORs the 14 country filters (`countries.EU`), so a paper counts once
+  if any author is in one of the 14. Greece (`Greece[ad]`) and Portugal (`Portugal[ad]`) have filters only for this.
+  "Greece" also matches Greece, New York: at most 56 of 57,472 Greek papers 2021–2025 name New York and no Greek
+  city. `python3 -I burden_countries/fetch.py --eu` adds the 124 EU rows (country code `EU`) to the newest
+  `papers_by_country_<date>.csv`. **The EU rows were pulled on 2026-12-14**, the other rows on 2026-11-28. A second
+  pull gave the same 248 counts.
+- Adding up the countries' own counts would count papers by teams from two member states twice. For the 12 members
+  that also have their own rows, the sum is on average (median) 22% higher than one search over all 14: 418 against 330 for
+  ME/CFS, 2,577 against 2,239 for long COVID.
+- **Burden**: the sum of the 14 countries' GBD DALYs, cause by cause (bounds summed too, as for causes summed within
+  one country). ME/CFS and long COVID: the sum of the 14 national medians, 5th and 95th percentiles of the model.
+  Summing percentiles treats the countries' errors as moving together, which is close to true for the model, since
+  its countries share most uncertain inputs. All ME/CFS: 803,000 DALYs (463,000–1,430,000).
+- Analysis as for any country: the EU's own trend of common worldwide diseases. Adding the EU left every earlier
+  number unchanged (the EU's random draws come last).
+
+| EU (14 members) | ME/CFS papers | National burden: shortfall | Rank | Global burden: shortfall |
+|---|---|---|---|---|
+| All ME/CFS | 330 | 9.2× (6.8–12.7) | 4 of 111 | 9.2× (6.7–12.7) |
+| Classic ME/CFS | 287 | 7.7× (5.2–11.7) | 4 | 7.6× (5.0–11.4) |
+| Long COVID, incl. post-COVID ME | 2,239 | 1.4× (1.0–1.8) | 35 | 1.4× (1.1–1.9) |
+
+Trend (national burden): slope 0.43, R² 0.47; 111 of the 120 diseases have EU burden above 0. The EU's 9.2× is
+in the middle of its members (Austria 4.5× to Italy 27×). It is not an average of them: the EU's trend and ME/CFS
+count are made from its total output, so the countries that publish most weigh most.
 
 ## Caveats
 

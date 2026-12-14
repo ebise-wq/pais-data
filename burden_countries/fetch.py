@@ -10,11 +10,16 @@ Whole counting: a paper counts for every country with at least one author affili
 Run from the repo root: python3 -I burden_countries/fetch.py
 Writes burden_countries/papers_by_country_<date>.csv. Counts are cached in cache/counts.json, so a
 stopped run picks up where it left off.
+
+python3 -I burden_countries/fetch.py --eu fetches only the European Union rows (country code EU, one search over the 14
+member states in countries.EU; imported as EU_SET, since EU here is the E-utilities URL) and adds them to the newest papers_by_country file, replacing earlier EU rows.
 """
 import csv, datetime, json, os, re, sys, threading, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import glob
 from countries import C, ANIMAL, DATES, diseases, HERE
+from countries import EU as EU_SET
 
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 CACHE = os.path.join(HERE, "cache", "counts.json")
@@ -51,7 +56,8 @@ def count(term):
 if __name__ == "__main__":
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-    countries = [("WORLD", "World", None)] + [(k, v[0], v[2]) for k, v in C.items()]
+    eu = "--eu" in sys.argv
+    countries = [("EU", EU_SET[0], EU_SET[2])] if eu else [("WORLD", "World", None)] + [(k, v[0], v[2]) for k, v in C.items()]
     rows = []
     for lab, grp, q in diseases():
         for code, name, cq in countries:
@@ -68,7 +74,14 @@ if __name__ == "__main__":
             x["papers"], x["papers_no_animal"] = cache[x["papers"]], cache[x["papers_no_animal"]]
         json.dump(cache, open(CACHE, "w"))
         w = [x for x in rows if x["disease"] == lab]
-        print(f"{lab:45s} world {w[0]['papers']:7d}  US {w[1]['papers']:6d}  UK {w[2]['papers']:6d}", flush=True)
+        print(f"{lab:45s} " + "  ".join(f"{x['country_code']} {x['papers']:7d}" for x in w[:3]), flush=True)
+    if eu:   # add to the newest file; the EU rows' pull date is in the README
+        path = sorted(glob.glob(os.path.join(HERE, "papers_by_country_20??-??-??.csv")))[-1]
+        old = [r for r in csv.DictReader(open(path)) if r["country_code"] != "EU"]
+        with open(path, "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=rows[0].keys()); wr.writeheader(); wr.writerows(old + rows)
+        print("EU rows written to", os.path.basename(path))
+        sys.exit()
     today = datetime.date.today().isoformat()
     with open(os.path.join(HERE, f"papers_by_country_{today}.csv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=rows[0].keys()); wr.writeheader(); wr.writerows(rows)

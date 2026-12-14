@@ -1,4 +1,4 @@
-"""PubMed affiliation filters for the 25 countries, and the 124 title searches.
+"""PubMed affiliation filters for the 25 countries and the EU, and the 124 title searches.
 
 A paper counts for a country when at least one author affiliation matches the country's filter
 (whole counting). Each filter is a PubMed query on the affiliation field [ad]. [ad] matches whole
@@ -90,6 +90,15 @@ C = {
  "FI": ("Finland", "Finland", ad("Finland")),
  "AT": ("Austria", "Austria", ad("Austria", "Österreich")),
 }
+
+# The European Union as one more "country": the 14 member states with both a national GBD file in gbd/ and a figure in
+# the ME/CFS model (about 85% of the EU's people; the other 13 have neither). Papers come from one search that ORs their 14
+# filters, so a paper with authors in two member states counts once. Greece and Portugal are not charted on their own,
+# so their filters are only here. "Greece" also matches Greece, New York (under 0.1% of hits, checked 2026-12-14).
+EU_EXTRA = {"GR": ("Greece", "Greece", ad("Greece")), "PT": ("Portugal", "Portugal", ad("Portugal"))}
+EU_MEMBERS = ["AT", "BE", "DK", "FI", "FR", "DE", "GR", "IE", "IT", "NL", "PL", "PT", "ES", "SE"]
+EU = ("European Union", [({**C, **EU_EXTRA})[c][1] for c in EU_MEMBERS],
+      "(" + " OR ".join(({**C, **EU_EXTRA})[c][2] for c in EU_MEMBERS) + ")")
 
 ANIMAL = "NOT (animals[mh] NOT humans[mh])"
 DATES = "2021:2025[edat]"

@@ -71,7 +71,7 @@ def build(write=True):
     # 120-disease page does when a country is picked), else global
     gaps = {}
     for iso in P["n"]:
-        if iso == "WORLD":
+        if iso in ("WORLD", "EU"):   # EU: 14 members as one, not a country to rank
             continue
         view = "national" if iso in P["res"]["national"] else "global"
         g = P["res"][view].get(iso, {}).get("groups", {})

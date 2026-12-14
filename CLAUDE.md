@@ -226,7 +226,10 @@ From 2026-12-14 this section no longer applies: delete it (commit to main) at th
   Tapping a country row shows its pop-up (it does not pick the country or jump to the scatter plot; v64, user's request). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
   map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
-  redirects. National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
+  redirects. European Union (v101, user's request): picker option `EU` (second, after "All countries") = 14 members with
+  national GBD data and a model figure (`countries.EU`); papers from one ORed search (`fetch.py --eu`, rows appended to
+  the papers CSV, pulled 2026-12-14), burden summed. Not a country: `country/profiles.py` leaves it out of rankings;
+  sentences use `inN()` ("14 EU countries"). National views need all 122 causes in the national GBD files in `gbd/` (24 countries; Brazil lacks 85
   causes). National ME/CFS and long COVID burden is the ME/CFS model's country figure (`global_burden/model_output_*.json`,
   22 countries; China, India and Brazil get none, at the user's request: no population-share estimates). After a new
   download or model run, update the path in `burden_countries/analyse.py` if needed, re-run it and rebuild.

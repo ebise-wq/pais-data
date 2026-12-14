@@ -79,7 +79,7 @@
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
+    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v42">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -91,21 +91,21 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v42">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk-ctry"></div>
     <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country for details.</p>
   </div>
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v42">
     <h3 id="bvr-t-rk">Largest papers shortfalls</h3>
     <p class="bvr-sub" id="bvr-s-rk">All 121, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div></div>
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
   </div>
-  <div class="bvr-card" data-foot data-dl-source="PubMed, ClinicalTrials.gov, GBD, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v41">
+  <div class="bvr-card" data-foot data-dl-source="PubMed, ClinicalTrials.gov, GBD, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v42">
     <h3>Does the choice of diseases matter?</h3>
     <p class="bvr-sub">All ME/CFS shortfall and rank, by comparator set.</p>
     <table class="bvr-sens" id="bvr-sens"></table>
@@ -125,6 +125,7 @@
       <li>Papers are counted by searching titles in PubMed, 2021–2025. Papers titled only “long COVID” are not counted for ME/CFS, so the ME/CFS shortfall is slightly too large. Trials are interventional trials on ClinicalTrials.gov only; trials in other registries are covered further down this page.</li>
       <li>Trial labels are rough. To check them, we read all 51 ME/CFS trials on ClinicalTrials.gov (started 2021–2025) and a random 60 each for multiple sclerosis and rheumatoid arthritis. Many were not mainly about patients with the disease they were listed under (for example cancer fatigue or long COVID trials, or healthy volunteers): 29% for ME/CFS, 17% for MS and 38% for rheumatoid arthritis. In this small sample the error was similar for ME/CFS and the other two diseases, so it should not change the comparison much.</li>
       <li>Countries: a paper counts for every country with at least one author there (from the author addresses in PubMed). Each country is compared with its own trend. When you pick a country, its own disease burden is used, and the low-income diseases are hidden at first. Its ME/CFS and long COVID burden (ringed dots) comes from __MODEL__ The model has no figure for China, India or Brazil, so they have no ME/CFS point and drop out of the country list when it uses national burden. GBD has no national data for Brazil yet, so Brazil always uses global burden. Diseases with no papers in a country sit on the “0” line and still count towards its trend.</li>
+      <li>European Union: the 14 member states that have both national GBD data and a figure in the ME/CFS model (Austria, Belgium, Denmark, Finland, France, Germany, Greece, Ireland, Italy, the Netherlands, Poland, Portugal, Spain and Sweden; about 85% of the EU’s people). The other 13 are left out of both the papers and the burden. A paper counts once if any author is in one of the 14, so papers by teams from two member states are not counted twice. Their burden is the sum of the 14 countries’ burden.</li>
       <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden stretch the axes and most dots crowd near zero; the 4× and 8× buttons zoom in on the bottom left.</li>
     </ul>
   </details>
@@ -154,6 +155,8 @@ const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const MECFS='All ME/CFS (classic + post-COVID)';
 const CNAME=Object.fromEntries(CT.countries);
+// in sentences ("papers with an author in ..."): the EU option is 14 member states as one, so say so
+const inN=c=>c==='EU'?'14 EU countries':CNAME[c];
 const HAS_NAT=!!(CT.nat&&Object.keys(CT.nat).length);
 
 const CATS=[['c',C.blue,'Common worldwide'],['g',C.teal,'Mainly low-income regions'],['m',C.coral,'ME/CFS'],['l',C.gold,'Long COVID (+ ME)']];
@@ -246,11 +249,13 @@ function setCode(c){
   if(pop)pop.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.c===c)));
   syncLegends();redrawAll();}
 if(pick&&pop){
-  const opts=[['WORLD','All countries']].concat(CT.countries.filter(([c])=>c!=='WORLD').slice().sort((a,b)=>a[1].localeCompare(b[1])));
-  pop.innerHTML=opts.map(([c,n])=>`<button type="button" role="option" data-c="${c}" class="${c==='WORLD'?'all':''}" aria-selected="${c===CODE}">${esc(n)}</button>`).join('');
+  const opts=[['WORLD','All countries']].concat(CT.countries.filter(([c])=>c==='EU'),CT.countries.filter(([c])=>c!=='WORLD'&&c!=='EU').slice().sort((a,b)=>a[1].localeCompare(b[1])));
+  pop.innerHTML=opts.map(([c,n])=>`<button type="button" role="option" data-c="${c}" class="${c==='WORLD'||c==='EU'?'all':''}" aria-selected="${c===CODE}">${esc(n)}</button>`).join('');
   const close=()=>{pop.hidden=true;pick.setAttribute('aria-expanded','false');};
   pick.addEventListener('click',e=>{e.stopPropagation();const open=pop.hidden;pop.hidden=!open;pick.setAttribute('aria-expanded',String(open));
-    if(open){const s=pop.querySelector('[aria-selected="true"]');if(s)s.focus();}});
+    if(open){pop.style.left='0px';const r=pop.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-8);  // keep the list on screen
+      if(over>0)pop.style.left=-Math.min(over,r.left-8)+'px';
+      const s=pop.querySelector('[aria-selected="true"]');if(s)s.focus();}});
   pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;close();keep(pick,()=>setCode(b.dataset.c));pick.focus({preventScroll:true});});
   document.addEventListener('click',e=>{if(!pop.hidden&&!e.target.closest('.bvr-pk'))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){close();pick.focus();}});}
@@ -319,10 +324,10 @@ function tipHtml(p,m,X){
                   :`<span>${unit} a year:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span>`;
   return `<b>${esc(r.label)}</b>
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
-  <span>${X.v==='national'?'Disease burden in '+esc(CNAME[CODE]):'Disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
+  <span>${X.v==='national'?'Disease burden in '+esc(inN(CODE)):'Disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
   ${cnt}<br>
   <span>Shortfall:</span> ${fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
-  `<br><span>Against the trend of ${REFNAME[p.ref]}</span><br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}${X.ctry?' in '+esc(CNAME[CODE]):''}`;
+  `<br><span>Against the trend of ${REFNAME[p.ref]}</span><br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}${X.ctry?' in '+esc(inN(CODE)):''}`;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.bvr-tip').forEach(t=>t.style.display='none');});
 // pop-ups open on click only, and a list's pop-up closes when the list or the page scrolls
@@ -342,8 +347,8 @@ function texts(m,X){
   if(m!==PT)return;
   if(m==='trials'){if(t)t.textContent='Trials per year vs disease burden';
     if(s)s.textContent='Interventional trials on ClinicalTrials.gov, 2021–2025 averages. Global disease burden (DALYs).';return;}
-  const nm=CNAME[CODE];
-  if(t)t.textContent=X.ctry?`Papers per year vs disease burden, ${nm}`:'Papers per year vs disease burden';
+  const nm=inN(CODE);
+  if(t)t.textContent=X.ctry?`Papers per year vs disease burden, ${CNAME[CODE]}`:'Papers per year vs disease burden';
   if(s)s.textContent=(X.ctry?`Papers with an author in ${nm}, 2021–2025 averages. `:'2021–2025 averages. ')+
     (X.v==='national'?`Disease burden in ${nm} (DALYs).`:'Global disease burden (DALYs).')+
     (X.v==='national'&&!X.me?' No national ME/CFS estimate for this country.':'')+
@@ -400,7 +405,7 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   if(LOG&&y0){el('line',{x1:M.l,x2:W-M.r,y1:ly(y0),y2:ly(y0),stroke:C.grid,'stroke-dasharray':'2 4'},svg);
     el('text',{x:0,y:ly(y0)+4.5,'font-size':fs,fill:C.muted},svg).textContent='0';}
   // x-axis label in plain words: the longest version that fits ("Disease burden (DALYs per year)", then shorter)
-  {const xl=el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg),nm=CNAME[CODE],
+  {const xl=el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg),nm=inN(CODE),
     opts=X.v==='national'?[`Disease burden in ${nm} (DALYs per year)`,`Disease burden in ${nm} (DALYs)`,`Disease burden in ${nm}`,'Disease burden']
       :['Disease burden (DALYs per year)','Disease burden (DALYs)','Disease burden'];
     for(const o of opts){xl.textContent=o;if(xl.getComputedTextLength()<=W-8)break;}}
@@ -584,14 +589,14 @@ function crank(){
     el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:t===1?C.ink2:C.muted},hs).textContent=t+'×';});
   const tip=mkTip(host);
   list.forEach((o,i)=>{
-    const cy=top0+i*rh+rh/2,sel=o.c===CODE,wd=o.c==='WORLD';
+    const cy=top0+i*rh+rh/2,sel=o.c===CODE,wd=o.c==='WORLD',eu=o.c==='EU';
     if(sel)el('rect',{x:0,y:cy-rh/2+1,width:W,height:rh-2,rx:6,fill:'rgba(255,255,255,0.07)'},svg);
-    const t=el('text',{x:nameW+4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?650:400},svg);t.textContent=nameOf(o.c);t.style.fill=sel||wd?C.ink:C.ink2;
+    const t=el('text',{x:nameW+4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd||eu?650:400},svg);t.textContent=nameOf(o.c);t.style.fill=sel||wd||eu?C.ink:C.ink2;
     el('line',{x1:x(o.g[1]),x2:x(Math.min(o.g[2],Math.pow(10,d1))),y1:cy,y2:cy,stroke:wd?C.ink:C.coral,'stroke-width':6,opacity:.35,'stroke-linecap':'round'},svg);
     el('circle',{cx:x(o.g[0]),cy,r:sel?6.5:5,fill:wd?C.ink:C.coral,stroke:C.bg,'stroke-width':1},svg);
-    const vt=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?700:400},svg);vt.textContent=fmtX(o.g[0]);vt.style.fill=sel||wd?C.ink:C.ink2;
+    const vt=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?700:400},svg);vt.textContent=fmtX(o.g[0]);vt.style.fill=sel||wd||eu?C.ink:C.ink2;
     const hr=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
-    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>Shortfall:</span> ${fmtX(o.g[0])} <span>(90% range ${+o.g[1].toPrecision(2)}–${+o.g[2].toPrecision(2)})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(nameOf(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
+    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>Shortfall:</span> ${fmtX(o.g[0])} <span>(90% range ${+o.g[1].toPrecision(2)}–${+o.g[2].toPrecision(2)})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(inN(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
     hr.addEventListener('click',on);  // a tap shows the details; picking a country is done in the scatter plot
   });
 }
@@ -609,7 +614,7 @@ function table(){const t=$('bvr-tbl');if(!t)return;
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
 // Square (the default for the scatter plots) redraws the chart at a size that makes the whole image square.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v41',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v42',side:640};
 // the page's background: an ellipse of light from the top left (CSS radial-gradient(120% 80% at 10% 0%, ...))
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
@@ -634,7 +639,7 @@ function exportPng(pid,square){
   const host=$(pid);if(!host||!host.querySelector('svg'))return;
   const card=host.closest('.bvr-card'),title=card.querySelector('h3').textContent,sc=pid.startsWith('bvr-sc'),m=pid.endsWith('papers')?'papers':'trials';
   const S=square?2.5:3,pad=square?28:22,x0=document.createElement('canvas').getContext('2d');
-  const XC=ctx(m,!sc),nm=CNAME[CODE];
+  const XC=ctx(m,!sc),nm=inN(CODE);
   const note=sc?(m==='papers'?(XC.ctry?`Papers a year with an author in ${nm} (whole counting), 2021–2025, vs ${XC.v==='national'?'burden in '+nm:'global burden'} (DALYs, GBD 2023)`
                                        :'Papers a year, 2021–2025, vs global burden (DALYs, GBD 2023)')
                                :'Interventional trials a year, 2021–2025, vs global burden (DALYs, GBD 2023)')

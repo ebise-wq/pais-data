@@ -18,7 +18,7 @@ Method, per country and burden view:
 import csv, glob, json, math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from countries import C, HERE, ROOT
+from countries import C, EU, EU_EXTRA, EU_MEMBERS, HERE, ROOT
 
 SEED = 3208154413   # from a random number generator
 DRAWS = 4000
@@ -40,8 +40,8 @@ ROWS = [{"label": r["label"], "short": r["short"], "cat": r["cat"], "d": r["d"],
 LABELS = [r["label"] for r in ROWS]
 COMP = np.array([r["kind"] in "cg" for r in ROWS])
 COMMON = np.array([r["kind"] == "c" for r in ROWS])   # common worldwide; "g" = mainly low-income regions
-CODES = ["WORLD"] + list(C)
-NAMES = {"WORLD": "World (all papers)", **{k: v[0] for k, v in C.items()}}
+CODES = ["WORLD"] + list(C) + ["EU"]   # EU: 14 member states as one (countries.EU)
+NAMES = {"WORLD": "World (all papers)", **{k: v[0] for k, v in C.items()}, "EU": EU[0]}
 
 # ---------- papers
 P, PNA = {c: [0] * len(ROWS) for c in CODES}, {c: [0] * len(ROWS) for c in CODES}
@@ -90,6 +90,8 @@ def national():
               [base_cause(r["label"])] for r in ROWS if r["kind"] in "cg"}
     locs = {v[1]: k for k, v in C.items()}
     have_locs = {l for l, _ in nat}
+    if any(l not in have_locs for l in EU[1]):
+        print("  MISSING EU members:", [l for l in EU[1] if l not in have_locs])
     missing_locs = [l for l in locs if l not in have_locs]
     if missing_locs:
         print("  MISSING countries:", missing_locs)
@@ -117,9 +119,29 @@ def national():
         r3 = lambda v: None if v is None else float(f"{v:.3g}")   # 3 significant figures keep the page light
         out[code] = {"d": [r3(v) for v in d], "lo": [r3(v) for v in lo], "hi": [r3(v) for v in hi], "est": est}
     print(f"  national view for {len(out)} of {len(locs)} countries")
+    # the EU: sums over its 14 members, from the full-precision numbers. GBD causes: sums of counts and of the bounds
+    # (as for causes summed within one country). ME/CFS and long COVID: sums of the model's national medians and of
+    # its 5th and 95th percentiles; the model's countries share their uncertain inputs, so their errors move together.
+    r3 = lambda v: None if v is None else float(f"{v:.3g}")
+    if all(l in have_locs and all("n" in nat.get((l, c), {}) for c in need) for l in EU[1]) and all(
+            ({**C, **EU_EXTRA})[c][0] in mn for c in EU_MEMBERS):
+        d, lo, hi, est = [], [], [], []
+        for r in ROWS:
+            if r["kind"] in "cg":
+                v = [nat[(l, c)]["n"] for l in EU[1] for c in causes[r["label"]]]
+                d.append(sum(x[0] for x in v)); lo.append(sum(x[1] for x in v)); hi.append(sum(x[2] for x in v)); est.append(0)
+            else:
+                key, route = MODEL_KEY[r["label"]]
+                qs = [mn[({**C, **EU_EXTRA})[c][0]]["2026"][key] for c in EU_MEMBERS]
+                qs = [q[route] if route else q for q in qs]
+                d.append(sum(q[1] for q in qs)); lo.append(sum(q[0] for q in qs)); hi.append(sum(q[2] for q in qs)); est.append(1)
+        out["EU"] = {"d": [r3(v) for v in d], "lo": [r3(v) for v in lo], "hi": [r3(v) for v in hi], "est": est}
+        print("  EU view: sum of", len(EU[1]), "members")
+    else:
+        print("  NO EU view: a member lacks a GBD cause or a model figure")
     for r in ROWS:   # national sums should not exceed global
         if r["kind"] in "cg" and out:
-            t = sum(out[c]["d"][LABELS.index(r["label"])] for c in out)
+            t = sum(out[c]["d"][LABELS.index(r["label"])] for c in out if c != "EU")
             if t > r["d"] * 1.001:
                 print("  sum of countries exceeds global for", r["label"], t, r["d"])
     return out or None

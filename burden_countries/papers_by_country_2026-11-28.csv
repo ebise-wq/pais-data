@@ -3223,3 +3223,127 @@ Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,IE,Ireland,78,78
 Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,NZ,New Zealand,45,45
 Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,FI,Finland,35,35
 Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,AT,Austria,152,152
+Ischemic heart disease,NCD,EU,European Union,8103,7947
+Stroke,NCD,EU,European Union,12054,11725
+Atrial fibrillation,NCD,EU,European Union,6360,6312
+Rheumatic heart disease,NCD,EU,European Union,105,104
+Aortic aneurysm,NCD,EU,European Union,2296,2264
+Peripheral arterial disease,NCD,EU,European Union,1104,1099
+Endocarditis,NCD,EU,European Union,1472,1457
+Pulmonary arterial hypertension,NCD,EU,European Union,848,825
+Cardiomyopathy & myocarditis,NCD,EU,European Union,4571,4398
+Congenital heart disease,NCD,EU,European Union,2375,2365
+COPD,NCD,EU,European Union,3963,3928
+Asthma,NCD,EU,European Union,4848,4731
+Interstitial lung disease & sarcoidosis,NCD,EU,European Union,3117,3058
+Alzheimer's & other dementias,NCD,EU,European Union,13029,12503
+Migraine,NCD,EU,European Union,2269,2206
+Depressive disorders,NCD,EU,European Union,11476,11239
+Anxiety disorders,NCD,EU,European Union,1093,1086
+Autism,NCD,EU,European Union,4182,4024
+ADHD,NCD,EU,European Union,2196,2174
+Eating disorders,NCD,EU,European Union,2562,2552
+Alcohol use disorders,NCD,EU,European Union,939,919
+Opioid use disorders,NCD,EU,European Union,276,255
+Fatty liver disease (NAFLD/MASLD),NCD,EU,European Union,4280,3983
+Pancreatitis,NCD,EU,European Union,1215,1153
+Peptic ulcer disease,NCD,EU,European Union,146,121
+GERD,NCD,EU,European Union,425,420
+Appendicitis,NCD,EU,European Union,543,542
+Gallstones & biliary disease,NCD,EU,European Union,474,470
+Abdominal hernia,NCD,EU,European Union,869,860
+Chronic kidney disease,NCD,EU,European Union,7013,6852
+Kidney stones,NCD,EU,European Union,661,652
+Benign prostatic hyperplasia,NCD,EU,European Union,420,408
+Osteoarthritis,NCD,EU,European Union,3775,3566
+Gout,NCD,EU,European Union,328,321
+Atopic dermatitis,NCD,EU,European Union,2685,2629
+Acne,NCD,EU,European Union,476,471
+Urticaria,NCD,EU,European Union,667,666
+Alopecia areata,NCD,EU,European Union,316,316
+Glaucoma,NCD,EU,European Union,1814,1746
+Cataract,NCD,EU,European Union,986,964
+Macular degeneration,NCD,EU,European Union,1577,1556
+Hearing loss,NCD,EU,European Union,1469,1418
+Type 2 diabetes,NCD,EU,European Union,6973,6848
+Polycystic ovary syndrome,NCD,EU,European Union,1029,1008
+Uterine fibroids,NCD,EU,European Union,350,349
+Sickle cell disease,NCD,EU,European Union,890,881
+Thalassemia,NCD,EU,European Union,616,598
+Down syndrome,NCD,EU,European Union,858,819
+Neural tube defects,NCD,EU,European Union,245,238
+Lung cancer,Cancer,EU,European Union,9775,9721
+Breast cancer,Cancer,EU,European Union,15173,15075
+Colorectal cancer,Cancer,EU,European Union,10305,10187
+Stomach cancer,Cancer,EU,European Union,1810,1803
+Liver cancer,Cancer,EU,European Union,4722,4630
+Pancreatic cancer,Cancer,EU,European Union,3948,3878
+Prostate cancer,Cancer,EU,European Union,8154,8131
+Cervical cancer,Cancer,EU,European Union,2014,2013
+Esophageal cancer,Cancer,EU,European Union,1122,1119
+Ovarian cancer,Cancer,EU,European Union,3297,3296
+Leukemia,Cancer,EU,European Union,6880,6755
+Brain & CNS cancer,Cancer,EU,European Union,7855,7672
+Bladder cancer,Cancer,EU,European Union,3398,3374
+Kidney cancer,Cancer,EU,European Union,2563,2550
+Melanoma,Cancer,EU,European Union,5307,5157
+Multiple myeloma,Cancer,EU,European Union,3042,3022
+Non-Hodgkin lymphoma,Cancer,EU,European Union,5937,5803
+Thyroid cancer,Cancer,EU,European Union,1911,1902
+Mesothelioma,Cancer,EU,European Union,813,796
+Testicular cancer,Cancer,EU,European Union,503,499
+Malaria,Infectious,EU,European Union,3299,2945
+Tuberculosis,Infectious,EU,European Union,4979,4765
+Lower respiratory infections,Infectious,EU,European Union,3340,3238
+Diarrheal diseases,Infectious,EU,European Union,2335,2095
+Meningitis,Infectious,EU,European Union,781,747
+Measles,Infectious,EU,European Union,384,378
+Pertussis,Infectious,EU,European Union,403,384
+Typhoid & paratyphoid,Infectious,EU,European Union,114,109
+Dengue,Infectious,EU,European Union,778,739
+Hepatitis B,Infectious,EU,European Union,1685,1651
+Hepatitis C,Infectious,EU,European Union,1735,1722
+Syphilis,Infectious,EU,European Union,419,412
+Gonorrhea,Infectious,EU,European Union,345,339
+Genital herpes,Infectious,EU,European Union,75,69
+Rabies,Infectious,EU,European Union,264,211
+Encephalitis,Infectious,EU,European Union,842,767
+Otitis media,Infectious,EU,European Union,236,228
+Varicella & herpes zoster,Infectious,EU,European Union,627,623
+Schistosomiasis,NTD,EU,European Union,608,511
+Lymphatic filariasis,NTD,EU,European Union,66,61
+Onchocerciasis,NTD,EU,European Union,176,155
+Chagas disease,NTD,EU,European Union,532,450
+Leishmaniasis,NTD,EU,European Union,1217,954
+African trypanosomiasis,NTD,EU,European Union,254,215
+Cysticercosis,NTD,EU,European Union,149,134
+Cystic echinococcosis,NTD,EU,European Union,210,180
+Trachoma,NTD,EU,European Union,23,22
+Hookworm,NTD,EU,European Union,134,119
+Ascariasis,NTD,EU,European Union,72,45
+Food-borne trematodiases,NTD,EU,European Union,155,78
+Scabies,NTD,EU,European Union,195,193
+Yellow fever,NTD,EU,European Union,153,137
+Leprosy,NTD,EU,European Union,227,223
+Preterm birth complications,Maternal/neonatal,EU,European Union,3616,3599
+Neonatal encephalopathy,Maternal/neonatal,EU,European Union,383,363
+Neonatal sepsis,Maternal/neonatal,EU,European Union,304,300
+Maternal hemorrhage,Maternal/neonatal,EU,European Union,370,368
+Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,EU,European Union,1229,1212
+HIV/AIDS,Infectious,EU,European Union,8263,8219
+Schizophrenia,NCD,EU,European Union,3883,3795
+Epilepsy,NCD,EU,European Union,6961,6507
+Parkinson's disease,NCD,EU,European Union,7844,7542
+Bipolar disorder,NCD,EU,European Union,1968,1962
+Rheumatoid arthritis,NCD,EU,European Union,3379,3348
+Type 1 diabetes,NCD,EU,European Union,3798,3736
+Psoriasis,NCD,EU,European Union,4452,4403
+Endometriosis,NCD,EU,European Union,1975,1966
+ALS / motor neuron disease,NCD,EU,European Union,2459,2354
+Ulcerative colitis,NCD,EU,European Union,1509,1473
+Multiple sclerosis,NCD,EU,European Union,6930,6803
+Crohn's disease,NCD,EU,European Union,2113,2088
+All ME/CFS (classic + post-COVID),ME/CFS or long COVID,EU,European Union,330,330
+Non-COVID (classic) ME/CFS,ME/CFS or long COVID,EU,European Union,287,287
+"Long COVID, incl. post-COVID ME",ME/CFS or long COVID,EU,European Union,2239,2238
+Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,EU,European Union,2526,2525

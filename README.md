@@ -74,15 +74,15 @@ Page: https://data.howtosolveadisease.org/burden-120.html
 
 Notes: [`expanded/README.md`](expanded/README.md)
 
-#### By country (25 countries)
+#### By country (25 countries and the EU)
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil).
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil). The European Union as one (14 member states, about 85% of its people; a paper counts once if any author is in one of them): 9.2× (6.8–12.7) on EU burden, 4th of 111 diseases.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 
 | File | What it is | Rows |
 |---|---|---|
-| [`burden_countries/papers_by_country_2026-11-28.csv`](burden_countries/papers_by_country_2026-11-28.csv) | PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation) and worldwide, with and without PubMed's animal filter. | 3,224 |
+| [`burden_countries/papers_by_country_2026-11-28.csv`](burden_countries/papers_by_country_2026-11-28.csv) | PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one (EU rows pulled 2026-12-14) and worldwide, with and without PubMed's animal filter. | 3,348 |
 | [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 124 |
 | [`burden_countries/term_test_2026-11-28.csv`](burden_countries/term_test_2026-11-28.csv) | Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country. | 25 |
 
