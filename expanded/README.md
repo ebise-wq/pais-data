@@ -88,6 +88,46 @@ Results (90% ranges add counting noise to burden uncertainty and the bootstrap; 
 - Ranks are as before: the 120 and All ME/CFS among those 121, the other groups among the 120 + itself.
 - The tables below are the earlier analysis with one trend over all 120 (10.3× and 7.7×).
 
+## Check: every named GBD disease (176 diseases, 2026-12-17, user's request)
+
+Are the 120 a fair sample? GBD 2023 has 349 causes in our downloads. This check adds every named disease the 120 left
+out, by a rule written down before any count was fetched (top of `diseases_more.py`): no injuries, carrier states,
+symptoms or ways of dying; no vague causes (leftover "Other ..." groups, bundles such as "Thyroid diseases" or "Fungal
+skin diseases"); a title search must be able to find the research; at least 10,000 DALYs (which drops Ebola, Zika,
+guinea worm, Turner and Klinefelter syndromes); parent and child never both. That gives 56 more causes, for 176 in all
+(1.90 to 2.15 billion DALYs in 2023). The interactive charts still use the 120.
+
+Files: `diseases_more.py` (rule and searches), `more_diseases.py` (`--fetch`: counts → `more_counts_2026-12-17.csv`;
+then the comparison → `more_diseases_2021-2025.csv`). The comparison reuses the method of `shortfalls.py` exactly
+(same seed and draws), and reproduces the published 120-disease numbers.
+
+| All ME/CFS | 120 diseases | 176 diseases |
+|---|---|---|
+| Papers, common worldwide trend | 13.6× (9.9–18.3), rank 1 of 121 | 11.2× (7.7–16.6), rank 6 of 177 |
+| Papers, trend of all diseases | 10.3× (7.4–14.2), rank 2 | 8.3× (5.7–12.2), rank 7 |
+| Trials, common worldwide trend | 11.4× (7.5–16.7), rank 10 | 9.5× (6.0–14.8), rank 17 |
+| Trials, trend of all diseases | 7.7× (4.6–12.3), rank 14 | 6.6× (4.0–10.8), rank 24 |
+| Papers trend (common): slope, R² | 0.43, 0.43 (90 diseases) | 0.53, 0.37 (133 diseases) |
+
+- The shortfall falls by about a sixth. No single disease explains it: most of the drop comes from the added non-cancer
+  chronic conditions with high burden and little research. Leaving out one disease at a time, hypertensive heart disease
+  moves the papers shortfall most (11.2× → 12.0× without it); COVID-19 moves it the other way (10.6× without it).
+- Five added diseases fall further below the papers trend than ME/CFS: hypertensive heart disease (74×), invasive
+  non-typhoidal Salmonella (69×, against the all-diseases trend), presbyopia (18×), sudden infant death syndrome (14×)
+  and premenstrual syndrome (13×).
+  - Wider searches (2021–2025, papers per year): hypertensive heart disease 42 → 141 when titles naming hypertension
+    with heart failure, hypertrophy or remodelling count (its research is mostly filed under hypertension, which GBD
+    counts as a risk factor); invasive non-typhoidal Salmonella 15 → 23; presbyopia 74 → 87 with "near vision", 198
+    with multifocal lens research; SIDS 60 → 108 with "safe sleep" and bed-sharing. So hypertensive heart disease and
+    invasive Salmonella stay far below whatever the search; SIDS and presbyopia might not.
+  - Presbyopia is corrected cheaply with reading glasses, so a low research count may reflect low need. The trend
+    compares research with burden, not with need.
+- Acute glomerulonephritis had no trials at all: it stays out of the trials trend and counts as further below than
+  ME/CFS in the trials rank.
+- Known overlaps: the non-Hodgkin lymphoma paper search (`lymphoma*`) also counts Hodgkin lymphoma titles; the
+  cholangiocarcinoma search includes intrahepatic tumours, which GBD counts as liver cancer; "edentulous" includes
+  partial tooth loss. The first 120 diseases were not refetched, so their counts are from 2026-11-11.
+
 ## Results (pulled 2026-11-11, 120 diseases)
 
 | Set | n | Papers slope | Papers R² | ME/CFS papers shortfall | Trials slope | Trials R² | ME/CFS trials shortfall |

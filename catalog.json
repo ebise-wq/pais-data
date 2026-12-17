@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 103,
+  "page_version": 104,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -70,6 +70,16 @@
           "script": "expanded/fetch.py"
         },
         {
+          "file": "expanded/more_diseases_2021-2025.csv",
+          "about": "Check with 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases.",
+          "script": "expanded/more_diseases.py"
+        },
+        {
+          "file": "expanded/more_counts_2026-12-17.csv",
+          "about": "Raw papers and trials per year, 2021–2025, for the 56 added diseases, with each search.",
+          "script": "expanded/more_diseases.py"
+        },
+        {
           "file": "expanded/cleaned_counts_2021-2025.csv",
           "about": "Cleaned paper and trial counts per disease, with share kept (input to analyse.py).",
           "script": "expanded/clean_papers.py, expanded/clean_trials.py",
@@ -82,7 +92,9 @@
           "bvr": "expanded/burden_interactive_2021-2025.json",
           "ctry": "burden_countries/countries_interactive_2021-2025.json"
         },
-        "page_only_keys": ["rng"],
+        "page_only_keys": [
+          "rng"
+        ],
         "charts": 4
       },
       "subsections": [
