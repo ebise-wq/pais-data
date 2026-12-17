@@ -364,7 +364,8 @@
   counting for every disease (title names it → 1, else share of listed conditions; `clean_trials.py`) and a 70% bar for
   trials (set after round 1 was seen). Final scoring (user's choice): a mixed trial counts as on topic when its weight is
   below 1. Outcome: measles fails (left out of trials only); HHD, iNTS and acute GN use wider trial searches; melanoma,
-  iNTS and CD use their round 3 fixes; all others their base search. The 120's `EXCLUDE` in
+  iNTS and CD use their round 3 fixes; all others their base search (round 4: ascariasis, neonatal sepsis, glaucoma
+  and macular degeneration checked later, all pass). The 120's `EXCLUDE` in
   `expanded/analyse.py` still drops CD and TTH; the switch should follow the check.
 - Switch progress (branch `claude/eloquent-pascal-a78u2g`, not merged; user: don't merge until every part is done):
   step 1 done (v107): `expanded/build_data.py` builds the interactive's rows (176 + 4 groups, all counts pulled

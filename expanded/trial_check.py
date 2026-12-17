@@ -402,7 +402,12 @@ def final():
     return rows
 
 
-VERDICTS_EXTRA = {}   # round 4 labels, one letter per sampled trial (filled in after sampling)
+VERDICTS_EXTRA = {   # round 4 labels, one letter per sampled trial (filled in after sampling)
+    "Ascariasis": {"base_sample": "bbbb", "added_sample": "xxbxxbbbxbxbbbxbbbbbb"},
+    "Neonatal sepsis": {"base_sample": "ooooooooooooooboxooooboxo", "added_sample": "obbooxxobbxbxxxbbxxxxboxo"},
+    "Glaucoma": {"base_sample": "ooooooooooooooobooooobooo"},
+    "Macular degeneration": {"base_sample": "ooboooooooobobooobooboxoo"},
+}
 SAMPLES_EXTRA = os.path.join(HERE, "cache", "trial_samples_extra.json")
 
 

@@ -305,9 +305,17 @@ Trends (common worldwide, 133 diseases): papers slope 0.51, R² 0.35; trials slo
 
 - Acute glomerulonephritis has one trial in five years that lists it among other conditions (weight about 0.05), so
   its trials shortfall is huge and very uncertain. Ranks among 176 diseases + the row (175 + 1 for trials).
-- Not covered by the trials check, because weighting moved them into the 10 furthest from the trend after the check's
-  diseases were chosen (by raw counts): ascariasis and neonatal sepsis (below), glaucoma and macular degeneration
-  (above).
+- Weighting moved four diseases the check had not read into the 10 furthest from the trend: ascariasis and neonatal
+  sepsis (below), glaucoma and macular degeneration (above). They were checked afterwards (round 4 of
+  `trial_check.py`, user's request; wider searches written before their numbers, final scoring from the start). All
+  four base searches pass, so nothing changes:
+
+  | Disease | Base, weighted/yr | Base on topic | Wider, weighted/yr | Added on topic | Outcome |
+  |---|---|---|---|---|---|
+  | Ascariasis | 0.25 | 100% (4 trials, all mixed soil-transmitted worm trials) | 2.02 | 64% | Base stands |
+  | Neonatal sepsis | 3.74 | 95% | 7.26 | 54% | Base stands |
+  | Glaucoma | 67.83 | 98% | 76.2 (less than half again) | not sampled | Base stands |
+  | Macular degeneration | 52.67 | 95% | 53.94 (less than half again) | not sampled | Base stands |
 - Comparator-set table (`sens` in the JSON): All ME/CFS papers 10.4× against common worldwide (133), 7.8× against all
   176, 7.8× non-communicable only (86), 10.6× non-communicable + cancer (117), 20.3× original 13; trials 8.8×, 6.3×,
   7.4×, 9.7×, 13.5×.

@@ -539,3 +539,136 @@ Conduct disorder,added,NCT06346782,Feasibility and Acceptability of Internet-bas
 Conduct disorder,added,NCT07655167,The Effect of a Nap Protocol on the Cognitive Abilities of Experienced Teachers  [No Disease or Condition is Being Studied; The Aim: to Determine the Impact of a 25-minute ],off topic
 Conduct disorder,added,NCT06828302,Internet-delivered Parent-Child Interaction for Parents of Children 2-7 Years With Disruptive Behaviors  [Disruptive Behavior],borderline
 Conduct disorder,added,NCT05075447,"Treatment Plan for ADHD With Indifferent Traits  [Lack of; Attention, With Hyperactivity (ADHD)]",off topic
+
+round 4: added diseases,base_per_year,wider_per_year,base_weighted_per_year,wider_weighted_per_year,base_on_topic_weighted,added_on_topic_weighted,wider_pattern,seed
+Ascariasis,0.8,5.0,0.25,2.02,1.0,0.64,soil.?transmitted helminth|(?-i:\bSTH\b)|intestinal (helminth|worm|parasit)|roundworm|deworm,2341768798
+Neonatal sepsis,5.0,11.2,3.74,7.26,0.95,0.54,"(neonat|newborn|preterm).{0,40}(sepsis|bacter(a)?emia|infection)|omphalitis|possible serious bacterial infection|(?-i:\bPSBI\b)",2341768798
+Glaucoma,73.0,83.8,67.83,76.2,0.98,,intraocular pressure|(?-i:\bIOP\b|\bPOAG\b|\bOAG\b)|trabecul,2341768798
+Macular degeneration,58.6,61.6,52.67,53.94,0.95,,neovascular|wet (age|AMD)|(?-i:\bCNV\b)|drusen|macular atrophy,2341768798
+
+round 4 disease,sample,nct_id,title [conditions],verdict
+Ascariasis,base,NCT04700423,"Efficacy and Safety of MOX/ALB vs. IVM/ALB Co-administration  [Trichuriasis; Ascariasis; Hookworm Infections; Helminthes; Infestation, Intestinal]",borderline
+Ascariasis,base,NCT04726969,Efficacy and Safety of MOX/ALB Co-administration  [Trichuriasis; Ascariasis; Hookworm Infections],borderline
+Ascariasis,base,NCT06184399,"Efficacy, Safety and Acceptability of Ivermectin ODT in PSAC  [Trichuriasis; Ascariasis; Hookworm Infections]",borderline
+Ascariasis,base,NCT06188715,Efficacy and Safety of Moxidectin-Albendazole Co-administration in SAC  [Trichuriasis; Ascariasis; Hookworm Infections],borderline
+Ascariasis,added,NCT04679831,Clinical Evaluation of Ujiplus® Against Schistosoma Mansoni  [Schistosoma Mansoni],off topic
+Ascariasis,added,NCT04844905,"Adjunctive Ivermectin Mass Drug Administration for Malaria Control  [Malaria,Falciparum; Neglected Tropical Diseases; Strongyloidiasis; Lymphatic Filariasis; S]",off topic
+Ascariasis,added,NCT05012592,"Reducing Malnutrition and Helminthic Infectious Disease Among Primary School Children by the School Nurses  [Malnutrition, Child; Intestinal Worms]",borderline
+Ascariasis,added,NCT05017194,Efficacy and Safety of Emodepside in Adults Infected With Trichuris Trichiura and Hookworm  [Trichuris Trichiura; Infection; Hookworm Infections],off topic
+Ascariasis,added,NCT05073562,Nutrition Intervention to Address Anemia Among Adolescent Girls in Liberia  [Nutritional Anemia; Nutritional Deficiency; Iron Deficiency Anemia Treatment; Folic Acid D],off topic
+Ascariasis,added,NCT05124691,"Evaluation of Effectiveness of ALBENDAZOLIVERMECTIN Coformulation vs ALBENDAZOLE for Treatment of Intestinal W  [Helminthes; Infestation, Intestinal]",borderline
+Ascariasis,added,NCT05354258,Feasibility and Safety of Combining Anti-malarial With Deworming Drugs in African Children  [Malaria; Soil Transmitted Helminths; Schistosomiasis; Integrated Control; Seasonal Malaria],borderline
+Ascariasis,added,NCT05372068,Cement flooRs AnD chiLd hEalth (CRADLE)  [Ascaris Lumbricoides Infection; Necator Americanus Infection; Trichuris Trichiura; Infecti],borderline
+Ascariasis,added,NCT05538767,Efficacy and Safety of Emodepside in Adolescents and Adults Infected With Hookworm  [Hookworm Infections],off topic
+Ascariasis,added,NCT05914363,Evaluating Impact of Improved Floors on Health  [Diarrhoeal Disease; Hookworm Infection; Ascaris Lumbricoides Infection; Trichuris Infectio],borderline
+Ascariasis,added,NCT06037876,Efficacy of Ivermectin-albendazole vs Albendazole Alone in School-aged Children Infected With Trichuris Trichi  [Trichuriasis],off topic
+Ascariasis,added,NCT06182176,Effectiveness and Cost-effectiveness of Integrated Model for Malaria and Helminth Control  [Malaria; Soil Transmitted Helminths; Schistosomiasis; Seasonal Malaria Chemoprevention; Ma],borderline
+Ascariasis,added,NCT06282315,Real World Evaluation of an Albendazole-Ivermectin Coformulation Safety and Effectiveness  [Soil-Transmitted Helminths],borderline
+Ascariasis,added,NCT06412926,A Study to Learn About How Much Emodepside Gets Absorbed in the Blood and How Food Affects Its Absorption When  [Soil-transmitted Helminth Infection; Onchocerciasis (River Blindness)],borderline
+Ascariasis,added,NCT06606860,"Safety, Tolerability and PK of Single and Multiple Doses of Oxantel Pamoate Tablets  [Healthy]",off topic
+Ascariasis,added,NCT06720259,Efficacy and Safety of Oxantel Pamoate in Children Infected With Trichuris Trichiura  [Trichuris Trichiura; Infection; Hookworm Infection; Ascaris Lumbricoides Infection],borderline
+Ascariasis,added,NCT06736691,Efficacy and Safety of Emodepside in Participants With Soil-transmitted Helminth Infections  [Trichuris Trichiura; Infection; Hookworm Infection; Ascaris Lumbricoides Infection],borderline
+Ascariasis,added,NCT07045493,Assessing the Safety and Efficacy of a Combination Therapy for STH in PSAC in Bangladesh  [Soil Transmitted Helminth (STH) Infections],borderline
+Ascariasis,added,NCT07145736,Moxidectin Versus Ivermectin as Mass Drug Administration for the Control of Onchocerciasis and Other Neglected  [Onchocerciasis; Ascaris Lumbricoides Infection; Trichuris Trichiura; Infection; Hookworm I],borderline
+Ascariasis,added,NCT07507461,Protocol for Integrating Mass Drug Administration Into Primary Health Care in Western Kenya  [Soil Transmitted Helminth (STH) Infections; Schistosomiasis Infection],borderline
+Ascariasis,added,NCT07855978,Community Health Education and Hygiene Promotion Added to Deworming Among Ethnic Khmer Children in Vietnam  [Soil-transmitted Helminth Infections],borderline
+Neonatal sepsis,base,NCT04172012,"Use of Probiotics to Reduce Infections, Death and ESBL Colonisation  [Neonatal Sepsis]",on topic
+Neonatal sepsis,base,NCT04742582,Potential Protective Effect of a Formula Supplemented With Fermented Matrices on the Risk of Developing Neonat  [Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT04842786,Topical Coconut Oil Application and Incidence of Sepsis in Neonates  [Late-Onset Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT05274776,"Safely Reduce Newborn Antibiotic Exposure With the Early-onset Sepsis Calculator  [Early-Onset Sepsis, Neonatal; EOS]",on topic
+Neonatal sepsis,base,NCT05329701,Individualized Duration of Antibiotic Treatment in Early Onset Infection in Newborns.  [Early-Onset Neonatal Sepsis; Antibiotic Side Effect],on topic
+Neonatal sepsis,base,NCT05490498,Study of the Breast Milk Microbiota and Its Influence on the Development of Early and Late Neonatal Bacterial   [Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT05569551,Umbilical Cord Care in Term Neonates: The Role of Wondaleaf Adhesive Pouch (WLAP)  [Umbilical Cord Infection; Umbilical Sepsis; Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT05585957,THE VALUE OF INTERLEUKIN 6 AS A DIAGNOSTIC MARKER IN NEONATAL SEPSIS  [NEONATAL SEPSIS],on topic
+Neonatal sepsis,base,NCT05796115,PROcalcitonin and Presepsin-guided Decision for Antibiotic Prophylaxis of EOS  [Early-Onset Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT05856227,Late-onset Sepsis in Term and Pre-term Neonates and Infants up to 3 Months of Age  [Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT05981079,Model-based Dose Versus Empirical Dose of Piperacillin/Tazobactam in Preterm Neonates With Late-onset Sepsis.  [Late-Onset Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT05985174,Role of Neutrophil CD64 and Monocyte HLA-DR Markers in the Dignosis of Neonatal Sepsis  [Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT05991648,Effect of Kangaroo Care on Heart Rate Variability in Late-onset Neonatal Sepsis  [Late-Onset Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT06100614,Presepsin to Safely Reduce Antibiotics in Preterm Infants  [Early-Onset Neonatal Sepsis],on topic
+Neonatal sepsis,base,NCT06118801,The Effect of Probiotics Added to the Mother's Diet on Preterm Babies  [Preterm; Necrotizing Enterocolitis; Late-Onset Neonatal Sepsis; Breast Milk Expression],borderline
+Neonatal sepsis,base,NCT06197269,Efficacy And Safety Of Short Course Antibiotic Therapy In Preterm Neonates With Early Onset Sepsis  [Early-Onset Neonatal Sepsis; Antibiotic Stewardship],on topic
+Neonatal sepsis,base,NCT06199102,The High Initial Dose of Monitored Vitamin D Supplementation in Preterm Infants.  [Vitamin D Deficiency; Osteopenia of Prematurity; Nephrolithiasis; Metabolic Bone Disease; ],off topic
+Neonatal sepsis,base,NCT06306001,"Intravenous Methylene Blue for Treating Refractory Neonatal Septic Shock  [Neonatal Sepsis; Shock, Septic]",on topic
+Neonatal sepsis,base,NCT06377397,"Selective Antibiotics When Symptoms Develop Versus Universal Antibiotics for Preterm Neonates  [Sepsis; PROM, Preterm (Pregnancy); Early-Onset Neonatal Sepsis; Preterm Premature Rupture ]",on topic
+Neonatal sepsis,base,NCT06592586,A Follow-up Trial of GBS-NN/NN2 Vaccine in Healthy Pregnant Women  [Streptococcus Agalactiae Infection; Neonatal Sepsis; Pneumonia; Meningitis; Neonatal Infec],on topic
+Neonatal sepsis,base,NCT06772675,"Vancomycin Reduction Practices (VRP) in the NICU  [Antibiotic Stewardship; Neonatal Sepsis, Late-Onset; Vancomycin]",on topic
+Neonatal sepsis,base,NCT06958146,Azithromycin for Preventing Maternal and Neonatal Infections During Labor.  [Maternal and Neonatal Sepsis; Intrapartum Antibiotics],borderline
+Neonatal sepsis,base,NCT07245277,Effect of Vitamin D as Adjuvant Therapy in Preterm Infants With Neonatal Sepsis  [Neonatal Sepsis; Preterm Infants],on topic
+Neonatal sepsis,base,NCT07248761,Early Hydrocortisone Versus Regular Treatment in Shock in Extremely Preterm Neonates - an Open Randomized Cont  [Shock; Preterm Birth Complication; Preterm Intraventricular Hemorrhage; Asphyxia Perinatal],off topic
+Neonatal sepsis,base,NCT07421323,Chlorhexidine Gluconate and Alcohol Hand Rubbing on Healthcare-associated Infection  [Neonatal Sepsis],on topic
+Neonatal sepsis,added,NCT06534632,Oral Care With Colostrum for Preventing Late-onset Sepsis in Preterm Infants  [Prematurity],on topic
+Neonatal sepsis,added,NCT06462235,A Study to Learn About the Study Medicine Aztreonam-Avibactam (ATM-AVI) in Infants and Newborns Admitted in Ho  [Gram-negative Bacterial Infection],borderline
+Neonatal sepsis,added,NCT06880445,Different Perineal Preparations Before Vaginal Birth to Maternal/Neonatal Infections and Cost Effectiveness  [Perineal Infection; Maternal Infections Affecting Fetus or Newborn; Cost Effectiveness],borderline
+Neonatal sepsis,added,NCT06824350,Clean Trial - Chlorination to Reduce Enteric and Antibiotic Resistant Infections in Neonates  [Sepsis; Neonatal Mortality; Antibiotic Resistant Infection; Enteric Infections; Serious Ba],on topic
+Neonatal sepsis,added,NCT06102044,Zinc Supplementation for Young Infants With Clinical Severe Infection in Tanzania  [Neonatal Infection],on topic
+Neonatal sepsis,added,NCT04812522,Clean-CS: A Program to Improve the Safety of C-section  [Cesarean Section Complications],off topic
+Neonatal sepsis,added,NCT05175027,Preoperative Antiseptic in Newborn Circumcision Comparison of Povidone Iodine and Hypochlorous Acid Used  [Newborn; Infection; Disinfection; Circumcision],off topic
+Neonatal sepsis,added,NCT06413056,Micafungin Versus Amphotercine B in Treatment of Invasive Fungal Infection  [Neonatal Infection; Invasive Fungal Infections],on topic
+Neonatal sepsis,added,NCT04955717,Antenatal Chlamydia Trachomatis and Neisseria Gonorrhoeae Testing to Prevent Adverse Neonatal Consequences  [Chlamydia Trachomatis Infection; Neonatal Infection; Preterm Birth; Gonorrhea],borderline
+Neonatal sepsis,added,NCT07296718,Single Vs Multi-strain Probiotics for Preterm Neonates  [Necrotizing Enterocolitis of Newborn; Sepsis Newborn; Growth; Feeding Intolerance],borderline
+Neonatal sepsis,added,NCT05564598,CMV CTLs in Neonates With CMV Infection  [Congenital Cytomegaloviral (CMV) Disease],off topic
+Neonatal sepsis,added,NCT04798833,"Newborn Care Kit to Save Lives in GB, Pakistan  [Neonatal Mortality; Omphalitis; Post-Partum Hemorrhage]",borderline
+Neonatal sepsis,added,NCT06637696,The Effect of Implementation of Bundle for Preventing Blood Culture Contamination in Neonatal Intensive Care U  [Newborn; Infection],off topic
+Neonatal sepsis,added,NCT06283355,Comparing Single Versus Repeat NMT on the Diversity of the Neonatal Nasal Microbiome  [Staphylococcus Aureus; Microbial Colonization; Neonatal Infection],off topic
+Neonatal sepsis,added,NCT06072352,Intrapartum Vulval and Perineal Cleansing Using Chlorhexidine Versus Normal Saline  [Maternal Infection During Pregnancy],off topic
+Neonatal sepsis,added,NCT04448392,Valacyclovir in Neonatal Herpes Simplex Virus Disease  [Neonatal Herpes Simplex Infection],borderline
+Neonatal sepsis,added,NCT05438680,Bovine Colostrum in Prevention of Sepsis and Retinopathy of Prematurity  [Preterm],borderline
+Neonatal sepsis,added,NCT05717283,Follow-up of the Nasal Microbiome and Viral Infections in Newborns Hospitalised in Neonatology.  [Microbial Colonization; Viral Infection; Neonatal Infection],off topic
+Neonatal sepsis,added,NCT06389383,Pilot Study - Monitoring the Nasal Microbiome and Viral Respiratory Infections in Newborn Hospitalized in Neon  [Newborn; Infection],off topic
+Neonatal sepsis,added,NCT04718220,"Safety, Testing/Transmission, and Outcomes in Pregnancies With COVID-19  [Covid19; Pregnancy Related; Maternal Complication of Pregnancy; Coronavirus; Neonatal Infe]",off topic
+Neonatal sepsis,added,NCT06459414,Oropharyngeal Administration Of Colostrum For Preventing Necrotizing Enterocolitis in Preterrms  [Prematurity],off topic
+Neonatal sepsis,added,NCT06811428,Neonatal Comfort Seat Allowing Safe Lumbar Puncture and Minimizing Failure: a Randomized Controlled Trial  [Sepsis; Meningitis],borderline
+Neonatal sepsis,added,NCT06194396,Effect of Chlorhexidine Versus Alcohol on Infections in Neonates  [Neonatal Infection],on topic
+Neonatal sepsis,added,NCT04831086,To Optimize Antenatal Management of Women With Pre Term Labor Using Amniocentesis  [Preterm Birth; Preterm Labor; Intra-amniotic Infection; Amniocentesis Affecting Fetus or N],off topic
+Neonatal sepsis,added,NCT04916951,Oral Amoxicillin and Cephalexin PK/PD in Neonates  [Neonatal Infection],on topic
+Glaucoma,base,NCT04899063,"Excimer Laser Trabeculostomy Glaucoma Treatment Study  [Glaucoma, Primary Open Angle]",on topic
+Glaucoma,base,NCT05241938,PSLT Compared to Prostaglandin Analogue Eye Drops  [Open Angle Glaucoma; Ocular Hypertension],on topic
+Glaucoma,base,NCT05949242,"Clinical Outcomes in Cataract Surgery With OMNI Canaloplasty vs Cataract Surgery With OMNI Canaloplasty and Hy  [Glaucoma, Open-Angle]",on topic
+Glaucoma,base,NCT02629237,Satisfaction After Glaucoma Surgery in Rural China  [Glaucoma],on topic
+Glaucoma,base,NCT04572880,Evaluation of Minimal Invasive Glaucoma Surgery  [Glaucoma],on topic
+Glaucoma,base,NCT05198297,Safety and Effectiveness of the Hydrus Microstent  [Open Angle Glaucoma; Primary Open Angle Glaucoma; Pseudoexfoliation Glaucoma; Pigmentary G],on topic
+Glaucoma,base,NCT05697094,Impact of Meditation on Improving Quality of Life Among Glaucoma Patients: An Electronic Pilot Feasibility Stu  [Glaucoma; Depression; Anxiety; Sleep Disorder; Quality of Life],on topic
+Glaucoma,base,NCT05011747,Viscotrabeculotomy in Pediatric Glaucoma Following Cataract Surgery  [Glaucoma Congenital],on topic
+Glaucoma,base,NCT05695027,Nicotinamide and Pyruvate for Open Angle Glaucoma: A Randomized Clinical Study  [Primary Open Angle Glaucoma],on topic
+Glaucoma,base,NCT04727411,Analysis of Conjunctival Changes as Indicators for Ab-interno Gelatin Microstent Implantation Surgery Outcomes  [Glaucoma; Glaucoma Open-Angle Primary],on topic
+Glaucoma,base,NCT05277870,"Use of Nanodropper vs. Standard Eyedropper in Patients With Glaucoma and Ocular Hypertension  [Glaucoma, Open-Angle; Ocular Hypertension]",on topic
+Glaucoma,base,NCT07075718,Phase 2 Trial to Evaluate the Safety and Efficacy of the Second Generation Travoprost Intracameral Implant  [Glaucoma],on topic
+Glaucoma,base,NCT06921317,GVB-2001 Gene Therapy Via Intracameral Injection for the Treatment of Primary Open Angle Glaucoma  [Primary Open-Angle Glaucoma (POAG)],on topic
+Glaucoma,base,NCT05273385,Efficacy of the Nanodropper Device on Intraocular Pressure in Patients With Glaucoma  [Glaucoma; Ocular Hypertension; Open Angle Glaucoma],on topic
+Glaucoma,base,NCT05280366,STREAMLINE®SURGICAL SYSTEM Compared to iStent Inject W® in Patients With Open-Angle Glaucoma  [Open Angle Glaucoma],on topic
+Glaucoma,base,NCT06585423,Tolerability of an Anesthesia-free Tonometer Tip  [Glaucoma],borderline
+Glaucoma,base,NCT06498440,"Efficacy of NSAID vs. Steroid-NSAID Combo Post-Selective Laser Trabeculoplasty: Phase 4, Single-Center RCT  [Open Angle Glaucoma; Ocular Hypertension; Postoperative Inflammation]",on topic
+Glaucoma,base,NCT05253534,GlaucoT Glaucoma Treatment Glasses in the Treatment of Primary Open-Angle Glaucoma  [Primary Open-Angle Glaucoma],on topic
+Glaucoma,base,NCT06054763,Buyang Huanwu Decoction and Normal Tension Glaucoma  [Glaucoma; Visual Acuity; Visual Field; Chinese Medicine],on topic
+Glaucoma,base,NCT07425743,Conventional Non-Penetrating Deep Sclerectomy Versus Modified Subflap Mattress Suture in OAG  [Open Angle Glaucoma (OAG)],on topic
+Glaucoma,base,NCT06971588,The Role of Music in Enhancing Attention During Visual Field Exams for Pediatric Glaucoma Patients  [Glaucoma],on topic
+Glaucoma,base,NCT05175651,Prospective Electronic Polygenic Risk Study - Second Phase  [Coronary Artery Disease; Glaucoma],borderline
+Glaucoma,base,NCT04918121,A Study of Yutiq Steroid Insert During Glaucoma Tube Implant Surgery  [Glaucoma],on topic
+Glaucoma,base,NCT06235827,Effects of Green Tea Consumption on Primary Glaucoma  [Primary Glaucoma],on topic
+Glaucoma,base,NCT06431113,Effect of Fixed Combination Citicoline Homotaurine and Pyrroloquinoline Quinone on Pattern-electroretinogram i  [Glaucoma; Neuroprotection],on topic
+Macular degeneration,base,NCT05480293,This Study Will Compare the Efficacy and Safety of SCT510A Administered by Intravitreal Injection (IVT) With R  [Wet Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT04747197,First in Human Study to Evaluate the Safety and Tolerability of EYP-1901 in Patients With Wet Age Related Macu  [Wet Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT06319872,The Effects of Disulfiram (Antabuse®) on Visual Acuity in Patients With Retinal Degeneration  [Alcohol Use Disorder; Retinal Dystrophies; Age-Related Macular Degeneration; Retinitis Pig],borderline
+Macular degeneration,base,NCT05437302,Effectiveness of Prism Spectacles in Patients With Age Related Macular Degeneration  [Age-Related Macular Degeneration],on topic
+Macular degeneration,base,NCT06237127,Effects of Goji vs. Fiber on Macular Degeneration  [Age-Related Macular Degeneration],on topic
+Macular degeneration,base,NCT05562947,"A Study of the Efficacy, Safety, and Pharmacokinetics (PK) of the Port Delivery System With Ranibizumab (PDS)   [Neovascular Age-related Macular Degeneration; nAMD]",on topic
+Macular degeneration,base,NCT04770545,An Extension Study to Evaluate the Long-term Safety and Efficacy of Pegcetacoplan (APL-2) in Subjects With Geo  [Geographic Atrophy Secondary to Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT04744662,ONL1204 Ophthalmic Solution in Patients With Geographic Atrophy Associated With Age-related Macular Degenerati  [Geographic Atrophy],on topic
+Macular degeneration,base,NCT07275840,A Study to Evaluate the Efficacy and Safety of IBI302inSubjects With nAMD  [Neovascular Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT05772780,MP-3 Biofeedback Training and Central Vision Loss  [Age-Related Macular Degeneration],on topic
+Macular degeneration,base,NCT06510816,A Study Investigating the Efficacy and Safety of Intravitreal (IVT) Injections of Vonaprument (Formerly ANX007  [Geographic Atrophy],on topic
+Macular degeneration,base,NCT05961007,Evaluation of IBI302 Injection in nAMD or DME  [Neovascular Age-related Macular Degeneration; Diabetic Macular Edema],borderline
+Macular degeneration,base,NCT03848663,Visual Remapping to Aid Reading With Field Loss  [Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT06843499,Effectiveness and Cost-Effectiveness Evaluations of AI-Assisted Diagnostic Software (VeriSee) for Ophthalmic D  [Age-Related Macular Degeneration (AMD); Diabetic Retinopathy (DR)],borderline
+Macular degeneration,base,NCT05803785,Safety of BBC1501 Intravitreal Injection in Patients With Neovascular Age-Related Macular Degeneration (nAMD)  [Age-Related Macular Degeneration],on topic
+Macular degeneration,base,NCT05735730,Can the Risk for AMD be Modulated?  [Age-Related Macular Degeneration (ARMD)],on topic
+Macular degeneration,base,NCT05941715,Faricimab for High-frequent Aflibercept Treated Neovascular Age-related Macular Degeneration  [Neovascular Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT07069647,Artificial Intelligence-Aided Screening for Patients With Diabetic Retinopathy and Age-related Macular Degener  [Age-Related Macular Degeneration (AMD); Diabetic Retinopathy (DR)],borderline
+Macular degeneration,base,NCT04964089,A Study to Evaluate the Efficacy and Safety of Intravitreal KSI-301 Compared With Intravitreal Aflibercept in   [Wet Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT07418177,Study in Human iPSCs-derived RPE Cells Transplantation for Advanced (Late-stage) AMD  [AMD - Age-Related Macular Degeneration],on topic
+Macular degeneration,base,NCT06076720,Evaluation of New Head-mounted Visual Aids Among Patients With Low Vision  [Glaucoma; Age-related Macular Degeneration; Retinitis Pigmentosa; Diabetic Retinopathy],borderline
+Macular degeneration,base,NCT05562219,QA108 Phase II Study in Subjects With Intermediate Age-Related Macular Degeneration  [Intermediate Age-Related Macular Degeneration],on topic
+Macular degeneration,base,NCT06305416,A Efficacy and Safety Study of Ranibizumab 10mg/ml Injection (Incepta) in Patients With Diabetic Macular Edema  [Diabetic Macular Edema; Diabetic Retinopathy; Macular Edema; Macular Degeneration; Retinal],off topic
+Macular degeneration,base,NCT05473715,A Study to Learn How Well Aflibercept Injected Into the Eye Works and How Safe it is When Given in Customized   [Neovascular (Wet) Age-related Macular Degeneration],on topic
+Macular degeneration,base,NCT01691261,A Study of Implantation of Retinal Pigment Epithelium in Subjects with Acute Wet Age Related Macular Degenerat  [Age Related Macular Degeneration],on topic
