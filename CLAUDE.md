@@ -360,9 +360,11 @@
   not a single symptom); rule 1 in `expanded/diseases_more.py`.
 - Search check done 2026-12-17 (rule 3, `expanded/search_check.py`, written before counting): COVID-19 and pyoderma
   fail precision (left out); hypertensive heart disease uses its wider search; conduct disorder and tension-type
-  headache pass (counted in the 176). Trials check (`expanded/trial_check.py`, same rule): 7 of 19 fail
-  precision because trials enrol mixed groups (incl. ME/CFS at 78%); outcome not applied, waiting for the user's
-  choice of trial counting method. Infertility's wider trials search passes. The 120's `EXCLUDE` in
+  headache pass (counted in the 176). Trials check (`expanded/trial_check.py`): the user chose weighted trial
+  counting for every disease (title names it → 1, else share of listed conditions; `clean_trials.py`) and a 70% bar for
+  trials (set after round 1 was seen). After rounds 2-3: melanoma (69%), measles and lymphatic filariasis fail; HHD and
+  iNTS use wider trial searches; CD uses its fixed search. Open: weighted mixed trials are also scored half (double
+  penalty; scored as on topic, the three fails reach 100%). Not yet applied to the 176 comparison. The 120's `EXCLUDE` in
   `expanded/analyse.py` still drops CD and TTH; the switch should follow the check.
 
 ## Model citation (v93, user's request)

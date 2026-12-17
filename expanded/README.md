@@ -163,11 +163,32 @@ trials were labelled in full. The base counts reproduce the published ones (for 
 
 - Unlike titles, trials often enrol several conditions at once (basket trials, combined vaccines, "behaviour
   problems"), and borderline counts half, so many searches fall below 80% even when they find the right trials.
-  Search fixes cannot change that: the trials themselves are mixed. Seven of 19 fail; by the rule as written, they
-  would leave the trials comparison. That outcome is not applied yet (it would remove ME/CFS from its own chart);
-  the counting method for trials needs a decision first.
 - The hypertensive heart disease wider pattern was meant to leave out pulmonary hypertension, but its look-ahead was
-  not anchored, so pulmonary hypertension trials got in. Without them, 26% of the added trials are on topic: still a fail.
+  not anchored. Fixed in round 2.
+
+Round 2 (user's choices after round 1, written down before its numbers): every trial counts with a weight (1 if its
+title names the disease, else the share of its listed conditions that do; the rule of `clean_trials.py`), the share on
+topic is weighted the same way, and the bar for trials is 70%. The bar was set after the round 1 results were seen.
+Round 3: the one search fix of step c for melanoma, invasive non-typhoidal Salmonella and conduct disorder.
+
+| Disease | Weighted trials a year | On topic, weighted | Outcome |
+|---|---|---|---|
+| Multiple sclerosis, breast cancer, prostate cancer, multiple myeloma | 134, 588, 261, 141 | 99%, 90%, 96%, 94% | Pass |
+| Non-Hodgkin lymphoma, Crohn's disease, infertility | 319, 56, 78 | 84%, 90%, 96% | Pass; wider searches stand (infertility 1.47×, under half again) |
+| Hepatitis A, cysticercosis, food-borne trematodes | 1.3, 0.6, 0.5 | 96%, 100%, 100% | Pass |
+| ME/CFS, tension-type headache | 8.7, 7.8 | 82%, 89% | Pass |
+| Hypertensive heart disease | 0.4 → 1.2 with the wider search | 50%; wider search 82% | Wider search used |
+| Invasive non-typhoidal Salmonella | 0.03 → 0.42 after the fix (leaves out a cancer therapy made from Salmonella) | 100% | Wider search used |
+| Conduct disorder | 1.8 after the fix (leaves out the ADHD label "attention deficit and disruptive behavior disorders" and dementia) | 75% | Passes |
+| Melanoma | 82.8 after the fix (leaves out uveal, mucosal and "non-melanoma") | 69% | Fails |
+| Measles | 2.0 | 60% (combined vaccines) | Fails |
+| Lymphatic filariasis | 0.3 | 50% (3 trials, drugs for several worm diseases) | Fails |
+| Acute glomerulonephritis | 0 | – | No trials |
+
+- Open question: with weights, a mixed trial already counts only its share, and scoring it "borderline" (half) as
+  well penalises it twice. Scored as on topic once weighted, melanoma, measles and lymphatic filariasis are all at
+  100%. The rule was not changed after seeing this; it is the user's decision.
+- Not applied yet to the 176-disease comparison below, which still uses raw trial counts.
 
 ### Results
 

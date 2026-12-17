@@ -1,23 +1,28 @@
-disease,base_per_year,wider_per_year,base_on_topic,base_labelled,added_on_topic,added_labelled,wider_pattern,seed
-Acute glomerulonephritis,0.0,0.2,,0,0.5,1,"acute nephritis|nephritic syndrome|glomerulonephritis.{0,60}(streptococ|infect|acute)|(streptococ|infect|acute).{0,60}glomerulonephritis",3233033119
-Hypertensive heart disease,1.0,12.2,0.5,5,0.18,25,(?=.*(hypertensi))(?=.*(left ventricular hypertrophy|\bLVH\b|heart failure|cardiac remodel|cardiac hypertrophy|diastolic dysfunction))(?!.*pulmonary),3233033119
-Invasive non-typhoidal Salmonella,0.4,1.2,0.5,2,0.5,4,non.?typhoid(al)? salmonell|(?-i:\bNTS\b)|salmonella (enteritidis|typhimurium),3233033119
-Lymphatic filariasis,0.6,41.2,0.5,3,0.0,25,filari|diethylcarbamazine|triple.?drug (therapy|treatment|MDA)|hydrocele|lymph(o)?edema,3233033119
-Hepatitis A,1.4,2.0,0.93,7,,0,hep(atitis)?.?a vaccin|havrix|vaqta|twinrix|epaxal|healive|hepatitis a (and|/|&) ?b|(?-i:\bHepA\b),3233033119
-Cysticercosis,0.6,0.6,1.0,3,,0,taenia|taeniasis|tapeworm,3233033119
-Measles,2.6,11.4,0.58,13,0.14,25,morbilli|rubeola|(?-i:\bMMR|\bMR\b|MMRV)|measles.?rubella|priorix|m-m-r,3233033119
-Food-borne trematodiases,0.6,1.0,1.0,3,0.0,2,liver fluke|lung fluke|trematod|triclabendazole|\bflukes?\b,3233033119
-Multiple sclerosis,147.2,164.0,0.98,25,,0,relapsing.?remitting|(?-i:\bRRMS\b|\bSPMS\b|\bPPMS\b|\bRMS\b)|radiologically isolated|demyelinat,3233033119
-Breast cancer,700.8,792.6,0.84,25,,0,"mammary (carcinoma|tumou?r)|(?-i:\bTNBC\b)|breast malignan|(?-i:HER2).{0,3}positive",3233033119
-Non-Hodgkin lymphoma,375.0,415.6,0.8,25,,0,(?-i:DLBCL)|diffuse large b|follicular lymph|mantle cell|marginal zone|burkitt|t.?cell lymph|small lymphocytic|lymphoplasmacytic|waldenstr|mycosis fungoides|sezary,3233033119
-Crohn's disease,70.6,122.6,0.8,25,0.38,25,inflammatory bowel disease|(?-i:\bIBD\b)|perianal fistul,3233033119
-Melanoma,135.2,146.0,0.48,25,,0,melanocytic (neoplasm|tumou?r),3233033119
-Prostate cancer,305.2,333.2,0.9,25,,0,"castrat.{0,20}resistant|(?-i:mCSPC|nmCRPC)|prostatic (adeno)?carcinoma|prostatic neoplasm|(?-i:\bPSMA\b)",3233033119
-Infertility,91.0,140.6,0.94,25,0.84,25,embryo transfer|ovarian stimulation|fertility treatment|male factor|azoospermi|recurrent implantation failure|poor ovarian response|intrauterine insemination|(?-i:\bIUI\b)|frozen.?thawed embryo|oocyte,3233033119
-Multiple myeloma,161.0,166.4,0.84,25,,0,plasma cell (myeloma|neoplasm)|(?-i:\bRRMM\b|\bNDMM\b)|smou?ldering,3233033119
-ME/CFS,10.4,16.2,0.78,25,0.24,25,chronic fatigue|post.?viral fatigue|(?-i:\bSEID\b),3233033119
-Tension-type headache,9.2,13.8,0.86,25,,0,(?=.*headache)(?=.*(tension|muscle contraction|pericranial|myofascial)),3233033119
-Conduct disorder,7.6,13.0,0.54,25,0.3,25,conduct problem|conduct disorders|antisocial behavio|callous.?unemotional|disruptive behavio,3233033119
+disease,base_per_year,wider_per_year,base_on_topic,base_labelled,added_on_topic,added_labelled,base_weighted_per_year,wider_weighted_per_year,base_on_topic_weighted,added_on_topic_weighted,wider_pattern,seed
+Acute glomerulonephritis,0.0,0.2,,0,0.5,1,0.0,0.01,,0.5,"acute nephritis|nephritic syndrome|glomerulonephritis.{0,60}(streptococ|infect|acute)|(streptococ|infect|acute).{0,60}glomerulonephritis",3233033119
+Hypertensive heart disease,1.0,12.2,0.5,5,0.18,25,0.44,1.24,0.5,1.0,^(?=.*(hypertensi))(?=.*(left ventricular hypertrophy|\bLVH\b|heart failure|cardiac remodel|cardiac hypertrophy|diastolic dysfunction))(?!.*pulmonary),3233033119
+Invasive non-typhoidal Salmonella,0.4,1.2,0.5,2,0.5,4,0.23,0.62,0.11,1.0,non.?typhoid(al)? salmonell|(?-i:\bNTS\b)|salmonella (enteritidis|typhimurium),3233033119
+Lymphatic filariasis,0.6,41.2,0.5,3,0.0,25,0.33,34.07,0.5,0.0,filari|diethylcarbamazine|triple.?drug (therapy|treatment|MDA)|hydrocele|lymph(o)?edema,3233033119
+Hepatitis A,1.4,2.0,0.93,7,,0,1.3,1.9,0.96,,hep(atitis)?.?a vaccin|havrix|vaqta|twinrix|epaxal|healive|hepatitis a (and|/|&) ?b|(?-i:\bHepA\b),3233033119
+Cysticercosis,0.6,0.6,1.0,3,,0,0.6,0.6,1.0,,taenia|taeniasis|tapeworm,3233033119
+Measles,2.6,11.4,0.58,13,0.14,25,2.02,7.82,0.6,0.18,morbilli|rubeola|(?-i:\bMMR|\bMR\b|MMRV)|measles.?rubella|priorix|m-m-r,3233033119
+Food-borne trematodiases,0.6,1.0,1.0,3,0.0,2,0.47,0.87,1.0,0.0,liver fluke|lung fluke|trematod|triclabendazole|\bflukes?\b,3233033119
+Multiple sclerosis,147.2,164.0,0.98,25,,0,133.66,145.25,0.99,,relapsing.?remitting|(?-i:\bRRMS\b|\bSPMS\b|\bPPMS\b|\bRMS\b)|radiologically isolated|demyelinat,3233033119
+Breast cancer,700.8,792.6,0.84,25,,0,588.22,642.72,0.9,,"mammary (carcinoma|tumou?r)|(?-i:\bTNBC\b)|breast malignan|(?-i:HER2).{0,3}positive",3233033119
+Non-Hodgkin lymphoma,375.0,415.6,0.8,25,,0,318.59,339.83,0.84,,(?-i:DLBCL)|diffuse large b|follicular lymph|mantle cell|marginal zone|burkitt|t.?cell lymph|small lymphocytic|lymphoplasmacytic|waldenstr|mycosis fungoides|sezary,3233033119
+Crohn's disease,70.6,122.6,0.8,25,0.38,25,56.08,92.86,0.9,0.46,inflammatory bowel disease|(?-i:\bIBD\b)|perianal fistul,3233033119
+Melanoma,135.2,146.0,0.48,25,,0,94.66,95.86,0.48,,melanocytic (neoplasm|tumou?r),3233033119
+Prostate cancer,305.2,333.2,0.9,25,,0,261.02,278.22,0.96,,"castrat.{0,20}resistant|(?-i:mCSPC|nmCRPC)|prostatic (adeno)?carcinoma|prostatic neoplasm|(?-i:\bPSMA\b)",3233033119
+Infertility,91.0,140.6,0.94,25,0.84,25,77.68,114.46,0.96,0.94,embryo transfer|ovarian stimulation|fertility treatment|male factor|azoospermi|recurrent implantation failure|poor ovarian response|intrauterine insemination|(?-i:\bIUI\b)|frozen.?thawed embryo|oocyte,3233033119
+Multiple myeloma,161.0,166.4,0.84,25,,0,140.86,143.66,0.94,,plasma cell (myeloma|neoplasm)|(?-i:\bRRMM\b|\bNDMM\b)|smou?ldering,3233033119
+ME/CFS,10.4,16.2,0.78,25,0.24,25,8.73,10.56,0.82,0.22,chronic fatigue|post.?viral fatigue|(?-i:\bSEID\b),3233033119
+Tension-type headache,9.2,13.8,0.86,25,,0,7.81,10.09,0.89,,(?=.*headache)(?=.*(tension|muscle contraction|pericranial|myofascial)),3233033119
+Conduct disorder,7.6,13.0,0.54,25,0.3,25,3.26,5.05,0.6,0.47,conduct problem|conduct disorders|antisocial behavio|callous.?unemotional|disruptive behavio,3233033119
+
+round 3 (fixed search),base_weighted_per_year,wider_weighted_per_year,base_on_topic_weighted,added_on_topic_weighted,fix
+Melanoma,82.8,84.0,0.69,,"{""inc"": ""(?<!non-)(?<!non )melanoma"", ""exc"": ""uveal|ocular|choroidal|conjunctival|mucosal"", ""title_exc"": ""uveal|ocular|choroidal|conjunctival|mucosal""}"
+Invasive non-typhoidal Salmonella,0.03,0.42,1.0,1.0,"{""title_exc"": ""tumou?r|cancer|carcinoma|effusion|malignan""}"
+Conduct disorder,1.8,4.08,0.75,0.47,"{""inc"": ""conduct disorder|conduct problem|disruptive behavio(u)?r disorder"", ""exc"": ""attention.deficit and disruptive|dementia|alzheimer"", ""title_exc"": ""dementia|alzheimer""}"
 
 disease,sample,nct_id,title [conditions],verdict
 Acute glomerulonephritis,added,NCT04846010,"Recovering Damaged Cells for Sequelae Caused by COVID-19, SARS-CoV-2  [Sequelae of; Infection; Post Infection Glomerulonephritis; Post-Infectious Peripheral Neur]",borderline
