@@ -644,7 +644,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      Made as a stand-alone page in a separate session (v11.2) and moved into the catalog (v11.3: "How it's built" moved from a tab to the bottom;
      v11.6: Japan, South Korea and Israel added to the countries; v11.7: sticky Sections menu,
      flowchart, 2040 folded, sensitivity rows link to their steps, sections reordered;
-     v11.8: one method for every sensitivity analysis, YLD/YLL, data/judgement marks, step links, changelog). The Monte Carlo code is global_burden/me_model.py.
+     v11.8: one method for every sensitivity analysis, YLD/YLL, data/judgement marks, step links, changelog;
+     v11.9: comparison with the Australian Burden of Disease Study 2026). The Monte Carlo code is global_burden/me_model.py.
      tools/build_catalog.py puts the model output
      (global_burden/model_output_2026-11-28.json) in place of the data placeholder. Shown on the topic page only.
      Element ids start with gme- and all styles sit under .gme, so they don't clash with the page.
@@ -1183,7 +1184,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   </div>
 
   <div class="dists">
-    <div class="panel" data-dl="global-mecfs-people" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+    <div class="panel" data-dl="global-mecfs-people" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.9" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-casesLabel">People living with it</div>
       <div class="big"><span class="n" id="gme-casesN"></span><span class="u" id="gme-casesU"></span></div>
       <div class="range" id="gme-casesR"></div>
@@ -1191,7 +1192,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
       <div class="ages" id="gme-aCases" hidden></div>
       <div class="note" id="gme-casesNote"></div>
     </div>
-    <div class="panel" data-dl="global-mecfs-dalys" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+    <div class="panel" data-dl="global-mecfs-dalys" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.9" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-dalyLabel">Disease burden per year</div>
       <div class="big"><span class="n" id="gme-dalyN"></span><span class="u" id="gme-dalyU"></span></div>
       <div class="range" id="gme-dalyR"></div>
@@ -1202,7 +1203,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   </div>
 
   <div id="gme-results" class="stack">
-  <section id="gme-splitSec" data-dl="global-mecfs-where-cases-come-from" data-dl-title="" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <section id="gme-splitSec" data-dl="global-mecfs-where-cases-come-from" data-dl-title="" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.9" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h2 id="gme-splitTitle">Where the cases come from</h2>
     <div class="split" id="gme-split"></div>
     <div class="legend" id="gme-legend"></div>
@@ -1213,14 +1214,14 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
     <h2 id="gme-eulerTitle">How the conditions overlap</h2>
     <p class="lede" id="gme-eulerLede"></p>
     <div class="eulers">
-      <figure class="panel eufig" data-dl="global-mecfs-overlap-people" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">People</div><svg class="euler" id="gme-euP" role="img" aria-label="Overlap of ME/CFS and long COVID, people"></svg><div class="euleg" id="gme-euPl"></div></figure>
-      <figure class="panel eufig" data-dl="global-mecfs-overlap-dalys" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">Disease burden per year</div><svg class="euler" id="gme-euB" role="img" aria-label="Overlap of ME/CFS and long COVID, disease burden"></svg><div class="euleg" id="gme-euBl"></div></figure>
+      <figure class="panel eufig" data-dl="global-mecfs-overlap-people" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.9" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">People</div><svg class="euler" id="gme-euP" role="img" aria-label="Overlap of ME/CFS and long COVID, people"></svg><div class="euleg" id="gme-euPl"></div></figure>
+      <figure class="panel eufig" data-dl="global-mecfs-overlap-dalys" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.9" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">Disease burden per year</div><svg class="euler" id="gme-euB" role="img" aria-label="Overlap of ME/CFS and long COVID, disease burden"></svg><div class="euleg" id="gme-euBl"></div></figure>
     </div>
     <div class="note" id="gme-eulerNote"></div>
   </section>
   </div>
 
-  <section id="gme-countries" hidden data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8">
+  <section id="gme-countries" hidden data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.9">
     <p class="lede" id="gme-ctryLede"></p>
     <div class="ctab" id="gme-ctryTable"></div>
     <div class="note" id="gme-ctryNote"></div>
@@ -1231,7 +1232,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
       <h2>How the estimate is built</h2>
       <p class="lede">Nobody has counted people with ME/CFS worldwide. So the model starts from the best studies in a few countries and corrects them step by step. Each correction is a range, not a single number. The computer draws from all the ranges 300,000 times, which gives the spread you see in the charts.</p>
       <p class="lede">Each step is marked <span class="tag d">data</span>, <span class="tag j">judgement</span> or <span class="tag dj">data + judgement</span>.</p>
-      <div class="panel gfl-panel" data-dl="mecfs-model-flowchart" data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8"><h3 class="gfl-h">The model at a glance</h3><p class="gfl-sub" id="gme-flowSub"></p><div class="gfl" id="gme-flow" role="figure" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></div></div>
+      <div class="panel gfl-panel" data-dl="mecfs-model-flowchart" data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.9"><h3 class="gfl-h">The model at a glance</h3><p class="gfl-sub" id="gme-flowSub"></p><div class="gfl" id="gme-flow" role="figure" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></div></div>
       <p class="flow-cap" id="gme-flowCap"></p>
     </section>
 
@@ -1293,6 +1294,10 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
       <p class="lede">A disability weight says how much health a condition takes away, from 0 (none) to 1 (as bad as death). A year lived with a weight of 0.4 counts as losing 0.4 healthy years. The Global Burden of Disease study sets its weights by asking thousands of people to compare short descriptions of health states. Nobody has done this for ME/CFS. So we matched each severity level to states with similar loss of function that do have a weight.</p>
       <div id="gme-dwRows"></div>
       <div class="callout" id="gme-dwNote"></div>
+      <details class="fold fsub anchor" id="gme-abds"><summary><h3>Compared with Australia's burden study</h3><span class="fold-hint"></span></summary>
+        <p class="lede">The Australian Burden of Disease Study 2026 counted ME/CFS for the first time since 2003. It had no measured weight either, so it combined existing Global Burden of Disease weights (the 2013 update) for the symptoms at each level: PEM, cognitive problems, pain, orthostatic intolerance and sleep problems. Both sets are judgement on the same scale.</p>
+        <div id="gme-abdsRows"></div>
+      </details>
       <div id="gme-yll" class="anchor"><div id="gme-yllRow"></div></div>
     </section>
 
@@ -1352,6 +1357,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
       <summary><h2>Changes</h2><span class="fold-hint"></span></summary>
       <p class="lede">The model is a living work: it changes when new evidence or criticism comes in.</p>
       <div class="chg">
+        <div class="row"><div class="q">v11.9 · 17 Dec 2026</div><div class="why">Comparison with the Australian Burden of Disease Study 2026 added under "How much health is lost": its disability weights, prevalence and burden for Australia next to ours. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.8 · 8 Dec 2026</div><div class="why">Sensitivity analyses redone with one method, for each part and for the whole model; before, they covered only the US study route. Years lived with disability and years of life lost shown apart. Each step marked as data, judgement, or both. Steps can be linked to. The flowchart shows 90% ranges, can be downloaded and replaces the distribution chart on the homepage. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.7 · 8 Dec 2026</div><div class="why">Sections menu, flowchart of the model, and sections regrouped. The 2040 projection, national figures and sources are folded. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.6 · 28 Nov 2026</div><div class="why">Japan, South Korea and Israel added to the national figures. The model code is published with the page. Other numbers unchanged.</div></div>
@@ -1364,7 +1370,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
 
   <div class="gme-foot">
     <span>Population by age: UN World Population Prospects 2024. Reference diseases: people from GBD 2021 studies and WHO; disease burden from GBD 2023. No population study has ever applied ICC, so the ICC figures rest on ratios from patient samples. Seed 20260821.</span>
-    <span class="ver">v11.8</span>
+    <span class="ver">v11.9</span>
   </div>
   <div class="credit-row"><span class="who"><b>Siebe Rozendal</b><i>·</i><span class="pub">How To Solve A Disease?</span></span><a class="lic" href="#licence">CC BY 4.0</a></div>
 </div>
@@ -1984,6 +1990,31 @@ function renderExplain(c) {
   const C = D.criteria[c];
   byId("dwNote").innerHTML =
     `With the ${c} severity mix, the average weight is ${C.dw[1].toFixed(2)} (${C.dw[0].toFixed(2)}–${C.dw[2].toFixed(2)}). The range allows for two kinds of error: each matched weight could be 20% too high or too low, and the share of severe and very severe cases could be 30% lower or 40% higher than assumed (${pct(C.sev_share[0])}–${pct(C.sev_share[2])} instead of ${pct(C.sev_share[1])}). The first matters more. Shifting the severe share moves the average by only about 5%, because most people sit in the moderate level. We left out quality-of-life scores (EQ-5D) measured in ME/CFS patients, because they are on a different scale and there is no reliable way to convert them. They point the same way, though: on the same questionnaire, ME/CFS scored worse than multiple sclerosis and stroke (Hvidberg 2015).`;
+  // v11.9: comparison with the Australian Burden of Disease Study 2026 (AIHW). Its numbers are typed in from the report.
+  {
+    const AU = [0.073, 0.352, 0.465, 0.649], AU_YLD = 57248, AU_N = 220000;   // AU_N: 950 per 100,000 aged 13+ (about 23.2M people)
+    const auAvg = mix.reduce((s, m, i) => s + m * AU[i], 0) / 100, w = C.dw[1];
+    const mildOnly = w - mix[0] / 100 * (SEV.tiers[0][2] - AU[0]);
+    const N = C.nat.Australia["2026"], pop = D.lc.nat.Australia.pop[0], RT = st.route;
+    const RN = { rec: "US study route", lc: "UK survey route", both: "both routes averaged" }[RT];
+    const vs = (a, b) => `${a} / ${b}`;
+    const notes = [
+      `Australia: "fatigue or milder PEM and cognitive symptoms". The largest gap. Our mild level means about half of former activity. Australia's mild group also holds people who said ME/CFS does not limit their core activities, so it covers lighter illness. Nobody has measured a weight for mild ME/CFS. With Australia's mild weight and ours for the other levels, the ${c} average would be ${mildOnly.toFixed(2)} instead of ${w.toFixed(2)}.`,
+      "Australia: PEM, pain, orthostatic intolerance and cognitive impairment. About the same.",
+      "Australia: moderate, plus sleep problems and more pronounced cognitive impairment. Ours is higher, matched to severe Parkinson's.",
+      "Australia: severe, plus significant care needs and severe cognitive dysfunction. Ours is higher, matched to severe multiple sclerosis."
+    ];
+    byId("abdsRows").innerHTML =
+      SEV.tiers.map((t, i) => row(t[0], vs(t[2].toFixed(2), AU[i].toFixed(3)), "ours / Australia", notes[i])).join("") +
+      row("Average weight", vs(w.toFixed(2), auAvg.toFixed(2)), `${c} mix, ours / Australia's weights`,
+        `Australia's weights on our ${c} severity mix. Australia's own average is about 0.26: 57,248 years lived with disability among about 220,000 people, after an adjustment for people who have several diseases at once. Its severity mix comes from the 2018 ABS Survey of Disability, Ageing and Carers, which the AIHW says leans mild and misses very severe patients.`) +
+      row("Long COVID", vs(D.lc.dw[1].toFixed(2), "0.033"), "average, ours / Australia",
+        `Australia uses one weight for all long COVID (Howe 2023), about our weight for long COVID that does not limit people (${D.lc.dw_lv[2][1].toFixed(2)}). Australia's ME/CFS count comes from studies before the pandemic, so post-COVID ME is either missing from it or counted at this long COVID weight.`) +
+      row("People, Australia", vs(pct(N.A[1] / pop, 2), pct(AU_N / pop, 2)), `all ages, ours (classic ${c}) / Australia`,
+        `Australia: 950 per 100,000 aged 13 and over, from the Lim 2020 review, before the pandemic: about 220,000 people. We passed over that figure because it pools questionnaire surveys with doctors' diagnoses (<a class="jump" href="#sources" data-go="sources">why these sources</a>). Ours: ${fmtN(N.A[1])} with classic ${c}, so Australia's figure is ${(AU_N / N.A[1]).toFixed(1)} times ours; ${fmtN(N.tot[RT][1])} with post-COVID ME added (${RN}).`) +
+      row("Burden, Australia", vs(fmtN(N.A_daly[1]), fmtN(AU_YLD)), `per year, ours (classic ${c}) / Australia`,
+        `Australia's figure is years lived with disability only; ours adds ${pct(S.yllr[1])} for early death. With post-COVID ME added (${RN}), ours is ${fmtN(N.tot_daly[RT][1])}. Australia counts more people at lighter weights.`);
+  }
 }
 
 const CITES = [
@@ -2024,6 +2055,8 @@ const CITES = [
   ["Xie 2024", "https://www.sciencedaily.com/releases/2024/07/240717204059.htm"],
   ["Bowe 2022", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671810/"],
   ["Pagel 2024", "https://christinapagel.substack.com/p/updated-estimates-of-long-covid-in"],
+  ["Australian Burden of Disease Study 2026", "https://www.aihw.gov.au/reports/burden-of-disease/australian-burden-of-disease-study-2026"],
+  ["Howe 2023", "https://doi.org/10.1093/ije/dyad033"],
   ["Lim 2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7038594/"],
   ["ONS March 2023", "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddiseases/bulletins/prevalenceofongoingsymptomsfollowingcoronaviruscovid19infectionintheuk/30march2023"],
   ["ONS 2023", "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/conditionsanddiseases/bulletins/newonsetselfreportedlongcovidaftercoronaviruscovid19reinfectionintheuk/23february2023"],
@@ -2225,7 +2258,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v103 · built 2026-12-17</span>
+  <span class="ver">v104 · built 2026-12-17</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

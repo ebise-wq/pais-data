@@ -339,6 +339,9 @@
   step (the page script's own hash handler skips them). Flowchart adjustments folded (`flowOpen`). National figures,
   sources and the new "Changes" list (update it with every model or page change) are folded. YLD and YLL shown apart.
   Rerunning `me_model.py` must leave every earlier number unchanged (it did on 2026-12-08: only keys were added).
+- v104 (fragment v11.9, user's request): a folded "Compared with Australia's burden study" panel under "How much health is
+  lost" (`#gme-abds`, rows built in `renderExplain()`): the AIHW's ABDS 2026 ME/CFS weights, long COVID weight, prevalence
+  and burden for Australia next to ours. AIHW numbers are typed in (constants `AU`, `AU_YLD`, `AU_N`); README has the table.
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
