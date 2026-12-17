@@ -146,6 +146,15 @@
 - Download footer: when the credit row is wider than the chart ("As on screen" on a phone), "CC BY 4.0" moves to its own
   line (v58). The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
+- Scatter plot zoom (v103, user's request): every scatter plot (papers / trials vs burden, NIH / Horizon Europe funding vs
+  burden, R&D output vs budget) zooms with the mouse wheel or a trackpad pinch over the plot and with a two-finger pinch on
+  phones; a mouse drag (or moving the two fingers) pans; "Reset zoom" (top left of the plot) or a double-click goes back.
+  One finger still scrolls the page, and the wheel still scrolls it while the page is already scrolling or the chart is fully
+  zoomed out. Shared code: `ZOOM_JS` (`window.plotZoom`) in the head of every page, so it exists before the fragments draw.
+  Each chart asks `plotZoom.view(host, key, [x0, x1, y0, y1])` (axis units, log10 on log axes) for the window and calls
+  `plotZoom.on(host, plot box, redraw)` after drawing; the zoom resets when `key` (the reader's choices) changes. Unzoomed,
+  the charts draw exactly as before (checked: identical SVG). Zoomed: only dots inside the plot, finer ticks, up to 60 names,
+  labels keep clear of the reset button; downloads show the zoomed view (file name gets "zoomed").
 - An interactive with `"overview": false` shows on its topic page only; the overview gets a link line
   (text from `"more"`). With `"overview": {"html": ..., "pick": {"name": "a/b/c", ...}}` the overview
   shows that small fragment instead, given only the picked parts of the data (slash paths into the JSON).

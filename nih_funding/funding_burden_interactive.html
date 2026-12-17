@@ -333,23 +333,29 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   const vis=P.filter(p=>shown(p.r));
   let xd,yd;
   if(LOG){xd=FN().lx[V()];yd=FN().ly;}else{xd=[0,ZX[V()][ZOOM]];yd=[0,FN().zy[ZOOM]];}
-  const zeros=LOG&&vis.some(p=>p.n===0),lane=zeros?fs+14:0;  // log scale: diseases with no funding sit in a lane at the bottom
   const fx=v=>LOG?Math.log10(v):v,fy=v=>LOG?Math.log10(Math.max(v,1e-9)):v;
+  // pinch or wheel zoom (plotZoom, page head script): a window inside these ranges; it resets when the reader changes the chart
+  const PZ=window.plotZoom,zh=opt?$(id):host,zd=[fx(xd[0]),fx(xd[1]),fy(yd[0]),fy(yd[1])],zv=PZ.view(zh,[FUND,V(),SCALE,ZOOM].join('|'),zd),ZM=PZ.zoomed(zh);
+  if(ZM){const iv=v=>LOG?Math.pow(10,v):v;xd=[iv(zv[0]),iv(zv[1])];yd=[iv(zv[2]),iv(zv[3])];}
+  // log scale: diseases with no funding sit in a lane at the bottom (zoomed: only while the window reaches the bottom)
+  const zeros=LOG&&vis.some(p=>p.n===0)&&(!ZM||zv[2]<=zd[2]+1e-9),lane=zeros?fs+14:0;
   const yTicks=[];
-  if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(yd[0])));t<=yd[1]*1.0001;t*=10)yTicks.push(t);}else yTicks.push(...linTicks(yd[1]));
+  if(ZM)yTicks.push(...(LOG?PZ.logTicks(zv[2],zv[3]):PZ.linTicks(yd[0],yd[1])));
+  else if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(yd[0])));t<=yd[1]*1.0001;t*=10)yTicks.push(t);}else yTicks.push(...linTicks(yd[1]));
   const yLab=v=>v===0?'0':fmtN(v);
   {const mc=document.createElement('canvas').getContext('2d');mc.font=fs+'px '+getComputedStyle(host).fontFamily;
    M.l=Math.ceil(Math.max(...yTicks.concat(zeros?[0]:[]).map(v=>mc.measureText(yLab(v)).width)))+10;}
   const lx=v=>M.l+(fx(v)-fx(xd[0]))/(fx(xd[1])-fx(xd[0]))*(W-M.l-M.r);
   const ly=v=>H-M.b-lane-(fy(v)-fy(yd[0]))/(fy(yd[1])-fy(yd[0]))*(H-M.t-M.b-lane);
   const laneY=H-M.b-lane/2,py=p=>zeros&&p.n===0?laneY:ly(p.n);
-  const xs=[],l0=Math.log10(LOG?xd[0]:Math.max(1,xd[1]/1e5)),l1=Math.log10(xd[1]);
+  const xs=[],l0=Math.log10(LOG?xd[0]:Math.max(1,xd[0],xd[1]/1e5)),l1=Math.log10(xd[1]);
   for(let i=0;i<=80;i++)xs.push(Math.pow(10,l0+i/80*(l1-l0)));
-  if(!LOG)for(let i=1;i<=80;i++)xs.push(i/80*xd[1]);
+  if(!LOG)for(let i=1;i<=80;i++)xs.push(xd[0]+i/80*(xd[1]-xd[0]));
   xs.sort((a,b)=>a-b);
   const cid=(opt?'x':'')+'cp-'+id;
   const clip=el('clipPath',{id:cid},el('defs',{},svg));el('rect',{x:M.l,y:M.t,width:W-M.l-M.r,height:H-M.t-M.b},clip);
-  const xTicks=[];if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(xd[0])-1e-9));t<=xd[1]*1.0001;t*=10)xTicks.push([t,fmtD(t)]);}else linTicks(xd[1]).forEach(v=>xTicks.push([v,fmtTick(v)]));
+  const xTicks=[];if(ZM)(LOG?PZ.logTicks(zv[0],zv[1]):PZ.linTicks(xd[0],xd[1])).forEach(v=>xTicks.push([v,LOG?fmtD(v):fmtTick(v)]));
+  else if(LOG){for(let t=Math.pow(10,Math.ceil(Math.log10(xd[0])-1e-9));t<=xd[1]*1.0001;t*=10)xTicks.push([t,fmtD(t)]);}else linTicks(xd[1]).forEach(v=>xTicks.push([v,fmtTick(v)]));
   xTicks.forEach(([v,t])=>{
     el('line',{x1:lx(v),x2:lx(v),y1:M.t,y2:H-M.b,stroke:C.grid},svg);
     el('text',{x:lx(v),y:H-M.b+18,'text-anchor':'middle','font-size':fs,fill:C.muted},svg).textContent=t;});
@@ -372,14 +378,16 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   TI.forEach(it=>it.k==='common'?drawTrend(X.F.common,C.trend,null,.16):drawTrend(X.F[it.k],C.teal,'6 5',.10));
   const tr=(X.F[X.k]||X.F.common).t;
   // highlight: drop line from ME/CFS to its trend
-  const meHi=!!me&&hl('m')&&(LOG||(me.d<=xd[1]&&me.n<=yd[1])),showAll=meHi&&TSHOW[REF];
-  const hx=showAll?lx(me.d):-99,hy=showAll?py(me):0,hty=showAll?ly(me.t):0;
+  const inBox=(x,y)=>x>=M.l-.5&&x<=W-M.r+.5&&y>=M.t-.5&&y<=H-M.b+.5;  // zoomed: only what is inside the plot
+  const meHi=!!me&&hl('m')&&(ZM?inBox(lx(me.d),py(me)):(LOG||(me.d<=xd[1]&&me.n<=yd[1]))),showAll=meHi&&TSHOW[REF];
+  const hx=showAll?lx(me.d):-99,hy=showAll?py(me):0,hty=showAll?(ZM?Math.max(M.t,Math.min(H-M.b-lane,ly(me.t))):ly(me.t)):0;
   if(showAll)el('line',{x1:hx,x2:hx,y1:hy-9,y2:hty+3,stroke:C.coral,'stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
   const inView=p=>LOG||(p.d<=xd[1]&&p.n<=yd[1]);
-  const pts=vis.filter(inView).map(p=>({p,r:p.r,x:lx(p.d),y:py(p),rad:4}));
+  const pts=vis.filter(p=>ZM||inView(p)).map(p=>({p,r:p.r,x:lx(p.d),y:py(p),rad:4})).filter(q=>!ZM||inBox(q.x,q.y));
   const boxes=[showAll?{x:hx-3,y:Math.min(hty,hy),w:6,h:Math.abs(hy-hty)}:{x:-99,y:-99,w:0,h:0}];
   pts.forEach(q=>boxes.push({x:q.x-q.rad-1,y:q.y-q.rad-1,w:2*q.rad+2,h:2*q.rad+2}));
   const ptBoxes=boxes.slice(1);
+  if(ZM)boxes.push({x:M.l,y:M.t-4,w:116,h:38});  // the "Reset zoom" button: labels keep clear of it
   const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
   const special=r=>r.kind==='m'||r.kind==='l';
   pts.slice().sort((a,b)=>(hl(a.r.kind)&&special(a.r)?1:0)-(hl(b.r.kind)&&special(b.r)?1:0)).forEach(q=>{const c=col(q.r.kind),h=special(q.r)&&hl(q.r.kind);
@@ -407,7 +415,7 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   const cand=pts.filter(q=>(isComp(q.r)||q.r.kind==='h')&&q.p.n>0).sort((a,b)=>(b.r.kind==='h')-(a.r.kind==='h')||Math.abs(Math.log(b.p.sf))-Math.abs(Math.log(a.p.sf)));
   const mq=pts.find(q=>q.p===me);
   const order=(meHi&&mq?[mq]:[]).concat(cand);
-  let placed=0;const cap=narrow?6:12;
+  let placed=0;const cap=ZM?60:narrow?6:12;  // zoomed in: name every dot that has room
   order.forEach(q=>{
     const isMe=q.p===me,big=isMe;if(!big&&placed>=cap)return;
     if(isMe&&compact){  // short drop line: name and shortfall to the right of the dot (1, 2 or 3 lines), left only if none fits
@@ -454,6 +462,7 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
     c.addEventListener('click',on);c.addEventListener('focus',on);
     c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
   });
+  if(!opt)PZ.on(host,{l:M.l,t:M.t,r:W-M.r,b:H-M.b-lane},()=>scatter(id));
 }
 
 // ---------- ranking: every comparator + ME/CFS, then the rows not in the trend
@@ -590,7 +599,7 @@ function exportPng(pid,square){
     const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
     const hid=CATS.some(([k])=>HIDE.has(k));
     cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
-      a.download=[FN().stem+'-vs-'+(V()==='us'?'us':'global')+'-burden',SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:''),hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
+      a.download=[FN().stem+'-vs-'+(V()==='us'?'us':'global')+'-burden',SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:''),window.plotZoom.zoomed(host)?'zoomed':'',hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');
   };
   img.src=url;

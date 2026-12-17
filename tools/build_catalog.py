@@ -728,7 +728,178 @@ OLD_HOST = f"{REPO.split('/')[0]}.github.io"
 MOVE_JS = ("" if OLD_HOST in SITE else
            f'<script>if(location.hostname==="{OLD_HOST}")location.replace("{SITE}"+location.pathname.replace(/^\\/{REPO.split("/")[1]}\\/?/,"")+location.search+location.hash);</script>\n')
 
-HEAD = MOVE_JS + f"""<title>{e(CAT['title'] + ' · ' + CAT['subtitle'])}</title>
+# Zoom for the scatter plots (v103, user's request): the mouse wheel or a trackpad pinch over the plot, a two-finger
+# pinch on a touch screen; drag with the mouse (or move the two fingers) to pan; double-click or "Reset zoom" to go
+# back. One finger still scrolls the page, and the wheel still scrolls it while the page is already scrolling or the
+# chart is fully zoomed out. In the head, so it exists before the fragments draw. Charts keep their own drawing:
+# they ask plotZoom.view() for the window to draw (in axis units: log10 on log axes) and call plotZoom.on() after each
+# draw with the plot area in svg pixels.
+ZOOM_JS = """<script>
+(function () {
+  var MAXZ = 50, lastScroll = 0, lastWheel = 0;
+  addEventListener("scroll", function () { lastScroll = Date.now(); }, { passive: true, capture: true });
+  function shift(a, w, lo, hi) { a = Math.max(lo, Math.min(hi - w, a)); return [a, a + w]; }
+  var Z = window.plotZoom = {
+    // d = the full window [x0, x1, y0, y1]; key = the reader's choices that make a new chart (zoom resets when it changes)
+    view: function (host, key, d) {
+      if (host.pzKey !== key) { host.pzKey = key; host.pz = null; }
+      host.pzD = d.slice();
+      var z = host.pz;
+      if (z) {
+        var x = shift(z[0], Math.min(z[1] - z[0], d[1] - d[0]), d[0], d[1]), y = shift(z[2], Math.min(z[3] - z[2], d[3] - d[2]), d[2], d[3]);
+        host.pz = [x[0], x[1], y[0], y[1]];
+        if (!Z.zoomed(host)) host.pz = null;
+      }
+      return (host.pz || d).slice();
+    },
+    zoomed: function (host) {
+      var z = host.pz, d = host.pzD;
+      return !!(z && d) && (z[1] - z[0] < (d[1] - d[0]) * 0.999 || z[3] - z[2] < (d[3] - d[2]) * 0.999);
+    },
+    // box = the plot area {l, t, r, b} in svg pixels; redraw draws the chart again on the same host
+    on: function (host, box, redraw) {
+      host.pzBox = box; host.pzRedraw = redraw;
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      host.style.touchAction = "pan-x pan-y";  // the browser leaves pinches on the plot to us
+      if (!host.pzOn) { host.pzOn = 1; listen(host); }
+      var zm = Z.zoomed(host), svg = plotSvg(host);
+      host.classList.toggle("pz-zoomed", zm);
+      if (zm && svg) {
+        var b = document.createElement("button"), sr = svg.getBoundingClientRect(), hr = host.getBoundingClientRect(), k = sr.width / svg.viewBox.baseVal.width;
+        b.type = "button"; b.className = "pz-reset"; b.textContent = "Reset zoom";
+        b.style.left = (sr.left - hr.left + box.l * k + 6) + "px"; b.style.top = (sr.top - hr.top + box.t * k + 6) + "px";
+        b.addEventListener("click", function (e) { e.stopPropagation(); host.pz = null; schedule(host); });
+        host.appendChild(b);
+      }
+      // a pinch's first touch targets stay in the page (hidden) while the chart redraws, so their touch events still arrive
+      if (host.pzHold) {
+        host.pzHold.forEach(function (n) { if (!n.isConnected) host.pzKeep.appendChild(n); });
+        host.appendChild(host.pzKeep);
+      }
+    },
+    // ticks for a zoomed log axis from 10^lo to 10^hi: powers of ten, or finer as the window narrows
+    logTicks: function (lo, hi) {
+      var sets = [[1], [1, 3], [1, 2, 5], [1, 2, 3, 5], [1, 1.5, 2, 3, 5, 7], [1, 2, 3, 4, 5, 6, 7, 8, 9]];
+      for (var s = 0; s < sets.length; s++) {
+        var out = [];
+        for (var e = Math.floor(lo); e <= Math.ceil(hi); e++) sets[s].forEach(function (m) {
+          var v = +(m * Math.pow(10, e)).toPrecision(3), l = Math.log10(v);
+          if (l >= lo - 1e-9 && l <= hi + 1e-9) out.push(v); });
+        if (out.length >= 3) return out;
+      }
+      return Z.linTicks(Math.pow(10, lo), Math.pow(10, hi));
+    },
+    linTicks: function (lo, hi) {
+      var raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / p, st = (r < 1.5 ? 1 : r < 3.5 ? 2 : 5) * p, out = [];
+      for (var v = Math.ceil(lo / st - 1e-9) * st; v <= hi + st * 1e-6; v += st) out.push(+v.toPrecision(12));
+      return out;
+    }
+  };
+  function plotSvg(host) { return host.querySelector(":scope > svg"); }
+  function schedule(host) {
+    if (host.pzRaf) return;
+    host.pzRaf = requestAnimationFrame(function () { host.pzRaf = 0; if (host.pzRedraw) host.pzRedraw(); });
+  }
+  function cur(host) { return (host.pz || host.pzD).slice(); }
+  function set(host, z) {
+    var d = host.pzD, x = shift(z[0], z[1] - z[0], d[0], d[1]), y = shift(z[2], z[3] - z[2], d[2], d[3]);
+    host.pz = [x[0], x[1], y[0], y[1]];
+    if (!Z.zoomed(host)) host.pz = null;
+    schedule(host);
+  }
+  // a point on screen as a share of the plot's width (u, from the left) and height (v, from the bottom)
+  function at(host, cx, cy) {
+    var svg = plotSvg(host), b = host.pzBox;
+    if (!svg || !b) return null;
+    var r = svg.getBoundingClientRect(), k = r.width / svg.viewBox.baseVal.width, x = (cx - r.left) / k, y = (cy - r.top) / k;
+    return { u: (x - b.l) / (b.r - b.l), v: (b.b - y) / (b.b - b.t), pw: (b.r - b.l) * k, ph: (b.b - b.t) * k,
+             inside: x >= b.l && x <= b.r && y >= b.t && y <= b.b };
+  }
+  // window z zoomed in f times around the point (u0, v0), that point then moved to (u1, v1)
+  function zoomed(z, d, f, u0, v0, u1, v1) {
+    var out = [];
+    [[0, u0, u1], [2, v0, v1]].forEach(function (a) {
+      var i = a[0], full = d[i + 1] - d[i], w0 = z[i + 1] - z[i], p = z[i] + a[1] * w0, w = Math.min(full, Math.max(full / MAXZ, w0 / f));
+      out[i] = p - a[2] * w; out[i + 1] = out[i] + w;
+    });
+    return out;
+  }
+  function listen(host) {
+    host.addEventListener("wheel", function (e) {
+      if (!host.pzD || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var p = at(host, e.clientX, e.clientY);
+      if (!p || !p.inside) return;
+      var now = Date.now(), going = now - lastWheel < 300;
+      if (!e.ctrlKey && !going && now - lastScroll < 400) return;  // the page is scrolling: let it go on
+      var dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1), f = Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0025));
+      if (f < 1 && !Z.zoomed(host) && !going && !e.ctrlKey) return;  // fully zoomed out: the wheel scrolls the page
+      e.preventDefault(); lastWheel = now;
+      set(host, zoomed(cur(host), host.pzD, f, p.u, p.v, p.u, p.v));
+    }, { passive: false });
+    // mouse: drag to pan once zoomed in; a drag is not a click on a dot
+    var drag = null;
+    host.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !Z.zoomed(host) || e.target.closest(".pz-reset")) return;
+      var p = at(host, e.clientX, e.clientY);
+      if (p && p.inside) drag = { x: e.clientX, y: e.clientY, z: cur(host), pw: p.pw, ph: p.ph, id: e.pointerId, moved: false };
+    });
+    host.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y, z = drag.z;
+      if (!drag.moved) {
+        if (dx * dx + dy * dy < 16) return;
+        drag.moved = true; host.classList.add("pz-drag");
+        try { host.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      var sx = (z[1] - z[0]) * dx / drag.pw, sy = (z[3] - z[2]) * dy / drag.ph;
+      set(host, [z[0] - sx, z[1] - sx, z[2] + sy, z[3] + sy]);
+    });
+    var end = function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) { host.pzNoClick = Date.now(); host.classList.remove("pz-drag"); }
+      drag = null;
+    };
+    host.addEventListener("pointerup", end); host.addEventListener("pointercancel", end);
+    host.addEventListener("click", function (e) {
+      if (host.pzNoClick && Date.now() - host.pzNoClick < 400 && !e.target.closest(".pz-reset")) { e.stopPropagation(); e.preventDefault(); }
+      host.pzNoClick = 0;
+    }, true);
+    host.addEventListener("dblclick", function (e) {
+      var p = at(host, e.clientX, e.clientY);
+      if (Z.zoomed(host) && p && p.inside) { host.pz = null; schedule(host); }
+    });
+    // touch: two fingers zoom and pan; one finger is left to the page
+    var pinch = null;
+    var two = function (e) { return [].filter.call(e.touches, function (t) { return host.contains(t.target) || (host.pzKeep && host.pzKeep.contains(t.target)); }); };
+    var mid = function (t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 }; };
+    var dist = function (t) { return Math.max(10, Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY)); };
+    host.addEventListener("touchstart", function (e) {
+      var t = two(e);
+      if (t.length !== 2 || !host.pzD) { pinch = null; return; }
+      var m = mid(t), p = at(host, m.x, m.y);
+      if (!p) return;
+      pinch = { z: cur(host), u: p.u, v: p.v, dist: dist(t) };
+      if (!host.pzKeep) { host.pzKeep = document.createElement("div"); host.pzKeep.hidden = true; }
+      host.pzHold = [];
+      t.forEach(function (x) { var n = x.target; while (n && n.parentNode !== host) n = n.parentNode; if (n && host.pzHold.indexOf(n) < 0) host.pzHold.push(n); });
+    }, { passive: true });
+    host.addEventListener("touchmove", function (e) {
+      if (!pinch || e.touches.length !== 2 || !e.cancelable) return;
+      e.preventDefault();
+      var t = e.touches, m = mid(t), p = at(host, m.x, m.y);
+      if (p) set(host, zoomed(pinch.z, host.pzD, dist(t) / pinch.dist, pinch.u, pinch.v, p.u, p.v));
+    }, { passive: false });
+    var tend = function (e) {
+      if (e.touches.length < 2) pinch = null;
+      if (!e.touches.length && host.pzHold) { host.pzHold = null; host.pzKeep.remove(); host.pzKeep.textContent = ""; }
+    };
+    host.addEventListener("touchend", tend); host.addEventListener("touchcancel", tend);
+    host.addEventListener("gesturestart", function (e) { e.preventDefault(); });  // Safari: a pinch on the chart does not zoom the page
+  }
+})();
+</script>"""
+
+HEAD = MOVE_JS + ZOOM_JS + f"""<title>{e(CAT['title'] + ' · ' + CAT['subtitle'])}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{e(CAT['tagline'])}">
 <meta property="og:type" content="website">
@@ -1031,6 +1202,13 @@ footer .licence b { color: var(--ink); font-weight: 600; }
 @container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
 @container (max-width: 312px) { .pfoot-src { font-size: 0.72rem; } .pfoot .credit-row { font-size: 0.72rem; } }
 .credit-row .lic:hover { color: var(--ink); }
+/* scatter plot zoom (plotZoom in the head script) */
+.pz-zoomed { cursor: grab; -webkit-user-select: none; user-select: none; }
+.pz-drag, .pz-drag * { cursor: grabbing !important; }
+.pz-reset { position: absolute; z-index: 4; font: 500 0.8rem var(--f-body); color: var(--ink); background: rgba(14, 42, 34, 0.88);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.7rem; cursor: pointer; }
+.pz-reset:hover { background: #1a3f33; }
+.pz-reset:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
 
 dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
 dialog.lb::backdrop { background: rgba(8, 30, 24, 0.97); }
@@ -1206,7 +1384,7 @@ window.srcHTML = function (t) {
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.pfoot,.credit-row" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
