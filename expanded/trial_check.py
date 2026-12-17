@@ -68,8 +68,10 @@ Outcome applies to the 176-disease comparison (more_diseases.py) and to the late
 Run from the repo root:
   python3 -I expanded/trial_check.py --sample   fetch, count, draw samples -> cache/trial_samples.json (prints them)
   python3 -I expanded/trial_check.py            with VERDICTS filled in -> trial_checks_<date>.csv
+  python3 -I expanded/trial_check.py --sample-extra   round 4: samples for the 4 diseases in EXTRA (prints them)
+  python3 -I expanded/trial_check.py --extra          with VERDICTS_EXTRA filled in: round 4 tables added to the CSV
 """
-import csv, datetime, json, os, re, secrets, sys, time, urllib.parse, urllib.request
+import csv, datetime, glob, json, os, re, secrets, sys, time, urllib.parse, urllib.request
 import random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -162,6 +164,27 @@ WIDE_Q = {
                         "disruptive behavior",
 }
 CHECK = list(WIDE)
+# Round 4 (2026-12-17, user's request; written before its numbers): with weighted counts, 4 diseases the check had not
+# read moved into the 10 furthest from the trials trend (176 diseases, each against its default trend): ascariasis and
+# neonatal sepsis below, glaucoma and macular degeneration above. Same steps as before, with the final scoring from the
+# start: (a) 25 random base trials, at least 70% on topic (weighted; "b" counts as on topic when its weight is below 1,
+# else half); (b) if the wider search finds more than half again (weighted), 25 random trials only it finds, at least
+# 70% on topic, for it to replace the base; (c) one fix for a search that fails, written down before its numbers.
+EXTRA = {
+    "Ascariasis": (r"soil.?transmitted helminth|(?-i:\bSTH\b)|intestinal (helminth|worm|parasit)|roundworm|deworm",
+                   "ascariasis OR soil-transmitted helminth OR intestinal helminth OR roundworm OR deworming"),
+    "Neonatal sepsis": (r"(neonat|newborn|preterm).{0,40}(sepsis|bacter(a)?emia|infection)|omphalitis|"
+                        r"possible serious bacterial infection|(?-i:\bPSBI\b)",
+                        "neonatal sepsis OR newborn sepsis OR neonatal infection OR neonatal bacteremia OR "
+                        "possible serious bacterial infection OR omphalitis"),
+    "Glaucoma": (r"intraocular pressure|(?-i:\bIOP\b|\bPOAG\b|\bOAG\b)|trabecul",
+                 "glaucoma OR ocular hypertension OR intraocular pressure OR trabeculectomy OR POAG"),
+    "Macular degeneration": (r"neovascular|wet (age|AMD)|(?-i:\bCNV\b)|drusen|macular atrophy",
+                             "macular degeneration OR neovascular AMD OR geographic atrophy OR "
+                             "choroidal neovascularization OR drusen"),
+}
+WIDE.update({k: v[0] for k, v in EXTRA.items()})
+WIDE_Q.update({k: v[1] for k, v in EXTRA.items()})
 FIX = {  # round 3: base pattern, exclusion, and title_exc (a trial whose brief title matches it is left out)
     "Melanoma": dict(inc=r"(?<!non-)(?<!non )melanoma", exc=r"uveal|ocular|choroidal|conjunctival|mucosal",
                      title_exc=r"uveal|ocular|choroidal|conjunctival|mucosal"),
@@ -379,5 +402,79 @@ def final():
     return rows
 
 
+VERDICTS_EXTRA = {}   # round 4 labels, one letter per sampled trial (filled in after sampling)
+SAMPLES_EXTRA = os.path.join(HERE, "cache", "trial_samples_extra.json")
+
+
+def sample_extra():
+    """Round 4: draw the samples (new random seed) and print them for labelling."""
+    seed = secrets.randbits(32); rnd = random.Random(seed)
+    out = {"seed": seed, "diseases": {}}
+    for n in EXTRA:
+        byid, base, wider = sets(n)
+        added = sorted(set(wider) - set(base))
+        e = {"base_per_year": len(base) / 5, "wider_per_year": len(wider) / 5,
+             "base_sample": rnd.sample(base, 25) if len(base) > 25 else base}
+        if len(wider) > 1.5 * len(base):
+            e["added_sample"] = rnd.sample(added, 25) if len(added) > 25 else added
+        e["titles"] = {k: show(byid[k]) for k in e["base_sample"] + e.get("added_sample", [])}
+        out["diseases"][n] = e
+        print(f"\n== {n}: base {e['base_per_year']:.1f}/yr, wider {e['wider_per_year']:.1f}/yr", flush=True)
+        for tag in ("base_sample", "added_sample"):
+            for i, k in enumerate(e.get(tag, []), 1):
+                print(f"  {tag[0]}{i:02d} {k} {e['titles'][k]}")
+    json.dump(out, open(SAMPLES_EXTRA, "w"), indent=1)
+
+
+def extra():
+    """Round 4 results (final scoring), as rows for the CSV."""
+    global FINAL
+    S = json.load(open(SAMPLES_EXTRA))
+    score = {"o": 1.0, "b": 0.5, "x": 0.0}
+    rows, labels = [], []
+    for n, e in S["diseases"].items():
+        sp = spec(n); byid, base, wider = sets(n, sp)
+        both = f"(?:{sp['inc']})|(?:{WIDE[n]})"
+        wb = {k: weight(byid[k], sp["inc"], sp["exc"]) for k in base}
+        wa = {k: weight(byid[k], both, sp["exc"]) for k in set(wider) - set(base)}
+        v = VERDICTS_EXTRA.get(n, {}); r = {}
+        for tag, W in (("base_sample", wb), ("added_sample", wa)):
+            pairs = [(W[k], 1.0 if c == "b" and W[k] < 1 else score[c]) for k, c in zip(e.get(tag, []), v.get(tag, ""))
+                     if k in W]
+            tot = sum(w for w, _ in pairs)
+            r[tag] = round(sum(w * c for w, c in pairs) / tot, 2) if tot else ""
+            labels += [[n, tag.split("_")[0], k, e["titles"][k], c] for k, c in zip(e.get(tag, []), v.get(tag, ""))]
+        bw, ww = sum(wb.values()) / 5, (sum(wb.values()) + sum(wa.values())) / 5
+        rows.append([n, e["base_per_year"], e["wider_per_year"], round(bw, 2), round(ww, 2), r["base_sample"],
+                     r["added_sample"], WIDE[n], S["seed"]])
+        print(rows[-1])
+    return rows, labels
+
+
+def write_extra():
+    """Adds the round 4 tables to the newest trial_checks_<date>.csv (replacing earlier round 4 tables)."""
+    path = sorted(glob.glob(os.path.join(HERE, "trial_checks_20??-??-??.csv")))[-1]
+    old = open(path, newline="").read().split("round 4: added diseases")[0].rstrip("\r\n,") + "\r\n"
+    rows, labels = extra()
+    word = {"o": "on topic", "b": "borderline", "x": "off topic"}
+    with open(path, "w", newline="") as f:
+        f.write(old)
+        w = csv.writer(f)
+        w.writerow([])
+        w.writerow(["round 4: added diseases", "base_per_year", "wider_per_year", "base_weighted_per_year",
+                    "wider_weighted_per_year", "base_on_topic_weighted", "added_on_topic_weighted", "wider_pattern",
+                    "seed"])
+        w.writerows(rows)
+        w.writerow([])
+        w.writerow(["round 4 disease", "sample", "nct_id", "title [conditions]", "verdict"])
+        w.writerows([r[:4] + [word[r[4]]] for r in labels])
+    print("round 4 written to", path)
+
+
 if __name__ == "__main__":
-    do_sample() if "--sample" in sys.argv else write()
+    if "--sample-extra" in sys.argv:
+        sample_extra()
+    elif "--extra" in sys.argv:
+        write_extra()
+    else:
+        do_sample() if "--sample" in sys.argv else write()
