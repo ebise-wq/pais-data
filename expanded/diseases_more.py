@@ -12,12 +12,25 @@ A cause is ADDED if all of these hold:
    different diseases named by organ or pathogen class ("Thyroid diseases", "Vascular intestinal disorders",
    "Fungal skin diseases", "Viral skin diseases", "Digestive / Urogenital / Musculoskeletal congenital anomalies",
    "Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms", "Benign and in situ ... neoplasms").
-3. A title search can find research on that condition and not much else (the rule the 120 already used). Fails:
-   upper respiratory infections (research is spread over colds, pharyngitis, sinusitis, ...), idiopathic
-   intellectual disability (a title search cannot tell "idiopathic" apart from Down syndrome and other causes).
-   Conduct disorder and tension-type headache, left out of the 120 because their searches missed most of their
-   research, are diagnoses with criteria (like ADHD and migraine): to be added with wider searches checked on a title
-   sample, as for hypertensive heart disease (not done yet).
+3. A title search can find research on that condition and not much else (the rule the 120 already used). A search
+   names the diagnosis, its synonyms and its defining forms (hypertensive heart disease: hypertension together with
+   left ventricular hypertrophy, diastolic dysfunction, heart failure or remodelling), not its risk factors or
+   prevention alone (so no safe-sleep research for SIDS). Whether a diagnosis is valid is not judged here: GBD's list
+   is taken as given. Fails without testing: upper respiratory infections (research is spread over colds,
+   pharyngitis, sinusitis, ...) and idiopathic intellectual disability (a title search cannot tell "idiopathic" apart
+   from Down syndrome and other causes).
+   Search check (fixed 2026-12-17 before any of its counts or samples), run on the diseases furthest from the papers
+   trend in both directions (8 below, 8 above, each against its default trend, 176 diseases), on ME/CFS, and on
+   hypertensive heart disease, tension-type headache and conduct disorder:
+   a. Precision: in a random sample of 25 titles from the search (2021-2025), at least 80% are about the condition
+      (borderline counts half).
+   b. Completeness: a wider search, written down before counting, adds the next most common ways titles name the
+      condition. If it adds more than half again and at least 80% of a sample of 25 of the titles it adds are about
+      the condition, the wider search replaces the base and is checked once more. If the added titles are mostly off
+      topic, the base stands.
+   c. A cause fails rule 3 if no search passes a and b. Conduct disorder: the earlier session's wider searches gave
+      159-296 papers a year against 68; it is checked again here by the same steps.
+   Samples and verdicts: search_checks_2026-12-17.csv.
 4. Its 2023 burden is at least 10,000 DALYs (leprosy, the smallest of the 120, has 18,572). Below that the burden is
    close to zero after an outbreak ended or a disease was nearly eliminated, so research follows the past, not the
    present: Ebola (4 DALYs), Zika (104), guinea worm (0.2), Klinefelter (6,659) and Turner syndrome (9,361).
