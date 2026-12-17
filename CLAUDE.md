@@ -340,6 +340,23 @@
   sources and the new "Changes" list (update it with every model or page change) are folded. YLD and YLL shown apart.
   Rerunning `me_model.py` must leave every earlier number unchanged (it did on 2026-12-08: only keys were added).
 
+## Reporting results (user's request, 2026-12-17)
+- The user wants accuracy, not a narrative that ME/CFS is the most neglected disease. Don't lead summaries, findings or
+  commit messages with ME/CFS's rank or shortfall, and don't call out each time it moves. Report what changed in the
+  method and data; put ME/CFS numbers in tables next to the others. Check far-from-trend diseases in both directions.
+
+## Planned: all named GBD diseases (user's decision, 2026-12-17)
+- The site will move from the 120 diseases to the larger list in `expanded/diseases_more.py` (176 so far), with
+  everything that depends on the 120: `expanded/` (cleaned counts, per-year counts, the interactive's JSON, which was
+  first assembled in claude.ai and needs a script), `burden_countries/` (papers by country; the national GBD files in
+  `gbd/` already hold every added cause), `nih_funding/` (its `MATCH` rule), `horizon_europe/` (labels cover only the
+  120: relabelling), `sex/` (the female shares in `sex_labels.csv` are hand-coded for the 120; redo the analysis),
+  `clinicaltrials/sponsor_class.py`, `expanded/ictrp/`, the preview image, thumbnails and finding texts.
+- Open before the switch: one search rule for every disease: a search names the disease, its synonyms and its defining
+  forms (e.g. hypertensive heart disease: hypertension together with LV hypertrophy, diastolic dysfunction, heart
+  failure or remodelling), not its risk factors or prevention alone (so not safe-sleep research for SIDS). The same rule
+  should then decide the four causes excluded earlier (conduct disorder, tension-type headache, low back pain, neck pain).
+
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
   `tools/build_catalog.py`), linked to `global-burden.html` wherever the page can link: fragments write `__MODEL__` in

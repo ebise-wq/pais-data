@@ -109,17 +109,24 @@ then the comparison → `more_diseases_2021-2025.csv`). The comparison reuses th
 | Trials, trend of all diseases | 7.7× (4.6–12.3), rank 14 | 6.6× (4.0–10.8), rank 24 |
 | Papers trend (common): slope, R² | 0.43, 0.43 (90 diseases) | 0.53, 0.37 (133 diseases) |
 
-- The shortfall falls by about a sixth. No single disease explains it: most of the drop comes from the added non-cancer
-  chronic conditions with high burden and little research. Leaving out one disease at a time, hypertensive heart disease
-  moves the papers shortfall most (11.2× → 12.0× without it); COVID-19 moves it the other way (10.6× without it).
-- Five added diseases fall further below the papers trend than ME/CFS: hypertensive heart disease (74×), invasive
-  non-typhoidal Salmonella (69×, against the all-diseases trend), presbyopia (18×), sudden infant death syndrome (14×)
-  and premenstrual syndrome (13×).
+- The trend gets steeper and looser with the 56 added. Shortfalls of every disease move with it; ME/CFS's falls by
+  about a sixth. Most of that comes from the added non-cancer chronic conditions with high burden and little research,
+  not from one disease. Leaving out one at a time, hypertensive heart disease moves it most (11.2× → 12.0× without it);
+  COVID-19 moves it the other way (10.6× without it).
+- Added diseases furthest below the papers trend: hypertensive heart disease (74×), invasive non-typhoidal Salmonella
+  (69×, against the all-diseases trend), presbyopia (18×), sudden infant death syndrome (14×), premenstrual syndrome (13×).
   - Wider searches (2021–2025, papers per year): hypertensive heart disease 42 → 141 when titles naming hypertension
-    with heart failure, hypertrophy or remodelling count (its research is mostly filed under hypertension, which GBD
-    counts as a risk factor); invasive non-typhoidal Salmonella 15 → 23; presbyopia 74 → 87 with "near vision", 198
-    with multifocal lens research; SIDS 60 → 108 with "safe sleep" and bed-sharing. So hypertensive heart disease and
-    invasive Salmonella stay far below whatever the search; SIDS and presbyopia might not.
+    with left ventricular hypertrophy, diastolic dysfunction, heart failure or cardiac remodelling count; invasive
+    non-typhoidal Salmonella 15 → 23; presbyopia 74 → 87 with "near vision", 198 with multifocal lens research; SIDS
+    60 → 108 with "safe sleep", bed-sharing and "infant sleep".
+  - Hypertensive heart disease is heart damage caused by high blood pressure, and its research is mostly titled
+    "hypertension" with "hypertrophy" or "heart failure". In a random sample of 25 titles that only the wider search
+    finds, 18 are about heart damage from hypertension, 3 are borderline (2 of them about hypertension in pregnancy) and
+    4 are off topic (e.g. blood pressure drugs and COVID-19 deaths). The wider search names the disease's own forms, as
+    the ischemic heart disease search names myocardial infarction and angina, so it fits the rule; not yet used.
+  - SIDS: safe-sleep research is prevention research on a risk factor; for no other disease does research on its risk
+    factors count (smoking for lung cancer, blood pressure for stroke). Part of it is also about accidental suffocation
+    in bed, which GBD counts as an injury, and "infant sleep" catches sleep development. So it is not counted.
   - Presbyopia is corrected cheaply with reading glasses, so a low research count may reflect low need. The trend
     compares research with burden, not with need.
 - Acute glomerulonephritis had no trials at all: it stays out of the trials trend and counts as further below than
