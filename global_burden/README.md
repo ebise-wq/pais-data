@@ -128,7 +128,7 @@ Added on 2026-11-28 (CCC, both routes, now, medians with 90% ranges). The UK, fo
 
 ## Compared with the Australian Burden of Disease Study 2026
 
-Added in v11.9 (2026-12-17) as a folded panel under "How much health is lost". The AIHW's study
+Added in v11.9 (2026-12-17) as a short paragraph under "How much health is lost". The AIHW's study
 (released 10 December 2026) counted ME/CFS separately for the first time since 2003. Its numbers
 below are typed in from the report's technical notes and Emerge Australia's fact sheet (which
 cites supplementary tables S5 and S10).
@@ -144,22 +144,8 @@ cites supplementary tables S5 and S10).
 | Prevalence | classic CCC 0.26% of all ages in Australia (Fukuda 0.44%) | 950 per 100,000 aged 13+ (Lim 2020), about 220,000 people, 0.80% of all ages |
 | Burden, Australia | classic CCC 27,870 DALYs; with post-COVID ME (both routes) 50,240 | 57,248 YLD |
 
-- How they set the weights: GBD 2013 has no ME/CFS state, so for each level they combined GBD 2013
-  weights for the symptoms in their description (PEM, cognitive impairment, pain, orthostatic
-  intolerance, sleep disturbance) as 1 − (1 − w1)(1 − w2)…. The report doesn't name the states used.
-- Severity mix: 2018 ABS Survey of Disability, Ageing and Carers, people naming CFS as their main
-  disabling condition. People reporting no limit on core activities count as mild, and the very
-  severe are probably missed; the AIHW says so itself.
-- Their "about 0.26" is 57,248 YLD over about 220,000 people (our estimate of their 13+
-  population), after their comorbidity adjustment, so their unadjusted average is a bit higher.
-- The biggest gap in weights is mild. With their mild weight and ours for the rest, the CCC
-  average falls from 0.36 to 0.31 (about 12% less burden). Our model's range for the average
-  weight (0.28–0.45) already covers that. Nobody has measured a weight for mild ME/CFS.
-- Their prevalence comes from the Lim 2020 review, which we passed over because it pools
-  questionnaire surveys with doctors' diagnoses. It is pre-pandemic, so post-COVID ME is missing
-  or counted at the long COVID weight of 0.033, which is close to our weight for long COVID that
-  does not limit people (0.03).
-- The AIHW gives no uncertainty ranges for any disease.
+- They combined existing GBD 2013 weights for each level's symptoms; their mild group includes people whose core
+  activities are not limited. Their prevalence is pre-pandemic, so post-COVID ME is missing or counted at 0.033.
 
 ## Caveats
 
