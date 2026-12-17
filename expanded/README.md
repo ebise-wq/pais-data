@@ -185,10 +185,21 @@ Round 3: the one search fix of step c for melanoma, invasive non-typhoidal Salmo
 | Lymphatic filariasis | 0.3 | 50% (3 trials, drugs for several worm diseases) | Fails |
 | Acute glomerulonephritis | 0 | – | No trials |
 
-- Open question: with weights, a mixed trial already counts only its share, and scoring it "borderline" (half) as
-  well penalises it twice. Scored as on topic once weighted, melanoma, measles and lymphatic filariasis are all at
-  100%. The rule was not changed after seeing this; it is the user's decision.
-- Not applied yet to the 176-disease comparison below, which still uses raw trial counts.
+- Final scoring (user's choice after rounds 2–3): with weights, a mixed trial already counts only its share, so
+  scoring it "borderline" as well penalised it twice. A borderline trial now counts as on topic when its weight is
+  below 1; a mixed group listed as one condition ("inflammatory bowel disease", "measles-mumps-rubella") gets weight 1,
+  so it still counts half. Searches: the round 3 fixes where made, otherwise round 2's.
+
+| Final | Weighted trials a year | On topic | Used |
+|---|---|---|---|
+| Hypertensive heart disease | 0.44 → 1.24 | 77%; added 100% | Wider search |
+| Invasive non-typhoidal Salmonella | 0.03 → 0.42 (fixed) | 100%; added 100% | Wider search |
+| Acute glomerulonephritis | 0 → 0.01 | added: 1 trial, on topic | Wider search (one trial listing it among many) |
+| Melanoma (fixed), conduct disorder (fixed) | 82.8, 1.8 | 77%, 96% (wider adds 53%) | Fixed search |
+| Lymphatic filariasis, ME/CFS, tension-type headache | 0.33, 8.73, 7.81 | 70%, 86%, 91% | Search stands |
+| Crohn's disease, infertility | 56.1, 77.7 | 100%, 100% (wider: 49% added; 1.47×) | Search stands |
+| Others | | 89–100% | Search stands |
+| Measles | 2.02 | 65% | Fails: left out of the trials comparison (kept for papers) |
 
 ### Results
 

@@ -50,6 +50,13 @@ diseases, combined vaccines), which no search can change, so they fail. Shares o
 of the sampled trials still in the fixed sets. Rule for HHD and others: a cause passes if its base search passes, or
 if its wider search (base + added) is at least 70% on topic (weighted) and finds more than half again.
 
+Final scoring (user's choice after rounds 2-3, 2026-12-17): with weights, a mixed trial already counts only its share,
+so scoring it borderline (half) as well penalised it twice. A trial labelled "b" now counts as on topic when its
+weight is below 1 (its listed conditions show the mix, so the weight already takes it into account); with weight 1 (a
+mixed group named as one condition, such as "inflammatory bowel disease" or "measles-mumps-rubella") it still counts
+half. "x" still counts 0. The searches used are the last ones written for each disease: the round 3 fixes for melanoma, invasive
+non-typhoidal Salmonella and conduct disorder (they leave out clear false positives), otherwise round 2's.
+
 Labelling guide: "o" on topic = the trial enrols people with the condition, or people at risk of it in a prevention or
 vaccine trial aimed at it; "b" borderline = partly about it (a mixed group of conditions such as a basket trial of
 solid tumours, "inflammatory bowel disease" for Crohn's, a combined vaccine against several diseases, or a closely
@@ -265,6 +272,9 @@ def weight(s, pattern, exc):
     return sum(1 for c in P["cond"] if I.search(c)) / len(P["cond"]) if P["cond"] else 0.0
 
 
+FINAL = False  # set by --final: weighted "b" trials count as on topic
+
+
 def weighted(fix=False):
     """Round 2 (fix=False) or 3 (fix=True): weighted counts per year and weighted shares on topic, from the cached
     trials and the round 1 labels."""
@@ -279,7 +289,8 @@ def weighted(fix=False):
         wa = {k: weight(byid[k], both, sp["exc"]) for k in added}
         v = VERDICTS.get(n, {}); e = S[n]; r = {}
         for tag, W in (("base_sample", wb), ("added_sample", wa)):
-            pairs = [(W[k], score[c]) for k, c in zip(e.get(tag, []), v.get(tag, "")) if k in W]
+            pairs = [(W[k], 1.0 if FINAL and c == "b" and W[k] < 1 else score[c])
+                     for k, c in zip(e.get(tag, []), v.get(tag, "")) if k in W]
             tot = sum(w for w, _ in pairs)
             r[tag] = round(sum(w * c for w, c in pairs) / tot, 2) if tot else ""
         out[n] = {"base_w": round(sum(wb.values()) / 5, 2), "wider_w": round((sum(wb.values()) + sum(wa.values())) / 5, 2),
@@ -338,6 +349,11 @@ def write():
         for n, x in weighted(fix=True).items():
             w.writerow([n, x["base_w"], x["wider_w"], x["base_on_topic_w"], x["added_on_topic_w"], json.dumps(FIX[n])])
             print(f"   round 3 {n}: {x}")
+        w.writerow([])
+        w.writerow(["final scoring (weighted mixed trials on topic)", "search", "base_weighted_per_year",
+                    "wider_weighted_per_year", "base_on_topic_weighted", "added_on_topic_weighted"])
+        for r in final():
+            w.writerow(r); print("   final", r)
             print(n, e["base_per_year"], e["wider_per_year"], share(v.get("base_sample", "")),
                   share(v.get("added_sample", "")))
         w.writerow([])
@@ -347,6 +363,20 @@ def write():
                 for k, c in zip(e.get(tag, []), VERDICTS.get(n, {}).get(tag, "")):
                     w.writerow([n, tag.split("_")[0], k, e["titles"][k], word[c]])
     print("wrote", out)
+
+
+def final():
+    """Final scoring, written to trial_checks_<date>.csv as its last table."""
+    global FINAL
+    FINAL = True
+    rows = []
+    for fix in (False, True):
+        for n, x in weighted(fix).items():
+            if fix or n not in FIX:
+                rows.append([n, "round 3 fix" if fix else "round 2", x["base_w"], x["wider_w"], x["base_on_topic_w"],
+                             x["added_on_topic_w"]])
+    FINAL = False
+    return rows
 
 
 if __name__ == "__main__":

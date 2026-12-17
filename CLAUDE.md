@@ -362,9 +362,9 @@
   fail precision (left out); hypertensive heart disease uses its wider search; conduct disorder and tension-type
   headache pass (counted in the 176). Trials check (`expanded/trial_check.py`): the user chose weighted trial
   counting for every disease (title names it → 1, else share of listed conditions; `clean_trials.py`) and a 70% bar for
-  trials (set after round 1 was seen). After rounds 2-3: melanoma (69%), measles and lymphatic filariasis fail; HHD and
-  iNTS use wider trial searches; CD uses its fixed search. Open: weighted mixed trials are also scored half (double
-  penalty; scored as on topic, the three fails reach 100%). Not yet applied to the 176 comparison. The 120's `EXCLUDE` in
+  trials (set after round 1 was seen). Final scoring (user's choice): a mixed trial counts as on topic when its weight is
+  below 1. Outcome: measles fails (left out of trials only); HHD, iNTS and acute GN use wider trial searches; melanoma,
+  iNTS and CD use their round 3 fixes; all others their base search. The 120's `EXCLUDE` in
   `expanded/analyse.py` still drops CD and TTH; the switch should follow the check.
 
 ## Model citation (v93, user's request)
