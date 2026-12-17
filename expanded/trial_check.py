@@ -43,7 +43,12 @@ searches fell below 80%, mostly because trials enrol several conditions at once,
     its added trials are at least 70% on topic (weighted).
   - Fix of a bug in round 1: the hypertensive heart disease wider pattern now starts with ^, so its "not pulmonary"
     look-ahead works as intended (sampled trials no longer in the wider set are left out of its share).
-  Step c stands: a search that fails gets no further fix here; its cause fails rule 3 for trials.
+  Step c stands: a search that still fails gets its one fix (round 3), written down before its numbers.
+Round 3 (written before its numbers): the one fix of step c for the searches that fail round 2, where a search fix can
+help (FIX). Lymphatic filariasis and measles get none: their trials are mixed by design (drugs for several worm
+diseases, combined vaccines), which no search can change, so they fail. Shares on topic come from the round 1 labels
+of the sampled trials still in the fixed sets. Rule for HHD and others: a cause passes if its base search passes, or
+if its wider search (base + added) is at least 70% on topic (weighted) and finds more than half again.
 
 Labelling guide: "o" on topic = the trial enrols people with the condition, or people at risk of it in a prevention or
 vaccine trial aimed at it; "b" borderline = partly about it (a mixed group of conditions such as a basket trial of
@@ -150,6 +155,14 @@ WIDE_Q = {
                         "disruptive behavior",
 }
 CHECK = list(WIDE)
+FIX = {  # round 3: base pattern, exclusion, and title_exc (a trial whose brief title matches it is left out)
+    "Melanoma": dict(inc=r"(?<!non-)(?<!non )melanoma", exc=r"uveal|ocular|choroidal|conjunctival|mucosal",
+                     title_exc=r"uveal|ocular|choroidal|conjunctival|mucosal"),
+    "Invasive non-typhoidal Salmonella": dict(title_exc=r"tumou?r|cancer|carcinoma|effusion|malignan"),
+    "Conduct disorder": dict(inc=r"conduct disorder|conduct problem|disruptive behavio(u)?r disorder",
+                             exc=r"attention.deficit and disruptive|dementia|alzheimer",
+                             title_exc=r"dementia|alzheimer"),
+}
 WIDE_ROUND1 = dict(WIDE, **{"Hypertensive heart disease": WIDE["Hypertensive heart disease"][1:]})
 
 # Labels, one letter per sampled trial in order (filled in after sampling).
@@ -231,11 +244,14 @@ def wide_keep(s, sp, wide):
     return bool(hits) and not (E and all(E.search(f) for f in hits))
 
 
-def sets(name):
-    sp = spec(name)
+def sets(name, sp=None):
+    sp = sp or spec(name)
+    te = re.compile(sp["title_exc"], re.I) if sp.get("title_exc") else None
     cond = [s for s in fetch(name, "cond", sp["cond"]) if in_range(s)]
     term = [s for s in fetch(name, "term", WIDE_Q[name]) if in_range(s)]
-    byid = {s["protocolSection"]["identificationModule"]["nctId"]: s for s in cond + term}
+    byid = {s["protocolSection"]["identificationModule"]["nctId"]: s for s in cond + term
+            if not (te and te.search(parts(s)["brief"]))}
+    cond = [s for s in cond if s["protocolSection"]["identificationModule"]["nctId"] in byid]
     base = sorted({k for k, s in byid.items() if s in cond and base_keep(s, sp)})
     wider = sorted(set(base) | {k for k, s in byid.items() if wide_keep(s, sp, WIDE[name])})
     return byid, base, wider
@@ -249,13 +265,14 @@ def weight(s, pattern, exc):
     return sum(1 for c in P["cond"] if I.search(c)) / len(P["cond"]) if P["cond"] else 0.0
 
 
-def weighted():
-    """Round 2: weighted counts per year and weighted shares on topic, from the cached trials and round 1 labels."""
+def weighted(fix=False):
+    """Round 2 (fix=False) or 3 (fix=True): weighted counts per year and weighted shares on topic, from the cached
+    trials and the round 1 labels."""
     S = json.load(open(os.path.join(HERE, "cache", "trial_samples.json")))["diseases"]
     score = {"o": 1.0, "b": 0.5, "x": 0.0}
     out = {}
-    for n in CHECK:
-        sp = spec(n); byid, base, wider = sets(n)
+    for n in (FIX if fix else CHECK):
+        sp = dict(spec(n), **FIX[n]) if fix else spec(n); byid, base, wider = sets(n, sp)
         both = f"(?:{sp['inc']})|(?:{WIDE[n]})"
         wb = {k: weight(byid[k], sp["inc"], sp["exc"]) for k in base}
         added = set(wider) - set(base)
@@ -315,6 +332,12 @@ def write():
                         len(e["base_sample"]), share(v.get("added_sample", "")), len(e.get("added_sample", [])),
                         x["base_w"], x["wider_w"], x["base_on_topic_w"], x["added_on_topic_w"], WIDE[n], S["seed"]])
             print(f"   weighted: {x}")
+        w.writerow([])
+        w.writerow(["round 3 (fixed search)", "base_weighted_per_year", "wider_weighted_per_year",
+                    "base_on_topic_weighted", "added_on_topic_weighted", "fix"])
+        for n, x in weighted(fix=True).items():
+            w.writerow([n, x["base_w"], x["wider_w"], x["base_on_topic_w"], x["added_on_topic_w"], json.dumps(FIX[n])])
+            print(f"   round 3 {n}: {x}")
             print(n, e["base_per_year"], e["wider_per_year"], share(v.get("base_sample", "")),
                   share(v.get("added_sample", "")))
         w.writerow([])
