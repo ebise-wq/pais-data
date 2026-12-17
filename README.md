@@ -129,18 +129,16 @@ Long COVID and ME/CFS trials per year, all trial types, commercial sponsor: [`an
 
 Notes: [`analysis/README.md`](analysis/README.md), [`analysis/sponsor_README.md`](analysis/sponsor_README.md)
 
-### Research by which sex a disease mostly affects
+### Research by which sex a disease mostly affects, 176 diseases
 
-After adjusting for burden, the share of patients who are women shows no detectable link with research volume across 120 diseases: 0.94× papers per +10 percentage points female (95% CI 0.79–1.11) and 0.99× trials (0.81–1.21). The female shares are hand-coded approximations.
+After adjusting for burden, the share of patients who are women shows no clear link with research volume across 176 diseases: 1.02× papers per 10 percentage points more women (95% CI 0.88–1.18) and 1.07× trials (0.90–1.29). Adjusting also for disease group, diseases with more women get somewhat more trials (1.23×, 1.03–1.47) and papers (1.13×, 0.98–1.31). The female shares are hand-coded best guesses.
 
 Page: https://data.howtosolveadisease.org/sex.html
 
-<a href="sex/sex_scatter.png"><img src="sex/sex_scatter.png" width="260" alt="Research vs burden, by sex"></a> <a href="sex/sex_groups.png"><img src="sex/sex_groups.png" width="260" alt="Research by sex group"></a>
-
 | File | What it is | Rows |
 |---|---|---|
-| [`sex/sex_by_disease_2021-2025.csv`](sex/sex_by_disease_2021-2025.csv) | Per disease: sex class, female share, DALYs, papers and trials relative to trend. | 120 |
-| [`sex/sex_results_2021-2025.csv`](sex/sex_results_2021-2025.csv) | Every regression model, robustness check and sex-class average in one table (column `table` says which). | 70 |
+| [`sex/sex_by_disease_2021-2025.csv`](sex/sex_by_disease_2021-2025.csv) | Per disease: sex group, female share with its basis and confidence, DALYs, papers and trials per year and their ratio to the trend. | 176 |
+| [`sex/sex_results_2021-2025.csv`](sex/sex_results_2021-2025.csv) | Every regression model, robustness check and sex-class average in one table (column `table` says which). | 81 |
 
 Notes: [`sex/README.md`](sex/README.md)
 

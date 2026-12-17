@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 176 other diseases.",
-  "page_version": 108,
+  "page_version": 109,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -251,10 +251,10 @@
     },
     {
       "id": "sex",
-      "title": "Research by which sex a disease mostly affects",
+      "title": "Research by which sex a disease mostly affects, 176 diseases",
       "folder": "sex/",
       "readme": "sex/README.md",
-      "finding": "After adjusting for burden, the share of patients who are women shows no detectable link with research volume across 120 diseases: 0.94× papers per +10 percentage points female (95% CI 0.79–1.11) and 0.99× trials (0.81–1.21). The female shares are hand-coded approximations.",
+      "finding": "After adjusting for burden, the share of patients who are women shows no clear link with research volume across 176 diseases: 1.02× papers per 10 percentage points more women (95% CI 0.88–1.18) and 1.07× trials (0.90–1.29). Adjusting also for disease group, diseases with more women get somewhat more trials (1.23×, 1.03–1.47) and papers (1.13×, 0.98–1.31). The female shares are hand-coded best guesses.",
       "charts": [
         {
           "file": "sex/sex_scatter.png",
@@ -262,14 +262,16 @@
           "caption": "Each dot a disease: share of patients who are women vs research relative to trend.",
           "script": "sex/plot_sex.py",
           "solid": true,
-          "wide": true
+          "wide": true,
+          "old": true
         },
         {
           "file": "sex/sex_groups.png",
           "title": "Research by sex group",
           "caption": "Five sex groups, each with its group average.",
           "script": "sex/plot_sex.py",
-          "solid": true
+          "solid": true,
+          "old": true
         }
       ],
       "data": [
@@ -281,15 +283,27 @@
         },
         {
           "file": "sex/sex_by_disease_2021-2025.csv",
-          "about": "Per disease: sex class, female share, DALYs, papers and trials relative to trend.",
+          "about": "Per disease: sex group, female share with its basis and confidence, DALYs, papers and trials per year and their ratio to the trend.",
           "script": "sex/analyse_sex.py"
+        },
+        {
+          "file": "sex/sex_interactive.json",
+          "about": "The numbers behind the interactive charts: per disease the female share, papers and trials and their ratio to the trend; the fitted line and group averages.",
+          "script": "sex/analyse_sex.py",
+          "hidden": true
         },
         {
           "file": "sex/sex_results_2021-2025.csv",
           "about": "Every regression model, robustness check and sex-class average in one table (column `table` says which).",
           "script": "sex/analyse_sex.py"
         }
-      ]
+      ],
+      "interactive": {
+        "html": "sex/sex_interactive.html",
+        "data": "sex/sex_interactive.json",
+        "charts": 2,
+        "more": "By sex group, results, data table and caveats"
+      }
     },
     {
       "id": "funding",

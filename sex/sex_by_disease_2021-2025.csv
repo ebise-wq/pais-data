@@ -1,121 +1,177 @@
-label,group,sex_class,female_share,confidence,basis,dalys,papers_per_year,trials_per_year,papers_resid_fold,trials_resid_fold
-Benign prostatic hyperplasia,NCD,male-specific,0.0,high,Sex-specific (male),2371576,429.6,32.4,0.477,1.383
-Testicular cancer,Cancer,male-specific,0.0,high,Sex-specific (male),587946,314.4,9.2,0.659,0.91
-Prostate cancer,Cancer,male-specific,0.0,high,Sex-specific (male),8907360,5954.0,304.2,3.625,5.845
-Gout,NCD,male-dominant,0.22,high,About 3-4:1 male:female,1788635,549.0,22.4,0.694,1.133
-Bladder cancer,Cancer,male-dominant,0.23,high,About 3-4:1 male,4625901,2818.8,130.0,2.312,3.708
-Mesothelioma,Cancer,male-dominant,0.25,high,About 3:1 male (asbestos exposure),624396,493.8,25.6,1.007,2.443
-Abdominal hernia,NCD,male-dominant,0.25,medium,Inguinal hernia mostly male,2401675,786.6,37.6,0.869,1.592
-Alcohol use disorders,NCD,male-dominant,0.25,high,About 3:1 male:female,18035984,764.0,81.0,0.337,1.017
-Aortic aneurysm,NCD,male-dominant,0.25,high,About 3:1 male,3418214,1995.6,27.4,1.878,0.938
-Autism,NCD,male-dominant,0.25,high,About 3:1 male in diagnosed cases,9831262,3951.8,144.8,2.3,2.621
-Liver cancer,Cancer,male-dominant,0.28,high,About 2.5:1 male,13923251,8142.6,211.0,4.046,3.097
-ADHD,NCD,male-dominant,0.3,medium,About 2-3:1 male in diagnosed cases,3727550,1677.2,74.4,1.517,2.417
-Esophageal cancer,Cancer,male-dominant,0.3,high,About 2-3:1 male,14029973,2216.4,95.2,1.097,1.391
-Stomach cancer,Cancer,male-dominant,0.33,high,About 2:1 male,22493976,4338.4,179.4,1.733,1.972
-Lung cancer,Cancer,male-dominant,0.33,high,About 2:1 male globally,46642797,12277.4,613.4,3.52,4.343
-Opioid use disorders,NCD,male-dominant,0.33,high,About 2:1 male:female,12785780,1006.2,62.6,0.52,0.967
-Endocarditis,NCD,male-dominant,0.35,medium,About 2:1 male,2336792,1007.4,6.4,1.127,0.276
-Leprosy,NTD,male-dominant,0.35,medium,About 2:1 male in new cases,18572,313.6,2.2,3.164,1.748
-Kidney cancer,Cancer,male-dominant,0.35,high,About 2:1 male,4061416,2506.4,97.2,2.181,2.999
-Tuberculosis,Infectious,male-dominant,0.37,high,About 1.7:1 male in notifications,43613775,5869.6,54.6,1.735,0.403
-ALS / motor neuron disease,NCD,male-dominant,0.4,high,About 1.5:1 male,1218518,1399.0,47.8,2.105,3.048
-Cardiomyopathy & myocarditis,NCD,male-dominant,0.4,medium,More common in men,11992296,3554.8,52.6,1.89,0.845
-Pancreatitis,NCD,male-dominant,0.4,medium,More common in men (alcohol),4201484,1670.4,28.6,1.431,0.864
-Leishmaniasis,NTD,male-dominant,0.4,low,Visceral form more male,1086881,1097.0,5.4,1.739,0.369
-Kidney stones,NCD,male-dominant,0.4,medium,More common in men,989570,793.0,51.2,1.312,3.701
-Peptic ulcer disease,NCD,male-dominant,0.4,medium,More common in men,5982149,287.8,9.0,0.21,0.22
-Food-borne trematodiases,NTD,male-dominant,0.4,low,Men eat more raw fish and freshwater plants in endemic areas,1036240,212.6,0.6,0.344,0.042
-Lymphatic filariasis,NTD,male-dominant,0.4,low,Hydrocele is male-only; lymphoedema more female; infection more male,1494521,101.2,0.6,0.139,0.034
-Yellow fever,NTD,male-dominant,0.4,low,Men more exposed (outdoor work),310080,130.2,4.0,0.365,0.582
-COPD,NCD,balanced,0.42,medium,More common in men globally (smoking),74835520,3154.8,179.0,0.729,0.953
-Ischemic heart disease,NCD,balanced,0.42,medium,More common in men,192410103,6940.4,298.2,1.044,0.898
-Rabies,Infectious,balanced,0.42,low,More male deaths in most series,870910,321.4,4.4,0.563,0.344
-Hepatitis B,Infectious,balanced,0.42,medium,Chronic infection more common in men,15618747,2392.6,53.4,1.128,0.731
-Parkinson's disease,NCD,balanced,0.42,high,About 1.4:1 male,7974574,5498.6,234.8,3.52,4.822
-Fatty liver disease (NAFLD/MASLD),NCD,balanced,0.42,medium,More common in men,2527266,4381.8,108.8,4.731,4.468
-Neonatal encephalopathy,MatNeo,balanced,0.43,medium,Boys at higher risk of birth asphyxia injury,54951646,304.6,12.0,0.081,0.077
-Leukemia,Cancer,balanced,0.43,high,Slight male excess,12185735,5805.0,347.4,3.064,5.525
-Colorectal cancer,Cancer,balanced,0.44,high,Slight male excess,26154109,10269.8,434.2,3.83,4.357
-Preterm birth complications,MatNeo,balanced,0.45,medium,Boys born preterm do worse,70218511,3148.4,127.6,0.749,0.706
-Meningitis,Infectious,balanced,0.45,low,Slight male excess,17483150,822.2,8.6,0.368,0.11
-Non-Hodgkin lymphoma,Cancer,balanced,0.45,high,Slight male excess,8314845,5092.0,374.8,3.198,7.506
-Atrial fibrillation,NCD,balanced,0.45,medium,More common in men at the same age,9265726,4077.6,160.4,2.438,3.009
-Interstitial lung disease & sarcoidosis,NCD,balanced,0.45,low,IPF male; sarcoidosis slightly female,4460942,2741.2,64.8,2.286,1.889
-Multiple myeloma,Cancer,balanced,0.45,high,Slight male excess,2812822,2194.8,160.4,2.257,6.175
-African trypanosomiasis,NTD,balanced,0.45,low,Roughly equal; slight male excess,85101,124.6,1.0,0.629,0.317
-Schistosomiasis,NTD,balanced,0.45,low,Varies by exposure; slight male excess,2071442,575.2,3.4,0.68,0.157
-Appendicitis,NCD,balanced,0.45,medium,Slight male excess,1454967,658.6,13.8,0.914,0.791
-Schizophrenia,NCD,balanced,0.45,medium,Slight male excess,16952603,2919.2,119.8,1.326,1.561
-Neonatal sepsis,MatNeo,balanced,0.45,medium,Boys at higher risk in the newborn period,22682248,266.2,5.0,0.106,0.055
-Onchocerciasis,NTD,balanced,0.45,low,Men more exposed (farming near rivers),871957,80.4,2.8,0.141,0.218
-Hepatitis C,Infectious,balanced,0.45,medium,Somewhat more common in men,11326662,1543.0,18.2,0.842,0.303
-Down syndrome,NCD,balanced,0.46,medium,Slight male excess at birth,2432961,666.8,25.0,0.733,1.05
-Pancreatic cancer,Cancer,balanced,0.46,high,Slight male excess,12276311,3802.4,212.8,2.0,3.37
-Epilepsy,NCD,balanced,0.47,medium,Slight male excess,15422825,5780.6,90.4,2.741,1.247
-Hearing loss,NCD,balanced,0.47,medium,Age-related and noise-induced loss slightly more male,53097868,1610.0,78.8,0.435,0.516
-Encephalitis,Infectious,balanced,0.47,low,Roughly equal,4279514,770.8,7.2,0.655,0.215
-Lower respiratory infections,Infectious,balanced,0.47,low,Slight male excess,98711140,3317.2,125.6,0.676,0.566
-Typhoid & paratyphoid,Infectious,balanced,0.47,low,Roughly equal; slight male excess in some series,6218662,197.2,3.2,0.141,0.076
-Otitis media,Infectious,balanced,0.48,low,Slight male excess in children,2504500,297.6,8.2,0.323,0.339
-Brain & CNS cancer,Cancer,balanced,0.48,medium,Glioma male; meningioma female,9161085,6786.2,176.8,4.079,3.34
-Type 2 diabetes,NCD,balanced,0.48,medium,Roughly equal,87039754,7235.6,419.4,1.562,2.038
-Congenital heart disease,NCD,balanced,0.48,low,Roughly equal,26502676,2146.6,37.2,0.796,0.37
-Malaria,Infectious,balanced,0.48,low,Roughly equal,51578854,2766.4,45.0,0.758,0.3
-Hookworm,NTD,balanced,0.48,low,Roughly equal,455013,99.2,2.2,0.234,0.254
-Melanoma,Cancer,balanced,0.48,medium,Roughly equal globally,1824765,3601.8,135.2,4.51,6.757
-Type 1 diabetes,NCD,balanced,0.48,medium,Roughly equal,3140267,2261.0,141.6,2.212,5.101
-Ulcerative colitis,NCD,balanced,0.48,medium,Roughly equal,1207116,1548.8,66.0,2.34,4.232
-Gonorrhea,Infectious,balanced,0.48,low,Roughly equal,78223,343.6,7.8,1.803,2.604
-Measles,Infectious,balanced,0.49,low,No consistent sex difference,12478559,363.4,2.6,0.19,0.041
-Psoriasis,NCD,balanced,0.5,medium,Roughly equal,2648548,2670.4,91.0,2.822,3.633
-Stroke,NCD,balanced,0.5,medium,Roughly equal,156408612,11910.4,612.4,1.969,2.09
-Chagas disease,NTD,balanced,0.5,low,Roughly equal,285361,527.4,1.6,1.536,0.245
-Diarrheal diseases,Infectious,balanced,0.5,low,Roughly equal,56473749,2563.8,50.8,0.674,0.32
-Thalassemia,NCD,balanced,0.5,high,Autosomal; equal,1001789,637.2,18.8,1.048,1.349
-Dengue,Infectious,balanced,0.5,low,Roughly equal,3015760,1170.0,10.6,1.166,0.391
-Sickle cell disease,NCD,balanced,0.5,high,Autosomal; equal,4300997,1114.0,44.6,0.944,1.329
-Glaucoma,NCD,balanced,0.5,low,Open-angle slightly male; angle-closure female,684211,1928.6,72.8,3.773,6.574
-Syphilis,Infectious,balanced,0.5,low,Roughly equal (includes congenital),6832011,570.2,8.6,0.392,0.194
-Scabies,NTD,balanced,0.5,low,No consistent sex difference,3198462,126.8,3.4,0.123,0.121
-Ascariasis,NTD,balanced,0.5,low,No consistent sex difference,803122,63.0,0.8,0.115,0.066
-Cysticercosis,NTD,balanced,0.5,low,No consistent sex difference,1182776,165.4,0.6,0.252,0.039
-Asthma,NCD,balanced,0.52,low,Male in childhood; female in adulthood,25846781,3789.6,147.6,1.421,1.492
-Bipolar disorder,NCD,balanced,0.52,medium,Roughly equal,7627278,1170.6,61.4,0.765,1.295
-GERD,NCD,balanced,0.52,low,Roughly equal,6434959,469.8,37.8,0.332,0.884
-Crohn's disease,NCD,balanced,0.52,medium,Roughly equal,413485,1354.8,70.2,3.333,8.588
-Cystic echinococcosis,NTD,balanced,0.52,low,Roughly equal,97006,425.0,0.4,2.022,0.117
-Alopecia areata,NCD,balanced,0.52,low,Roughly equal,115808,315.4,16.4,1.384,4.322
-Varicella & herpes zoster,Infectious,balanced,0.53,low,Zoster more common in women; varicella equal,827469,671.4,20.6,1.205,1.659
-Pertussis,Infectious,balanced,0.53,low,Slight female excess in most surveillance,10130882,256.8,6.6,0.147,0.117
-HIV/AIDS,Infectious,balanced,0.53,high,Women are just over half of people with HIV,45100836,8911.2,248.8,2.594,1.798
-Chronic kidney disease,NCD,balanced,0.55,medium,Prevalence slightly higher in women,46150545,7488.0,245.0,2.157,1.746
-Neural tube defects,NCD,balanced,0.55,medium,Anencephaly and spina bifida slightly more common in girls,4016901,302.0,8.2,0.264,0.255
-Atopic dermatitis,NCD,balanced,0.55,low,Slight female excess in adults,11063906,1696.8,94.8,0.936,1.598
-Peripheral arterial disease,NCD,balanced,0.55,low,Global prevalence slightly higher in women,1861821,856.8,61.4,1.063,3.032
-Acne,NCD,balanced,0.55,low,Adult acne more common in women,1171717,553.2,46.4,0.847,3.029
-Cataract,NCD,balanced,0.57,medium,Higher prevalence in women,7119953,1108.4,67.2,0.747,1.478
-Macular degeneration,NCD,balanced,0.58,medium,Higher prevalence in women,517213,1020.6,58.6,2.268,6.264
-Osteoarthritis,NCD,female-dominant,0.6,high,More common in women,22357934,3725.8,292.4,1.492,3.225
-Rheumatic heart disease,NCD,female-dominant,0.6,medium,RHD about 1.5-2x more common in women and girls,14474876,204.2,5.0,0.1,0.072
-Urticaria,NCD,female-dominant,0.6,medium,Chronic urticaria about 2:1 female,5031381,373.8,17.2,0.295,0.466
-Genital herpes,Infectious,female-dominant,0.62,high,HSV-2 prevalence clearly higher in women,216872,83.4,1.6,0.275,0.289
-Depressive disorders,NCD,female-dominant,0.62,high,About 1.5-2:1 female,56027521,11851.2,639.0,3.126,4.051
-Gallstones & biliary disease,NCD,female-dominant,0.62,high,About 1.5-2:1 female,8162091,697.4,28.0,0.442,0.567
-Trachoma,NTD,female-dominant,0.62,medium,Trichiasis and blindness about 2x more common in women,145473,62.4,1.2,0.247,0.276
-Alzheimer's & other dementias,NCD,female-dominant,0.62,high,About 1.6:1 female (partly longer female lifespan),39743859,10955.8,277.0,3.378,2.16
-Anxiety disorders,NCD,female-dominant,0.63,high,About 1.7:1 female:male,55368911,889.4,121.2,0.236,0.774
-Multiple sclerosis,NCD,female-dominant,0.7,high,About 2.5:1 female,1068346,3287.0,146.8,5.251,10.132
-Pulmonary arterial hypertension,NCD,female-dominant,0.7,medium,Idiopathic PAH about 2-4:1 female,700657,645.0,21.6,1.248,1.923
-Migraine,NCD,female-dominant,0.7,high,About 2-3:1 female:male in adults,40880964,1443.8,84.8,0.439,0.65
-Rheumatoid arthritis,NCD,female-dominant,0.7,high,About 2-3:1 female,3337270,2977.6,78.6,2.833,2.73
-Eating disorders,NCD,female-dominant,0.75,high,Anorexia and bulimia mostly female,3827878,1368.0,55.4,1.223,1.771
-Thyroid cancer,Cancer,female-dominant,0.75,high,About 3:1 female,1560050,2325.8,38.0,3.127,2.087
-Breast cancer,Cancer,female-specific,0.99,high,About 99% female; treated as sex-specific,24615156,15141.0,698.8,5.805,7.274
-Maternal hemorrhage,MatNeo,female-specific,1.0,high,Sex-specific (female),3183698,393.4,21.2,0.382,0.757
-Uterine fibroids,NCD,female-specific,1.0,high,Sex-specific (female),224670,348.2,15.0,1.13,2.651
-Endometriosis,NCD,female-specific,1.0,high,Sex-specific (female),1907359,1392.8,41.4,1.709,2.015
-Ovarian cancer,Cancer,female-specific,1.0,high,Sex-specific (female),6477936,3012.0,160.0,2.119,3.725
-Cervical cancer,Cancer,female-specific,1.0,high,Sex-specific (female),13261257,2739.0,126.0,1.391,1.904
-Pre-eclampsia & hypertensive disorders of pregnancy,MatNeo,female-specific,1.0,high,Sex-specific (female),3084662,1472.0,39.4,1.452,1.435
-Polycystic ovary syndrome,NCD,female-specific,1.0,high,Sex-specific (female),652802,1350.6,47.2,2.699,4.384
+label,group,low_income,sex_class,female_share,confidence,basis,dalys,papers_per_year,trials_per_year,papers_vs_trend,trials_vs_trend
+Benign prostatic hyperplasia,NCD,False,male-specific,0.0,high,Sex-specific (male),2371576,429.6,27.58,0.522,1.196
+Prostate cancer,Cancer,False,male-specific,0.0,high,Sex-specific (male),8907360,5953.8,261.02,3.704,5.102
+Testicular cancer,Cancer,False,male-specific,0.0,high,Sex-specific (male),587946,314.4,4.88,0.773,0.492
+Pneumoconiosis,NCD,False,male-dominant,0.08,medium,Occupational dust exposure (mining); nearly all men,531956,178.8,1.83,0.463,0.196
+Laryngeal cancer,Cancer,False,male-dominant,0.13,high,Men about 6-7x women,3561274,296.0,4.4,0.293,0.149
+Gout,NCD,False,male-dominant,0.22,high,About 3-4:1 male:female,1788635,549.2,19.97,0.769,1.028
+Bladder cancer,Cancer,False,male-dominant,0.23,high,About 3-4:1 male,4625901,2818.8,95.72,2.439,2.778
+Abdominal hernia,NCD,False,male-dominant,0.25,medium,Inguinal hernia mostly male,2401675,786.4,32.83,0.949,1.414
+Alcohol use disorders,NCD,False,male-dominant,0.25,high,About 3:1 male:female,18035984,764.2,64.3,0.332,0.82
+Alcohol-related liver disease,NCD,False,male-dominant,0.25,medium,Men about 3x women,9674798,550.2,27.53,0.328,0.511
+Aortic aneurysm,NCD,False,male-dominant,0.25,high,About 3:1 male,3418214,1995.6,22.91,2.016,0.797
+Autism,NCD,False,male-dominant,0.25,high,About 3:1 male in diagnosed cases,9831262,3961.4,130.67,2.342,2.404
+Mesothelioma,Cancer,False,male-dominant,0.25,high,About 3:1 male (asbestos exposure),624396,493.8,14.75,1.178,1.433
+Liver cancer,Cancer,False,male-dominant,0.28,high,About 2.5:1 male,13923251,8142.2,179.49,4.032,2.674
+Nasopharyngeal cancer,Cancer,False,male-dominant,0.28,high,Men about 2.5x women,2583263,921.8,44.54,1.072,1.835
+ADHD,NCD,False,male-dominant,0.3,medium,About 2-3:1 male in diagnosed cases,3727550,1677.6,66.67,1.621,2.203
+Cannabis use disorders,NCD,False,male-dominant,0.3,medium,Men about 2x women,628977,107.2,9.34,0.255,0.903
+Cocaine use disorders,NCD,False,male-dominant,0.3,medium,Men about 2x women,1453884,80.4,7.31,0.125,0.426
+Conduct disorder,NCD,False,male-dominant,0.3,high,Boys about 2-3x girls,4810180,67.6,1.8,0.057,0.051
+Esophageal cancer,Cancer,False,male-dominant,0.3,high,About 2-3:1 male,14029973,2216.4,60.04,1.095,0.89
+G6PD deficiency,NCD,True,male-dominant,0.3,low,X-linked: hemizygous boys and men affected most; some heterozygous women,552334,78.8,0.8,0.256,0.144
+Lip & oral cavity cancer,Cancer,False,male-dominant,0.3,medium,Men about 2x women worldwide,6452198,1833.0,17.28,1.342,0.41
+Amphetamine use disorders,NCD,False,male-dominant,0.33,medium,Men about 2x women,1755153,99.6,9.83,0.141,0.512
+Lung cancer,Cancer,False,male-dominant,0.33,high,About 2:1 male globally,46642797,12277.8,499.6,3.3,3.584
+Opioid use disorders,NCD,False,male-dominant,0.33,high,About 2:1 male:female,12785780,1006.4,49.05,0.521,0.769
+Stomach cancer,Cancer,False,male-dominant,0.33,high,About 2:1 male,22493976,4338.8,124.77,1.689,1.391
+Acute glomerulonephritis,NCD,False,male-dominant,0.35,medium,Post-streptococcal glomerulonephritis about 2:1 boys,325309,33.6,0.01,0.111,0.001
+Endocarditis,NCD,False,male-dominant,0.35,medium,About 2:1 male,2336792,1006.8,5.16,1.232,0.226
+Kidney cancer,Cancer,False,male-dominant,0.35,high,About 2:1 male,4061416,2506.4,61.84,2.32,1.938
+Leprosy,NTD,True,male-dominant,0.35,medium,About 2:1 male in new cases,18572,313.6,2.04,5.464,3.484
+Tetanus,Infectious,True,male-dominant,0.35,low,Adult tetanus mostly men (injuries); neonatal tetanus equal,1243074,115.0,4.98,0.25,0.525
+Tuberculosis,Infectious,True,male-dominant,0.37,high,About 1.7:1 male in notifications,43613775,5869.6,50.7,2.203,0.505
+ALS / motor neuron disease,NCD,False,male-dominant,0.4,high,About 1.5:1 male,1218518,1398.8,43.05,2.381,2.793
+Cardiomyopathy & myocarditis,NCD,False,male-dominant,0.4,medium,More common in men,11992296,3554.2,39.59,1.901,0.646
+Food-borne trematodiases,NTD,True,male-dominant,0.4,low,Men eat more raw fish and freshwater plants in endemic areas,1036240,212.6,0.47,0.506,0.056
+Hepatitis E,Infectious,True,male-dominant,0.4,medium,Symptomatic hepatitis E more common in men (severe in pregnant women),352953,281.6,0.88,1.142,0.214
+Kidney stones,NCD,False,male-dominant,0.4,medium,More common in men,989570,793.0,43.27,1.499,3.185
+Leishmaniasis,NTD,True,male-dominant,0.4,low,Visceral form more male,1086881,1097.0,4.74,2.551,0.546
+Lymphatic filariasis,NTD,True,male-dominant,0.4,low,Hydrocele is male-only; lymphoedema more female; infection more male,1494521,101.2,0.33,0.201,0.031
+Non-melanoma skin cancer,Cancer,False,male-dominant,0.4,medium,More common in men,1333789,759.8,18.75,1.235,1.152
+Pancreatitis,NCD,False,male-dominant,0.4,medium,More common in men (alcohol),4201484,1670.4,24.79,1.52,0.762
+Peptic ulcer disease,NCD,False,male-dominant,0.4,medium,More common in men,5982149,287.6,6.7,0.219,0.166
+Sudden infant death syndrome,MatNeo,False,male-dominant,0.4,high,About 60% of SIDS deaths are boys,2295632,60.0,1.5,0.074,0.066
+Yellow fever,NTD,True,male-dominant,0.4,low,Men more exposed (outdoor work),310080,130.2,3.72,0.563,0.984
+COPD,NCD,False,balanced,0.42,medium,More common in men globally (smoking),74835520,3154.8,159.08,0.668,0.858
+Cleft lip & palate,NCD,False,balanced,0.42,medium,Cleft lip about 2:1 boys; cleft palate alone more in girls,555613,645.0,14.58,1.631,1.52
+Fatty liver disease (NAFLD/MASLD),NCD,False,balanced,0.42,medium,More common in men,2527266,4382.0,100.66,5.155,4.202
+Hepatitis B,Infectious,True,balanced,0.42,medium,Chronic infection more common in men,15618747,2392.6,50.28,1.49,0.99
+Ischemic heart disease,NCD,False,balanced,0.42,medium,More common in men,192410103,6940.4,257.67,0.912,0.786
+Parkinson's disease,NCD,False,balanced,0.42,high,About 1.4:1 male,7974574,5499.2,214.08,3.61,4.464
+Rabies,Infectious,True,balanced,0.42,low,More male deaths in most series,870910,321.4,4.4,0.834,0.587
+Seborrhoeic dermatitis,NCD,False,balanced,0.42,medium,Somewhat more common in men,358629,54.6,2.7,0.172,0.367
+Hodgkin lymphoma,Cancer,False,balanced,0.43,high,Men about 1.3x women,1183836,430.6,19.81,0.743,1.307
+Leukemia,Cancer,False,balanced,0.43,high,Slight male excess,12185735,5804.8,298.37,3.077,4.808
+Neonatal encephalopathy,MatNeo,True,balanced,0.43,medium,Boys at higher risk of birth asphyxia injury,54951646,304.2,8.95,0.102,0.077
+Neonatal jaundice,MatNeo,True,balanced,0.43,medium,Boys at higher risk of severe neonatal jaundice,4673446,176.2,9.97,0.199,0.437
+Bone cancer,Cancer,False,balanced,0.44,medium,Osteosarcoma slightly more in boys,3017114,1785.2,18.17,1.919,0.682
+Colorectal cancer,Cancer,False,balanced,0.44,high,Slight male excess,26154109,10269.4,333.38,3.704,3.39
+African trypanosomiasis,NTD,True,balanced,0.45,low,Roughly equal; slight male excess,85101,124.6,0.87,1.02,0.542
+Appendicitis,NCD,False,balanced,0.45,medium,Slight male excess,1454967,659.0,11.07,1.025,0.645
+Atrial fibrillation,NCD,False,balanced,0.45,medium,More common in men at the same age,9265726,4077.6,142.26,2.488,2.71
+Hepatitis C,Infectious,False,balanced,0.45,medium,Somewhat more common in men,11326662,1543.0,15.65,0.85,0.264
+Interstitial lung disease & sarcoidosis,NCD,False,balanced,0.45,low,IPF male; sarcoidosis slightly female,4460942,2740.8,56.68,2.415,1.678
+Invasive non-typhoidal Salmonella,Infectious,True,balanced,0.45,low,Young children and adults with HIV; slightly more boys,5845654,14.8,0.42,0.015,0.016
+Meningitis,Infectious,True,balanced,0.45,low,Slight male excess,17483150,822.2,6.54,0.484,0.119
+Multiple myeloma,Cancer,False,balanced,0.45,high,Slight male excess,2812822,2195.0,140.86,2.445,5.525
+Neonatal sepsis,MatNeo,True,balanced,0.45,medium,Boys at higher risk in the newborn period,22682248,266.2,3.74,0.138,0.057
+Non-Hodgkin lymphoma,Cancer,False,balanced,0.45,high,Slight male excess,8314845,5092.0,318.59,3.279,6.494
+Onchocerciasis,NTD,True,balanced,0.45,low,Men more exposed (farming near rivers),871957,80.2,2.24,0.208,0.299
+Periodontal disease,NCD,False,balanced,0.45,medium,Severe periodontitis somewhat more common in men,7056962,1628.4,132.3,1.139,2.967
+Preterm birth complications,MatNeo,False,balanced,0.45,medium,Boys born preterm do worse,70218511,3148.4,107.3,0.689,0.602
+Schistosomiasis,NTD,True,balanced,0.45,low,Varies by exposure; slight male excess,2071442,575.4,2.69,0.973,0.202
+Schizophrenia,NCD,False,balanced,0.45,medium,Slight male excess,16952603,2926.2,101.27,1.314,1.34
+Down syndrome,NCD,False,balanced,0.46,medium,Slight male excess at birth,2432961,667.4,22.85,0.8,0.977
+Neuroblastoma,Cancer,False,balanced,0.46,medium,Slightly more in boys,333044,677.8,14.4,2.222,2.045
+Pancreatic cancer,Cancer,False,balanced,0.46,high,Slight male excess,12276311,3802.4,150.5,2.008,2.421
+Encephalitis,Infectious,False,balanced,0.47,low,Roughly equal,4279514,770.4,5.67,0.694,0.172
+Epilepsy,NCD,False,balanced,0.47,medium,Slight male excess,15422825,5780.6,81.33,2.725,1.139
+Hearing loss,NCD,False,balanced,0.47,medium,Age-related and noise-induced loss slightly more male,53097868,1609.4,67.75,0.406,0.45
+Lower respiratory infections,Infectious,False,balanced,0.47,low,Slight male excess,98711140,3315.6,100.29,0.611,0.458
+Soft tissue sarcoma,Cancer,False,balanced,0.47,medium,Slightly more in men,2223684,1509.4,37.35,1.894,1.684
+Typhoid & paratyphoid,Infectious,True,balanced,0.47,low,Roughly equal; slight male excess in some series,6218662,197.2,3.1,0.194,0.112
+Brain & CNS cancer,Cancer,False,balanced,0.48,medium,Glioma male; meningioma female,9161085,6786.4,155.43,4.167,2.985
+Cellulitis,Infectious,False,balanced,0.48,low,Roughly equal; slightly more men in some studies,1130364,187.0,1.43,0.33,0.097
+Congenital heart disease,NCD,False,balanced,0.48,low,Roughly equal,26502676,2146.2,29.67,0.769,0.3
+Eye cancer,Cancer,False,balanced,0.48,low,Retinoblastoma equal; uveal melanoma slightly more in men,488599,667.4,11.46,1.802,1.29
+Gonorrhea,Infectious,False,balanced,0.48,low,Roughly equal,78223,343.6,4.64,2.347,1.58
+Hepatitis A,Infectious,False,balanced,0.48,low,Infection about equal by sex; recent outbreaks somewhat more in men,2333932,208.0,1.3,0.255,0.057
+Hookworm,NTD,True,balanced,0.48,low,Roughly equal,455013,99.2,1.06,0.355,0.217
+Malaria,Infectious,True,balanced,0.48,low,Roughly equal,51578854,2766.2,42.72,0.955,0.381
+Malnutrition (protein-energy),Nutritional,True,balanced,0.48,low,Young children; boys slightly more wasting and stunting,14067119,1118.8,37.49,0.734,0.791
+Melanoma,Cancer,False,balanced,0.48,medium,Roughly equal globally,1824765,3601.2,94.66,5.0,4.808
+Otitis media,Infectious,False,balanced,0.48,low,Slight male excess in children,2504500,297.6,5.41,0.351,0.227
+Type 1 diabetes,NCD,False,balanced,0.48,medium,Roughly equal,3140267,2260.0,126.86,2.381,4.651
+Type 2 diabetes,NCD,False,balanced,0.48,medium,Roughly equal,87039754,7235.6,347.49,1.42,1.712
+Ulcerative colitis,NCD,False,balanced,0.48,medium,Roughly equal,1207116,1548.8,54.24,2.646,3.534
+Valvular heart disease (non-rheumatic),NCD,False,balanced,0.48,low,Calcific aortic stenosis slightly more in men; degenerative mitral disease more in women,3425803,1911.6,71.68,1.927,2.494
+Vitamin A deficiency,Nutritional,True,balanced,0.48,low,Young children; roughly equal,1079059,70.0,0.88,0.163,0.102
+Measles,Infectious,True,balanced,0.49,low,No consistent sex difference,12478559,363.2,,0.253,
+Ascariasis,NTD,True,balanced,0.5,low,No consistent sex difference,803122,63.0,0.25,0.17,0.035
+Chagas disease,NTD,True,balanced,0.5,low,Roughly equal,285361,527.6,1.42,2.375,0.397
+Cysticercosis,NTD,True,balanced,0.5,low,No consistent sex difference,1182776,165.4,0.6,0.369,0.065
+Dengue,Infectious,True,balanced,0.5,low,Roughly equal,3015760,1170.0,9.51,1.642,0.557
+Dental caries,NCD,False,balanced,0.5,low,No consistent sex difference,2394990,1019.6,65.39,1.232,2.817
+Diarrheal diseases,Infectious,False,balanced,0.5,low,Roughly equal,56473749,2563.4,42.52,0.626,0.272
+Diphtheria,Infectious,True,balanced,0.5,low,No consistent sex difference,329862,115.6,2.68,0.485,0.68
+Glaucoma,NCD,False,balanced,0.5,low,Open-angle slightly male; angle-closure female,684211,1928.4,67.83,4.386,6.25
+Intestinal obstruction & ileus,NCD,False,balanced,0.5,low,No consistent sex difference,7193398,1012.6,10.17,0.701,0.226
+Psoriasis,NCD,False,balanced,0.5,medium,Roughly equal,2648548,2670.6,86.81,3.067,3.521
+Scabies,NTD,True,balanced,0.5,low,No consistent sex difference,3198462,126.8,3.07,0.173,0.173
+Sickle cell disease,NCD,True,balanced,0.5,high,Autosomal; equal,4300997,1113.6,41.39,1.312,1.916
+Stroke,NCD,False,balanced,0.5,medium,Roughly equal,156408612,11910.2,549.71,1.736,1.901
+Syphilis,Infectious,False,balanced,0.5,low,Roughly equal (includes congenital),6832011,570.2,6.1,0.405,0.14
+Thalassemia,NCD,True,balanced,0.5,high,Autosomal; equal,1001789,637.0,17.41,1.543,2.119
+Trichuriasis,NTD,True,balanced,0.5,low,No consistent sex difference,281952,31.8,1.65,0.144,0.465
+Alopecia areata,NCD,False,balanced,0.52,low,Roughly equal,115808,315.4,15.92,1.764,4.274
+Asthma,NCD,False,balanced,0.52,low,Male in childhood; female in adulthood,25846781,3789.8,130.66,1.374,1.34
+Bipolar disorder,NCD,False,balanced,0.52,medium,Roughly equal,7627278,1174.2,44.74,0.789,0.959
+Crohn's disease,NCD,False,balanced,0.52,medium,Roughly equal,413485,1354.6,56.08,3.984,6.993
+Cystic echinococcosis,NTD,True,balanced,0.52,low,Roughly equal,97006,425.0,0.4,3.257,0.229
+GERD,NCD,False,balanced,0.52,low,Roughly equal,6434959,469.8,32.22,0.344,0.765
+Hypertensive heart disease,NCD,False,balanced,0.52,low,Hypertension about equal by sex; women more among the oldest cases,28392007,153.2,1.24,0.053,0.012
+Presbyopia,NCD,False,balanced,0.52,low,Age-related and universal; women live longer,5635583,74.4,16.37,0.058,0.421
+Pressure ulcers,NCD,False,balanced,0.52,low,Older and bedbound people; roughly equal,1102684,493.4,24.47,0.883,1.686
+HIV/AIDS,Infectious,False,balanced,0.53,high,Women are just over half of people with HIV,45100836,8911.8,216.45,2.439,1.585
+Pertussis,Infectious,True,balanced,0.53,low,Slight female excess in most surveillance,10130882,256.8,4.7,0.198,0.123
+Refractive error (myopia etc.),NCD,False,balanced,0.53,low,Myopia slightly more common in girls and women,5163797,1286.8,84.99,1.054,2.304
+Varicella & herpes zoster,Infectious,False,balanced,0.53,low,Zoster more common in women; varicella equal,827469,671.2,19.35,1.389,1.585
+Acne,NCD,False,balanced,0.55,low,Adult acne more common in women,1171717,553.2,42.58,0.96,2.825
+Atopic dermatitis,NCD,False,balanced,0.55,low,Slight female excess in adults,11063906,1696.8,90.02,0.945,1.541
+Chlamydia,Infectious,False,balanced,0.55,low,Prevalence similar or slightly higher in women; more often diagnosed in women,183960,198.0,2.63,0.876,0.534
+Chronic kidney disease,NCD,False,balanced,0.55,medium,Prevalence slightly higher in women,46150545,7488.2,214.78,2.024,1.553
+Edentulism (tooth loss),NCD,False,balanced,0.55,low,Slightly more in older women,10059058,355.0,42.7,0.208,0.774
+Gastritis & duodenitis,NCD,False,balanced,0.55,low,Dyspepsia and gastritis slightly more common in women,2926030,300.0,6.03,0.328,0.23
+Neural tube defects,NCD,False,balanced,0.55,medium,Anencephaly and spina bifida slightly more common in girls,4016901,302.0,5.7,0.281,0.18
+Peripheral arterial disease,NCD,False,balanced,0.55,low,Global prevalence slightly higher in women,1861821,856.8,52.43,1.176,2.632
+Cataract,NCD,False,balanced,0.57,medium,Higher prevalence in women,7119953,1108.4,57.82,0.772,1.292
+Gallbladder & biliary tract cancer,Cancer,False,balanced,0.58,medium,Gallbladder cancer about 2x more in women; bile duct cancers about equal,4002206,1646.2,66.73,1.534,2.11
+Macular degeneration,NCD,False,balanced,0.58,medium,Higher prevalence in women,517213,1020.8,52.67,2.681,5.747
+Contact dermatitis,NCD,False,female-dominant,0.6,medium,More common in women (nickel allergy; wet work),3735741,278.8,3.52,0.269,0.116
+Iodine deficiency,Nutritional,True,female-dominant,0.6,low,Goitre several times more common in women,2244351,85.6,1.13,0.139,0.08
+Osteoarthritis,NCD,False,female-dominant,0.6,high,More common in women,22357934,3725.6,250.28,1.453,2.801
+Rheumatic heart disease,NCD,True,female-dominant,0.6,medium,RHD about 1.5-2x more common in women and girls,14474876,204.2,4.1,0.132,0.085
+Tension-type headache,NCD,False,female-dominant,0.6,medium,Women about 1.5x men,4633814,52.8,7.81,0.046,0.226
+Urticaria,NCD,False,female-dominant,0.6,medium,Chronic urticaria about 2:1 female,5031381,373.8,16.53,0.31,0.455
+Alzheimer's & other dementias,NCD,False,female-dominant,0.62,high,About 1.6:1 female (partly longer female lifespan),39743859,10955.0,235.24,3.195,1.859
+Depressive disorders,NCD,False,female-dominant,0.62,high,About 1.5-2:1 female,56027521,11851.4,451.79,2.907,2.907
+Gallstones & biliary disease,NCD,False,female-dominant,0.62,high,About 1.5-2:1 female,8162091,697.4,20.45,0.453,0.421
+Genital herpes,Infectious,False,female-dominant,0.62,high,HSV-2 prevalence clearly higher in women,216872,83.4,1.6,0.34,0.294
+Infertility,NCD,False,female-dominant,0.62,low,GBD female and male infertility together; female infertility has the larger prevalence,951651,2416.6,77.68,4.651,5.848
+Trachoma,NTD,True,female-dominant,0.62,medium,Trichiasis and blindness about 2x more common in women,145473,62.4,1.1,0.392,0.481
+Anxiety disorders,NCD,False,female-dominant,0.63,high,About 1.7:1 female:male,55368911,889.4,78.5,0.219,0.508
+Iron deficiency,Nutritional,True,female-dominant,0.65,medium,Iron deficiency anaemia much more common in women of reproductive age,39342391,506.8,30.8,0.2,0.329
+Migraine,NCD,False,female-dominant,0.7,high,About 2-3:1 female:male in adults,40880964,1444.4,81.16,0.415,0.631
+Multiple sclerosis,NCD,False,female-dominant,0.7,high,About 2.5:1 female,1068346,3287.4,133.66,5.988,9.346
+Pulmonary arterial hypertension,NCD,False,female-dominant,0.7,medium,Idiopathic PAH about 2-4:1 female,700657,645.0,19.55,1.451,1.77
+Rheumatoid arthritis,NCD,False,female-dominant,0.7,high,About 2-3:1 female,3337270,2977.8,65.26,3.04,2.304
+Eating disorders,NCD,False,female-dominant,0.75,high,Anorexia and bulimia mostly female,3827878,1368.0,47.47,1.304,1.543
+Thyroid cancer,Cancer,False,female-dominant,0.75,high,About 3:1 female,1560050,2325.4,25.96,3.484,1.451
+Urinary tract infections,Infectious,False,female-dominant,0.75,medium,UTIs several times more common in women (GBD cause also holds interstitial nephritis),6169467,1305.4,33.72,0.978,0.821
+Trichomoniasis,Infectious,False,female-dominant,0.85,medium,WHO prevalence about 5% in women vs under 1% in men,238237,89.4,0.68,0.347,0.118
+Breast cancer,Cancer,False,female-specific,0.99,high,About 99% female; treated as sex-specific,24615156,15141.0,588.22,5.618,6.211
+Cervical cancer,Cancer,False,female-specific,1.0,high,Sex-specific (female),13261257,2739.2,88.59,1.393,1.359
+Ectopic pregnancy,MatNeo,False,female-specific,1.0,high,Pregnant women only,778880,277.6,2.88,0.592,0.245
+Endometriosis,NCD,False,female-specific,1.0,high,Sex-specific (female),1907359,1393.0,38.45,1.89,1.901
+Maternal hemorrhage,MatNeo,True,female-specific,1.0,high,Sex-specific (female),3183698,393.2,18.01,0.538,1.017
+Maternal sepsis,MatNeo,True,female-specific,1.0,high,Pregnant women only,1670825,105.0,1.51,0.197,0.131
+Miscarriage & abortion complications,MatNeo,False,female-specific,1.0,high,Pregnant women only,1261862,668.8,13.03,1.117,0.828
+Obstructed labour & uterine rupture,MatNeo,True,female-specific,1.0,high,Pregnant women only,1127148,133.4,2.85,0.305,0.32
+Ovarian cancer,Cancer,False,female-specific,1.0,high,Sex-specific (female),6477936,3012.0,102.08,2.198,2.415
+Pelvic organ prolapse,NCD,False,female-specific,1.0,high,Women only,433387,326.8,17.78,0.938,2.155
+Polycystic ovary syndrome,NCD,False,female-specific,1.0,high,Sex-specific (female),652802,1350.6,45.16,3.155,4.274
+Pre-eclampsia & hypertensive disorders of pregnancy,MatNeo,False,female-specific,1.0,high,Sex-specific (female),3084662,1472.0,32.21,1.565,1.192
+Premenstrual syndrome,NCD,False,female-specific,1.0,high,Women only,8245888,123.2,17.87,0.08,0.365
+Uterine cancer,Cancer,False,female-specific,1.0,high,Women only,2899963,1489.8,45.45,1.634,1.745
+Uterine fibroids,NCD,False,female-specific,1.0,high,Sex-specific (female),224670,348.2,11.03,1.393,1.988

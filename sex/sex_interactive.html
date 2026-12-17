@@ -1,0 +1,356 @@
+<!-- Interactive "research by which sex a disease mostly affects" charts for the catalog pages. tools/build_catalog.py
+     replaces __DATA__ with sex/sex_interactive.json (from sex/analyse_sex.py): per disease the hand-coded female share,
+     papers and trials per year and actual ÷ trend against the site's default trend (as on the 176-disease page), the
+     fitted line with its 95% band, the regression results and the sex-group averages. Two cards: a scatter plot
+     (female share vs research relative to the trend; zoom with plotZoom, own exporter) and the five sex groups as strips.
+     Classes and ids start with sxi-. The parts between more:start and more:end are shown on the topic page only. -->
+<style>
+.sxi { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
+.sxi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; }
+.sxi-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
+.sxi-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.6rem; }
+.sxi-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0.35rem 0.6rem; background: var(--bg); }
+.sxi-seg button { font: 500 0.88rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.25rem 0.85rem; cursor: pointer; }
+.sxi-seg button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.sxi-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0.35rem 0.4rem; font-size: 0.88rem; color: var(--muted); }
+.sxi-legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: 0.15rem 0.1rem; border-radius: 6px; color: var(--muted); font-size: 0.88rem; -webkit-tap-highlight-color: transparent; }
+.sxi-legend button.off { opacity: 0.38; text-decoration: line-through; }
+.sxi-legend .hint { color: var(--faint); font-size: 0.82rem; padding: 0.15rem 0; }
+.sxi-legend i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.sxi-legend i.rg { box-shadow: 0 0 0 2px #e9efe9; }
+.sxi-legend .ln { width: 20px; height: 0; border-top: 2px solid #dfe9e3; border-radius: 0; }
+.sxi button:focus-visible, .sxi summary:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+.sxi-plot { position: relative; width: 100%; }
+.sxi svg { display: block; max-width: 100%; overflow: visible; }
+.sxi svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.sxi svg text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.sxi-tip { position: absolute; pointer-events: none; background: #0c2620; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.55rem 0.7rem; font-size: 0.88rem; line-height: 1.4; color: var(--ink); max-width: 270px; z-index: 5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); display: none; }
+.sxi-tip b { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+.sxi-tip span { color: var(--muted); }
+.sxi-det { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
+.sxi-det summary { cursor: pointer; font-weight: 500; }
+.sxi-tw { overflow: auto; margin-top: 0.6rem; max-height: max(260px, calc(100svh - 14rem)); }
+.sxi table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
+.sxi th, .sxi td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); }
+.sxi th:first-child, .sxi td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+.sxi thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.sxi thead th:first-child { z-index: 2; }
+.sxi th { color: var(--muted); font-weight: 500; }
+.sxi td.l { text-align: left; white-space: normal; min-width: 14rem; color: var(--muted); }
+.sxi-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
+.sxi-notes li { margin-bottom: 0.3rem; }
+.sxi-res { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; max-width: 72ch; }
+</style>
+<div class="sxi">
+  <div class="sxi-card" id="sxi-c-sc" data-dl="research-by-sex" data-dl-custom="sxi-sc" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v1">
+    <h3 id="sxi-t-sc">Papers vs burden, by share of women</h3>
+    <p class="sxi-sub">Each dot a disease. Hand-coded share of patients who are women. Tap a dot for details.</p>
+    <div class="sxi-seg sxi-m" role="group" aria-label="Papers or trials"><button type="button" data-m="p">Papers</button><button type="button" data-m="t">Trials</button></div>
+    <div class="sxi-legend" id="sxi-lg1"></div>
+    <div class="sxi-plot" id="sxi-sc"></div>
+  </div>
+  <!-- more:start -->
+  <div class="sxi-card" id="sxi-c-gr" data-dl="research-by-sex-groups" data-dl-skip=".hint,.sxi-tip,.sxi-m" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v1">
+    <h3 id="sxi-t-gr">Papers vs burden, by sex group</h3>
+    <p class="sxi-sub">Line: group average, with its 95% interval.</p>
+    <div class="sxi-seg sxi-m" role="group" aria-label="Papers or trials"><button type="button" data-m="p">Papers</button><button type="button" data-m="t">Trials</button></div>
+    <div class="sxi-legend" id="sxi-lg2"></div>
+    <div class="sxi-plot" id="sxi-gr"></div>
+  </div>
+  <details class="sxi-det" open>
+    <summary>Results</summary>
+    <div class="sxi-tw" style="max-height:none"><table id="sxi-res"></table></div>
+    <p class="sxi-res" id="sxi-res-t"></p>
+  </details>
+  <details class="sxi-det">
+    <summary>Data table</summary>
+    <div class="sxi-tw"><table id="sxi-tbl"></table></div>
+  </details>
+  <details class="sxi-det">
+    <summary>Caveats</summary>
+    <ul class="sxi-notes">
+      <li>How to read it: across diseases, the number of papers and trials rises with disease burden. “As expected” means a disease has as much research as that trend predicts for its burden; “3× fewer” means a third of it. The trend is the same one as on the 176-disease page: the common worldwide diseases are measured against the trend of the common worldwide diseases, the diseases mainly in low-income regions against the trend of all 176.</li>
+      <li>The share of women is a best guess per disease, coded by hand from typical published sex ratios of patients. It is not taken from a dataset. Each disease has a one-line basis and a confidence rating (tap a dot, or see the data table). 58 of the 176 are rated low confidence, mostly infections with about equal numbers of women and men. A better version would use GBD's burden by sex.</li>
+      <li>Groups: women only or men only (95% or more of one sex, for example maternal conditions, prostate cancer; breast cancer at 99% counts as women only), mostly women (60% or more), balanced, mostly men (40% or less).</li>
+      <li>The line is a straight fit of the dots that are not women- or men-only, with its 95% band. The main test adjusts for burden directly and gives almost the same slope; its results are under Results. Both leave out the women-only and men-only conditions, which are a different kind of disease (pregnancy, sex organs).</li>
+      <li>ME/CFS and long COVID are shown against the same trend but are not part of the line or the group averages. About 70% of people with ME/CFS and about 62% of people with long COVID are women; both are rough figures. Their burden comes from __MODEL__</li>
+      <li>Most diseases sit between 40% and 60% women, and only 22 of the 176 are mostly (not only) women, so small differences cannot be detected.</li>
+      <li>Disease burden is counted in DALYs (healthy years lost) from GBD 2023. If disability weights undervalue conditions common in women (often chronic and not fatal), adjusting for burden hides that bias. This analysis cannot test it.</li>
+      <li>Same counts as the 176-disease page: papers from PubMed title searches, trials from ClinicalTrials.gov (weighted by how much a trial is about the disease), 2021–2025. Measles has no trials figure.</li>
+    </ul>
+  </details>
+  <!-- more:end -->
+</div>
+<script>
+(function(){
+const DATA=__DATA__;
+const C={f:'#f2b880',b:'#8fa89c',m:'#7fb2f0',me:'#f2b880',lc:'#b48cf0',ink:'#e9efe9',ink2:'#a7bdb2',muted:'#7e978b',grid:'#24463b',bg:'#133329',trend:'#dfe9e3'};
+const ROOT=document.querySelector('.sxi');
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':String(Math.round(v));
+const fmtN=v=>v>=100?Math.round(v).toLocaleString('en-US'):v>=10?String(+v.toFixed(1)):String(+v.toPrecision(2));
+const fmtR=v=>{if(v>=0.95&&v<=1.05)return 'as expected';const x=v>1?v:1/v,s=x>=10?x.toFixed(0):x.toFixed(1);return s+'× '+(v>1?'more':'fewer');};
+const fmtM=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(2):v.toFixed(2))+'×';
+const pct=f=>Math.round(f*100)+'%';
+const side=cls=>cls.startsWith('female')?'f':cls.startsWith('male')?'m':'b';
+const CLS=[['female-specific','Women only'],['female-dominant','Mostly women'],['balanced','Balanced'],['male-dominant','Mostly men'],['male-specific','Men only']];
+const CLSNAME=Object.fromEntries(CLS);
+// one list of points: the 176 diseases and the two highlighted groups (kind x: ME/CFS, l: long COVID)
+const ROWS=DATA.rows.map(r=>({...r,k:side(r.cls)})).concat(DATA.extra.map(e=>({label:e.full,short:e.label,f:e.f,d:e.d,p:e.p,t:e.t,
+  k:e.label==='ME/CFS'?'x':'l',cls:e.f>=0.6?'female-dominant':'balanced',extra:true})));
+let MET='p';
+const MN=()=>MET==='p'?'papers':'trials';
+const HIDE=new Set();let FIT=true;
+const shown=r=>!HIDE.has(r.k);
+const colOf=r=>r.k==='x'?C.me:r.k==='l'?C.lc:C[r.k];
+const pts=()=>ROWS.filter(r=>r[MET]&&shown(r)).map(r=>({r,v:r[MET][1],n:r[MET][0]}));
+function keep(anchor,fn){const y0=anchor?anchor.getBoundingClientRect().top:0;fn();
+  if(anchor&&anchor.isConnected){const dy=anchor.getBoundingClientRect().top-y0;if(Math.abs(dy)>0.5)window.scrollBy(0,dy);}}
+
+// ---------- legends (both cards share the state)
+const CATS=[['f',C.f,'Mostly or only women'],['b',C.b,'Balanced'],['m',C.m,'Mostly or only men'],['x',C.me,'ME/CFS'],['l',C.lc,'Long COVID']];
+function legend(id,withFit){
+  const h=$(id);if(!h)return;
+  const draw=()=>{h.innerHTML=CATS.map(([k,c,t])=>`<button type="button" data-k="${k}" aria-pressed="${!HIDE.has(k)}" class="${HIDE.has(k)?'off':''}"><i class="${k==='x'||k==='l'?'rg':''}" style="background:${c}"></i>${t}</button>`).join('')+
+    (withFit?`<button type="button" data-fit="1" aria-pressed="${FIT}" class="${FIT?'':'off'}"><i class="ln"></i>Line: fit</button>`:'')+
+    (id==='sxi-lg1'?'<span class="hint">Tap to change what is shown</span>':'');};
+  h._draw=draw;draw();
+  h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    keep(h,()=>{if(b.dataset.fit)FIT=!FIT;else{const k=b.dataset.k;HIDE.has(k)?HIDE.delete(k):HIDE.add(k);}
+      ROOT.querySelectorAll('.sxi-legend').forEach(x=>x._draw&&x._draw());redrawAll();});});
+}
+legend('sxi-lg1',true);legend('sxi-lg2',false);
+function syncMet(){ROOT.querySelectorAll('.sxi-m button').forEach(b=>b.classList.toggle('on',b.dataset.m===MET));
+  const w=MET==='p'?'Papers':'Trials';$('sxi-t-sc').textContent=w+' vs burden, by share of women';
+  if($('sxi-t-gr'))$('sxi-t-gr').textContent=w+' vs burden, by sex group';}
+ROOT.querySelectorAll('.sxi-m button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{MET=b.dataset.m;syncMet();redrawAll();})));
+syncMet();
+
+// ---------- pop-up
+function mkTip(host){const t=document.createElement('div');t.className='sxi-tip';host.appendChild(t);return t;}
+function showTip(t,host,x,y,html){
+  t.innerHTML=html;t.style.display='block';
+  const W=host.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+  let l=x+14;if(l+tw>W-2)l=x-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,x-tw/2));
+  let tp=y-th-12;if(tp<0)tp=y+16;
+  t.style.left=l+'px';t.style.top=tp+'px';}
+function tipHtml(q){const r=q.r,w=MET==='p'?'Papers':'Trials';
+  return `<b>${esc(r.label)}</b>`+(r.extra?'<span>Not in the line or the group averages</span><br>':`<span>${esc(r.cat)}${r.gh?' · mainly low-income regions':''}</span><br>`)+
+  `<span>Women:</span> ${r.extra?'about ':''}${pct(r.f)} <span>(${r.extra?'rough figure':esc(CLSNAME[r.cls].toLowerCase())+'; '+esc(r.conf)+' confidence'})</span><br>`+
+  (r.basis?`<span>${esc(r.basis)}</span><br>`:'')+
+  `<span>Disease burden:</span> ${fmtD(r.d)} DALYs<br><span>${w} per year:</span> ${fmtN(q.n)}<br>`+
+  `<span>Against the trend:</span> ${fmtR(q.v)}<br><span>Trend of ${r.gh?'all '+DATA.n+' diseases':'common worldwide diseases'}${r.extra?'. Burden: Rozendal, 2026. ME/CFS burden model.':''}</span>`;}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.sxi-tip').forEach(t=>t.style.display='none');});
+
+// ---------- y (or x) axis of actual ÷ trend, log scale
+const TK=[1/1000,1/300,1/100,1/30,1/10,1/3,1,3,10,30];
+const tkLab=v=>v===1?'As expected':v<1?Math.round(1/v)+'× fewer':v+'× more';
+function domain(P){const vs=P.map(q=>q.v).concat([0.5,2]);let lo=Math.min(...vs)/1.25,hi=Math.max(...vs)*1.25;
+  lo=Math.max(...TK.filter(t=>t<=lo).concat([TK[0]]));hi=Math.min(...TK.filter(t=>t>=hi).concat([TK[TK.length-1]]));return [lo,hi];}
+const L=Math.log10;
+const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+
+// ---------- scatter: female share (x) vs actual ÷ trend (y, log)
+function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another element (square download)
+  const host=opt?opt.host:$(id);host.innerHTML='';
+  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(W*0.6):Math.round(Math.max(440,Math.min(580,W*1.15))));
+  const fs=opt?15:(W<520?13:14),narrow=W<520,M={l:60,r:14,t:12,b:46};
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Research relative to the burden trend against the share of patients who are women'},host);
+  const P=pts();let yd=domain(pts().length?pts():ROWS.filter(r=>r[MET]).map(r=>({v:r[MET][1]})));let xd=[-0.04,1.04];
+  const PZ=window.plotZoom,zh=opt?$(id):host,zd=[xd[0],xd[1],L(yd[0]),L(yd[1])],zv=PZ.view(zh,MET,zd),ZM=PZ.zoomed(zh);
+  if(ZM){xd=[zv[0],zv[1]];yd=[Math.pow(10,zv[2]),Math.pow(10,zv[3])];}
+  let yT=ZM?PZ.logTicks(zv[2],zv[3]):TK.filter(t=>t>=yd[0]*0.999&&t<=yd[1]*1.001);
+  const lab=v=>ZM&&!TK.includes(v)?(v<1?'÷'+(+(1/v).toPrecision(2)):'×'+(+v.toPrecision(2))):tkLab(v);
+  {const mc=document.createElement('canvas').getContext('2d');mc.font=fs+'px '+getComputedStyle(host).fontFamily;
+   M.l=Math.ceil(Math.max(...yT.map(v=>mc.measureText(lab(v)).width)))+10;}
+  const lx=v=>M.l+(v-xd[0])/(xd[1]-xd[0])*(W-M.l-M.r);
+  const ly=v=>H-M.b-(L(v)-L(yd[0]))/(L(yd[1])-L(yd[0]))*(H-M.t-M.b);
+  if(!ZM&&yT.length>7&&(ly(yT[0])-ly(yT[1]))<26)yT=yT.filter(t=>Math.abs(L(t)-Math.round(L(t)))<1e-9);
+  const cid=(opt?'x':'')+'cp-'+id;
+  const clip=el('clipPath',{id:cid},el('defs',{},svg));el('rect',{x:M.l,y:M.t,width:W-M.l-M.r,height:H-M.t-M.b},clip);
+  const g=el('g',{'clip-path':`url(#${cid})`},svg);
+  // faint bands: mostly men (≤40%) and mostly women (≥60%)
+  el('rect',{x:lx(xd[0]),y:M.t,width:Math.max(0,lx(0.405)-lx(xd[0])),height:H-M.t-M.b,fill:C.m,opacity:.06},g);
+  el('rect',{x:lx(0.595),y:M.t,width:Math.max(0,lx(xd[1])-lx(0.595)),height:H-M.t-M.b,fill:C.f,opacity:.06},g);
+  const xT=ZM?PZ.linTicks(Math.max(0,xd[0]),Math.min(1,xd[1])):[0,0.25,0.5,0.75,1];
+  xT.forEach(v=>{if(v<xd[0]||v>xd[1])return;el('line',{x1:lx(v),x2:lx(v),y1:M.t,y2:H-M.b,stroke:C.grid},svg);
+    el('text',{x:lx(v),y:H-M.b+18,'text-anchor':'middle','font-size':fs,fill:C.muted},svg).textContent=Math.round(v*100)+'%';});
+  yT.forEach(v=>{el('line',{x1:M.l,x2:W-M.r,y1:ly(v),y2:ly(v),stroke:v===1?'#3d6656':C.grid,'stroke-width':v===1?1.5:1,'stroke-dasharray':v===1?'5 4':'none'},svg);
+    el('text',{x:0,y:ly(v)+4.5,'font-size':fs,fill:v===1?C.ink2:C.muted},svg).textContent=lab(v);});
+  {const xl=el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg);
+   for(const o of ['Share of patients who are women','Share who are women','% women']){xl.textContent=o;if(xl.getComputedTextLength()<=W-8)break;}}
+  // the fitted line with its 95% band (diseases not women- or men-only)
+  const F=DATA.line[MN()];
+  if(FIT){const up=F.x.map((x,i)=>lx(x)+','+ly(F.hi[i])),dn=F.x.map((x,i)=>lx(x)+','+ly(F.lo[i])).reverse();
+    el('polygon',{points:up.concat(dn).join(' '),fill:C.trend,opacity:.12},g);
+    el('polyline',{points:F.x.map((x,i)=>lx(x)+','+ly(F.y[i])).join(' '),fill:'none',stroke:C.trend,'stroke-width':2,'stroke-linecap':'round'},g);}
+  const inBox=(x,y)=>x>=M.l-.5&&x<=W-M.r+.5&&y>=M.t-.5&&y<=H-M.b+.5;
+  const Q=P.map(q=>({...q,x:lx(q.r.f),y:ly(q.v),rad:q.r.extra?5:4})).filter(q=>inBox(q.x,q.y));
+  const boxes=Q.map(q=>({x:q.x-q.rad-1,y:q.y-q.rad-1,w:2*q.rad+2,h:2*q.rad+2}));
+  if(ZM)boxes.push({x:M.l,y:M.t-4,w:116,h:38});  // the "Reset zoom" button: labels keep clear of it
+  Q.slice().sort((a,b)=>(a.r.extra?1:0)-(b.r.extra?1:0)).forEach(q=>{
+    el('circle',{cx:q.x,cy:q.y,r:q.rad,fill:colOf(q.r),'fill-opacity':q.r.extra?1:.85,stroke:q.r.extra?C.ink:C.bg,'stroke-width':q.r.extra?2:1},svg);});
+  // labels: ME/CFS and long COVID, then the diseases furthest from the trend
+  const fitBoxes=FIT?F.x.map((x,i)=>({x:lx(x)-4,y:ly(F.y[i])-3,w:8,h:6})):[];
+  const order=Q.filter(q=>q.r.extra).concat(Q.filter(q=>!q.r.extra).sort((a,b)=>Math.abs(L(b.v))-Math.abs(L(a.v))));
+  let placed=0;const cap=ZM?60:narrow?6:12;
+  order.forEach(q=>{const big=!!q.r.extra;if(!big&&placed>=cap)return;
+    const t=el('text',{'font-size':big?fs+1:fs,'font-weight':big?650:400},svg);if(big)t.setAttribute('class','halo');
+    t.textContent=q.r.short;t.style.fill=big?C.ink:C.ink2;
+    const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
+    const ring=[[g0,h*.32,'start'],[-g0,h*.32,'end'],[0,-g0-2,'middle'],[0,g0+h*.8,'middle'],
+      [g0-2,-g0+3,'start'],[g0-2,g0+h*.55,'start'],[-g0+2,-g0+3,'end'],[-g0+2,g0+h*.55,'end']];
+    let ok=false;
+    for(const [dx,dy,an] of ring){const tx=q.x+dx,ty=q.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;
+      const b={x:bx-2,y:ty-h*.8,w:w+4,h:h};
+      if(b.x<M.l+1||b.x+b.w>W-2||b.y<M.t-4||b.y+b.h>H-M.b-1)continue;
+      if(boxes.some(o=>hit(b,o)&&!(o.x===q.x-q.rad-1&&o.y===q.y-q.rad-1)))continue;
+      if(!big&&fitBoxes.some(o=>hit(b,o)))continue;
+      t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);boxes.push(b);ok=true;break;}
+    if(!ok&&big)for(const [dx,dy,an] of ring){const tx=q.x+dx,ty=q.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2;  // always name them
+      const b={x:bx-2,y:ty-h*.8,w:w+4,h:h};if(b.x<M.l+1||b.x+b.w>W-2||b.y<M.t-4||b.y+b.h>H-M.b-1)continue;
+      t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);boxes.push(b);ok=true;break;}
+    if(!ok)t.remove();else if(!big)placed++;});
+  const tip=mkTip(host);
+  Q.forEach(q=>{const c=el('circle',{cx:q.x,cy:q.y,r:10,fill:'transparent','data-hit':1,tabindex:0,'aria-label':q.r.label},svg);
+    c.style.cursor='pointer';const on=()=>showTip(tip,host,q.x,q.y,tipHtml(q));
+    c.addEventListener('click',on);c.addEventListener('focus',on);});
+  if(!opt)PZ.on(host,{l:M.l,t:M.t,r:W-M.r,b:H-M.b},()=>scatter(id));
+}
+
+// ---------- the five sex groups as strips on one axis (actual ÷ trend, log), each with its average and 95% interval
+const dlx=e=>window.dlExtra?window.dlExtra(e):0;
+function groups(id){
+  const host=$(id);host.innerHTML='';
+  const sq=!!host.closest('.dl-sq'),W=host.clientWidth,fs=sq?15.5:(W<520?13:14),narrow=W<520;
+  const P=pts(),[lo,hi]=domain(P.length?P:ROWS.filter(r=>r[MET]).map(r=>({v:r[MET][1]}))),A=DATA.line[MN()].classes;
+  const M={l:8,r:8},lx=v=>M.l+(L(v)-L(lo))/(L(hi)-L(lo))*(W-M.l-M.r);
+  // place the dots of each group: a simple beeswarm (each dot takes the nearest free height)
+  const RAD=4,STEP=7.5;
+  const rows=CLS.map(([c,name])=>{const q=P.filter(p=>p.r.cls===c&&!(p.r.extra&&false)).map(p=>({...p,x:lx(p.v)})).sort((a,b)=>a.x-b.x);
+    const placed=[];q.forEach(p=>{for(let k=0;k<40;k++){const off=(k%2?1:-1)*Math.ceil(k/2)*STEP;
+      if(!placed.some(o=>Math.abs(o.x-p.x)<2*RAD+1&&Math.abs(o.off-off)<2*RAD+1)){p.off=off;break;}}if(p.off==null)p.off=0;placed.push(p);});
+    const ext=Math.max(RAD+2,...q.map(p=>Math.abs(p.off)+RAD+1));return {c,name,q,ext};});
+  const head=fs+10,gap=sq?12+dlx(host)/6:12;
+  let H=0;rows.forEach(r=>{r.y0=H+head;r.mid=r.y0+r.ext+2;H=r.mid+r.ext+2+gap;});
+  const axisY=H+2;H=axisY+fs+34;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Research relative to the burden trend, by sex group'},host);
+  const yT=TK.filter(t=>t>=lo*0.999&&t<=hi*1.001);
+  // ticks: all if their labels fit side by side, else one per power of ten, else every other one
+  const mc=document.createElement('canvas').getContext('2d');mc.font=fs+'px '+getComputedStyle(host).fontFamily;
+  const ext=t=>{const w=mc.measureText(tkLab(t)).width;let a=lx(t)-w/2;a=Math.max(0,Math.min(W-w,a));return [a,a+w];};
+  const fits=ts=>ts.every((t,i)=>!i||ext(t)[0]>ext(ts[i-1])[1]+10);
+  const dec=yT.filter(t=>Math.abs(L(t)-Math.round(L(t)))<1e-9);
+  const sT=fits(yT)?yT:fits(dec)?dec:dec.filter(t=>Math.round(L(t))%2===0||t===1);
+  sT.forEach(v=>{el('line',{x1:lx(v),x2:lx(v),y1:head-4,y2:axisY,stroke:v===1?'#3d6656':C.grid,'stroke-width':v===1?1.5:1,'stroke-dasharray':v===1?'5 4':'none'},svg);
+    const t=el('text',{x:lx(v),y:axisY+fs+4,'text-anchor':'middle','font-size':fs,fill:v===1?C.ink2:C.muted},svg);t.textContent=tkLab(v);
+    const w=t.getComputedTextLength();if(lx(v)-w/2<0){t.setAttribute('text-anchor','start');t.setAttribute('x',0);}else if(lx(v)+w/2>W){t.setAttribute('text-anchor','end');t.setAttribute('x',W);}});
+  el('text',{x:W/2,y:H-6,'text-anchor':'middle','font-size':fs,fill:C.ink2},svg).textContent=(MET==='p'?'Papers':'Trials')+' against the burden trend';
+  const tip=mkTip(host),hits=[];
+  rows.forEach(r=>{const a=A[r.c],n=r.q.filter(p=>!p.r.extra).length;
+    const t=el('text',{x:M.l,y:r.y0-6,'font-size':fs,fill:C.ink},svg);
+    const t1=el('tspan',{'font-weight':600},t);t1.textContent=r.name;
+    const t2=el('tspan',{fill:C.ink2},t);t2.textContent=` · ${a[0]} disease${a[0]===1?'':'s'}`+(a[1]!=null?` · average ${fmtR(a[1])}`:'');t2.style.fill=C.ink2;
+    if(t.getComputedTextLength()>W-M.l-2)t2.textContent=` · ${a[0]} · avg ${fmtR(a[1]).replace(' more','↑').replace(' fewer','↓')}`;
+    const col=r.c.startsWith('female')?C.f:r.c.startsWith('male')?C.m:C.b;
+    if(a[2]!=null&&n>=2){const x1=lx(Math.max(lo,a[2])),x2=lx(Math.min(hi,a[3]));
+      el('rect',{x:x1,y:r.mid-r.ext-1,width:Math.max(1,x2-x1),height:2*r.ext+2,rx:4,fill:C.trend,opacity:.10},svg);}
+    r.q.filter(p=>!p.r.extra).forEach(p=>{el('circle',{cx:p.x,cy:r.mid+p.off,r:RAD,fill:col,'fill-opacity':.85,stroke:C.bg,'stroke-width':1},svg);hits.push([p,p.x,r.mid+p.off]);});
+    if(a[1]!=null){const xm=lx(a[1]);el('line',{x1:xm,x2:xm,y1:r.mid-r.ext-3,y2:r.mid+r.ext+3,stroke:C.ink,'stroke-width':2.5,'stroke-linecap':'round'},svg);}
+    r.q.filter(p=>p.r.extra).forEach(p=>{const y=r.mid+p.off;el('circle',{cx:p.x,cy:y,r:5,fill:colOf(p.r),stroke:C.ink,'stroke-width':2},svg);hits.push([p,p.x,y]);
+      const lt=el('text',{y:y+4.5,'font-size':fs,'font-weight':650,class:'halo'},svg);lt.textContent=p.r.short;lt.style.fill=C.ink;
+      const w=lt.getComputedTextLength();if(p.x+9+w<=W){lt.setAttribute('x',p.x+9);}else{lt.setAttribute('x',p.x-9);lt.setAttribute('text-anchor','end');}});
+  });
+  hits.forEach(([p,x,y])=>{const c=el('circle',{cx:x,cy:y,r:8,fill:'transparent','data-hit':1,tabindex:0,'aria-label':p.r.label},svg);
+    c.style.cursor='pointer';const on=()=>showTip(tip,host,x,y,tipHtml(p));c.addEventListener('click',on);c.addEventListener('focus',on);});
+}
+
+// ---------- results and data table
+function results(){
+  const t=$('sxi-res');if(!t)return;
+  const row=(name,k)=>`<tr><td>${name}</td>`+['papers','trials'].map(m=>{const v=DATA.line[m].models[k];
+    return `<td>${fmtM(v[0])} <span style="color:var(--muted)">(${v[1].toFixed(2)}–${v[2].toFixed(2)})</span></td><td>${v[3]<0.001?'<0.001':v[3].toFixed(2)}</td>`;}).join('')+'</tr>';
+  t.innerHTML=`<thead><tr><th>Per 10 percentage points more women</th><th>Papers</th><th>p</th><th>Trials</th><th>p</th></tr></thead><tbody>`+
+    row('Adjusted for burden','DALYs')+row('… and disease group','DALYs + group')+row('… and low-income regions','DALYs + low-income')+'</tbody>';
+  $('sxi-res-t').textContent=`1× means no difference; above 1, diseases with more women get more research for their burden. 95% intervals in brackets. ${DATA.line.papers.n} diseases that are not women- or men-only (${DATA.line.trials.n} for trials). Disease groups: cancer, other non-communicable, infectious, neglected tropical, maternal and newborn, nutritional. The README has all models and checks.`;
+}
+function table(){
+  const t=$('sxi-tbl');if(!t)return;
+  const rs=ROWS.slice().sort((a,b)=>a.f-b.f||a.label.localeCompare(b.label));
+  t.innerHTML='<thead><tr><th>Disease</th><th>Women</th><th>Papers vs trend</th><th>Trials vs trend</th><th style="text-align:left">Basis</th></tr></thead><tbody>'+
+    rs.map(r=>`<tr><td>${esc(r.short)}</td><td>${r.extra?'~':''}${pct(r.f)}</td><td>${fmtR(r.p[1])}</td><td>${r.t?fmtR(r.t[1]):'–'}</td><td class="l">${r.extra?'Rough figure; not in the line or averages':esc(r.basis)+' ('+esc(r.conf)+')'}</td></tr>`).join('')+'</tbody>';
+}
+
+// ---------- download of the scatter plot: redrawn off screen, on the page's glow (as the other scatter plots)
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v1',side:640,
+  src:'PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.'};
+function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
+  const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
+  x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();}
+function svgUrl(svg){
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height');
+  const cl=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=cl.querySelectorAll('*');
+  src.forEach((o,i)=>{const d=dst[i];if(o.getAttribute('data-hit')){d.remove();return;}
+    if(o.tagName==='text'||o.tagName==='tspan'){const cs=getComputedStyle(o);
+      d.setAttribute('fill',cs.fill);d.setAttribute('font-family',EXP.font);d.setAttribute('font-weight',cs.fontWeight);
+      if(o.tagName==='text')d.setAttribute('font-size',cs.fontSize);
+      if(o.classList.contains('halo')){d.setAttribute('stroke',EXP.halo);d.setAttribute('stroke-width','4');d.setAttribute('paint-order','stroke');d.setAttribute('stroke-linejoin','round');}}});
+  cl.setAttribute('xmlns',NS);
+  if(EXP.css){const st=document.createElementNS(NS,'style');st.textContent=EXP.css;cl.insertBefore(st,cl.firstChild);}
+  cl.setAttribute('viewBox',`-8 0 ${W+8} ${H}`);cl.setAttribute('width',W+8);
+  return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:'image/svg+xml'}));}
+function exportPng(pid,square){
+  if(EXP.css==null&&window.dlFonts)return window.dlFonts().then(css=>{EXP.css=css||'';return exportPng(pid,square);});
+  const host=$(pid);if(!host||!host.querySelector('svg'))return;
+  const card=host.closest('.sxi-card'),title=card.querySelector('h3').textContent;
+  const S=square?2.5:3,pad=square?28:22,x0=document.createElement('canvas').getContext('2d');
+  const note='Each dot a disease. Hand-coded share of patients who are women. ME/CFS and long COVID are not part of the fitted line.';
+  const items=CATS.filter(([k])=>!HIDE.has(k)).map(([k,c,t])=>({c,t,ring:k==='x'||k==='l'}));if(FIT)items.push({c:null,t:'Line: fit, 95% band'});
+  const cwid=square?EXP.side-2*pad:+host.querySelector('svg').getAttribute('width')+8;
+  const TS=square?28:24,NS_=15,NL=20,LS=15,LR=24;
+  x0.font='400 '+NS_+'px '+EXP.font;const lines=[];{let cur='';note.split(' ').forEach(wd=>{const tr=cur?cur+' '+wd:wd;if(x0.measureText(tr).width>cwid&&cur){lines.push(cur);cur=wd;}else cur=tr;});lines.push(cur);}
+  x0.font='500 '+LS+'px '+EXP.font;const rows=[[]];let lw=0;
+  items.forEach(it=>{const w=x0.measureText(it.t).width+32;if(lw+w>cwid&&rows[rows.length-1].length){rows.push([]);lw=0;}rows[rows.length-1].push(it);lw+=w;});
+  const top=pad+TS+10+lines.length*NL+8+rows.length*LR+10,foot=72;
+  let svg=host.querySelector('svg'),tmp=null;
+  if(square){tmp=document.createElement('div');tmp.className='sxi-plot';tmp.style.cssText='position:absolute;left:-10000px;top:0;width:'+(cwid-8)+'px';
+    card.appendChild(tmp);scatter(pid,{host:tmp,W:cwid-8,H:EXP.side-top-foot});svg=tmp.querySelector('svg');}
+  const W=+svg.getAttribute('width'),H=+svg.getAttribute('height'),url=svgUrl(svg);if(tmp)tmp.remove();
+  const img=new Image();
+  img.onload=()=>{
+    const cw=W+8+2*pad,ch=top+H+foot,cv=document.createElement('canvas'),x=cv.getContext('2d');
+    cv.width=cw*S;cv.height=ch*S;x.scale(S,S);paintBg(x,cw,ch);
+    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+TS+'px '+EXP.font;x.fillText(title,pad,pad+TS-4);
+    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TS+10+NL*(i+1)-5));
+    let y=pad+TS+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
+    rows.forEach(r=>{let cx=pad;r.forEach(it=>{
+      if(it.c){x.fillStyle=it.c;x.beginPath();x.arc(cx+6,y-5,6,0,7);x.fill();if(it.ring){x.strokeStyle=C.ink;x.lineWidth=2;x.stroke();}}else{x.fillStyle=C.trend;x.fillRect(cx,y-6,16,2.2);}
+      x.fillStyle=C.ink;x.fillText(it.t,cx+(it.c?18:22),y);cx+=x.measureText(it.t).width+32+(it.c?0:4);});y+=LR;});
+    x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);
+    x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;x.fillText('Data: '+EXP.src+' · '+EXP.ver,pad,ch-50);
+    x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
+    x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
+    const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle='#9fd8b5';x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
+    const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
+    cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
+      a.download=[MET==='p'?'papers':'trials','by-share-of-women',window.plotZoom.zoomed(host)?'zoomed':'',HIDE.size?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
+      document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');};
+  img.src=url;}
+window.DL_CUSTOM=Object.assign(window.DL_CUSTOM||{},{'sxi-sc':f=>exportPng('sxi-sc',f==='square')});
+
+const JOBS=[['sxi-sc',()=>scatter('sxi-sc')],['sxi-gr',()=>groups('sxi-gr')]].filter(([id])=>$(id));
+const drawnW={};
+function redrawAll(){for(const k in drawnW)delete drawnW[k];draw();}
+function draw(){JOBS.forEach(([id,f])=>{const w=$(id).clientWidth,k=w+($(id).closest('.dl-sq')?'s'+dlx($(id)):'');
+  if(w<240||drawnW[id]===k)return;drawnW[id]=k;f();});}
+draw();results();table();
+let to;const later=()=>{clearTimeout(to);to=setTimeout(draw,80);};
+if(window.ResizeObserver){const ro=new ResizeObserver(later);JOBS.forEach(([id])=>ro.observe($(id)));}
+window.addEventListener('resize',later);window.addEventListener('load',later);
+})();
+</script>

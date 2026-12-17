@@ -1,5 +1,7 @@
 """Charts: research vs burden, by how much a disease affects women. Run after analyse_sex.py.
 
+Earlier charts only (120 diseases, until 2026-12-17): it reads columns analyse_sex.py no longer writes. The page now
+uses sex/sex_interactive.html.
 Run from the repo root: python3 -I sex/plot_sex.py
 Writes sex/sex_scatter.png (female share vs research) and sex/sex_groups.png (five sex groups), each
 transparent for the page and again on solid green in sex/solid/ for sharing.
