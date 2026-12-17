@@ -58,23 +58,22 @@ Code is GPL-3.0 (see [`LICENSE`](LICENSE)).
 <!-- catalog:start -->
 <!-- Made by tools/build_catalog.py from catalog.json. Do not edit by hand. -->
 
-### Research vs disease burden, 120 diseases
+### Research vs disease burden, 176 diseases
 
-Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 120 diseases. ME/CFS is measured against the trend of the 90 common worldwide diseases: 13.6× fewer papers than that trend predicts for its burden (90% range 9.9–18.3), further below than any of the 120 diseases, and 11.4× fewer trials (7.5–16.7). Diseases mainly in low-income regions are measured against the trend of all 120. Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.43 for papers, 0.41 for trials).
+Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 176 diseases: every named disease in GBD. ME/CFS, long COVID and the 133 common worldwide diseases are measured against the trend of the common worldwide diseases; the 43 found mainly in low-income regions against the trend of all 176. Trials are weighted: a trial listing several conditions counts a share for each. All ME/CFS has 10.4× fewer papers than the trend predicts for its burden (90% range 7.3–15.0) and 8.8× fewer trials (5.4–14.2). Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.35 for papers, 0.34 for trials).
 
 Page: https://data.howtosolveadisease.org/burden-120.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`expanded/burden_interactive_2021-2025.json`](expanded/burden_interactive_2021-2025.json) | Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table. | 124 |
+| [`expanded/burden_interactive_2021-2025.json`](expanded/burden_interactive_2021-2025.json) | Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table. | 180 |
+| [`expanded/counts_all_2026-12-17.csv`](expanded/counts_all_2026-12-17.csv) | Every disease and group on the chart (176 + 4): burden, papers per year and weighted trials per year, 2021–2025, all pulled on 2026-12-17. | 180 |
 | [`expanded/burden_vs_research_expanded_2021-2025.csv`](expanded/burden_vs_research_expanded_2021-2025.csv) | One row per disease: DALYs, papers and trials per year (raw and cleaned), trend value and shortfall. | 120 |
 | [`expanded/fits_2021-2025.csv`](expanded/fits_2021-2025.csv) | Log-log trend fits for several disease subsets and for the cleaned counts, with the ME/CFS shortfall under each. | 16 |
-| [`expanded/counts_2026-11-11.csv`](expanded/counts_2026-11-11.csv) | Raw papers and trials per year, 2021–2025, for the 111 fetched causes. | 111 |
 | [`expanded/queries_2026-11-11.csv`](expanded/queries_2026-11-11.csv) | The exact PubMed and ClinicalTrials.gov search for each cause. | 111 |
 | [`expanded/more_diseases_2021-2025.csv`](expanded/more_diseases_2021-2025.csv) | Check with 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases. | 66 |
-| [`expanded/more_counts_2026-12-17.csv`](expanded/more_counts_2026-12-17.csv) | Raw papers and trials per year, 2021–2025, for the 56 added diseases, with each search. | 56 |
 | [`expanded/search_checks_2026-12-17.csv`](expanded/search_checks_2026-12-17.csv) | Search check for the 176 diseases: share of 25 random titles on topic for each search and its wider version, then every sampled title with its label. | 698 |
-| [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 519 |
+| [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 540 |
 
 Notes: [`expanded/README.md`](expanded/README.md)
 
@@ -86,8 +85,8 @@ Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 
 | File | What it is | Rows |
 |---|---|---|
-| [`burden_countries/papers_by_country_2026-11-28.csv`](burden_countries/papers_by_country_2026-11-28.csv) | PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one (EU rows pulled 2026-12-14) and worldwide, with and without PubMed's animal filter. | 3,348 |
-| [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 124 |
+| [`burden_countries/papers_by_country_2026-12-17.csv`](burden_countries/papers_by_country_2026-12-17.csv) | PubMed papers 2021–2025 for each of the 180 diseases and groups (176 + 4) in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one, and worldwide, with and without animal-only studies; all pulled 2026-12-17. | 4,860 |
+| [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 180 |
 | [`burden_countries/term_test_2026-11-28.csv`](burden_countries/term_test_2026-11-28.csv) | Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country. | 25 |
 
 Notes: [`burden_countries/README.md`](burden_countries/README.md)

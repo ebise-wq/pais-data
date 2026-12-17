@@ -366,6 +366,12 @@
   below 1. Outcome: measles fails (left out of trials only); HHD, iNTS and acute GN use wider trial searches; melanoma,
   iNTS and CD use their round 3 fixes; all others their base search. The 120's `EXCLUDE` in
   `expanded/analyse.py` still drops CD and TTH; the switch should follow the check.
+- Switch progress (branch `claude/eloquent-pascal-a78u2g`, not merged; user: don't merge until every part is done):
+  step 1 done (v107): `expanded/build_data.py` builds the interactive's rows (176 + 4 groups, all counts pulled
+  2026-12-17, weighted trials, measles trials null) into the JSON, then `shortfalls.py` (any N, null n); the fragment
+  takes its counts from the data. Step 2: `burden_countries/` refetched for all 180 searches (cache per pull date).
+  Still to do: NIH MATCH, Horizon Europe labels, sex analysis, sponsor_class, ICTRP, per-year chart, preview image,
+  thumbnails, other findings. The section id stays `burden-120`.
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in

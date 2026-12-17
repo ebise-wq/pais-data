@@ -2,19 +2,19 @@
 
 Run from the repo root: python3 -I burden_countries/analyse.py
 Inputs: burden_countries/papers_by_country_<date>.csv (fetch.py); expanded/burden_interactive_2021-2025.json
-(the 124 rows, global DALYs and groups of the 120-disease chart); global_burden/model_output_2026-11-28.json
+(all rows, global DALYs and groups of the burden vs research chart); global_burden/model_output_2026-11-28.json
 (ME/CFS and long COVID burden per country); national GBD files in gbd/ when present.
 Output: burden_countries/countries_interactive_2021-2025.json. Checks are printed (see README).
 
 Method, per country and burden view:
-- 120 comparator diseases. Fit log10(papers a year) = a + b x log10(DALYs) by least squares. Papers a year =
+- The comparator diseases (176 since 2026-12-17; 120 before). Fit log10(papers a year) = a + b x log10(DALYs) by least squares. Papers a year =
   (5-year count + 0.5) / 5, so diseases with no papers from a small country still have a log (the + 0.5 changes
   counts above 50 by under 1%).
 - Shortfall = trend / actual, for every disease and the 4 ME/CFS and long COVID groups.
-- 90% range for the groups: 4,000 draws, each with a bootstrap resample of the 120 comparators, a burden drawn
+- 90% range for the groups: 4,000 draws, each with a bootstrap resample of the comparators, a burden drawn
   from a lognormal fitted to the group's 90% range, and a paper count drawn from Gamma(count + 0.5) (counting noise,
   which matters for small countries).
-- 90% ranges for the 120 comparators too (for the shortfall list when a country is picked): the same method, burden
+- 90% ranges for the comparators too (for the shortfall list when a country is picked): the same method, burden
   from the GBD 95% interval, drawn from a second random stream (RANGE_SEED) so the numbers above stay as they were.
 """
 import csv, glob, json, math, os, sys
@@ -88,6 +88,8 @@ def national():
     print("  Global rows that differ from the global files:", len(diff))
     sys.path.insert(0, os.path.join(ROOT, "expanded"))
     from diseases import D as EX
+    from diseases_more import M
+    EX = {**EX, **M}   # every named GBD disease since 2026-12-17
     causes = {r["label"]: EX[r["label"]]["gbd"] if r["label"] in EX else
               [base_cause(r["label"])] for r in ROWS if r["kind"] in "cg"}
     locs = {v[1]: k for k, v in C.items()}
@@ -293,7 +295,7 @@ if __name__ == "__main__":
     print("\nAnimal filter NOT (animals[mh] NOT humans[mh]): share of papers kept")
     for c in CODES:
         t, ta = sum(np.array(P[c])[COMP]), sum(np.array(PNA[c])[COMP])
-        print(f"  {NAMES[c]:20s} 120 diseases {ta / t:.3f}   ME/CFS {PNA[c][me] / max(P[c][me], 1):.3f}   ({P[c][me]} -> {PNA[c][me]})")
+        print(f"  {NAMES[c]:20s} all diseases {ta / t:.3f}   ME/CFS {PNA[c][me] / max(P[c][me], 1):.3f}   ({P[c][me]} -> {PNA[c][me]})")
     print("  All ME/CFS shortfall (global DALYs) with the animal filter, against without:")
     for c in CODES:
         g = analyse(PNA[c], gd, glo, ghi, rng)[1][MECFS]

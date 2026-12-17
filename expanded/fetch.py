@@ -47,8 +47,10 @@ def get(url, parse_json=False):
 
 
 def pubmed_count(term):
-    time.sleep(0.36)  # 3 requests/s without an API key
-    txt = get(EUTILS + "?" + urllib.parse.urlencode({"db": "pubmed", "rettype": "count", "term": term}))
+    key = os.environ.get("NCBI_API_KEY")   # 10 requests/s with a key (environment variable), 3 without
+    time.sleep(0.11 if key else 0.36)
+    q = {"db": "pubmed", "rettype": "count", "term": term, **({"api_key": key} if key else {})}
+    txt = get(EUTILS + "?" + urllib.parse.urlencode(q))
     m = re.search(r"<Count>(\d+)</Count>", txt)
     if not m:
         raise ValueError(txt[:300])

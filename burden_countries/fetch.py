@@ -1,6 +1,6 @@
 """PubMed paper counts per disease and country, 2021-2025, by count queries only (no records downloaded).
 
-For each of the 124 title searches in countries.py and each of the 25 countries:
+For each of the 180 title searches in countries.py and each of the 25 countries:
     (<title search>) AND <country affiliation filter> AND 2021:2025[edat]
 and the same with PubMed's standard animal filter NOT (animals[mh] NOT humans[mh]).
 Country "WORLD" is the title search with no country filter.
@@ -8,8 +8,8 @@ Country "WORLD" is the title search with no country filter.
 Whole counting: a paper counts for every country with at least one author affiliation there.
 
 Run from the repo root: python3 -I burden_countries/fetch.py
-Writes burden_countries/papers_by_country_<date>.csv. Counts are cached in cache/counts.json, so a
-stopped run picks up where it left off.
+Writes burden_countries/papers_by_country_<date>.csv. Counts are cached in cache/counts_<date>.json, so a
+stopped run picks up where it left off (set PULL_DATE=<date> to finish a pull begun on an earlier day).
 
 python3 -I burden_countries/fetch.py --eu fetches only the European Union rows (country code EU, one search over the 14
 member states in countries.EU; imported as EU_SET, since EU here is the E-utilities URL) and adds them to the newest papers_by_country file, replacing earlier EU rows.
@@ -22,16 +22,19 @@ from countries import C, ANIMAL, DATES, diseases, HERE
 from countries import EU as EU_SET
 
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
-CACHE = os.path.join(HERE, "cache", "counts.json")
+# one cache per pull date (PULL_DATE, default today), so a new pull counts every search afresh
+PULL = os.environ.get("PULL_DATE", datetime.date.today().isoformat())
+CACHE = os.path.join(HERE, "cache", f"counts_{PULL}.json")
 
 
 LOCK, LAST = threading.Lock(), [0.0]
+KEY = os.environ.get("NCBI_API_KEY")   # with a key PubMed allows 10 requests a second, without 3
 
 
 def wait_turn():
-    """At most 3 requests a second in all threads (the limit without an API key)."""
+    """At most 3 requests a second in all threads (10 with an API key)."""
     with LOCK:
-        t = max(0.0, LAST[0] + 0.36 - time.time())
+        t = max(0.0, LAST[0] + (0.11 if KEY else 0.36) - time.time())
         time.sleep(t)
         LAST[0] = time.time()
 
@@ -41,7 +44,7 @@ def count(term):
     for i in range(7):
         try:
             wait_turn()
-            t = urllib.request.urlopen(EU, urllib.parse.urlencode({"db": "pubmed", "rettype": "count", "term": term}).encode(),
+            t = urllib.request.urlopen(EU, urllib.parse.urlencode({"db": "pubmed", "rettype": "count", "term": term, **({"api_key": KEY} if KEY else {})}).encode(),
                                        timeout=120).read().decode()
             m = re.search(r"<Count>(\d+)</Count>", t)
             if m:
@@ -67,7 +70,7 @@ if __name__ == "__main__":
                 r[col] = f"({term}){extra}" if extra else term
             rows.append(r)
         todo = [t for x in rows[-len(countries):] for t in (x["papers"], x["papers_no_animal"]) if t not in cache]
-        with ThreadPoolExecutor(4) as ex:   # requests take about a second each, so 4 at a time stay under 3 a second
+        with ThreadPoolExecutor(10) as ex:   # requests can take several seconds; wait_turn() keeps all threads under 3 a second
             for t, n in zip(todo, ex.map(count, todo)):
                 cache[t] = n
         for x in rows[-len(countries):]:
@@ -82,6 +85,5 @@ if __name__ == "__main__":
             wr = csv.DictWriter(f, fieldnames=rows[0].keys()); wr.writeheader(); wr.writerows(old + rows)
         print("EU rows written to", os.path.basename(path))
         sys.exit()
-    today = datetime.date.today().isoformat()
-    with open(os.path.join(HERE, f"papers_by_country_{today}.csv"), "w", newline="") as f:
+    with open(os.path.join(HERE, f"papers_by_country_{PULL}.csv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=rows[0].keys()); wr.writeheader(); wr.writerows(rows)

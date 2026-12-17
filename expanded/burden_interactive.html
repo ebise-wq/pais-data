@@ -2,7 +2,7 @@
      tools/build_catalog.py inserts this into docs/index.html and docs/burden-120.html, replacing
      __BVR_DATA__ with {"bvr": expanded/burden_interactive_2021-2025.json, "ctry": burden_countries/countries_interactive_2021-2025.json}.
      Trends: ME/CFS, long COVID and the common worldwide diseases are measured against the trend of the common worldwide
-     diseases; mainly low-income ones against the trend of all 120, or of their own group when common worldwide is hidden
+     diseases; mainly low-income ones against the trend of all diseases, or of their own group when common worldwide is hidden
      (expanded/shortfalls.py computes the same and the 90% ranges). The papers scatter plot has a country picker (whole counting
      by author affiliation) and a global/national burden switch. The parts between more:start and
      more:end, and between page-only:start and page-only:end, are shown on the topic page only. Colours and fonts come from the page's tokens. -->
@@ -100,7 +100,7 @@
   </div>
   <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v43">
     <h3 id="bvr-t-rk">Largest papers shortfalls</h3>
-    <p class="bvr-sub" id="bvr-s-rk">All 121, all countries. Trend ÷ actual. Bars: 90% range.</p>
+    <p class="bvr-sub" id="bvr-s-rk">All diseases, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div><div class="bvr-pk" id="bvr-pk2"><button type="button" class="bvr-sel" id="bvr-pick2" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop2" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view2" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
@@ -119,11 +119,12 @@
     <ul class="bvr-notes">
       <li>How to read a shortfall: across diseases, the number of papers rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the papers the trend predicts for its burden. ME/CFS and long COVID are not part of the trend.</li>
       <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval). GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__</li>
-      <li>Which trend: by default every disease is compared with the trend of the 90 common worldwide diseases. You can pick the trend of all 120 in the legend instead. Diseases found mainly in low-income regions get few papers for their burden, because most of that burden falls where little research is done, so including them pulls the trend down and makes every shortfall smaller. Whichever trend you pick is used for every number on the page.</li>
-      <li>“Mainly low-income regions” (blue) means diseases much less common in high-income countries: all neglected tropical diseases, plus malaria, tuberculosis, typhoid, measles, rabies, dengue, yellow fever, meningitis, pertussis, hepatitis B, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, maternal haemorrhage, sickle cell disease and thalassaemia. The table “Does the choice of diseases matter?” shows the ME/CFS result against other sets of diseases.</li>
-      <li>The trend is rough. Burden explains a bit under half of the differences between diseases (R² 0.43 for papers, 0.41 for trials). A typical disease sits about 3 times (papers) or 4 times (trials) above or below the line; cancers mostly sit above it. The bars show the 90% range: they allow for uncertainty in the burden, in the line itself and in the counts (random seeds 2558632273 and 3208154413).</li>
+      <li>Which trend: by default every disease is compared with the trend of the <span data-bvr-n="com">common</span> common worldwide diseases. You can pick the trend of all <span data-bvr-n="all"></span> in the legend instead. Diseases found mainly in low-income regions get few papers for their burden, because most of that burden falls where little research is done, so including them pulls the trend down and makes every shortfall smaller. Whichever trend you pick is used for every number on the page.</li>
+      <li>“Mainly low-income regions” (blue) means diseases much less common in high-income countries: all neglected tropical diseases, plus malaria, tuberculosis, typhoid, invasive non-typhoidal Salmonella, measles, rabies, dengue, yellow fever, meningitis, pertussis, diphtheria, tetanus, hepatitis B and E, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, neonatal jaundice, maternal haemorrhage, maternal sepsis, obstructed labour, sickle cell disease, thalassaemia, G6PD deficiency, protein-energy malnutrition, and iron, iodine and vitamin A deficiency. The table “Does the choice of diseases matter?” shows the ME/CFS result against other sets of diseases.</li>
+      <li>The trend is rough. Burden explains about a third of the differences between diseases (R² 0.35 for papers, 0.34 for trials). A typical disease sits about 3 times (papers) or 4 times (trials) above or below the line; cancers mostly sit above it. The bars show the 90% range: they allow for uncertainty in the burden, in the line itself and in the counts (random seeds 2558632273 and 3208154413).</li>
       <li>Papers are counted by searching titles in PubMed, 2021–2025. Papers titled only “long COVID” are not counted for ME/CFS, so the ME/CFS shortfall is slightly too large. Trials are interventional trials on ClinicalTrials.gov only; trials in other registries are covered further down this page.</li>
-      <li>Trial labels are rough. To check them, we read all 51 ME/CFS trials on ClinicalTrials.gov (started 2021–2025) and a random 60 each for multiple sclerosis and rheumatoid arthritis. Many were not mainly about patients with the disease they were listed under (for example cancer fatigue or long COVID trials, or healthy volunteers): 29% for ME/CFS, 17% for MS and 38% for rheumatoid arthritis. In this small sample the error was similar for ME/CFS and the other two diseases, so it should not change the comparison much.</li>
+      <li>Which diseases: every named disease in GBD 2023, without groups such as “other cardiovascular diseases”, injuries or risk factors. Low back pain and neck pain are left out as single symptoms. COVID-19 and pyoderma are left out because their searches found too many papers about something else. Each search was checked by reading a random sample of 25 titles (at least 80% had to be on topic), and wider searches were tried for the diseases furthest from the trend. Measles has papers but no trials figure: its trials are mostly combined vaccines (measles, mumps, rubella), so no trials search passed the check.</li>
+      <li>Trials are counted with weights. A trial counts fully if its title names the disease; otherwise it counts the share of its listed conditions that match (a trial listing three conditions counts a third for each). This stops trials with many conditions from counting fully for each of them. For the 19 diseases checked (the 8 furthest below and 8 furthest above the trend, ME/CFS, tension-type headache and conduct disorder), a random 25 trials were read: at least 70% of the weighted count had to be on topic.</li>
       <li>Countries: a paper counts for every country with at least one author there (from the author addresses in PubMed). Each country is compared with its own trend. When you pick a country, its own disease burden is used, and the low-income diseases are hidden at first. Its ME/CFS and long COVID burden (ringed dots) comes from __MODEL__ The model has no figure for China, India or Brazil, so they have no ME/CFS point and drop out of the country list when it uses national burden. GBD has no national data for Brazil yet, so Brazil always uses global burden. Diseases with no papers in a country sit on the “0” line and still count towards its trend. The shortfall list can show one country too (the same choice as the scatter plot); there every disease’s 90% range is worked out as for ME/CFS.</li>
       <li>European Union: the 14 member states that have both national GBD data and a figure in the ME/CFS model (Austria, Belgium, Denmark, Finland, France, Germany, Greece, Ireland, Italy, the Netherlands, Poland, Portugal, Spain and Sweden; about 85% of the EU’s people). The other 13 are left out of both the papers and the burden. A paper counts once if any author is in one of the 14, so papers by teams from two member states are not counted twice. Their burden is the sum of the 14 countries’ burden.</li>
       <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden stretch the axes and most dots crowd near zero; the 4× and 8× buttons zoom in on the bottom left.</li>
@@ -141,6 +142,9 @@ const $=id=>document.getElementById(id);
 const KIND={'Classic ME/CFS':'m','All ME/CFS':'m','Long COVID':'l','Long COVID + classic ME/CFS':'l'};
 const R=D.rows.map((r,i)=>({i,label:r.label,short:r.short,kind:r.kind==='c'?(r.gh?'g':'c'):KIND[r.short],cat:r.cat,dalys:r.d,lo:r.lo,hi:r.hi,papers:r.papers,trials:r.trials}));
 const isComp=r=>r.kind==='c'||r.kind==='g';
+// how many diseases (written into the texts, so they follow the data)
+const NCOMP=R.filter(isComp).length,NCOM=R.filter(r=>r.kind==='c').length;
+document.querySelectorAll('.bvr [data-bvr-n]').forEach(e=>{e.textContent=e.dataset.bvrN==='com'?NCOM:NCOMP;});
 const all=R.find(r=>r.short==='All ME/CFS');
 // ME/CFS and long COVID: highlighted, blended in (the colour of common worldwide diseases) or hidden
 const BLEND=new Set();
@@ -283,7 +287,7 @@ setPT('papers');
 legend('bvr-lg1',true);legend('bvr-lg2',true);legend('bvr-lg3');syncLegends();
 
 // ---------- the numbers behind one chart: points, the three trends, each point's reference trend and shortfall
-// world: counts a year from the 120-disease table (fit on log10 of the count). A country: 5-year counts, fit on
+// world: counts a year from the disease table (fit on log10 of the count). A country: 5-year counts, fit on
 // log10((count + 0.5) / 5), burden global or national.
 function fitOf(P){const n=P.length;if(n<3)return null;
   const X=P.map(p=>Math.log10(p.d)),Y=P.map(p=>Math.log10(p.yv));
@@ -297,7 +301,7 @@ function ctx(m,world){
   const nat=v==='national'?CT.nat[CODE]:null;
   const P=R.map(r=>{const i=r.i;let n,yv,cnt=null;
     if(ctry){cnt=CT.n[CODE][i];n=cnt/5;yv=(cnt+0.5)/5;}else{n=r[m].n;yv=n;}
-    return {r,n,yv,cnt,d:nat?nat.d[i]:r.dalys,lo:nat?nat.lo[i]:r.lo,hi:nat?nat.hi[i]:r.hi,est:nat?nat.est[i]:0};}).filter(p=>p.d>0);
+    return {r,n,yv,cnt,d:nat?nat.d[i]:r.dalys,lo:nat?nat.lo[i]:r.lo,hi:nat?nat.hi[i]:r.hi,est:nat?nat.est[i]:0};}).filter(p=>p.d>0&&p.n!=null);  // no figure: left out (measles trials)
   const F={common:fitOf(P.filter(p=>p.r.kind==='c')),all:fitOf(P.filter(p=>isComp(p.r))),own:fitOf(P.filter(p=>p.r.kind==='g'))};
   const G=ctry?CT.res[v][CODE].refs:null,k=F[refKey()]?refKey():'common',RG=ctry&&CT.res[v][CODE].rng&&CT.res[v][CODE].rng[k];
   P.forEach(p=>{p.ref=k;p.t=F[k].t(p.d);p.sf=p.t/p.yv;p.p5=p.p95=null;
@@ -316,7 +320,7 @@ function ctx(m,world){
   const rankAll=(p,above)=>1+(inPool(p)?poolAll:poolAll.filter(q=>q!==me)).filter(q=>q!==p&&(above?q.sf<p.sf:q.sf>p.sf)).length;
   return {ctry,v,P,F,k,comps,rankOf,rankAll,poolSize,me};
 }
-const REFNAME={common:'common worldwide diseases',all:'all 120 diseases',own:'diseases mainly in low-income regions'};
+const REFNAME={common:'common worldwide diseases',all:`all ${NCOMP} diseases`,own:'diseases mainly in low-income regions'};
 
 // ---------- tooltip
 function mkTip(host){const t=document.createElement('div');t.className='bvr-tip';host.appendChild(t);return t;}
@@ -349,7 +353,7 @@ window.addEventListener('scroll',hideListTips,{passive:true});
 // ---------- titles and legend lines that follow the country, burden and categories shown
 function trendItems(X){const out=[],F=X.F;
   if(F.common)out.push({k:'common',key:'common',on:TSHOW.common,t:`Trend: common worldwide (R² ${F.common.r2.toFixed(2)})`});
-  const f=ownRef()?F.own:F.all;if(f)out.push({k:ownRef()?'own':'all',key:'g',on:TSHOW.g,t:`Trend: ${ownRef()?'low-income regions':'all 120'} (R² ${f.r2.toFixed(2)})`});
+  const f=ownRef()?F.own:F.all;if(f)out.push({k:ownRef()?'own':'all',key:'g',on:TSHOW.g,t:`Trend: ${ownRef()?'low-income regions':'all '+NCOMP} (R² ${f.r2.toFixed(2)})`});
   return out;}
 function texts(m,X){
   const lg=$(m==='papers'?'bvr-lg1':'bvr-lg2'),tl=lg&&lg.querySelector('.bvr-tl');
@@ -382,7 +386,7 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   if(LOG){
     if(X.v==='national'){const ds=vis.map(p=>p.d);xd=ds.length?[Math.pow(10,Math.floor(Math.log10(Math.min(...ds)/1.3)*2)/2),Math.pow(10,Math.ceil(Math.log10(Math.max(...ds)*1.3)*2)/2)]:[1,1e7];}
     else{const xmin=vis.length?Math.min(...vis.map(p=>p.d)):1e4;xd=[Math.max(1e4,xmin/1.6),3e8];}
-    if(!X.ctry)yd=m==='papers'?[30,40000]:[0.3,1500];
+    if(!X.ctry){const ns=R.map(r=>r[m].n).filter(v=>v>0);yd=[Math.min(30,Math.pow(10,Math.floor(Math.log10(Math.min(...ns)/1.3)*2)/2)),Math.max(m==='papers'?40000:1500,Math.max(...ns)*1.8)];}  // all rows, so hiding a group keeps the axis
     else{const lo=nz.length?Math.min(...nz):1,hi=nz.length?Math.max(...nz):10,ylo=Math.pow(10,Math.floor(Math.log10(lo)));
       if(vis.some(p=>p.n===0))y0=ylo/Math.sqrt(10);yd=[y0?y0/1.6:lo/1.6,hi*1.8];}
   }else{
@@ -630,7 +634,7 @@ if($('bvr-sens'))$('bvr-sens').innerHTML='<tr><th>Comparators</th><th>Papers</th
 function table(){const t=$('bvr-tbl');if(!t)return;
   const XP=ctx('papers',true),XT=ctx('trials',true),pt=new Map(XT.P.map(p=>[p.r,p]));
   t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>Disease burden (DALYs)</th><th>Papers/yr</th><th>Shortfall</th><th>Rank</th><th>Trials/yr</th><th>Shortfall</th><th>Rank</th></tr>`+
-  XP.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r,q=pt.get(r);return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(r.dalys)}</td><td>${fmtN(p.n)}</td><td>${fmtX(p.sf)}</td><td>${XP.rankAll(p)}</td><td>${fmtN(q.n)}</td><td>${fmtX(q.sf)}</td><td>${XT.rankAll(q)}</td></tr>`;}).join('')+
+  XP.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r,q=pt.get(r);return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(r.dalys)}</td><td>${fmtN(p.n)}</td><td>${fmtX(p.sf)}</td><td>${XP.rankAll(p)}</td>${q?`<td>${fmtN(q.n)}</td><td>${fmtX(q.sf)}</td><td>${XT.rankAll(q)}</td>`:'<td>–</td><td>–</td><td>–</td>'}</tr>`;}).join('')+
   `<tr><td colspan="9" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[XP.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
@@ -664,7 +668,7 @@ function exportPng(pid,square){
   const note=sc?(m==='papers'?(XC.ctry?`Papers a year with an author in ${nm} (whole counting), 2021–2025, vs ${XC.v==='national'?'burden in '+nm:'global burden'} (DALYs, GBD 2023)`
                                        :'Papers a year, 2021–2025, vs global burden (DALYs, GBD 2023)')
                                :'Interventional trials a year, 2021–2025, vs global burden (DALYs, GBD 2023)')
-               :'Top 20 of 121, all countries. Shortfall = trend ÷ actual. Bars: 90% range.';
+               :`Top 20 of ${NCOMP+1}, all countries. Shortfall = trend ÷ actual. Bars: 90% range.`;
   const items=CATS.filter(([k])=>!HIDE.has(k)).map(([k,,t])=>({c:col(k),t}));if(sc)trendItems(XC).filter(it=>it.on).forEach(it=>items.push({c:null,dash:it.k!=='common',t:it.t}));
   const cwid=square?EXP.side-2*pad:+host.querySelector('svg').getAttribute('width')+8;
   // wrap the note to the width, then lay out the legend in rows

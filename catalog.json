@@ -2,8 +2,8 @@
   "title": "Data & Graphs",
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
-  "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 120 other diseases.",
-  "page_version": 106,
+  "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 176 other diseases.",
+  "page_version": 107,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -23,10 +23,10 @@
   "sections": [
     {
       "id": "burden-120",
-      "title": "Research vs disease burden, 120 diseases",
+      "title": "Research vs disease burden, 176 diseases",
       "folder": "expanded/",
       "readme": "expanded/README.md",
-      "finding": "Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 120 diseases. ME/CFS is measured against the trend of the 90 common worldwide diseases: 13.6× fewer papers than that trend predicts for its burden (90% range 9.9–18.3), further below than any of the 120 diseases, and 11.4× fewer trials (7.5–16.7). Diseases mainly in low-income regions are measured against the trend of all 120. Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.43 for papers, 0.41 for trials).",
+      "finding": "Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 176 diseases: every named disease in GBD. ME/CFS, long COVID and the 133 common worldwide diseases are measured against the trend of the common worldwide diseases; the 43 found mainly in low-income regions against the trend of all 176. Trials are weighted: a trial listing several conditions counts a share for each. All ME/CFS has 10.4× fewer papers than the trend predicts for its burden (90% range 7.3–15.0) and 8.8× fewer trials (5.4–14.2). Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.35 for papers, 0.34 for trials).",
       "charts": [
         {
           "file": "expanded/papers_vs_dalys_expanded.png",
@@ -47,7 +47,12 @@
         {
           "file": "expanded/burden_interactive_2021-2025.json",
           "about": "Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table.",
-          "script": "expanded/shortfalls.py"
+          "script": "expanded/build_data.py, expanded/shortfalls.py"
+        },
+        {
+          "file": "expanded/counts_all_2026-12-17.csv",
+          "about": "Every disease and group on the chart (176 + 4): burden, papers per year and weighted trials per year, 2021–2025, all pulled on 2026-12-17.",
+          "script": "expanded/build_data.py"
         },
         {
           "file": "expanded/burden_vs_research_expanded_2021-2025.csv",
@@ -62,7 +67,8 @@
         {
           "file": "expanded/counts_2026-11-11.csv",
           "about": "Raw papers and trials per year, 2021–2025, for the 111 fetched causes.",
-          "script": "expanded/fetch.py"
+          "script": "expanded/fetch.py",
+          "old": true
         },
         {
           "file": "expanded/queries_2026-11-11.csv",
@@ -77,7 +83,8 @@
         {
           "file": "expanded/more_counts_2026-12-17.csv",
           "about": "Raw papers and trials per year, 2021–2025, for the 56 added diseases, with each search.",
-          "script": "expanded/more_diseases.py"
+          "script": "expanded/more_diseases.py",
+          "old": true
         },
         {
           "file": "expanded/search_checks_2026-12-17.csv",
@@ -117,9 +124,15 @@
           "charts": [],
           "data": [
             {
+              "file": "burden_countries/papers_by_country_2026-12-17.csv",
+              "about": "PubMed papers 2021–2025 for each of the 180 diseases and groups (176 + 4) in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one, and worldwide, with and without animal-only studies; all pulled 2026-12-17.",
+              "script": "burden_countries/fetch.py"
+            },
+            {
               "file": "burden_countries/papers_by_country_2026-11-28.csv",
               "about": "PubMed papers 2021–2025 for each of the 124 diseases and groups in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one (EU rows pulled 2026-12-14) and worldwide, with and without PubMed's animal filter.",
-              "script": "burden_countries/fetch.py"
+              "script": "burden_countries/fetch.py",
+              "old": true
             },
             {
               "file": "burden_countries/countries_interactive_2021-2025.json",

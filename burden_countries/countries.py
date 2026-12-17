@@ -105,8 +105,9 @@ DATES = "2021:2025[edat]"
 
 
 def diseases():
-    """Ordered list of (label, group, title query): 107 causes from expanded/, 13 comparators, 4 ME/CFS and long COVID
-    groups. Labels match expanded/burden_interactive_2021-2025.json."""
+    """Ordered list of (label, group, title query): 107 causes from expanded/diseases.py, 13 comparators, 4 ME/CFS and
+    long COVID groups, then the 56 causes of expanded/diseases_more.py (added 2026-12-17; every named GBD disease).
+    Labels match expanded/burden_interactive_2021-2025.json."""
     sys.path.insert(0, os.path.join(ROOT, "expanded"))
     sys.path.insert(0, os.path.join(ROOT, "pubmed"))
     from diseases import D as EX
@@ -126,4 +127,6 @@ def diseases():
             ("Non-COVID (classic) ME/CFS", G, f"({me}) NOT ({lc})"),
             ("Long COVID, incl. post-COVID ME", G, lc),
             ("Long COVID + non-COVID ME/CFS", G, f"({me}) OR ({lc})")]
+    from diseases_more import M
+    out += [(k, v["group"], v["pm"]) for k, v in M.items()]
     return out

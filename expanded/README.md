@@ -1,4 +1,9 @@
-# Burden vs research with 120 diseases
+# Burden vs research with every named GBD disease
+
+Since 2026-12-17 (user's decision) the interactive charts use 176 diseases: the 120 below plus the 56 of
+`diseases_more.py`, with weighted trial counts. See "The site's data: 176 diseases" below. The rest of this README
+describes the 120-disease version and the checks that led to the switch.
+
 
 This extends `../analysis/` from 13 comparator diseases to 120. The 107 new ones are GBD 2023 causes
 (level 3 or 4) with a name a title search can find. Papers and trials use the same method as before.
@@ -229,6 +234,83 @@ Round 3: the one search fix of step c for melanoma, invasive non-typhoidal Salmo
 - Known overlaps: the non-Hodgkin lymphoma paper search (`lymphoma*`) also counts Hodgkin lymphoma titles; the
   cholangiocarcinoma search includes intrahepatic tumours, which GBD counts as liver cancer; "edentulous" includes
   partial tooth loss. The first 120 diseases were not refetched, so their counts are from 2026-11-11.
+
+## The site's data: 176 diseases (2026-12-17)
+
+`build_data.py` writes the input rows of `burden_interactive_2021-2025.json` (and `counts_all_2026-12-17.csv`); then
+`shortfalls.py` adds the trends, shortfalls, ranges and ranks. Run from the repo root:
+`python3 -I expanded/build_data.py`, then `python3 -I expanded/shortfalls.py`, then
+`python3 -I burden_countries/fetch.py` (and `--eu`) and `python3 -I burden_countries/analyse.py`, then rebuild.
+
+- Diseases: the 13 original comparators, the 107 of `diseases.py` and the 56 of `diseases_more.py` (176), plus the
+  four ME/CFS and long COVID groups. Row order: the earlier 124 rows keep their place, the 56 follow.
+- Every count was pulled on 2026-12-17 (the first 120 diseases were refetched). Papers: PubMed title searches,
+  raw, as before; the 120's counts are within 3% of the 2026-11-11 pull.
+- Trials: weighted for every disease (title names the disease → 1, else the share of listed conditions that match),
+  with the searches the trials check chose: wider searches for hypertensive heart disease, invasive non-typhoidal
+  Salmonella and acute glomerulonephritis, round 3 fixes for melanoma, invasive non-typhoidal Salmonella and conduct
+  disorder. Measles has no trials figure (`n` null; it failed the check) and is left out of the trials trend, ranks and
+  lists; it stays in the papers charts.
+- Groups: classic ME/CFS papers = ME/CFS minus papers that also name long COVID (8, 29, 31, 40, 42 a year,
+  2021–2025, as before); classic ME/CFS trials = ME/CFS trials not also found by the long COVID search; long COVID +
+  classic ME/CFS trials count 1 if the title names either, else the share of conditions matching either.
+- Burden: GBD 2023 as before (reproduces the old JSON exactly); groups from Rozendal, 2026. ME/CFS burden model (CCC,
+  2026), unchanged.
+- The fragment no longer writes "120"/"121": counts come from the data. The world view's y axis now reaches the
+  lowest counts (invasive non-typhoidal Salmonella, 14.8 papers a year; acute glomerulonephritis, 0.01 trials a year).
+
+Trends (common worldwide, 133 diseases): papers slope 0.51, R² 0.35; trials slope 0.60, R² 0.34. All 176: papers
+0.49, R² 0.33; trials 0.66, R² 0.36. Furthest from the trend in both directions, each against its default trend
+(low-income diseases against all 176); per year, trend value, shortfall (90% range), rank:
+
+| Papers | Per year | Trend | Shortfall | Rank |
+|---|---|---|---|---|
+| Invasive non-typhoidal Salmonella | 14.8 | 988 | 66.7× (51.1–87.7) | 1 |
+| Tension-type headache | 52.8 | 1,160 | 21.9× (17.2–28) | 2 |
+| Hypertensive heart disease | 153.2 | 2,890 | 18.9× (14.4–24.2) | 3 |
+| Conduct disorder | 67.6 | 1,180 | 17.4× (13.2–22.8) | 4 |
+| Presbyopia | 74.4 | 1,280 | 17.2× (11.8–24.9) | 5 |
+| Sudden infant death syndrome | 60 | 810 | 13.5× (10.4–17.7) | 6 |
+| Premenstrual syndrome | 123.2 | 1,550 | 12.6× (9.6–16.1) | 7 |
+| Neonatal encephalopathy | 304.2 | 2,990 | 9.8× (7.2–12.9) | 9 |
+| Melanoma | 3,601 | 721 | 0.20× (0.17–0.24) | 173 |
+| Fatty liver disease | 4,382 | 850 | 0.19× (0.16–0.24) | 174 |
+| Leprosy | 313.6 | 57.5 | 0.18× (0.12–0.30) | 175 |
+| Breast cancer | 15,141 | 2,690 | 0.18× (0.14–0.22) | 176 |
+| Multiple sclerosis | 3,287 | 550 | 0.17× (0.14–0.21) | 177 |
+| Classic ME/CFS | 186.8 | 1,490 | 8.0× (5.0–12.8) | 10 |
+| All ME/CFS | 216.8 | 2,260 | 10.4× (7.3–15.0) | 8 |
+| Long COVID | 1,348.8 | 2,410 | 1.8× (1.3–2.4) | 62 |
+| Long COVID + classic ME/CFS | 1,535.6 | 2,890 | 1.9× (1.4–2.6) | 61 |
+
+| Trials | Per year | Trend | Shortfall | Rank |
+|---|---|---|---|---|
+| Acute glomerulonephritis | 0.01 | 6.9 | 694× (17–10,300) | 1 |
+| Hypertensive heart disease | 1.24 | 103 | 83× (42–167) | 2 |
+| Invasive non-typhoidal Salmonella | 0.42 | 26.5 | 63× (23–228) | 3 |
+| Lymphatic filariasis | 0.33 | 10.7 | 33× (10–139) | 4 |
+| Ascariasis | 0.25 | 7.1 | 28× (8–145) | 5 |
+| Conduct disorder | 1.8 | 35.3 | 20× (11–37) | 6 |
+| Food-borne trematodiases | 0.47 | 8.4 | 18× (6.5–63) | 7 |
+| Hepatitis A | 1.3 | 22.8 | 18× (9.4–37) | 8 |
+| Breast cancer | 588.2 | 94.7 | 0.16× (0.12–0.20) | 172 |
+| Glaucoma | 67.8 | 10.9 | 0.16× (0.11–0.24) | 173 |
+| Non-Hodgkin lymphoma | 318.6 | 49.2 | 0.15× (0.13–0.19) | 174 |
+| Crohn's disease | 56.1 | 8.0 | 0.14× (0.10–0.22) | 175 |
+| Multiple sclerosis | 133.7 | 14.2 | 0.11× (0.08–0.15) | 176 |
+| Classic ME/CFS | 5.71 | 46.9 | 8.2× (4.4–15.6) | 21 |
+| All ME/CFS | 8.73 | 77.1 | 8.8× (5.4–14.2) | 18 |
+| Long COVID | 102.3 | 83.0 | 0.81× (0.56–1.16) | 102 |
+| Long COVID + classic ME/CFS | 108.3 | 103 | 0.95× (0.64–1.36) | 98 |
+
+- Acute glomerulonephritis has one trial in five years that lists it among other conditions (weight about 0.05), so
+  its trials shortfall is huge and very uncertain. Ranks among 176 diseases + the row (175 + 1 for trials).
+- Not covered by the trials check, because weighting moved them into the 10 furthest from the trend after the check's
+  diseases were chosen (by raw counts): ascariasis and neonatal sepsis (below), glaucoma and macular degeneration
+  (above).
+- Comparator-set table (`sens` in the JSON): All ME/CFS papers 10.4× against common worldwide (133), 7.8× against all
+  176, 7.8× non-communicable only (86), 10.6× non-communicable + cancer (117), 20.3× original 13; trials 8.8×, 6.3×,
+  7.4×, 9.7×, 13.5×.
 
 ## Results (pulled 2026-11-11, 120 diseases)
 

@@ -1,24 +1,27 @@
-"""Shortfalls, 90% ranges and ranks for the 120-disease interactive, with a trend per disease group.
+"""Shortfalls, 90% ranges and ranks for the burden vs research interactive (all named GBD diseases since 2026-12-17;
+120 before), with a trend per disease group.
 
 Run from the repo root: python3 -I expanded/shortfalls.py [--check]
-Reads and rewrites expanded/burden_interactive_2021-2025.json (the per-disease counts, burden and groups stay; the
-derived fields are replaced).
+Reads and rewrites expanded/burden_interactive_2021-2025.json (the per-disease counts, burden and groups, written by
+build_data.py, stay; the derived fields are replaced). A disease without a figure for a metric (n null: measles trials,
+which failed the trials search check) is left out of that metric: no trend fit, no shortfall, no rank.
 
 Which trend each row is measured against (log10 count on log10 DALYs, least squares):
-- ME/CFS and long COVID groups and the 90 "common worldwide" diseases: the trend of the 90 common worldwide
-  diseases ("common" fit).
-- The 30 "mainly low-income regions" diseases: the trend of all 120 ("all" fit).
+- ME/CFS and long COVID groups and the "common worldwide" diseases: the trend of the common worldwide diseases
+  ("common" fit).
+- The "mainly low-income regions" diseases: the trend of all diseases ("all" fit).
 These are the default fields (t, sf, p5, p95, rank). On the page every row is measured against the trend the reader
 selects, so `ref` holds [trend, shortfall, p5, p95] against each of the three fits for every row ("own" = the 30
 low-income diseases alone).
 
 90% ranges: 4,000 draws, each with a bootstrap resample of the diseases behind the trend, every row's burden drawn
 from a lognormal fitted to its interval (GBD 95% UI; ME/CFS model 90% range), and its count drawn from
-Gamma(5-year count + 0.5) (counting noise). Ranks: 1 = furthest below its trend; the 120 and All ME/CFS among those 121, the other groups among the 120 + itself;
+Gamma(5-year count + 0.5) (counting noise). Ranks: 1 = furthest below its trend; the diseases and All ME/CFS among those, the other groups among the diseases +
+itself;
 each disease measured against its own reference trend.
 
---check: also report the old method (one trend over all 120, no counting noise), which should reproduce the
-earlier numbers (ME/CFS papers 10.3x, 7.5-14.5).
+--check: also report the old method (one trend over all diseases, no counting noise); with the 120-disease rows it
+reproduced the earlier numbers (ME/CFS papers 10.3x, 7.5-14.5).
 """
 import json, math, os, sys
 import numpy as np
@@ -48,11 +51,17 @@ def fit(x, y):
     return a, b
 
 
+def ok(metric):
+    """Rows with a figure for this metric."""
+    return np.array([r[metric]["n"] is not None for r in R])
+
+
 def run(metric, noise=True, single=False):
     """Point shortfall, p5, p95 and trend per row for each reference set."""
     rng = np.random.default_rng(SEED)
-    n = np.array([r[metric]["n"] for r in R], float)      # per year
-    cnt = n * 5
+    has = ok(metric)
+    n = np.array([r[metric]["n"] if r[metric]["n"] is not None else np.nan for r in R], float)      # per year
+    cnt = np.nan_to_num(n) * 5
     x, y = np.log10(d), np.log10(n)
     out = {}
     # draws shared by all reference sets: burden and counts of every row
@@ -60,7 +69,7 @@ def run(metric, noise=True, single=False):
     nn = rng.gamma(cnt + 0.5, 1.0, (DRAWS, N)) / 5 if noise else np.broadcast_to(n, (DRAWS, N))
     xs, ys = np.log10(dd), np.log10(np.maximum(nn, 1e-9))
     for name, m in SETS.items():
-        idx = np.where(m)[0]
+        idx = np.where(m & has)[0]
         a, b = fit(x[idx], y[idx])
         trend = 10 ** (a + b * x)
         B = idx[rng.integers(0, len(idx), (DRAWS, len(idx)))]
@@ -76,29 +85,31 @@ def ref_of(i):
     return "all" if low[i] else "common"
 
 
-def ranks(res):
-    """Rank of each row, each measured against its reference trend (as before): the 120 and All ME/CFS among those 121;
-    the other groups among the 120 + itself."""
+def ranks(res, metric):
+    """Rank of each row, each measured against its reference trend (as before): the diseases and All ME/CFS among
+    those; the other groups among the diseases + itself. Rows without a figure get none and are not counted."""
     sf = np.array([res[ref_of(i)]["sf"][i] for i in range(N)])
     me = [r["short"] for r in R].index("All ME/CFS")
-    pool121 = ~grp | (np.arange(N) == me)
+    has = ok(metric)
+    pool121 = (~grp | (np.arange(N) == me)) & has
     out = []
     for i in range(N):
-        pool = (pool121 if pool121[i] else ~grp) & (np.arange(N) != i)
-        out.append(1 + int((sf[pool] > sf[i]).sum()))
+        pool = (pool121 if pool121[i] else ~grp & has) & (np.arange(N) != i)
+        out.append(1 + int((sf[pool] > sf[i]).sum()) if has[i] else None)
     return out, sf
 
 
 def sens(metric):
     """ME/CFS (All) shortfall and rank against the trend of several comparator sets (point values)."""
-    n = np.array([r[metric]["n"] for r in R], float)
+    n = np.array([r[metric]["n"] if r[metric]["n"] is not None else np.nan for r in R], float)
     x, y = np.log10(d), np.log10(n)
     me = [r["short"] for r in R].index("All ME/CFS")
     cat = np.array([r["cat"] for r in R]); o13 = np.array([r["o13"] for r in R])
-    sets = [("Common worldwide only", com), ("All 120 diseases", com | low), ("Non-communicable only", (cat == "NCD") & ~grp),
+    sets = [("Common worldwide only", com), (f"All {int((com | low).sum())} diseases", com | low), ("Non-communicable only", (cat == "NCD") & ~grp),
             ("Non-communicable + cancer", ((cat == "NCD") | (cat == "Cancer")) & ~grp), ("Original 13", o13 & ~grp)]
     out = []
     for name, m in sets:
+        m = m & ok(metric)
         a, b = fit(x[m], y[m])
         sf = 10 ** (a + b * x) / n
         out.append((name, int(m.sum()), round(float(sf[me]), 1), 1 + int((sf[m] > sf[me]).sum())))
@@ -115,9 +126,13 @@ if __name__ == "__main__":
     fits, sensd = {}, {m: sens(m) for m in METRICS}
     for metric in METRICS:
         res = run(metric)
-        rk, _ = ranks(res)
+        rk, _ = ranks(res, metric)
+        has = ok(metric)
         fits[metric] = {k: {"a": round(v["a"], 4), "b": round(v["b"], 4), "r2": round(v["r2"], 3)} for k, v in res.items()}
         for i, r in enumerate(R):
+            if not has[i]:
+                r[metric] = {"n": None}
+                continue
             ref = res[ref_of(i)]
             r[metric] = {"n": r[metric]["n"], "t": round(float(ref["t"][i]), 1), "sf": round(float(ref["sf"][i]), 3),
                          "p5": round(float(ref["p5"][i]), 3), "p95": round(float(ref["p95"][i]), 3), "rank": rk[i]}
@@ -125,11 +140,13 @@ if __name__ == "__main__":
             r[metric]["ref"] = {k: [round(float(o["t"][i]), 1), round(float(o["sf"][i]), 3), round(float(o["p5"][i]), 3),
                                     round(float(o["p95"][i]), 3)] for k, o in res.items()}
         g = r = R[me][metric]
-        print(f"{metric}: All ME/CFS {g['sf']:.1f}x ({g['p5']:.1f}-{g['p95']:.1f}), rank {g['rank']} of 121; "
+        print(f"{metric}: All ME/CFS {g['sf']:.1f}x ({g['p5']:.1f}-{g['p95']:.1f}), rank {g['rank']} of {int(has[~grp].sum()) + 1}; "
               f"common fit slope {fits[metric]['common']['b']}, R2 {fits[metric]['common']['r2']}")
     D["fits"] = fits
-    D["sens"] = [[s[0], s[1], s[2], s[3], t[2], t[3]] for s, t in zip(sensd["papers"], sensd["trials"])]
-    D["method"] = "common worldwide trend for common diseases and groups; all-120 trend (or own trend) for mainly low-income"
+    # [name, diseases, papers shortfall, papers rank, trials shortfall, trials rank, diseases with a trials figure]
+    D["sens"] = [[s[0], s[1], s[2], s[3], t[2], t[3], t[1]] for s, t in zip(sensd["papers"], sensd["trials"])]
+    D["ncomp"] = int((~grp).sum())
+    D["method"] = "common worldwide trend for common diseases and groups; all-diseases trend (or own trend) for mainly low-income"
     for s in D["sens"]:
         print("  ", s)
     json.dump(D, open(PATH, "w"), ensure_ascii=False, separators=(",", ":"))
