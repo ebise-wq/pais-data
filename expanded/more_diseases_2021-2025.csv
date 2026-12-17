@@ -1,67 +1,67 @@
 part,label,group,low_income,gbd_causes,dalys,dalys_low,dalys_high,papers_per_year,papers_trend,papers_shortfall,papers_rank,trials_per_year,trials_trend,trials_shortfall,trials_rank
-added disease,COVID-19,Infectious,0,COVID-19,32118250,24857853,44801879,60735.2,3333.5,0.05,176,561.0,134.7,0.24,165
-added disease,Hepatitis A,Infectious,0,Acute hepatitis A,2333932,1479852,3366902,208.0,842.7,4.05,31,1.4,31.9,22.79,5
-added disease,Hepatitis E,Infectious,1,Acute hepatitis E,352953,213042,592768,281.6,246.0,0.87,97,1.2,5.9,4.92,35
-added disease,Diphtheria,Infectious,1,Diphtheria,329862,242749,441049,115.6,237.6,2.06,56,4.2,5.7,1.35,82
-added disease,Tetanus,Infectious,1,Tetanus,1243074,748566,1921250,115.0,467.0,4.06,30,6.8,12.9,1.9,68
-added disease,Invasive non-typhoidal Salmonella,Infectious,1,Invasive Non-typhoidal Salmonella (iNTS),5845654,4442641,7772141,14.8,1027.4,69.42,2,0.4,33.8,84.53,3
-added disease,Chlamydia,Infectious,0,Chlamydial infection,183960,126375,261792,198.0,222.3,1.12,83,5.8,7.9,1.36,80
-added disease,Trichomoniasis,Infectious,0,Trichomoniasis,238237,90456,488524,89.4,254.6,2.85,46,2.0,9.1,4.55,36
-added disease,Urinary tract infections,Infectious,0,Urinary tract infections and interstitial nephritis,6169467,5493009,6920812,1305.4,1403.1,1.07,85,42.4,54.4,1.28,88
-added disease,Cellulitis,Infectious,0,Cellulitis,1130364,776286,1716734,187.0,576.1,3.08,42,2.8,21.4,7.65,20
-added disease,"Pyoderma (impetigo, skin abscess)",Infectious,0,Pyoderma,1790480,1322305,2464908,86.6,733.3,8.47,8,1.6,27.6,17.24,9
-added disease,Trichuriasis,NTD,1,Trichuriasis,281952,149832,491549,31.8,219.4,6.9,14,2.8,5.1,1.83,69
-added disease,Hypertensive heart disease,NCD,0,Hypertensive heart disease,28392007,22735250,35167202,42.0,3124.7,74.4,1,1.0,125.9,125.88,2
-added disease,Valvular heart disease (non-rheumatic),NCD,0,Non-rheumatic valvular heart disease,3425803,2934332,3932086,1911.6,1030.6,0.54,131,90.2,39.4,0.44,143
-added disease,Pneumoconiosis,NCD,0,Pneumoconiosis,531956,423565,677965,178.8,388.0,2.17,55,2.2,14.2,6.44,27
-added disease,Alcohol-related liver disease,NCD,0,Cirrhosis due to alcohol,9674798,8153215,11295864,550.2,1776.5,3.23,39,35.0,69.7,1.99,66
-added disease,Gastritis & duodenitis,NCD,0,Gastritis and duodenitis,2926030,2246398,3796502,300.0,948.8,3.16,41,8.8,36.1,4.1,39
-added disease,Intestinal obstruction & ileus,NCD,0,Paralytic ileus and intestinal obstruction,7193398,5692984,8790127,1012.6,1520.8,1.5,68,13.6,59.2,4.35,37
-added disease,Acute glomerulonephritis,NCD,0,Acute glomerulonephritis,325309,191640,468541,33.6,299.8,8.92,7,0.0,10.8,inf,1
-added disease,Cannabis use disorders,NCD,0,Cannabis use disorders,628977,383579,991613,107.2,423.6,3.95,32,11.8,15.5,1.32,85
-added disease,Cocaine use disorders,NCD,0,Cocaine use disorders,1453884,1142272,1769577,80.4,657.4,8.18,9,8.4,24.6,2.93,50
-added disease,Amphetamine use disorders,NCD,0,Amphetamine use disorders,1755153,1249902,2307256,99.6,725.7,7.29,13,12.2,27.3,2.24,61
-added disease,Premenstrual syndrome,NCD,0,Premenstrual syndrome,8245888,5108081,12361212,123.2,1633.7,13.26,5,19.0,63.8,3.36,44
-added disease,Contact dermatitis,NCD,0,Contact dermatitis,3735741,2389048,5589638,278.8,1078.5,3.87,34,4.4,41.3,9.39,17
-added disease,Seborrhoeic dermatitis,NCD,0,Seborrhoeic dermatitis,358629,206994,558580,54.6,315.5,5.78,18,3.0,11.4,3.8,41
-added disease,Pressure ulcers,NCD,0,Decubitus ulcer,1102684,791731,1531714,493.4,568.7,1.15,80,30.2,21.1,0.7,113
-added disease,Refractive error (myopia etc.),NCD,0,Refraction disorders,5163797,3516115,7157308,1286.8,1278.1,0.99,90,94.0,49.4,0.53,133
-added disease,Presbyopia,NCD,0,Near vision loss,5635583,2357924,10837921,74.4,1338.0,17.98,3,20.0,51.8,2.59,56
-added disease,Dental caries,NCD,0,Caries of deciduous teeth; Caries of permanent teeth,2394990,1062798,4381527,1019.6,854.2,0.84,99,81.0,32.4,0.4,147
-added disease,Periodontal disease,NCD,0,Periodontal diseases,7056962,2807667,13731706,1628.4,1505.6,0.92,94,154.0,58.6,0.38,150
-added disease,Edentulism (tooth loss),NCD,0,Edentulism,10059058,6911709,13504730,355.0,1813.2,5.11,24,54.0,71.2,1.32,84
-added disease,Infertility,NCD,0,Female infertility; Male infertility,951651,349896,2472181,2416.6,526.4,0.22,170,90.6,19.5,0.22,171
-added disease,Pelvic organ prolapse,NCD,0,Genital prolapse,433387,239670,760920,326.8,348.4,1.07,86,23.2,12.7,0.55,132
-added disease,Ectopic pregnancy,Maternal/neonatal,0,Ectopic pregnancy,778880,523233,1083056,277.6,473.9,1.71,64,3.2,17.5,5.46,30
-added disease,Miscarriage & abortion complications,Maternal/neonatal,0,Maternal abortion and miscarriage,1261862,810294,1940518,668.8,610.3,0.91,95,15.4,22.8,1.48,77
-added disease,Obstructed labour & uterine rupture,Maternal/neonatal,1,Maternal obstructed labor and uterine rupture,1127148,788041,1584802,133.4,444.3,3.33,38,4.0,12.2,3.04,49
-added disease,Maternal sepsis,Maternal/neonatal,1,Maternal sepsis and other maternal infections,1670825,1192490,2302572,105.0,542.9,5.17,23,2.2,15.5,7.06,23
-added disease,Neonatal jaundice,Maternal/neonatal,1,Hemolytic disease and other neonatal jaundice,4673446,3324441,6078407,176.2,916.7,5.2,22,11.0,29.4,2.67,55
-added disease,Sudden infant death syndrome,Maternal/neonatal,0,Sudden infant death syndrome,2295632,1414265,3600862,60.0,835.4,13.92,4,2.0,31.6,15.81,10
-added disease,Cleft lip & palate,NCD,0,Orofacial clefts,555613,290998,1136875,645.0,396.9,0.62,124,16.4,14.5,0.88,102
-added disease,G6PD deficiency,NCD,1,G6PD deficiency,552334,350924,850290,78.8,309.0,3.92,33,1.0,7.8,7.8,18
-added disease,Malnutrition (protein-energy),Nutritional,1,Protein-energy malnutrition,14067119,11011731,18019068,1118.8,1606.9,1.44,69,54.6,58.4,1.07,95
-added disease,Iron deficiency,Nutritional,1,Dietary iron deficiency,39342391,24756576,63473752,506.8,2713.1,5.35,20,39.4,110.6,2.81,54
-added disease,Iodine deficiency,Nutritional,1,Iodine deficiency,2244351,1162838,3978441,85.6,631.0,7.37,12,1.4,18.6,13.32,12
-added disease,Vitamin A deficiency,Nutritional,1,Vitamin A deficiency,1079059,659052,1652016,70.0,434.5,6.21,15,1.6,11.8,7.39,21
-added disease,Lip & oral cavity cancer,Cancer,0,Lip and oral cavity cancer,6452198,5569993,7615597,1833.0,1436.4,0.78,106,27.6,55.8,2.02,65
-added disease,Nasopharyngeal cancer,Cancer,0,Nasopharynx cancer,2583263,2136945,3040750,921.8,888.7,0.96,92,50.2,33.7,0.67,117
-added disease,Laryngeal cancer,Cancer,0,Larynx cancer,3561274,2986231,4285731,296.0,1051.8,3.55,36,12.4,40.2,3.25,46
-added disease,Gallbladder & biliary tract cancer,Cancer,0,Gallbladder and biliary tract cancer,4002206,3459059,4798002,1646.2,1118.2,0.68,115,90.8,42.9,0.47,137
-added disease,Uterine cancer,Cancer,0,Uterine cancer,2899963,2466393,3387296,1489.8,944.3,0.63,122,79.8,35.9,0.45,141
-added disease,Non-melanoma skin cancer,Cancer,0,Non-melanoma skin cancer,1333789,1145576,1516189,759.8,628.3,0.83,101,29.2,23.5,0.8,107
-added disease,Eye cancer,Cancer,0,Eye cancer,488599,292276,810635,667.4,371.1,0.56,126,14.0,13.5,0.97,99
-added disease,Hodgkin lymphoma,Cancer,0,Hodgkin lymphoma,1183836,861928,1556329,430.6,590.2,1.37,71,32.6,22.0,0.67,115
-added disease,Bone cancer,Cancer,0,Malignant neoplasm of bone and articular cartilage,3017114,2287902,3963930,1785.2,964.1,0.54,130,27.8,36.7,1.32,83
-added disease,Soft tissue sarcoma,Cancer,0,Soft tissue and other extraosseous sarcomas,2223684,1713133,2882226,1509.2,821.5,0.54,128,52.2,31.1,0.6,126
-added disease,Neuroblastoma,Cancer,0,Neuroblastoma and other peripheral nervous cell tumors,333044,270352,443469,677.8,303.5,0.45,139,20.0,10.9,0.55,130
+added disease,Hepatitis A,Infectious,0,Acute hepatitis A,2333932,1479852,3366902,208.0,816.8,3.93,32,1.4,31.7,22.67,5
+added disease,Hepatitis E,Infectious,1,Acute hepatitis E,352953,213042,592768,281.6,246.6,0.88,97,1.2,6.0,5.01,34
+added disease,Diphtheria,Infectious,1,Diphtheria,329862,242749,441049,115.6,238.5,2.06,57,4.2,5.8,1.37,83
+added disease,Tetanus,Infectious,1,Tetanus,1243074,748566,1921250,115.0,459.5,4.0,30,6.8,12.9,1.9,68
+added disease,Invasive non-typhoidal Salmonella,Infectious,1,Invasive Non-typhoidal Salmonella (iNTS),5845654,4442641,7772141,14.8,987.6,66.73,1,0.4,33.2,83.03,3
+added disease,Chlamydia,Infectious,0,Chlamydial infection,183960,126375,261792,198.0,225.9,1.14,80,5.8,8.2,1.42,80
+added disease,Trichomoniasis,Infectious,0,Trichomoniasis,238237,90456,488524,89.4,257.4,2.88,46,2.0,9.4,4.72,37
+added disease,Urinary tract infections,Infectious,0,Urinary tract infections and interstitial nephritis,6169467,5493009,6920812,1305.4,1335.7,1.02,89,42.4,53.2,1.25,88
+added disease,Cellulitis,Infectious,0,Cellulitis,1130364,776286,1716734,187.0,566.0,3.03,42,2.8,21.6,7.71,18
+added disease,Trichuriasis,NTD,1,Trichuriasis,281952,149832,491549,31.8,220.7,6.94,15,2.8,5.2,1.87,69
+added disease,Hypertensive heart disease,NCD,0,Hypertensive heart disease,28392007,22735250,35167202,153.2,2891.6,18.87,3,1.0,119.8,119.78,2
+added disease,Valvular heart disease (non-rheumatic),NCD,0,Non-rheumatic valvular heart disease,3425803,2934332,3932086,1911.6,991.9,0.52,132,90.2,38.9,0.43,145
+added disease,Pneumoconiosis,NCD,0,Pneumoconiosis,531956,423565,677965,178.8,386.5,2.16,55,2.2,14.5,6.57,25
+added disease,Alcohol-related liver disease,NCD,0,Cirrhosis due to alcohol,9674798,8153215,11295864,550.2,1677.2,3.05,41,35.0,67.6,1.93,67
+added disease,Gastritis & duodenitis,NCD,0,Gastritis and duodenitis,2926030,2246398,3796502,300.0,915.8,3.05,40,8.8,35.8,4.07,39
+added disease,Intestinal obstruction & ileus,NCD,0,Paralytic ileus and intestinal obstruction,7193398,5692984,8790127,1012.6,1443.6,1.43,69,13.6,57.7,4.24,38
+added disease,Acute glomerulonephritis,NCD,0,Acute glomerulonephritis,325309,191640,468541,33.6,301.4,8.97,9,0.0,11.1,inf,1
+added disease,Cannabis use disorders,NCD,0,Cannabis use disorders,628977,383579,991613,107.2,420.7,3.92,33,11.8,15.8,1.34,84
+added disease,Cocaine use disorders,NCD,0,Cocaine use disorders,1453884,1142272,1769577,80.4,642.9,8.0,10,8.4,24.7,2.94,51
+added disease,Amphetamine use disorders,NCD,0,Amphetamine use disorders,1755153,1249902,2307256,99.6,707.1,7.1,14,12.2,27.3,2.24,60
+added disease,Premenstrual syndrome,NCD,0,Premenstrual syndrome,8245888,5108081,12361212,123.2,1546.9,12.56,7,19.0,62.1,3.27,46
+added disease,Contact dermatitis,NCD,0,Contact dermatitis,3735741,2389048,5589638,278.8,1036.3,3.72,35,4.4,40.8,9.26,16
+added disease,Seborrhoeic dermatitis,NCD,0,Seborrhoeic dermatitis,358629,206994,558580,54.6,316.6,5.8,18,3.0,11.7,3.91,42
+added disease,Pressure ulcers,NCD,0,Decubitus ulcer,1102684,791731,1531714,493.4,558.9,1.13,81,30.2,21.3,0.71,113
+added disease,Refractive error (myopia etc.),NCD,0,Refraction disorders,5163797,3516115,7157308,1286.8,1220.7,0.95,92,94.0,48.4,0.51,134
+added disease,Presbyopia,NCD,0,Near vision loss,5635583,2357924,10837921,74.4,1275.9,17.15,5,20.0,50.7,2.54,57
+added disease,Dental caries,NCD,0,Caries of deciduous teeth; Caries of permanent teeth,2394990,1062798,4381527,1019.6,827.6,0.81,100,81.0,32.2,0.4,147
+added disease,Periodontal disease,NCD,0,Periodontal diseases,7056962,2807667,13731706,1628.4,1429.7,0.88,96,154.0,57.1,0.37,153
+added disease,Edentulism (tooth loss),NCD,0,Edentulism,10059058,6911709,13504730,355.0,1710.5,4.82,26,54.0,69.0,1.28,87
+added disease,Infertility,NCD,0,Female infertility; Male infertility,951651,349896,2472181,2416.6,518.8,0.21,171,90.6,19.7,0.22,170
+added disease,Pelvic organ prolapse,NCD,0,Genital prolapse,433387,239670,760920,326.8,348.5,1.07,83,23.2,13.0,0.56,130
+added disease,Ectopic pregnancy,Maternal/neonatal,0,Ectopic pregnancy,778880,523233,1083056,277.6,468.8,1.69,63,3.2,17.7,5.53,31
+added disease,Miscarriage & abortion complications,Maternal/neonatal,0,Maternal abortion and miscarriage,1261862,810294,1940518,668.8,598.4,0.89,95,15.4,22.9,1.49,76
+added disease,Obstructed labour & uterine rupture,Maternal/neonatal,1,Maternal obstructed labor and uterine rupture,1127148,788041,1584802,133.4,437.8,3.28,38,4.0,12.2,3.05,50
+added disease,Maternal sepsis,Maternal/neonatal,1,Maternal sepsis and other maternal infections,1670825,1192490,2302572,105.0,531.8,5.06,21,2.2,15.5,7.04,21
+added disease,Neonatal jaundice,Maternal/neonatal,1,Hemolytic disease and other neonatal jaundice,4673446,3324441,6078407,176.2,884.2,5.02,23,11.0,29.0,2.63,56
+added disease,Sudden infant death syndrome,Maternal/neonatal,0,Sudden infant death syndrome,2295632,1414265,3600862,60.0,810.0,13.5,6,2.0,31.5,15.73,9
+added disease,Cleft lip & palate,NCD,0,Orofacial clefts,555613,290998,1136875,645.0,395.1,0.61,121,16.4,14.8,0.9,102
+added disease,G6PD deficiency,NCD,1,G6PD deficiency,552334,350924,850290,78.8,307.7,3.91,34,1.0,7.9,7.89,17
+added disease,Malnutrition (protein-energy),Nutritional,1,Protein-energy malnutrition,14067119,11011731,18019068,1118.8,1524.2,1.36,70,54.6,56.7,1.04,96
+added disease,Iron deficiency,Nutritional,1,Dietary iron deficiency,39342391,24756576,63473752,506.8,2534.0,5.0,24,39.4,106.1,2.69,55
+added disease,Iodine deficiency,Nutritional,1,Iodine deficiency,2244351,1162838,3978441,85.6,615.3,7.19,13,1.4,18.5,13.24,11
+added disease,Vitamin A deficiency,Nutritional,1,Vitamin A deficiency,1079059,659052,1652016,70.0,428.5,6.12,16,1.6,11.9,7.42,20
+added disease,Lip & oral cavity cancer,Cancer,0,Lip and oral cavity cancer,6452198,5569993,7615597,1833.0,1366.3,0.75,106,27.6,54.5,1.97,66
+added disease,Nasopharyngeal cancer,Cancer,0,Nasopharynx cancer,2583263,2136945,3040750,921.8,859.9,0.93,93,50.2,33.5,0.67,119
+added disease,Laryngeal cancer,Cancer,0,Larynx cancer,3561274,2986231,4285731,296.0,1011.5,3.42,37,12.4,39.7,3.2,47
+added disease,Gallbladder & biliary tract cancer,Cancer,0,Gallbladder and biliary tract cancer,4002206,3459059,4798002,1646.2,1073.1,0.65,117,90.8,42.3,0.47,140
+added disease,Uterine cancer,Cancer,0,Uterine cancer,2899963,2466393,3387296,1489.8,911.7,0.61,122,79.8,35.6,0.45,143
+added disease,Non-melanoma skin cancer,Cancer,0,Non-melanoma skin cancer,1333789,1145576,1516189,759.8,615.4,0.81,102,29.2,23.6,0.81,107
+added disease,Eye cancer,Cancer,0,Eye cancer,488599,292276,810635,667.4,370.3,0.55,127,14.0,13.8,0.99,98
+added disease,Hodgkin lymphoma,Cancer,0,Hodgkin lymphoma,1183836,861928,1556329,430.6,579.4,1.35,71,32.6,22.1,0.68,116
+added disease,Bone cancer,Cancer,0,Malignant neoplasm of bone and articular cartilage,3017114,2287902,3963930,1785.2,930.1,0.52,131,27.8,36.4,1.31,85
+added disease,Soft tissue sarcoma,Cancer,0,Soft tissue and other extraosseous sarcomas,2223684,1713133,2882226,1509.2,797.1,0.53,129,52.2,30.9,0.59,127
+added disease,Neuroblastoma,Cancer,0,Neuroblastoma and other peripheral nervous cell tumors,333044,270352,443469,677.8,305.0,0.45,138,20.0,11.3,0.56,129
+added disease,Tension-type headache,NCD,0,Tension-type headache,4633814,3120865,6575509,52.8,1155.6,21.89,2,9.2,45.7,4.97,35
+added disease,Conduct disorder,NCD,0,Conduct disorder,4810180,2739453,7593190,67.6,1177.7,17.42,4,7.6,46.6,6.13,27
 
 part,metric,diseases,trend,trend_n,slope,r2,mecfs_shortfall,p5,p95,rank,of
 All ME/CFS,papers,120,common,90,0.431,0.434,13.6,9.9,18.3,1,121
 All ME/CFS,papers,120,all,120,0.455,0.391,10.3,7.4,14.2,2,121
-All ME/CFS,papers,176,common,133,0.525,0.368,11.2,7.7,16.6,6,177
-All ME/CFS,papers,176,all,176,0.509,0.335,8.3,5.7,12.2,7,177
+All ME/CFS,papers,176,common,133,0.506,0.354,10.4,7.3,15.1,8,177
+All ME/CFS,papers,176,all,176,0.494,0.326,7.8,5.5,11.4,9,177
 All ME/CFS,trials,120,common,90,0.473,0.409,11.4,7.5,16.7,10,121
 All ME/CFS,trials,120,all,120,0.603,0.384,7.7,4.6,12.3,14,121
-All ME/CFS,trials,176,common,132,0.549,0.362,9.5,6.0,14.8,17,177
-All ME/CFS,trials,176,all,175,0.622,0.353,6.6,4.0,10.8,24,177
+All ME/CFS,trials,176,common,132,0.532,0.349,9.1,5.8,14.3,17,177
+All ME/CFS,trials,176,all,175,0.609,0.345,6.3,3.9,10.3,23,177

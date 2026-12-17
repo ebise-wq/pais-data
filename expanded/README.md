@@ -91,46 +91,79 @@ Results (90% ranges add counting noise to burden uncertainty and the bootstrap; 
 ## Check: every named GBD disease (176 diseases, 2026-12-17, user's request)
 
 Are the 120 a fair sample? GBD 2023 has 349 causes in our downloads. This check adds every named disease the 120 left
-out, by a rule written down before any count was fetched (top of `diseases_more.py`): no injuries, carrier states,
-symptoms or ways of dying; no vague causes (leftover "Other ..." groups, bundles such as "Thyroid diseases" or "Fungal
-skin diseases"); a title search must be able to find the research; at least 10,000 DALYs (which drops Ebola, Zika,
-guinea worm, Turner and Klinefelter syndromes); parent and child never both. That gives 56 more causes, for 176 in all
-(1.90 to 2.15 billion DALYs in 2023). The interactive charts still use the 120.
+out, by a rule at the top of `diseases_more.py`: no injuries, carrier states, single symptoms or ways of dying; no
+vague causes (leftover "Other ..." groups, bundles such as "Thyroid diseases" or "Fungal skin diseases"); a title
+search must find research on the condition and not much else; at least 10,000 DALYs (which drops Ebola, Zika, guinea
+worm, Turner and Klinefelter syndromes); parent and child never both. That gives 56 more causes, for 176 in all
+(1.90 to 2.13 billion DALYs in 2023). The interactive charts still use the 120.
 
 Files: `diseases_more.py` (rule and searches), `more_diseases.py` (`--fetch`: counts → `more_counts_2026-12-17.csv`;
-then the comparison → `more_diseases_2021-2025.csv`). The comparison reuses the method of `shortfalls.py` exactly
-(same seed and draws), and reproduces the published 120-disease numbers.
+then the comparison → `more_diseases_2021-2025.csv`), `search_check.py` (→ `search_checks_2026-12-17.csv`). The
+comparison reuses the method of `shortfalls.py` exactly (same seed and draws), and reproduces the published
+120-disease numbers.
+
+### Search check
+
+Written down before any of its counts or samples (rule 3 in `diseases_more.py`). It ran on the 8 diseases furthest
+above and the 8 furthest below the papers trend (176 diseases, first version), on ME/CFS, and on three searches in
+question: hypertensive heart disease, tension-type headache and conduct disorder. For each: 25 random titles from the
+search (2021–2025), labelled on topic, borderline (counts half) or off topic; a wider search, also fixed in advance; and
+25 random titles of those only the wider search finds, if it adds more than half again. A search passes at 80% on topic.
+A search that failed got one fix, also written down before counting.
+
+| Disease | On topic | Papers a year: search → wider | Titles only the wider search adds, on topic | Outcome |
+|---|---|---|---|---|
+| COVID-19 | 56%, after fix 72% | 60,735 → 62,186; after fix 44,725 | – | Fails: left out |
+| Pyoderma (impetigo, skin abscess) | 44%, after fix 54% | 87 → 160; after fix 50 → 124 | 44%, after fix 48% | Fails: left out |
+| Hypertensive heart disease | 96% | 42 → 153 | 86% | Wider search used (about 89% on topic) |
+| Invasive non-typhoidal Salmonella | 94% | 15 → 26 | 62% | Search stands |
+| Acute glomerulonephritis | 100% | 34 → 51 | 46% | Search stands |
+| Conduct disorder | 96% | 68 → 174 | 48% | Passes: added |
+| Tension-type headache | 86% | 53 → 58 | – | Passes: added |
+| Premenstrual syndrome | 98% | 123 → 182 (under half again) | – | Search stands |
+| Presbyopia, SIDS, neonatal encephalopathy | 100%, 90%, 100% | 74 → 86, 60 → 67, 304 → 370 | – | Search stands |
+| Multiple sclerosis, leprosy, breast cancer, fatty liver disease | 98%, 100%, 100%, 100% | under half again | – | Search stands |
+| Melanoma, infertility, glaucoma | 86%, 92%, 98% | under half again | – | Search stands |
+| ME/CFS | 96% | 217 → 258 | – | Search stands |
+
+- COVID-19: many titles use it as a time or setting ("education in the age of COVID-19", "during the pandemic").
+  Leaving out titles that name the pandemic, lockdowns or the COVID era still left 4 off topic and 6 borderline in 25.
+- Pyoderma: "folliculitis" and "furuncular" catch many other conditions (eosinophilic and drug-induced folliculitis,
+  furuncular myiasis, which is a fly larva in the skin). The wider search adds skin and soft tissue infections as a
+  group, which mixes pyoderma with cellulitis and wound infections.
+- Conduct disorder and tension-type headache had been left out of the 120 by an earlier session for their searches.
+  Their searches pass this check, and the rule does not judge whether a diagnosis is valid, so they are counted here.
+  The wider conduct disorder search mostly adds antisocial and disruptive behaviour in general.
+- After the changes, the 10 diseases furthest below the papers trend were all checked. Of the 8 furthest above, 7
+  were; Brain & CNS cancer moved up when COVID-19 left and was not checked.
+- Only paper searches were checked. The trials searches were not: hypertensive heart disease's trials search still
+  names only the disease (1 trial a year).
+
+### Results
 
 | All ME/CFS | 120 diseases | 176 diseases |
 |---|---|---|
-| Papers, common worldwide trend | 13.6× (9.9–18.3), rank 1 of 121 | 11.2× (7.7–16.6), rank 6 of 177 |
-| Papers, trend of all diseases | 10.3× (7.4–14.2), rank 2 | 8.3× (5.7–12.2), rank 7 |
-| Trials, common worldwide trend | 11.4× (7.5–16.7), rank 10 | 9.5× (6.0–14.8), rank 17 |
-| Trials, trend of all diseases | 7.7× (4.6–12.3), rank 14 | 6.6× (4.0–10.8), rank 24 |
-| Papers trend (common): slope, R² | 0.43, 0.43 (90 diseases) | 0.53, 0.37 (133 diseases) |
+| Papers, common worldwide trend | 13.6× (9.9–18.3), rank 1 of 121 | 10.4× (7.3–15.1), rank 8 of 177 |
+| Papers, trend of all diseases | 10.3× (7.4–14.2), rank 2 | 7.8× (5.5–11.4), rank 9 |
+| Trials, common worldwide trend | 11.4× (7.5–16.7), rank 10 | 9.1× (5.8–14.3), rank 17 |
+| Trials, trend of all diseases | 7.7× (4.6–12.3), rank 14 | 6.3× (3.9–10.3), rank 23 |
+| Papers trend (common): slope, R² | 0.43, 0.43 (90 diseases) | 0.51, 0.35 (133 diseases) |
 
-- The trend gets steeper and looser with the 56 added. Shortfalls of every disease move with it; ME/CFS's falls by
-  about a sixth. Most of that comes from the added non-cancer chronic conditions with high burden and little research,
-  not from one disease. Leaving out one at a time, hypertensive heart disease moves it most (11.2× → 12.0× without it);
-  COVID-19 moves it the other way (10.6× without it).
-- Added diseases furthest below the papers trend: hypertensive heart disease (74×), invasive non-typhoidal Salmonella
-  (69×, against the all-diseases trend), presbyopia (18×), sudden infant death syndrome (14×), premenstrual syndrome (13×).
-  - Wider searches (2021–2025, papers per year): hypertensive heart disease 42 → 141 when titles naming hypertension
-    with left ventricular hypertrophy, diastolic dysfunction, heart failure or cardiac remodelling count; invasive
-    non-typhoidal Salmonella 15 → 23; presbyopia 74 → 87 with "near vision", 198 with multifocal lens research; SIDS
-    60 → 108 with "safe sleep", bed-sharing and "infant sleep".
+- The trend gets steeper and looser with the 56 added, and every shortfall moves with it. Most of the added diseases
+  are chronic conditions with high burden and little research.
+- Added diseases furthest below the papers trend (each against its default trend): invasive non-typhoidal Salmonella
+  (67×), tension-type headache (22×), hypertensive heart disease (19×, with the wider search), conduct disorder (17×),
+  presbyopia (17×), sudden infant death syndrome (14×), premenstrual syndrome (13×).
   - Hypertensive heart disease is heart damage caused by high blood pressure, and its research is mostly titled
-    "hypertension" with "hypertrophy" or "heart failure". In a random sample of 25 titles that only the wider search
-    finds, 18 are about heart damage from hypertension, 3 are borderline (2 of them about hypertension in pregnancy) and
-    4 are off topic (e.g. blood pressure drugs and COVID-19 deaths). The wider search names the disease's own forms, as
-    the ischemic heart disease search names myocardial infarction and angina, so it fits the rule; not yet used.
+    "hypertension" with "hypertrophy" or "heart failure". The wider search names the disease's own forms, as the
+    ischemic heart disease search names myocardial infarction and angina.
   - SIDS: safe-sleep research is prevention research on a risk factor; for no other disease does research on its risk
     factors count (smoking for lung cancer, blood pressure for stroke). Part of it is also about accidental suffocation
-    in bed, which GBD counts as an injury, and "infant sleep" catches sleep development. So it is not counted.
+    in bed, which GBD counts as an injury. So it is not counted.
   - Presbyopia is corrected cheaply with reading glasses, so a low research count may reflect low need. The trend
     compares research with burden, not with need.
 - Acute glomerulonephritis had no trials at all: it stays out of the trials trend and counts as further below than
-  ME/CFS in the trials rank.
+  every disease with trials in the trials rank.
 - Known overlaps: the non-Hodgkin lymphoma paper search (`lymphoma*`) also counts Hodgkin lymphoma titles; the
   cholangiocarcinoma search includes intrahepatic tumours, which GBD counts as liver cancer; "edentulous" includes
   partial tooth loss. The first 120 diseases were not refetched, so their counts are from 2026-11-11.

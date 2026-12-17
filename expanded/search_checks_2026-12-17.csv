@@ -1,0 +1,699 @@
+disease,round,base_per_year,wider_per_year,base_on_topic,added_on_topic,base_search,wider_search,seed
+COVID-19,1,60735.2,62186.2,0.56,,"((""COVID-19""[ti] OR ""COVID 19""[ti] OR ""SARS-CoV-2""[ti] OR ""coronavirus disease 2019""[ti] OR ""2019-nCoV""[ti]) OR (COVID[ti]))","((""COVID-19""[ti] OR ""COVID 19""[ti] OR ""SARS-CoV-2""[ti] OR ""coronavirus disease 2019""[ti] OR ""2019-nCoV""[ti]) OR (COVID[ti])) OR coronavirus[ti] OR nCoV[ti]",1520381583
+Multiple sclerosis,1,3287.2,3340.6,0.98,,"""multiple sclerosis""[ti] OR ""clinically isolated syndrome""[ti]","""multiple sclerosis""[ti] OR ""clinically isolated syndrome""[ti] OR ""relapsing-remitting""[ti] OR RRMS[ti] OR SPMS[ti] OR PPMS[ti] OR ""radiologically isolated syndrome""[ti] OR ""demyelinating disease""[ti]",1520381583
+Leprosy,1,313.6,326.6,1.0,,"((leprosy[ti]) OR (""Hansen's disease""[ti] OR ""Mycobacterium leprae""[ti]))","((leprosy[ti]) OR (""Hansen's disease""[ti] OR ""Mycobacterium leprae""[ti])) OR ""Hansen disease""[ti] OR lepromatous[ti] OR ""erythema nodosum leprosum""[ti] OR ""Mycobacterium lepromatosis""[ti]",1520381583
+Breast cancer,1,15141.0,15342.8,1.0,,"(""breast cancer""[ti] OR ""breast cancers""[ti] OR ""breast carcinoma""[ti] OR ""breast neoplasm""[ti] OR ""breast neoplasms""[ti] OR ""breast tumor""[ti] OR ""breast tumors""[ti] OR ""breast tumour""[ti] OR ""ductal carcinoma in situ""[ti])","(""breast cancer""[ti] OR ""breast cancers""[ti] OR ""breast carcinoma""[ti] OR ""breast neoplasm""[ti] OR ""breast neoplasms""[ti] OR ""breast tumor""[ti] OR ""breast tumors""[ti] OR ""breast tumour""[ti] OR ""ductal carcinoma in situ""[ti]) OR ""mammary carcinoma""[ti] OR ""mammary tumor""[ti] OR ""mammary tumors""[ti] OR ""mammary tumour""[ti] OR TNBC[ti] OR ""breast malignancy""[ti] OR ""breast malignancies""[ti]",1520381583
+Fatty liver disease (NAFLD/MASLD),1,4382.0,4782.4,1.0,,"((""fatty liver""[ti] OR ""steatohepatitis""[ti] OR ""steatotic liver""[ti]) OR (NAFLD[ti] OR NASH[ti] OR MASLD[ti] OR MASH[ti] OR MAFLD[ti]))","((""fatty liver""[ti] OR ""steatohepatitis""[ti] OR ""steatotic liver""[ti]) OR (NAFLD[ti] OR NASH[ti] OR MASLD[ti] OR MASH[ti] OR MAFLD[ti])) OR ""hepatic steatosis""[ti] OR ""liver steatosis""[ti] OR ""metabolic dysfunction-associated""[ti]",1520381583
+Melanoma,1,3601.2,3633.8,0.86,,(melanoma*[ti]) NOT (uveal[ti] OR ocular[ti] OR choroidal[ti]),"(melanoma*[ti]) NOT (uveal[ti] OR ocular[ti] OR choroidal[ti]) OR ""melanocytic neoplasm""[ti] OR ""melanocytic neoplasms""[ti] OR ""melanocytic tumor""[ti] OR ""melanocytic tumors""[ti] OR ""melanocytic tumours""[ti]",1520381583
+Infertility,1,2416.6,3011.2,0.92,,"((infertility[ti] OR infertile[ti] OR subfertility[ti] OR subfertile[ti] OR IVF[ti] OR ICSI[ti]) OR (""in vitro fertilization""[ti] OR ""in vitro fertilisation""[ti] OR ""intracytoplasmic sperm injection""[ti] OR ""assisted reproduction""[ti] OR ""assisted reproductive technology""[ti] OR ""assisted reproductive technologies""[ti]))","((infertility[ti] OR infertile[ti] OR subfertility[ti] OR subfertile[ti] OR IVF[ti] OR ICSI[ti]) OR (""in vitro fertilization""[ti] OR ""in vitro fertilisation""[ti] OR ""intracytoplasmic sperm injection""[ti] OR ""assisted reproduction""[ti] OR ""assisted reproductive technology""[ti] OR ""assisted reproductive technologies""[ti])) OR ""embryo transfer""[ti] OR ""ovarian stimulation""[ti] OR ""fertility treatment""[ti] OR ""fertility treatments""[ti] OR ""male factor""[ti] OR azoospermia[ti] OR ""recurrent implantation failure""[ti] OR ""poor ovarian response""[ti]",1520381583
+Glaucoma,1,1928.4,2201.0,0.98,,(glaucom*[ti]),"(glaucom*[ti]) OR ""ocular hypertension""[ti] OR ""intraocular pressure""[ti]",1520381583
+Hypertensive heart disease,1,42.0,153.2,0.96,0.86,"(""hypertensive heart disease""[ti] OR ""hypertensive heart diseases""[ti] OR ""hypertensive cardiomyopathy""[ti] OR ""hypertensive heart failure""[ti] OR ""hypertensive left ventricular hypertrophy""[ti])","(""hypertensive heart disease""[ti] OR ""hypertensive heart diseases""[ti] OR ""hypertensive cardiomyopathy""[ti] OR ""hypertensive heart failure""[ti] OR ""hypertensive left ventricular hypertrophy""[ti]) OR ((hypertensive[ti] OR hypertension[ti]) AND (""left ventricular hypertrophy""[ti] OR ""heart failure""[ti] OR ""cardiac remodeling""[ti] OR ""cardiac remodelling""[ti] OR ""cardiac hypertrophy""[ti] OR ""diastolic dysfunction""[ti]) NOT (""pulmonary hypertension""[ti] OR ""pulmonary arterial hypertension""[ti]))",1520381583
+Invasive non-typhoidal Salmonella,1,14.8,26.4,0.94,0.62,"(""invasive non-typhoidal Salmonella""[ti] OR ""invasive nontyphoidal Salmonella""[ti] OR ""invasive non-typhoidal salmonellosis""[ti] OR ""iNTS disease""[ti] OR ""non-typhoidal Salmonella bacteremia""[ti] OR ""non-typhoidal Salmonella bacteraemia""[ti] OR ""nontyphoidal Salmonella bacteremia""[ti] OR ""nontyphoidal Salmonella bacteraemia""[ti] OR ""Salmonella bacteremia""[ti] OR ""Salmonella bacteraemia""[ti] OR ""Salmonella bloodstream infection""[ti] OR ""Salmonella bloodstream infections""[ti])","(""invasive non-typhoidal Salmonella""[ti] OR ""invasive nontyphoidal Salmonella""[ti] OR ""invasive non-typhoidal salmonellosis""[ti] OR ""iNTS disease""[ti] OR ""non-typhoidal Salmonella bacteremia""[ti] OR ""non-typhoidal Salmonella bacteraemia""[ti] OR ""nontyphoidal Salmonella bacteremia""[ti] OR ""nontyphoidal Salmonella bacteraemia""[ti] OR ""Salmonella bacteremia""[ti] OR ""Salmonella bacteraemia""[ti] OR ""Salmonella bloodstream infection""[ti] OR ""Salmonella bloodstream infections""[ti]) OR ((""non-typhoidal Salmonella""[ti] OR ""nontyphoidal Salmonella""[ti] OR ""non-typhoidal salmonellosis""[ti]) AND (invasive[ti] OR bacteremia[ti] OR bacteraemia[ti] OR bloodstream[ti] OR sepsis[ti] OR Africa*[ti] OR child*[ti] OR vaccine*[ti]))",1520381583
+Presbyopia,1,74.4,85.8,1.0,,(presbyopia[ti] OR presbyopic[ti]),"(presbyopia[ti] OR presbyopic[ti]) OR ""near vision""[ti] OR ""reading glasses""[ti] OR ""near visual acuity""[ti]",1520381583
+Sudden infant death syndrome,1,60.0,67.0,0.9,,"(""sudden infant death""[ti] OR ""sudden infant deaths""[ti] OR ""sudden unexpected infant death""[ti] OR ""sudden unexpected infant deaths""[ti] OR ""sudden unexpected death in infancy""[ti] OR ""cot death""[ti] OR ""crib death""[ti]) OR SIDS[ti]","(""sudden infant death""[ti] OR ""sudden infant deaths""[ti] OR ""sudden unexpected infant death""[ti] OR ""sudden unexpected infant deaths""[ti] OR ""sudden unexpected death in infancy""[ti] OR ""cot death""[ti] OR ""crib death""[ti]) OR SIDS[ti] OR SUDI[ti] OR SUID[ti] OR ""sudden unexplained infant death""[ti] OR ""sudden unexplained infant deaths""[ti] OR ""sudden unexpected postnatal collapse""[ti] OR ""sudden unexpected early neonatal death""[ti]",1520381583
+Premenstrual syndrome,1,123.2,182.0,0.98,,"(""premenstrual syndrome""[ti] OR ""premenstrual dysphoric disorder""[ti] OR ""premenstrual symptoms""[ti] OR ""premenstrual disorder""[ti] OR ""premenstrual disorders""[ti] OR ""premenstrual tension""[ti]) OR PMDD[ti]",premenstrual*[ti] OR PMDD[ti] OR PMS[ti],1520381583
+Neonatal encephalopathy,1,304.2,370.2,1.0,,"(""hypoxic-ischemic encephalopathy""[ti] OR ""hypoxic ischemic encephalopathy""[ti] OR ""hypoxic-ischaemic encephalopathy""[ti] OR ""neonatal encephalopathy""[ti] OR ""birth asphyxia""[ti] OR ""perinatal asphyxia""[ti] OR ""neonatal asphyxia""[ti])","(""hypoxic-ischemic encephalopathy""[ti] OR ""hypoxic ischemic encephalopathy""[ti] OR ""hypoxic-ischaemic encephalopathy""[ti] OR ""neonatal encephalopathy""[ti] OR ""birth asphyxia""[ti] OR ""perinatal asphyxia""[ti] OR ""neonatal asphyxia""[ti]) OR HIE[ti] OR ""asphyxiated neonates""[ti] OR ""asphyxiated newborns""[ti] OR ""asphyxiated infants""[ti] OR ""perinatal hypoxia""[ti] OR (hypothermia[ti] AND (neonat*[ti] OR newborn*[ti]))",1520381583
+Acute glomerulonephritis,1,33.6,51.2,1.0,0.46,"(""acute glomerulonephritis""[ti] OR ""post-streptococcal glomerulonephritis""[ti] OR ""poststreptococcal glomerulonephritis""[ti] OR ""postinfectious glomerulonephritis""[ti] OR ""post-infectious glomerulonephritis""[ti] OR ""infection-related glomerulonephritis""[ti] OR ""acute nephritic syndrome""[ti] OR ""acute post-streptococcal glomerulonephritis""[ti])","(""acute glomerulonephritis""[ti] OR ""post-streptococcal glomerulonephritis""[ti] OR ""poststreptococcal glomerulonephritis""[ti] OR ""postinfectious glomerulonephritis""[ti] OR ""post-infectious glomerulonephritis""[ti] OR ""infection-related glomerulonephritis""[ti] OR ""acute nephritic syndrome""[ti] OR ""acute post-streptococcal glomerulonephritis""[ti]) OR (glomerulonephritis[ti] AND (streptococc*[ti] OR infection*[ti] OR infectious[ti] OR acute[ti])) OR ""acute nephritis""[ti] OR ""nephritic syndrome""[ti]",1520381583
+"Pyoderma (impetigo, skin abscess)",1,86.6,160.4,0.44,0.44,"((impetigo[ti] OR folliculitis[ti] OR furunculosis[ti] OR furuncle[ti] OR furuncles[ti] OR carbuncle[ti] OR carbuncles[ti] OR pyoderma[ti]) OR (""skin abscess""[ti] OR ""skin abscesses""[ti] OR ""cutaneous abscess""[ti] OR ""cutaneous abscesses""[ti])) NOT (""pyoderma gangrenosum""[ti] OR ""folliculitis decalvans""[ti])","((impetigo[ti] OR folliculitis[ti] OR furunculosis[ti] OR furuncle[ti] OR furuncles[ti] OR carbuncle[ti] OR carbuncles[ti] OR pyoderma[ti]) OR (""skin abscess""[ti] OR ""skin abscesses""[ti] OR ""cutaneous abscess""[ti] OR ""cutaneous abscesses""[ti])) NOT (""pyoderma gangrenosum""[ti] OR ""folliculitis decalvans""[ti]) OR ""skin and soft tissue infection""[ti] OR ""skin and soft tissue infections""[ti] OR SSTI[ti] OR SSTIs[ti] OR ""bacterial skin infection""[ti] OR ""bacterial skin infections""[ti]",1520381583
+ME/CFS,1,216.8,257.6,0.96,,"""chronic fatigue syndrome""[ti] OR ""myalgic encephalomyelitis""[ti] OR ""myalgic encephalopathy""[ti] OR ""ME/CFS""[ti] OR ""CFS/ME""[ti] OR ""systemic exertion intolerance""[ti]","""chronic fatigue syndrome""[ti] OR ""myalgic encephalomyelitis""[ti] OR ""myalgic encephalopathy""[ti] OR ""ME/CFS""[ti] OR ""CFS/ME""[ti] OR ""systemic exertion intolerance""[ti] OR ""post-viral fatigue syndrome""[ti] OR ""postviral fatigue syndrome""[ti] OR SEID[ti] OR CFS[ti] OR ""chronic fatigue""[ti]",1520381583
+Tension-type headache,1,52.8,58.4,0.86,,"(""tension-type headache""[ti] OR ""tension type headache""[ti] OR ""tension headache""[ti] OR ""tension-type headaches""[ti])","(""tension-type headache""[ti] OR ""tension type headache""[ti] OR ""tension headache""[ti] OR ""tension-type headaches""[ti]) OR (headache*[ti] AND (tension[ti] OR ""muscle contraction""[ti] OR pericranial[ti] OR myofascial[ti]))",1520381583
+Conduct disorder,1,67.6,173.6,0.96,0.48,"(""conduct disorder""[ti] OR ""conduct problems""[ti] OR ""disruptive behavior disorder""[ti] OR ""disruptive behaviour disorder""[ti])","(""conduct disorder""[ti] OR ""conduct problems""[ti] OR ""disruptive behavior disorder""[ti] OR ""disruptive behaviour disorder""[ti]) OR ""conduct problem""[ti] OR ""conduct disorders""[ti] OR ""conduct-disordered""[ti] OR ""antisocial behavior""[ti] OR ""antisocial behaviour""[ti] OR ""callous-unemotional""[ti] OR ""disruptive behavior""[ti] OR ""disruptive behaviour""[ti]",1520381583
+COVID-19,2,44724.6,45984.4,0.72,,"(((""COVID-19""[ti] OR ""COVID 19""[ti] OR ""SARS-CoV-2""[ti] OR ""coronavirus disease 2019""[ti] OR ""2019-nCoV""[ti]) OR (COVID[ti]))) NOT (pandemic*[ti] OR lockdown*[ti] OR ""COVID-19 era""[ti] OR ""COVID era""[ti] OR ""COVID-19 outbreak""[ti] OR ""COVID-19 crisis""[ti] OR ""post-COVID-19 world""[ti])","(((""COVID-19""[ti] OR ""COVID 19""[ti] OR ""SARS-CoV-2""[ti] OR ""coronavirus disease 2019""[ti] OR ""2019-nCoV""[ti]) OR (COVID[ti])) OR coronavirus[ti] OR nCoV[ti]) NOT (pandemic*[ti] OR lockdown*[ti] OR ""COVID-19 era""[ti] OR ""COVID era""[ti] OR ""COVID-19 outbreak""[ti] OR ""COVID-19 crisis""[ti] OR ""post-COVID-19 world""[ti])",3467820148
+"Pyoderma (impetigo, skin abscess)",2,49.8,123.6,0.54,0.48,"(impetigo[ti] OR ""skin abscess""[ti] OR ""skin abscesses""[ti] OR ""cutaneous abscess""[ti] OR ""cutaneous abscesses""[ti] OR ""bacterial folliculitis""[ti] OR ""staphylococcal folliculitis""[ti] OR furuncul*[ti] OR carbuncle*[ti] OR (pyoderma[ti] NOT gangrenosum[ti])) NOT (herpetiformis[ti] OR canine[ti] OR dog[ti] OR dogs[ti] OR ""impetigo-like""[ti])","(impetigo[ti] OR ""skin abscess""[ti] OR ""skin abscesses""[ti] OR ""cutaneous abscess""[ti] OR ""cutaneous abscesses""[ti] OR ""bacterial folliculitis""[ti] OR ""staphylococcal folliculitis""[ti] OR furuncul*[ti] OR carbuncle*[ti] OR (pyoderma[ti] NOT gangrenosum[ti])) NOT (herpetiformis[ti] OR canine[ti] OR dog[ti] OR dogs[ti] OR ""impetigo-like""[ti]) OR ""skin and soft tissue infection""[ti] OR ""skin and soft tissue infections""[ti] OR SSTI[ti] OR SSTIs[ti] OR ""bacterial skin infection""[ti] OR ""bacterial skin infections""[ti]",3467820148
+
+disease,round,sample,pmid,title,verdict
+COVID-19,1,base,37502762,COVID-19 Countermeasures in Acute Stroke.,off topic
+COVID-19,1,base,33564209,The merits of entomophagy in the post COVID-19 world.,off topic
+COVID-19,1,base,33558776,Ecological and economic effects of COVID-19 in marine fisheries from the Northwestern Mediterranean Sea.,off topic
+COVID-19,1,base,33692457,Neutralization of SARS-CoV-2 with IgG from COVID-19-convalescent plasma.,on topic
+COVID-19,1,base,33676804,Mid-term Prognostic Implication of hospitalized COVID-19 patients with Prior Heart Failure diagnosis.,on topic
+COVID-19,1,base,34083847,Impacts of COVID-19 Outbreak on Dentistry Dimensions.,off topic
+COVID-19,1,base,34352893,"[COVID-19 and Anxiety Amongst General Practitioners, Psychiatrists and Surgeons - A German Perspective].",off topic
+COVID-19,1,base,34646801,"Gender Discrepancies in SARS-CoV-2 Pandemic Related Beliefs, Attitudes, and Practices.",borderline
+COVID-19,1,base,34839902,Investigation of interactions between COVID-19 and diabetes with hereditary traits using real data: A case study in Turkey.,on topic
+COVID-19,1,base,34794972,Covid 19: US government committee hears how social media spreads misinformation.,off topic
+COVID-19,1,base,35069575,Comprehensive Flow Cytometry Profiling of the Immune System in COVID-19 Convalescent Individuals.,on topic
+COVID-19,1,base,35067165,SARS-CoV-2 targets the lysosome to mediate airway inflammatory cell death.,on topic
+COVID-19,1,base,35128377,Medical factors associated with caregiver intention to vaccinate their children against COVID-19.,on topic
+COVID-19,1,base,35252081,"Determinants and Variations of COVID-19 Vaccine Uptake and Responses Among Minority Ethnic Groups in Amsterdam, the Netherlands.",on topic
+COVID-19,1,base,35742225,Exercise Motives of College Students after the COVID-19 Lockdown.,off topic
+COVID-19,1,base,36072250,COVID-19 Palliative and End-of-Life Care Plan: Development and Audit of Outcomes.,on topic
+COVID-19,1,base,36199591,Respiratory healthcare professionals' views on long-term recommendations of interventions to prevent acute respiratory illnesses after the COVID-19 pandemic.,borderline
+COVID-19,1,base,37676778,U.S. College Students' Sexual Risk Behaviors Before and During the Early COVID-19 Pandemic.,off topic
+COVID-19,1,base,37788893,Erratum: Comparison of Cardiovascular Pathology in Animal Models of SARS-CoV-2 Infection: Recommendations Regarding Standardization of Research Methods.,on topic
+COVID-19,1,base,39161947,Factors influencing parental COVID-19 vaccination willingness for children in Japan.,on topic
+COVID-19,1,base,39084046,Prevalence and patterns of gender disparity in workplace violence among healthcare workers during the COVID-19 pandemic: a systematic review and meta-analysis.,off topic
+COVID-19,1,base,40044778,Performance assessment of disposable carbon-based immunosensors for the detection of SARS-CoV-2 infections.,on topic
+COVID-19,1,base,40296556,"Walking in Two Worlds: State School Nurse Consultants' COVID-19 Pandemic Roles and Experiences, Results of a Qualitative Study.",off topic
+COVID-19,1,base,40733710,Retinal Vascular Occlusion Following COVID-19 Vaccination: A Comprehensive Review of Observational Study and Pathophysiological Mechanisms.,on topic
+COVID-19,1,base,40634102,Therapeutic Mechanisms of Traditional Kampo Medicines in the Management of Mild COVID-19 through Gut Microbiota Modulation.,on topic
+Multiple sclerosis,1,base,33399416,Relationship Between Retinal Layer Thickness and Disability Worsening in Relapsing-Remitting and Progressive Multiple Sclerosis.,on topic
+Multiple sclerosis,1,base,33845022,Classification Criteria for Multiple Sclerosis-Associated Intermediate Uveitis.,on topic
+Multiple sclerosis,1,base,34011575,Breast Cancer Survival in Multiple Sclerosis: A Matched Cohort Study.,on topic
+Multiple sclerosis,1,base,34139461,Clinical practice patterns in multiple sclerosis management: Mexican consensus recommendations.,on topic
+Multiple sclerosis,1,base,34909803,Ponesimod to treat multiple sclerosis.,on topic
+Multiple sclerosis,1,base,34978395,The Potential Drug Interactions Between Multiple Sclerosis and COVID-19 Therapies.,on topic
+Multiple sclerosis,1,base,35743828,Delayed Maturation of Oligodendrocyte Progenitors by Microgravity: Implications for Multiple Sclerosis and Space Flight.,on topic
+Multiple sclerosis,1,base,36395305,,borderline
+Multiple sclerosis,1,base,35888189,Heritability Estimation of Multiple Sclerosis Related Plasma Protein Levels in Sardinian Families with Immunochip Genotyping Data.,on topic
+Multiple sclerosis,1,base,36203996,Association of cerebrospinal inflammatory profile with radiological features in newly diagnosed treatment-naïve patients with multiple sclerosis.,on topic
+Multiple sclerosis,1,base,36180291,An algorithm to determine the date when the McDonald criteria are met for the diagnosis of relapsing-remitting multiple sclerosis.,on topic
+Multiple sclerosis,1,base,36179389,Functional connectivity dynamics reflect disability and multi-domain clinical impairment in patients with relapsing-remitting multiple sclerosis.,on topic
+Multiple sclerosis,1,base,36362248,Serum Neurofilament Light Chain and Glial Fibrillary Acidic Protein as Biomarkers in Primary Progressive Multiple Sclerosis and Hereditary Spastic Paraplegia Type 4.,on topic
+Multiple sclerosis,1,base,36314777,Updates and advances in multiple sclerosis neurotherapeutics.,on topic
+Multiple sclerosis,1,base,36551757,Is EDSS Enough to Predict Risk of Upper Urinary Tract Damage in Patients with Multiple Sclerosis?,on topic
+Multiple sclerosis,1,base,37851580,Fruits and vegetables intake may be associated with a reduced odds of multiple sclerosis: a systematic review and dose-response meta-analysis of observational studies.,on topic
+Multiple sclerosis,1,base,38205785,Maternal smoking and multiple sclerosis risk in offspring: A further clue of prenatal environmental triggers.,on topic
+Multiple sclerosis,1,base,38447093,"Comparative Effectiveness of Natalizumab, Fingolimod, and Injectable Therapies in Pediatric-Onset Multiple Sclerosis: A Registry-Based Study.",on topic
+Multiple sclerosis,1,base,38880031,"Reconciling lesions, relapses and smouldering associated worsening: A unifying model for multiple sclerosis pathogenesis.",on topic
+Multiple sclerosis,1,base,39122240,"Evaluating the Impact of Seated Pilates on Functional Outcomes Among Those With Mild, Moderate, and Severe Multiple Sclerosis Impairment: A Pilot Feasibility Trial.",on topic
+Multiple sclerosis,1,base,39341199,Neurofilaments light chains as a diagnostic and predictive biomarker for Tunisian Multiple Sclerosis patients.,on topic
+Multiple sclerosis,1,base,40464519,HMGB1 Mediates Microglia-Astrocyte/Neuron Crosstalk and Pyroptosis by the TLR4/NF-κB Pathway in Multiple Sclerosis.,on topic
+Multiple sclerosis,1,base,40711591,Learning as a digital hallmark of cognition in multiple sclerosis: lessons from a digital symbol digit modalities test.,on topic
+Multiple sclerosis,1,base,40962994,A paradigm shift away from dissemination in time in multiple sclerosis.,on topic
+Multiple sclerosis,1,base,41178906,Dysregulation of the endocannabinoid system - a key factor in the progression of multiple sclerosis?,on topic
+Leprosy,1,base,41411391,Coinfection of Pulmonary Tuberculosis and Borderline Lepromatous Leprosy Complicated by Reversal Reaction.,on topic
+Leprosy,1,base,41041239,Leprosy still a concern in Eastern states of India: Primary care physician targeted approach needed.,on topic
+Leprosy,1,base,40293973,"Challenges and opportunities in the development and implementation of zero leprosy roadmaps in low-endemic settings: Experiences from Bolivia, Pakistan, and Togo.",on topic
+Leprosy,1,base,40197967,Serum anti-lipid antibodies in patients affected by leprosy in a high-burden municipality in Brazil: a cross-sectional study.,on topic
+Leprosy,1,base,39912153,Effectiveness and safety of topical autologous platelet-rich fibrin membrane with total contact cast versus perilesional injectable autologous platelet-rich plasma therapy with total contact cast in trophic ulcer due to leprosy: A randomised controlled trial.,on topic
+Leprosy,1,base,39896889,Pure Neuritic Leprosy In Children With Grade 2 Disability On Hands And Feet: A Rare Case And Literature Review.,on topic
+Leprosy,1,base,39867036,A Case of Lepromatous Leprosy Presenting With Multiple Morphologies in Philadelphia.,on topic
+Leprosy,1,base,39431254,"Knowledge, Attitudes, and Practices of Barangay Health Workers in Marawi City regarding Hansen's Disease.",on topic
+Leprosy,1,base,39137771,Mid-Borderline Leprosy with Type I Reaction.,on topic
+Leprosy,1,base,38794800,Scrutinising delay in leprosy diagnosis in Colombia: perceptions and experiences by leprosy health professionals.,on topic
+Leprosy,1,base,38782006,A tribute to the elimination of leprosy.,on topic
+Leprosy,1,base,38635983,Effectiveness of Sensitization Campaigns in Reducing Leprosy-Related Stigma in Rural Togo: Protocol for a Mixed Methods Cluster Randomized Controlled Trial.,on topic
+Leprosy,1,base,38390019,[Leprosy epidemiology in Daoukro health district (Côte d'Ivoire) from 1999 to 2017].,on topic
+Leprosy,1,base,38269435,The Centenary of the Leprosy Relief Association (Lepra)-a moment for celebration and reflection†.,on topic
+Leprosy,1,base,38018637,Socio-historical representations of a disease: a study of posters from campaigns against Hansen's disease during the second half of the twentieth century.,on topic
+Leprosy,1,base,37851621,"An evaluation protocol of 'Replicability Model' project for detection and treatment of leprosy and related disability in Chhattisgarh, India.",on topic
+Leprosy,1,base,37474336,[The rise and fall of the leprosy clinic in Ru Gao in the North of Jiangsu in the period of the Republic of China].,on topic
+Leprosy,1,base,37466549,"Erratum: Neves KVRN, Machado LMG, Lisboa MN, Steinmann P, Ignotti E. Self-reported clinical history of misdiagnosed leprosy cases in the State of Mato Grosso, Brazil, 2016-2019. Cad Saúde Pública 2023; 39(5):e00279421.",on topic
+Leprosy,1,base,37051521,Mycobacterium leprae and host immune transcriptomic signatures for reactional states in leprosy.,on topic
+Leprosy,1,base,36733931,Silent peripheral neuropathy determined by high-resolution ultrasound among contacts of patients with Hansen's disease.,on topic
+Leprosy,1,base,35389025,"Brachial plexopathy with ulnar nerve abscess in leprosy: A case showing importance of magnetic resonance neurography with clinical, imaging and histopathological correlation.",on topic
+Leprosy,1,base,35237701,Serum Interleukin 6 Level and Nutrition Status as Potential Predictors of Clinical Leprosy Development Among Household Contacts in Endemic Areas.,on topic
+Leprosy,1,base,35072147,Impact of the COVID-19 pandemic on the diagnosis of leprosy in Brazil: An ecological and population-based study.,on topic
+Leprosy,1,base,34026836,Structure-Guided Computational Approaches to Unravel Druggable Proteomic Landscape of Mycobacterium leprae.,on topic
+Leprosy,1,base,33872215,Rapid Multiplex Loop-Mediated Isothermal Amplification (m-LAMP) Assay for Differential Diagnosis of Leprosy and Post-Kala-Azar Dermal Leishmaniasis.,on topic
+Breast cancer,1,base,33604659,Interstitial multicatheter HDR-brachytherapy as accelerated partial breast irradiation after second breast-conserving surgery for locally recurrent breast cancer.,on topic
+Breast cancer,1,base,33962395,Strong association between the dietary inflammatory index(DII) and breast cancer: a systematic review and meta-analysis.,on topic
+Breast cancer,1,base,34298759,Quantitative Assessment of the Echogenicity of a Breast Tumor Predicts the Response to Neoadjuvant Chemotherapy.,on topic
+Breast cancer,1,base,34362407,Long non-coding RNA SNHG8 enhances triple-negative breast cancer cell proliferation and migration by regulating the miR-335-5p/PYGO2 axis.,on topic
+Breast cancer,1,base,34757825,Misinterpretation of raw data: fundamental flaws in 'The diagnostic performance of CESM and CE-MRI in evaluating the pathological response to neoadjuvant therapy in breast cancer: a systematic review and meta-analysis'.,on topic
+Breast cancer,1,base,35200604,Front-Line Bevacizumab plus Chemotherapy with or without Maintenance Therapy for Metastatic Breast Cancer: An Observational Study by the Hellenic Oncology Research Group.,on topic
+Breast cancer,1,base,35233732,Assessing the content based on ICF and quality based on COSMIN criteria of patient-reported outcome measures of functioning in breast cancer survivors: a systematic review.,on topic
+Breast cancer,1,base,35688051,Urinary concentration of endocrine-disrupting phthalates and breast cancer risk in Indian women: A case-control study with a focus on mutations in phthalate-responsive genes.,on topic
+Breast cancer,1,base,35659320,Mammary adipocytes protect triple-negative breast cancer cells from ferroptosis.,on topic
+Breast cancer,1,base,35980253,p53 Missense Mutation is Associated with Immune Cell PD-L1 Expression in Triple-Negative Breast Cancer.,on topic
+Breast cancer,1,base,36902482,Discovering the Biological Significance and Therapeutic Potential of miR-29b-3p in Triple-Negative Breast Cancer.,on topic
+Breast cancer,1,base,37092084,A meta-analysis and experimental data for multidrug resistance genes in breast cancer.,on topic
+Breast cancer,1,base,37627092,BRD4 Inhibition as a Strategy to Prolong the Response to Standard of Care in Estrogen Receptor-Positive Breast Cancer.,on topic
+Breast cancer,1,base,38729158,Inhibition of protein translational machinery in triple-negative breast cancer as a promising therapeutic strategy.,on topic
+Breast cancer,1,base,38903185,Impact of ionizing radiation on cell-ECM mechanical crosstalk in breast cancer.,on topic
+Breast cancer,1,base,39137687,Multi-pollutant exposure profiles associated with breast cancer risk: A Bayesian profile regression analysis in the French E3N cohort.,on topic
+Breast cancer,1,base,39349887,70-Gene signature-guided adjuvant systemic treatment adjustments in early-stage ER+ breast cancer patients: 7-year follow-up of a prospective multicenter cohort study.,on topic
+Breast cancer,1,base,39833897,Genetic and epigenetic alterations in night shift nurses with breast cancer: a narrative review.,on topic
+Breast cancer,1,base,39814867,Menstrual cycle linked to breast cancer chemotherapy response.,on topic
+Breast cancer,1,base,39754215,"De-escalation of surgical and radiation treatment in elderly luminal breast cancer patients, single institution report and review of the evidence.",on topic
+Breast cancer,1,base,40148359,"Nidogen-1 suppresses cell proliferation, migration, and glycolysis via integrin β1-mediated HIF-1α downregulation in triple-negative breast cancer.",on topic
+Breast cancer,1,base,40472846,Mechanism by which the molecular glue-like verteporfin induces IRE1α dimerization and activation to synergize with AKT inhibition in breast cancer.,on topic
+Breast cancer,1,base,40462107,Adipocyte/Tumor cell crosstalk via IGF-1/TXNIP axis promotes malignancy and endocrine resistance in breast cancer.,on topic
+Breast cancer,1,base,40634316,Mesenchymal stromal cells highly expressing Sca-1 promote breast cancer lung metastasis through recruiting myeloid cells.,on topic
+Breast cancer,1,base,40929578,Exploring Women's Perceptions of Traditional Mammography and the Concept of AI-Driven Thermography to Improve the Breast Cancer Screening Journey: Mixed Methods Study.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,34670043,Prospective Study of Outcomes in Adults with Nonalcoholic Fatty Liver Disease.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,35048676,Thyroid conditions and metabolic-associated fatty liver disease: related or confounded?,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,35672797,The role of the immune system in the pathogenesis of NAFLD and potential therapeutic impacts of mesenchymal stem cell-derived extracellular vesicles.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,36244362,WONCA Europe position statement on the redefinition of fatty liver disease.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,36427780,Inhibition of hepatic NLRP3 inflammasome ameliorates non-alcoholic steatohepatitis/hepatitis B - induced hepatic injury.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,36321945,The association between serum vitamin A and NAFLD among US adults varied in different BMI groups: a cross-sectional study.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,36497492,"Metabolic-Associated Fatty Liver Disease, Hepatitis B Surface Antigen Seroclearance, and Long-Term Risk of Hepatocellular Carcinoma in Chronic Hepatitis B.",on topic
+Fatty liver disease (NAFLD/MASLD),1,base,36634820,Impact of nonalcoholic fatty liver disease-related metabolic state on depression.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,36605939,Role of aerobic exercise in ameliorating NASH: Insights into the hepatic thyroid hormone signaling and circulating thyroid hormones.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,37247090,Fatty Liver Disease and Food Insecurity: Excess in Scarcity.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,37244371,The hepatitis B virus promotes the progression of non-alcoholic fatty liver disease through incomplete autophagy.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,37162151,Tropifexor plus cenicriviroc combination versus monotherapy in nonalcoholic steatohepatitis: Results from the phase 2b TANDEM study.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,37459921,Treating NASH by targeting peroxisome proliferator-activated receptors.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,38576946,The interplay between diabetes and non-alcoholic fatty liver disease: a cross-sectional study from Pakistan.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,38806158,This Is What Metabolic Dysfunction-Associated Steatotic Liver Disease Looks Like: Potential of a Multiparametric MRI Protocol.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,39020089,A roadmap for clinical trials in MASH-related compensated cirrhosis.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,39174427,Letter to the Editor: Association between physical activity and diet quality of obese and non-obese MAFLD.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,39106574,"Inflammation-related miRNAs in obesity, CVD, and NAFLD.",on topic
+Fatty liver disease (NAFLD/MASLD),1,base,39247710,"Effect of Pemafibrate on the Lipid Profile, Liver Function, and Liver Fibrosis Among Patients With Metabolic Dysfunction-Associated Steatotic Liver Disease.",on topic
+Fatty liver disease (NAFLD/MASLD),1,base,39364176,Understanding Insulin Resistance in NAFLD: A Systematic Review and Meta-Analysis Focused on HOMA-IR in South Asians.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,40127834,"Vascular endothelial growth factor A, a potential non-invasive biomarker for metabolic dysfunction-associated steatotic liver disease progression.",on topic
+Fatty liver disease (NAFLD/MASLD),1,base,40296771,Metabolic Dysfunction-Associated Steatotic Liver Disease Is Associated With Accelerated Brain Ageing: A Population-Based Study.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,40497343,A plasma metabolome-derived model predicts severe liver outcomes of nonalcoholic fatty liver disease in the UK Biobank.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,40750240,Puerarin Alleviates High-Fat Diet-Induced Non-Alcoholic Fatty Liver Disease by Modulating Gut Microbiota.,on topic
+Fatty liver disease (NAFLD/MASLD),1,base,40943542,Endogenous Ethanol Metabolism and Development of MASLD-MASH.,on topic
+Melanoma,1,base,33468731,[Multiple Intussusceptions Caused by Small Intestinal Metastases of the Nasal Cavity from Malignant Melanoma-A Case Report].,borderline
+Melanoma,1,base,33578810,Integrative Genomic Analyses of Patient-Matched Intracranial and Extracranial Metastases Reveal a Novel Brain-Specific Landscape of Genetic Variants in Driver Genes of Malignant Melanoma.,on topic
+Melanoma,1,base,35028656,"Moderators of the Effects of mySmartSkin, a Web-Based Intervention to Promote Skin Self-examination and Sun Protection Among Individuals Diagnosed With Melanoma.",on topic
+Melanoma,1,base,35102550,The VRAC blocker DCPIB directly gates the BK channels and increases intracellular Ca(2+) in melanoma and pancreatic duct adenocarcinoma cell lines.,on topic
+Melanoma,1,base,35883809,Ozonated Olive Oil: Enhanced Cutaneous Delivery via Niosomal Nanovesicles for Melanoma Treatment.,on topic
+Melanoma,1,base,35937549,Assessment of clinical interruptions during the COVID-19 pandemic on the diagnosis of melanoma: A 30-month retrospective review.,on topic
+Melanoma,1,base,36124033,Global Trends in Research of NF-κB in Melanoma from 2000 to 2021: A Study of Bibliometric Analysis.,on topic
+Melanoma,1,base,36045435,Combination high-dose interleukin-2 and nivolumab for programmed cell death-1 refractory metastatic melanoma: a case series.,on topic
+Melanoma,1,base,36044236,Association Between Low-Dose Methotrexate Exposure and Melanoma: A Systematic Review and Meta-analysis.,on topic
+Melanoma,1,base,36239950,Immune checkpoint inhibitors in patients aged 80 or older with advanced non-small cell lung cancer or melanoma: a real-life multicentre study.,borderline
+Melanoma,1,base,36210420,Hypoxia Modulates Melanoma Cells Proliferation and Apoptosis via miRNA-210/ISCU/ROS Signaling.,on topic
+Melanoma,1,base,36975469,Conventional versus Reduced-Frequency Follow-Up in Early-Stage Melanoma Survivors: A Systematic Review with Meta-Analysis.,on topic
+Melanoma,1,base,37204685,Early Stage Melanoma of the Vermillion with Mucosal Melanoma in Situ: A Clinical Conundrum.,on topic
+Melanoma,1,base,38787198,Canine Oral Melanoma: Questioning the Existing Information through a Series of Clinical Cases.,off topic
+Melanoma,1,base,38735161,Anti-PD-1 alone or in combination with anti-CTLA-4 for advanced melanoma patients with liver metastases.,on topic
+Melanoma,1,base,39648687,Effect of patient-contextual skin images in human- and artificial intelligence-based diagnosis of melanoma: Results from the 2020 SIIM-ISIC melanoma classification challenge.,on topic
+Melanoma,1,base,39864688,HDAC3 and Snail2 complex promotes melanoma metastasis by epigenetic repression of IGFBP3.,on topic
+Melanoma,1,base,39844295,Application of adoptive cell therapy in malignant melanoma.,on topic
+Melanoma,1,base,39766177,Sentinel Lymph Node Biopsy: Is There a Role in Non-Melanoma Skin Cancer? A Systematic Review.,off topic
+Melanoma,1,base,39912776,Genetic concordance in melanoma: insights from primary tumors and their matched distant metastases.,on topic
+Melanoma,1,base,40805294,Diagnostic System for Early In Situ Melanoma Detection Using Acoustic Microscopy and Infrared Spectroscopic Mapping Imaging.,on topic
+Melanoma,1,base,41148606,Chemopreventive Effects of Resveratrol and Curcumin on Melanoma Growth in C57BL/6 Mice.,on topic
+Melanoma,1,base,41095943,Mucosal Melanoma of the Oral Cavity: Prognostic Factors Influencing Patient Survival Outcomes.,borderline
+Melanoma,1,base,41051332,Neoadjuvant therapy in melanoma: a new standard of care.,on topic
+Melanoma,1,base,41467177,SIRPB1 is transcriptionally regulated by USF2 and promotes cutaneous malignant melanoma tumorigenicity through SOCS1/STAT3 signaling.,on topic
+Infertility,1,base,33555500,"Fertility and pregnancy outcome among women undergoing assisted reproductive technology treatment in Windhoek, Namibia.",on topic
+Infertility,1,base,33539543,Fresh versus frozen embryo transfers in assisted reproduction.,on topic
+Infertility,1,base,34171700,The power of potential: Assisted reproduction and the counterstories of women who discontinue fertility treatment.,on topic
+Infertility,1,base,34140227,Oocyte or embryo number needed to optimize live birth and cumulative live birth rates in mild stimulation IVF cycles.,on topic
+Infertility,1,base,34568728,The factors affecting male infertility: A systematic review.,on topic
+Infertility,1,base,34803926,The Transgenerational Transmission of the Paternal Type 2 Diabetes-Induced Subfertility Phenotype.,on topic
+Infertility,1,base,34782809,[New and old parenting: reflections about assisted reproductive technologies in view of recent Italian law.].,borderline
+Infertility,1,base,34930989,"The associations between infertility-related stress, family adaptability and family cohesion in infertile couples.",on topic
+Infertility,1,base,35786158,Insm2 deficiency results in female infertility by disturbing steroid pathway and decreasing ovarian reserve in mice.,on topic
+Infertility,1,base,36087895,Associations between internal concentrations of fluorinated and organochlorinated chemicals in women and in vitro fertilization outcomes: A multi-pollutant study.,on topic
+Infertility,1,base,36379757,Pregnancy outcomes after oral and injectable ovulation induction in women with infertility with a low antimüllerian hormone level compared with those with a normal antimüllerian hormone level.,on topic
+Infertility,1,base,36362768,Clinically Meaningful Improvements in Sperm DNA Fragmentation Severity in Infertile Men Treated with Superoxide Dismutase Supplementation: A Single-Center Experience.,on topic
+Infertility,1,base,36749806,Effect of weight loss orientation on BMI in obese and overweight infertile patients.,on topic
+Infertility,1,base,37350868,Prevalence of 25-Hydroxyvitamin D (Vitamin D) Deficiency in a Group of Infertile Women from Baghdad City.,on topic
+Infertility,1,base,37517186,Impact of the war in Ukraine and the COVID-19 pandemic on transnational surrogacy - a qualitative study of Danish infertile couples' experiences of being in 'exile'.,on topic
+Infertility,1,base,38056467,Effectiveness of double ABCX-based psychotherapy for psychological distress among women undergoing in vitro fertilization-embryo transfer: a three-arm randomized controlled trial.,on topic
+Infertility,1,base,39153572,Oligoasthenospermia is correlated with increased preeclampsia incidence in subfertile couples undergoing in vitro fertilization and embryo transfer: a secondary analysis of a randomized clinical trial.,on topic
+Infertility,1,base,39256880,Association of novel DNAH11 variants with asthenoteratozoospermia lead to male infertility.,on topic
+Infertility,1,base,39237545,Effect of single blastocyst-stage versus single cleavage-stage embryo transfer on cumulative live births in women with good prognosis undergoing in vitro fertilization: Multicenter Randomized Controlled Trial.,on topic
+Infertility,1,base,39608237,Developmental Outcomes of Very Preterm Infants Conceived Through In Vitro Fertilization.,borderline
+Infertility,1,base,40036616,"Role of soluble neural cell adhesion molecule, soluble IL-2 receptor ɑ, and IL-2 in pelvic pain severity and their association with endometriosis in infertile women.",borderline
+Infertility,1,base,40510992,"Study Protocol: Evaluating Cellular Fragmentation in Embryos Resulting from Intracytoplasmic Sperm Injection (ICSI): A Study of Degree, Pattern, Distribution, and Clinical Pregnancy Outcomes.",on topic
+Infertility,1,base,40454199,Gender Biases in Male Infertility and Its Impact on Women: A Qualitative Exploration.,on topic
+Infertility,1,base,40880323,'Tsatsu tsɛ̃ɛ̃ bo…': Societal reactions to male infertility among the Ga's in Ghana.,on topic
+Infertility,1,base,41226419,"Ferroptosis in the Ovarian Follicular Microenvironment: A Redox-Dependent Cell Death Pathway with Emerging Roles in PCOS, Oocyte Quality, and IVF Outcomes.",borderline
+Glaucoma,1,base,40569941,Evaluating real-world performance of an automated offline glaucoma AI on a smartphone fundus camera across glaucoma severity stages.,on topic
+Glaucoma,1,base,40553160,"[Severe, acute, purulent conjunctivitis after glaucoma surgery].",on topic
+Glaucoma,1,base,40252944,Rate of Progression Among Different Age Groups in Glaucoma With High Myopia: A 10-Year Follow-Up Cohort Study.,on topic
+Glaucoma,1,base,40251487,Scleral tunneling combined with the Tenon's capsule coverage in Glaucoma Drainage Valve surgery.,on topic
+Glaucoma,1,base,40184537,A NOVEL CASE STUDY OF UNILATERAL SEROUS RETINAL DETACHMENT IN A GLAUCOMA PATIENT WITH NEPHROTIC SYNDROME.,borderline
+Glaucoma,1,base,39950663,Normal tension glaucoma following the treatment of normal pressure hydrocephalus.,on topic
+Glaucoma,1,base,39730541,Impact of race and ethnicity on glaucoma progression detection by perimetry and optical coherence tomography.,on topic
+Glaucoma,1,base,39215237,Ab-Externo XEN Gel stent implantation effectively treated refractory glaucoma with prior failed shunt tube.,on topic
+Glaucoma,1,base,38896279,"Global, regional and national burden of Glaucoma: an update analysis from the Global Burden of Disease Study 2019.",on topic
+Glaucoma,1,base,38536121,Glaucoma Screening in the Primary Care Setting: Practical and Innovative Approaches.,on topic
+Glaucoma,1,base,38516377,Mendelian randomization study shows no causal relationship between psychiatric disorders and glaucoma in European and East Asian populations.,on topic
+Glaucoma,1,base,38324695,Real-time in vivo monitoring of intraocular pressure distribution in the anterior chamber and vitreous chamber for diagnosis of glaucoma.,on topic
+Glaucoma,1,base,38203183,Chronic Glaucoma Induced in Rats by a Single Injection of Fibronectin-Loaded PLGA Microspheres: IOP-Dependent and IOP-Independent Neurodegeneration.,on topic
+Glaucoma,1,base,37798361,Factors associated with visual field or structure progression occurring first in a prospective study on patients with untreated open-angle glaucoma with normal intraocular pressure.,on topic
+Glaucoma,1,base,37015785,"China Glaucoma Treatment Pattern Study I-Primary Angle-Closure Glaucoma: protocol for a multicentre, retrospective, observational study.",on topic
+Glaucoma,1,base,36811884,Longitudinal Signal-to-Noise Ratio of Perimetry at Different Severities of Glaucoma.,on topic
+Glaucoma,1,base,36264650,Repurposing Antihypertensive Drugs for the Prevention of Glaucoma: A Mendelian Randomization Study.,on topic
+Glaucoma,1,base,36246185,Trabecular Meshwork Mitochondrial Function and Oxidative Stress: Clues to Racial Disparities of Glaucoma.,on topic
+Glaucoma,1,base,36128077,Pattern Electroretinogram Parameters and their Associations with Optical Coherence Tomography in Glaucoma Suspects.,on topic
+Glaucoma,1,base,35900424,Apoptotic retinal ganglion cell loss is accompanied by complement and cytokine response in the βB1-CTGF primary open-angle glaucoma mouse model.,on topic
+Glaucoma,1,base,35700105,Comparison of Vascular Density and Structural Patterns Between Primary Open Angle Glaucoma and Primary Angle Closure Glaucoma.,on topic
+Glaucoma,1,base,35248394,Duration of the hypotensive effect of prostaglandin analogues measured with the water drinking test in glaucoma patients.,on topic
+Glaucoma,1,base,35019877,Factors Associated With Differences in the Initial Location of Structural Progression in Normal-Tension Glaucoma.,on topic
+Glaucoma,1,base,34608027,Corneal Structural Changes in Congenital Glaucoma.,on topic
+Glaucoma,1,base,34427250,iStent versus iStent inject implantation combined with phacoemulsification in open angle glaucoma.,on topic
+Hypertensive heart disease,1,base,41350658,"Systematic analysis of global ischemic heart disease and hypertensive heart disease burden, 1990-2021: projections to 2050.",on topic
+Hypertensive heart disease,1,base,41280396,Unveiling the global impact of hypertensive heart disease among individuals aged ≥ 65 years: metabolic risk factors and future projections for 2050.,on topic
+Hypertensive heart disease,1,base,41272126,Digital electrocardiogram-measured P-wave duration and hypertensive heart disease are associated with cardiovascular events in patients with cardiovascular risks.,on topic
+Hypertensive heart disease,1,base,41209075,"Global, regional, and national burden of hypertensive heart disease in 1990-2021, with forecasts to 2050: a Global Burden of Disease Study 2021.",on topic
+Hypertensive heart disease,1,base,40247409,Prognostic role of minimum heart rate in elderly heart failure patients with hypertensive heart disease: an analysis of MIMIC-IV database.,on topic
+Hypertensive heart disease,1,base,40124966,Nursing Future Horizon: Simultaneous Continual Nursing Model and Homemade Dialogue Tool for Controlling Cardiac Function and Blood Pressure in Hypertensive Heart Diseases.,on topic
+Hypertensive heart disease,1,base,39930448,Trends and projections of hypertensive heart disease burden in China: a comprehensive analysis from 1990 to 2030.,on topic
+Hypertensive heart disease,1,base,39638825,A multi-omics approach identifies the key role of disorders of sphingolipid metabolism in Ang II-induced hypertensive cardiomyopathy myocardial remodeling.,on topic
+Hypertensive heart disease,1,base,38618880,"The vascular footprint in cardiac homeostasis and hypertensive heart disease-A link between apelin receptor, vascular endothelial growth factor, and neuronal nitric oxide synthase.",on topic
+Hypertensive heart disease,1,base,38016904,When the responsibility for a crime is shared between several actors. The case of hypertensive heart failure with preserved ejection fraction.,on topic
+Hypertensive heart disease,1,base,37732060,"The prevalence, disability-adjusted life years, and mortality of hypertensive heart disease and its attributable risk factors: results from the Global Burden Disease study 2019.",on topic
+Hypertensive heart disease,1,base,37568006,"""Resistant hypertension, catecholamine excess, left ventricular hypertrophy and systolic dysfunction: hypertensive cardiomyopathy?"".",on topic
+Hypertensive heart disease,1,base,37504566,Blood Immune Cell Alterations in Patients with Hypertensive Left Ventricular Hypertrophy and Heart Failure with Preserved Ejection Fraction.,on topic
+Hypertensive heart disease,1,base,37314125,Immune profiling of murine cardiac leukocytes identifies triggering receptor expressed on myeloid cells 2 as a novel mediator of hypertensive heart failure.,on topic
+Hypertensive heart disease,1,base,36712752,Sleep Deprivation Is Associated With Increased Risk for Hypertensive Heart Disease: A Nationwide Population-Based Cohort Study.,on topic
+Hypertensive heart disease,1,base,36681211,Sex-related Differences in Left Ventricular Deformation in Patients With Hypertensive Heart Failure With Reduced Ejection Fraction: Assessment by Cardiac Magnetic Resonance Tissue Tracking.,on topic
+Hypertensive heart disease,1,base,36362064,Attenuation of Myocardial Dysfunction in Hypertensive Cardiomyopathy Using Non-R-Wave-Synchronized Cardiac Shock Wave Therapy.,on topic
+Hypertensive heart disease,1,base,36012879,Special Issue: Hypertensive Heart Disease-From Pathophysiology to Therapeutical Challenges.,on topic
+Hypertensive heart disease,1,base,35840852,Shenmai Injection Improves Hypertensive Heart Failure by Inhibiting Myocardial Fibrosis via TGF-β 1/Smad Pathway Regulation.,on topic
+Hypertensive heart disease,1,base,35027653,Elevated plasma macrophage migration inhibitor factor is associated with hypertension and hypertensive left ventricular hypertrophy.,on topic
+Hypertensive heart disease,1,base,34904277,Longitudinal systolic dysfunction in hypertensive cardiomyopathy with normal ejection fraction.,on topic
+Hypertensive heart disease,1,base,34353083,Changes in clinical biochemical indexes of patients with heart failure with preserved ejection fraction or patients with hypertensive heart disease before and after treadmill exercise.,on topic
+Hypertensive heart disease,1,base,34332285,Xin-Ji-Er-Kang protects myocardial and renal injury in hypertensive heart failure in mice.,on topic
+Hypertensive heart disease,1,base,33579273,"Estimation and determinants of direct medical costs of ischaemic heart disease, stroke and hypertensive heart disease: evidence from two major hospitals in Cameroon.",borderline
+Hypertensive heart disease,1,base,33516406,"Hypertension, Prehypertension, Hypertensive Heart Disease, and Atrial Fibrillation.",borderline
+Hypertensive heart disease,1,added,40719970,Early cardioprotective effects of SGLT2i on hypertensive cardiac remodeling via STIM1/Orai1-dependent calcium signaling: beyond blood pressure control.,on topic
+Hypertensive heart disease,1,added,40037646,Empagliflozin in resistant hypertension and heart failure with preserved ejection fraction: the EMPEROR-Preserved trial.,on topic
+Hypertensive heart disease,1,added,39797099,Hypertensive Response to Exercise in Normotensive Men and Women with Abdominal Obesity: Association with Subclinical Adverse Cardiac Remodeling.,borderline
+Hypertensive heart disease,1,added,39018386,"Diastolic dysfunction in hypertension: a comprehensive review of pathophysiology, diagnosis, and treatment.",on topic
+Hypertensive heart disease,1,added,38928371,Hypertension and Heart Failure: From Pathophysiology to Treatment.,on topic
+Hypertensive heart disease,1,added,38910799,The effect of intensive blood pressure lowering on left ventricular hypertrophy in patients with hypertension: a systematic review and meta-analysis of randomized controlled trials.,on topic
+Hypertensive heart disease,1,added,38747417,Hypertension and left ventricular hypertrophy.,on topic
+Hypertensive heart disease,1,added,38737708,The effect of sustained-release CARvedilol in patients with hypErtension and heart failure with preserved ejection fraction: a study protocol for a pilot randomized controlled trial (CARE-preserved HF).,on topic
+Hypertensive heart disease,1,added,38460862,Meteorin-like (METRNL) attenuates hypertensive induced cardiac hypertrophy by inhibiting autophagy via activating BRCA2.,on topic
+Hypertensive heart disease,1,added,38412104,Kidney Function in Hypertensive Patients with Left Ventricular Hypertrophy.,on topic
+Hypertensive heart disease,1,added,38135511,Achieving a Systolic Blood Pressure Below 130 mmHg Reduces the Incidence of Cardiovascular Events in Hypertensive Patients with Echocardiographic Left Ventricular Hypertrophy.,borderline
+Hypertensive heart disease,1,added,37990873,Nocturnal Hypertension and Left Ventricular Diastolic Dysfunction in Patients With Diabetes With the Absence of Heart Failure: Prospective Cohort HSCAA Study.,on topic
+Hypertensive heart disease,1,added,37970855,[Can a lipophilic statin improve the treatment of heart failure with preserved ejection fraction in patients with hypertension and obesity?].,on topic
+Hypertensive heart disease,1,added,37759673,Emodin Inhibited Pathological Cardiac Hypertrophy in Response to Angiotensin-Induced Hypertension and Altered the Gut Microbiome.,on topic
+Hypertensive heart disease,1,added,37656615,Hypothetical 22-Year Intervention With the Dietary Approaches to Stop Hypertension and Risk of Heart Failure in a General Population.,off topic
+Hypertensive heart disease,1,added,37069407,"Hypertensive response to exercise, hypertension and heart failure with preserved ejection fraction (HFpEF)-a continuum of disease?",on topic
+Hypertensive heart disease,1,added,36951047,VEGF-B hypertrophy predisposes to transition from diastolic to systolic heart failure in hypertensive rats.,on topic
+Hypertensive heart disease,1,added,36935066,Plasma levels of bone morphogenic protein-4 are downregulated in elderly hypertensive patients with heart failure with preserved ejection fraction.,on topic
+Hypertensive heart disease,1,added,36530836,Effects of Sacubitril/Valsartan on Glycemic Control in Japanese Patients With Heart Failure and/or Hypertension.,off topic
+Hypertensive heart disease,1,added,36403260,Correlation analysis of the triglyceride glucose index and heart failure with preserved ejection fraction in essential hypertensive patients.,on topic
+Hypertensive heart disease,1,added,35943303,"Reply to Letter to the Editor: ""Circulating MicroRNA-423-5p in Hypertensive Patients with Heart Failure: Correspondence"".",on topic
+Hypertensive heart disease,1,added,35863114,Cyclothymic affective temperament is independently associated with left ventricular hypertrophy in chronic hypertensive patients.,on topic
+Hypertensive heart disease,1,added,34640535,"Safety, Feasibility, and Impact of Enalapril on Cardiorespiratory Physiology and Health in Preterm Infants with Systemic Hypertension and Left Ventricular Diastolic Dysfunction.",borderline
+Hypertensive heart disease,1,added,34321907,"The Expression of miR-365 in Serum of Hypertension Patients with Left Ventricular Hypertrophy Was Up-Regulated, Which Was Positively Correlated with Left Ventricular Mass Index.",on topic
+Hypertensive heart disease,1,added,33709982,Management of hypertension in heart failure with preserved ejection fraction: is there a blood pressure goal?,on topic
+Invasive non-typhoidal Salmonella,1,base,41180260,"The impact of meteorological variables on Salmonella bacteraemia in Mysuru District, Karnataka State, India: a retrospective time-series analysis.",on topic
+Invasive non-typhoidal Salmonella,1,base,40755688,Non-typhoidal Salmonella Bacteremia as a Diagnostic Clue to Gastric Cancer With Isolated Bone Metastasis: A Case Report.,on topic
+Invasive non-typhoidal Salmonella,1,base,40205197,Genomic census of invasive nontyphoidal Salmonella infections reveals global and local human-to-human transmission.,on topic
+Invasive non-typhoidal Salmonella,1,base,40105077,"[Clinical and drug sensitivity characteristics of invasive non-typhoidal Salmonella enteritis in children aged 0-6 years in Chengdu, China, 2022-2023].",borderline
+Invasive non-typhoidal Salmonella,1,base,39739873,A Core Glycolipid Vaccine Elicits Cross-reactive Antibodies Against Salmonella Species and Protects Against Invasive Nontyphoidal Salmonella Disease in Mice.,on topic
+Invasive non-typhoidal Salmonella,1,base,38873212,Case report: A case of piriformis pyomyositis and pyogenic sacroiliitis due to non-typhoidal Salmonella bacteremia in an immunocompetent healthy adult.,on topic
+Invasive non-typhoidal Salmonella,1,base,38709997,Salmonella Bacteremia in Spanish Pediatric Emergency Departments: Uncommon But Not Mild.,on topic
+Invasive non-typhoidal Salmonella,1,base,38523940,An Unusual Case of Non-typhoidal Salmonella Bacteremia Causing Life-Threatening Aortitis.,on topic
+Invasive non-typhoidal Salmonella,1,base,37955029,"Epidemiology and antimicrobial resistance profile of invasive non-typhoidal Salmonella from the Philippines Antimicrobial Resistance Surveillance Program, 2014-2018.",on topic
+Invasive non-typhoidal Salmonella,1,base,37901802,"Intestinal carriage of invasive non-typhoidal Salmonella among household members of children with Salmonella bloodstream infection, Kisangani, DR Congo.",on topic
+Invasive non-typhoidal Salmonella,1,base,37716125,Decoding the invasive nature of a tropical pathogen of concern: The invasive non-Typhoidal Salmonella strains causing host-restricted extraintestinal infections worldwide.,on topic
+Invasive non-typhoidal Salmonella,1,base,37671462,Epidemiology of Nontyphoidal Salmonella Bloodstream Infections in Children.,on topic
+Invasive non-typhoidal Salmonella,1,base,37645540,An isolated case of nosocomial acquisition of invasive non-typhoidal Salmonella.,on topic
+Invasive non-typhoidal Salmonella,1,base,37153453,"Incidence of invasive non-typhoidal Salmonella in Blantyre, Malawi between January 2011-December 2019.",on topic
+Invasive non-typhoidal Salmonella,1,base,36910696,What is the Source of Infections Causing Invasive Nontyphoidal Salmonella Disease?,on topic
+Invasive non-typhoidal Salmonella,1,base,36384546,"Patient-related healthcare costs for diarrhoea, Guillain Barré syndrome and invasive non-typhoidal salmonellosis in Gondar, Ethiopia, 2020.",borderline
+Invasive non-typhoidal Salmonella,1,base,35987666,"A secular trend in invasive non-typhoidal Salmonella in South India, 2000-2020: Identification challenges and antibiogram.",on topic
+Invasive non-typhoidal Salmonella,1,base,35479107,Invasive non-typhoidal Salmonella infection complicated by metastatic infections: Report of three cases.,on topic
+Invasive non-typhoidal Salmonella,1,base,35041743,Invasive Non-typhoidal Salmonella (iNTS) Infections.,on topic
+Invasive non-typhoidal Salmonella,1,base,34460308,Small IncQ1 Plasmid Encoding KPC-2 Expands to Invasive Nontyphoidal Salmonella.,on topic
+Invasive non-typhoidal Salmonella,1,base,34428583,Point-of-care diagnosis of invasive non-typhoidal Salmonella enterica in bloodstream infections using immunomagnetic capture and loop-mediated isothermal amplification.,on topic
+Invasive non-typhoidal Salmonella,1,base,34348776,Invasive nontyphoidal Salmonella infection in a patient with Roux-en-Y gastric bypass and gastrostomy tube: a case report.,on topic
+Invasive non-typhoidal Salmonella,1,base,33999850,"Salmonella Bloodstream Infections in Hospitalized Children with Acute Febrile Illness-Uganda, 2016-2019.",borderline
+Invasive non-typhoidal Salmonella,1,base,33757197,Staged progression epidemic models for the transmission of invasive nontyphoidal Salmonella (iNTS) with treatment.,on topic
+Invasive non-typhoidal Salmonella,1,base,33524010,"Comparative genomic and phenotypic characterization of invasive non-typhoidal Salmonella isolates from Siaya, Kenya.",on topic
+Invasive non-typhoidal Salmonella,1,added,40749032,"Monitoring, surveillance, antimicrobial resistance and genetic diversity analysis of non-typhoidal Salmonella in South Africa from 1960-2023 from animal and animal products.",borderline
+Invasive non-typhoidal Salmonella,1,added,40706776,"Urinary tract infection, bacteremia and Non-Typhoidal Salmonella gastroenteritis in Algeria: First report of Salmonella case isolated from urine in Algeria at Ben badis constantine hospital.",borderline
+Invasive non-typhoidal Salmonella,1,added,40350747,Immunoinformatic approach for designing a multi-epitope vaccine against non-typhoidal salmonellosis using starvation-stress response proteins from Salmonella Oranienburg.,borderline
+Invasive non-typhoidal Salmonella,1,added,40201872,An Intriguing Case of Non-typhoidal Salmonella Presenting as Bacteremia and Bilateral Cellulitis in a Diabetic Patient.,on topic
+Invasive non-typhoidal Salmonella,1,added,40189223,Epidemiology of Nontyphoidal Salmonella Infections in Korean Children and Genetic Factors Associated with Extra-intestinal Invasion: A Whole-genome Sequencing Analysis.,on topic
+Invasive non-typhoidal Salmonella,1,added,40123710,AI-2 Signaling: A Potential Driver of Bacteremia in Non-Typhoidal Salmonella Infections.,on topic
+Invasive non-typhoidal Salmonella,1,added,39445835,"Shedding of nontyphoidal Salmonella by asymptomatic convalescing children under 5 years as a risk factor for invasive disease in Mukuru informal settlement in Nairobi, Kenya.",on topic
+Invasive non-typhoidal Salmonella,1,added,39322508,Comparison of global transcriptomes for nontyphoidal Salmonella clinical isolates from pediatric patients with and without bacteremia after their interaction with human intestinal epithelial cells in vitro.,on topic
+Invasive non-typhoidal Salmonella,1,added,38922636,The prevalence of antimicrobial drug resistance of non-typhoidal Salmonella in human infections in sub-Saharan Africa: a systematic review and meta-analysis.,borderline
+Invasive non-typhoidal Salmonella,1,added,38344588,Iliacus Myositis and Bacteremia Caused by Non-typhoidal Salmonella in a Healthy Adult: A Case Report.,on topic
+Invasive non-typhoidal Salmonella,1,added,37896965,Evaluation of Three Candidate Live-Attenuated Salmonella enterica Serovar Typhimurium Vaccines to Prevent Non-Typhoidal Salmonella Infection in an Infant Mouse Model.,borderline
+Invasive non-typhoidal Salmonella,1,added,37894091,"Epidemiological, Genetic, and Phenotypic Characteristics of Non-Typhoidal Salmonella in Young Children, as Obtained from a Tertiary Hospital in Guangzhou, China.",borderline
+Invasive non-typhoidal Salmonella,1,added,37883602,The epidemiology of fecal carriage of nontyphoidal Salmonella among healthy children and adults in three sites in Kenya.,borderline
+Invasive non-typhoidal Salmonella,1,added,37459317,"Seroprevalence of non-typhoidal Salmonella disease and associated factors in children in Mukuru settlement in Nairobi County, Kenya.",borderline
+Invasive non-typhoidal Salmonella,1,added,37180635,"Non-Typhoidal Salmonella Infections Among Children in Fuzhou, Fujian, China: A 10-Year Retrospective Review from 2012 to 2021.",borderline
+Invasive non-typhoidal Salmonella,1,added,35651495,"Whole Genome Sequencing, Antibiotic Resistance, and Epidemiology Features of Nontyphoidal Salmonella Isolated From Diarrheic Children: Evidence From North China.",off topic
+Invasive non-typhoidal Salmonella,1,added,34480087,Correction: Increased non-typhoidal Salmonella hospitalizations in transfusion-naïve thalassemia children: a nationwide population-based cohort study.,borderline
+Invasive non-typhoidal Salmonella,1,added,34346743,Genomic Epidemiology of Multidrug-Resistant Nontyphoidal Salmonella in Young Children Hospitalized for Gastroenteritis.,off topic
+Invasive non-typhoidal Salmonella,1,added,34260964,Incidence of non-typhoidal Salmonella invasive disease: A systematic review and meta-analysis.,on topic
+Invasive non-typhoidal Salmonella,1,added,34148067,Increased non-typhoidal Salmonella hospitalizations in transfusion-naïve thalassemia children: a nationwide population-based cohort study.,borderline
+Invasive non-typhoidal Salmonella,1,added,33868207,Changing Antimicrobial Resistance and Epidemiology of Non-Typhoidal Salmonella Infection in Taiwanese Children.,borderline
+Invasive non-typhoidal Salmonella,1,added,33671372,A GMMA-CPS-Based Vaccine for Non-Typhoidal Salmonella.,borderline
+Invasive non-typhoidal Salmonella,1,added,33530877,"An unusual case of sepsis due to Salmonella enterica serovar Weltevreden, an emerging pathogen of non-typhoidal salmonellosis.",on topic
+Invasive non-typhoidal Salmonella,1,added,33525327,Association between Non-Typhoidal Salmonella Infection and Growth in Children under 5 Years of Age: Analyzing Data from the Global Enteric Multicenter Study.,off topic
+Invasive non-typhoidal Salmonella,1,added,33489603,Salmonella Urinary Tract Infection and Bacteremia Following Non-Typhoidal Salmonella Gastroenteritis: An Unusual Presentation.,on topic
+Presbyopia,1,base,41460127,Visual outcomes of Presbyopic Lens Exchange (PRELEX) with bilateral multifocal intraocular lens implantation in the Indian population.,on topic
+Presbyopia,1,base,41301185,Real-Time Control of a Focus Tunable Lens for Presbyopia Correction Using Ciliary Muscle Biopotentials and Artificial Neural Networks.,on topic
+Presbyopia,1,base,40995907,Pilocarpine 1.25% efficacy for management of uncorrected presbyopia (PILE-UP study).,on topic
+Presbyopia,1,base,40835063,Short-Term Efficacy and Safety of Pilocarpine Ophthalmic Solution for Presbyopia: A Systematic Review and Meta-Analysis.,on topic
+Presbyopia,1,base,40554654,Treatments for Presbyopia.,on topic
+Presbyopia,1,base,40256352,Comparison of Online Visual Acuity Testing with Dynamic Dyop and Static LogMAR Optotypes in Healthy Non-Presbyopic and Presbyopic Individuals.,on topic
+Presbyopia,1,base,39938940,Presbyopia and associated factors specific to age groups.,on topic
+Presbyopia,1,base,39774296,Editorial Expression of Concern: Visual performance following implantation of presbyopia correcting intraocular lenses.,on topic
+Presbyopia,1,base,39213487,A Study to Understand Challenges and Factors that Influence Effective Yoga Interventions for Presbyopia using CLARIFY Guidelines.,on topic
+Presbyopia,1,base,39098809,"BCLA CLEAR presbyopia: Management with scleral techniques, lens softening, pharmaceutical and nutritional therapies.",on topic
+Presbyopia,1,base,38855012,"Stereoacuity and Aniseikonia: Evaluation Before and After Bilateral Implantation of Three Types of Presbyopia-Correcting Intraocular Lenses in Uncomplicated Phacoemulsification with Due Consideration of Interocular Differences in Higher Order Aberrations, Axial Lengths, Refractive Errors, and Acuities.",on topic
+Presbyopia,1,base,38663714,Pharmacological treatments for the correction of presbyopia.,on topic
+Presbyopia,1,base,38305420,Clinical performance after implantation of an EDOF intraocular lens in the dominant eye and a presbyopia-correcting intraocular lens in the nondominant eye.,on topic
+Presbyopia,1,base,37942232,Refractive Management of Surgical-Induced Presbyopia in a Young Patient with Vision-Related Quality of Life Complaints: A Case Report.,on topic
+Presbyopia,1,base,37883338,Google Search Trends to assess public interest in and concern about Vuity for treating presbyopia.,on topic
+Presbyopia,1,base,37653317,[Age-related loss of accommodation - presbyopia].,on topic
+Presbyopia,1,base,37549819,Reply to comment on: Recommendation for presbyopia-correcting intraocular lenses: A Delphi consensus statement by the ESASO study group.,on topic
+Presbyopia,1,base,37445358,Impact of Light Conditions on Visual Performance following Premium Pseudophakic Presbyopia Corrections.,on topic
+Presbyopia,1,base,37149245,"Safety and Efficacy of Twice-Daily Pilocarpine HCl in Presbyopia: The Virgo Phase 3, Randomized, Double-Masked, Controlled Study.",on topic
+Presbyopia,1,base,36380047,Visual outcomes and subjective experience with three intraocular lenses based presbyopia correcting strategies in cataract patients.,on topic
+Presbyopia,1,base,35864161,Clinical outcomes of presbyopia correction with the latest techniques of presbyLASIK: a systematic review.,on topic
+Presbyopia,1,base,35268303,In Vitro Chromatic Performance of Three Presbyopia-Correcting Intraocular Lenses with Different Optical Designs.,on topic
+Presbyopia,1,base,34321410,Comparison of refractive and visual outcomes of 3 presbyopia-correcting intraocular lenses.,on topic
+Presbyopia,1,base,34288635,Multicountry clinical outcomes of a new nondiffractive presbyopia-correcting IOL.,on topic
+Presbyopia,1,base,34103624,Depth of field measures in pseudophakic eyes implanted with different type of presbyopia-correcting IOLS.,on topic
+Sudden infant death syndrome,1,base,41358299,Genome x Environment analysis of Sudden Unexpected Infant Death unveils etiologic heterogeneity and strong cannabis and genetic disease risks.,on topic
+Sudden infant death syndrome,1,base,41330059,An autopsy case of sudden infant death caused by cardiac fibroma.,borderline
+Sudden infant death syndrome,1,base,40623072,Anti-TRPV2 Autoantibody Linked to Sudden Infant Death Syndrome.,on topic
+Sudden infant death syndrome,1,base,40562418,New Data on Sudden Unexpected Infant Deaths by Cause and Race and Ethnicity: 2015-2022.,on topic
+Sudden infant death syndrome,1,base,40388140,Vaccination Coverage and Sudden Infant Death Syndrome-Reply.,on topic
+Sudden infant death syndrome,1,base,40386062,The Immature Infant Liver: Cytochrome P450 Enzymes and their Relevance to Vaccine Safety and SIDS Research.,on topic
+Sudden infant death syndrome,1,base,40139276,"Genotypic analysis of rhinovirus and human respiratory syncytial virus in sudden unexpected death in infancy cases at Tygerberg Hospital, Cape Town, South Africa.",on topic
+Sudden infant death syndrome,1,base,40129514,The Changing Epidemiology of Sudden Infant Death Syndrome: A 15-Year Overview Comparing Italian and European Data.,on topic
+Sudden infant death syndrome,1,base,39773585,News Brief: Metabolic markers may identify increased SIDS risk.,on topic
+Sudden infant death syndrome,1,base,39451647,Uncovering Diaphragm Cramp in SIDS and Other Sudden Unexpected Deaths.,on topic
+Sudden infant death syndrome,1,base,38780188,"Editorial comment to ""Autopsy report of a sudden infant death that was strongly suspicious of Kawasaki disease"".",borderline
+Sudden infant death syndrome,1,base,37371784,Involvement of the Superior Colliculus in SIDS Pathogenesis.,on topic
+Sudden infant death syndrome,1,base,37083949,"Maternal infections in pregnancy and the risk of sudden unexpected infant death in the offspring in the U.S., 2011-2015.",on topic
+Sudden infant death syndrome,1,base,36696110,Risk of Sudden Infant Death Syndrome Among Siblings of Children Who Died of Sudden Infant Death Syndrome in Denmark.,on topic
+Sudden infant death syndrome,1,base,36380292,"Assessing infant sleep practices and other risk factors of SIDS in Zambia: a cross-sectional survey of mothers in Lusaka, Zambia.",on topic
+Sudden infant death syndrome,1,base,36327422,"Identification of Decreased Butyrylcholinesterase in Sudden Infant Death Syndrome Is, at Best, a First Step Toward Preventive Screening.",on topic
+Sudden infant death syndrome,1,base,36271909,Investigating genetic variants in microRNA regulators of Neurokinin-1 receptor in sudden infant death syndrome.,on topic
+Sudden infant death syndrome,1,base,36257616,Challenges and Opportunities of Using a National Database to Evaluate Racial/Ethnic Disparities and Breastfeeding Effects on Sudden Unexpected Infant Death.,on topic
+Sudden infant death syndrome,1,base,34993162,Medullary Serotonergic Binding Deficits and Hippocampal Abnormalities in Sudden Infant Death Syndrome: One or Two Entities?,on topic
+Sudden infant death syndrome,1,base,34922005,Sudden infant death syndrome: The search for genetic predisposition.,on topic
+Sudden infant death syndrome,1,base,34572203,"Maternal Age, the Disparity across Regions and Their Correlation to Sudden Infant Death Syndrome in Taiwan: A Nationwide Cohort Study.",on topic
+Sudden infant death syndrome,1,base,34308437,"Association of Concomitant Drinking and Smoking during Pregnancy with Placental Abruption, Fetal Growth Restriction and Sudden Infant Death Syndrome (SIDS).",borderline
+Sudden infant death syndrome,1,base,34149865,A review of mental health and wellbeing under climate change in small island developing states (SIDS).,off topic
+Sudden infant death syndrome,1,base,33549332,"Peptides, Breathing, and Sudden Infant Death Syndrome.",on topic
+Sudden infant death syndrome,1,base,33417217,The Unfolded Protein Response in the Human Infant Brain and Dysregulation Seen in Sudden Infant Death Syndrome (SIDS).,on topic
+Premenstrual syndrome,1,base,41468627,Comparison of premenstrual dysphoric disorder treatment with antidepressants and combined oral contraceptives: a systematic review with network meta-analysis.,on topic
+Premenstrual syndrome,1,base,41213572,"The Effect of Footbath on Premenstrual Syndrome, Sleep Quality, and Quality of Life in University Students with Premenstrual Syndrome: A Randomized Controlled Trial.",on topic
+Premenstrual syndrome,1,base,40628516,Characteristics of the amygdala and its subregions in premenstrual syndrome/premenstrual dysphoric disorder patients.,on topic
+Premenstrual syndrome,1,base,40466589,"Dietary predictors of premenstrual syndrome: protective role of nuts, seeds, and legumes, and adverse role of sugar and sweets.",on topic
+Premenstrual syndrome,1,base,40274415,Evaluating Premenstrual Dysphoric Disorder in Women With Rheumatoid Arthritis and Healthy Female Subjects.,on topic
+Premenstrual syndrome,1,base,40260344,Premenstrual Dysphoric Disorder: A Cross-Sectional Study on Prevalence and Awareness Among Medical Students.,on topic
+Premenstrual syndrome,1,base,39946955,The reliability and validity of the Chinese version of premenstrual dysphoric disorder questionnaire for DSM-5.,on topic
+Premenstrual syndrome,1,base,39286397,The experiences and psychological impact of living with premenstrual disorders: a systematic review and thematic synthesis.,on topic
+Premenstrual syndrome,1,base,39284531,The effect of pomegranate supplementation on symptom severity and quality of life in women with premenstrual syndrome: A randomised controlled trial.,on topic
+Premenstrual syndrome,1,base,39212289,RETRACTION: Whole-body vibration versus supervised aerobic exercise on hormonal parameters and inflammatory status in women with premenstrual syndrome: A randomized controlled trial.,on topic
+Premenstrual syndrome,1,base,39147145,"Association between severe premenstrual disorders and change of romantic relationship: A prospective cohort of 15,606 women in Sweden.",on topic
+Premenstrual syndrome,1,base,38979826,The association of the severity of Omicron with menstrual and premenstrual syndrome among reproductive age women in China: a cross-sectional study.,borderline
+Premenstrual syndrome,1,base,38716118,Premenstrual syndrome: new insights into etiology and review of treatment methods.,on topic
+Premenstrual syndrome,1,base,38213037,"Effects of the PREMEN-CALM® in the Management of the Premenstrual Syndrome: A Randomized, Double-Blind, Placebo-Controlled Pilot Study.",on topic
+Premenstrual syndrome,1,base,38070471,"Estrogen, progesterone, cortisol, brain-derived neurotrophic factor, and vascular endothelial growth factor during the luteal phase of the menstrual cycle in women with premenstrual dysphoric disorder.",on topic
+Premenstrual syndrome,1,base,37853110,Depression and anxiety mediate the relationship between the retrospectively measured symptoms of premenstrual disorders and negative but not positive psychotic-like experiences.,on topic
+Premenstrual syndrome,1,base,37746372,Comparative Efficacy of Mitchell's and Benson's Relaxation Techniques in Alleviating Pain and Improving Quality of Life Among Patients With Premenstrual Syndrome: A Randomized Controlled Trial.,on topic
+Premenstrual syndrome,1,base,37208869,Premenstrual Syndrome among Medical Students of a Medical College: A Descriptive Cross-sectional Study.,on topic
+Premenstrual syndrome,1,base,37059403,Towards understanding the biology of premenstrual dysphoric disorder: From genes to GABA.,on topic
+Premenstrual syndrome,1,base,37031779,Aberrant Intrinsic Brain Network Functional Connectivity During a Face-Matching Task in Women Diagnosed With Premenstrual Dysphoric Disorder.,on topic
+Premenstrual syndrome,1,base,37010619,"Attention, response inhibition, impulsivity, and decision-making within luteal phase in women with premenstrual dysphoric disorder.",on topic
+Premenstrual syndrome,1,base,35755198,Cognitive function evaluation in premenstrual syndrome during the follicular and luteal phases using near-infrared spectroscopy.,on topic
+Premenstrual syndrome,1,base,35226276,The Effect of Zinc Supplementation on the Improvement of Premenstrual Symptoms in Female University Students: a Randomized Clinical Trial Study.,on topic
+Premenstrual syndrome,1,base,34753455,"Premenstrual dysphoric disorder and childhood maltreatment, adulthood stressful life events and depression among Lebanese university students: a structural equation modeling approach.",on topic
+Premenstrual syndrome,1,base,34240212,Effects of exogenous melatonin on sleep and circadian rhythms in women with premenstrual dysphoric disorder.,on topic
+Neonatal encephalopathy,1,base,40999216,Optical Monitoring of the Therapeutic Effects of Resveratrol on Neonatal Hypoxic-Ischemic Encephalopathy Using Diffuse Reflectance Spectroscopy.,on topic
+Neonatal encephalopathy,1,base,40960121,Challenging Mild Hypoxic-Ischemic Encephalopathy: Insights Into Neurological Outcomes.,on topic
+Neonatal encephalopathy,1,base,40727972,From Data to Decision: Reinventing Hypoxic-Ischemic Encephalopathy Prognosis with Magnetic Resonance Imaging and Machine Learning.,on topic
+Neonatal encephalopathy,1,base,40562301,Testing Higher Doses of Sildenafil to Repair Brain Injury Secondary to Birth Asphyxia: An Open-Label Dose-Finding Phase 1b Clinical Trial-Sildenafil Administration to Treat Neonatal Encephalopathy-Study 02.,on topic
+Neonatal encephalopathy,1,base,40208385,Neurodevelopmental Outcome After Therapeutic Hypothermia for Perinatal Asphyxia: A Descriptive Study Using ASQ-3.,on topic
+Neonatal encephalopathy,1,base,39505250,Temporal development of seizure threshold and spontaneous seizures after neonatal asphyxia and the effect of prophylactic treatment with midazolam in rats.,on topic
+Neonatal encephalopathy,1,base,39365327,Predictive value of serum interleukin-6 for neonatal encephalopathy outcomes.,on topic
+Neonatal encephalopathy,1,base,39147319,Histone modifications in hypoxic ischemic encephalopathy: Implications for therapeutic interventions.,on topic
+Neonatal encephalopathy,1,base,39034356,Enteral plasma feeding improves gut function and immunity in piglets after birth asphyxia.,on topic
+Neonatal encephalopathy,1,base,38745028,Quantitative EEG features during the first day correlate to clinical outcome in perinatal asphyxia.,on topic
+Neonatal encephalopathy,1,base,38677626,Enteral plasma supports brain repair in newborn pigs after birth asphyxia.,on topic
+Neonatal encephalopathy,1,base,38512134,Correlation Study on the Prognostic Value of miR-21 and S-100B Protein Levels in Neonatal Hypoxic-Ischemic Encephalopathy Undergoing Hypothermia Therapy.,on topic
+Neonatal encephalopathy,1,base,38278214,Impact of an e-learning training for interpreting intrapartum fetal heart rate monitoring to avoid perinatal asphyxia: A before-after multicenter observational study.,on topic
+Neonatal encephalopathy,1,base,37520053,Editorial: New perspectives of hypoxic ischemic encephalopathy.,on topic
+Neonatal encephalopathy,1,base,37224111,A comparative analysis of APGAR score and the gold standard in the diagnosis of birth asphyxia at a tertiary health facility in Kenya.,on topic
+Neonatal encephalopathy,1,base,37106749,Long Non-Coding RNAs in Hypoxia and Oxidative Stress: Novel Insights Investigating a Piglet Model of Perinatal Asphyxia.,on topic
+Neonatal encephalopathy,1,base,36349812,"High incidence of poor in-hospital outcomes of term newborns with hypoxic-ischaemic encephalopathy admitted at a regional referral hospital in Dodoma, Tanzania.",on topic
+Neonatal encephalopathy,1,base,35757127,An Observational Study of Therapeutic Hypothermia and Factors Associated With Mortality in Late-Preterm and Term Neonates With Hypoxic-Ischemic Encephalopathy in a Middle-Income Country.,on topic
+Neonatal encephalopathy,1,base,34955323,"Corrigendum to ""BDNF promotes neuronal survival after neonatal hypoxic-ischemic encephalopathy by up-regulating Stx1b and suppressing VDAC1″ [Brain Res. Bull. 174 (2021) 131-140].",on topic
+Neonatal encephalopathy,1,base,34509001,Early Use of Transcranial Doppler Ultrasonography to Stratify Neonatal Encephalopathy.,on topic
+Neonatal encephalopathy,1,base,34140246,"Fluid management, electrolytes imbalance and renal management in neonates with neonatal encephalopathy treated with hypothermia.",on topic
+Neonatal encephalopathy,1,base,33953355,Noninvasive monitoring of evolving urinary metabolic patterns in neonatal encephalopathy.,on topic
+Neonatal encephalopathy,1,base,33952626,Association of Total Sarnat Score with brain injury and neurodevelopmental outcomes after neonatal encephalopathy.,on topic
+Neonatal encephalopathy,1,base,33766829,Interobserver Reliability of an MR Imaging Scoring System in Infants with Hypoxic-Ischemic Encephalopathy.,on topic
+Neonatal encephalopathy,1,base,33630892,Effects of therapeutic hypothermia on death among asphyxiated neonates with hypoxic-ischemic encephalopathy: A systematic review and meta-analysis of randomized control trials.,on topic
+Acute glomerulonephritis,1,base,30855843,Infection-Related Glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,41071497,"Comment on ""Analysis of acute glomerulonephritis disease burden and incidence trends in China, 1990-2021"".",on topic
+Acute glomerulonephritis,1,base,41064625,Nephritis-Associated Plasmin Receptor-Positive Post-Streptococcal Acute Glomerulonephritis Showing Full-House Pattern: A Case Report.,on topic
+Acute glomerulonephritis,1,base,40936676,Acute Post-Streptococcal Glomerulonephritis in a 22-Month-Old Toddler: A Rare and Uncustomary Age of Onset.,on topic
+Acute glomerulonephritis,1,base,40828498,"Analysis of acute glomerulonephritis disease burden and incidence trends in China, 1990-2021.",on topic
+Acute glomerulonephritis,1,base,40689533,Childhood Acute Post Streptococcal Glomerulonephritis in Far North Queensland.,on topic
+Acute glomerulonephritis,1,base,40688910,Immunoglobulin A-Dominant Post-Infectious Glomerulonephritis Mimicking Henoch-Schönlein Purpura Nephritis in a Patient With Methicillin-Sensitive Staphylococcus aureus Bacteremia.,on topic
+Acute glomerulonephritis,1,base,40174621,A refresher on the primary care and public health management of acute post-streptococcal glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,39522667,Postinfectious Glomerulonephritis in Adults: A Paradigm Shift.,on topic
+Acute glomerulonephritis,1,base,39350577,Clinical Characteristics of Children with Acute Post-Streptococcal Glomerulonephritis and Re-Evaluation of Patients with Artificial Intelligence.,on topic
+Acute glomerulonephritis,1,base,39341789,Mechanisms that potentially contribute to the development of post-streptococcal glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,38544475,Atypical post-infectious glomerulonephritis with c-ANCA positivity followed by endocarditis.,on topic
+Acute glomerulonephritis,1,base,38330998,Allelic Variants of the Complement Genes in Acute Postinfectious Glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,37975890,Factors predicting persistent proteinuria in children with acute poststreptococcal glomerulonephritis: a tertiary center experience in Japan.,on topic
+Acute glomerulonephritis,1,base,37176142,Clinico-Pathogenic Similarities and Differences between Infection-Related Glomerulonephritis and C3 Glomerulopathy.,on topic
+Acute glomerulonephritis,1,base,36816426,Autoimmunity in Infection-Related Glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,36717765,Mycobacterium leprae as a cause of infection-related glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,36253737,A rare case of Immunoglobulin A dominant post-infectious glomerulonephritis (IgA PIGN) in a young patient.,on topic
+Acute glomerulonephritis,1,base,36239909,Lessons for the clinical nephrologist: dialysis decisions in early pregnancy for acute kidney injury due to post-infectious glomerulonephritis (PIGN).,on topic
+Acute glomerulonephritis,1,base,36217524,Efficacy of Corticosteroids in Infection-Related Glomerulonephritis-A Randomized Controlled Trial.,on topic
+Acute glomerulonephritis,1,base,35717141,Posterior reversible encephalopathy syndrome secondary to acute post-streptococcal glomerulonephritis in a child: a case report from the Tibetan plateau.,on topic
+Acute glomerulonephritis,1,base,35701209,Incidence of poststreptococcal glomerulonephritis in northwestern Ontario: Cross-sectional study at a tertiary care centre.,on topic
+Acute glomerulonephritis,1,base,35537941,Posterior reversible encephalopathy syndrome as a debut of postinfectious glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,35461559,Acute glomerulonephritis.,on topic
+Acute glomerulonephritis,1,base,34362782,New Insights into Epidemiology and Outcome of Bacterial Infection-Related Glomerulonephritis.,on topic
+Acute glomerulonephritis,1,added,41408335,Pulmonary tularemia with antineutrophil-cytoplasmic-antibody-negative pauci-immune crescentic glomerulonephritis causing acute kidney injury: a case report and review of the literature.,borderline
+Acute glomerulonephritis,1,added,41342463,"Glomerulonephritis, the Most Common Extrahepatic Manifestation Caused by Hepatitis B Virus Infection: Possible Pathogenesis and Therapeutic Approaches.",off topic
+Acute glomerulonephritis,1,added,41199173,Aetiology of acute/subacute nephritic syndrome: results from kidney biopsy registries in Japan and Europe.,on topic
+Acute glomerulonephritis,1,added,39969315,Gene variant C3 glomerulonephritis with chronic urinary tract infection: A case report and literature review.,borderline
+Acute glomerulonephritis,1,added,39508705,[ANCA-Associated Glomerulonephritis Following SARS-CoV2 Infection: A Case Report].,off topic
+Acute glomerulonephritis,1,added,39217294,Glomerulonephritis during Mycobacterium tuberculosis infection: scoping review.,borderline
+Acute glomerulonephritis,1,added,38418308,Diffuse endocapillary proliferative glomerulonephritis and parvovirus B19 infection. A causal relationship?,on topic
+Acute glomerulonephritis,1,added,38160700,Infections Following Kidney Transplantation After Exposure to Immunosuppression for Treatment of Glomerulonephritis.,off topic
+Acute glomerulonephritis,1,added,41353102,Disseminated Bartonellosis in a Kidney Transplant Recipient Complicated by Infection-associated Glomerulonephritis: A Case Report and Literature Review.,on topic
+Acute glomerulonephritis,1,added,37930464,SARS-CoV-2 infection associated with antineutrophil cytoplasmic antibody (ANCA)-associated glomerulonephritis (ANCA-GN): a systematic review and two case reports.,off topic
+Acute glomerulonephritis,1,added,37664565,Kidney injury molecule 1 (KIM-1): a potential biomarker of acute kidney injury and tubulointerstitial injury in patients with ANCA-glomerulonephritis.,off topic
+Acute glomerulonephritis,1,added,32965911,Nephritic Syndrome (Archived).,on topic
+Acute glomerulonephritis,1,added,36974398,De Novo Crescentic Glomerulonephritis Following COVID-19 Infection: A Pediatric Case Report.,borderline
+Acute glomerulonephritis,1,added,36476330,Successful treatment of infectious endocarditis-associated glomerulonephritis during active hepatitis C infection: a case report.,on topic
+Acute glomerulonephritis,1,added,35900077,Acute kidney injury after Pfizer COVID-19 vaccine due to crescentic fibrillary glomerulonephritis.,off topic
+Acute glomerulonephritis,1,added,35433340,Renal biopsy reports in nephritic syndrome: Update.,on topic
+Acute glomerulonephritis,1,added,35363164,A case of crescentic glomerulonephritis in a patient with COVID-19 infection: A case report and literature review.,borderline
+Acute glomerulonephritis,1,added,35028282,Trichosporon asahii infection associated with glomerulonephritis in a diabetic patient.,on topic
+Acute glomerulonephritis,1,added,35004032,A Comprehensive Review Study on Glomerulonephritis Associated With Post-streptococcal Infection.,on topic
+Acute glomerulonephritis,1,added,34811854,New-onset immunoglobulin-A nephropathy post severe acute respiratory syndrome-coronavirus-2 infection indicates rapidly progressive glomerulonephritis.,off topic
+Acute glomerulonephritis,1,added,34373831,ANCA-Associated Glomerulonephritis and Anti-Phospholipid Syndrome in a Patient with SARS-CoV-2 Infection: Just a Coincidence?,off topic
+Acute glomerulonephritis,1,added,34221404,Ibuprofen-associated minimal change disease and acute interstitial nephritis with possibly linked membranous glomerulonephritis.,off topic
+Acute glomerulonephritis,1,added,34161476,COVID-19-induced de novo nephritic syndrome.,on topic
+Acute glomerulonephritis,1,added,33843777,Microscopic Polyangiitis With Diffuse Alveolar Hemorrhage and Glomerulonephritis Complicating Acute Influenza Infection.,off topic
+Acute glomerulonephritis,1,added,33614734,Infectious Complications in Patients with Primary Glomerulonephritis over 10 Years: A Single-Center Experience in Turkey.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,41474211,"Repeated Multiple Episodes of Furunculosis in a Young Brittle Diabetic, Successfully Treated.",on topic
+"Pyoderma (impetigo, skin abscess)",1,base,40341665,Cutaneous complications of cyclosporine: a case of drug-induced folliculitis in atopic dermatitis.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,40242077,"Cutaneous Abscess Prevalence and Risk Factors Among People Who Inject Drugs in Denver, Colorado.",on topic
+"Pyoderma (impetigo, skin abscess)",1,base,39955726,Double-Edged Dissolving Microneedle Patches Loaded with Zn/Ce Composites and Vancomycin for Treatment of Drug-Resistant Bacterial Infected Skin Abscess.,on topic
+"Pyoderma (impetigo, skin abscess)",1,base,39891551,Refractory eosinophilic pustular folliculitis treated with tofacitinib: a case series and literature review.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,39664023,A case of leukemia cutis in a patient with primary myelofibrosis diagnosed based on a folliculitis-like rash preceding the detection of leukemic cells in peripheral blood.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,38687252,Mepolizumab therapy for eosinophilic pustular folliculitis (Ofuji disease).,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,38601737,Case report: A rare case of skin abscess caused by coinfection of Actinobaculum schaalii and Actinomyces turicensis.,on topic
+"Pyoderma (impetigo, skin abscess)",1,base,38465566,Rapid remission of severe impetigo herpetiformis following combined treatment with secukinumab and corticosteroids.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,38417092,"Low prevalence of scabies and impetigo in Dakar/Senegal: A cluster-randomised, cross-sectional survey.",on topic
+"Pyoderma (impetigo, skin abscess)",1,base,38104550,"Turpentine Ointment for the Treatment of Folliculitis: An Open, Prospective, Randomized, Placebo- and Comparator-Controlled Multicenter Trial.",borderline
+"Pyoderma (impetigo, skin abscess)",1,base,38063075,"Recurrent papulonodular herpes zoster, with syringitis, folliculitis, and vasculitis as clues to the diagnosis.",off topic
+"Pyoderma (impetigo, skin abscess)",1,base,37107541,Detection of Genes Encoding Microbial Surface Component Recognizing Adhesive Matrix Molecules in Methicillin-Resistant Staphylococcus aureus Isolated from Pyoderma Patients.,borderline
+"Pyoderma (impetigo, skin abscess)",1,base,36712177,Ideal Features of Topical Antibiotic Therapy for the Treatment of Impetigo: An Italian Expert Consensus Report.,on topic
+"Pyoderma (impetigo, skin abscess)",1,base,36517586,Clinical characteristics and treatment outcomes of Pityrosporum folliculitis in immunocompetent patients.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,36379224,Eosinophilic pustule smear in the diagnosis of pediatric post-transplant eosinophilic folliculitis.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,35987727,Eosinophilic pustular folliculitis due to naltrexone: A case report.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,35945061,Perforating folliculitis.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,35507517,Hostage to history - questioning the duration of systemic antimicrobial therapy for the treatment of canine superficial bacterial folliculitis.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,35158416,Photoactivated Release of Nitric Oxide and Antimicrobial Peptide Derivatives for Synergistic Therapy of Bacterial Skin Abscesses.,on topic
+"Pyoderma (impetigo, skin abscess)",1,base,35014095,Bullous impetigo-like irritant contact dermatitis caused by perfume.,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,34861721,Canine pyoderma: mecA persists autogenous bacterin formulation from meticillin-resistant Staphylococcus pseudintermedius (MRSP) and S. aureus (MRSA).,off topic
+"Pyoderma (impetigo, skin abscess)",1,base,34282869,A case of genital primary syphilis with superimposed impetigo.,on topic
+"Pyoderma (impetigo, skin abscess)",1,base,34251811,"PEP27-2, a Potent Antimicrobial Cell-Penetrating Peptide, Reduces Skin Abscess Formation during Staphylococcus aureus Infections in Mouse When Used in Combination with Antibiotics.",on topic
+"Pyoderma (impetigo, skin abscess)",1,base,33852242,Treatment of Impetigo and Antimicrobial Resistance.,on topic
+"Pyoderma (impetigo, skin abscess)",1,added,41266289,Nano-PhotoCrystals (Photosensitive Nanocrystals) of Aloe Emodin Combined with Dissolving Microneedles for Dual Smart Targeting of Acute Bacterial Skin and Soft Tissue Infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,40795761,"Vibriosis: a cause of bacterial skin infections to consider in returning travellers, especially in our world of climate change.",borderline
+"Pyoderma (impetigo, skin abscess)",1,added,40719880,[Common skin and soft tissue infections-current recommendations].,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,40457870,"Fentanyl Polysubstance Use Patterns and Their Associations With Hepatitis C Virus, Skin and Soft Tissue Infections, and Non-Fatal Overdose Among People Who Inject Drugs in New York City.",borderline
+"Pyoderma (impetigo, skin abscess)",1,added,39867156,A Rare Presentation of Pseudomonas Putida Bacteremia Secondary to Skin and Soft Tissue Infection.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,39786981,Appropriate surgical management in skin and soft tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,39594900,Impact of Antibiotic Stewardship on Treatment of Hospitalized Children with Skin and Soft-Tissue Infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,39544829,Impact of Methicillin-Resistant Staphylococcus aureus Nasal Polymerase Chain Reaction Screening Tests on Duration of Vancomycin Therapy for Skin and Soft Tissue Infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,39315057,Clinical Characteristics and Treatment Outcomes of Pediatric Bacterial Skin and Soft Tissue Infections in Central Vietnam: A Prospective Study.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,38756456,Skin and soft tissue infection suspiciously caused by Klebsiellapneumoniae in an aquaculture worker: A case report.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,37734933,Dual-Toehold-Probe-Mediated Exonuclease-III-Assisted Signal Recycles Integrated with CHA for Detection of mecA Gene Using a Personal Glucose Meter in Skin and Soft Tissue Infection.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,37701389,Streptococcus pseudoporcinus bacteremia in a patient with skin and soft tissue infection. A case report and literature review.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,37002360,Concern for an Antibiotic-Resistant Skin and Soft Tissue Infection after a Bee Sting.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,36871642,"Unmet needs in the study of cellulitis: A response to Salle et al's ""Challenges and limitations of teledermatology for skin and soft-tissue infections: A real-world study of an expert center"".",off topic
+"Pyoderma (impetigo, skin abscess)",1,added,36853762,Clinical evidence supporting ceftaroline fosamil and ceftobiprole for complicated skin and soft tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,36265821,The second nationwide surveillance of antibacterial susceptibility patterns of pathogens isolated from skin and soft-tissue infections in dermatology departments in Japan.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,35521005,Optimization of Antibiotic Selection in the Emergency Department for Adult Skin and Soft Tissue Infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,35067522,Current international and national guidelines for managing skin and soft tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,35033131,WSES/GAIS/WSIS/SIS-E/AAST global clinical pathways for patients with skin and soft tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,34861654,Recent concepts in fungal involvement in skin and soft tissue infections.,off topic
+"Pyoderma (impetigo, skin abscess)",1,added,34849999,Current and future options for treating complicated skin and soft tissue infections: focus on fluoroquinolones and long-acting lipoglycopeptide antibiotics.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,34079805,Challenging Methicillin Resistance Detection in Bone and Joint Infections: Focus on the MRSA/SA SSTI® Strategy.,off topic
+"Pyoderma (impetigo, skin abscess)",1,added,33804851,"Clonal Lineages, Antimicrobial Resistance, and PVL Carriage of Staphylococcus aureus Associated to Skin and Soft-Tissue Infections from Ambulatory Patients in Portugal.",borderline
+"Pyoderma (impetigo, skin abscess)",1,added,33687148,The use of extrapolation based on modeling and simulation to support high-dose regimens of ceftaroline fosamil in pediatric patients with complicated skin and soft-tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",1,added,33494872,Approach to the Patient with a Skin and Soft Tissue Infection.,borderline
+ME/CFS,1,base,41053836,Psychometric evaluation of the PROMIS(®) physical function short form 12a for use by adults with myalgic encephalomyelitis/chronic fatigue syndrome.,on topic
+ME/CFS,1,base,40859389,Mapping cerebral blood flow in myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS) and orthostatic intolerance: insights from a systematic review.,on topic
+ME/CFS,1,base,40373264,Cerebrospinal fluid immune phenotyping reveals distinct immunotypes of myalgic encephalomyelitis/chronic fatigue syndrome.,on topic
+ME/CFS,1,base,40090177,Efficacy of vitamin D replacement therapy on 28 cases of myalgic encephalomyelitis/chronic fatigue syndrome after COVID-19 vaccination.,on topic
+ME/CFS,1,base,39941050,"Exertional Exhaustion (Post-Exertional Malaise, PEM) Evaluated by the Effects of Exercise on Cerebrospinal Fluid Metabolomics-Lipidomics and Serine Pathway in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome.",on topic
+ME/CFS,1,base,39927439,Chronic Fatigue Syndrome: Pulling Back the Curtains.,on topic
+ME/CFS,1,base,39765993,The Cardiac Output-Cerebral Blood Flow Relationship Is Abnormal in Most Myalgic Encephalomyelitis/Chronic Fatigue Syndrome Patients with a Normal Heart Rate and Blood Pressure Response During a Tilt Test.,on topic
+ME/CFS,1,base,37342500,ME/CFS and Long COVID share similar symptoms and biological abnormalities: road map to the literature.,on topic
+ME/CFS,1,base,37243973,Free-water-corrected diffusion and adrenergic/muscarinic antibodies in myalgic encephalomyelitis/chronic fatigue syndrome.,on topic
+ME/CFS,1,base,37161800,[Bamboo-based medicinal moxibustion for chronic fatigue syndrome: a randomized controlled trial].,on topic
+ME/CFS,1,base,37115043,"Effectiveness and health benefits of a nutritional, chronobiological and physical exercise primary care intervention in fibromyalgia and chronic fatigue syndrome: SYNCHRONIZE + mixed-methods study protocol.",borderline
+ME/CFS,1,base,36830795,Autoantibody Correlation Signatures in Fibromyalgia and Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Association with Symptom Severity.,borderline
+ME/CFS,1,base,36367977,The fragile process of Homecoming - Young women in recovery from severe ME/CFS.,on topic
+ME/CFS,1,base,36284352,Autoimmune gene expression profiling of fingerstick whole blood in Chronic Fatigue Syndrome.,on topic
+ME/CFS,1,base,36074854,Understanding myalgic encephalomyelitis.,on topic
+ME/CFS,1,base,35986236,Transient receptor potential melastatin 3 dysfunction in post COVID-19 condition and myalgic encephalomyelitis/chronic fatigue syndrome patients.,on topic
+ME/CFS,1,base,35186446,Ginseng for the Treatment of Chronic Fatigue Syndrome: A Systematic Review of Clinical Studies.,on topic
+ME/CFS,1,base,35186443,Saliva Fatigue Biomarker Index As a Marker for Severe Myalgic Encephalomyelitis/Chronic Fatigue Syndrome in a Community Based Sample.,on topic
+ME/CFS,1,base,35046929,The Gut Microbiome in Myalgic Encephalomyelitis (ME)/Chronic Fatigue Syndrome (CFS).,on topic
+ME/CFS,1,base,34858906,Experiences Among School Personnel and School Nurses on Educational Adaptations for Students With CFS/ME: A Qualitative Interview Study.,on topic
+ME/CFS,1,base,34640544,Reduced Parasympathetic Reactivation during Recovery from Exercise in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome.,on topic
+ME/CFS,1,base,34472690,'A life I can cope with'. An alternative model of cognitive behavioural therapy (CBT) for CFS/ME.,on topic
+ME/CFS,1,base,33652747,Perceptions of European ME/CFS Experts Concerning Knowledge and Understanding of ME/CFS among Primary Care Physicians in Europe: A Report from the European ME/CFS Research Network (EUROMENE).,on topic
+ME/CFS,1,base,33631632,Association between chronic fatigue syndrome and suicidality among survivors of Middle East respiratory syndrome over a 2-year follow-up period.,on topic
+ME/CFS,1,base,33397331,"""it's a medical condition … you need to support as much as possible"": a qualitative analysis of teachers' experiences of chronic fatigue syndrome / myalgic encephalomyelitis (CFS/ME).",on topic
+Tension-type headache,1,base,41436106,The efficacy of acupuncture for tension-type headache: a systematic review and meta-analysis of randomized controlled trials.,on topic
+Tension-type headache,1,base,41091912,Disrupted functional network topology in tension-type headache: A cross-sectional magnetoencephalography study.,on topic
+Tension-type headache,1,base,40806942,"Dry Needling for Tension-Type Headache: A Scoping Review on Intervention Procedures, Muscle Targets, and Outcomes.",on topic
+Tension-type headache,1,base,40676501,Hallmarks of primary headache: part 2- Tension-type headache.,on topic
+Tension-type headache,1,base,32965945,Muscle Contraction Tension Headache.,on topic
+Tension-type headache,1,base,39323211,"Disparities in the Representation of Sex, Race and Ethnicity in Tension-Type Headache Clinical Trials.",on topic
+Tension-type headache,1,base,38330733,"Effectiveness of intensive short-term dynamic psychotherapy for Tension-Type Headache (TTH): A randomized controlled trial of effects on emotion regulation, anger, anxiety, and TTH symptom severity.",on topic
+Tension-type headache,1,base,37862623,Are manual therapies effective at reducing chronic tension headache frequency in adults?,on topic
+Tension-type headache,1,base,37474899,Debate: differences and similarities between tension-type headache and migraine.,on topic
+Tension-type headache,1,base,37177797,Classification of migraine and tension-type headache: A response to the proposals of Olesen.,borderline
+Tension-type headache,1,base,36901475,Physical Therapy in Tension-Type Headache: A Systematic Review of Randomized Controlled Trials.,on topic
+Tension-type headache,1,base,36829334,The Impact of Clinical Pilates Exercises on Tension-Type Headaches: A Case Series.,on topic
+Tension-type headache,1,base,36775942,Relationship Between Changes in Cranio-Cervical Extensor Muscles and Quality of Life: A Single-Center Study of 15 Patients with Chronic Tension-Type Headache.,on topic
+Tension-type headache,1,base,36431193,The Addition of Diacutaneous Fibrolysis to a Pharmacological Intervention in Patients with Tension-Type Headache: A Randomized Controlled Trial.,on topic
+Tension-type headache,1,base,35871781,Imaging Appearance of Migraine and Tension Type Headache.,borderline
+Tension-type headache,1,base,35633026,Treatment experiences and clinical characteristics in migraine and tension-type headache patients before the first visit to a tertiary headache center.,borderline
+Tension-type headache,1,base,34679388,Dealing with Headache: Sex Differences in the Burden of Migraine- and Tension-Type Headache.,borderline
+Tension-type headache,1,base,34635407,Children with migraine and tension-type headache: Do they have behavioral and emotional issues?,borderline
+Tension-type headache,1,base,34615456,"Correction to: Manual joint mobilisation techniques, supervised physical activity, psychological treatment, acupuncture and patient education for patients with tension-type headache. A systematic review and meta-analysis.",on topic
+Tension-type headache,1,base,34581070,[Systematic review and Meta-analysis of efficacy and safety of Toutongning Capsules in treatment of tension-type headache].,on topic
+Tension-type headache,1,base,34054116,"Effectiveness of Progressive Muscle Relaxation and Deep Breathing Exercise on Pain, Disability, and Sleep Among Patients With Chronic Tension-Type Headache: A Randomized Control Trial.",on topic
+Tension-type headache,1,base,33879702,Complementary and alternative therapies for tension-type headache: A protocol for systematic review and network meta-analysis.,on topic
+Tension-type headache,1,base,33735636,The effectiveness and safety of Tuina for tension-type headache: A systematic review and meta-analysis.,on topic
+Tension-type headache,1,base,33730128,Pain Severity and Psychosocial Quality of Life in Adolescents with Migraine and Tension-Type Headache: Mediation by Perceived Expressed Emotion and Self-Esteem.,borderline
+Tension-type headache,1,base,33424004,"Longitudinal Modeling of Non-Pharmacological Factors Related to Frequency, Severity and Duration in Both Migraine and Tension-Type Headaches.",borderline
+Conduct disorder,1,base,41459619,From Conscientiousness to Conduct Problems: A Serial Mediation Analysis of Student-Teacher Closeness and Self-Control.,on topic
+Conduct disorder,1,base,40415685,Testing the ecophenotype hypothesis: Differences in white matter microstructure in youth with conduct disorder with versus without a history of childhood abuse.,on topic
+Conduct disorder,1,base,40286677,Lying behavior in adolescents with conduct disorder: An experimental study of the role of executive functioning.,on topic
+Conduct disorder,1,base,39973160,Developmental trajectories of conduct problems from childhood to adolescence: Early childhood antecedents and outcomes in adolescence.,on topic
+Conduct disorder,1,base,39004748,Maternal disapproval of friends in response to child conduct problems damages the peer status of pre- and early adolescents.,on topic
+Conduct disorder,1,base,38436454,DNA methylation variation after a parenting program for child conduct problems: Findings from a randomized controlled trial.,on topic
+Conduct disorder,1,base,41438509,Perceptions of Service Efficacy Among Young Adults with Childhood Histories of Conduct Problems.,on topic
+Conduct disorder,1,base,37975932,Reduced grey matter volume in adolescents with conduct disorder: a region-of-interest analysis using multivariate generalized linear modeling.,on topic
+Conduct disorder,1,base,37316105,Amygdala Response to Fear in Boys With Conduct Problems Following Parent Training: Considering Heterogeneity.,on topic
+Conduct disorder,1,base,37211157,Association between postnatal environmental tobacco smoke exposure controlling for prenatal exposure and conduct problems in children: A systematic review.,on topic
+Conduct disorder,1,base,36997510,Emotion processing in youths with conduct problems: an fMRI meta-analysis.,on topic
+Conduct disorder,1,base,36576672,Socioeconomic and Racial/Ethnic Disparities in Recovery from Childhood Behavioral or Conduct Problems: Evidence from a Nationally Representative Sample of 3-17 Years Old US Children.,on topic
+Conduct disorder,1,base,35971770,"Editorial: Going through the slippery landscape of conduct disorder, oppositional defiant disorder and help for children in humanitarian crises.",on topic
+Conduct disorder,1,base,35925738,Proposed Specifiers for Conduct Disorder (PSCD): Factor structure and psychometric properties in a residential school facility.,on topic
+Conduct disorder,1,base,35738690,I C U but I don't care: Callous-unemotional traits and approach-avoidance behaviour in conduct disorder.,on topic
+Conduct disorder,1,base,35575157,The Proposed Specifiers for Conduct Disorder (PSCD) Scale: Factor Structure and Validation of the Self-Report Version in a Forensic Sample of Belgian Youth.,on topic
+Conduct disorder,1,base,35470719,"Can't Stop, Won't Stop? The Role of Inhibitory Control and Callous-Unemotional Traits in Childhood Conduct Problems and Aggression.",on topic
+Conduct disorder,1,base,35210016,"Specificity of Parenting Program Component Effects: Relational, Behavioral, and Cognitive Approaches to Children's Conduct Problems.",on topic
+Conduct disorder,1,base,34668442,Differentiating brain function of punishment versus reward processing in conduct disorder with and without attention deficit hyperactivity disorder.,on topic
+Conduct disorder,1,base,34616316,"Alcohol and Cannabis Use Disorder Symptom Severity, Conduct Disorder, and Callous-Unemotional Traits and Impairment in Expression Recognition.",on topic
+Conduct disorder,1,base,34439678,The Relation of Callous-Unemotional Traits and Bullying in Early Adolescence Is Independent from Sex and Age and Moderated by Conduct Problems.,on topic
+Conduct disorder,1,base,34417860,"Home, school, and community violence exposure and emotional and conduct problems among low-income adolescents: the moderating role of age and sex.",borderline
+Conduct disorder,1,base,33771124,Assessment of the association between non-suicidal self-injury disorder and suicidal behaviour disorder in females with conduct disorder.,borderline
+Conduct disorder,1,base,33638959,EMDR Treatment of Conduct Problems in Adolescent: Case Report.,on topic
+Conduct disorder,1,base,33472389,The Importance of Conduct Disorder in the Treatment of Violence in Schizophrenia: Efficacy of Clozapine Compared With Olanzapine and Haloperidol.,on topic
+Conduct disorder,1,added,41217081,Contagious Effect of Nurses' Perception of Leaders' Antisocial Behaviour.,off topic
+Conduct disorder,1,added,41175853,Lead exposure and antisocial behavior: A systematic review of human and animal evidence.,borderline
+Conduct disorder,1,added,41024625,Alterations in Region-Specific Gray Matter Volume Underlying Callous Unemotional Traits in Adolescents.,borderline
+Conduct disorder,1,added,40679255,Parasympathetic and Sympathetic Reactivity and Their Coordination as Antecedents to the Cascade of Children's Callous-Unemotional Traits and Later Psychological Adjustment.,borderline
+Conduct disorder,1,added,40104569,Exploring mediators of the Amaka Amasanyufu Multiple Family Group Intervention (2016-2022) on parenting stress reduction among caregivers of children with disruptive behavior disorders in Uganda.,on topic
+Conduct disorder,1,added,40094494,[Prevalence of Callous-Unemotional Traits in a German Adolescent Sample].,borderline
+Conduct disorder,1,added,39562476,Inhibitory Control in Late Childhood as a Predictor of Antisocial Behavior in Adolescence and the Role of Social Context.,borderline
+Conduct disorder,1,added,39554203,Independent Contributions of Callous-Unemotional Behaviors and Quantitative Autistic Traits to Aggression in Early Childhood.,borderline
+Conduct disorder,1,added,39374882,Associations between moral disengagement and prosocial and antisocial behavior in sport: A systematic review and meta-analysis.,off topic
+Conduct disorder,1,added,38795235,Cascading Effects of the Family Check-Up on Mothers' and Fathers' Observed and Self-Reported Parenting and Young Adult Antisocial Behavior: a 12-Year Longitudinal Intervention Trial.,borderline
+Conduct disorder,1,added,37966360,Machine Learning Identifies Smartwatch-Based Physiological Biomarker for Predicting Disruptive Behavior in Children: A Feasibility Study.,borderline
+Conduct disorder,1,added,37924567,Is internet-based parent training for everyone? Predictors and moderators of outcomes in group vs. internet-based parent training for children with disruptive behavior problems.,borderline
+Conduct disorder,1,added,37778180,"A latent class analysis of mental disorders, substance use, and aggressive antisocial behavior among Swedish forensic psychiatric patients.",borderline
+Conduct disorder,1,added,37009680,"Proactive and reactive aggression: Developmental trajectories and longitudinal associations with callous-unemotional traits, impulsivity, and internalizing emotions.",borderline
+Conduct disorder,1,added,36950874,Disentangling the relationship between callous-unemotional traits and unsupportive parenting through a developmental lens.,borderline
+Conduct disorder,1,added,36811753,Callous-unemotional Traits and Emotion Recognition Difficulties: Do Stimulus Characteristics Play a role?,borderline
+Conduct disorder,1,added,36794795,The effects of temperature on prosocial and antisocial behaviour: A review and meta-analysis.,off topic
+Conduct disorder,1,added,39712441,Callous unemotional traits mediate the presence of challenging behaviors in adults with autism spectrum disorder and intellectual disability.,off topic
+Conduct disorder,1,added,36473062,Evidence Base Update of Psychosocial Treatments for Adolescents with Disruptive Behavior.,on topic
+Conduct disorder,1,added,34687405,Developmental Precursors of Primary and Secondary Callous-Unemotional Traits in Youth.,borderline
+Conduct disorder,1,added,34679373,Parenting and Sibling Relationships in Family with Disruptive Behavior Disorders. Are Non-Clinical Siblings More Vulnerable for Emotional and Behavioral Problems?,on topic
+Conduct disorder,1,added,34509523,"Participation in organized sport and disruptive behavior in childhood: A prospective, population-based study.",borderline
+Conduct disorder,1,added,34424103,Developing Cutoff Scores for the Inventory of Callous-Unemotional Traits (ICU) in Justice-Involved and Community Samples.,borderline
+Conduct disorder,1,added,34187820,Comparative efficacy and acceptability of psychosocial treatments for disruptive behaviour disorders in children and adolescents: study protocol for a systematic review and network meta-analysis.,on topic
+Conduct disorder,1,added,34009832,Disruptive behavior in a high-power distance culture and a three-dimensional framework for curbing it.,off topic
+COVID-19,2,base,33487732,Education in the age of COVID-19: Understanding the consequences.,off topic
+COVID-19,2,base,33661990,Validation of a new automated chemiluminescent anti-SARS-CoV-2 IgM and IgG antibody assay system detecting both N and S proteins in Japan.,on topic
+COVID-19,2,base,33879741,"Major determinants of death in patients hospitalized with COVID-19 during the first epidemic wave in Madrid, Spain.",on topic
+COVID-19,2,base,33878634,The cost of living with cancer during the second wave of COVID-19: A mixed methods study of Danish cancer patients' perspectives.,off topic
+COVID-19,2,base,34177015,Pledging Patent Rights for Fighting Against the COVID-19: From the Ethical and Efficiency Perspective.,borderline
+COVID-19,2,base,34255380,Point: Uncertainty about estimating the risks of COVID-19 during pregnancy.,on topic
+COVID-19,2,base,34251153,Cardiopulmonary resuscitation in prone position: usefulness in patients with SARS-CoV-2 infection.,on topic
+COVID-19,2,base,34965480,A cross sectional study found differential risks for COVID-19 seropositivity amongst health care professionals in Chile.,on topic
+COVID-19,2,base,35023684,Liver Injury and Dysfunction Associated with COVID-19: a Review Article.,on topic
+COVID-19,2,base,35177935,Positive Predictive Value of the ICD-10 Diagnosis Code for Long-COVID.,borderline
+COVID-19,2,base,35940203,DOCK2 is involved in the host genetics and biology of severe COVID-19.,on topic
+COVID-19,2,base,35935460,The Multifaceted Influence of COVID-19 on Indian Dentists: A Cross-Sectional Survey.,off topic
+COVID-19,2,base,36156414,Structural topological analysis of spike proteins of SARS-CoV-2 variants of concern highlight distinctive amino acid substitution patterns.,on topic
+COVID-19,2,base,36405703,Exploration of blood-derived coding and non-coding RNA diagnostic immunological panels for COVID-19 through a co-expressed-based machine learning procedure.,on topic
+COVID-19,2,base,36476427,"Novel 4-chloro-N-phenyl Benzamide Derivatives as p38α Mitogenactivated Protein Kinase Inhibitors for Treating Cancer, COVID-19, and Other Diseases.",borderline
+COVID-19,2,base,36687457,Case report: One pediatric liver-transplant recipient with SARS-CoV-2 infection suffering unexplained mixed acidosis.,on topic
+COVID-19,2,base,38112284,The Infectious Diseases Society of America Guidelines on the Diagnosis of COVID-19: Molecular Diagnostic Testing (December 2023).,on topic
+COVID-19,2,base,38168544,A randomized double-blind placebo-controlled trial of an inhibitor of plasminogen activator inhibitor-1 (TM5614) in mild to moderate COVID-19.,on topic
+COVID-19,2,base,38580172,Potential convergence of olfactory dysfunction in Parkinson's disease and COVID-19: The role of neuroinflammation.,borderline
+COVID-19,2,base,39170425,Green finance as a driver for environmental and economic resilience post-COVID-19: A focus on China's strategy.,off topic
+COVID-19,2,base,39240825,Associations between corticosteroid dosage and clinical outcomes in patients with hypoxemic COVID-19 pneumonia: A retrospective cohort study.,on topic
+COVID-19,2,base,39602782,Wellness Influencer Responses to COVID-19 Vaccines on Social Media: A Longitudinal Observational Study.,borderline
+COVID-19,2,base,39564034,Invasive Group A Streptococcal Meningitis Following COVID-19 Infection Complicated by Multisystem Inflammatory Syndrome: A Case Report.,on topic
+COVID-19,2,base,39849469,Histopathology of the tongue in a hamster model of COVID-19.,on topic
+COVID-19,2,base,39830611,Through the lens of Good Participatory Practice: Findings and lessons learned from the healthcare worker subcommittee of the COVID-19 Healthcare Worker Exposure Response and Outcomes Registry.,borderline
+"Pyoderma (impetigo, skin abscess)",2,base,41020308,Infestation of humans and non-human primates with Cordylobia rodhaini (Diptera: Calliphoridae) in a 'hotspot' of furuncular myiasis.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,40343418,Skin Abscesses by Community-Associated Methicillin-Resistant Staphylococcus aureus: Cases to Raise Awareness.,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,40217608,Ozenoxacin 1% in Pediatric and Adult Patients with Impetigo: A Meta-Analysis of Randomized Trials.,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,40166972,Furuncular myiasis in skin of colour.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,39278688,Disseminated tuberculosis presenting as multiple cutaneous abscesses in an immunocompetent child.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,38853383,Not quite an insect bite: furuncular myiasis in a US patient caused by a native species.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,38543066,Efficiency of NZ2114 on Superficial Pyoderma Infected with Staphylococcus pseudintermedius.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,38336594,Hemophagocytic lymphohistiocytosis in a neonate with neck skin abscess and thrombocytopenia.,borderline
+"Pyoderma (impetigo, skin abscess)",2,base,38298338,A RARE FINDING OF DISTAL PENILE FURUNCULAR MYIASIS IN A CHILD OF A NIGERIAN HEALTH CARE WORKER.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,37424603,Presentations of Cutaneous Disease in Various Skin Pigmentations: Cutaneous Abscesses.,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,36538899,Positive Predictive Value of Diagnosis Codes for Hidradenitis Suppurativa and Cutaneous Abscess.,borderline
+"Pyoderma (impetigo, skin abscess)",2,base,36536863,Fire Needle Combined Therapy or Surgery Therapy for Carbuncle of Neck? A Case Series.,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,36129282,Closing the Brief Case: Furuncular Myiasis Caused by the Third-Instar Larva of a Bot Fly in the Genus Cuterebra.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,36128409,Standardization of Epidemiological Surveillance of Group A Streptococcal Impetigo().,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,36009394,"A Brominated Furanone Inhibits Pseudomonas aeruginosa Quorum Sensing and Type III Secretion, Attenuating Its Virulence in a Murine Cutaneous Abscess Model.",on topic
+"Pyoderma (impetigo, skin abscess)",2,base,35868137,"In vitro antibacterial activity of Western Australian honeys, and manuka honey, against bacteria implicated in impetigo.",on topic
+"Pyoderma (impetigo, skin abscess)",2,base,35846921,Case of multiple furuncular myiasis in Northeast Ethiopia.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,35288201,Groin and buttocks involvement and methicillin-resistant Staphylococcus aureus nasal swab independently predict cutaneous abscess and methicillin-resistant Staphylococcus aureus infection in inpatient pediatric cellulitis: A retrospective cohort study.,borderline
+"Pyoderma (impetigo, skin abscess)",2,base,35285048,A novel double hemizygous BTK mutation in a boy presenting with Pseudomonas skin abscesses.,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,35237437,Blastomycosis-like pyoderma in an immunocompetent patient.,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,34783757,Management of a giant carbuncle on the posterior trunk with excision and grafting.,on topic
+"Pyoderma (impetigo, skin abscess)",2,base,34511419,Huge cutaneous abscess and severe symptomatic hypercalcaemia secondary to Mycobacterium kansasii infection in an immunocompetent patient.,borderline
+"Pyoderma (impetigo, skin abscess)",2,base,34033160,Erythema multiforme complicated by bacterial folliculitis in a 3-year-old Nubian goat.,off topic
+"Pyoderma (impetigo, skin abscess)",2,base,34022330,Prospective surveillance for invasive Staphylococcus aureus and group A Streptococcus infections in a setting with high community burden of scabies and impetigo.,borderline
+"Pyoderma (impetigo, skin abscess)",2,base,33893745,Common variable immunodeficiency disclosed by recurrent impetigo.,on topic
+"Pyoderma (impetigo, skin abscess)",2,added,40776413,Learning Curve for Point-of-Care Ultrasonography for Pediatric Skin and Soft Tissue Infections.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,40759026,"In inpatients with an SSTI, CPOE prompts with personalized risk for MDRO reduced extended-spectrum antibiotic use.",borderline
+"Pyoderma (impetigo, skin abscess)",2,added,40752832,Bacterial infections risk scale for injection drug use: A brief screener to identify skin and soft tissue infection risk for people who inject drugs.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,40616178,Bacterial pathogens causing skin and soft tissue infections and antibiotic susceptibility in South Asia: a scoping review protocol.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,40528194,When infection hurts: golden rules for managing pediatric skin and soft tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,40235232,Reducing Hospitalisations With a Skin and Soft Tissue Infection Clinic.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,39961091,Skin and soft tissue infections in primary care.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,39867156,A Rare Presentation of Pseudomonas Putida Bacteremia Secondary to Skin and Soft Tissue Infection.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,39050862,Treatment of a challenging NDM and OXA-48-producing Klebsiella pneumoniae causing skin and soft tissue infection and exhibiting resistance to the combination of Ceftazidime-Avibactam and Aztreonam: A case report.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,38918863,Temporal trends of skin and soft tissue infections caused by methicillin-resistant Staphylococcus aureus in Gabon.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,38492802,Significantly reduced duration of antibiotic prescription for erysipelas subsequent to the 2019 French guidelines on skin and soft tissue infection: A before-after study.,off topic
+"Pyoderma (impetigo, skin abscess)",2,added,37920098,Impact of an electronic medical-record-embedded clinical-decision support tool on duration of antibiotics for outpatient pediatric skin and soft-tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,37075336,Acid-fast bacteria as causative agents of skin and soft tissue infections: case presentations and literature review.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,36874676,Community-Acquired Skin and Soft Tissue Infections: Epidemiology and Management in Patients Presenting to the Emergency Department of a Tertiary Care Hospital.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,36702443,First-year recurrence rate of skin and soft tissue infections following an initial necrotizing soft tissue infection of the lower extremities: A retrospective cohort study of 93 patients.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,36386011,Characterizing barriers to antibiotic stewardship for skin and soft-tissue infections in the emergency department using a systems engineering framework.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,35850462,Photodisinfection of material surfaces and bacterial skin infections by a detergent loaded with curcumin.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,35709977,Challenges and limitations of teledermatology for skin and soft-tissue infections: A real-world study of an expert center.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,35067522,Current international and national guidelines for managing skin and soft tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,35033131,WSES/GAIS/WSIS/SIS-E/AAST global clinical pathways for patients with skin and soft tissue infections.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,34741280,Impact of Underlying Comorbidities on Outcomes of Patients Treated with Ceftaroline Fosamil for Complicated Skin and Soft Tissue Infections: Pooled Results from Three Phase III Randomized Clinical Trials.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,34493415,Skin and soft tissue infection caused by Cysteiniphilum litorale in an immunocompetent patient: A case report.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,34146286,[Skin and soft tissue infections: When to treat at the doctor's office and when in the hospital?].,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,33921124,Topical Antiseptic Formulations for Skin and Soft Tissue Infections.,borderline
+"Pyoderma (impetigo, skin abscess)",2,added,33504194,"Sanitation, Obesity, and Low Body Mass Index as Risk Factors for Bacterial Skin Infections.",borderline

@@ -358,6 +358,10 @@
   should then decide conduct disorder and tension-type headache (excluded earlier for their searches). Low back pain and
   neck pain stay out as single symptoms (user, 2026-12-17: a syndrome such as ME/CFS, defined by a set of criteria, is
   not a single symptom); rule 1 in `expanded/diseases_more.py`.
+- Search check done 2026-12-17 (rule 3, `expanded/search_check.py`, written before counting): COVID-19 and pyoderma
+  fail precision (left out); hypertensive heart disease uses its wider search; conduct disorder and tension-type
+  headache pass (counted in the 176). Trials searches were not checked yet. The 120's `EXCLUDE` in
+  `expanded/analyse.py` still drops CD and TTH; the switch should follow the check.
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in

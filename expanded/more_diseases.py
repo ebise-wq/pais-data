@@ -4,7 +4,7 @@ The 56 causes in diseases_more.py (rule at its top) are added to the 120 of the 
 shortfalls, 90% ranges and ranks are recomputed with exactly the method of shortfalls.py (same seed, same draws).
 
 Run from the repo root:
-  python3 -I expanded/more_diseases.py --fetch   PubMed and ClinicalTrials.gov counts -> more_counts_<date>.csv
+  python3 -I expanded/more_diseases.py --fetch [name ...]   PubMed and ClinicalTrials.gov counts -> more_counts_<date>.csv
   python3 -I expanded/more_diseases.py           comparison -> more_diseases_2021-2025.csv and the numbers for the README
 Counts are raw (no cleaning), like the counts in the interactive charts.
 """
@@ -21,10 +21,14 @@ DRAWS = 4000
 GBD_FILES = ["gbd/IHME-GBD_2023_DATA-08b3fc6f-1.csv", "gbd/IHME-GBD_2023_DATA-ff76c2f3-1.csv"]
 
 
-def fetch():
+def fetch(only=None):
+    """Count every disease in M, or only the names given (merged into the newest counts file, whose rows for
+    diseases no longer in M are dropped)."""
     from fetch import pubmed_count, trials_per_year
     rows = []
     for n, s in M.items():
+        if only and n not in only:
+            continue
         papers = {y: pubmed_count(f"({s['pm']}) AND {y}[edat]") for y in YEARS}
         raw, trials = trials_per_year(n, s)
         rows.append({"disease": n, "group": s["group"], "low_income": int(s["gh"]), "gbd_causes": "; ".join(s["gbd"]),
@@ -33,6 +37,11 @@ def fetch():
                      "ctg_condition_regex": s["inc"], "ctg_exclude_regex": s["exc"] or ""})
         print(f"{n:40s} papers/yr {sum(papers.values()) / 5:9.1f}  trials/yr {sum(trials.values()) / 5:7.1f}  (raw {raw})",
               flush=True)
+    if only:
+        old = sorted(glob.glob(os.path.join(HERE, "more_counts_20??-??-??.csv")))[-1]
+        new = {r["disease"]: r for r in rows}
+        rows = [new.get(r["disease"], r) for r in csv.DictReader(open(old)) if r["disease"] in M]
+        rows += [r for k, r in new.items() if k not in {x["disease"] for x in rows}]
     out = os.path.join(HERE, f"more_counts_{datetime.date.today().isoformat()}.csv")
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
@@ -143,4 +152,4 @@ def analyse():
 
 
 if __name__ == "__main__":
-    fetch() if "--fetch" in sys.argv else analyse()
+    fetch(sys.argv[sys.argv.index("--fetch") + 1:]) if "--fetch" in sys.argv else analyse()

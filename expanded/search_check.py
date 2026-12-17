@@ -19,7 +19,7 @@ import csv, json, os, random, secrets, sys, time, urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from diseases import D
-from diseases_more import M
+from diseases_more import M0 as M
 from fetch import pubmed_count
 
 ORIG = {r["disease"]: r["title_query"] for r in csv.DictReader(open(os.path.join(HERE, "..", "pubmed", "queries_2026-11-08.csv")))}
@@ -129,7 +129,11 @@ CHECK2 = {
         "skin and soft tissue infection", "skin and soft tissue infections", "SSTI", "SSTIs",
         "bacterial skin infection", "bacterial skin infections")),
 }
-VERDICTS2 = {}
+VERDICTS2 = {
+    "COVID-19": {"base_sample": "xooxbooooboxoobooobxoboob"},
+    "Pyoderma (impetigo, skin abscess)": {"base_sample": "xooxxxxbxobo" "xoooxbooobxbo",
+                                          "added_sample": "bbbbbbbbbbxbbbbbbbbbbbbbb"},
+}
 
 E = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 SAMPLES = {1: os.path.join(HERE, "cache", "search_samples.json"), 2: os.path.join(HERE, "cache", "search_samples2.json")}

@@ -30,7 +30,9 @@ A cause is ADDED if all of these hold:
       topic, the base stands.
    c. A cause fails rule 3 if no search passes a and b. Conduct disorder: the earlier session's wider searches gave
       159-296 papers a year against 68; it is checked again here by the same steps.
-   Samples and verdicts: search_checks_2026-12-17.csv.
+   Samples and verdicts: search_checks_2026-12-17.csv. Outcome: COVID-19 and pyoderma fail (left out; FAILED at the
+   end); hypertensive heart disease uses its wider search; tension-type headache and conduct disorder pass and are
+   added with their searches from diseases.py. All other searches stand. Trials searches were not checked.
 4. Its 2023 burden is at least 10,000 DALYs (leprosy, the smallest of the 120, has 18,572). Below that the burden is
    close to zero after an outbreak ended or a disease was nearly eliminated, so research follows the past, not the
    present: Ebola (4 DALYs), Zika (104), guinea worm (0.2), Klinefelter (6,659) and Turner syndrome (9,361).
@@ -51,14 +53,15 @@ Fields as in diseases.py, plus gh.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from diseases import ti, raw
+from diseases import ti, raw, D
 
 
 def E(group, gbd, pm, cond, inc, exc=None, gh=False):
     return dict(group=group, gbd=gbd if isinstance(gbd, list) else [gbd], pm=pm, cond=cond, inc=inc, exc=exc, gh=gh)
 
 
-M = {
+# The 56 causes as listed before the search check (expanded/search_check.py tests these searches).
+M0 = {
  # ---------------- infections ----------------
  "COVID-19": E("Infectious", "COVID-19",
     "(" + ti("COVID-19", "COVID 19", "SARS-CoV-2", "coronavirus disease 2019", "2019-nCoV") + " OR " + raw("COVID") + ")",
@@ -329,3 +332,23 @@ M = {
     + raw("SH-SY5Y", "N2a", "Neuro-2a", "Neuro2a"),
     "neuroblastoma", r"neuroblastoma"),
 }
+
+# After the search check (search_checks_2026-12-17.csv): the final list.
+# Failed rule 3 (no search with at least 80% of titles on topic, also after one fix written down before counting):
+FAILED = {
+    "COVID-19": "56% on topic; 72% after leaving out titles naming the pandemic, lockdowns or the COVID era "
+                "(many titles use COVID-19 as a time period or setting)",
+    "Pyoderma (impetigo, skin abscess)": "44% on topic; 54% after narrowing folliculitis and leaving out dogs "
+                                         "(furuncular myiasis, eosinophilic and drug folliculitis, other infections)",
+}
+M = {k: v for k, v in M0.items() if k not in FAILED}
+# Hypertensive heart disease: the wider search added 2.65 times the base with 86% of added titles on topic, so it
+# replaces the base (about 89% on topic overall).
+M["Hypertensive heart disease"] = dict(M0["Hypertensive heart disease"], pm=M0["Hypertensive heart disease"]["pm"]
+    + ' OR ((hypertensive[ti] OR hypertension[ti]) AND ' + ti("left ventricular hypertrophy", "heart failure",
+    "cardiac remodeling", "cardiac remodelling", "cardiac hypertrophy", "diastolic dysfunction") + " NOT "
+    + ti("pulmonary hypertension", "pulmonary arterial hypertension") + ")")
+# Tension-type headache and conduct disorder pass rule 3 with the searches of diseases.py (left out of the 120 by an
+# earlier session for their searches).
+for k in ("Tension-type headache", "Conduct disorder"):
+    M[k] = dict(D[k], gh=False)
