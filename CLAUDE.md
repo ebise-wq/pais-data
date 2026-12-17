@@ -355,7 +355,9 @@
 - Open before the switch: one search rule for every disease: a search names the disease, its synonyms and its defining
   forms (e.g. hypertensive heart disease: hypertension together with LV hypertrophy, diastolic dysfunction, heart
   failure or remodelling), not its risk factors or prevention alone (so not safe-sleep research for SIDS). The same rule
-  should then decide the four causes excluded earlier (conduct disorder, tension-type headache, low back pain, neck pain).
+  should then decide conduct disorder and tension-type headache (excluded earlier for their searches). Low back pain and
+  neck pain stay out as single symptoms (user, 2026-12-17: a syndrome such as ME/CFS, defined by a set of criteria, is
+  not a single symptom); rule 1 in `expanded/diseases_more.py`.
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in

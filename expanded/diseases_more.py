@@ -3,8 +3,10 @@
 The rule below was written before any count was fetched, and applied to all 349 GBD 2023 causes in ../gbd/.
 
 A cause is ADDED if all of these hold:
-1. It is a disease or health condition: not an injury, not a carrier state ("... trait"), not a symptom
-   (pruritus), not a way of dying ("indirect maternal deaths", "late maternal deaths", "maternal deaths aggravated by
+1. It is a disease or health condition: not an injury, not a carrier state ("... trait"), not a single symptom
+   (one complaint in one place: pruritus, low back pain, neck pain; added 2026-12-17, user's wording: a syndrome
+   defined by a set of criteria, such as ME/CFS, migraine or premenstrual syndrome, is not a single symptom), not a way
+   of dying ("indirect maternal deaths", "late maternal deaths", "maternal deaths aggravated by
    HIV/AIDS") and not harm from care ("adverse effects of medical treatment").
 2. It is not vague: not a leftover group ("Other ...", "... other causes", "unspecified"), and not a bundle of
    different diseases named by organ or pathogen class ("Thyroid diseases", "Vascular intestinal disorders",
@@ -12,8 +14,10 @@ A cause is ADDED if all of these hold:
    "Myelodysplastic, myeloproliferative, and other hematopoietic neoplasms", "Benign and in situ ... neoplasms").
 3. A title search can find research on that condition and not much else (the rule the 120 already used). Fails:
    upper respiratory infections (research is spread over colds, pharyngitis, sinusitis, ...), idiopathic
-   intellectual disability (a title search cannot tell "idiopathic" apart from Down syndrome and other causes),
-   and, as before, conduct disorder, tension-type headache, low back pain and neck pain.
+   intellectual disability (a title search cannot tell "idiopathic" apart from Down syndrome and other causes).
+   Conduct disorder and tension-type headache, left out of the 120 because their searches missed most of their
+   research, are diagnoses with criteria (like ADHD and migraine): to be added with wider searches checked on a title
+   sample, as for hypertensive heart disease (not done yet).
 4. Its 2023 burden is at least 10,000 DALYs (leprosy, the smallest of the 120, has 18,572). Below that the burden is
    close to zero after an outbreak ended or a disease was nearly eliminated, so research follows the past, not the
    present: Ebola (4 DALYs), Zika (104), guinea worm (0.2), Klinefelter (6,659) and Turner syndrome (9,361).
