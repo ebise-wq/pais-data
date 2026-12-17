@@ -73,7 +73,7 @@ Page: https://data.howtosolveadisease.org/burden-120.html
 | [`expanded/queries_2026-11-11.csv`](expanded/queries_2026-11-11.csv) | The exact PubMed and ClinicalTrials.gov search for each cause. | 111 |
 | [`expanded/more_diseases_2021-2025.csv`](expanded/more_diseases_2021-2025.csv) | Check with 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases. | 66 |
 | [`expanded/search_checks_2026-12-17.csv`](expanded/search_checks_2026-12-17.csv) | Search check for the 176 diseases: share of 25 random titles on topic for each search and its wider version, then every sampled title with its label. | 698 |
-| [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 540 |
+| [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 673 |
 
 Notes: [`expanded/README.md`](expanded/README.md)
 
@@ -158,13 +158,13 @@ Notes: [`funding/README.md`](funding/README.md)
 
 ### Funding vs disease burden, NIH and Horizon Europe
 
-NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 52 of the 120 diseases that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.52 with US burden). All ME/CFS gets $12M where the trend of common worldwide diseases predicts $165M: 14× below (90% range 9–20), further than any other disease with US burden. Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden, all 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6). Long COVID is left off the Horizon Europe view (see its notes). Pick the funder in the chart.
+NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 60 diseases (of the 176 in the papers chart) that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.48 with US burden). Furthest below the trend with US burden: hepatitis A ($1M, 15×), peptic ulcer disease, gallstones, migraine and SIDS; furthest above: infertility, Alzheimer's & other dementias, neuroblastoma and macular degeneration. All ME/CFS gets $12M where the trend of common worldwide diseases predicts $162M: 13.5× below (90% range 9.2–19.7). Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden; projects labelled for the earlier 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6). Long COVID is left off the Horizon Europe view (see its notes). Pick the funder in the chart.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`nih_funding/funding_vs_burden_fy2025.csv`](nih_funding/funding_vs_burden_fy2025.csv) | One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched. | 56 |
+| [`nih_funding/funding_vs_burden_fy2025.csv`](nih_funding/funding_vs_burden_fy2025.csv) | One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched. | 64 |
 | [`nih_funding/nih_rcdc_2026-11-30.csv`](nih_funding/nih_rcdc_2026-11-30.csv) | NIH's RCDC table: all 332 categories, funding in $ millions for FY2008–FY2025, FY2023–24 on the new method, and NIH's footnote numbers. | 332 |
 
 Notes: [`nih_funding/README.md`](nih_funding/README.md)
@@ -255,9 +255,9 @@ Page: https://data.howtosolveadisease.org/framing.html
 
 Notes: [`framing/README.md`](framing/README.md)
 
-### Papers and trials per year, 131 diseases
+### Papers and trials per year, 187 diseases
 
-ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 120 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.
+ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 176 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Trials are weighted as in the burden comparison: a trial listing several conditions counts a share for each. Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.
 
 Page: https://data.howtosolveadisease.org/sources.html
 
@@ -265,7 +265,7 @@ Page: https://data.howtosolveadisease.org/sources.html
 |---|---|---|
 | [`clinicaltrials/counts_2026-11-08.csv`](clinicaltrials/counts_2026-11-08.csv) | Study counts for 24 diseases: all studies, trials, randomised, drug, phase and industry-led. | 24 |
 | [`clinicaltrials/trials_per_year_2026-11-08.csv`](clinicaltrials/trials_per_year_2026-11-08.csv) | Interventional trials per start year, 1996–2026, for 24 diseases. | 24 |
-| [`expanded/per_year_2026-11-26.csv`](expanded/per_year_2026-11-26.csv) | Papers and trials per year, 1996–2025, for the 111 causes in expanded/diseases.py, with the same searches as the 2021–2025 counts. The chart skips the 4 causes left out of the 120-disease comparison. | 3,330 |
+| [`expanded/per_year_2026-12-17.csv`](expanded/per_year_2026-12-17.csv) | Papers and trials per year, 1996–2025, for every disease of the burden comparison (176), ME/CFS, long COVID and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts. | 5,610 |
 | [`clinicaltrials/nct_ids_2026-11-08.json`](clinicaltrials/nct_ids_2026-11-08.json) | The trial IDs (NCT numbers) selected for each of the 24 diseases. | 24 |
 | [`pubmed/pubs_per_year_long_2026-11-08.csv`](pubmed/pubs_per_year_long_2026-11-08.csv) | Papers per year with the disease in the title, 1996–2026, for 24 diseases, plus publication-date and MeSH counts. | 744 |
 | [`pubmed/queries_2026-11-08.csv`](pubmed/queries_2026-11-08.csv) | The exact PubMed search string for each disease. | 24 |

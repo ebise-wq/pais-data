@@ -15,16 +15,16 @@ Limits: ClinicalTrials.gov only (no EU CTR, ISRCTN, ChiCTR etc.). Regex filterin
 imperfect in both directions. 35 studies are counted under both ME/CFS and long COVID.
 
 `per_year_interactive.html`: the interactive chart on the catalog page ("Papers and trials per year,
-131 diseases"). It reads `trials_per_year_*.csv` and `../pubmed/pubs_per_year_long_*.csv` (the `title`
-column) for these 24 diseases, `../expanded/per_year_*.csv` for the other 107 of the 120 diseases
-(it skips the 4 causes left out of that comparison), and
-DALYs from `../expanded/burden_interactive_2021-2025.json` (GBD 2023; ME/CFS 17.5M and long COVID
-19.8M from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), as in the 120-disease comparison). Fibromyalgia, POTS, Gulf War illness,
-Sjögren's, lupus, celiac disease, IBS, post-treatment Lyme and cystic fibrosis are not GBD causes, so
-they have no DALYs. It shows 1996–2025, since 2026 is a partial year. The two sources were pulled on
-different dates (8 and 26 Nov 2026) with their own searches, so the 24 and the 111 are comparable in
-method but not identical in query style. The chart opens on a linear scale (v3, at the user's request); log is a
-button away.
+187 diseases"). Since 2026-12-17 it reads one file, `../expanded/per_year_*.csv` (from `../expanded/fetch_per_year.py`,
+all pulled on one date): the 176 diseases of the burden comparison, ME/CFS, long COVID and the nine conditions below,
+with the searches and the weighted trial counting of the 2021–2025 charts (a trial whose title names the disease counts
+1, otherwise the share of its listed conditions that match; measles has no trials figure). DALYs come from
+`../expanded/burden_interactive_2021-2025.json` (GBD 2023; ME/CFS 17.5M and long COVID 19.8M from
+[Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html)). Fibromyalgia, POTS,
+Gulf War illness, Sjögren's, lupus, celiac disease, IBS, post-treatment Lyme and cystic fibrosis are not GBD causes, so
+they have no DALYs. It shows 1996–2025, since 2026 is a partial year. The chart opens on a linear scale (v3, at the
+user's request); log is a button away. Until 2026-12-17 it showed 131 diseases with raw trial counts, from this
+folder's 24-disease files (8 Nov) and `../expanded/per_year_2026-11-26.csv` (26 Nov).
 
 `trials_per_year_*.csv` (from `trials_per_year.py`): interventional studies per start year,
 1996–2026. Registration only became expected in 2005 (ICMJE) and required for many US trials

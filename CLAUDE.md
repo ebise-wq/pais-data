@@ -242,7 +242,8 @@
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
   (ids and classes `nfb-`), copied from the 120-disease fragment (same trend bands, log/linear, groups, list, downloads)
   plus a US / global burden switch; data `nih_funding/funding_vs_burden_fy2025.csv` from `analyse.py`. FY2025 RCDC
-  funding. Diseases follow one rule fixed in advance (comment above `MATCH`): only the papers chart's 120, and only where
+  funding. Diseases follow one rule fixed in advance (comment above `MATCH`): only the papers chart's diseases (176 since
+  2026-12-17: 60 rows), and only where
   NIH has a category for the same condition with the same scope. The user asked not to make case-by-case exclusions
   and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
   5; README explains). After a new RCDC pull (`fetch.py`) re-run `analyse.py` and rebuild.
@@ -371,8 +372,11 @@
   step 1 done (v107): `expanded/build_data.py` builds the interactive's rows (176 + 4 groups, all counts pulled
   2026-12-17, weighted trials, measles trials null) into the JSON, then `shortfalls.py` (any N, null n); the fragment
   takes its counts from the data. Step 2: `burden_countries/` refetched for all 180 searches (cache per pull date).
-  Still to do: NIH MATCH, Horizon Europe labels, sex analysis, sponsor_class, ICTRP, per-year chart, preview image,
-  thumbnails, other findings. The section id stays `burden-120`.
+  v108: NIH `MATCH` rule applied to the 56 (8 rows added, incl. skin cancer = melanoma + non-melanoma by rule 2; 60
+  rows); per-year chart from one file for 187 diseases (`expanded/fetch_per_year.py` reuses `build_data.py`'s list and
+  weighted trial rules for all years; the fragment's data map is {"more", "burden"}).
+  Still to do: Horizon Europe labels, sex analysis, sponsor_class, ICTRP, preview image, thumbnails, other findings.
+  The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in

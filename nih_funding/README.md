@@ -60,8 +60,8 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   guesses (the announced amounts spread evenly from 2021, then RePORTER's $0.1M on the two main awards); both were
   wrong for FY2025. Without RECOVER, long COVID would be $98M, 1.7× below the US trend.
   Sources: recovercovid.org news, 12 Dec 2024; The Sick Times, 12 Dec 2024; STAT, 31 May 2024; C&EN, March 2025.
-- Diseases: the papers chart's 120 (`../expanded/`), with the same labels and GBD causes, so both charts use the same
-  definition of each disease. The rule below was fixed before looking at results and is applied mechanically:
+- Diseases: the papers chart's diseases (`../expanded/`; 120 until 2026-12-17, now 176), with the same labels and GBD
+  causes, so both charts use the same definition of each disease. The rule below was fixed before looking at results and is applied mechanically:
   1. NIH has an RCDC category for the same condition. Synonyms are fine; a broader group, a narrower subtype, or a
      topic such as a substance, behaviour or risk factor is not.
   2. Where no single disease matches, a category may match several of the 120 that together make up exactly its
@@ -73,16 +73,34 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   as dental/oral or injuries; Carter & Gevorkian 2024 use only exact matches of narrow categories, which is closest to
   this rule.
 
-  Included: 52 rows covering 53 of the 120 (diabetes combines two; column `rcdc_categories` gives each one's category). Accepted as the same condition although
+  Added 2026-12-17, the same rule applied to the 56 diseases the papers chart gained: hepatitis A (Hepatitis - A),
+  urinary tract infections (Urinary Infection; GBD's cause adds interstitial nephritis, mostly kidney infection),
+  infertility (Infertility; GBD's female and male infertility), sudden infant death syndrome, uterine cancer, Hodgkin
+  lymphoma (Hodgkin's Disease), neuroblastoma (GBD adds other peripheral nerve cell tumours), and by rule 2 skin cancer =
+  melanoma + non-melanoma skin cancer (Skin Cancer; melanoma had been left out while non-melanoma skin cancer was not
+  in the list). The other 48 added diseases have no category, only a broader one (Hypertension is a risk factor and
+  Heart Disease broader for hypertensive heart disease; Sexually Transmitted Infections for chlamydia and
+  trichomoniasis; Dental, Oral, and Craniofacial Disease for caries, periodontal disease, tooth loss and lip & oral
+  cavity cancer; Eye Disease for refractive error and presbyopia; Headaches for tension-type headache, since migraine
+  has its own; Lymphoma, since Hodgkin has its own; Maternal Morbidity and Mortality, Perinatal Period and Sepsis for
+  the maternal and neonatal conditions; Kidney Disease for acute glomerulonephritis; Wound Healing for pressure ulcers;
+  Chronic Liver Disease and Cirrhosis for alcohol-related liver disease; Nutrition for malnutrition and the
+  deficiencies; Stimulant Use and Misuse for amphetamine use disorders), or only a substance as topic (Cocaine,
+  Methamphetamine, Cannabinoid Research). Rule 2 needs the parts to make up a category's whole scope, so STIs, oral
+  disorders, maternal and perinatal conditions stay out: GBD's "other" causes in each are not in the list.
+  SIDS: NIH's category also funds safe-sleep research, which the papers search leaves out (`../expanded/`).
+
+  Included: 60 rows covering 62 of the 176 (diabetes and skin cancer each combine two; column `rcdc_categories` gives
+  each one's category). Until 2026-12-17: 52 rows covering 53 of the 120. Accepted as the same condition although
   the names differ: Pneumonia for lower respiratory infections (GBD's cause is pneumonia and bronchiolitis), ALS for
   motor neuron disease (ALS is most of it), Epilepsy for idiopathic epilepsy (GBD counts epilepsy caused by another
   condition under that condition), Opioid Misuse and Addiction for opioid use disorders, Eczema / Atopic Dermatitis
   for atopic dermatitis, Coronary Heart Disease for ischemic heart disease, Dementia for Alzheimer's and other
   dementias.
 
-  Left out (67):
+  Left out of the first 120 (66; melanoma, listed here before, is now part of skin cancer):
   - NIH has only a broader category: chronic kidney disease (Kidney Disease), non-Hodgkin lymphoma (Lymphoma),
-    melanoma (Skin Cancer), ulcerative colitis (Inflammatory Bowel Disease; Crohn's disease has its own category),
+    ulcerative colitis (Inflammatory Bowel Disease; Crohn's disease has its own category),
     fatty liver disease (Liver Disease), genital herpes, syphilis and gonorrhea (Sexually Transmitted Infections),
     benign prostatic hyperplasia (Prostate Disease), kidney stones (Urologic Diseases), pulmonary arterial
     hypertension (Pulmonary Hypertension), preterm birth complications (Preterm, Low Birth Weight and Health of the
@@ -118,7 +136,24 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   funding is not a count, so there is no counting noise. Random seed 1825514938. The band around a trend line on the
   chart is its 90% confidence band.
 
-## Results (FY2025)
+## Results (FY2025, 176 diseases, since 2026-12-17)
+
+- Trend of the 56 common worldwide diseases. US burden: log10($M) = −1.093 + 0.562 × log10(DALYs), R² = 0.48.
+  Global burden: −1.316 + 0.487 ×, R² = 0.31.
+- Furthest below the trend, US burden: hepatitis A ($1M, 15×), peptic ulcer disease (7.8×), gallstones & biliary
+  disease (6.6×), migraine (6.5×), sudden infant death syndrome (4.9×), polycystic ovary syndrome (3.8×). Global burden:
+  hepatitis A (61×), peptic ulcer disease (14×), then the same. Furthest above, US burden: infertility (0.08×, $242M for
+  19k DALYs), Alzheimer's & other dementias (0.10×), neuroblastoma (0.16×), macular degeneration (0.18×), breast cancer
+  and Down syndrome (about 0.3×).
+
+  | Group | US burden: shortfall (90% range), rank | Global burden |
+  |---|---|---|
+  | Classic ME/CFS | 8.8× (5.1–14.3), 2nd | 9.1× (5.4–14.9), 3rd |
+  | All ME/CFS | 13.5× (9.2–19.7), 2nd of 60 | 13.5× (9.2–19.9), 3rd of 61 |
+  | Long COVID (RECOVER estimated) | 0.72× (0.5–1.0), 36th | 0.75× (0.5–1.1), 35th |
+  | Long COVID + classic ME/CFS | 0.86× (0.6–1.2), 31st | 0.85× (0.6–1.2), 34th |
+
+## Results (FY2025, 120 diseases, until 2026-12-17)
 
 - Trend of the 48 common worldwide diseases. US burden: log10($M) = −1.111 + 0.566 × log10(DALYs), R² = 0.52.
   Global burden: −1.370 + 0.498 ×, R² = 0.37. Ten times the burden goes with about 3–4 times the funding. Earlier

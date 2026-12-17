@@ -1,8 +1,8 @@
-<!-- Interactive "papers and trials per year, 24 diseases" chart for the catalog pages.
+<!-- Interactive "papers and trials per year" chart for the catalog pages.
      tools/build_catalog.py inserts this into docs/index.html and docs/sources.html, replacing
-     __DATA__ with {"trials": clinicaltrials/trials_per_year_*.csv and "papers": pubmed/pubs_per_year_long_*.csv
-     (24 diseases; papers = the `title` column), "more": expanded/per_year_*.csv (the other 107 of the 120
-     diseases; the 4 extra causes in that file are skipped), "burden": expanded/burden_interactive_2021-2025.json (DALYs, incl. ME/CFS and long COVID).
+     __DATA__ with {"more": expanded/per_year_*.csv (every disease of the burden chart, ME/CFS, long COVID and nine
+     conditions without a GBD estimate; trials weighted; since 2026-12-17), "burden": expanded/burden_interactive_2021-2025.json
+     (DALYs, incl. ME/CFS and long COVID).
      Colours and fonts come from the page's tokens. Classes and ids start with py-. -->
 <style>
 .py { display: grid; gap: 1rem; min-width: 0; font-family: var(--f-body); }
@@ -47,7 +47,7 @@
 .py button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
 </style>
 <div class="py" id="py">
-  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023; ME/CFS and long COVID: Rozendal, 2026. ME/CFS burden model." data-dl-ver="v13" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.">
+  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023; ME/CFS and long COVID: Rozendal, 2026. ME/CFS burden model." data-dl-ver="v14" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.">
     <div class="py-bar">
       <div class="py-seg" role="group" aria-label="Measure" data-k="m">
         <button type="button" data-v="papers" aria-pressed="true">Papers</button><button type="button" data-v="trials" aria-pressed="false">Trials</button>
@@ -76,19 +76,13 @@ const D = __DATA__;
 const q = (s) => root.querySelector(s);
 const Y0 = 1996, Y1 = 2025;  // 2026 is a partial year
 const YEARS = []; for (let y = Y0; y <= Y1; y++) YEARS.push(y);
-// Names in the 24-disease files -> labels in the 120-disease burden data
-const ALIAS = { "HIV": "HIV/AIDS", "ALS (rare ref.)": "ALS / motor neuron disease", "ME/CFS": "All ME/CFS (classic + post-COVID)",
-  "Long COVID": "Long COVID, incl. post-COVID ME", "Cystic fibrosis (rare ref.)": "Cystic fibrosis" };
 const SHORT = { "All ME/CFS (classic + post-COVID)": "ME/CFS", "Long COVID, incl. post-COVID ME": "Long COVID",
   "ALS / motor neuron disease": "ALS", "Pre-eclampsia & hypertensive disorders of pregnancy": "Pre-eclampsia",
   "Fatty liver disease (NAFLD/MASLD)": "Fatty liver disease", "Interstitial lung disease & sarcoidosis": "Interstitial lung disease" };
 const dalys = {}; D.burden.rows.forEach((r) => { dalys[r.label] = r.d; });
 const series = {}, put = (d, k, i, v) => { const s = series[d] = series[d] || { papers: YEARS.map(() => null), trials: YEARS.map(() => null) }; s[k][i] = v; };
-const key = (d) => ALIAS[d] || d;
-D.trials.forEach((r) => YEARS.forEach((y, i) => put(key(r.disease), "trials", i, r[String(y)])));
-D.papers.forEach((r) => { if (r.year >= Y0 && r.year <= Y1) put(key(r.disease), "papers", r.year - Y0, r.title); });
-// The 4 causes left out of the 120-disease comparison (no DALYs in the burden data) are left out here too.
-D.more.forEach((r) => { if (r.year >= Y0 && r.year <= Y1 && dalys[r.disease] != null) { put(r.disease, "papers", r.year - Y0, r.papers); put(r.disease, "trials", r.year - Y0, r.trials); } });
+// trials: weighted counts (a trial listing several conditions counts a share for each); empty = no figure (measles)
+D.more.forEach((r) => { if (r.year >= Y0 && r.year <= Y1) { put(r.disease, "papers", r.year - Y0, r.papers); put(r.disease, "trials", r.year - Y0, r.trials === "" || r.trials == null ? null : +r.trials); } });
 const ME_KEY = "All ME/CFS (classic + post-COVID)";
 const name = (d) => SHORT[d] || d;
 const all = Object.keys(series).sort((a, b) => (dalys[b] ?? -1) - (dalys[a] ?? -1) || a.localeCompare(b));
@@ -101,7 +95,7 @@ const colour = (d) => {
 };
 S.on.forEach(colour);
 const fmtD = (v) => v >= 1e6 ? (v / 1e6 >= 10 ? Math.round(v / 1e6) : (v / 1e6).toFixed(1)) + "M" : Math.round(v / 1e3) + "k";
-const fmt = (v) => v == null ? "–" : v.toLocaleString("en");
+const fmt = (v) => v == null ? "–" : (v >= 100 || Number.isInteger(v) ? Math.round(v) : +v.toFixed(1)).toLocaleString("en");  // weighted trials have fractions
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function pick() {
@@ -129,7 +123,7 @@ function draw() {
   q("#py-title").textContent = m === "papers" ? "Papers per year" : "Trials per year";
   q("#py-sub").textContent = m === "papers"
     ? "PubMed papers with the disease in the title, 1996–2025."
-    : "Interventional studies on ClinicalTrials.gov by start year, 1996–2025. Few trials were registered before 2005.";
+    : "Interventional trials on ClinicalTrials.gov by start year, weighted (a trial listing several conditions counts a share for each), 1996–2025. Few were registered before 2005.";
   const W = plot.clientWidth || 640, H = Math.round(Math.min(460, Math.max(290, W * 0.62))) + (window.dlExtra ? window.dlExtra(plot) : 0);  // taller in the square download
   const on = S.on.filter((d) => series[d] && series[d][m]);
   // type sizes: line labels and axis numbers, larger in the square download (readable for older eyes)
