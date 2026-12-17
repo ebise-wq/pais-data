@@ -28,6 +28,23 @@ Steps (as for papers):
   c. A search that fails (a) gets one fix, written down before its counts. If no search passes, the cause fails
      rule 3 for trials. With five or fewer trials in a set the share is noisy; the labels are reported in full.
 
+Round 2 (2026-12-17, the user's choices after seeing round 1, written down before its numbers): in round 1, 7 of 19
+searches fell below 80%, mostly because trials enrol several conditions at once, which no search can change. So:
+  - Trials are counted with weights for every disease (the rule of clean_trials.py, tested there on 171 labelled
+    trials): a trial whose brief title names the disease counts 1; otherwise it counts the share of its listed
+    conditions that match the disease ("hearing loss; dementia; cognitive impairment" counts 1/3 for dementia). For
+    the wider search the pattern is the base pattern OR the wider one; a trial it finds only through keywords or the
+    official title counts 0.
+  - Precision is then weighted the same way: the labelled trials of round 1 (same samples), each counting by its
+    weight; on topic 1, borderline 1/2, off topic 0.
+  - The bar for trials is 70% (papers stay at 80%), because trials enrol mixed groups far more often than titles
+    name them. The user chose it after the round 1 results were seen; reported as such.
+  - Completeness: the wider search replaces the base if its weighted count is more than half again the base's and
+    its added trials are at least 70% on topic (weighted).
+  - Fix of a bug in round 1: the hypertensive heart disease wider pattern now starts with ^, so its "not pulmonary"
+    look-ahead works as intended (sampled trials no longer in the wider set are left out of its share).
+  Step c stands: a search that fails gets no further fix here; its cause fails rule 3 for trials.
+
 Labelling guide: "o" on topic = the trial enrols people with the condition, or people at risk of it in a prevention or
 vaccine trial aimed at it; "b" borderline = partly about it (a mixed group of conditions such as a basket trial of
 solid tumours, "inflammatory bowel disease" for Crohn's, a combined vaccine against several diseases, or a closely
@@ -76,7 +93,7 @@ WIDE = {
     # 8 furthest below the trials trend
     "Acute glomerulonephritis": r"acute nephritis|nephritic syndrome|glomerulonephritis.{0,60}(streptococ|infect|acute)|"
                                 r"(streptococ|infect|acute).{0,60}glomerulonephritis",
-    "Hypertensive heart disease": r"(?=.*(hypertensi))(?=.*(left ventricular hypertrophy|\bLVH\b|heart failure|"
+    "Hypertensive heart disease": r"^(?=.*(hypertensi))(?=.*(left ventricular hypertrophy|\bLVH\b|heart failure|"
                                   r"cardiac remodel|cardiac hypertrophy|diastolic dysfunction))(?!.*pulmonary)",
     "Invasive non-typhoidal Salmonella": r"non.?typhoid(al)? salmonell|(?-i:\bNTS\b)|salmonella (enteritidis|typhimurium)",
     "Lymphatic filariasis": r"filari|diethylcarbamazine|triple.?drug (therapy|treatment|MDA)|hydrocele|lymph(o)?edema",
@@ -133,6 +150,7 @@ WIDE_Q = {
                         "disruptive behavior",
 }
 CHECK = list(WIDE)
+WIDE_ROUND1 = dict(WIDE, **{"Hypertensive heart disease": WIDE["Hypertensive heart disease"][1:]})
 
 # Labels, one letter per sampled trial in order (filled in after sampling).
 VERDICTS = {
@@ -223,6 +241,35 @@ def sets(name):
     return byid, base, wider
 
 
+def weight(s, pattern, exc):
+    """Round 2 weight: 1 if the brief title names the disease, else the share of listed conditions that match."""
+    P = parts(s); I = re.compile(pattern, re.I); E = re.compile(exc, re.I) if exc else None
+    if I.search(P["brief"]) and not (E and E.search(P["brief"])):
+        return 1.0
+    return sum(1 for c in P["cond"] if I.search(c)) / len(P["cond"]) if P["cond"] else 0.0
+
+
+def weighted():
+    """Round 2: weighted counts per year and weighted shares on topic, from the cached trials and round 1 labels."""
+    S = json.load(open(os.path.join(HERE, "cache", "trial_samples.json")))["diseases"]
+    score = {"o": 1.0, "b": 0.5, "x": 0.0}
+    out = {}
+    for n in CHECK:
+        sp = spec(n); byid, base, wider = sets(n)
+        both = f"(?:{sp['inc']})|(?:{WIDE[n]})"
+        wb = {k: weight(byid[k], sp["inc"], sp["exc"]) for k in base}
+        added = set(wider) - set(base)
+        wa = {k: weight(byid[k], both, sp["exc"]) for k in added}
+        v = VERDICTS.get(n, {}); e = S[n]; r = {}
+        for tag, W in (("base_sample", wb), ("added_sample", wa)):
+            pairs = [(W[k], score[c]) for k, c in zip(e.get(tag, []), v.get(tag, "")) if k in W]
+            tot = sum(w for w, _ in pairs)
+            r[tag] = round(sum(w * c for w, c in pairs) / tot, 2) if tot else ""
+        out[n] = {"base_w": round(sum(wb.values()) / 5, 2), "wider_w": round((sum(wb.values()) + sum(wa.values())) / 5, 2),
+                  "base_on_topic_w": r["base_sample"], "added_on_topic_w": r["added_sample"]}
+    return out
+
+
 def show(s):
     P = parts(s)
     return f"{P['brief'][:110]}  [{'; '.join(P['cond'])[:90]}]"
@@ -259,12 +306,15 @@ def write():
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["disease", "base_per_year", "wider_per_year", "base_on_topic", "base_labelled", "added_on_topic",
-                    "added_labelled", "wider_pattern", "seed"])
+                    "added_labelled", "base_weighted_per_year", "wider_weighted_per_year", "base_on_topic_weighted",
+                    "added_on_topic_weighted", "wider_pattern", "seed"])
+        Wt = weighted()
         for n, e in S["diseases"].items():
-            v = VERDICTS.get(n, {})
+            v = VERDICTS.get(n, {}); x = Wt[n]
             w.writerow([n, e["base_per_year"], e["wider_per_year"], share(v.get("base_sample", "")),
                         len(e["base_sample"]), share(v.get("added_sample", "")), len(e.get("added_sample", [])),
-                        WIDE[n], S["seed"]])
+                        x["base_w"], x["wider_w"], x["base_on_topic_w"], x["added_on_topic_w"], WIDE[n], S["seed"]])
+            print(f"   weighted: {x}")
             print(n, e["base_per_year"], e["wider_per_year"], share(v.get("base_sample", "")),
                   share(v.get("added_sample", "")))
         w.writerow([])
