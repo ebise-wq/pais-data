@@ -8,6 +8,9 @@
   That one holds a single commit (34f0494) that pooled Crohn's and UC into one IBD query. The
   later work replaced it by plotting Crohn's and UC separately, so it was left out on purpose.
   The other old `ccr-*` branches are fully contained in `main` and can be deleted.
+- `claude/sweet-mccarthy-newgz2` (2026-12-17) was left out on purpose, at the user's request: two commits (c15e413,
+  41b48d3) that compared the global ME/CFS model with the AIHW's Australian Burden of Disease Study 2026 (a paragraph
+  under "How much health is lost", a table in `global_burden/README.md`). Don't merge it.
 
 ## Catalog page
 - `docs/index.html` and the catalog section of `README.md` are generated. Do not edit them by hand.
