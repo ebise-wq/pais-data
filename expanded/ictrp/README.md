@@ -10,7 +10,8 @@ Iran, Australia/NZ, EU and others). WHO's ICTRP search portal combines them.
   Platform (ICTRP), exported 2026-11-19. ICTRP terms: attribute WHO ICTRP, show the processing date,
   no commercial use.
 - `analyse_ictrp.py` → `ictrp_vs_ctgov_2021-2025.csv` (31 diseases). It also prints the adjusted
-  ME/CFS shortfall table under Results.
+  ME/CFS shortfall table under Results. The column `ctgov_site_weighted_per_year` is the ClinicalTrials.gov
+  figure used on the site (weighted trials, pulled 2026-12-17; empty for measles), for reference only.
 
 ### ICTRP searches
 
@@ -54,19 +55,27 @@ How many more trials all registries hold than ClinicalTrials.gov (interventional
 Median of the 18 diseases with at least 20 ClinicalTrials.gov trials: 1.9× (1.8× without the two
 Chinese registries).
 
-Effect on ME/CFS: the trial shortfall from `../fits_2021-2025.csv` (7.7× below the 120-disease trend)
-is scaled by (comparator ratio ÷ ME/CFS ratio), assuming the 120 diseases gain like these 30.
+Common worldwide and low-income diseases gain about equally: median 2.1× for the 10 common worldwide diseases
+covered, 2.0× for the 20 mainly in low-income regions (1.8× for the 8 of those with at least 20 ClinicalTrials.gov
+trials). So the extra registries would move both groups up by about the same factor, and the trend lines would
+shift rather than tilt. This rests on 30 of the 176 diseases; the 56 diseases added on 2026-12-17 were not
+searched in ICTRP (no new exports were made).
 
-| Registries | Comparator ratio from | Comparator ratio | ME/CFS ratio | Shortfall, ClinicalTrials.gov | Shortfall, adjusted |
+Effect on ME/CFS (updated 2026-12-17): the trial shortfall of all ME/CFS on the 176-disease chart (8.8× below
+the trend of the common worldwide diseases, 90% range 5.4–14.2; weighted trials) is scaled by (comparator ratio ÷
+ME/CFS ratio), assuming the 176 diseases gain like these 30. The range is scaled the same way.
+
+| Registries | Comparator ratio from | Comparator ratio | ME/CFS ratio | Shortfall, ClinicalTrials.gov | Shortfall, adjusted (90% range) |
 |---|---|---|---|---|---|
-| All registries | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.89 | 2.49 | 7.7× | **5.8×** |
-| All registries | median of the 6 original comparators covered | 1.91 | 2.49 | 7.7× | 5.9× |
-| Without ChiCTR and ITMCTR | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.76 | 1.77 | 7.7× | **7.7×** |
-| Without ChiCTR and ITMCTR | median of the 6 original comparators covered | 1.82 | 1.77 | 7.7× | 7.9× |
+| All registries | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.89 | 2.49 | 8.8× | **6.7×** (4.1–10.8) |
+| All registries | median of the 6 original comparators covered | 1.91 | 2.49 | 8.8× | 6.8× (4.2–10.9) |
+| Without ChiCTR and ITMCTR | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.76 | 1.77 | 8.8× | **8.8×** (5.4–14.2) |
+| Without ChiCTR and ITMCTR | median of the 6 original comparators covered | 1.82 | 1.77 | 8.8× | 9.1× (5.6–14.6) |
 
 ME/CFS gains more than most diseases only because of the two Chinese registries, which hold many
 traditional-medicine trials labelled "chronic fatigue syndrome". So the trial shortfall is about
-6–8× whichever way it is counted, against 7.7× from ClinicalTrials.gov alone.
+7–9× whichever way it is counted, against 8.8× from ClinicalTrials.gov alone. (Until 2026-12-17, against the
+120-disease trend with unweighted trials: 7.7× from ClinicalTrials.gov, 5.8× and 7.7× adjusted.)
 
 ## Caveats
 

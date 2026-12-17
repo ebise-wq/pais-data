@@ -151,7 +151,7 @@
           "title": "Trials in all registries (WHO ICTRP)",
           "folder": "expanded/ictrp/",
           "readme": "expanded/ictrp/README.md",
-          "finding": "ClinicalTrials.gov misses trials registered elsewhere. All registries hold 2.5× as many ME/CFS trials (1.8× without the two Chinese registries), against a median of 1.9× for 18 comparison diseases. Adjusted for this, the ME/CFS trial shortfall is about 6–8×.",
+          "finding": "ClinicalTrials.gov misses trials registered elsewhere. For 18 diseases with enough trials, all registries hold a median of 1.9× as many; common worldwide and low-income diseases gain about equally. ME/CFS gains 2.5× (1.8× without the two Chinese registries). Adjusted for this, the ME/CFS trial shortfall on the 176-disease chart is 6.7–8.8× instead of 8.8×. No new registry data: 30 of the 176 diseases are covered.",
           "charts": [],
           "data": [
             {

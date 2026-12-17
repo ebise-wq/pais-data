@@ -2,9 +2,9 @@
 
 How much research do ME/CFS and long COVID get, compared with other diseases of similar burden?
 This repo holds the data pulls, scripts and charts: papers (PubMed), trials (ClinicalTrials.gov and
-WHO ICTRP), trial sponsors, and disease burden (GBD 2023 DALYs) for up to 120 comparison diseases.
+WHO ICTRP), trial sponsors, and disease burden (GBD 2023 DALYs) for up to 176 comparison diseases.
 
-**Browse everything on one page:** https://ebise-wq.github.io/pais-data/ (every chart and data
+**Browse everything on one page:** https://data.howtosolveadisease.org/ (every chart and data
 file, with short notes and download links). It is served by GitHub Pages from
 [`docs/index.html`](docs/index.html) on `main` (Settings → Pages → Deploy from a branch → `main`,
 folder `/docs`).
@@ -13,7 +13,7 @@ folder `/docs`).
 
 | Folder | What is in it |
 |---|---|
-| [`expanded/`](expanded/) | Main analysis: research vs burden for 120 diseases, with clean-up checks |
+| [`expanded/`](expanded/) | Main analysis: research vs burden for 176 diseases, with search checks |
 | [`expanded/ictrp/`](expanded/ictrp/) | Trials in all registries (WHO ICTRP) vs ClinicalTrials.gov; ME/CFS trial criteria |
 | [`sex/`](sex/) | Does research differ by which sex a disease mostly affects? |
 | [`analysis/`](analysis/) | First 13-disease comparison, trial sponsor types, long COVID trials over time |
@@ -27,7 +27,7 @@ Each folder has its own README with methods, choices and caveats.
 ## Running the scripts
 
 Run everything from the repo root, for example `python3 -I expanded/analyse.py`. Scripts need
-Python 3 with matplotlib; the `sex/` scripts also need pandas, numpy and statsmodels. Fetch scripts
+Python 3 with matplotlib; the `sex/` scripts also need pandas, numpy, scipy and statsmodels. Fetch scripts
 call the PubMed and ClinicalTrials.gov APIs and keep raw pages in `cache/` folders, which are not
 committed. Data files carry the date they were pulled in their name.
 
@@ -93,7 +93,7 @@ Notes: [`burden_countries/README.md`](burden_countries/README.md)
 
 #### Trials in all registries (WHO ICTRP)
 
-ClinicalTrials.gov misses trials registered elsewhere. All registries hold 2.5× as many ME/CFS trials (1.8× without the two Chinese registries), against a median of 1.9× for 18 comparison diseases. Adjusted for this, the ME/CFS trial shortfall is about 6–8×.
+ClinicalTrials.gov misses trials registered elsewhere. For 18 diseases with enough trials, all registries hold a median of 1.9× as many; common worldwide and low-income diseases gain about equally. ME/CFS gains 2.5× (1.8× without the two Chinese registries). Adjusted for this, the ME/CFS trial shortfall on the 176-disease chart is 6.7–8.8× instead of 8.8×. No new registry data: 30 of the 176 diseases are covered.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#ictrp
 
