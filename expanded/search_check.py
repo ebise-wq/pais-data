@@ -5,7 +5,7 @@ hypertensive heart disease, invasive Salmonella and presbyopia ones, counted onc
 see ../expanded/README.md).
 
 Run from the repo root:
-  python3 -I expanded/search_check.py --sample   counts + random samples -> cache/search_samples.json, titles printed
+  python3 -I expanded/search_check.py --sample [--round2]   counts + random samples -> cache/, titles printed
   python3 -I expanded/search_check.py            samples + verdicts (VERDICTS below) -> search_checks_2026-12-17.csv
 
 Labelling guide (fixed with the searches): "o" on topic = research on the condition itself (cause, mechanism, lab or
@@ -89,10 +89,50 @@ CHECK = {
 }
 
 # verdicts per sample, one letter per title in sample order (o / b / x), filled in after reading the titles
-VERDICTS = {}
+VERDICTS = {
+    "COVID-19": {"base_sample": "xxxooxxboxooooxobxooxoxoo"},
+    "Multiple sclerosis": {"base_sample": "ooooooob" + "o" * 17},
+    "Leprosy": {"base_sample": "o" * 25},
+    "Breast cancer": {"base_sample": "o" * 25},
+    "Fatty liver disease (NAFLD/MASLD)": {"base_sample": "o" * 25},
+    "Melanoma": {"base_sample": "boooooooob" "oooxo" "oooxo" "ooboo"},
+    "Infertility": {"base_sample": "oooooobooo" "ooooooooob" "booob"},
+    "Glaucoma": {"base_sample": "oooob" + "o" * 20},
+    "Hypertensive heart disease": {"base_sample": "o" * 23 + "bb", "added_sample": "oobooooooo" "boooxoooxo" "ooboo"},
+    "Invasive non-typhoidal Salmonella": {"base_sample": "ooob" + "o" * 11 + "b" + "o" * 6 + "boo",
+                                          "added_sample": "bbbooooobo" "bbbbbxbxob" "bboxo"},
+    "Presbyopia": {"base_sample": "o" * 25},
+    "Sudden infant death syndrome": {"base_sample": "ob" + "o" * 8 + "b" + "o" * 10 + "bxoo"},
+    "Premenstrual syndrome": {"base_sample": "o" * 11 + "b" + "o" * 13},
+    "Neonatal encephalopathy": {"base_sample": "o" * 25},
+    "Acute glomerulonephritis": {"base_sample": "o" * 25, "added_sample": "bxobxboxox" "xoboxoboox" "xxoxx"},
+    "Pyoderma (impetigo, skin abscess)": {"base_sample": "oxooxxxoxo" "bxboxxxxxo" "xxooo",
+                                          "added_sample": "bbbbbbbbbb" "bbbxbbbbbx" "bxbbb"},
+    "ME/CFS": {"base_sample": "o" * 10 + "bb" + "o" * 13},
+    "Tension-type headache": {"base_sample": "ooooooooob" "oooobbbb" "ooooo" "bb"},
+    "Conduct disorder": {"base_sample": "o" * 21 + "bb" + "oo", "added_sample": "xbbbobbbxb" "bbbbbbxxob" "obbox"},
+}
+
+# Round 2 (rule 3c): one fix for each search that failed precision in round 1, written before counting. COVID-19:
+# most off-topic titles named the pandemic as a time or setting; pyoderma: non-infectious folliculitis, impetigo
+# herpetiformis (a form of psoriasis) and dogs.
+COVID_CTX = ("pandemic*[ti] OR lockdown*[ti] OR \"COVID-19 era\"[ti] OR \"COVID era\"[ti] OR \"COVID-19 outbreak\"[ti] OR "
+             "\"COVID-19 crisis\"[ti] OR \"post-COVID-19 world\"[ti]")
+PYO2 = ("(" + q("impetigo", "skin abscess", "skin abscesses", "cutaneous abscess", "cutaneous abscesses",
+                "bacterial folliculitis", "staphylococcal folliculitis") +
+        " OR furuncul*[ti] OR carbuncle*[ti] OR (pyoderma[ti] NOT gangrenosum[ti])) NOT (herpetiformis[ti] OR "
+        "canine[ti] OR dog[ti] OR dogs[ti] OR \"impetigo-like\"[ti])")
+CHECK2 = {
+    "COVID-19": (f"({M['COVID-19']['pm']}) NOT ({COVID_CTX})",
+                 f"({M['COVID-19']['pm']} OR coronavirus[ti] OR nCoV[ti]) NOT ({COVID_CTX})"),
+    "Pyoderma (impetigo, skin abscess)": (PYO2, PYO2 + " OR " + q(
+        "skin and soft tissue infection", "skin and soft tissue infections", "SSTI", "SSTIs",
+        "bacterial skin infection", "bacterial skin infections")),
+}
+VERDICTS2 = {}
 
 E = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-SAMPLES = os.path.join(HERE, "cache", "search_samples.json")
+SAMPLES = {1: os.path.join(HERE, "cache", "search_samples.json"), 2: os.path.join(HERE, "cache", "search_samples2.json")}
 
 
 def get(url):
@@ -112,21 +152,33 @@ def sample(term, rng):
     n = int(get(E + "esearch.fcgi?" + urllib.parse.urlencode({"db": "pubmed", "term": term, "retmode": "json",
                                                                "retmax": 0}))["esearchresult"]["count"])
     picks = sorted(rng.sample(range(n), min(N, n)))
+    parts = [(term, 0, n)]
+    if n > 9999:   # PubMed pages only to 9,999: split into months; a pick's position is mapped into its month
+        parts, start = [], 0
+        for y in range(2021, 2026):
+            for m in range(1, 13):
+                t = f"({term}) AND {y}/{m:02d}[edat]"
+                time.sleep(0.4)
+                k = int(get(E + "esearch.fcgi?" + urllib.parse.urlencode({"db": "pubmed", "term": t, "retmode": "json",
+                                                                           "retmax": 0}))["esearchresult"]["count"])
+                parts.append((t, start, k)); start += k
+        picks = sorted(rng.sample(range(start), min(N, start)))
     ids = []
     for p in picks:
+        t, s0, _ = next(x for x in parts if x[1] <= p < x[1] + x[2])
         time.sleep(0.4)
-        ids += get(E + "esearch.fcgi?" + urllib.parse.urlencode({"db": "pubmed", "term": term, "retmode": "json",
-                                                                 "retmax": 1, "retstart": p}))["esearchresult"]["idlist"]
+        ids += get(E + "esearch.fcgi?" + urllib.parse.urlencode({"db": "pubmed", "term": t, "retmode": "json",
+                                                                 "retmax": 1, "retstart": p - s0}))["esearchresult"]["idlist"]
     time.sleep(0.4)
     s = get(E + "esummary.fcgi?" + urllib.parse.urlencode({"db": "pubmed", "id": ",".join(ids), "retmode": "json"}))
     return [(i, s["result"][i]["title"]) for i in ids]
 
 
-def do_sample():
+def do_sample(rnd):
     seed = secrets.randbits(32)
     rng = random.Random(seed)
     out = {"seed": seed, "diseases": {}}
-    for name, (base, wide) in CHECK.items():
+    for name, (base, wide) in (CHECK if rnd == 1 else CHECK2).items():
         nb = pubmed_count(f"({base}) AND {YRS}") / 5
         nw = pubmed_count(f"({wide}) AND {YRS}") / 5 if wide else None
         rec = {"base": base, "wide": wide, "base_per_year": nb, "wide_per_year": nw,
@@ -134,7 +186,7 @@ def do_sample():
         if nw and nw > 1.5 * nb:   # rule 3b: only when the wider search adds more than half again
             rec["added_sample"] = sample(f"({wide}) NOT ({base})", rng)
         out["diseases"][name] = rec
-        json.dump(out, open(SAMPLES, "w"), indent=1)
+        json.dump(out, open(SAMPLES[rnd], "w"), indent=1)
         print(f"\n== {name}: base {nb:.1f}/yr, wider {nw:.1f}/yr ({nw / nb:.2f}x)", flush=True)
         for part in ("base_sample", "added_sample"):
             for k, (pmid, t) in enumerate(rec.get(part, []), 1):
@@ -142,32 +194,39 @@ def do_sample():
 
 
 def write():
-    S = json.load(open(SAMPLES))
     rows, summ = [], []
-    for name, rec in S["diseases"].items():
-        res = {}
-        for part in ("base_sample", "added_sample"):
-            if part not in rec:
-                continue
-            v = VERDICTS[name][part]
-            assert len(v) == len(rec[part]), (name, part)
-            res[part] = (v.count("o") + 0.5 * v.count("b")) / len(v)
-            for (pmid, t), x in zip(rec[part], v):
-                rows.append([name, part.split("_")[0], pmid, t, {"o": "on topic", "b": "borderline", "x": "off topic"}[x]])
-        summ.append((name, rec["base_per_year"], rec["wide_per_year"], res.get("base_sample"), res.get("added_sample")))
+    for rnd, verdicts in ((1, VERDICTS), (2, VERDICTS2)):
+        if not os.path.exists(SAMPLES[rnd]):
+            continue
+        S = json.load(open(SAMPLES[rnd]))
+        for name, rec in S["diseases"].items():
+            res = {}
+            for part in ("base_sample", "added_sample"):
+                if part not in rec:
+                    continue
+                v = verdicts[name][part]
+                assert len(v) == len(rec[part]), (name, part)
+                res[part] = (v.count("o") + 0.5 * v.count("b")) / len(v)
+                for (pmid, t), x in zip(rec[part], v):
+                    rows.append([name, rnd, part.split("_")[0], pmid, t,
+                                 {"o": "on topic", "b": "borderline", "x": "off topic"}[x]])
+            summ.append([name, rnd, rec["base_per_year"], rec["wide_per_year"], round(res["base_sample"], 2),
+                         "" if "added_sample" not in res else round(res["added_sample"], 2), rec["base"], rec["wide"],
+                         S["seed"]])
     with open(os.path.join(HERE, "search_checks_2026-12-17.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["disease", "base_per_year", "wider_per_year", "base_on_topic", "added_on_topic", "base_search",
-                    "wider_search", "seed"])
-        for name, nb, nw, pb, pa in summ:
-            w.writerow([name, nb, nw, round(pb, 2), "" if pa is None else round(pa, 2), S["diseases"][name]["base"],
-                        S["diseases"][name]["wide"], S["seed"]])
+        w.writerow(["disease", "round", "base_per_year", "wider_per_year", "base_on_topic", "added_on_topic",
+                    "base_search", "wider_search", "seed"])
+        w.writerows(summ)
         w.writerow([])
-        w.writerow(["disease", "sample", "pmid", "title", "verdict"])
+        w.writerow(["disease", "round", "sample", "pmid", "title", "verdict"])
         w.writerows(rows)
     for s in summ:
-        print(s)
+        print(s[:6])
 
 
 if __name__ == "__main__":
-    do_sample() if "--sample" in sys.argv else write()
+    if "--sample" in sys.argv:
+        do_sample(2 if "--round2" in sys.argv else 1)
+    else:
+        write()
