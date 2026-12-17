@@ -180,11 +180,16 @@
   "Data & Graphs · How To Solve A Disease?" (no quotes; the Substack name joined with no-break spaces, so Signal's
   two title lines beside the image break after "·"; topic pages: "<section> · Data & Graphs"), and the
   description, shown under the image, is "by Siebe Rozendal".
-  The image, `docs/preview.png` (1200 × 630), is only the 120-disease papers-vs-burden scatter with ME/CFS and
-  long COVID labelled, no title text. Small previews in Signal, WhatsApp and iMessage crop the middle
+  The overview's image, `docs/preview.png` (1200 × 630), is only the 176-disease papers-vs-burden scatter with ME/CFS and
+  long COVID labelled, no title text (also used by /mycountry). Small previews in Signal, WhatsApp and iMessage crop the middle
   630 × 630 square, so labels and axis names stay inside it; only dots reach past it.
   Remake it with `python3 -I tools/make_preview.py` if the title, tagline or data change. It works only once
   merged into `main`, since the tags use the site URL.
+  Every other page has its own picture (v109, user's request): `docs/previews/<page>.png`, made by
+  `python3 -I tools/make_previews.py` from the built pages (the page's main chart as on its overview card, on the glow,
+  no title; country pages: their first panel laid out two by two as in the square download; catalog `"preview"`
+  overrides `"thumb"`, e.g. the global model page uses its flowchart). `head()` links a page's picture when the file
+  exists. Re-run it after a chart changes (build, make_previews, build), like the thumbnails.
 - Search engines (v43): every page has a canonical URL and og:url (from `"site"`), topic pages a description cut
   from their finding (155 characters), and JSON-LD: the overview a WebSite (author a Person whose `sameAs` lists
   the blog, X and LinkedIn), topic pages with data files a Dataset with each CSV as a DataDownload (for Google
@@ -375,7 +380,11 @@
   v108: NIH `MATCH` rule applied to the 56 (8 rows added, incl. skin cancer = melanoma + non-melanoma by rule 2; 60
   rows); per-year chart from one file for 187 diseases (`expanded/fetch_per_year.py` reuses `build_data.py`'s list and
   weighted trial rules for all years; the fragment's data map is {"more", "burden"}).
-  Still to do: Horizon Europe labels, sex analysis, sponsor_class, ICTRP, preview image, thumbnails, other findings.
+  v109: sex analysis on 176 (labels for the 56 coded by hand as best guesses; reads the interactive JSON; charts now
+  interactive, `sex/sex_interactive.html`, classes `sxi-`, the PNGs old); ICTRP rescaled to the 176 chart with the
+  existing exports only (user: no new ICTRP pulls); per-page link previews; thumbnails redrawn.
+  Still to do: Horizon Europe labels, sponsor_class (the commercial-sponsor comparison uses the 120's 10–30M DALY
+  diseases and unchecked searches; with 176: 27 diseases, measles out of trials; asked the user), other findings.
   The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
 
 ## Model citation (v93, user's request)

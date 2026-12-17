@@ -1,6 +1,6 @@
 """Link preview image (Open Graph / X card) for the site: docs/preview.png, 1200 x 630.
 
-Only the 120-disease scatter (papers per year against disease burden), with ME/CFS in peach and long
+Only the 176-disease scatter (120 until 2026-12-17) (papers per year against disease burden), with ME/CFS in peach and long
 COVID in violet; the card's own text gives the title and byline (og:title, og:description in
 tools/build_catalog.py). Small previews (Signal, WhatsApp, iMessage) crop the middle 630 x 630 square,
 so the labels and axis names sit inside it (x 285-915); only dots reach past it.
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager, patheffects
 
-VERSION = 3
+VERSION = 4
 W, H = 1200, 630
 INK, MUTED, FAINT = "#e9efe9", "#a7bdb2", "#7e978b"
 MINT, PEACH, VIOLET = "#9fd8b5", "#f2b880", "#b48cf0"

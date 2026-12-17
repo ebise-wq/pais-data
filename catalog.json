@@ -581,6 +581,11 @@
       "thumb": {
         "dl": "global-mecfs-people",
         "whole": true
+      },
+      "preview": {
+        "dl": "mecfs-model-flowchart",
+        "whole": true,
+        "vw": 760
       }
     },
     {

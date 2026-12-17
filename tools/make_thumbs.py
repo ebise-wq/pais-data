@@ -36,7 +36,8 @@ def wide_of(path):
     return os.path.join(d, "wide", f)
 
 
-def from_png(path):
+def crop_png(path):
+    """A chart PNG without its drawn title and credit rows (its landscape copy if it has one), still transparent."""
     wide = os.path.exists(wide_of(path))
     im = Image.open(wide_of(path) if wide else path).convert("RGBA")
     w, h = im.size
@@ -59,6 +60,11 @@ def from_png(path):
         im = im.crop((0, max(0, best[0] - int(h * 0.03)), w, int(h * 0.865)))
     else:
         im = im.crop((0, int(h * 0.14), w, int(h * 0.82)))   # leave out the drawn title and the credit rows
+    return im
+
+
+def from_png(path):
+    im = crop_png(path)
     base = Image.new("RGBA", im.size, BG + (255,))
     base.alpha_composite(im)
     return fit(base.convert("RGB"), BG)
