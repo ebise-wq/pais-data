@@ -139,6 +139,36 @@ A search that failed got one fix, also written down before counting.
 - Only paper searches were checked. The trials searches were not: hypertensive heart disease's trials search still
   names only the disease (1 trial a year).
 
+### Trials search check (2026-12-17, user's request)
+
+Same steps and thresholds, written down before counting (`trial_check.py` → `trial_checks_2026-12-17.csv`): the 8
+diseases furthest below and the 8 furthest above the trials trend, ME/CFS, tension-type headache and conduct disorder.
+The wider search also looks in keywords and titles, and searches all fields with extra terms. Sets of 25 or fewer
+trials were labelled in full. The base counts reproduce the published ones (for example MS 147.2 a year against 146.8).
+
+| Disease | Trials a year: search → wider | On topic | Added by the wider search, on topic | By the rule |
+|---|---|---|---|---|
+| Hypertensive heart disease | 1.0 → 12.2 | 50% (5 trials, all mixed) | 18% | Fails |
+| Invasive non-typhoidal Salmonella | 0.4 → 1.2 | 50% (2 trials) | 50% (4) | Fails |
+| Lymphatic filariasis | 0.6 → 41.2 | 50% (3, all mixed) | 0% (lymphoedema after cancer) | Fails |
+| Measles | 2.6 → 11.4 | 58% (13; most are combined vaccines) | 14% | Fails |
+| Melanoma | 135.2 → 146.0 | 48% (basket trials of many cancers, uveal melanoma) | – | Fails |
+| Conduct disorder | 7.6 → 13.0 | 54% (mostly mixed behaviour problems, ADHD) | 30% | Fails |
+| ME/CFS | 10.4 → 16.2 | 78% (mostly mixed with long COVID or fibromyalgia) | 24% | Fails (just) |
+| Non-Hodgkin lymphoma, Crohn's disease | 375 → 416, 70.6 → 122.6 | 80%, 80% | –, 38% | Pass; search stands |
+| Infertility | 91.0 → 140.6 | 94% | 84% | Wider search replaces it |
+| Breast cancer, prostate cancer, multiple myeloma | under half again | 84%, 90%, 84% | – | Pass |
+| Multiple sclerosis, hepatitis A, cysticercosis, food-borne trematodes, tension-type headache | under half again (TTH exactly 1.5×) | 98%, 93%, 100%, 100%, 86% | – | Pass |
+| Acute glomerulonephritis | 0 → 0.2 | – | 1 trial, mixed | No trials either way |
+
+- Unlike titles, trials often enrol several conditions at once (basket trials, combined vaccines, "behaviour
+  problems"), and borderline counts half, so many searches fall below 80% even when they find the right trials.
+  Search fixes cannot change that: the trials themselves are mixed. Seven of 19 fail; by the rule as written, they
+  would leave the trials comparison. That outcome is not applied yet (it would remove ME/CFS from its own chart);
+  the counting method for trials needs a decision first.
+- The hypertensive heart disease wider pattern was meant to leave out pulmonary hypertension, but its look-ahead was
+  not anchored, so pulmonary hypertension trials got in. Without them, 26% of the added trials are on topic: still a fail.
+
 ### Results
 
 | All ME/CFS | 120 diseases | 176 diseases |

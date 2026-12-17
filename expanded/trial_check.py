@@ -135,7 +135,27 @@ WIDE_Q = {
 CHECK = list(WIDE)
 
 # Labels, one letter per sampled trial in order (filled in after sampling).
-VERDICTS = {}
+VERDICTS = {
+    "Acute glomerulonephritis": {"base_sample": "", "added_sample": "b"},
+    "Hypertensive heart disease": {"base_sample": "bbbbb", "added_sample": "xxxxxxooxxxobxoxxxxxxxxxx"},
+    "Invasive non-typhoidal Salmonella": {"base_sample": "ox", "added_sample": "xxoo"},
+    "Lymphatic filariasis": {"base_sample": "bbb", "added_sample": "xxxxxxxxxxxxxxxxxxxxxxxxx"},
+    "Hepatitis A": {"base_sample": "ooooboo"},
+    "Cysticercosis": {"base_sample": "ooo"},
+    "Measles": {"base_sample": "bbbbbobbbbbob", "added_sample": "xxxxbbxbxoxxbxxxbxxxxxxxx"},
+    "Food-borne trematodiases": {"base_sample": "ooo", "added_sample": "xx"},
+    "Multiple sclerosis": {"base_sample": "ooooooooboooooooooooooooo"},
+    "Breast cancer": {"base_sample": "booobobooobbbooooobbooooo"},
+    "Non-Hodgkin lymphoma": {"base_sample": "obooooobooobobbboboxooboo"},
+    "Crohn's disease": {"base_sample": "booobboobooooooobboboobbb", "added_sample": "bbbbbbxxxbobxbbxxbbbbbbxb"},
+    "Melanoma": {"base_sample": "bbbbobbbbboxxoobxxbbbbbbx"},
+    "Prostate cancer": {"base_sample": "obobooobooooobooooooooboo"},
+    "Infertility": {"base_sample": "ooooooooboooooooooooboobo", "added_sample": "oooobooxoooooxoxooboooooo"},
+    "Multiple myeloma": {"base_sample": "oboooobobooooooboxboooobo"},
+    "ME/CFS": {"base_sample": "obooboooxoobbbboooboooobb", "added_sample": "bxbbxxxbbbxxbbbxxxbbxbxxx"},
+    "Tension-type headache": {"base_sample": "oooboobooooobooooobobbobo"},
+    "Conduct disorder": {"base_sample": "bxoxobbbbbboxbbobbbbbxboo", "added_sample": "bbxbbbbbbxxxbbbxxbxbbxxbx"},
+}
 
 
 def get(p):

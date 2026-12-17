@@ -1,0 +1,515 @@
+disease,base_per_year,wider_per_year,base_on_topic,base_labelled,added_on_topic,added_labelled,wider_pattern,seed
+Acute glomerulonephritis,0.0,0.2,,0,0.5,1,"acute nephritis|nephritic syndrome|glomerulonephritis.{0,60}(streptococ|infect|acute)|(streptococ|infect|acute).{0,60}glomerulonephritis",3233033119
+Hypertensive heart disease,1.0,12.2,0.5,5,0.18,25,(?=.*(hypertensi))(?=.*(left ventricular hypertrophy|\bLVH\b|heart failure|cardiac remodel|cardiac hypertrophy|diastolic dysfunction))(?!.*pulmonary),3233033119
+Invasive non-typhoidal Salmonella,0.4,1.2,0.5,2,0.5,4,non.?typhoid(al)? salmonell|(?-i:\bNTS\b)|salmonella (enteritidis|typhimurium),3233033119
+Lymphatic filariasis,0.6,41.2,0.5,3,0.0,25,filari|diethylcarbamazine|triple.?drug (therapy|treatment|MDA)|hydrocele|lymph(o)?edema,3233033119
+Hepatitis A,1.4,2.0,0.93,7,,0,hep(atitis)?.?a vaccin|havrix|vaqta|twinrix|epaxal|healive|hepatitis a (and|/|&) ?b|(?-i:\bHepA\b),3233033119
+Cysticercosis,0.6,0.6,1.0,3,,0,taenia|taeniasis|tapeworm,3233033119
+Measles,2.6,11.4,0.58,13,0.14,25,morbilli|rubeola|(?-i:\bMMR|\bMR\b|MMRV)|measles.?rubella|priorix|m-m-r,3233033119
+Food-borne trematodiases,0.6,1.0,1.0,3,0.0,2,liver fluke|lung fluke|trematod|triclabendazole|\bflukes?\b,3233033119
+Multiple sclerosis,147.2,164.0,0.98,25,,0,relapsing.?remitting|(?-i:\bRRMS\b|\bSPMS\b|\bPPMS\b|\bRMS\b)|radiologically isolated|demyelinat,3233033119
+Breast cancer,700.8,792.6,0.84,25,,0,"mammary (carcinoma|tumou?r)|(?-i:\bTNBC\b)|breast malignan|(?-i:HER2).{0,3}positive",3233033119
+Non-Hodgkin lymphoma,375.0,415.6,0.8,25,,0,(?-i:DLBCL)|diffuse large b|follicular lymph|mantle cell|marginal zone|burkitt|t.?cell lymph|small lymphocytic|lymphoplasmacytic|waldenstr|mycosis fungoides|sezary,3233033119
+Crohn's disease,70.6,122.6,0.8,25,0.38,25,inflammatory bowel disease|(?-i:\bIBD\b)|perianal fistul,3233033119
+Melanoma,135.2,146.0,0.48,25,,0,melanocytic (neoplasm|tumou?r),3233033119
+Prostate cancer,305.2,333.2,0.9,25,,0,"castrat.{0,20}resistant|(?-i:mCSPC|nmCRPC)|prostatic (adeno)?carcinoma|prostatic neoplasm|(?-i:\bPSMA\b)",3233033119
+Infertility,91.0,140.6,0.94,25,0.84,25,embryo transfer|ovarian stimulation|fertility treatment|male factor|azoospermi|recurrent implantation failure|poor ovarian response|intrauterine insemination|(?-i:\bIUI\b)|frozen.?thawed embryo|oocyte,3233033119
+Multiple myeloma,161.0,166.4,0.84,25,,0,plasma cell (myeloma|neoplasm)|(?-i:\bRRMM\b|\bNDMM\b)|smou?ldering,3233033119
+ME/CFS,10.4,16.2,0.78,25,0.24,25,chronic fatigue|post.?viral fatigue|(?-i:\bSEID\b),3233033119
+Tension-type headache,9.2,13.8,0.86,25,,0,(?=.*headache)(?=.*(tension|muscle contraction|pericranial|myofascial)),3233033119
+Conduct disorder,7.6,13.0,0.54,25,0.3,25,conduct problem|conduct disorders|antisocial behavio|callous.?unemotional|disruptive behavio,3233033119
+
+disease,sample,nct_id,title [conditions],verdict
+Acute glomerulonephritis,added,NCT04846010,"Recovering Damaged Cells for Sequelae Caused by COVID-19, SARS-CoV-2  [Sequelae of; Infection; Post Infection Glomerulonephritis; Post-Infectious Peripheral Neur]",borderline
+Hypertensive heart disease,base,NCT04682977,"Piloting the IPROACTIF Program to Preserve Functioning and Prevent Cognitive Decline  [Heart Disease (Coronary Artery Disease, Ischemic Heart Disease, Hypertensive Heart Disease]",borderline
+Hypertensive heart disease,base,NCT05994729,Impact of Renal Denervation in Patients With Coronary Microvascular Dysfunction: Study Design and Rationale  [Coronary Microvascular Dysfunction; Resistant Hypertension; Hypertensive Heart Disease],borderline
+Hypertensive heart disease,base,NCT06186102,Polyamine Treatment in Elderly Patients With Coronary Artery Disease  [Ischemic Heart Disease; Myocardial Infarction; Cardiovascular Diseases; Hypertensive Heart],borderline
+Hypertensive heart disease,base,NCT06663280,Positive Care Effect of the Digital Health Assistant ADELE Blood Pressure for Hypertension Patients  [Essential (Primary) Hypertension; Hypertensive Heart Disease With (Congestive) Heart Failu],borderline
+Hypertensive heart disease,base,NCT07270718,"The Influence of Beetroot Powder at a Dose of 20 g on Blood Pressure, Microcirculation, and Biochemical Marker  [Hypertensive Heart Disease Without (Congestive) Heart Failure]",borderline
+Hypertensive heart disease,added,NCT05765903,"UM CRMC RecuR Score Pilot  [Patient Readmission; Pulmonary Disease, Chronic Obstructive; Heart Failure; Diabetes Melli]",off topic
+Hypertensive heart disease,added,NCT07008365,The Role of intraABDOminal Pressure and Point Of Care UltraSound to Guide Decongestive Therapy in Heart Failur  [Acute Heart Failure; Congestive Heart Failure; Intraabdominal Hypertension; Cardio-Renal S],off topic
+Hypertensive heart disease,added,NCT04636892,"Evaluating Infrasonic Hemodynography  [Aortic Stenosis; Mitral Regurgitation; Pulmonary Hypertension; Heart Failure, Systolic; Ca]",off topic
+Hypertensive heart disease,added,NCT06575205,Patient Education Video to Reduce OTC NSAIDs  [Chronic Kidney Diseases; Heart Failure; Hypertension],off topic
+Hypertensive heart disease,added,NCT05574699,"Social Risk Score, Clinical Decision Support Tool and Closed Loop Referral for Social Risk Screen and Referral  [Chronic Disease; Diabetes Mellitus; Hypertension; Congestive Heart Failure]",off topic
+Hypertensive heart disease,added,NCT07606183,Effects of Different Forms of a Natural Heart Hormone on Blood Pressure and Fluid Balance in Healthy Volunteer  [Heart Failure; Hypertension; Kidney Failure],off topic
+Hypertensive heart disease,added,NCT05593055,"Mineralocorticoid Receptor, Coronary Microvascular Function, and Cardiac Efficiency in Hypertension  [Hypertension; Left Ventricular Hypertrophy]",on topic
+Hypertensive heart disease,added,NCT06400784,Hypertensive Heart Failure Treatment in SSA  [A Feasibility Study on Hypertensive Heart Failure Treatment],on topic
+Hypertensive heart disease,added,NCT04967443,Pivotal Bioequivalence Study to Qualify Manufacturing Site Transfer for Prazosin Hydrochloride Capsules  [Hypertension; Heart Failure],off topic
+Hypertensive heart disease,added,NCT06088849,Maternal Treatment With ACE-inhibitors and Breastfeeding: a Mono-centric Study on the Exposure Through Breast   [Breast Feeding; Hypertension; Heart Failure; Proteinuria],off topic
+Hypertensive heart disease,added,NCT05824923,A Trial to Evaluate the Safety and Efficacy of Pulmonary Artery Denervation for the Treatment of Pulmonary Hyp  [Pulmonary Hypertension; Heart Failure With Reduced Ejection Fraction; Hypertension; Vascul],off topic
+Hypertensive heart disease,added,NCT06036186,Study for the Treatment of Heart Failure With Preserved Ejection Fraction Associated With High Blood Pressure   [Heart Failure With Preserved Ejection Fraction (HFpEF); Hypertension],on topic
+Hypertensive heart disease,added,NCT05834803,Effects of Percutaneous Transluminal Renal Angioplasty of Atherosclerotic Renal Artery Stenosis in High-Risk P  [Renovascular Hypertension; Renovascular Hypertension With Renal Failure; Heart Failure; Re],borderline
+Hypertensive heart disease,added,NCT06775028,Integrated Approach in Frail Older People With Atrial Fibrillation  [Atrial Fibrillation (AF); Hypertension; Coronary Arterial Disease (CAD); Heart Failure; CO],off topic
+Hypertensive heart disease,added,NCT04434664,BLOCKade of Calcium Channels and Beta Adrenergic Receptors for the Treatment of Hypertension in HFpEF  [Heart Failure With Preserved Ejection Fraction; Hypertension],on topic
+Hypertensive heart disease,added,NCT07833384,The Effect of Providing Genetic Risk Information on Lifestyle Behaviors in African Americans  [Diabetes; Hypercholesterolaemia; Hypertension; Obesity Type 2 Diabetes Mellitus; Obesity &],off topic
+Hypertensive heart disease,added,NCT06049420,Lifestyle Medicine: Establishing Clinical Approaches to Chronic Disease for Rural Patients  [Obesity; Hyperlipidemias; Polycystic Ovary Syndrome; Hypertension; Coronary Heart Disease;],off topic
+Hypertensive heart disease,added,NCT05983250,LEVosimendan to Improve Exercise Limitation in Patients With PH-HFpEF  [Pulmonary Hypertension],off topic
+Hypertensive heart disease,added,NCT06980064,"Wearable Devices Assist in the Detection, Screening, and Management of Major Diseases in Middle-aged and Elder  [Coronary Stenosis; Cerebral Arterial Diseases; Hypertension; Parkinson Disease; Heart Fail]",off topic
+Hypertensive heart disease,added,NCT07221513,Study of JK07 in Patients With Heart Failure and WHO Group 2 Combined Post- and Pre-Capillary Pulmonary Hypert  [HFrEF - Heart Failure With Reduced Ejection Fraction; HFpEF - Heart Failure With Preserved],off topic
+Hypertensive heart disease,added,NCT04945460,"A Study of Sotatercept for the Treatment of Cpc-PH Due to HFpEF (MK-7962-007/A011-16)  [Hypertension, Pulmonary]",off topic
+Hypertensive heart disease,added,NCT06616974,A Study of TX000045 in Patients With Pulmonary Hypertension Secondary to Heart Failure With Preserved Ejection  [Pulmonary Hypertension; Heart Failure With Preserved Ejection Fraction],off topic
+Hypertensive heart disease,added,NCT06296862,Effect of DASH on HF Outcomes Heart Failure Status in Older Adults (DASH HF)  [Heart Failure],off topic
+Hypertensive heart disease,added,NCT05737940,A Study of AZD3427 in Participants With Heart Failure and Pulmonary Hypertension Group 2  [Pulmonary Hypertension (World Health Organization Group 2); Heart Failure],off topic
+Hypertensive heart disease,added,NCT07082400,Screening and Phenotyping of Pulmonary Hypertension in Heart Failure With Preserved Ejection Fraction .  [Pulmonary Hypertension],off topic
+Invasive non-typhoidal Salmonella,base,NCT05870150,Challenge Non-Typhoidal Salmonella (CHANTS) Study  [Salmonella Infections; Salmonella Typhimurium; Non-typhoidal Salmonella (NTS); Invasive No],on topic
+Invasive non-typhoidal Salmonella,base,NCT06178003,the Safety and Efficacy of Intravitreal Injection of Tpdelansbsalbac in Malignant Effusions.  [Salmonella Bacteremia],off topic
+Invasive non-typhoidal Salmonella,added,NCT05038150,Study of SGN1 in Patients With Advanced Solid Tumor  [Advanced Solid Tumor],off topic
+Invasive non-typhoidal Salmonella,added,NCT05103345,Study of SGN1 Administered Via Intratumoral Injection in Patients With Advanced Solid Tumor  [Advanced Solid Tumor],off topic
+Invasive non-typhoidal Salmonella,added,NCT05480800,"A Study to Evaluate Safety, Reactogenicity, and Immune Response of GVGH iNTS-TCV Vaccine Against Invasive Nont  [Salmonella Infections]",on topic
+Invasive non-typhoidal Salmonella,added,NCT06213506,"A Study on the Safety, Reactogenicity, and Immune Response to the GVGH iNTS-GMMA Vaccine Against Invasive Nont  [Salmonella Infections]",on topic
+Lymphatic filariasis,base,NCT04844905,"Adjunctive Ivermectin Mass Drug Administration for Malaria Control  [Malaria,Falciparum; Neglected Tropical Diseases; Strongyloidiasis; Lymphatic Filariasis; S]",borderline
+Lymphatic filariasis,base,NCT04920292,"PK, Safety and Tolerability of Single and Multiple Doses of Oxfendazole Tablets  [Filariasis]",borderline
+Lymphatic filariasis,base,NCT05084560,"Development of AWZ1066S, a Small Molecule Anti-Wolbachia Candidate Macrofilaricide Drug  [Filariasis, Lymphatic; Onchocerciasis]",borderline
+Lymphatic filariasis,added,NCT04165525,ConMed HelixAR™ ElectroSurgical Generator With Argon Beam Coagulation Technology Study  [Mastectomy; Lymphedema],off topic
+Lymphatic filariasis,added,NCT05037708,Effects of Physiotherapy in the Treatment of Lymphedema After Breast Cancer  [Lymphedema of Upper Limb],off topic
+Lymphatic filariasis,added,NCT06242977,Efficacy of EMLA Cream Assisted Loco-sedation for Office-based Andrology Procedures  [Scrotum Disease; Hydrocele Male; Spermatocele; Scrotal Hematocele; Local Anesthesia],off topic
+Lymphatic filariasis,added,NCT05682885,The Effectiveness of Lymphatic Bypass Supermicrosurgery  [Breast Cancer Related Lymphedema; Lymphedema Arm],off topic
+Lymphatic filariasis,added,NCT06327438,"Effect of Complex Decongestive Therapy, Cryotherapy and Kinesio Taping in Patients With Post-mastectomy Lymphe  [Breast Neoplasms]",off topic
+Lymphatic filariasis,added,NCT05119517,"Can the Osteopathic Pedal Pump Reduce Lymphedema in the Lower Extremities in the Elderly? A Mentorship Project  [Lymphedema, Lower Limb]",off topic
+Lymphatic filariasis,added,NCT06324721,Who and Why do Patients Report Lymphedema After Breast Cancer Treatment Without an Objective Measurable Swelli  [Breast Cancer; Lymphedema; Sensory Processing Disorder],off topic
+Lymphatic filariasis,added,NCT04687956,Primary Surgical Prevention of Breast Cancer-related Lymphedema  [Lymphedema; Mastectomy; Breast Cancer],off topic
+Lymphatic filariasis,added,NCT05082597,Clinical Outcome of Extracorporeal Shock Wave Therapy in Patient With Axillary Web Syndrome  [Axillary Web Syndrome; Breast Cancer; Lymphedema; Extracorporeal Shock Wave Therapy],off topic
+Lymphatic filariasis,added,NCT04482855,Low-Level Laser in Head and Neck Chronic Lymphedema  [Head and Neck Cancer; Lymphedema; Fibrosis],off topic
+Lymphatic filariasis,added,NCT05456568,LymphAssistTM at Home (LAAH)  [Lymphedema Arm; Lymphedema of Leg],off topic
+Lymphatic filariasis,added,NCT04824807,Effects of Clinical Pilates and Yoga Training in Lymphedema  [Lymphedema; Exercise],off topic
+Lymphatic filariasis,added,NCT07154043,Comparison of IPC Therapy as an Alternative or an Adjunct to MLD Within CDT for BCRL  [Breast Cancer-Related Lymphedema; BCRL],off topic
+Lymphatic filariasis,added,NCT06507033,Development of the Wearable Arm Volume Measurement Device and Mobile Application  [Breast Cancer Related Lymphedema],off topic
+Lymphatic filariasis,added,NCT07139782,Home-Based Photo-Biomodulation for Management of Lymphoedema and Radiation Fibrosis in Patients After Head and  [Head and Neck Cancer],off topic
+Lymphatic filariasis,added,NCT05613946,Contrast-Enhanced Ultrasound and Shear Wave Elastography for the Treatment of Lymphedema  [Lymphedema Arm],off topic
+Lymphatic filariasis,added,NCT05058495,The Effect of Mobile Lymphedema Self-Care Support Program on Self-Care in Women With Breast Cancer-related Lym  [Breast Cancer Related Lymphedema],off topic
+Lymphatic filariasis,added,NCT05243069,Head and Neck Cancer Patient Symptom and Oncologic Outcomes  [Lymphedema of the Head and Neck],off topic
+Lymphatic filariasis,added,NCT07743294,"Effect of Preoperative Rehabilitation Exercise on Improving Postoperative Lymphedema, Quality of Life and Care  [Breast Cancer and Rehabilitation]",off topic
+Lymphatic filariasis,added,NCT05761353,Endermologie Versus Negative Pressure Therapy on Postmastectomy Lymphedema  [Mastectomy; Lymphedema],off topic
+Lymphatic filariasis,added,NCT06912763,Reversing External-beam Radiotherapy-associated Fibrosis Syndrome: an Interventional Bayesian Adaptive Randomi  [Fibrosis Syndrome; Lymphedema; Head &Amp; Neck Cancer; Fibrosis],off topic
+Lymphatic filariasis,added,NCT05441943,Lymphaticovenous Anastomosis as Treatment for Lymphedema  [Breast Cancer Lymphedema; Secondary Lymphedema; Iatrogenic Lymphedema; Lymphedema; Lymphed],off topic
+Lymphatic filariasis,added,NCT05064176,Added Value of Reconstructive Lymphatic Surgery to Usual Care in Lymphoedema  [Lymphoedema of Leg; Lymphedema Arm; Lymphedema],off topic
+Lymphatic filariasis,added,NCT06069908,Transcutaneous Auricular Vagus Nerve Stimulation in Upper Extremity Lymphedema  [Quality of Life; Lymphedema; Hand Grasp; Grip; Strength; Edema],off topic
+Lymphatic filariasis,added,NCT07109674,Adjustable Compression Wraps (ACW) in Lymphedema  [Lymphedema; Lymphedema Arm; Breast Cancer],off topic
+Hepatitis A,base,NCT05613127,To Evaluate the Immunogenicity and Safety of Inactivated Hepatitis A Vaccine in Healthy Children Aged From 24m  [Hepatitis A; Hep A],on topic
+Hepatitis A,base,NCT06058416,Immunogenicity and Safety of Hepatitis A Among People Aged 18-50 Years Old  [Hepatitis A],on topic
+Hepatitis A,base,NCT06184230,Persistence of Hepatitis A Antibody in Healthy Adults ~32 Years Post Vaccination.  [Hepatitis A],on topic
+Hepatitis A,base,NCT06298708,Immunogenicity and Safety of Inactivated and Live-attenuated HAV Vaccine Among Thai Healthy Children and Adole  [HAV; Hepatitis A; Hep A; Vaccine-Preventable Diseases],on topic
+Hepatitis A,base,NCT06460545,Phase IV Study of Concomitant Administration of the sIPV and HepA  [Polio; Hepatitis A],borderline
+Hepatitis A,base,NCT06576024,Immunogenicity and Safety of Inactivated Hepatitis A Vaccine in HIV-infected People  [Hepatitis A; Immunodeficiency; HIV Infections],on topic
+Hepatitis A,base,NCT06978621,Immunogenicity and Safety of I-HAV in Healthy Thai Children and Adolescents Lacking Protective Antibody After   [Hepatitis A; Hepatitis A Virus; Vaccine-Preventable Diseases],on topic
+Cysticercosis,base,NCT03950037,SANCC: Clinical Trial Early Intervention  [Subarachnoid Neurocysticercosis],on topic
+Cysticercosis,base,NCT06376396,Assessment of Combined Praziquantel and Albendazole vs Albendazole Alone to Treat Active Parenchymal Neurocyst  [Neurocysticercosis],on topic
+Cysticercosis,base,NCT07208656,The Impact of Medical TV Drama in Improving Literacy on Neurocysticercosis  [Neurocysticercosis; Health Literacy; Epilepsy],on topic
+Measles,base,NCT04394689,Measles and Rubella Vaccine Microneedle Patch Phase 1-2 Age De-escalation Trial  [Measles; Rubella; Vaccination; Healthy],borderline
+Measles,base,NCT04899765,Measles and BCG Vaccines for Mother and Child  [Vaccine Preventable Disease; Measles; Mother-Infant Interaction; BCG Vaccination Reaction],borderline
+Measles,base,NCT05279248,The Immunogenicity and Safety of the Vaccination of Human Papillomavirus Vaccine and Measles-Mumps-Rubella Vac  [Human Papilloma Virus Infection Type 16; Human Papilloma Virus Infection Type 18; Measles;],borderline
+Measles,base,NCT05630846,"A Study on the Immune Response and Safety of a Combined Measles, Mumps, Rubella, Chickenpox Vaccine Compared t  [Measles; Mumps; Rubella; Chickenpox; Measles]",borderline
+Measles,base,NCT05771779,"Co-administration Study of OCV, TCV and MR  [Typhoid; Cholera; Measles; Rubella]",borderline
+Measles,base,NCT05803538,"Participant Centered Active Surveillance for Adverse Event Following Measles Immunization in Gedeo Zone, Ethio  [Measles]",on topic
+Measles,base,NCT05894395,"Immunity in Persons Fully Vaccinated Against Measles, Mumps and Rubella and Responses to Booster Vaccination  [Mumps; Measles; Rubella]",borderline
+Measles,base,NCT05952505,Immunogenicity and Safety of an Inactivated SARS-CoV-2 Vaccine Coadministered With Two Attenuated Vaccines  [SARS-CoV-2 Infection; Varicella; Measles; Mumps; Rubella],borderline
+Measles,base,NCT06218368,A Tool Kit to Improve Vaccine Confidence in the Philippines  [Measles; Polio; Vaccination Hesitancy],borderline
+Measles,base,NCT06331702,Immunogenicity of Japanese Encephalitis Vaccine Co-administered With Measles-Mumps-Rubella Vaccine (MMR)  [Japanese Encephalitis; Measles; Mumps; Rubella],borderline
+Measles,base,NCT06399003,Comparison Study of SIBP's MMR Vaccine Versus GSK MMR Vaccine in Children Aged 9-11 Months  [Measles-Mumps-Rubella],borderline
+Measles,base,NCT06667206,Earlier Prime-BOOST Schedule to Improve MEasles Protection in High Burden Settings  [Measles],on topic
+Measles,base,NCT06815835,Non-interference Study of MR and Yellow Fever Vaccines Among Bangladeshi Infants Aged 9-12 Months  [Measles; Rubella; Yellow Fever],borderline
+Measles,added,NCT06891872,Study of Live Attenuated Varicella Vaccine Co-administered with MMR Vaccine or DTaP Vaccine  [Varicella (chickenpox); MMR Vaccine; DTaP Vaccine],off topic
+Measles,added,NCT04799431,Neoantigen-Targeted Vaccine Combined With Anti-PD-1 Antibody for Patients With Stage IV MMR-p Colon and Pancre  [Pancreatic Cancer Metastatic; Colorectal Cancer Metastatic],off topic
+Measles,added,NCT04948333,Asciminib Treatment Optimization in ≥ 3rd Line CML-CP  [Chronic Myelogenous Leukemia],off topic
+Measles,added,NCT04666259,Asciminib in Monotherapy for Chronic Myeloid Leukemia in Chronic Phase (CML-CP) With and Without T315I Mutatio  [Chronic Myelogenous Leukemia - Chronic Phase],off topic
+Measles,added,NCT07195032,"Safety and Efficacy of Measles, Mumps, Rubella Vaccination in Pediatric Heart Transplantation Patients  [Heart Transplant Infection Prevention]",borderline
+Measles,added,NCT06361628,"Implementation and Evaluation of Tailored Interventions to Increase MMR and/or HPV Vaccine  [Vaccination; Health Systems; Knowledge, Attitudes, Practice]",borderline
+Measles,added,NCT06411691,KRAS-Targeted Vaccine Combined With Balstilimab and Botensilimab for Patients With Stage IV MMR-p Colorectal C  [Colorectal Cancer; Pancreatic Cancer],off topic
+Measles,added,NCT06442449,Booster Dose of sIPV Co-administered With MMR and HepA-I.  [Poliomyelitis],borderline
+Measles,added,NCT05401448,Non-specific Effects of FLU-MMR Vaccines in Adults  [COVID-19],off topic
+Measles,added,NCT06387511,Increasing Measles Vaccination Coverage Through Supplementation With an SQ-LNS Incentive in Children Aged 6-23  [Immunization Coverage; Vaccination; Nutrition],on topic
+Measles,added,NCT05197322,NEOadjuvant PembRolizumab In Stratified Medicine - ColoRectal Cancer  [Adenocarcinoma of the Colon],off topic
+Measles,added,NCT05933980,"Toripalimab,Celecoxib and Regorafenib in the Treatment of Refractory Advanced Colorectal Cancer  [Colorectal Cancer; Liver Metastases; MSS]",off topic
+Measles,added,NCT05152771,Role of Ketogenic Diet in SSPE  [SSPE],borderline
+Measles,added,NCT05093231,Pembrolizumab With Olaparib as Combined Therapy in Metastatic Pancreatic Cancer  [Pancreatic Cancer],off topic
+Measles,added,NCT05787587,A Study of PARG Inhibitor IDE161 in Participants With Advanced Solid Tumors  [Advanced or Metastatic Solid Tumors; Breast Cancer; Ovarian Cancer; Prostate Cancer; Endom],off topic
+Measles,added,NCT05669092,A Phase III Trial of Anus-preservation in Low Rectal Adenocarcinoma Based on MMR/MSI Status  [Toripalimab; Radiation],off topic
+Measles,added,NCT05161845,"Clinical Trial of Measles, Mumps and Rubella Combined Vaccine, Live  [Immunotoxicity; Vaccine]",borderline
+Measles,added,NCT05933239,Macrophage Imaging Using Ga-MMR-VHH2 in Lung Cancer Patients  [Non-small Cell Lung Cancer],off topic
+Measles,added,NCT05550558,Camrelizumab Plus Anlotinib in Patients With Recurrent Sporadic MMRd Endometrial Cancer  [Endometrial Cancer],off topic
+Measles,added,NCT04758650,"Study of 68GaNOTA-Anti-MMR-VHH2 in Oncological Lesions, Cardiovascular Atherosclerosis, Syndrome With Abnormal  [Solid Malignancy Located in the Head and Neck; Cancer; Carotid Stenosis; Atherosclerosis o]",off topic
+Measles,added,NCT06549855,PD-1 Inhibitor Combined With Progesterone Treatment in FST for Patients With MMRd Endometrial Cancer  [Endometrial Cancer; Endometrioid Carcinoma; Mismatch Repair Deficiency],off topic
+Measles,added,NCT07270666,ctDNA Testing to Inform Standard-of-Care Treatment Decisions in People With Endometrial Cancer  [Endometrial Cancer],off topic
+Measles,added,NCT05118724,Atezolizumab in Patients With MSI-h/MMR-D Stage II High Risk and Stage III Colorectal Cancer Ineligible for Ox  [Colorectal Cancer],off topic
+Measles,added,NCT06762938,The Effect of ShotBlocker on Pain and Satisfaction During Measles-Rubella-Mumps Vaccination  [Pain],off topic
+Measles,added,NCT05758532,Non-specific Effects of a Modified Measles Vaccination Schedule to Prevent Allergy and Unrelated Infection in   [Respiratory Tract Infections; Infections; Allergy; Eczema],off topic
+Food-borne trematodiases,base,NCT04230148,"Study of Safety, Tolerability and Clinical Outcomes of Egaten in Fascioliasis Patients (6 Years of Age or Olde  [Fascioliasis]",on topic
+Food-borne trematodiases,base,NCT05321992,"Evaluating a Community-Based Behaviour Change Communication Model to Prevent Cholangiocarcinoma in Khon Kaen,   [Cholangiocarcinoma; Liver Fluke-Related Cholangiocarcinoma; Opisthorchiasis]",on topic
+Food-borne trematodiases,base,NCT07074444,"Treatment of Clonorchiasis in Guangxi With Albendazole, Tribendimidine, and Praziquantel  [Clonorchiasis]",on topic
+Food-borne trematodiases,added,NCT06260449,Different Treatment Approaches of Presumed Trematode-Induced Uveitis  [Uveitis],off topic
+Food-borne trematodiases,added,NCT07105072,Vitrectomy Versus Suprachoroidal Steroid in Trematodal Granulomatous Uveitis  [Trematode Induced Granulomatous Uveitis],off topic
+Multiple sclerosis,base,NCT05201638,"Study to Evaluate the Efficacy, Safety and Tolerability of IMU-838 in Patients With Relapsing Multiple Scleros  [Multiple Sclerosis, Relapsing-Remitting]",on topic
+Multiple sclerosis,base,NCT05777902,Multidimensional Integrated Assessment to Test the Efficacy and Response to Ozanimod in Multiple Sclerosis.  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT05730738,Dalfampridine in Egyptian Patients With Multiple Sclerosis  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT06566261,ABA-101 in Participants With Progressive Multiple Sclerosis  [Progressive Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT06500039,Positive Psychological Interventions for Patients With Multiple Sclerosis  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT06966115,Optimising Access to Vocational Rehabilitation for People With Multiple Sclerosis  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT05704361,"A Study to Investigate the Safety, Tolerability, and Processing by the Body of Intravenous and Subcutaneous RO  [Multiple Sclerosis]",on topic
+Multiple sclerosis,base,NCT02912897,Trial to Assess the Safety and Feasibility of Adoptive Cell Therapy with Autologous EBV-specific Cytotoxic T L  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT05432713,A Study of LP-168 in Healthy Volunteers  [Multiple Sclerosis; NMO Spectrum Disorder],borderline
+Multiple sclerosis,base,NCT07150520,VR-Based Optokinetic Stimulation in Multiple Sclerosis  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT04906057,The Therapeutic Effects of Forced Aerobic Exercise in Multiple Sclerosis  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT05715268,"Wearables for the Bladder: an In-home Treatment Feasibility Pilot Study  [Multiple Sclerosis; Urinary Bladder, Overactive]",on topic
+Multiple sclerosis,base,NCT07074587,Effects of Spinal Stabilization on the Pelvic Floor in Women With Multiple Sclerosis  [Multiple Sclerosis; Urinary Incontinence; Lower Urinary Tract Symptoms],on topic
+Multiple sclerosis,base,NCT05147220,Efficacy and Safety of Remibrutinib Compared to Teriflunomide in Participants With Relapsing Multiple Sclerosi  [Relapsing Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT05374473,An Online Lifestyle Modification Course for People With Multiple Sclerosis  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT06408259,"Study to Evaluate the Effectiveness and Safety of Ozanimod Compared to Fingolimod in Children and Adolescents   [Multiple Sclerosis, Relapsing-Remitting]",on topic
+Multiple sclerosis,base,NCT03706131,The Effect of Cervical Mobilization on Balance and Spasticity in Multiple Sclerosis Individuals  [Multiple Sclerosis; Balance; Distorted],on topic
+Multiple sclerosis,base,NCT05735691,"High-Intensity, Dynamic-stability Gait Training in People With Multiple Sclerosis  [Multiple Sclerosis]",on topic
+Multiple sclerosis,base,NCT06428006,Efficacy of Cognitive Behavioral Therapy for Insomnia to Treat Insomnia Symptoms in Individuals With Multiple   [Multiple Sclerosis; Insomnia],on topic
+Multiple sclerosis,base,NCT05937802,Osmotin Plant Protein for Progressive Multiple Sclerosis  [Progressive Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT05342025,Proprioceptive Neuromuscular Facilitation in Multiple Sclerosis  [Multiple Sclerosis],on topic
+Multiple sclerosis,base,NCT06384716,"Evaluation of the Influence of a Core Muscle Control-Based Rehabilitation Program Patients With Multiple Scler  [Multiple Sclerosis; Pelvic Floor Disorders; Incontinence, Urinary]",on topic
+Multiple sclerosis,base,NCT05439902,Efficacy of Alpha-blockers (Tamsulosin) in the Treatment of Symptomatic Dysuria in Multiple Sclerosis in Women  [Multiple Sclerosis; Dysuria; Lower Urinary Tract Symptoms; Voiding Dysfunction; Urinary Re],on topic
+Multiple sclerosis,base,NCT04688788,Non-inferiority Study of Ocrelizumab and Rituximab in Active Multiple Sclerosis  [Relapsing Remitting Multiple Sclerosis; Secondary Progressive Multiple Sclerosis; Primary ],on topic
+Multiple sclerosis,base,NCT04943887,CONNECT Trial of eSupport Online Health-coach Moderated Support Groups for Multiple Sclerosis  [Multiple Sclerosis],on topic
+Breast cancer,base,NCT06533059,A Study to Learn About Study Medicine ALTA2618 in Adults With AKT1 E17K-Mutant Solid Tumors  [Cancer; Breast Cancer; Endometrial Cancer; Metastatic Cancer; Advanced Solid Tumor],borderline
+Breast cancer,base,NCT05766410,"A Randomized Study Comparing the Immune Modulation Effect of Ribociclib, Palbociclib, and Abemaciclib in ER+/H  [Breast Cancer; Hormone Receptor-positive Breast Cancer; Hormone Therapy]",on topic
+Breast cancer,base,NCT07300215,An Exploratory Study on Individualized Neoadjuvant Treatment Regimens for Early HR+/HER2+ Breast Cancer  [Breast Cancer],on topic
+Breast cancer,base,NCT05645536,"Safety Extension Study for Subjects With HR+, HER2- Breast Cancer for Subjects Who Have Completed the OVELIA S  [Breast Cancer]",on topic
+Breast cancer,base,NCT04991480,A Study of ART4215 for the Treatment of Advanced or Metastatic Solid Tumors  [Advanced Cancer; Metastatic Cancer; Breast Cancer],borderline
+Breast cancer,base,NCT07767305,Efficacy of Kinesio Taping Versus Compression Therapy on Breast Lymphedema Induced by Radiotherapy After Breas  [Breast Cancer; Breast Lymphedema],on topic
+Breast cancer,base,NCT06618287,"A Study to Evaluate the Safety, Tolerability, Drug Levels, and Preliminary Efficacy of BMS-986507 Combinations  [Lung Cancer; Breast Cancer]",borderline
+Breast cancer,base,NCT07139470,Sacituzumab Tirumotecan Plus Anlotinib for Metastatic Triple Negative Breast Cancer  [Triple Negative Breast Cancer],on topic
+Breast cancer,base,NCT04332588,Monitoring HER2+ Breast Cancer Neoadjuvant Treatment With Advanced PET/MRI  [HER2-positive Breast Cancer],on topic
+Breast cancer,base,NCT06957379,Sirolimus for Injection (Albumin-bound) in Combination With Endocrine Therapy for HR+/HER2- Advanced/Metastati  [HR+/HER2- Advanced/Metastatic Breast Cancer],on topic
+Breast cancer,base,NCT07369505,Sapu003 in Advanced mTOR-sensitive Solid Tumors  [Breast Cancer Metastatic; Renal Cell Carcinoma (RCC); Neuroendocrine Tumors; Tuberous Scle],borderline
+Breast cancer,base,NCT07029399,A Study With NKT5097 for Adults With Advanced/Metastatic Solid Tumors  [HR+ Breast Cancer; Triple Negative Breast Cancer (TNBC); CCNE1 Amplified Advanced Solid Tu],borderline
+Breast cancer,base,NCT04530890,Interest of Circulating Tumor DNA in Digestive and Gynecologic/Breast Cancer  [Breast Cancer; Digestive Cancer; Gynecologic Cancer; Circulating Tumor DNA; Exosomes],borderline
+Breast cancer,base,NCT04639271,"Pyrotinib, Trastuzumab And Abraxane in HER2-positive MBC With Brain Metastasis  [Breast Cancer; HER2-positive Breast Cancer]",on topic
+Breast cancer,base,NCT06924788,Video-Conferenced Stress Management and Relaxation Training (VSMART) For Alabama Breast Cancer Survivors  [Breast Cancer Early Stage Breast Cancer (Stage 1-3)],on topic
+Breast cancer,base,NCT06475443,Efficacy of Pyrotinib Plus Capecitabine in HER2-positive MBC With Active Brain Metastases That Have Failed ADC  [Metastatic Breast Cancer in the Brain],on topic
+Breast cancer,base,NCT05684458,The Effect of Reiki on Symptom Control and Quality of Life in Breast Cancer Patients  [Breast Cancer; Symptoms and Signs; Quality of Life],on topic
+Breast cancer,base,NCT06522568,Testing a Mammography Decision Intervention in a Rural Setting  [Breast Cancer],on topic
+Breast cancer,base,NCT05001347,A Clinical Study of TJ004309 With Atezolizumab (TECENTRIQ®) in Patients With Ovarian Cancer and Selected Solid  [Ovarian Cancer; Head and Neck Cancer; Non Small Cell Lung Cancer; Gastrointestinal Cancer;],borderline
+Breast cancer,base,NCT06545682,Phase Ib Study of AlpeliSib With PEmbroLizumab in Patients With mEtastatic Breast caNcer or melanomA (SELENA)  [Melanoma (Skin Cancer); Breast Cancer; Brain Metastasases],borderline
+Breast cancer,base,NCT05036005,Neoadjuvant Ontruzant (SB3) in Patients With HER2-positive Early Breast Cancer: An Open-Label (NeoON)  [Breast Cancer; Breast Neoplasms; Breast Cancer Female; HER2-positive Breast Cancer],on topic
+Breast cancer,base,NCT07292571,Evaluation of Different Types of HER2 Expression in Breast Cancer Using [99mTc]Tc -ZHER2:4107  [Primary Breast Cancer],on topic
+Breast cancer,base,NCT05954143,Trial of BDC-1001 +/- Pertuzumab in Subjects With HER2-Positive Metastatic Breast Cancer  [Metastatic Breast Cancer; HER2-positive Breast Cancer],on topic
+Breast cancer,base,NCT05458674,Tucatinib+Trastuzumab+Eribulin in HER2+ MBC  [Breast Cancer; Pretreated Unresectable Locally Advanced or Metastatic HER2+ Breast Cancer],on topic
+Breast cancer,base,NCT05063786,Trastuzumab + Alpelisib +/- Fulvestrant vs Trastuzumab + CT in PIK3CA-mutated HER2+ Advanced BC (ALPHABET)  [Advanced Breast Cancer],on topic
+Non-Hodgkin lymphoma,base,NCT06206902,F01 in the Treatment of Relapsed/Refractory Non-hodgkin's Lymphoma  [Non-Hodgkin's Lymphoma],on topic
+Non-Hodgkin lymphoma,base,NCT04684979,Transplantation of Hematopoietic Stem Cells From HLA-compatible Donors in Patients With B-Cell Lymphoid Malign  [B-Cell Lymphoid Malignancies; Hematologic Malignancy; Non-Hodgkin Lymphoma],borderline
+Non-Hodgkin lymphoma,base,NCT05826535,Study of Rondecabtagene Autoleucel in Aggressive Large B-Cell Lymphoma  [Relapsed Non-Hodgkin Lymphoma; Refractory Non-Hodgkin Lymphoma; Non-Hodgkin Lymphoma; Larg],on topic
+Non-Hodgkin lymphoma,base,NCT06252675,Glofitamab With Pirtobrutinib for Relapsed or Refractory Mantle Cell Lymphoma  [Mantle Cell Lymphoma],on topic
+Non-Hodgkin lymphoma,base,NCT04739813,"Venetoclax, Ibrutinib, Prednisone, Obinutuzumab, and Revlimid in Combination With Polatuzumab (ViPOR-P) in Rel  [Lymphoma; Non-Hodgkin Lymphoma; Diffuse Large B-Cell Lymphoma; Burkitt Lymphoma]",on topic
+Non-Hodgkin lymphoma,base,NCT05658562,A Study of MT-2111 in Patients With Relapsed/Refractory DLBCL  [Diffuse Large B-Cell Lymphoma],on topic
+Non-Hodgkin lymphoma,base,NCT04962126,Frontline Treatment of Follicular Lymphoma With AtezolizUmab and Obinutuzumab With and Without RadiOtherapy  [Follicular Lymphoma],on topic
+Non-Hodgkin lymphoma,base,NCT05253495,Chemoradiotherapy With Targeted Immunotherapy in Pediatric Lymphoma  [Non-hodgkin Lymphoma; Hodgkin Lymphoma],borderline
+Non-Hodgkin lymphoma,base,NCT06575686,Epcoritamab and Tazemetostat for the Treatment of Relapsed or Refractory Grade I-IIIa Follicular Lymphoma  [Recurrent Grade 1 Follicular Lymphoma; Recurrent Grade 2 Follicular Lymphoma; Recurrent Gr],on topic
+Non-Hodgkin lymphoma,base,NCT04139304,A Study of Daratumumab and Dose-Adjusted EPOCH in Plasmablastic Lymphoma  [Plasmablastic Lymphoma; Ann Arbor Stage I Diffuse Large B-Cell Lymphoma; Ann Arbor Stage I],on topic
+Non-Hodgkin lymphoma,base,NCT07012980,"Glofitamab, Polatuzumab Vedotin and Zanubrutinib in First-line Elderly DLBCL  [Diffuse Large B-Cell Lymphoma]",on topic
+Non-Hodgkin lymphoma,base,NCT06803745,Standard-of-Care Reduced-Intensity Conditioning (RIC) With 200 Versus 400 cGy of Total Body Irradiation (TBI)   [Acute Leukemia; Acute Lymphoblastic Lymphoma],borderline
+Non-Hodgkin lymphoma,base,NCT06646211,High-dose Methotrexate Combined with Thiotepa and Zanubrutinib in the Treatment of Newly Diagnosed PCNSL (MTZ)  [Primary Central Nervous System Lymphoma (PCNSL); Non Hodgkin Lymphoma (NHL)],on topic
+Non-Hodgkin lymphoma,base,NCT05606380,"A Phase I Study to Investigate the Safety, Tolerability and PK of HLX60 (Anti-GARP Monoclonal Antibody) in Sub  [Solid Tumor and Lymphoma]",borderline
+Non-Hodgkin lymphoma,base,NCT05613348,"CD19 CAR T-cell Target Relapsed/Refractory Acute B Cell Leukemia/Lymphoma  [B-cell Acute Lymphoblastic Leukemia; B-Cell Lymphoma, Unspecified]",borderline
+Non-Hodgkin lymphoma,base,NCT06876649,A Master Protocol to Evaluate the Long-Term Safety of (LY3527727) Pirtobrutinib  [Chronic Lymphocytic Leukemia; Non-Hodgkin Lymphoma],borderline
+Non-Hodgkin lymphoma,base,NCT06503211,"On the Safety, Tolerability, and Efficacy of UTAA09 Injection in the Treatment of Lymphoma  [Recurrent or Refractory B-cell Non Hodgkin's Lymphoma]",on topic
+Non-Hodgkin lymphoma,base,NCT05615636,"A Phase II Trial of Mosunetuzumab, Polatuzumab, Tafasitamab, and Lenalidomide in Patients With Relapsed B-cell  [Hodgkin Lymphoma; B-Cell Lymphoma; Relapsed B-cell NHL]",borderline
+Non-Hodgkin lymphoma,base,NCT05106192,Triamcinolone Acetonide Injections in Primary Cutaneous Lymphoma Plaques With a Novel Needle-free Drug-deliver  [Mycosis Fungoides of Skin (Diagnosis); Cutaneous T-cell Lymphoma; Non Hodgkin Lymphoma; Ly],on topic
+Non-Hodgkin lymphoma,base,NCT06709469,"Phase I Clinical Trial of CART Cell Therapy for Refractory/Relapsed Acute Lymphoblastic Leukemia in Children,   [Precursor Cell Lymphoblastic Leukemia-Lymphoma]",off topic
+Non-Hodgkin lymphoma,base,NCT05741359,"The Safety and Efficacy of BRL-201 in the Treatment of r/r B Lymphocyte Non-Hodgkin Lymphoma  [Non-hodgkin Lymphoma,B Cell]",on topic
+Non-Hodgkin lymphoma,base,NCT05934448,Pembro Plus CAR T-cell Therapy in R/R in PMBCL  [Primary Mediastinal Large B-cell Lymphoma (PMBCL); Primary Mediastinal Large B Cell Lympho],on topic
+Non-Hodgkin lymphoma,base,NCT05770037,"DETERMINE Trial Treatment Arm 01: Alectinib in Adult, Paediatric and Teenage/Young Adult Patients With ALK Pos  [Haematological Malignancy; Malignant Neoplasm; Lymphoproliferative Disorders; Neoplasms by]",borderline
+Non-Hodgkin lymphoma,base,NCT06876688,Relma-cel Followed by Tislelizumab for the Treatment of Relapsed/Refractory CNS Large B-Cell Lymphoma  [CNS Lymphoma],on topic
+Non-Hodgkin lymphoma,base,NCT05214183,Acalabrutinib and Rituximab in Elderly Patients With Untreated Mantle Cell Lymphoma  [MCL; Mantle Cell Lymphoma],on topic
+Crohn's disease,base,NCT07309744,Universal CAR-T Cell Injection Targeting CD19/BCMA in Patients With Inflammatory Bowel Disease  [Moderate-to-severe Ulcerative Colitis; Crohn's Disease (CD)],borderline
+Crohn's disease,base,NCT06538649,Effect of Statins on Crohn's Disease  [Crohn's Ileocolitis; Crohn Disease],on topic
+Crohn's disease,base,NCT06180382,Comparison of Vedolizumab Treatment to Adalimumab Dose Intensification in Crohn's Disease Patients With Loss o  [Crohn's Disease],on topic
+Crohn's disease,base,NCT05262829,Clinical Study of Human Umbilical Cord Mesenchymal Stem Cells in the Treatment of Moderate and Severe Crohn's   [Crohn Disease],on topic
+Crohn's disease,base,NCT06206811,Phase 1 Study to Investigate OD-07656 in Healthy Adult Participants  [Inflammatory Bowel Diseases; Blau Syndrome; Crohn Disease; Ulcerative Colitis; Spondyloart],borderline
+Crohn's disease,base,NCT06117423,Fluorescence Imaging of Adalimumab-680LT in Inflammatory Bowel Disease  [Crohn Disease; Ulcerative Colitis],borderline
+Crohn's disease,base,NCT05039411,Safety of Allogeneic Human Umbilical Cord Mesenchymal Stem Cells (UC-MSCs) to Treat Perianal Fistulas w/ Crohn  [Perianal Fistula Due to Crohn's Disease; Fistula in Ano],on topic
+Crohn's disease,base,NCT07170462,Cranberry and Gut Health in Crohn's Disease  [Crohn Disease (CD); Crohn Disease],on topic
+Crohn's disease,base,NCT07177157,The Prospective Improved Vitamin D Study for Inflammatory Bowel Disease Patients  [Ulcerative Colitis (UC); IBD (Inflammatory Bowel Disease); Crohn Disease (CD)],borderline
+Crohn's disease,base,NCT04073472,"Mesenchymal Stem Cells for the Treatment of Pouch Fistulas in Crohn's  [Crohn's Disease; Fistula; Anal Fistula; Pouch, Ileal; Pouches, Ileoanal]",on topic
+Crohn's disease,base,NCT06856044,Safety of Mesentery-embedding Surgery in Patients With Ileocolic Crohn's Disease on Biotherapy  [Crohn Disease],on topic
+Crohn's disease,base,NCT06226883,A Phase 2 Study to Evaluate MORF-057 in Adults With Moderately to Severely Active Crohn's Disease  [Inflammatory Bowel Diseases; Crohn's Disease],on topic
+Crohn's disease,base,NCT03992469,"Study to Evaluate Safety, Tolerability and Efficacy of Oral E-B-FAHF-2 in Mild-to-Moderate Crohn's Disease  [Crohn's Disease]",on topic
+Crohn's disease,base,NCT04791878,Study of Mesenchymal Stem Cells for Pediatric Perianal Fistulizing Crohn's Disease  [Perianal Fistula Due to Crohn's Disease (Disorder)],on topic
+Crohn's disease,base,NCT05599347,Pre-treatment With Azithromycin to Reduce Immunogenicity to to Anti-TNF Agents in Patients With Crohn's Diseas  [Crohn's Disease Relapse; Biological Substance; Adverse Effect],on topic
+Crohn's disease,base,NCT07164209,The Remeasure Trial  [Ileocolic Crohn Disease; Kono S Anastomosis; Resection of the Mesentery],on topic
+Crohn's disease,base,NCT07673497,Can Vitamin D Replacement Correct Chronic Disease Anemia?  [Vitamin D; Iron Deficiency and Overload; Inflammatory Bowel Disease (Crohn's Disease; Ulce],borderline
+Crohn's disease,base,NCT05733845,Evaluation of Molecular Mechanisms of Non-response to Therapy in Patients With Inflammatory Bowel Disease  [Crohn's Disease; Ulcerative Colitis],borderline
+Crohn's disease,base,NCT07363044,A Prospective Randomised Study of Treatment Selection Based on Epigenetic Markers Versus Standard of Care Trea  [Crohn Disease (CD)],on topic
+Crohn's disease,base,NCT06562361,A Microdose Trial Investigating Binding of [68Ga]Ga-DOTA-CYS-ATH001 in Healthy Subjects and Different Patient   [MASH; PSC; Fibrostenotic Crohn's Disease; Healthy Volunteers],borderline
+Crohn's disease,base,NCT07113795,Clinical Study on the Integration of Traditional Chinese Medicine Virtual Hanging Therapy With Mesenchymal Ste  [Crohn&#39;s Disease With Perianal Fistulas],on topic
+Crohn's disease,base,NCT05523050,Active Surgical Intervention on Crohn's Disease  [Crohn Disease],on topic
+Crohn's disease,base,NCT05686135,90Second IBD for the Improvement of Self Efficacy and Quality of Life in Inflammatory Bowel Disease Patients  [IBD; Crohn Disease; Ulcerative Colitis],borderline
+Crohn's disease,base,NCT04835506,Proactive Infliximab Optimization Using a Pharmacokinetic Dashboard Versus Standard of Care in Patients With I  [Crohn Disease; Ulcerative Colitis; Inflammatory Bowel Diseases],borderline
+Crohn's disease,base,NCT05578508,Stem Cells for the Treatment of Pouchitis  [Pouchitis; Crohn's Disease; Ulcerative Colitis Chronic; Inflammatory Bowel Diseases; Pouch],borderline
+Crohn's disease,added,NCT05581420,Oral Versus Intravenous Iron in IBD Patients With Anti-inflammatory Therapy.  [Inflammatory Bowel Diseases],borderline
+Crohn's disease,added,NCT05405855,"eLIFEwithIBD - Living With Intention, Fullness and Engagement With Inflammatory Bowel Disease (Online)  [Inflammatory Bowel Diseases]",borderline
+Crohn's disease,added,NCT07373457,A Phase I Study of HW201877 in Healthy Subjects  [Healthy Participants; IBD (Inflammatory Bowel Disease)],borderline
+Crohn's disease,added,NCT05867537,Proof of Concept Human Study: Dietary Intervention to Modify Intestinal Inflammation in IBD  [Reduction of Intestinal Inflammatory Activity],borderline
+Crohn's disease,added,NCT04717284,A Self-compassion Intervention for Parents of Children With Inflammatory Bowel Disease (IBD)  [Inflammatory Bowel Diseases],borderline
+Crohn's disease,added,NCT05330299,Acceptability of Identifying and Managing Psychological Distress in Inflammatory Bowel Disease: the COMPASS-IB  [IBD; Psychological Distress; Treatment of Illness-related Distress in IBD],borderline
+Crohn's disease,added,NCT06027229,Additional Recombinant COVID-19 Humoral and Cell-Mediated Immunogenicity in Immunosuppressed Populations  [Immunosuppression; COVID-19],off topic
+Crohn's disease,added,NCT07466940,A Clinical Study to Evaluate SM17 in Healthy Participants  [Atopic Dermatitis; Asthma; Inflammatory Bowel Disease],off topic
+Crohn's disease,added,NCT07744672,Ligation of Intersphincteric Fistula Tract Versus Cyanoacrylate Glue in One-Stage Management of High Transsphi  [High Transsphincteric Perianal Fistula],off topic
+Crohn's disease,added,NCT04589338,Impact of Different Types of Physical Activity in Patients With Chronic Inflammatory Bowel Disease  [Inflammatory Bowel Diseases; Exercise Therapy],borderline
+Crohn's disease,added,NCT05075811,"Study of Ossium Mesenchymal Stem Cells for the Treatment of Pouch Fistulas in the Setting of Crohn's Disease  [Pouch, Ileal; Fistula]",on topic
+Crohn's disease,added,NCT07775794,Benefit of Moderate Intensity Exercise in Patients With Clinical Quiescent Inflammatory Bowel Disease  [Inflammatory Bowel Disease (IBD)],borderline
+Crohn's disease,added,NCT06598943,A Study of Eltrekibart and Mirikizumab in Adult Patients With Moderately to Severely Active Ulcerative Colitis  [Ulcerative Colitis; Ulcerative Colitis Chronic],off topic
+Crohn's disease,added,NCT04345393,Translating Scientific Evidence Into Practice Using Digital Medicine and Electronic Patient Reported Outcomes  [Inflammatory Bowel Disease (IBD)],borderline
+Crohn's disease,added,NCT04269720,Biofeedback in Pediatric Inflammatory Bowel Disease  [IBD],borderline
+Crohn's disease,added,NCT06055543,Impact of a New Plant-based High-energy Oral Nutritional Supplement on Nutritional Outcomes in Malnourished Pa  [Malnutrition; Cancer; Inflammatory Bowel Diseases; Chronic Obstructive Pulmonary Disease (],off topic
+Crohn's disease,added,NCT05781698,Repurposing Fenofibrate in Modulating AMPK/NLRP3 Inflammasome in Patients With Ulcerative Colitis  [Inflammatory Bowel Diseases],off topic
+Crohn's disease,added,NCT04848649,Shortening Treatments Of Chronic Inflammatory Conditions  [Psoriasis; Inflammatory Bowel Diseases],borderline
+Crohn's disease,added,NCT06002074,SMART Program Impact on Quality of Life in Inflammatory Bowel Diseases  [Inflammatory Bowel Diseases; Stress],borderline
+Crohn's disease,added,NCT04888299,Artificial Intelligence System Based on Raman Spectroscopy in Inflammatory Bowel Disease  [Inflammatory Bowel Diseases],borderline
+Crohn's disease,added,NCT06175949,"A Randomized, Double-Blind, Dose-Escalation, Placebo-Controlled Phase I Clinical Trial Investigating the Safet  [Inflammatory Bowel Disease]",borderline
+Crohn's disease,added,NCT07257588,The Efficacy of Hyperbaric Oxygen-assisted Treatment for ASUC and Refractory IBD  [Ulcerative Colitis],borderline
+Crohn's disease,added,NCT05374967,The Effect of a Multimodal Lifestyle Intervention on Chronic Fatigue in Patients With Inflammatory Bowel Disea  [Inflammatory Bowel Diseases; Fatigue],borderline
+Crohn's disease,added,NCT04898348,A Study to Investigate Efficacy and Safety of KBL697 in Patients With Mild to Moderate Active Ulcerative Colit  [Ulcerative Colitis],off topic
+Crohn's disease,added,NCT07179965,"Nutrition, Meal Regularity and Quality of Life in Inflammatory Bowel Disease  [Inflammatory Bowel Disease (IBD); Inflammation; Nutrition; Diet Habits; Gastrointestinal]",borderline
+Melanoma,base,NCT05967533,The Immune Effects of Fermented Wheat Germ Nutritional Supplementation in Patients With Advanced Solid Tumor C  [Advanced Colorectal Carcinoma; Advanced Lung Non-Small Cell Carcinoma; Advanced Malignant ],borderline
+Melanoma,base,NCT06799533,A Study to Learn About the Study Medicine Called PF-08046031 in Advanced Melanoma and Other Solid Tumors  [Malignant Melanoma; Melanoma; Metastatic Melanoma; Solid Tumors],borderline
+Melanoma,base,NCT06967961,Research of Double-positive Circulating Cells (Tumor Marker / CD45+) in Several Types of Metastatic Cancers  [Urothelial Carcinoma; Renal Cancer; Prostate Adenocarcinoma; Adenocarcinoma of Endometrium],borderline
+Melanoma,base,NCT06172478,A Study of HER3-DXd in Subjects With Locally Advanced or Metastatic Solid Tumors  [Advanced Solid Tumor; Melanoma; Head and Neck Cancer; Gastric Cancer; Ovarian Carcinoma; C],borderline
+Melanoma,base,NCT05466474,PD-1 Antibody Tislelizumab Combined With Dacarbazine in the Treatment of Advanced Melanoma  [Advanced Melanoma],on topic
+Melanoma,base,NCT07236528,"Combination of Carilizumab, Apatinib, and Radiotherapy for Advanced Mucosal Melanoma  [Mucosal Melanoma]",borderline
+Melanoma,base,NCT06545682,Phase Ib Study of AlpeliSib With PEmbroLizumab in Patients With mEtastatic Breast caNcer or melanomA (SELENA)  [Melanoma (Skin Cancer); Breast Cancer; Brain Metastasases],borderline
+Melanoma,base,NCT04941365,Quantifying Systemic Immunosuppression to Personalize Cancer Therapy  [Metastatic Melanoma; Metastatic Breast Cancer; Advanced Renal Cell Carcinoma; Squamous Cel],borderline
+Melanoma,base,NCT06034860,Study of MT-8421 as Monotherapy and in Combination With Nivolumab in Patients With Selected Advanced Solid Can  [Non Small Cell Lung Cancer; Hepatocellular Carcinoma; Melanoma; Renal Cell Carcinoma; Micr],borderline
+Melanoma,base,NCT06008977,Exercise to Boost Response to Checkpoint Blockade Immunotherapy  [Cutaneous Melanoma; Cutaneous Squamous Cell Carcinoma; Merkel Cell Carcinoma],borderline
+Melanoma,base,NCT04698187,CMP-001 in Combination With Nivolumab in Subjects With Advanced Melanoma  [Melanoma; Advanced Melanoma; Metastatic Melanoma; Unresectable Melanoma],on topic
+Melanoma,base,NCT05842421,Imaging Methods for the Diagnosis of Non-melanoma Skin Cancer and Its Precursors  [Non-melanoma Skin Cancer],off topic
+Melanoma,base,NCT07136181,"Evaluation of the Safety, Efficacy, and Pharmacokinetics of NBM-BMX in Patients With Metastatic Uveal Melanoma  [Metastatic Uveal Melanoma; Uveal Melanoma, Metastatic; Uveal Melanoma, Recurrent; Eye Canc]",off topic
+Melanoma,base,NCT06236360,Metastatic Melanoma Patients on Immunotherapy With Nutritive Intervention Based on Mediterranean Diet  [Melanoma Stage Iv; Metastatic Melanoma],on topic
+Melanoma,base,NCT05704647,Phase II Study of Nivolumab in Combination With Relatlimab in Patients With Active Melanoma Brain Metastases  [Melanoma (Skin)],on topic
+Melanoma,base,NCT05585320,A Phase 1/2a Study of IMM-1-104 in Participants With Advanced or Metastatic Solid Tumors  [Advanced Solid Tumor; Pancreatic Adenocarcinoma; Malignant Melanoma (Cutaneous); Non-small],borderline
+Melanoma,base,NCT05022901,An Open-Label Expanded Access Study of the Melphalan/Hepatic Delivery System (HDS) in Patients With Hepatic Do  [Metastatic Ocular Melanoma; Metastatic Uveal Melanoma],off topic
+Melanoma,base,NCT06121180,Study of Cemiplimab Plus Ziv-Aflibercept for Subjects With Metastatic Uveal Melanoma  [Metastatic Uveal Melanoma],off topic
+Melanoma,base,NCT06630611,Evaluation of a Pragmatic Approach to Adoptive Cell Therapy (ACT) Using an IL2 Analog (ANV419/ANV600) vs High   [Melanoma; Non Small Cell Lung Cancer; Cervical Cancer],borderline
+Melanoma,base,NCT05190185,"A Clinical Trial of TAA06 Injection in Advanced Solid Tumors  [Malignant Melanoma, Lung Cancer, or Colorectal Cancer]",borderline
+Melanoma,base,NCT05909618,Crizanlizumab Alone or in Combination With Nivolumab for Glioblastoma and Melanoma With Brain Metastases  [Advanced Glioblastoma; Metastatic Melanoma in the Central Nervous System; MGMT-Unmethylate],borderline
+Melanoma,base,NCT05338580,Clinical Trial of TJ271 Injection Combined With Pembrolizumab in the Treatment of Advanced Solid Tumors  [First-line Non-small-cell Lung Cancer; First-line Urothelial Carcinoma; Second-line Urothe],borderline
+Melanoma,base,NCT05057013,A Phase I/IIa Trial of HMBD-001 in Advanced HER3 Positive Solid Tumours  [Bladder Cancer; Triple Negative Breast Cancer; Castration-resistant Prostate Cancer; Cervi],borderline
+Melanoma,base,NCT06066138,A Study of Therapeutic Drug Monitoring-Based Atezolizumab Dosing  [Locally Advanced Alveolar Soft Part Sarcoma; Metastatic Alveolar Soft Part Sarcoma; Locall],borderline
+Melanoma,base,NCT06550674,Identification of New Candidate Genes for Hereditary Predisposition to Uveal Melanoma  [Uveal Melanoma],off topic
+Prostate cancer,base,NCT07101354,Research on PSMA-Targeted Intraoperative Fluorescent Imaging Agents  [Prostate Cancer Patients Undergoing Radical Prostatectomy; Prostate CA],on topic
+Prostate cancer,base,NCT05969860,At-Home Cancer Directed Therapy Versus in Clinic for the Treatment of Patients With Advanced Cancer  [Advanced Anal Carcinoma; Advanced Biliary Tract Carcinoma; Advanced Bladder Carcinoma; Adv],borderline
+Prostate cancer,base,NCT06925737,A Clinical Study of Ifinatamab Deruxtecan (I-DXd) in People With Metastatic Prostate Cancer (MK-2400-001)  [Prostate Cancer; Prostatic Neoplasms],on topic
+Prostate cancer,base,NCT05176756,RCT of Strategies to Augment Physical Activity in Black and Hispanic Breast and Prostate Cancer Survivors (ALL  [Cardiovascular Diseases; Breast Cancer; Prostate Cancer; Physical Inactivity],borderline
+Prostate cancer,base,NCT06331013,CyberKnife Ultra-hypofractionated SBRT for Localized PROStatE cancEr  [Prostate Cancer],on topic
+Prostate cancer,base,NCT05820633,Pelvic Nodes Ultra-Hypo vs Conventionally Fractionated IMRT With HDR Boost in Prostate Cancer.  [Prostate Cancer; Node; Prostate; Radiotherapy Side Effect],on topic
+Prostate cancer,base,NCT06568094,A Study of HRS-5041 Tablets Combined With Antitumor Therapy in Subjects With Advanced Prostate Cancer  [Prostate Cancer],on topic
+Prostate cancer,base,NCT05472532,Evaluation of an Automated System to Culture Metastatic Patient Circulating Tumor Cells in Embryonated Chicken  [Cancer Metastatic; Prostate Cancer; Breast Cancer; Lung Cancer; Ovarian Cancer; Gastric Ca],borderline
+Prostate cancer,base,NCT06682390,Role of Race in Nutritional Approach in Men on ADT  [Prostate Cancer Metastatic Disease],on topic
+Prostate cancer,base,NCT04986423,ZEN003694 and Enzalutamide Versus Enzalutamide Monotherapy in Metastatic Castration-Resistant Prostate Cancer  [Metastatic Castration-Resistant Prostate Cancer],on topic
+Prostate cancer,base,NCT05644821,Influence of Electronic Patient Reported Outcomes (ePROMs) in Surgical Therapy for Prostate Cancer on Postoper  [Prostate Cancer],on topic
+Prostate cancer,base,NCT04663997,177 LuPSMA-617 vs Docetaxel in Metastatic Castration Resistant and PSMA-Positive Prostate Cancer  [Prostate Cancer],on topic
+Prostate cancer,base,NCT05230251,Radioligand fOr locAl raDiorecurrent proStaTe cancER  [Prostate Cancer],on topic
+Prostate cancer,base,NCT04827446,Lighting Intervention for Cancer-related Fatigue  [Breast Cancer; Prostate Cancer; Hematologic Malignancy; Survivorship; Fatigue],borderline
+Prostate cancer,base,NCT04733768,18F-PSMA-1007 PET/CT Imaging in Patients with Biochemically Recurrent or High-risk Prostate Cancer  [Prostate Cancer],on topic
+Prostate cancer,base,NCT06800313,Study of HLD-0915 (JNJ-101556143) in Patients With Metastatic Prostate Cancer  [Metastatic Prostate Cancer],on topic
+Prostate cancer,base,NCT06171139,Tumor Genomic Pre-test Counseling Tool for Black or African-American Men With Prostate Cancer  [Prostate Cancer; Prostate Cancer Metastatic],on topic
+Prostate cancer,base,NCT05850182,Lifestyle Intervention in Patients With Metastatic Prostate Cancer  [Prostate Cancer],on topic
+Prostate cancer,base,NCT05009290,A Trial of SHR3680 in Prostate Cancer Patients Who Are Candidates for Radical Prostatectomy  [Patients With High-risk Localized or Locally Advanced Prostate Cancer Who Are Candidates f],on topic
+Prostate cancer,base,NCT04870515,Diet and Physical Activity Intervention for the Prevention of ADT-Induced Metabolic Changes in Patients With P  [Localized Prostate Carcinoma; Prostate Adenocarcinoma],on topic
+Prostate cancer,base,NCT03850795,HC-1119 Versus Enzalutamide in Metastatic Castration-Resistant Prostate Cancer (mCRPC)  [Prostate Cancer Metastatic; Castration-resistant Prostate Cancer],on topic
+Prostate cancer,base,NCT07028853,This Study Will Explore Whether a Combination of the Investigational Drug Mevrometostat (PF-06821497) and Enza  [Metastatic Castration Sensitive Prostate Cancer (mCSPC); Hormone Sensitive Prostate Cancer],on topic
+Prostate cancer,base,NCT06559059,Evaluating the Implementation of a Comprehensive Multilevel Virtual Oncology Program Among Veterans Diagnosed   [Lung Cancer Diagnosis; Colorectal Cancer (Diagnosis); Prostate Cancer Diagnosis; Breast Ca],borderline
+Prostate cancer,base,NCT05336786,Prostate Cancer Diagnosis by Multiparametric Ultrasound (Wholemount)  [Prostate Carcinoma],on topic
+Prostate cancer,base,NCT06212583,High-Risk Metachronous Oligometastatic Prostate Cancer Trial  [Prostate Cancer; Oligometastatic Disease],on topic
+Infertility,base,NCT05494216,Advanced Sperm Selection Techniques and Their Contribution to Blastocyst Euploidy Rates  [Sperm DNA Fragmentation; Infertility],on topic
+Infertility,base,NCT05683639,"Heated and Non Heated Ovarian Aspiration Needle Protocol  [Infertility, Female]",on topic
+Infertility,base,NCT05240469,Automated Sperm Selection  [Infertility],on topic
+Infertility,base,NCT03859921,Oral Dydrogesterone as Luteal Phase Support in Natural Cycle FET  [Subfertility],on topic
+Infertility,base,NCT06012682,"Clinical Trials Evaluating the Effect of Metformin Treatment on Function Endometrium in Women Diagnosed With I  [Infertility, Female]",on topic
+Infertility,base,NCT05730764,A Prediction Model and Assisted Decision-making System of Fertilization Disorders  [Infertility],on topic
+Infertility,base,NCT06773572,"Use of Autologous Exosomes vs Platelet Growth Factors to Regenerate the Ovary in Women With Infertility (Exoso  [Infertility, Female; Reproductive Techniques, Assisted]",on topic
+Infertility,base,NCT06091436,To Investigate Efficacy and Safety of a Single Injection of GenSci094 for Ovarian Stimulation Using Daily Reco  [Infertility],on topic
+Infertility,base,NCT05789407,Organic Pollutants in Pelvic Endometriosis  [Endometriosis; Infertility Unexplained],borderline
+Infertility,base,NCT04695483,Reduction of Progesterone Elevation at Trigger in POR After Long Acting COS Compared With Daily COS: a Prospec  [Infertility],on topic
+Infertility,base,NCT05103982,"Testing a New Self-help Intervention for Infertility Related Distress: a Pilot Study  [Infertility, Female]",on topic
+Infertility,base,NCT06746129,Cleavage-stage Versus Blastocyst-stage Embryo Transfer in IVF Patients With Few Embryos  [Infertility (IVF Patients)],on topic
+Infertility,base,NCT05403476,A Trial to Compare Efficacy and Safety of Follitropin Delta Versus Placebo (Inactive Treatment) in the Treatme  [Male Idiopathic Infertility],on topic
+Infertility,base,NCT05222841,The Effectiveness of Spermotrend Food Supplement in the Treatment of Male Infertility  [Male Infertility; Benign Prostatic Hyperplasia; Spermatogenesis and Semen Disorders],on topic
+Infertility,base,NCT06721273,Iodine Supplementation and Fertility Parameters  [Infertility (IVF Patients)],on topic
+Infertility,base,NCT06983626,"Management of Non Obstructive Azoospermia in Men  [Male Infertility; Azoospermia, Nonobstructive]",on topic
+Infertility,base,NCT06636838,Language Matters: Exploring the Impact of Language Concordance on Fertility Treatment Progression  [Infertility; Infertility (IVF Patients); Infertility Assisted Reproductive Technology; Ovu],on topic
+Infertility,base,NCT05178953,The Therapeutic Effect of Co-administration of Pentoxifylline and Zinc in Men With Idiopathic Asthenozoospermi  [Men Infertility],on topic
+Infertility,base,NCT07020975,Virtual Reality for Anxiety Relief in Infertile Women  [Anxiety; Assisted Reproductive Treatments; Women; VR; Stress; Virtual Goggles; Infertility],on topic
+Infertility,base,NCT04987632,"Effect of Acupuncture Plus Governor Vessel Moxibustion Combined With Letrozole on Live Birth in Anovulatory In  [PCOS; Infertility, Female]",on topic
+Infertility,base,NCT06502548,Endometriosis Transcriptomic Cell Atlas  [Endometriosis; Infertility],borderline
+Infertility,base,NCT06231589,PGT-A Evaluates Advanced Sperm Selection in Embryos From High Teratozoospermia Males  [Teratozoospermia; Sperm DNA Fragmentation; Infertility],on topic
+Infertility,base,NCT04499131,"Impact of Different Doses and Routes of Exogenous Progesterone Administration on Endometrial Receptivity Param  [Infertility, Female; ENDOMETRIAL RECEPTIVITY]",on topic
+Infertility,base,NCT06193135,"Usefulness of Corifollitropin α as Alternative to Conventional Daily rFSH Protocols in Oocyte Donors Undergoin  [Infertility, Female; Reproductive Sterility]",borderline
+Infertility,base,NCT04955574,Probiotic and Antibiotic Therapies in Women With Unexplained Infertility  [Unexplained Infertility; Endometriosis],on topic
+Infertility,added,NCT06772636,Effect of Music in Reducing Pain and Anxiety During Hysterosalpingography in Women With Primary Infertility  [Pain],on topic
+Infertility,added,NCT05972902,"Dydrogesterone, Cetrorelix Acetate and Triptorelin in Intra Cytoplasmic Sperm Injection Outcomes  [IVF]",on topic
+Infertility,added,NCT06490419,Effect of Ultrasound Cavitation Versus Electrolipolysis on Obese Infertile Women With Polycystic Ovarian Syndr  [Polycystic Ovary Syndrome],on topic
+Infertility,added,NCT07759765,Embryo Transfer Catheter Rotation Effect on Pregnancy Rate  [ICSI; Embryo Transfer],on topic
+Infertility,added,NCT04586686,Combining Interventions of Fertility Preservation to Mitigate Fertility Loss After Breast Cancer  [Breast Cancer Female],borderline
+Infertility,added,NCT06744049,Transfer Direct System as a New Method for Embryo Transfer  [Embryo Transfer],on topic
+Infertility,added,NCT07779850,Myo-Inositol for Ovarian Stimulation and ICSI Outcomes in Women With PCOS  [Polycystic Ovary Syndrome],on topic
+Infertility,added,NCT07143578,"Comparison of Surgical Management of Early Pregnancy Loss by Suction Curettage Versus Hysteroscopy in Patients  [Early Abortion; Pregnancy Loss, Early]",off topic
+Infertility,added,NCT06858111,Fertilo In Vitro Research Study and Trial  [In Vitro Maturation of Oocytes],on topic
+Infertility,added,NCT06804174,Comparison of Endometrial Protein Profile in Spontaneous Versus Stimulated Menstrual Cycles in Poor Responders  [Proteome],on topic
+Infertility,added,NCT06232720,"User Site Testing Study to Evaluate Usability of the Q300™ Device Under ""Real-life Conditions"" in a Reproducti  [to Aid in Sperm Selection for ICSI]",on topic
+Infertility,added,NCT05602090,Growth Hormone For Poor Ovarian Reserve Patients in ICSI Trials  [Poor Ovarian Reserve],on topic
+Infertility,added,NCT07230600,AD-SVF Therapy for Refractory Endometrial Infertility  [Endometrium; Atrophy; Intrauterine Synechiae],on topic
+Infertility,added,NCT07472842,Study on the Outcomes of Patients Treated in Gynecological Emergency Departments for Pelvic Endometriosis or S  [Endometriosis; Pelvic Pain Syndrome; Chronic Gynaecological Disease],off topic
+Infertility,added,NCT06264206,Effect of Immunomodulatory Treatment on IVF (in Vitro Fertilization) Outcomes in Patients With KIR AA Genotype  [Immunomodulatory Drugs; Killer-cell Immunoglobulin-like Receptors (KIRs); KIR Alleles (KIR],on topic
+Infertility,added,NCT07045272,Effectiveness of a Digital Behavioral Intervention Program for Overweight and Obese Patients  [Overweight or Obesity],off topic
+Infertility,added,NCT06850909,Evaluating the Influence of 3D Culture Dish Design on Preimplantation Genetic Development in Sibling Oocytes:   [Embryo Culture],on topic
+Infertility,added,NCT06283693,"The Effect of Mindfulness-based Stress Reduction Programme Given to Infertile Women  [Depression Anxiety Disorder; Demography, Family; Awakening Early]",on topic
+Infertility,added,NCT05842070,The Stanford Egg Freezing Study  [Fertility Issues; Reproductive Issues],borderline
+Infertility,added,NCT06087354,Low vs. Air Oxygen Concentration CAPA-IVM Culture of Cumulus-oocyte Complexes  [IVM; PCOS (Polycystic Ovary Syndrome)],on topic
+Infertility,added,NCT05937490,Adenomyosis and ART  [Adenomyosis],on topic
+Infertility,added,NCT04589793,COaching Lifestyle Intervention for FErtility  [Life Style; Fertility Disorders],on topic
+Infertility,added,NCT05567315,Interest of Hypnosis in Virtual Reality on Nociception During Oocyte Retrieval in a Medically Assisted Reprodu  [Oocyte Retrieval],on topic
+Infertility,added,NCT07236476,Identify Effective Doses of LY01021 in Controlled Ovarian Hyperstimulation (COH) for Female Subjects Undergoin  [Assisted Reproduction],on topic
+Infertility,added,NCT05738382,Efficacy and Safety of BG2109 During Controlled Ovarian Hyperstimulation in Female Subjects Undergoing ART Pro  [Assisted Reproductive Technology; Controlled Ovarian Hyperstimulation],on topic
+Multiple myeloma,base,NCT07413809,Prevention of Delayed CINV After Autologous Transplant: Olanzapine-Containing Regimen vs. Dexamethasone-Contai  [Multiple Myeloma],on topic
+Multiple myeloma,base,NCT05690230,Improving Patient Experience: BMBA  [Bone Marrow Cancer; Leukemia; Lymphoma; Multiple Myeloma; Hematologic Cancer],borderline
+Multiple myeloma,base,NCT03762291,Multiple Myeloma Trial of Orally Administered Salmonella Based Survivin Vaccine  [Multiple Myeloma],on topic
+Multiple myeloma,base,NCT05432414,PVd Versus Vd in NDMM Patients With RI  [Multiple Myeloma],on topic
+Multiple myeloma,base,NCT07116616,A Study of mRNA-2808 in Participants With Relapsed or Refractory Multiple Myeloma  [Relapsed or Refractory Multiple Myeloma],on topic
+Multiple myeloma,base,NCT06132711,"Safety and Efficacy of APRIL-BAFF-Bicephali CAR-T in Relapsed, Refractory Multiple Myeloma  [Multiple Myeloma]",on topic
+Multiple myeloma,base,NCT07239323,In VIVO CAR-T Therapy for Relapsed/Refractory Hematological Malignancies  [B-Acute Lymphoblastic Leukemia; B Cell Non-Hodgkin's Lymphoma; Multiple Myeloma],borderline
+Multiple myeloma,base,NCT05199311,"Carfilzomib, Iberdomide (CC-220) and Dexamethasone (KID) in Transplant Eligible Multiple Myeloma  [Multiple Myeloma]",on topic
+Multiple myeloma,base,NCT04731844,"Curcumin and Piperine in Patients on Surveillance for Monoclonal Gammopathy, Smoldering Myeloma or Prostate Ca  [Prostate Cancer; Multiple Myeloma; Smoldering Multiple Myeloma (SMM); Monoclonal Gammopath]",borderline
+Multiple myeloma,base,NCT05272826,"Study of Iberdomide, Bortezomib, Dexamethasone With Isatuximab Added on Demand for ND-NTE MM Patients  [Multiple Myeloma]",on topic
+Multiple myeloma,base,NCT06879379,"KPD Consolidation After ASCT in NDMM Patients  [Multiple Myeloma, Newly Diagnosed]",on topic
+Multiple myeloma,base,NCT04816526,Descartes-08 Consolidation Treatment in Patients With High-Risk Multiple Myeloma High-Risk Multiple Myeloma Wh  [Myeloma Multiple],on topic
+Multiple myeloma,base,NCT04822337,"Study of Carfilzomib, Lenalidomide, Dexamethasone and Belantamab Mafodotin in Multiple Myeloma  [Multiple Myeloma]",on topic
+Multiple myeloma,base,NCT05434689,COMbination Regimens in MM Post AHCT to elimiNate MRD Utilizing IbERdomide  [Multiple Myeloma],on topic
+Multiple myeloma,base,NCT05552222,A Study of Teclistamab in Combination With Daratumumab and Lenalidomide (Tec-DR) and Talquetamab in Combinatio  [Multiple Myeloma],on topic
+Multiple myeloma,base,NCT04194840,Transplant Wellness Clinic for Elderly or High Risk Patients Undergoing BMT  [Stem Cell Transplant Complications; Myeloma; Lymphoma; Allogeneic and Autologous Stem Cell],borderline
+Multiple myeloma,base,NCT06976476,"Study of IgPro20 to Prevent Infection in People With Multiple Myeloma and Hypogammaglobulinemia  [Multiple Myeloma; Hypogammaglobulinemia; Hypogammaglobulinemia, Acquired]",on topic
+Multiple myeloma,base,NCT04977024,SARS-CoV-2 Vaccine (GEO-CM04S1) Versus mRNA SARS-COV-2 Vaccine in Patients With Blood Cancer  [COVID-19 Infection; Hematopoietic and Lymphoid System Neoplasm; Leukemia; Lymphoma; Plasma],off topic
+Multiple myeloma,base,NCT05400122,Natural Killer (NK) Cells in Combination With Interleukin-2 (IL-2) and Transforming Growth Factor Beta (TGFbet  [Colorectal Cancer; Hematologic Malignancy; Rectum Cancer; Acute Myeloid Leukemia; Myelodys],borderline
+Multiple myeloma,base,NCT04795882,A New Study Evaluating the Activity of Modular CAR T for mYeloma  [Multiple Myeloma],on topic
+Multiple myeloma,base,NCT04760405,The TOTOM Trial: Tai Chi to Optimize Transplant Outcomes for Multiple Myeloma  [Multiple Myeloma; Stem Cell Transplant Complications],on topic
+Multiple myeloma,base,NCT06588413,Olanzapine 2.5 vs 5 mg in Quadruplet Nausea/Vomiting Prophylaxis Before High-Dose Melphalan  [Multiple Myeloma; Autologous Stem Cell Transplantation],on topic
+Multiple myeloma,base,NCT06627751,"Mezigdomide, Carfilzomib, and Dexamethasone for the Treatment of Relapsed or Refractory Multiple Myeloma in Pa  [Extramedullary Disease in Multiple Myeloma; Recurrent Multiple Myeloma; Refractory Multipl]",on topic
+Multiple myeloma,base,NCT05887167,Feasibility and Safety of Collecting and Combining Autologous Hematopoietic Stem Cells With Chimeric Antigen R  [Hematologic Malignancy; Large B-cell Lymphoma; Acute Lymphoblastic Leukemia; Mantle Cell L],borderline
+Multiple myeloma,base,NCT05847569,Alternate Doses and Dosing Schedules of Belantamab Mafodotin for Treatment of Triple-Class Refractory Multiple  [Recurrent Multiple Myeloma; Refractory Multiple Myeloma],on topic
+ME/CFS,base,NCT05967052,"Investigation of Treating Chronic Fatigue Syndrome After COVID With Pharmacotherapy (Pregabalin) or Complex Re  [Chronic Fatigue Syndrome; COVID-19, Long Haul]",on topic
+ME/CFS,base,NCT06968104,Vagus Nerve Stimulation to the Ear to Improve Symptoms in Post-COVID-19 and ME/CFS  [Post-COVID / Long-COVID; ME/CFS],borderline
+ME/CFS,base,NCT05710770,Immunoadsorption in Patients With Chronic Fatigue Syndrome Including Patients With Post-COVID-19 CFS  [ME/CFS; Post-COVID ME/CFS],on topic
+ME/CFS,base,NCT05791812,"Application of Direct Current Transcranial stImulation, Remotely superVised in Chronic fATiguE  [Myalgic Encephalomyelitis/Chronic Fatigue Syndrome]",on topic
+ME/CFS,base,NCT07242573,"Effect of Physical Exercise and Neuromodulation on Pain, Sleep and Fatigue in Patients With Fibromyalgia  [Fibromyalgia; Chronic Fatigue Syndrome (CFS)]",borderline
+ME/CFS,base,NCT05236465,A 3-day Course for CFS/ME  [Chronic Fatigue Syndrome; Myalgic Encephalomyelitis],on topic
+ME/CFS,base,NCT06211062,The Use of Directed Probiotics in ME/CFS: Myalgic Encephalomyelitis/Chronic Fatigue Syndrome  [ME/CFS; IBS - Irritable Bowel Syndrome],on topic
+ME/CFS,base,NCT04740736,Cardiovascular Analysis of PEM  [Myalgic Encephalomyelitis; Chronic Fatigue Syndrome],on topic
+ME/CFS,base,NCT05130099,A Complex Intervention for Chronically Fatigued Lymphoma Survivors  [Chronic Fatigue Syndrome],off topic
+ME/CFS,base,NCT06635928,Bright Light Therapy in ME/CFS Patients  [Myalgic Encephalomyelitis/Chronic Fatigue Syndrome],on topic
+ME/CFS,base,NCT06227273,Hydrogen Water Dosing Study for ME/CFS  [Myalgic Encephalomyelitis/Chronic Fatigue Syndrome],on topic
+ME/CFS,base,NCT03773003,"Research for Pathophysiology of Cancer Related Fatigue (CRF) and Chronic Fatigue (CFS/ME)  [Cancer Related Fatigue; Fatigue Syndrome, Chronic]",borderline
+ME/CFS,base,NCT06933173,RCT of Mind-body in Long COVID and Myalgic Encephalomyelitis  [Myalgic Encephalomyelitis/Chronic Fatigue Syndrome],borderline
+ME/CFS,base,NCT06511050,"Lumbrokinase for Adults With Long Covid, Post-treatment Lyme Disease Syndrome, and Myalgic Encephalomyelitis/C  [Long Covid; Post-treatment Lyme Disease Syndrome; Chronic Fatigue Syndrome; Myalgic Enceph]",borderline
+ME/CFS,base,NCT03807973,Tracking Peripheral Immune Cell Infiltration of the Brain in Central Inflammatory Disorders Using [Zr-89]Oxina  [Fibromyalgia; Chronic Fatigue Syndrome; Multiple Sclerosis; Healthy],borderline
+ME/CFS,base,NCT05642923,Post-COVID-19 Chronic Fatigue Syndrome  [Post-COVID-19 Syndrome; Post-COVID Syndrome],on topic
+ME/CFS,base,NCT05397626,Biofeedback and Hydrogen Water as Treatments for Chronic Fatigue Syndrome  [Chronic Fatigue Syndrome],on topic
+ME/CFS,base,NCT07320937,Effects of Yiqi Fuyuan Paste Formula in Chronic Fatigue Syndrome: A Randomized Double-Blind Controlled Clinica  [CFS],on topic
+ME/CFS,base,NCT05608629,Vagus Nerve Stimulation as Treatment for Long Covid  [Long COVID; Chronic Fatigue Syndrome],borderline
+ME/CFS,base,NCT07925944,Subgrouping Patients With Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS): Linking the Powerhouses  [Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS)],on topic
+ME/CFS,base,NCT05273372,RESTORE ME -- RCT of Oxaloacetate on Improving Fatigue in ME/CFS  [Myalgic Encephalomyelitis; Chronic Fatigue Syndrome; Fatigue],on topic
+ME/CFS,base,NCT07363655,Effects of a Rehabilitation Programme Focused on Energy Management in People With Myalgic Encephalomyelitis /   [Myalgic Encephalomyelitis (ME); Chronic Fatigue Syndrome (CFS)],on topic
+ME/CFS,base,NCT05168124,"Effectiveness of Acceptance Commitment Therapy or Micro Breaks in Patients with Chronic Fatigue Syndrome/ Myal  [Fatigue Syndrome, Chronic]",on topic
+ME/CFS,base,NCT05167227,Does a Technology Enabled Multi-disciplinary Team-based Care Model for the Management of Long COVID and Other   [SARS-CoV-2 Acute Respiratory Disease; Myalgic Encephalomyelitis; Chronic Fatigue Syndrome;],borderline
+ME/CFS,base,NCT05973136,Telerehabilitation for Post COVID-19 Condition  [Long COVID; Chronic Fatigue Syndrome],borderline
+ME/CFS,added,NCT04705831,Study to Evaluate the Benefit of RUCONEST in Improving Neurological Symptoms in Post COVID-19 Infection  [Post-Viral Fatigue Syndrome; Post-Viral Disorder (Disorder); Covid19],borderline
+ME/CFS,added,NCT05730660,Quercetin Phytosome® Chronic Fatigue Symptoms  [Chronic Fatigue Symptoms; Sleep; Physical Performance; Body Composition],off topic
+ME/CFS,added,NCT06251518,Investigating the Effectiveness of Vimida  [Long COVID; Post COVID-19 Condition],borderline
+ME/CFS,added,NCT06829940,Efficacy of Baduanjin Exercise in COVID-19 Contraction Patients With Idiopathic Chronic Fatigue  [Chronic COVID-19 Syndrome],borderline
+ME/CFS,added,NCT05013021,"Sprint Interval Training on the Endurance, Strength and Velocity Capacities of Healthy Sedentary Subjects  [Sedentary Behavior]",off topic
+ME/CFS,added,NCT05367245,Ca-Mg Butyrate in Gulf War Illness  [Gulf War Illness; Chronic Fatigue; Neurocognitive Dysfunction],off topic
+ME/CFS,added,NCT07279272,The Effect of the Human Regenerator Jet Device on the Quality of Life of Adult Individuals [HR-QoL]  [Chronic Stress; Chronic Fatigue; Chronic Pain; Post-COVID / Long-COVID],off topic
+ME/CFS,added,NCT06064838,"Effects of Cacao Flavonoids in Long COVID-19 Patients (FLALOC)  [Long Covid19; Fatigue Syndrome, Chronic]",borderline
+ME/CFS,added,NCT06147050,Effect of Metformin in Reducing Fatigue in Long COVID in Adolescents  [Long COVID],borderline
+ME/CFS,added,NCT07932002,Exploring the Extended Efficacy and Initial Use of RUCONEST® in Managing Neurological Symptoms Linked to Infec  [Post SARS-CoV2 (COVID-19); Post-Viral Fatigue Syndrome; Post-Viral Disorder (Disorder); CO],borderline
+ME/CFS,added,NCT05374967,The Effect of a Multimodal Lifestyle Intervention on Chronic Fatigue in Patients With Inflammatory Bowel Disea  [Inflammatory Bowel Diseases; Fatigue],off topic
+ME/CFS,added,NCT04893993,PBC Induced Fatigue Treated With Thiamine  [Primary Biliary Cirrhosis],off topic
+ME/CFS,added,NCT05638633,Prednisolone and Vitamin B1/6/12 in Patients With Post-Covid-Syndrome  [Post-COVID-19 Syndrome],borderline
+ME/CFS,added,NCT05899595,"Effects of a Personalized Physical Training to Reduce Fatigue  [Fatigue Syndrome, Chronic]",borderline
+ME/CFS,added,NCT07745699,"Fully Remote, Telehealth-based Ketogenic Metabolic Therapy for Long COVID  [Long COVID Fatigue]",borderline
+ME/CFS,added,NCT06203535,Effect of Aerobic Training on Quality of Life in Elderly With Idiopathic Chronic Fatigue  [Chronic Idiopathic Fatigue],off topic
+ME/CFS,added,NCT05648695,Efficacy of Non-invasive NESA Neuromodulation in Fibromyalgia  [Fibromyalgia],off topic
+ME/CFS,added,NCT06414369,Effects of Diatermy in Patients With Fibromyalgia.  [Fibromyalgia],off topic
+ME/CFS,added,NCT07455123,"The Effect of a Self-Management Program in University Students  [Fatigue Syndrome, Chronic]",borderline
+ME/CFS,added,NCT05430152,Low-dose Naltrexone for Post-COVID Fatigue Syndrome  [Post-Viral Fatigue Syndrome],borderline
+ME/CFS,added,NCT05650229,Efficacy of KL1333 in Adult Patients With Primary Mitochondrial Disease  [Primary Mitochondrial Disease],off topic
+ME/CFS,added,NCT05289154,Acupressure and Qigong in Chronic Fatigue Post COVID-19.  [COVID-19; Post-COVID-19 Syndrome],borderline
+ME/CFS,added,NCT05099406,Home-based Transcranial Stimulation in the Treatment of Patients With Refractory Chronic Pain  [Chronic Pain],off topic
+ME/CFS,added,NCT04931407,A Feasibility Study in Chronically Fatigued Cancer Survivors  [Fatigue; Lymphoma],off topic
+ME/CFS,added,NCT06845267,Chrono-behavioral Therapy for Chronic Fatigue in Cancer  [Chronic Fatigue; Cancer Survivors],off topic
+Tension-type headache,base,NCT05999201,Effect of Craniocervical Neural Mobilization on Quality of Life in Patients With Primary Tension Headache  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT06703385,Suboccipital Release Versus Instrument- Assisted Soft Tissue Mobilization on Tension Type Headache  [Suboccipital Release; Instrumental Assisted Soft Tissue Mobilization; Tension-Type Headach],on topic
+Tension-type headache,base,NCT06482736,Effect Of Extracorporeal Shockwave Therapy on Tension-Type Headache in Adolescent Females  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT05240547,Chiropractic Spinal Manipulation for Headache  [Cervicogenic Headache; Tension-Type Headache],borderline
+Tension-type headache,base,NCT05431335,Exercise Treatment in Tension Type Headache  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT05383365,Deep Neck Flexor Exercises Versus Myofascial Release of Suboccipital Muscles in Chronic Tension-type Headache  [Chronic Tension-Type Headache],on topic
+Tension-type headache,base,NCT06050382,"Progressive Relaxation Training Effect On Pain, Activity And Social Participation In Women With Tension-Type H  [Pain, Chronic; Migraine Disorders; Tension-Type Headache]",borderline
+Tension-type headache,base,NCT06108180,Effectiveness of the Dry Needling Approach in Patients With Tension-Type Headache  [Tension-Type Headache; Dry Needling],on topic
+Tension-type headache,base,NCT05254028,The Effectiveness of Auricular Point Compared to Body Point Acupuncture Theraphy on Tension-Type Headache  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT07136740,BioTenCer: Biofeedback as Preventive Treatment in Tension Type Headache  [Tension Type Headache],on topic
+Tension-type headache,base,NCT06632808,Effectiveness of Deep Cervical Flexor Muscle Exercises in Patients With Tension-Type Headache  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT07477483,Effect of Manuel Therapy on Tension Type Headache in Menopausal and Premenopasual Women  [Tension Type Headache],on topic
+Tension-type headache,base,NCT06100588,The Classification and Treatment of Myofascial Headache: a Cross-sectional Study and Randomized Controlled Tri  [Tension-Type Headache; Cervicogenic Headache; Myofascial Headache],borderline
+Tension-type headache,base,NCT07951801,Effects of Myofascial Release and Cognitive Behavioral Therapy on Stress and Neck Disability in Patients With   [Tension Type Headache; Myofascial Release Technique; Cognitive Behavior Therapy],on topic
+Tension-type headache,base,NCT05906901,Effects of Osteopathic Treatment in Patients With Tension Type Headache  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT06452628,Mulligan Mobilizations Versus Active Release Technique in Tension-type Headache.  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT05058573,Effcet of Temporomandibular Joint Disorder Relaxation and Myofacial Relaxation Techniques on Tension Headache  [Tension-Type Headache],on topic
+Tension-type headache,base,NCT06675019,The Effect of Manual Therapy Versus Kinesio Taping on Tension-type Headache in Jouf University Female Students  [Tension Type Headache],on topic
+Tension-type headache,base,NCT05893004,German Translation and Cross-cultural Adaptation of the Headache Screening Questionnaire (HSQ) Followed by a T  [Migraine; Tension-Type Headache],borderline
+Tension-type headache,base,NCT05097300,Treatment of Tension Headache Using Soft Tissue Techniques VS Vagus Stimulation Techniques.  [Chronic Tension-Type Headache; Episodic Tension-Type Headache],on topic
+Tension-type headache,base,NCT06921109,Assessment of the Effectiveness of Virtual Reality as a Learning Tool for Relaxation Techniques in Reducing Pe  [Chronic Headache; Migraine; Tension Type Headache],borderline
+Tension-type headache,base,NCT06112587,Muscle Function and Strength Training of the Neck and Shoulder in Migraine and Tension-type Headache Patients.  [Migraine; Tension-Type Headache; Neck Pain],borderline
+Tension-type headache,base,NCT05549765,The Effectiveness of Pharmacopuncture on Acute Tension Headache  [Tension Headache],on topic
+Tension-type headache,base,NCT07497646,Repeated Bilateral Greater Occipital Nerve Blockade in Chronic Migraine and Chronic Tension-Type Headache  [Chronic Migraine Headache; Chronic Tension-type Headache],borderline
+Tension-type headache,base,NCT05229224,Pilot Study of the Osteo-Fluidic-Sensitive (OFS) in Tension-type Headache.  [Tension-Type Headache Episodic],on topic
+Conduct disorder,base,NCT06447909,"Randomized Controlled Trial of a Behavioral Training App  [Behavior, Child; Disruptive Behavior; Executive Dysfunction; Attention-deficit; Anxiety; D]",borderline
+Conduct disorder,base,NCT05379608,Intermittent Hypoxic-hyperoxic Training in Patients With Cardiovascular Pathology After COVID-19 Infection.  [COVID-19; Chronic Heart Failure; Hypertension; Arrhythmia; Conduct Disorder; Chronic Coron],off topic
+Conduct disorder,base,NCT06241300,"Executive Function and Parenting in Childhood  [Disruptive Behavior Disorder, Childhood Onset; Disruptive Behavior; Executive Function]",on topic
+Conduct disorder,base,NCT06194162,Weighted Blankets for Sleep Disturbance Among Children With ADHD  [Attention-deficit Hyperactivity; Attention Deficit Hyperactivity Disorder; Neurodevelopmen],off topic
+Conduct disorder,base,NCT07929025,Virtual Reality vs. Gym-Based Martial Arts Training for Aggression in Children With Conduct Disorder  [Conduct Disorder; Externalizing Behavior; Child Mental Health],on topic
+Conduct disorder,base,NCT06984809,Evaluation of the Invest in Play Program - a New Parent Intervention for Children With Problem Behavior  [Problem Behavior; Attention Deficit and Disruptive Behavior Disorders],borderline
+Conduct disorder,base,NCT05077722,Monitoring of Sleep and Behavior of Children 3-7 Years Old Receiving Parent-Child Interaction Therapy With the  [Disruptive Behavior; Attention-deficit Hyperactivity; Oppositional Defiant Disorder],borderline
+Conduct disorder,base,NCT06373484,Matching Assessment and Treatment for Children With Disruptive Behaviour and Their Parents  [Disruptive Behavior Disorder; Emotional Disorder; Behavioural Disorder; Attention Deficit ],borderline
+Conduct disorder,base,NCT07055906,Video-feedback Intervention to Promote Racial-Ethnic Socialization Competency (VIP-RACE)  [Depressive Symptoms; Anxiety Symptoms; Conduct Problems],borderline
+Conduct disorder,base,NCT06559813,Pilot Study of Parent Training With Role-plays in Virtual Reality for Parents of Children With Behavior Proble  [Child Behavior Problem; Disruptive Behavior; Oppositional Defiant Disorder; Conduct Proble],borderline
+Conduct disorder,base,NCT06626750,Evaluating Stress Management Strategies Within the School Readiness Parenting Program  [Parenting; Stress; Disruptive Behavior Disorder; Parent-Child Relations; ADHD],borderline
+Conduct disorder,base,NCT05606978,The Effectiveness of Blended Forensic Ambulant Systemic Therapy  [Conduct Disorder; Antisocial Behavior; Behavioral Disorder],on topic
+Conduct disorder,base,NCT06217146,"A Medical Cannabis Oil for Treatment of Agitation and Disruptive Behaviors in Subjects With Dementia.  [Agitation,Psychomotor; Disruptive Behavior; Dementia; Alzheimer Disease]",off topic
+Conduct disorder,base,NCT06386562,Pilot Study of an Internet-based Parenting Program for Child Disruptive Behavior  [Child Behavior Problem; Disruptive Behavior; Oppositional Defiant Disorder; Conduct Proble],borderline
+Conduct disorder,base,NCT06902649,Step-by-Step: Evaluation of a Stepped Care Model  [Child Behavior Problem; Disruptive Behavior; Oppositional Defiant Disorder; Conduct Proble],borderline
+Conduct disorder,base,NCT07181928,Is Mentalization-based Therapy More Effective Than Treatment-as-usual for Adolescents With Dissocial Disorders  [Conduct Disorders in Adolescence; Oppositional Defiant Disorder],on topic
+Conduct disorder,base,NCT05449002,Digital Single Session Intervention for Youth Mental Health  [Anxiety; Depression; Conduct Disorder; Stress],borderline
+Conduct disorder,base,NCT05591820,A Randomized Controlled Trial on Brief Behavioral Parent Training  [Disruptive Behavior; Behavior Problems; Behavioral Problems; Problem Behaviors; Behavioral],borderline
+Conduct disorder,base,NCT04946253,SKIP for PA Study: Team and Leadership Level Implementation Support for Collaborative Care  [Child Behavior Problem; Attention Deficit and Disruptive Behavior Disorders],borderline
+Conduct disorder,base,NCT06366620,"Examining the Feasibility, Acceptability, and Fidelity of Utilizing Parent Training Graduates as Peer Supports  [Child Disruptive Behavior Disorders; Parent Child Relationship; Parent Management Training]",borderline
+Conduct disorder,base,NCT05425381,"Improving Social, Emotional, Behavioral, and Academic Functioning  [Depression, Anxiety; Disruptive Behavior Disorder; Trauma, Psychological]",borderline
+Conduct disorder,base,NCT05683756,Optimizing Attention and Sleep Intervention Study  [Attention Deficit and Disruptive Behavior Disorders; Attention Deficit Hyperactivity Disor],off topic
+Conduct disorder,base,NCT05637320,Big Feelings: A Study on Children's Emotions in Therapy  [Anxiety Disorders; Depressive Disorder; Mood Disorders; Conduct Disorder; Oppositional Def],borderline
+Conduct disorder,base,NCT06831123,Pathways 2 Success  [Conduct Disorder; Oppositional Defiant Disorder],on topic
+Conduct disorder,base,NCT07201090,Effects and Implementation of a Brief Version of Parent-Child Interaction Therapy  [Conduct Disorders in Children; Disruptive Behavior; Oppositional Defiant Disorder],on topic
+Conduct disorder,added,NCT05725525,A Study of Internet Delivered Parent Child Interaction Therapy  [Disruptive Behavior],borderline
+Conduct disorder,added,NCT05647772,Digital Therapeutics for Behavior Problems  [Problem Behavior; Child Behavior],borderline
+Conduct disorder,added,NCT05182424,Randomized Controlled Trial of the Myndlift BPT App  [ADHD; Behavioral Disorder],off topic
+Conduct disorder,added,NCT07051642,Dino Study: Daily Intervention-based Research on Nurturing Opportunities in Young Children  [Behavior Problems in Children; Parent-Child Relations; Oppositional Behavior; Social Skill],borderline
+Conduct disorder,added,NCT07734545,Examining the Impact of the Parenting Young Children Check-up  [Behavioral Health; Disruptive Behaviors; Parenting Behavior; Parenting Stress],borderline
+Conduct disorder,added,NCT07956819,Student-Centered Training Program to Prevent Disruptive Behaviors in Secondary School Physical Education  [Problem Behavior; Disruptive Behavior; Classroom Behavior],borderline
+Conduct disorder,added,NCT04626037,CLC Parent-Child Emotional Preparation Program  [Emotional Connection; Child Development; Primary Prevention; Disruptive Behavior],borderline
+Conduct disorder,added,NCT05344885,"A Pilot Trial Examining Digital Parent Training Programs  [Child Behavior Problem; Parenting; Engagement, Patient]",borderline
+Conduct disorder,added,NCT06981351,Matching Treatments to Cognitive Deficits in Offenders With Substance Use Disorders  [Antisocial Behavior],borderline
+Conduct disorder,added,NCT05368714,Suubi4StrongerFamilies  [Child Behavioral Health],off topic
+Conduct disorder,added,NCT04722783,Effect of ESDM and PCIT-A in Autism Spectrum Disorder  [Autism Spectrum Disorder],off topic
+Conduct disorder,added,NCT07097090,Improving Emotion Recognition Ability to Support Social Development in Children: A Quasi-Experimental Study  [Emotions; Facial Emotion Recognition; Antisocial Behavior; Nonverbal Communication; Intell],off topic
+Conduct disorder,added,NCT06087302,Effectiveness of Child-Parent Relationship Therapy (CPRT)  [Behavior Disorders in Children],borderline
+Conduct disorder,added,NCT06124183,Emotional Intelligence Program for Adolescents With Antisocial Behavior (DYNAMIS)  [Mental Health Wellness 1],borderline
+Conduct disorder,added,NCT07109661,Efficacy of the Rational Positive Parenting Program (s-rPPP) for Disruptive Behaviors  [Disruptive Behaviors],borderline
+Conduct disorder,added,NCT05137327,Classroom Behavior Support (CBS) Project  [ADHD],off topic
+Conduct disorder,added,NCT06366464,A Study of Pitolisant in Patients With Prader-Willi Syndrome  [Prader-Willi Syndrome],off topic
+Conduct disorder,added,NCT06353204,Effectiveness of the Justice Diversion Halt-intervention  [Criminal Recidivism; Delinquency; Antisocial Behavior],borderline
+Conduct disorder,added,NCT06417450,Usefulness of NESA Microcurrents in the Treatment of Children With Autism Spectrum Disorders  [Autism Spectrum Disorder],off topic
+Conduct disorder,added,NCT07750054,Testing the Impact of the Parenting Young Children Check-up  [Behavioral Health; Disruptive Behaviors; Parenting Behavior; Parenting Stress],borderline
+Conduct disorder,added,NCT04159168,Facial Affect Sensitivity Training for Young Children With Callous-unemotional Traits  [Affective Symptoms; Empathy],borderline
+Conduct disorder,added,NCT06346782,Feasibility and Acceptability of Internet-based Parent-child Interaction Therapy (I-PCIT) in Pediatric Cancer  [Pediatric Cancer; Oncology; Disruptive Behavior],off topic
+Conduct disorder,added,NCT07655167,The Effect of a Nap Protocol on the Cognitive Abilities of Experienced Teachers  [No Disease or Condition is Being Studied; The Aim: to Determine the Impact of a 25-minute ],off topic
+Conduct disorder,added,NCT06828302,Internet-delivered Parent-Child Interaction for Parents of Children 2-7 Years With Disruptive Behaviors  [Disruptive Behavior],borderline
+Conduct disorder,added,NCT05075447,"Treatment Plan for ADHD With Indifferent Traits  [Lack of; Attention, With Hyperactivity (ADHD)]",off topic

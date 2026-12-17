@@ -74,6 +74,7 @@ Page: https://data.howtosolveadisease.org/burden-120.html
 | [`expanded/more_diseases_2021-2025.csv`](expanded/more_diseases_2021-2025.csv) | Check with 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases. | 66 |
 | [`expanded/more_counts_2026-12-17.csv`](expanded/more_counts_2026-12-17.csv) | Raw papers and trials per year, 2021–2025, for the 56 added diseases, with each search. | 56 |
 | [`expanded/search_checks_2026-12-17.csv`](expanded/search_checks_2026-12-17.csv) | Search check for the 176 diseases: share of 25 random titles on topic for each search and its wider version, then every sampled title with its label. | 698 |
+| [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 514 |
 
 Notes: [`expanded/README.md`](expanded/README.md)
 
