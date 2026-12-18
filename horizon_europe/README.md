@@ -6,7 +6,7 @@ the funding chart of the NIH section (`../nih_funding/`): a dropdown picks NIH o
 
 Unlike NIH, the EU does not publish funding per disease. So every project was read and labelled here.
 
-The labels cover the first 120 diseases of the papers chart. When that chart grew to 176 diseases (December 2026),
+The labels cover the first 120 diseases of the papers-vs-burden scatterplot. When it grew to 176 diseases (December 2026),
 the 56 new ones were not labelled: reading every project again was too costly (user's decision, 2026-12-18). So the
 Horizon Europe view has 120 diseases plus ME/CFS, and its trend is fitted on those.
 
@@ -30,7 +30,7 @@ Horizon Europe view has 120 diseases plus ME/CFS, and its trend is fitted on tho
 - `labels_2026-12-13.csv`: every project that got a disease or was marked unclear (2,547): acronym, signing date,
   status, EU contribution in euros, diseases (`; ` between them), `hard` (yes = unclear) and why. Projects not
   listed have no disease.
-- `analyse.py` → `funding_vs_burden_he.csv`: one row per disease (the 120 of the papers chart) and the two ME/CFS
+- `analyse.py` → `funding_vs_burden_he.csv`: one row per disease (the 120 of the papers-vs-burden scatterplot) and the two ME/CFS
   groups. The two long COVID groups are in the file too, with `on_chart` = 0 and a `note`; the chart leaves them out
   (see "Long COVID" below). Columns: `kind` (c = common worldwide, g = mainly low-income regions, m = ME/CFS, l = long COVID),
   `group`, `eu_funding_meur` (millions of euros, a project counted in full for each of its diseases),
@@ -48,7 +48,7 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
 - Funding: `ecMaxContribution` in CORDIS, the EU's contribution to a signed project over its whole life (usually 2–5
   years). The total over all projects is €65.5 billion. Signed amounts are used for projects that ended early
   (1,077 are marked terminated). These are commitments over five years, not yearly spending.
-- Labels: the 120 diseases of the papers and trials charts, plus ME/CFS and long COVID (122 labels, the names used in
+- Labels: the 120 diseases of the papers-vs-burden and trials-vs-burden scatterplots, plus ME/CFS and long COVID (122 labels, the names used in
   `../expanded/`). A project gets a disease only when that disease is a main target: the summary says the project
   studies its causes, diagnosis, treatment, prevention, care or burden, or a named part of the project (a work
   package, a cohort, a trial) is about it. Broad groups ("cancer", "rare diseases"), diseases named only as an example
@@ -79,7 +79,7 @@ the chunks, `python3 -I horizon_europe/pipeline.py merge`, `python3 -I horizon_e
   Four earlier projects changed status or amount in the new download (one, TinyTrend, rose by €15k).
 - Counting: a project counts in full for each disease it targets, as NIH's RCDC counts a grant under every category.
   `eu_funding_split_meur` splits it equally instead.
-- ME/CFS and long COVID: the four groups of the papers and trials charts. Classic ME/CFS and all ME/CFS both use the
+- ME/CFS and long COVID: the four groups of the papers-vs-burden and trials-vs-burden scatterplots. Classic ME/CFS and all ME/CFS both use the
   projects labelled ME/CFS (the label covers ME/CFS whether or not it followed COVID-19); long COVID uses the projects
   labelled long COVID; long COVID + classic ME/CFS uses the projects with either label, each once.
 - Burden: global DALYs, as in the 120-disease chart (`../expanded/burden_interactive_2021-2025.json`: GBD 2023, and

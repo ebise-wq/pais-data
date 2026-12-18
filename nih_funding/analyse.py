@@ -1,17 +1,17 @@
 """NIH funding vs disease burden (US or global): match NIH's RCDC categories to GBD causes, fit trends, place ME/CFS and
-long COVID. Same method and groups as the papers and trials charts (expanded/shortfalls.py).
+long COVID. Same method and groups as the papers-vs-burden and trials-vs-burden scatterplots (expanded/shortfalls.py).
 
 Run from the repo root: python3 -I nih_funding/analyse.py   (after fetch.py), then python3 -I tools/build_catalog.py
 Inputs: nih_funding/nih_rcdc_<date>.csv (fetch.py); GBD 2023 DALYs (US and global) from gbd/; ME/CFS and long COVID
-burden from the ME/CFS model: US from global_burden/model_output_2026-11-28.json, global as in the papers chart
+burden from the ME/CFS model: US from global_burden/model_output_2026-11-28.json, global as in the papers-vs-burden scatterplot
 (expanded/burden_interactive_2021-2025.json).
 Output: nih_funding/funding_vs_burden_fy2025.csv, one row per disease or group, read by funding_burden_interactive.html.
 
 Method (see README):
 - Funding: NIH's FY2025 RCDC figure. Long COVID adds an estimate for RECOVER, which NIH leaves out of its long COVID
   category (footnote 11; see RECOVER below).
-- Matching: the rule above MATCH; every other disease of the papers chart (176 since 2026-12-17) is left out (README lists them by reason).
-- Groups: "mainly low-income regions" is the list of the papers charts; the rest are "common worldwide".
+- Matching: the rule above MATCH; every other disease of the papers-vs-burden scatterplot (176 since 2026-12-17) is left out (README lists them by reason).
+- Groups: "mainly low-income regions" is the list of the papers-vs-burden scatterplots; the rest are "common worldwide".
 - Trends: least squares of log10(funding) on log10(DALYs), per burden view, over the common worldwide diseases
   ("common"), all comparators ("all") or the low-income ones ("own"). HIV/AIDS is left out of every trend (NIH reports
   its whole AIDS budget, overhead included, footnote 8). Diseases with 0 DALYs in a view (malaria in the US) drop out.
@@ -32,14 +32,14 @@ DRAWS = 4000
 VIEWS = {"us": "United States of America", "global": "Global"}
 REFS = ("common", "all", "own")
 
-# The rule (fixed before looking at results; see README). A disease from the papers chart (same labels and GBD
+# The rule (fixed before looking at results; see README). A disease from the papers-vs-burden scatterplot (same labels and GBD
 # causes as expanded/) is in only if:
 #  1. NIH has an RCDC category for the same condition: synonyms are fine, but not a broader group, a narrower subtype,
 #     or a topic such as a substance, behaviour or risk factor;
 #  2. where no single disease matches, a category may match several of its diseases that together make up exactly its scope
 #     (Diabetes = type 1 + type 2), used only when none of them has a category of its own;
 #  3. NIH compiles the figure in the standard RCDC way (so not HIV/AIDS, footnote 8).
-# label (as in the papers chart), RCDC category, GBD causes (summed)
+# label (as in the papers-vs-burden scatterplot), RCDC category, GBD causes (summed)
 MATCH = [
     ("Peptic ulcer disease", ["Digestive Diseases - (Peptic Ulcer)"], ["Peptic ulcer disease"]),
     ("Anxiety disorders", ["Anxiety Disorders"], ["Anxiety disorders"]),
@@ -93,7 +93,7 @@ MATCH = [
     ("Brain & CNS cancer", ["Brain Cancer"], ["Brain and central nervous system cancer"]),
     ("Multiple sclerosis", ["Multiple Sclerosis"], ["Multiple sclerosis"]),
     ("Breast cancer", ["Breast Cancer"], ["Breast cancer"]),
-    # added 2026-12-17 with the papers chart's switch to every named GBD disease (176); same rule, applied to the 56
+    # added 2026-12-17 with the papers-vs-burden scatterplot's switch to every named GBD disease (176); same rule, applied to the 56
     ("Hepatitis A", ["Hepatitis - A"], ["Acute hepatitis A"]),
     ("Urinary tract infections", ["Urinary Infection"], ["Urinary tract infections and interstitial nephritis"]),
     ("Infertility", ["Infertility"], ["Female infertility", "Male infertility"]),
@@ -103,7 +103,7 @@ MATCH = [
     ("Neuroblastoma", ["Neuroblastoma"], ["Neuroblastoma and other peripheral nervous cell tumors"]),
     ("Skin cancer (melanoma + non-melanoma)", ["Skin Cancer"], ["Malignant skin melanoma", "Non-melanoma skin cancer"]),
 ]
-# group (common worldwide / mainly low-income regions) and category come from the papers chart;
+# group (common worldwide / mainly low-income regions) and category come from the papers-vs-burden scatterplot;
 # Diabetes combines its type 1 and type 2 rows
 PARTS = {"Diabetes (type 1 + type 2)": ["Type 1 diabetes", "Type 2 diabetes"],
          "Skin cancer (melanoma + non-melanoma)": ["Melanoma", "Non-melanoma skin cancer"]}
@@ -113,7 +113,7 @@ LC_CAT = "Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVI
 # (footnote 11). NIH's December 2024 plan gives it $662M ($515M + $147M reallocated) over FY2025-2029, with no split by
 # year; RePORTER does not show where it went (see README). Estimate for FY2025: the plan spread evenly.
 RECOVER_FY2025 = 662 / 5
-# the four groups of the papers chart: (label, short, RCDC categories, US model key, route, label in BVR)
+# the four groups of the papers-vs-burden scatterplot: (label, short, RCDC categories, US model key, route, label in BVR)
 GROUPS = [
     ("Non-COVID (classic) ME/CFS", "Classic ME/CFS", [MECFS_CAT], "A_daly", None, "m"),
     ("All ME/CFS (classic + post-COVID)", "All ME/CFS", [MECFS_CAT], "tot_daly", "both", "m"),

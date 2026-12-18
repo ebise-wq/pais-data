@@ -1,4 +1,4 @@
-"""Label every Horizon Europe project with the diseases it targets (the 120 of the papers chart, ME/CFS and long COVID).
+"""Label every Horizon Europe project with the diseases it targets (the 120 of the papers-vs-burden scatterplot, ME/CFS and long COVID).
 
 Run from the repo root, after fetch.py:
   python3 -I horizon_europe/pipeline.py chunks   # labels list and input chunks in horizon_europe/cache/work/
@@ -52,7 +52,7 @@ def projects():
 
 
 def labels():
-    """The 120 diseases of the papers chart, plus ME/CFS and long COVID, sorted ignoring case."""
+    """The 120 diseases of the papers-vs-burden scatterplot, plus ME/CFS and long COVID, sorted ignoring case."""
     L = [r["label"] for r in csv.DictReader(open(os.path.join(ROOT, "expanded", "burden_vs_research_expanded_2021-2025.csv")))]
     return sorted(L + ["ME/CFS", "Long COVID"], key=str.lower)
 

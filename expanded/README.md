@@ -42,7 +42,7 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
   catalog site by the interactive charts below.
 - `burden_interactive.html` + `burden_interactive_2021-2025.json`: interactive charts on the catalog site
   (https://data.howtosolveadisease.org/burden-120.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
-  the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden), trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers scatter plot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
+  the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden), trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers-vs-burden scatterplot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
   from `../burden_countries/`), the ME/CFS shortfall per country, shortfall rankings with 90% ranges, the
   comparator-set table, and download buttons (the papers and trials shortfall rankings are one list with a
   Papers / Trials switch). The per-disease counts, burden, groups and "mainly low-income regions"
@@ -252,7 +252,7 @@ Round 3: the one search fix of step c for melanoma, invasive non-typhoidal Salmo
   with the searches the trials check chose: wider searches for hypertensive heart disease, invasive non-typhoidal
   Salmonella and acute glomerulonephritis, round 3 fixes for melanoma, invasive non-typhoidal Salmonella and conduct
   disorder. Measles has no trials figure (`n` null; it failed the check) and is left out of the trials trend, ranks and
-  lists; it stays in the papers charts.
+  lists; it stays in the papers-vs-burden scatterplots.
 - Groups: classic ME/CFS papers = ME/CFS minus papers that also name long COVID (8, 29, 31, 40, 42 a year,
   2021–2025, as before); classic ME/CFS trials = ME/CFS trials not also found by the long COVID search; long COVID +
   classic ME/CFS trials count 1 if the title names either, else the share of conditions matching either.

@@ -20,7 +20,7 @@ author. The two are compared below.
   cached in `cache/` (not committed).
 - `analyse.py` → `countries_interactive_2021-2025.json`: each country's trend, shortfalls, 90% ranges and
   ranks. Prints the checks used in this README.
-- The charts are part of the 120-disease interactive (`../expanded/burden_interactive.html`): the papers scatter plot has
+- The charts are part of the 120-disease interactive (`../expanded/burden_interactive.html`): the papers-vs-burden scatterplot has
   a country picker (all countries: global burden; picking a country switches to its national burden, with the
   diseases mainly in low-income regions hidden at first, and a switch sets it back to global burden), and a chart
   below it ranks the ME/CFS shortfall per country, following the same switch.
@@ -393,7 +393,7 @@ count are made from its total output, so the countries that publish most weigh m
 - Global burden asks how each country divides its research across the world's diseases. Diseases mainly in
   low-income regions sit low for rich countries partly because their burden is elsewhere; the national view answers
   the other question (research against the country's own burden).
-- Title searches, burden and groups are those of the papers chart (176 diseases since 2026-12-17), with the same
+- Title searches, burden and groups are those of the papers-vs-burden scatterplot (176 diseases since 2026-12-17), with the same
   caveats (`../expanded/`).
 - Papers titled only "long COVID" are not in the ME/CFS count.
 - Small countries have few ME/CFS papers (Finland 3, India 11, Ireland 9, Brazil 9), so one more or fewer

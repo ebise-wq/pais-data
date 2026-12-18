@@ -696,7 +696,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      (data) with {"bvr": expanded/burden_interactive_2021-2025.json, "ctry": burden_countries/countries_interactive_2021-2025.json}.
      Trends: ME/CFS, long COVID and the common worldwide diseases are measured against the trend of the common worldwide
      diseases; mainly low-income ones against the trend of all diseases, or of their own group when common worldwide is hidden
-     (expanded/shortfalls.py computes the same and the 90% ranges). The papers scatter plot has a country picker (whole counting
+     (expanded/shortfalls.py computes the same and the 90% ranges). The papers-vs-burden scatterplot has a country picker (whole counting
      by author affiliation) and a global/national burden switch. The parts between more:start and
      more:end, and between page-only:start and page-only:end, are shown on the topic page only. Colours and fonts come from the page's tokens. -->
 <style>
@@ -893,7 +893,7 @@ function setPT(m){PT=m;if(!ptCard)return;const tr=m==='trials';ptCard.dataset.m=
   ptCard.querySelectorAll('.bvr-pt button').forEach(b=>{const on=b.dataset.p===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   syncScale();}
 if(ptCard)ptCard.querySelectorAll('.bvr-pt button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{setPT(b.dataset.p);redrawAll();})));
-// country picker (papers scatter plot): a small panel instead of the phone's full-screen list. All countries: global
+// country picker (papers-vs-burden scatterplot): a small panel instead of the phone's full-screen list. All countries: global
 // burden. Picking a country switches to its national burden (when GBD has it); the burden switch can set it back to
 // global. In a national view the low-income diseases are hidden at first.
 // two pickers (the scatter plot's and the shortfall list's) share the chosen country
@@ -1572,7 +1572,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   </div>
   <span class="stats">27 charts · 54 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v111 · built 2026-12-18</span>
+  <span class="ver">v112 · built 2026-12-18</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

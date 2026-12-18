@@ -13,12 +13,12 @@ harm the disease does, in the US or worldwide? And where do ME/CFS and long COVI
   their text is in `cache/` after a run, and the ones that matter here are below.
 - `analyse.py` → `funding_vs_burden_fy2025.csv`: one row per included disease (52, including malaria) and
   the four ME/CFS and long COVID groups. Columns: `kind` (c = common worldwide, g = mainly low-income regions,
-  m = ME/CFS, l = long COVID), `group` (as in the papers chart: Cancer, NCD, Infectious, ME/CFS or long COVID), FY2025 funding; then for `us` and `global` burden: DALYs with range (GBD 95%, model 90%), rank against
+  m = ME/CFS, l = long COVID), `group` (as in the papers-vs-burden scatterplot: Cancer, NCD, Infectious, ME/CFS or long COVID), FY2025 funding; then for `us` and `global` burden: DALYs with range (GBD 95%, model 90%), rank against
   the default trend, and shortfall (trend ÷ actual; above 1 = below the trend) with its 90% range against each trend
   (`_common`, `_all`, `_own` = the low-income diseases alone; blank where the burden is 0); then the RCDC categories,
   GBD causes.
 - `funding_burden_interactive.html`: the chart on the page (since v73 with a funder dropdown: NIH or Horizon Europe,
-  whose data comes from `../horizon_europe/`), built from the papers and trials chart
+  whose data comes from `../horizon_europe/`), built from the papers-vs-burden and trials-vs-burden scatterplots
   (`../expanded/burden_interactive.html`) with the same trend lines and 90% bands, log/linear switch with zoom,
   legend groups, trend picker, shortfall list, data table and downloads, plus a US / global burden switch.
   Ids and classes start with `nfb-`.
@@ -32,7 +32,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   ±16%); only 7 differ from their FY2023–2025 average by more than about 15%: COVID-19 (0.6×), psoriasis (1.4×),
   uterine fibroids, atopic dermatitis, endometriosis (about 1.2×), thalassaemia and bipolar disorder (about 0.8×).
 - Burden: GBD 2023 DALYs, 2023, all ages, both sexes, for the United States or the world (files in `../gbd/`).
-- ME/CFS and long COVID: the four groups of the papers and trials charts. Burden (CCC criteria,
+- ME/CFS and long COVID: the four groups of the papers-vs-burden and trials-vs-burden scatterplots. Burden (CCC criteria,
   2026, both post-COVID routes averaged) from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html): US from `../global_burden/model_output_2026-11-28.json` (the US national view
   of the 120-disease chart), global from `../expanded/burden_interactive_2021-2025.json`.
 
@@ -60,7 +60,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   guesses (the announced amounts spread evenly from 2021, then RePORTER's $0.1M on the two main awards); both were
   wrong for FY2025. Without RECOVER, long COVID would be $98M, 1.7× below the US trend.
   Sources: recovercovid.org news, 12 Dec 2024; The Sick Times, 12 Dec 2024; STAT, 31 May 2024; C&EN, March 2025.
-- Diseases: the papers chart's diseases (`../expanded/`; 120 until 2026-12-17, now 176), with the same labels and GBD
+- Diseases: the papers-vs-burden scatterplot's diseases (`../expanded/`; 120 until 2026-12-17, now 176), with the same labels and GBD
   causes, so both charts use the same definition of each disease. The rule below was fixed before looking at results and is applied mechanically:
   1. NIH has an RCDC category for the same condition. Synonyms are fine; a broader group, a narrower subtype, or a
      topic such as a substance, behaviour or risk factor is not.
@@ -73,7 +73,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   as dental/oral or injuries; Carter & Gevorkian 2024 use only exact matches of narrow categories, which is closest to
   this rule.
 
-  Added 2026-12-17, the same rule applied to the 56 diseases the papers chart gained: hepatitis A (Hepatitis - A),
+  Added 2026-12-17, the same rule applied to the 56 diseases the papers-vs-burden scatterplot gained: hepatitis A (Hepatitis - A),
   urinary tract infections (Urinary Infection; GBD's cause adds interstitial nephritis, mostly kidney infection),
   infertility (Infertility; GBD's female and male infertility), sudden infant death syndrome, uterine cancer, Hodgkin
   lymphoma (Hodgkin's Disease), neuroblastoma (GBD adds other peripheral nerve cell tumours), and by rule 2 skin cancer =
@@ -111,7 +111,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   - NIH has only a narrower category: thalassemia (Cooley's Anemia), leukemia (Childhood Leukemia), neural tube
     defects (Spina Bifida), cardiomyopathy & myocarditis (Pediatric Cardiomyopathy).
   - NIH's category is a topic, not the condition: alcohol use disorders ("Alcoholism, Alcohol Use and Health" covers
-    all research on drinking and its effects). The disease stays in the papers charts, where the search and the burden
+    all research on drinking and its effects). The disease stays in the papers-vs-burden scatterplots, where the search and the burden
     both cover the disorder.
   - Not compiled the standard way: HIV/AIDS (NIH reports its whole AIDS budget, overhead and buildings included,
     footnote 8).
@@ -125,7 +125,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   diseases, infertility, perinatal and maternal conditions, STIs).
 - Malaria has no US burden (GBD: 0 DALYs; cases brought back by travellers are not counted), so it appears only with
   global burden.
-- Groups: "common worldwide" or "mainly low-income regions", as in the papers chart. Of the 52, malaria,
+- Groups: "common worldwide" or "mainly low-income regions", as in the papers-vs-burden scatterplot. Of the 52, malaria,
   tuberculosis, hepatitis B and sickle cell disease are mainly low-income; the other 48 are common worldwide.
 - Trends, as in `../expanded/shortfalls.py`, for each burden view: least squares of log10(funding) on log10(DALYs). By
   default ME/CFS, long COVID and the 48 common worldwide diseases are measured against the trend of the common

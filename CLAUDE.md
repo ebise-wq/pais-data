@@ -212,7 +212,7 @@
   The card takes the full width, also on the overview on desktop (v88); on desktop the plot is landscape and at most
   the screen height minus 380px (at least 440px), so the whole card fits on screen.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
-  countries. Part of the 120-disease interactive: the papers scatter plot has a country picker (a small panel, not a
+  countries. Part of the 120-disease interactive: the papers-vs-burden scatterplot has a country picker (a small panel, not a
   native <select>, whose phone list was too big; v54). Burden switch (v55, user's request): picking a country switches
   to its national burden automatically (global if GBD lacks it, e.g. Brazil), and the switch can set it back to global (for
   readers who want global burden); "All countries" is always global and hides the switch. A national view hides the
@@ -247,7 +247,7 @@
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
   (ids and classes `nfb-`), copied from the 120-disease fragment (same trend bands, log/linear, groups, list, downloads)
   plus a US / global burden switch; data `nih_funding/funding_vs_burden_fy2025.csv` from `analyse.py`. FY2025 RCDC
-  funding. Diseases follow one rule fixed in advance (comment above `MATCH`): only the papers chart's diseases (176 since
+  funding. Diseases follow one rule fixed in advance (comment above `MATCH`): only the papers-vs-burden scatterplot's diseases (176 since
   2026-12-17: 60 rows), and only where
   NIH has a category for the same condition with the same scope. The user asked not to make case-by-case exclusions
   and not to report how a choice moves the ME/CFS result. Long COVID adds a RECOVER estimate ($662M FY2025–2029 plan /
