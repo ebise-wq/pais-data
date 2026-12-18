@@ -464,6 +464,10 @@
   `analysis/burden_vs_research.py`, `analysis/long_covid_trials.py`, `analysis/shortfall_ccc.py`) still
   use the old navy colours; that's fine while their charts stay old or hidden.
 - Each folder has a README with method, choices, results and caveats. Update it with the outputs.
+- Fragments and tables on phones (v116–v117, user's reports): a fragment's top-level grid needs
+  `grid-template-columns: minmax(0, 1fr)`, or a wide table sets the column's width and the page cuts the rest off. Data
+  tables scroll in their own box; the frozen first column has a solid background (`#18332b`, a see-through one let the
+  scrolled numbers show through), a thin edge line, and wraps at 9.5rem on phones (14rem from 700px).
 - Readable on phones (user's mother): the framing charts draw their phone copy at 5.2 in wide, so a point is about a
   screen pixel (labels 12.5 pt, titles 19 pt), and name categories to the right of the last column instead of a legend, breaking lines only between words
   (the red category is "Psychosomatic/rehab"; v65).
