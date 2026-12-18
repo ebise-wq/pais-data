@@ -378,7 +378,7 @@
   iNTS and CD use their round 3 fixes; all others their base search (round 4: ascariasis, neonatal sepsis, glaucoma
   and macular degeneration checked later, all pass). The 120's `EXCLUDE` in
   `expanded/analyse.py` still drops CD and TTH; the switch should follow the check.
-- Switch progress (branch `claude/eloquent-pascal-a78u2g`, not merged; user: don't merge until every part is done):
+- Switch progress (branch `claude/eloquent-pascal-a78u2g`, merged into `main` on 2026-12-18 at v115, user's go-ahead):
   step 1 done (v107): `expanded/build_data.py` builds the interactive's rows (176 + 4 groups, all counts pulled
   2026-12-17, weighted trials, measles trials null) into the JSON, then `shortfalls.py` (any N, null n); the fragment
   takes its counts from the data. Step 2: `burden_countries/` refetched for all 180 searches (cache per pull date).
