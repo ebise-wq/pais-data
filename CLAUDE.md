@@ -350,6 +350,8 @@
 - The user wants accuracy, not a narrative that ME/CFS is the most neglected disease. Don't lead summaries, findings or
   commit messages with ME/CFS's rank or shortfall, and don't call out each time it moves. Report what changed in the
   method and data; put ME/CFS numbers in tables next to the others. Check far-from-trend diseases in both directions.
+- Name charts precisely (user, 2026-12-18): "papers-vs-burden scatterplot" (and trials-vs-burden), never the vague
+  "papers chart".
 
 ## Planned: all named GBD diseases (user's decision, 2026-12-17)
 - The site will move from the 120 diseases to the larger list in `expanded/diseases_more.py` (176 so far), with
