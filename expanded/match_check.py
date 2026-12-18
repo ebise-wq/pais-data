@@ -499,3 +499,393 @@ FIX = {
 # (drugs do not reverse lymphoedema, which is most of the burden), malaria and gonorrhoea (drug resistance is a WHO
 # priority), tuberculosis (six-month treatment, resistance), HIV (lifelong treatment), hepatitis B (vaccine does not
 # help people already infected), cataract (surgery), cervical cancer (vaccine does not help women already infected).
+
+
+# ================================================================ counting (run after the lists above were committed)
+import csv
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "match_check_2026-12-18.csv")
+GROUP_ROW = {"All ME/CFS": "All ME/CFS (classic + post-COVID)", "Long COVID": "Long COVID, incl. post-COVID ME"}
+
+
+def own():
+    """disease -> (papers query, trials NCT id set, chart row)."""
+    import build_data as B
+    import trial_check as T
+    ds = B.diseases()
+    pq = B.pubmed_queries()
+    rows = {r["label"]: r for r in json.load(open(B.JSON))["rows"]}
+    out = {}
+    for name in set(FIELDS) | set(TFIELDS):
+        if name in GROUP_ROW:
+            q, sp, row = pq[name if name != "All ME/CFS" else "ME/CFS"], T.orig("ME/CFS" if name == "All ME/CFS" else name), rows[GROUP_ROW[name]]
+            ids = set(B.trial_weights("ME/CFS" if name == "All ME/CFS" else name, sp))
+        else:
+            e = ds[name]; q, row = e["pm"], rows[name]
+            ids = set(B.trial_weights(name, e["tr"], wide=name in B.TRIALS_WIDE)) if name not in B.TRIALS_NONE else set()
+        out[name] = (q, ids, row)
+    return out
+
+
+def count():
+    sys.path.insert(0, HERE)
+    import trial_check as T
+    from fetch import pubmed_count
+    O = own()
+    res = []
+    for name, fs in FIELDS.items():
+        q, ids, row = O[name]
+        p = row["papers"]
+        for f in fs:
+            n = pubmed_count(f"(({f['pm']}) NOT ({q})) AND 2021:2025[edat]") / 5
+            res.append(dict(disease=name, metric="papers", field=f["name"], kind=f["kind"], k=len(f["serves"]),
+                            serves="; ".join(f["serves"]), count_per_year=round(n, 1), own_per_year=p["n"],
+                            range_ratio=round(p["p95"] / p["sf"], 3)))
+    for name, fs in TFIELDS.items():
+        q, ids, row = O[name]
+        t = row.get("trials") or {}
+        for f in fs:
+            st = [s for s in T.fetch("match_" + name + "_" + f["name"], "cond", f["cond"]) if T.in_range(s)]
+            new = {T.parts(s)["brief"] and s["protocolSection"]["identificationModule"]["nctId"] for s in st} - ids
+            res.append(dict(disease=name, metric="trials", field=f["name"], kind="trials", k=len(f["serves"]),
+                            serves="; ".join(f["serves"]), count_per_year=round(len(new) / 5, 1),
+                            own_per_year=t.get("n"), range_ratio=round(t["p95"] / t["sf"], 3) if t.get("sf") else None))
+    for r in res:
+        own_n, rr = r["own_per_year"], r["range_ratio"]
+        up = (own_n + r["count_per_year"] / r["k"]) / own_n if own_n else float("inf")
+        r["upper_bound_ratio"] = round(up, 2)
+        r["needs_sample"] = int(rr is None or up > rr)
+    keys = list(res[0])
+    w = csv.DictWriter(open(OUT, "w", newline=""), fieldnames=keys); w.writeheader(); w.writerows(res)
+    return res
+
+
+# ================================================================ samples (rule 6a)
+SEED = 1049733357   # secrets.randbits(32), drawn 2026-12-18
+SAMPLES = os.path.join(HERE, "match_samples_2026-12-18.csv")
+N_SAMPLE = 40
+
+
+def screen():
+    """(disease, metric) pairs whose fields together could move the dot outside its 90% range."""
+    rows = list(csv.DictReader(open(OUT)))
+    by = {}
+    for r in rows:
+        by.setdefault((r["disease"], r["metric"]), []).append(r)
+    need = {}
+    for key, rs in by.items():
+        own_n = float(rs[0]["own_per_year"] or 0)
+        rr = float(rs[0]["range_ratio"]) if rs[0]["range_ratio"] not in ("", "None") else None
+        up = (own_n + sum(float(r["count_per_year"]) / int(r["k"]) for r in rs)) / own_n if own_n else float("inf")
+        need[key] = (rr is None or up > rr, round(up, 2), rr)
+    return need
+
+
+def esearch_ids(term):
+    import urllib.parse
+    import urllib.request
+    import time
+    key = os.environ.get("NCBI_API_KEY")
+    ids = []
+    for y in range(2021, 2026):
+        q = {"db": "pubmed", "term": f"({term}) AND {y}[edat]", "retmax": 10000, "retmode": "json",
+             **({"api_key": key} if key else {})}
+        for i in range(5):
+            try:
+                d = json.load(urllib.request.urlopen("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?"
+                                                     + urllib.parse.urlencode(q), timeout=60)); break
+            except Exception:
+                time.sleep(2 ** i)
+        ids += d["esearchresult"]["idlist"]
+        time.sleep(0.12)
+    return ids
+
+
+def titles(ids):
+    import urllib.parse
+    import urllib.request
+    key = os.environ.get("NCBI_API_KEY")
+    q = {"db": "pubmed", "id": ",".join(ids), "retmode": "json", **({"api_key": key} if key else {})}
+    d = json.load(urllib.request.urlopen("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?"
+                                         + urllib.parse.urlencode(q), timeout=60))["result"]
+    return {i: d[i]["title"] for i in ids if i in d}
+
+
+def draw():
+    """One sample per distinct field: papers from the field minus the own searches of every disease it serves for."""
+    import random
+    import trial_check as T
+    O = own()
+    need = screen()
+    fields = {}
+    for (d, m), (go, up, rr) in need.items():
+        if not go:
+            continue
+        for f in (FIELDS if m == "papers" else TFIELDS)[d]:
+            key = (m, f.get("pm") or f.get("cond"))
+            fields.setdefault(key, dict(f, metric=m, diseases=[]))["diseases"].append(d)
+    rng = random.Random(SEED)
+    out = []
+    for (m, q), f in sorted(fields.items()):
+        if m == "papers":
+            nots = " OR ".join(f"({O[d][0]})" for d in f["diseases"])
+            ids = esearch_ids(f"({q}) NOT ({nots})")
+            pick = rng.sample(ids, min(N_SAMPLE, len(ids)))
+            tt = titles(pick)
+            out += [dict(metric=m, field=f["name"], diseases="; ".join(f["diseases"]), serves="; ".join(f["serves"]),
+                         id=i, text=tt.get(i, ""), label="") for i in pick]
+        else:
+            own_ids = set().union(*(O[d][1] for d in f["diseases"]))
+            st = [s for s in T.fetch("match_" + f["diseases"][0] + "_" + f["name"], "cond", q) if T.in_range(s)]
+            st = {s["protocolSection"]["identificationModule"]["nctId"]: s for s in st}
+            ids = sorted(set(st) - own_ids)
+            pick = rng.sample(ids, min(N_SAMPLE, len(ids)))
+            for i in pick:
+                p = T.parts(st[i])
+                out.append(dict(metric=m, field=f["name"], diseases="; ".join(f["diseases"]),
+                                serves="; ".join(f["serves"]), id=i,
+                                text=p["brief"] + " || conditions: " + "; ".join(p["cond"]), label=""))
+    w = csv.DictWriter(open(SAMPLES, "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    print(len(fields), "fields,", len(out), "items")
+
+
+
+# ================================================================ estimates from the labels (rule 6a)
+# Labels (one reader, 2026-12-18), "about this disease" = the title's (or trial's) main subject is the condition
+# as GBD counts it: its patients, causes, diagnosis, treatment or outcomes.
+#   field for one disease:   1 = about it, h = partly (counts 0.5), 0 = not
+#   field for several:       a, b, c, ... = about the n-th disease in `serves` (counts 1 for that one),
+#                            s = shared by the diseases it serves (counts 1/k each), 0 = none of them
+#   x = no title, left out
+EXTRAS = os.path.join(HERE, "match_extras_2026-12-18.csv")
+
+
+def value(label, disease, serves):
+    if label in ("1", "h", "0"):
+        return {"1": 1.0, "h": 0.5, "0": 0.0}[label]
+    if label == "s":
+        return 1 / len(serves)
+    return 1.0 if serves[ord(label) - ord("a")] == disease else 0.0
+
+
+def extras():
+    """Estimated extra papers / trials a year per (disease, metric), from the counts and the labelled samples."""
+    S = [r for r in csv.DictReader(open(SAMPLES)) if r["label"] != "x"]
+    counts = list(csv.DictReader(open(OUT)))
+    need = screen()
+    out = []
+    for (disease, metric), (flag, up, rr) in need.items():
+        if not flag:
+            continue
+        own_n = float(next(r["own_per_year"] for r in counts if r["disease"] == disease and r["metric"] == metric) or 0)
+        extra, parts = 0.0, []
+        for c in counts:
+            if c["disease"] != disease or c["metric"] != metric:
+                continue
+            serves = c["serves"].split("; ")
+            labs = [r["label"] for r in S if r["metric"] == metric and r["field"] == c["field"]
+                    and disease in r["diseases"].split("; ")]
+            if not labs:
+                continue
+            share = sum(value(l, disease, serves) for l in labs) / len(labs)
+            e = float(c["count_per_year"]) * share
+            extra += e
+            parts.append(f"{c['field']}: {float(c['count_per_year']):.0f}/yr x {share:.2f}")
+        f = (own_n + extra) / own_n if own_n else float("inf")
+        out.append(dict(disease=disease, metric=metric, own_per_year=own_n, extra_per_year=round(extra, 1),
+                        factor=round(f, 2), range_ratio=rr, material=int(rr is None or f > rr), fields=" | ".join(parts)))
+    out.sort(key=lambda r: (-r["material"], -r["factor"]))
+    w = csv.DictWriter(open(EXTRAS, "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    return out
+
+
+# ================================================================ rules 7 and 8, and one decision table
+HIC = ["AT", "AU", "BE", "CA", "CH", "DE", "DK", "ES", "FI", "FR", "GB", "IE", "IL", "IT", "JP", "KR", "NL", "NO",
+       "NZ", "PL", "SE", "US"]   # the 22 high-income countries with national GBD data (not China, India, the EU)
+DECISIONS = os.path.join(HERE, "match_decisions_2026-12-18.csv")
+
+# Rule 7(b): known reason for a >5-fold spread among the 22 (judged per cause, 2026-12-18). Causes GBD counts as
+# non-fatal (no deaths) cannot meet 7(c), which is about death records. Infections and NTDs are "infection".
+REASON = {
+ "Acute glomerulonephritis": "infection (mostly after streptococcal infection)",
+ "Sickle cell disease": "genetics", "G6PD deficiency": "genetics", "Thalassemia": "genetics", "Down syndrome": "genetics",
+ "Cleft lip & palate": "genetics", "Type 1 diabetes": "genetics", "Multiple sclerosis": "genetics and latitude",
+ "Crohn's disease": "genetics and geography", "Ulcerative colitis": "genetics and geography",
+ "Gallbladder & biliary tract cancer": "genetics and geography",
+ "Opioid use disorders": "drug use", "Cocaine use disorders": "drug use", "Amphetamine use disorders": "drug use",
+ "Alcohol use disorders": "alcohol", "Alcohol-related liver disease": "alcohol", "Laryngeal cancer": "alcohol and smoking",
+ "Cardiomyopathy & myocarditis": "alcohol (alcoholic cardiomyopathy)",
+ "Melanoma": "sunlight (geography)", "Non-melanoma skin cancer": "sunlight (geography)",
+ "Iodine deficiency": "geography (iodine in soil)",
+ "Peptic ulcer disease": "infection (H. pylori)", "Gastritis & duodenitis": "infection (H. pylori)",
+ "Stomach cancer": "infection (H. pylori)", "Liver cancer": "infection (hepatitis B and C)",
+ "Endocarditis": "infection", "Rheumatic heart disease": "infection", "Neonatal sepsis": "infection",
+ "Maternal sepsis": "infection", "Lower respiratory infections": "infection",
+}
+NONFATAL = {"Polycystic ovary syndrome", "Cataract", "Presbyopia", "Macular degeneration", "Periodontal disease",
+            "Uterine fibroids", "Gout", "Atopic dermatitis", "Dental caries", "Infertility", "ADHD", "Scabies",
+            "Trachoma", "Vitamin A deficiency", "Edentulism (tooth loss)", "Refractive error (myopia etc.)"}
+# Rule 7(c): a published source names death certification or reassigned codes for this cause. Only these were
+# searched so far; the other causes that pass (a) and (b) are marked "not yet searched".
+CODING = {
+ "Hypertensive heart disease": "heart failure is GBD's largest garbage code and is redistributed to it at rates that "
+     "differ by country (Naghavi et al., Popul Health Metr 2010, PMC3064613)",
+ "Sudden infant death syndrome": "countries certify sudden infant deaths differently, and SIDS was moved to "
+     "'unknown cause' and accidental suffocation (PMC6872710; CDC)",
+ "Pressure ulcers": "rarely recorded as the underlying cause of death; recording differs by country "
+     "(PubMed 16160463)",
+}
+
+
+def spread():
+    """Rule 7(a): max/min share of all burden (of the 176) among the 22 countries, per cause."""
+    C = json.load(open(os.path.join(HERE, "..", "burden_countries", "countries_interactive_2021-2025.json")))
+    rows = json.load(open(os.path.join(HERE, "burden_interactive_2021-2025.json")))["rows"]
+    dis = [i for i, r in enumerate(rows) if r["kind"] == "c"]
+    out = {}
+    tot = {c: sum(C["nat"][c]["d"][i] or 0 for i in dis) for c in HIC}
+    for i in dis:
+        sh = [(C["nat"][c]["d"][i] or 0) / tot[c] for c in HIC]
+        out[rows[i]["label"]] = max(sh) / min(sh) if min(sh) > 0 else float("inf")
+    return out
+
+
+HIC_NAMES = ["Austria", "Australia", "Belgium", "Canada", "Switzerland", "Germany", "Denmark", "Spain", "Finland",
+             "France", "United Kingdom", "Ireland", "Israel", "Italy", "Japan", "Republic of Korea", "Netherlands",
+             "Norway", "New Zealand", "Poland", "Sweden", "United States of America"]
+
+
+def rule8():
+    """Rule 8(2) for the FIX candidates: DALY rate of the 22 pooled / world rate, GBD 2023 (populations from
+    Number / Rate). Returns {disease: (ratio, tag)}."""
+    import glob
+    import build_data as B
+    ds = B.diseases()
+    V = {}
+    for f in glob.glob(os.path.join(HERE, "..", "gbd", "*.csv")):
+        for r in csv.DictReader(open(f)):
+            if (r["measure_name"].startswith("DALY") and r["year"] == "2023" and r["sex_name"] == "Both"
+                    and r["age_name"] == "All ages"):
+                V[(r["location_name"], r["cause_name"], r["metric_name"])] = float(r["val"])
+
+    def pop(loc):
+        for (l, c, m), v in V.items():
+            if l == loc and m == "Number" and v > 1000 and V.get((l, c, "Rate"), 0) > 0:
+                return v / V[(l, c, "Rate")] * 1e5
+    P = sum(pop(h) for h in HIC_NAMES)
+    PG = pop("Global")
+    out = {}
+    for lab, measure in FIX.items():
+        cs = ds[lab]["gbd"]
+        hic = sum(V[(h, c, "Number")] for h in HIC_NAMES for c in cs) / P
+        glo = sum(V[("Global", c, "Number")] for c in cs) / PG
+        out[lab] = (round(hic / glo, 3), measure)
+    return out
+
+
+PARENT = {  # rule 6 fix (ii): fields shared only among the types of one GBD parent
+ "IBD without its type": "Inflammatory bowel disease",
+ "soil-transmitted helminths": "Intestinal nematode infections",
+ "headache without its type": "Headache disorders",
+ "diabetes without its type": "Diabetes mellitus", "diabetes without its type, prediabetes": "Diabetes mellitus",
+ "reflux, heartburn, PPIs": "Upper digestive system diseases",
+}
+
+
+def decisions(rule8=None):
+    """One row per disease and group: what rules 6-8 say, before any change to the chart."""
+    rows = json.load(open(os.path.join(HERE, "burden_interactive_2021-2025.json")))["rows"]
+    S = [r for r in csv.DictReader(open(SAMPLES)) if r["label"] != "x"]
+    counts = list(csv.DictReader(open(OUT)))
+    ex = {(e["disease"], e["metric"]): e for e in csv.DictReader(open(EXTRAS))}
+    sp = spread()
+    rule8 = rule8 or {}
+    back = {v: k for k, v in GROUP_ROW.items()}
+
+    def prec(metric, field, d):
+        labs = [r for r in S if r["metric"] == metric and r["field"] == field and d in r["diseases"].split("; ")]
+        if not labs:
+            return None
+        sv = labs[0]["serves"].split("; ")
+        v = sum(1 if l == "1" else .5 if l in ("h", "s") else 0 if l == "0" else (1 if sv[ord(l) - 97] == d else 0)
+                for l in (r["label"] for r in labs))
+        return v / len(labs)
+
+    out = []
+    for r in rows:
+        name = back.get(r["label"], r["label"])
+        o = {"disease": r["label"], "category": r["cat"]}
+        verdict = []
+        for m in METRICS_:
+            e = ex.get((name, m))
+            o[f"{m}_per_year"] = r[m]["n"] if r[m] else None
+            if not e:
+                o[f"{m}_extra"], o[f"{m}_factor"], o[f"{m}_material"], o[f"{m}_fix"] = "", "", 0, ""
+                continue
+            o[f"{m}_extra"], o[f"{m}_factor"], o[f"{m}_material"] = e["extra_per_year"], e["factor"], int(e["material"])
+            if e["material"] != "1":
+                o[f"{m}_fix"] = ""
+                continue
+            fs = [c for c in counts if c["disease"] == name and c["metric"] == m and prec(m, c["field"], name) is not None]
+            passing = [c["field"] for c in fs if prec(m, c["field"], name) >= .8]
+            parents = {PARENT[c["field"]] for c in fs if c["field"] in PARENT}
+            failing = [f"{c['field']} ({prec(m, c['field'], name):.0%})" for c in fs if prec(m, c["field"], name) < .8
+                       and c["field"] not in PARENT]
+            fix = []
+            if passing:
+                fix.append("add " + ", ".join(passing))
+            if parents:
+                fix.append("use parent " + ", ".join(sorted(parents)))
+            if failing:
+                fix.append("FAILS: " + ", ".join(failing))
+            o[f"{m}_fix"] = "; ".join(fix)
+            if failing:
+                verdict.append(f"{m}: exclude unless a narrower search passes")
+            else:
+                verdict.append(f"{m}: fixable")
+        s = sp.get(r["label"])
+        o["rule7_spread"] = round(s, 1) if s not in (None, float("inf")) else ("" if s is None else "inf")
+        if s is None or s <= 5:
+            o["rule7"] = ""
+        elif r["cat"] in ("Infectious", "NTD"):
+            o["rule7"] = "known reason: infection"
+        elif r["label"] in NONFATAL:
+            o["rule7"] = "non-fatal: death records do not apply"
+        elif r["label"] in REASON:
+            o["rule7"] = "known reason: " + REASON[r["label"]]
+        elif r["label"] in CODING:
+            o["rule7"] = "EXCLUDE: " + CODING[r["label"]]
+            verdict.append("rule 7: exclude")
+        else:
+            o["rule7"] = "no known reason; source not yet searched"
+        o["a_fix_exists"] = rule8.get(r["label"], "")
+        o["strict_outcome"] = "; ".join(verdict)
+        out.append(o)
+    w = csv.DictWriter(open(DECISIONS, "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    return out
+
+
+METRICS_ = ("papers", "trials")
+
+if __name__ == "__main__":
+    sys.path.insert(0, HERE)
+    if "--draw" in sys.argv:
+        draw()
+    if "--extras" in sys.argv:
+        for r in extras():
+            print(f"{'MATERIAL' if r['material'] else '        '} {r['metric']:6s} {r['disease'][:36]:36s} own {r['own_per_year']:8.1f} "
+                  f"+{r['extra_per_year']:7.1f}  x{r['factor']:<5} range {r['range_ratio']}  {r['fields']}")
+    if "--decisions" in sys.argv:
+        r8 = rule8()
+        decisions({k: f"A fix exists: {m} (rate in 22 high-income countries {v} of world)" for k, (v, m) in r8.items()
+                   if v < 0.1})
+    if "--count" in sys.argv:
+        for r in count():
+            print(f"{r['metric']:6s} {r['disease'][:34]:34s} {r['field'][:34]:34s} {r['count_per_year']:8.1f} "
+                  f"k{r['k']} own {r['own_per_year']} up {r['upper_bound_ratio']} rr {r['range_ratio']} "
+                  f"{'SAMPLE' if r['needs_sample'] else ''}")

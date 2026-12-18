@@ -74,6 +74,10 @@ Page: https://data.howtosolveadisease.org/burden-120.html
 | [`expanded/more_diseases_2021-2025.csv`](expanded/more_diseases_2021-2025.csv) | Check with 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases. | 66 |
 | [`expanded/search_checks_2026-12-17.csv`](expanded/search_checks_2026-12-17.csv) | Search check for the 176 diseases: share of 25 random titles on topic for each search and its wider version, then every sampled title with its label. | 698 |
 | [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 673 |
+| [`expanded/match_check_2026-12-18.csv`](expanded/match_check_2026-12-18.csv) | Match check: papers and trials per year, 2021–2025, in fields where research on a disease is filed under other names, minus the disease's own search. | 157 |
+| [`expanded/match_samples_2026-12-18.csv`](expanded/match_samples_2026-12-18.csv) | Match check: 40 random titles from each field that could move a dot, with the label given to each (which disease it is about, if any). | 3,291 |
+| [`expanded/match_extras_2026-12-18.csv`](expanded/match_extras_2026-12-18.csv) | Match check: the extra papers and trials per year each disease would get from those fields, and whether that moves its dot outside its 90% range. | 88 |
+| [`expanded/match_decisions_2026-12-18.csv`](expanded/match_decisions_2026-12-18.csv) | Match check: per disease, the fix each field allows under rules 6–8, the burden spread among 22 high-income countries, and the "A fix exists" tag. | 180 |
 
 Notes: [`expanded/README.md`](expanded/README.md)
 

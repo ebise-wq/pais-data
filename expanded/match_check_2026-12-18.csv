@@ -1,0 +1,158 @@
+disease,metric,field,kind,k,serves,count_per_year,own_per_year,range_ratio,upper_bound_ratio,needs_sample
+Bipolar disorder,papers,"mania, lithium treatment",name,1,Bipolar disorder,119.4,1174.2,1.266,1.1,0
+Schizophrenia,papers,"psychosis, antipsychotics",name,2,Schizophrenia; Bipolar disorder,2206.4,2926.2,1.247,1.38,1
+Type 1 diabetes,papers,"insulin pumps, closed loop, DKA",treatment,2,Type 1 diabetes; Type 2 diabetes,703.2,2260.0,1.2,1.16,0
+Type 2 diabetes,papers,diabetes without its type,name,2,Type 2 diabetes; Type 1 diabetes,13523.8,7235.6,1.355,1.93,1
+Type 2 diabetes,papers,glucose-lowering drugs,treatment,1,Type 2 diabetes,2744.8,7235.6,1.355,1.38,1
+Ulcerative colitis,papers,IBD without its type,name,2,Ulcerative colitis; Crohn's disease,2747.4,1548.8,1.228,1.89,1
+Crohn's disease,papers,IBD without its type,name,2,Ulcerative colitis; Crohn's disease,2736.0,1354.6,1.335,2.01,1
+HIV/AIDS,papers,"antiretrovirals, PrEP",treatment,1,HIV/AIDS,907.4,8911.8,1.283,1.1,0
+Epilepsy,papers,named epilepsy syndromes,name,1,Epilepsy,354.0,5780.6,1.24,1.06,0
+Parkinson's disease,papers,synuclein research,name,2,Parkinson's disease; Alzheimer's & other dementias,1064.6,5499.2,1.181,1.1,0
+Alzheimer's & other dementias,papers,"amyloid, tau, mild cognitive impairment",name,1,Alzheimer's & other dementias,2199.2,10955.0,1.524,1.2,0
+Ischemic heart disease,papers,coronary procedures and infarction terms,treatment,1,Ischemic heart disease,2515.4,6940.4,1.42,1.36,0
+Ischemic heart disease,papers,atherosclerosis,name,3,Ischemic heart disease; Stroke; Peripheral arterial disease,2807.6,6940.4,1.42,1.13,0
+Ischemic heart disease,papers,heart failure,name,5,Hypertensive heart disease; Cardiomyopathy & myocarditis; Ischemic heart disease; Valvular heart disease (non-rheumatic); Rheumatic heart disease,6074.4,6940.4,1.42,1.18,0
+Stroke,papers,"brain ischaemia, aneurysm, thrombectomy",name,1,Stroke,1571.2,11910.2,1.394,1.13,0
+Stroke,papers,atherosclerosis,name,3,Ischemic heart disease; Stroke; Peripheral arterial disease,2771.6,11910.2,1.394,1.08,0
+Atrial fibrillation,papers,"ablation, left atrial appendage",treatment,1,Atrial fibrillation,642.4,4077.6,1.211,1.16,0
+Rheumatic heart disease,papers,mitral stenosis,name,2,Rheumatic heart disease; Valvular heart disease (non-rheumatic),53.0,204.2,1.269,1.13,0
+Rheumatic heart disease,papers,group A streptococcus,cause,3,Rheumatic heart disease; Acute glomerulonephritis; Cellulitis,239.6,204.2,1.269,1.39,1
+Rheumatic heart disease,papers,heart failure,name,5,Hypertensive heart disease; Cardiomyopathy & myocarditis; Ischemic heart disease; Valvular heart disease (non-rheumatic); Rheumatic heart disease,6250.4,204.2,1.269,7.12,1
+Aortic aneurysm,papers,aortic repair,treatment,1,Aortic aneurysm,331.6,1995.6,1.183,1.17,0
+Peripheral arterial disease,papers,limb ischaemia and leg revascularisation,name,1,Peripheral arterial disease,410.8,856.8,1.233,1.48,1
+Peripheral arterial disease,papers,atherosclerosis,name,3,Ischemic heart disease; Stroke; Peripheral arterial disease,2865.8,856.8,1.233,2.11,1
+Pulmonary arterial hypertension,papers,pulmonary hypertension,name,4,Pulmonary arterial hypertension; COPD; Interstitial lung disease & sarcoidosis; Cardiomyopathy & myocarditis,1167.0,645.0,1.293,1.45,1
+Cardiomyopathy & myocarditis,papers,heart failure,name,5,Hypertensive heart disease; Cardiomyopathy & myocarditis; Ischemic heart disease; Valvular heart disease (non-rheumatic); Rheumatic heart disease,6130.4,3554.2,1.213,1.34,1
+Congenital heart disease,papers,named defects,name,2,Congenital heart disease; Preterm birth complications,445.0,2146.2,1.27,1.1,0
+Asthma,papers,wheeze,name,2,Asthma; Lower respiratory infections,83.6,3789.8,1.275,1.01,0
+Migraine,papers,headache without its type,name,2,Migraine; Tension-type headache,672.8,1444.4,1.331,1.23,0
+Migraine,papers,CGRP,treatment,1,Migraine,151.4,1444.4,1.331,1.1,0
+Tension-type headache,papers,headache without its type,name,2,Migraine; Tension-type headache,768.6,52.8,1.277,8.28,1
+Depressive disorders,papers,antidepressants,treatment,2,Depressive disorders; Anxiety disorders,745.2,11851.4,1.352,1.03,0
+Anxiety disorders,papers,PTSD and OCD (in GBD's anxiety disorders),name,1,Anxiety disorders,2374.0,889.4,1.379,3.67,1
+Anxiety disorders,papers,anxiety without 'disorder',name,1,Anxiety disorders,5486.6,889.4,1.379,7.17,1
+Eating disorders,papers,"binge eating, disordered eating",name,1,Eating disorders,370.4,1368.0,1.279,1.27,0
+Alcohol use disorders,papers,harmful drinking,name,1,Alcohol use disorders,327.0,764.2,1.24,1.43,1
+Opioid use disorders,papers,opioid treatments and overdose,treatment,3,Opioid use disorders; Cocaine use disorders; Amphetamine use disorders,1380.2,1006.4,1.215,1.46,1
+Cannabis use disorders,papers,cannabis use,name,1,Cannabis use disorders,588.8,107.2,1.368,6.49,1
+Cocaine use disorders,papers,cocaine,name,1,Cocaine use disorders,368.8,80.4,1.247,5.59,1
+Amphetamine use disorders,papers,"methamphetamine, amphetamine",name,1,Amphetamine use disorders,475.4,99.6,1.262,5.77,1
+Conduct disorder,papers,antisocial and disruptive behaviour,name,1,Conduct disorder,313.4,67.6,1.311,5.64,1
+Peptic ulcer disease,papers,H. pylori,cause,3,Peptic ulcer disease; Stomach cancer; Gastritis & duodenitis,1228.0,287.6,1.214,2.42,1
+Peptic ulcer disease,papers,upper GI bleeding,name,1,Peptic ulcer disease,190.2,287.6,1.214,1.66,1
+Gastritis & duodenitis,papers,H. pylori,cause,3,Peptic ulcer disease; Stomach cancer; Gastritis & duodenitis,1192.8,300.0,1.223,2.33,1
+Stomach cancer,papers,H. pylori,cause,3,Peptic ulcer disease; Stomach cancer; Gastritis & duodenitis,1115.4,4338.8,1.238,1.09,0
+GERD,papers,"reflux, heartburn, PPIs",name,2,GERD; Peptic ulcer disease,503.6,469.8,1.367,1.54,1
+GERD,papers,Barrett's oesophagus,name,2,GERD; Esophageal cancer,201.6,469.8,1.367,1.21,0
+Esophageal cancer,papers,Barrett's oesophagus,name,2,GERD; Esophageal cancer,178.6,2216.4,1.216,1.04,0
+Appendicitis,papers,appendectomy,treatment,1,Appendicitis,174.2,659.0,1.252,1.26,1
+Gallstones & biliary disease,papers,cholecystectomy,treatment,1,Gallstones & biliary disease,539.6,697.4,1.22,1.77,1
+Abdominal hernia,papers,hernia repair,treatment,1,Abdominal hernia,143.0,786.4,1.21,1.18,0
+Chronic kidney disease,papers,"kidney transplant, glomerular diseases",treatment,1,Chronic kidney disease,3123.6,7488.2,1.289,1.42,1
+Acute glomerulonephritis,papers,glomerulonephritis without 'acute',name,2,Acute glomerulonephritis; Chronic kidney disease,248.4,33.6,1.441,4.7,1
+Acute glomerulonephritis,papers,group A streptococcus,cause,3,Rheumatic heart disease; Acute glomerulonephritis; Cellulitis,243.4,33.6,1.441,3.41,1
+Benign prostatic hyperplasia,papers,"prostate surgery, LUTS",treatment,1,Benign prostatic hyperplasia,297.4,429.6,1.271,1.69,1
+Osteoarthritis,papers,joint replacement,treatment,1,Osteoarthritis,4956.8,3725.6,1.477,2.33,1
+Gout,papers,hyperuricaemia,name,1,Gout,466.8,549.2,1.273,1.85,1
+Glaucoma,papers,"intraocular pressure, trabeculectomy",name,1,Glaucoma,334.8,1928.4,1.298,1.17,0
+Cataract,papers,cataract surgery terms,treatment,1,Cataract,711.0,1108.4,1.234,1.64,1
+Macular degeneration,papers,"anti-VEGF, neovascularisation",treatment,3,Macular degeneration; Type 2 diabetes; Type 1 diabetes,788.6,1020.8,1.332,1.26,0
+Hearing loss,papers,"cochlear implants, hearing aids",treatment,1,Hearing loss,855.2,1609.4,1.334,1.53,1
+Uterine fibroids,papers,myomectomy,treatment,1,Uterine fibroids,96.4,348.2,1.446,1.28,0
+Lung cancer,papers,lung nodules,name,1,Lung cancer,413.8,12277.8,1.29,1.03,0
+Colorectal cancer,papers,"colonoscopy, adenomas",name,1,Colorectal cancer,686.2,10269.4,1.248,1.07,0
+Prostate cancer,papers,"prostatectomy, PSA, PSMA",treatment,1,Prostate cancer,959.6,5953.8,1.193,1.16,0
+Cervical cancer,papers,HPV,cause,1,Cervical cancer,1941.2,2739.2,1.244,1.71,1
+Leukemia,papers,CAR-T,treatment,3,Leukemia; Non-Hodgkin lymphoma; Multiple myeloma,1510.4,5804.8,1.203,1.09,0
+Thyroid cancer,papers,thyroid nodules,name,1,Thyroid cancer,457.6,2325.4,1.216,1.2,0
+Lip & oral cavity cancer,papers,head and neck cancer,name,3,Lip & oral cavity cancer; Laryngeal cancer; Nasopharyngeal cancer,2396.0,1833.0,1.191,1.44,1
+Laryngeal cancer,papers,head and neck cancer,name,3,Lip & oral cavity cancer; Laryngeal cancer; Nasopharyngeal cancer,2398.8,296.0,1.198,3.7,1
+Laryngeal cancer,papers,laryngectomy,treatment,1,Laryngeal cancer,125.4,296.0,1.198,1.42,1
+Nasopharyngeal cancer,papers,head and neck cancer,name,3,Lip & oral cavity cancer; Laryngeal cancer; Nasopharyngeal cancer,2396.8,921.8,1.199,1.87,1
+Non-melanoma skin cancer,papers,"actinic keratosis, Mohs",name,1,Non-melanoma skin cancer,288.0,759.8,1.216,1.38,1
+Bone cancer,papers,sarcoma without its type,name,2,Bone cancer; Soft tissue sarcoma,1875.4,1785.2,1.211,1.53,1
+Soft tissue sarcoma,papers,sarcoma without its type,name,2,Bone cancer; Soft tissue sarcoma,1653.8,1509.4,1.223,1.55,1
+Lower respiratory infections,papers,influenza and pneumonia pathogens,name,2,Lower respiratory infections; Meningitis,3769.4,3315.6,1.357,1.57,1
+Diarrheal diseases,papers,diarrhoeal pathogens,name,1,Diarrheal diseases,948.2,2563.4,1.322,1.37,1
+Meningitis,papers,meningococcus,name,1,Meningitis,135.4,822.2,1.246,1.16,0
+Meningitis,papers,influenza and pneumonia pathogens,name,2,Lower respiratory infections; Meningitis,3875.6,822.2,1.246,3.36,1
+Genital herpes,papers,herpes simplex without its type,name,1,Genital herpes,234.6,83.4,1.586,3.81,1
+Otitis media,papers,"ear tubes, middle ear effusion",treatment,1,Otitis media,39.0,297.6,1.296,1.13,0
+Schistosomiasis,papers,praziquantel,treatment,3,Schistosomiasis; Food-borne trematodiases; Cysticercosis,37.0,575.4,1.298,1.02,0
+Lymphatic filariasis,papers,filarial,name,2,Lymphatic filariasis; Onchocerciasis,54.4,101.2,1.306,1.27,0
+Onchocerciasis,papers,filarial,name,2,Lymphatic filariasis; Onchocerciasis,124.8,80.2,1.321,1.78,1
+Ascariasis,papers,soil-transmitted helminths,name,3,Ascariasis; Trichuriasis; Hookworm,99.0,63.0,1.288,1.52,1
+Trichuriasis,papers,soil-transmitted helminths,name,3,Ascariasis; Trichuriasis; Hookworm,98.6,31.8,1.465,2.03,1
+Hookworm,papers,soil-transmitted helminths,name,3,Ascariasis; Trichuriasis; Hookworm,98.6,99.2,1.365,1.33,0
+Preterm birth complications,papers,preterm complications,name,4,Preterm birth complications; Neonatal encephalopathy; Neonatal sepsis; Neonatal jaundice,2379.8,3148.4,1.328,1.19,0
+Neonatal encephalopathy,papers,"cooling, resuscitation, neonatal seizures",treatment,2,Neonatal encephalopathy; Preterm birth complications,188.6,304.2,1.311,1.31,0
+Neonatal sepsis,papers,sepsis in newborns,name,1,Neonatal sepsis,80.6,266.2,1.275,1.3,1
+Neonatal sepsis,papers,group B streptococcus,cause,2,Neonatal sepsis; Maternal sepsis,286.0,266.2,1.275,1.54,1
+Maternal sepsis,papers,group B streptococcus,cause,2,Neonatal sepsis; Maternal sepsis,288.6,105.0,1.242,2.37,1
+Maternal hemorrhage,papers,"uterotonics, atony",treatment,1,Maternal hemorrhage,22.8,393.2,1.23,1.06,0
+Invasive non-typhoidal Salmonella,papers,non-typhoidal Salmonella,name,2,Invasive non-typhoidal Salmonella; Diarrheal diseases,406.4,14.8,1.314,14.73,1
+Chlamydia,papers,Chlamydia without its species,name,2,Chlamydia; Trachoma,132.8,198.0,1.443,1.34,0
+Cellulitis,papers,skin and soft tissue infections,name,1,Cellulitis,66.8,187.0,1.302,1.36,1
+Cellulitis,papers,group A streptococcus,cause,3,Rheumatic heart disease; Acute glomerulonephritis; Cellulitis,242.6,187.0,1.302,1.43,1
+Hypertensive heart disease,papers,heart failure,name,5,Hypertensive heart disease; Cardiomyopathy & myocarditis; Ischemic heart disease; Valvular heart disease (non-rheumatic); Rheumatic heart disease,6186.6,153.2,1.28,9.08,1
+Valvular heart disease (non-rheumatic),papers,valve procedures,treatment,2,Valvular heart disease (non-rheumatic); Rheumatic heart disease,2246.8,1911.6,1.177,1.59,1
+Valvular heart disease (non-rheumatic),papers,mitral stenosis,name,2,Rheumatic heart disease; Valvular heart disease (non-rheumatic),72.2,1911.6,1.177,1.02,0
+Valvular heart disease (non-rheumatic),papers,heart failure,name,5,Hypertensive heart disease; Cardiomyopathy & myocarditis; Ischemic heart disease; Valvular heart disease (non-rheumatic); Rheumatic heart disease,6173.4,1911.6,1.177,1.65,1
+Pneumoconiosis,papers,coal workers' disease,name,1,Pneumoconiosis,5.6,178.8,1.315,1.03,0
+Alcohol-related liver disease,papers,cirrhosis without its cause,name,4,Alcohol-related liver disease; Hepatitis B; Hepatitis C; Fatty liver disease (NAFLD/MASLD),2858.4,550.2,1.204,2.3,1
+Hepatitis B,papers,cirrhosis without its cause,name,4,Alcohol-related liver disease; Hepatitis B; Hepatitis C; Fatty liver disease (NAFLD/MASLD),2737.8,2392.6,1.235,1.29,1
+Hepatitis C,papers,cirrhosis without its cause,name,4,Alcohol-related liver disease; Hepatitis B; Hepatitis C; Fatty liver disease (NAFLD/MASLD),2835.0,1543.0,1.209,1.46,1
+Fatty liver disease (NAFLD/MASLD),papers,cirrhosis without its cause,name,4,Alcohol-related liver disease; Hepatitis B; Hepatitis C; Fatty liver disease (NAFLD/MASLD),2827.2,4382.0,1.237,1.16,0
+Contact dermatitis,papers,"hand eczema, patch tests",name,2,Contact dermatitis; Atopic dermatitis,128.8,278.8,1.261,1.23,0
+Seborrhoeic dermatitis,papers,Malassezia,cause,1,Seborrhoeic dermatitis,51.4,54.6,1.427,1.94,1
+Refractive error (myopia etc.),papers,glasses and contact lenses,treatment,2,Refractive error (myopia etc.); Presbyopia,347.2,1286.8,1.239,1.13,0
+Presbyopia,papers,"near vision, reading glasses",name,1,Presbyopia,144.6,74.4,1.451,2.94,1
+Presbyopia,papers,glasses and contact lenses,treatment,2,Refractive error (myopia etc.); Presbyopia,442.4,74.4,1.451,3.97,1
+Dental caries,papers,fillings and pulp treatment,treatment,1,Dental caries,368.2,1019.6,1.395,1.36,0
+Periodontal disease,papers,periodontal without 'disease',name,1,Periodontal disease,1186.6,1628.4,1.442,1.73,1
+Edentulism (tooth loss),papers,implants and dentures,treatment,1,Edentulism (tooth loss),1219.4,355.0,1.256,4.43,1
+Infertility,papers,assisted reproduction steps,treatment,1,Infertility,716.0,2416.6,1.558,1.3,0
+Pelvic organ prolapse,papers,prolapse surgery and pessaries,treatment,1,Pelvic organ prolapse,118.6,326.8,1.404,1.36,0
+Miscarriage & abortion complications,papers,abortion care,name,1,Miscarriage & abortion complications,681.8,668.8,1.303,2.02,1
+Neonatal jaundice,papers,"phototherapy, bilirubin",treatment,1,Neonatal jaundice,501.8,176.2,1.22,3.85,1
+Sudden infant death syndrome,papers,sleep-related infant deaths,name,1,Sudden infant death syndrome,6.2,60.0,1.314,1.1,0
+Malnutrition (protein-energy),papers,"wasting, therapeutic food",treatment,1,Malnutrition (protein-energy),4.4,1118.8,1.235,1.0,0
+Iron deficiency,papers,anaemia and iron treatment,name,1,Iron deficiency,1133.2,506.8,1.368,3.24,1
+All ME/CFS,papers,"chronic fatigue, PEM",name,1,All ME/CFS,37.2,216.8,1.436,1.17,0
+Long COVID,papers,"after COVID-19, without 'long COVID'",name,1,Long COVID,2469.8,1348.8,1.354,2.83,1
+Hypertensive heart disease,trials,heart failure,trials,5,Hypertensive heart disease; Cardiomyopathy & myocarditis; Ischemic heart disease; Valvular heart disease (non-rheumatic); Rheumatic heart disease,297.6,1.24,2.002,49.0,1
+Cardiomyopathy & myocarditis,trials,heart failure,trials,5,Hypertensive heart disease; Cardiomyopathy & myocarditis; Ischemic heart disease; Valvular heart disease (non-rheumatic); Rheumatic heart disease,290.2,39.59,1.27,2.47,1
+Valvular heart disease (non-rheumatic),trials,valve procedures,trials,2,Valvular heart disease (non-rheumatic); Rheumatic heart disease,20.8,71.68,1.257,1.15,0
+Ischemic heart disease,trials,PCI and atherosclerosis,trials,3,Ischemic heart disease; Stroke; Peripheral arterial disease,170.2,257.67,1.48,1.22,0
+Anxiety disorders,trials,PTSD and OCD,trials,1,Anxiety disorders,185.0,78.5,1.434,3.36,1
+Anxiety disorders,trials,anxiety,trials,1,Anxiety disorders,788.6,78.5,1.434,11.05,1
+Type 2 diabetes,trials,"diabetes without its type, prediabetes",trials,2,Type 2 diabetes; Type 1 diabetes,613.2,347.49,1.406,1.88,1
+Osteoarthritis,trials,joint replacement,trials,1,Osteoarthritis,162.2,250.28,1.541,1.65,1
+Lower respiratory infections,trials,influenza and pneumococcus,trials,2,Lower respiratory infections; Meningitis,107.8,100.29,1.41,1.54,1
+Meningitis,trials,meningococcus,trials,1,Meningitis,5.8,6.54,1.478,1.89,1
+Meningitis,trials,influenza and pneumococcus,trials,2,Lower respiratory infections; Meningitis,26.6,6.54,1.478,3.03,1
+Diarrheal diseases,trials,diarrhoeal pathogens,trials,1,Diarrheal diseases,2.0,42.52,1.389,1.05,0
+Peptic ulcer disease,trials,H. pylori,trials,3,Peptic ulcer disease; Stomach cancer; Gastritis & duodenitis,41.6,6.7,1.422,3.07,1
+Peptic ulcer disease,trials,upper GI bleeding,trials,1,Peptic ulcer disease,8.4,6.7,1.422,2.25,1
+Gastritis & duodenitis,trials,H. pylori,trials,3,Peptic ulcer disease; Stomach cancer; Gastritis & duodenitis,39.0,6.03,1.467,3.16,1
+Iron deficiency,trials,anaemia,trials,1,Iron deficiency,157.0,30.8,1.461,6.1,1
+Ascariasis,trials,soil-transmitted helminths,trials,3,Ascariasis; Trichuriasis; Hookworm,13.2,0.25,5.12,18.6,1
+Trichuriasis,trials,soil-transmitted helminths,trials,3,Ascariasis; Trichuriasis; Hookworm,11.2,1.65,2.212,3.26,1
+Hookworm,trials,soil-transmitted helminths,trials,3,Ascariasis; Trichuriasis; Hookworm,11.8,1.06,2.346,4.71,1
+Lip & oral cavity cancer,trials,head and neck cancer,trials,3,Lip & oral cavity cancer; Laryngeal cancer; Nasopharyngeal cancer,424.2,17.28,1.3,9.18,1
+Laryngeal cancer,trials,head and neck cancer,trials,3,Lip & oral cavity cancer; Laryngeal cancer; Nasopharyngeal cancer,438.6,4.4,1.536,34.23,1
+Nasopharyngeal cancer,trials,head and neck cancer,trials,3,Lip & oral cavity cancer; Laryngeal cancer; Nasopharyngeal cancer,404.8,44.54,1.299,4.03,1
+Edentulism (tooth loss),trials,implants and dentures,trials,1,Edentulism (tooth loss),98.2,42.7,1.31,3.3,1
+Chronic kidney disease,trials,kidney transplant,trials,1,Chronic kidney disease,76.2,214.78,1.321,1.35,1
+Neonatal sepsis,trials,sepsis in newborns,trials,1,Neonatal sepsis,3.2,3.74,1.572,1.86,1
+Neonatal encephalopathy,trials,"cooling, neonatal seizures",trials,1,Neonatal encephalopathy,4.6,8.95,1.457,1.51,1
+Tension-type headache,trials,headache,trials,2,Migraine; Tension-type headache,121.6,7.81,1.48,8.78,1
+Conduct disorder,trials,disruptive and antisocial behaviour,trials,1,Conduct disorder,96.4,1.8,1.887,54.56,1
+Cellulitis,trials,skin and soft tissue infections,trials,1,Cellulitis,103.2,1.43,2.098,73.17,1
+Invasive non-typhoidal Salmonella,trials,Salmonella,trials,2,Invasive non-typhoidal Salmonella; Diarrheal diseases,4.6,0.42,3.611,6.48,1
+Acute glomerulonephritis,trials,glomerulonephritis,trials,2,Acute glomerulonephritis; Chronic kidney disease,51.0,0.01,14.785,2551.0,1
+Sudden infant death syndrome,trials,infant sleep deaths,trials,1,Sudden infant death syndrome,0.0,1.5,2.05,1.0,0
+Presbyopia,trials,near vision,trials,1,Presbyopia,132.2,16.37,1.577,9.08,1
+All ME/CFS,trials,"chronic fatigue, PEM",trials,1,All ME/CFS,41.0,8.73,1.613,5.7,1
+Long COVID,trials,after COVID-19,trials,1,Long COVID,29.2,102.29,1.427,1.29,0
