@@ -17,8 +17,8 @@ That was the pull of 25 Nov 2026 (sponsor_trials_2026-11-25.csv), still the inpu
 
 Default since 2026-12-18 (the site's switch to 176 diseases; user's go-ahead): the comparison chart uses the same
 trials as the 176-disease page, for every row alike.
-- Comparators: the 176 diseases with 10-30M DALYs (GBD 2023, expanded/counts_all_2026-12-17.csv), except measles,
-  whose trial search failed the check (26). Plus all ME/CFS and long COVID (incl. post-COVID ME), as on that page.
+- Comparators: the 173 diseases with 10-30M DALYs (GBD 2023, expanded/counts_all_2026-12-17.csv, minus the 3 the match check left out), except measles,
+  whose trial search failed the check (25). Plus all ME/CFS and long COVID (incl. post-COVID ME), as on that page.
 - Trials: the ones counted there (expanded/build_data.py trial_weights: the checked searches, interventional, start
   2021-2025, cached from the 2026-12-17 pull), each with its weight (1 if the brief title names the disease, else the
   share of its listed conditions that match). Their sponsors and interventions are fetched again by NCT id.
@@ -129,8 +129,9 @@ def site_176():
     jobs = [("Long COVID", "Long COVID", G["Long COVID, incl. post-COVID ME"],
              B.trial_weights("Long COVID", B.T.orig("Long COVID"))),
             ("ME/CFS", "ME/CFS", G["All ME/CFS (classic + post-COVID)"], B.trial_weights("ME/CFS", B.T.orig("ME/CFS")))]
+    excl = set(json.load(open(B.CORR))["exclude"])   # match check rule 7: left out of the scatterplot too
     for lab, sp in S.items():
-        if 10e6 <= dal[lab] <= 30e6 and lab not in B.TRIALS_NONE:
+        if 10e6 <= dal[lab] <= 30e6 and lab not in B.TRIALS_NONE and lab not in excl:
             jobs.append((lab, sp["group"] or "", dal[lab],
                          B.trial_weights(sp.get("src", lab), sp["tr"], wide=lab in B.TRIALS_WIDE)))
     groups = {r["label"]: r["cat"] for r in json.load(open(os.path.join(ROOT, "expanded", "burden_interactive_2021-2025.json")))["rows"]}

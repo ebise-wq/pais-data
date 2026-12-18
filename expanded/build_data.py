@@ -6,6 +6,8 @@ Which diseases (176, plus the four ME/CFS and long COVID groups):
 - the 107 of diseases.py (D minus low back pain, neck pain, conduct disorder and tension-type headache; the last two
   now come from diseases_more.py, where they passed the search check),
 - the 56 of diseases_more.py (M: every named GBD cause left, after the papers search check; rule 3 there).
+Since 2026-12-18, correct() (match check, option C) leaves out hypertensive heart disease, SIDS and pressure ulcers
+(rule 7) and adds research filed under related terms: 173 diseases on the chart.
 
 Counts, all pulled on one date, for 2021-2025 (per year = 5-year total / 5):
 - Papers: PubMed title searches by [edat] year, raw counts (as before).
@@ -189,6 +191,7 @@ def build():
     J["rows"] = rows
     J["ncomp"] = sum(r["kind"] == "c" for r in rows)
     json.dump(J, open(JSON, "w"), ensure_ascii=False, separators=(",", ":"))
+    correct()
     with open(os.path.join(HERE, f"counts_all_{DATE}.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["disease", "group", "low_income", "gbd_causes", "dalys_2023", "dalys_low", "dalys_high",
@@ -197,5 +200,37 @@ def build():
     print(len(rows), "rows;", J["ncomp"], "diseases")
 
 
+CORR = os.path.join(HERE, "match_corrections_2026-12-18.json")
+
+
+def correct():
+    """Match check (match_check.py, option C chosen by the user on 2026-12-18): drop the rule 7 causes, and add to each
+    corrected row's count the weighted papers or trials of its related fields. n = own search + x; n0 = own search.
+    Rows of rule 8 get "fix" (the cheap proven measure; shown as "A fix exists"). Safe to run again: it starts from n0."""
+    import match_check as MC
+    C = json.load(open(CORR))
+    J = json.load(open(JSON))
+    J["rows"] = [r for r in J["rows"] if r["label"] not in C["exclude"]]
+    for r in J["rows"]:
+        r.pop("fix", None)
+        if r["label"] in C["fix"]:
+            r["fix"] = C["fix"][r["label"]]
+        for m in ("papers", "trials"):
+            n0 = r[m].get("n0", r[m]["n"])
+            c = C["rows"].get(r["label"], {}).get(m)
+            if n0 is None or not c:
+                r[m] = {"n": n0}
+                continue
+            x = MC.extra(c)
+            r[m] = {"n": round(n0 + x, 2), "n0": n0, "x": round(x, 2)}
+    J["ncomp"] = sum(r["kind"] == "c" for r in J["rows"])
+    json.dump(J, open(JSON, "w"), ensure_ascii=False, separators=(",", ":"))
+    print(len(J["rows"]), "rows after the match check;", sum("x" in r[m] for r in J["rows"] for m in ("papers", "trials")),
+          "counts corrected")
+
+
 if __name__ == "__main__":
-    build()
+    if "--correct" in sys.argv:
+        correct()
+    else:
+        build()

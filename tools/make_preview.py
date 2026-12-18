@@ -1,6 +1,6 @@
 """Link preview image (Open Graph / X card) for the site: docs/preview.png, 1200 x 630.
 
-Only the 176-disease scatter (120 until 2026-12-17) (papers per year against disease burden), with ME/CFS in peach and long
+Only the 173-disease scatter (120 until 2026-12-17, 176 until 2026-12-18) (papers per year against disease burden), with ME/CFS in peach and long
 COVID in violet; the card's own text gives the title and byline (og:title, og:description in
 tools/build_catalog.py). Small previews (Signal, WhatsApp, iMessage) crop the middle 630 x 630 square,
 so the labels and axis names sit inside it (x 285-915); only dots reach past it.

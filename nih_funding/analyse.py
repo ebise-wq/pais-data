@@ -10,7 +10,7 @@ Output: nih_funding/funding_vs_burden_fy2025.csv, one row per disease or group, 
 Method (see README):
 - Funding: NIH's FY2025 RCDC figure. Long COVID adds an estimate for RECOVER, which NIH leaves out of its long COVID
   category (footnote 11; see RECOVER below).
-- Matching: the rule above MATCH; every other disease of the papers-vs-burden scatterplot (176 since 2026-12-17) is left out (README lists them by reason).
+- Matching: the rule above MATCH; every other disease of the papers-vs-burden scatterplot (176 since 2026-12-17, 173 since 2026-12-18) is left out (README lists them by reason).
 - Groups: "mainly low-income regions" is the list of the papers-vs-burden scatterplots; the rest are "common worldwide".
 - Trends: least squares of log10(funding) on log10(DALYs), per burden view, over the common worldwide diseases
   ("common"), all comparators ("all") or the low-income ones ("own"). HIV/AIDS is left out of every trend (NIH reports
@@ -162,6 +162,9 @@ def rows():
     F, DD = funding(), dalys()
     out = []
     for label, cats, causes in MATCH:
+        if any(x not in BVR_ROWS for x in PARTS.get(label, [label])):   # match check rule 7 (burden not comparable)
+            print(f"{label}: left out, as on the papers-vs-burden scatterplot (match check, rule 7)")
+            continue
         miss = [c for c in cats if c not in F] + [c for v in VIEWS for c in causes if c not in DD[v]]
         if miss:
             sys.exit(f"{label}: missing {miss}")

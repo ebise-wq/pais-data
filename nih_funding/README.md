@@ -90,7 +90,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   disorders, maternal and perinatal conditions stay out: GBD's "other" causes in each are not in the list.
   SIDS: NIH's category also funds safe-sleep research, which the papers search leaves out (`../expanded/`).
 
-  Included: 60 rows covering 62 of the 176 (diabetes and skin cancer each combine two; column `rcdc_categories` gives
+  Included: 60 rows covering 62 of the 176 (59 rows since SIDS was left out on 2026-12-18; diabetes and skin cancer each combine two; column `rcdc_categories` gives
   each one's category). Until 2026-12-17: 52 rows covering 53 of the 120. Accepted as the same condition although
   the names differ: Pneumonia for lower respiratory infections (GBD's cause is pneumonia and bronchiolitis), ALS for
   motor neuron disease (ALS is most of it), Epilepsy for idiopathic epilepsy (GBD counts epilepsy caused by another
@@ -136,7 +136,28 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   funding is not a count, so there is no counting noise. Random seed 1825514938. The band around a trend line on the
   chart is its 90% confidence band.
 
-## Results (FY2025, 176 diseases, since 2026-12-17)
+## Results (FY2025, 173 diseases, since 2026-12-18)
+
+The match check (`../expanded/match_check.py`) left sudden infant death syndrome out of the papers-vs-burden
+scatterplot (rule 7: countries record it so differently that its burden is not comparable), so it is left out here too:
+59 rows. The 176-disease results of 2026-12-17 had it at 4.9× below the trend with US burden.
+
+- Trend of the 55 common worldwide diseases. US burden: log10($M) = −1.023 + 0.551 × log10(DALYs), R² = 0.48.
+  Global burden: −1.209 + 0.473 ×, R² = 0.30.
+- Furthest below the trend, US burden: hepatitis A ($1M, 16×), peptic ulcer disease (8.1×), gallstones & biliary
+  disease (6.8×), migraine (6.6×), polycystic ovary syndrome (4.0×), psoriasis (3.4×). Global burden: hepatitis A
+  (64×), peptic ulcer disease (14×), then much the same. Furthest above, US burden: infertility (0.09×, $242M for 19k
+  DALYs), Alzheimer's & other dementias (0.10×), neuroblastoma (0.17×), macular degeneration (0.19×), breast cancer
+  and Down syndrome (about 0.3×).
+
+  | Group | US burden: shortfall (90% range), rank | Global burden |
+  |---|---|---|
+  | Classic ME/CFS | 9.1× (5.4–14.5), 2nd | 9.3× (5.6–15.0), 3rd |
+  | All ME/CFS | 13.8× (9.5–20.0), 2nd of 59 | 13.8× (9.3–20.4), 3rd of 60 |
+  | Long COVID (RECOVER estimated) | 0.74× (0.5–1.0), 35th | 0.76× (0.5–1.1), 35th |
+  | Long COVID + classic ME/CFS | 0.87× (0.6–1.2), 30th | 0.86× (0.6–1.2), 33rd |
+
+## Results (FY2025, 176 diseases, 2026-12-17)
 
 - Trend of the 56 common worldwide diseases. US burden: log10($M) = −1.093 + 0.562 × log10(DALYs), R² = 0.48.
   Global burden: −1.316 + 0.487 ×, R² = 0.31.

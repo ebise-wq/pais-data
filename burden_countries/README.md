@@ -1,7 +1,7 @@
 # Research vs disease burden by country
 
 Question: within each country, how many papers does ME/CFS get compared with the other diseases that country
-studies, given their burden? This repeats the papers-vs-burden chart (120 diseases until 2026-12-17, now 176) (`../expanded/`) once per
+studies, given their burden? This repeats the papers-vs-burden chart (120 diseases until 2026-12-17, 176 on 2026-12-17, 173 since 2026-12-18) (`../expanded/`) once per
 country, for 25 countries and the European Union (see below), 2021–2025.
 
 **Whole counting.** A paper counts for every country with at least one author affiliation there. A paper by a
@@ -192,6 +192,54 @@ group's shortfall, range and rank against all three (`refs`). Two changes for sm
 The world row here gives 13.5× (10.0–18.6); the chart's "All countries" row uses the
 120-disease table instead (pulled 2026-11-11, no + 0.5): 13.6× (9.9–18.3), 1st of 121.
 
+## Results with 173 diseases and related research (2026-12-18)
+
+Since 2026-12-18 the chart counts research filed under related terms (the match check, `../expanded/README.md`) and
+leaves out hypertensive heart disease, sudden infant death syndrome and pressure ulcers. For the countries:
+- `fetch.py --fields` counts every sampled related topic for each country and the EU, without the titles the disease's
+  own search finds (`field_papers_by_country_2026-12-18.csv`, 2,133 rows; same PubMed method as the own searches).
+- Each topic adds its country count × the share on topic from the world sample. Titles that two topics share are
+  counted for the world only; for a country they are scaled by its share of the first topic.
+- These extras are point estimates: the ranges below (the world row too) include the noise of the counts but not the
+  uncertainty of the labelled samples. The papers-vs-burden scatterplot's own world figure includes both and comes out
+  the same here (13.7×, 9.5–19.6).
+- Effect: most countries' trends rose, as the world trend did (other diseases gained papers; all ME/CFS gained none,
+  since its related topics were too small to read). So the ME/CFS shortfall rose in every country by about the same
+  factor as in the world (10.4× → 13.7×), and the order of the countries barely changed.
+
+All ME/CFS papers 2021–2025 (whole counting), its shortfall against the country's own common-worldwide trend with
+global burden (90% range), its rank among the 173 diseases + itself, and the shortfall with national burden:
+
+| Country | ME/CFS papers | Shortfall (global burden) | Rank | Shortfall (national burden) |
+|---|---|---|---|---|
+| India | 11 | 47.6× (27.6–93.4) | 1 | – |
+| China | 104 | 30.3× (19.3–48.4) | 3 | – |
+| Brazil | 9 | 27.9× (15.5–57.6) | 1 | – |
+| Italy | 27 | 25.0× (16.0–41.5) | 4 | 26.3× (17.1–42.7) |
+| Finland | 3 | 21.6× (9.9–77.2) | 4 | 19.7× (9.1–64.6) |
+| South Korea | 19 | 20.2× (11.8–37.0) | 4 | 21.8× (13.6–38.7) |
+| Japan | 43 | 16.8× (10.7–28.2) | 6 | 15.5× (10.2–24.1) |
+| France | 24 | 16.5× (10.3–28.0) | 6 | 16.7× (10.7–27.9) |
+| Switzerland | 14 | 15.9× (9.5–29.7) | 4 | 17.1× (10.4–32.1) |
+| World (all papers) | 1,084 | 13.7× (9.5–19.6) | 4 | – |
+| Denmark | 16 | 11.4× (6.7–21.5) | 10 | 10.6× (6.2–19.2) |
+| United States | 303 | 11.0× (7.7–15.9) | 7 | 10.4× (7.6–14.3) |
+| Canada | 53 | 9.6× (6.4–15.1) | 7 | 8.9× (6.0–13.8) |
+| European Union | 330 | 9.3× (6.6–13.6) | 8 | 8.9× (6.5–12.7) |
+| Ireland | 9 | 9.1× (5.2–18.8) | 9 | 9.2× (5.2–18.9) |
+| Belgium | 19 | 8.2× (5.0–14.6) | 12 | 8.0× (5.0–13.8) |
+| Sweden | 28 | 8.1× (5.0–13.9) | 15 | 8.1× (5.2–13.1) |
+| Israel | 14 | 7.3× (4.4–13.5) | 16 | 8.4× (5.1–15.4) |
+| Germany | 97 | 6.8× (4.5–10.5) | 19 | 6.2× (4.3–9.2) |
+| Spain | 69 | 6.7× (4.5–10.3) | 18 | 6.8× (4.7–10.2) |
+| Netherlands | 63 | 5.4× (3.5–8.7) | 28 | 5.7× (3.8–8.6) |
+| United Kingdom | 176 | 5.4× (3.8–8.1) | 18 | 4.8× (3.5–6.9) |
+| Poland | 36 | 5.2× (3.4–8.4) | 33 | 4.8× (3.3–7.3) |
+| Australia | 93 | 4.7× (3.2–7.2) | 16 | 4.5× (3.1–6.5) |
+| Austria | 27 | 4.2× (2.7–7.1) | 40 | 4.5× (2.9–7.4) |
+| New Zealand | 21 | 2.4× (1.5–4.1) | 47 | 2.2× (1.4–3.8) |
+| Norway | 50 | 1.9× (1.2–3.2) | 59 | 1.9× (1.2–3.1) |
+
 ## Results with 176 diseases (pulled 2026-12-17)
 
 Since 2026-12-17 the chart uses every named GBD disease (176; see `../expanded/README.md`). All 180 title searches were
@@ -200,7 +248,7 @@ file per pull date, so a new pull counts everything afresh). National burden: al
 figures for the 24 countries that had them before (Brazil still has none). Method unchanged. Below: All ME/CFS
 papers 2021–2025 (whole counting), its shortfall against the country's own common-worldwide trend with global burden
 (90% range), its rank among the 176 diseases + itself, and the shortfall with national burden. The sections after this
-one describe the 120-disease pull of 2026-11-28.
+one describe the 120-disease pull of 2026-11-28. (Before the match check of 2026-12-18.)
 
 | Country | ME/CFS papers | Shortfall (global burden) | Rank | Shortfall (national burden) |
 |---|---|---|---|---|
@@ -393,7 +441,7 @@ count are made from its total output, so the countries that publish most weigh m
 - Global burden asks how each country divides its research across the world's diseases. Diseases mainly in
   low-income regions sit low for rich countries partly because their burden is elsewhere; the national view answers
   the other question (research against the country's own burden).
-- Title searches, burden and groups are those of the papers-vs-burden scatterplot (176 diseases since 2026-12-17), with the same
+- Title searches, burden and groups are those of the papers-vs-burden scatterplot (176 diseases since 2026-12-17, 173 with related research since 2026-12-18), with the same
   caveats (`../expanded/`).
 - Papers titled only "long COVID" are not in the ME/CFS count.
 - Small countries have few ME/CFS papers (Finland 3, India 11, Ireland 9, Brazil 9), so one more or fewer

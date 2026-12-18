@@ -1,7 +1,7 @@
 # Research volume vs which sex a disease mostly affects
 
 Question: once burden (DALYs) is taken into account, do diseases that mostly affect women get fewer
-papers or trials than diseases that mostly affect men? Uses the 176 diseases of the site's papers and
+papers or trials than diseases that mostly affect men? Uses the 173 diseases of the site's papers and
 trials charts (`../expanded/`, since 2026-12-17; until then the first 120): papers and ClinicalTrials.gov
 trials per year, 2021–2025 (trials weighted by how much a trial is about the disease); GBD 2023 DALYs.
 
@@ -15,8 +15,8 @@ trials per year, 2021–2025 (trials weighted by how much a trial is about the d
   column says which: `model`, `robustness` or `sex class`. `multiplier` is the effect per +10 pp
   female (or, for `sex class`, the geometric mean of actual ÷ trend with a 95% t interval), with `ci_low`–`ci_high`.
   `sex_by_disease` has, per disease, papers and trials ÷ the trend, against the site's default trend (as on
-  the 176-disease page: common worldwide diseases against the trend of the common worldwide diseases, the
-  diseases mainly in low-income regions against the trend of all 176). Inputs come from
+  the 173-disease page: common worldwide diseases against the trend of the common worldwide diseases, the
+  diseases mainly in low-income regions against the trend of all 173). Inputs come from
   `../expanded/burden_interactive_2021-2025.json`, so the numbers match that page.
 - `sex_interactive.html` (the page's charts, data `sex_interactive.json`): a scatter plot of female share
   against research ÷ trend, with the fitted line (a straight fit of log10 ratio on female share, the
@@ -51,7 +51,63 @@ Pneumoconiosis (8% women) is male-dominant: it is occupational, not sex-specific
   originally hand-picked comparators; only high-confidence labels; and 2,000 runs with random error added to
   each female share (SD 0.03 / 0.07 / 0.12 for high / medium / low confidence). Same seed as before (88774815).
 
-## Results (176 diseases, 2026-12-17)
+## Results (173 diseases, 2026-12-18)
+
+Since 2026-12-18 the counts include research found under related terms, and hypertensive heart disease, SIDS
+and pressure ulcers are left out (see `expanded/README.md`, "Match check"). So there are 173 diseases, 155
+of them neither women-only nor men-only (154 with trials).
+
+| Outcome | Model | Multiplier per +10 pp female | 95% CI | p | Permutation p |
+|---|---|---|---|---|---|
+| Papers | DALYs | 1.00 | 0.88–1.14 | 0.95 | 0.95 |
+| Papers | DALYs + group | 1.12 | 1.00–1.26 | 0.055 | 0.075 |
+| Papers | DALYs + low-income | 1.01 | 0.89–1.15 | 0.90 | |
+| Trials | DALYs | 1.03 | 0.86–1.22 | 0.78 | 0.80 |
+| Trials | DALYs + group | 1.19 | 1.01–1.40 | 0.042 | 0.036 |
+| Trials | DALYs + low-income | 1.03 | 0.87–1.22 | 0.73 | |
+
+Female-dominant vs male-dominant (DALYs adjusted): papers 0.94× (0.52–1.69), trials 1.07× (0.49–2.34).
+
+Adjusted only for burden, there is still no link: both estimates are close to 1. Within disease groups,
+diseases with more women get somewhat more trials (1.19× per 10 pp, p = 0.04) and perhaps more papers
+(1.12×, p = 0.055). With four main tests, the trials result does not pass a Bonferroni bar (0.0125), so treat
+it as a hint. The checks pull in opposite directions by disease group: within NCDs, more women goes with more
+research (papers 1.18×, 1.02–1.38; trials 1.31×, 1.07–1.61), and without NCDs with less (papers 0.78×,
+0.62–0.98; trials 0.71×, 0.55–0.92). Cancers only: papers 1.18× (1.05–1.31). None of the other checks
+reaches p < 0.05.
+
+Robustness (papers, DALYs model): first 120 only 1.00 (0.86–1.17), the 56 added only 0.97 (0.81–1.17),
+common worldwide only 1.03, high-confidence labels only 1.07, Huber 1.00, NB 1.06, without the original 13
+0.96. Trials: between 0.97 and 1.17 in all but the NCD checks above. Label noise: median 1.00 (papers) and
+1.02 (trials). All numbers are in `sex_results_2021-2025.csv`.
+
+Group averages, actual ÷ trend (geometric mean, 95% interval; the trend is the site's default, so most
+groups sit a little below 1):
+
+| Group | n | Papers | Trials |
+|---|---|---|---|
+| Women only | 15 | 0.81 (0.44–1.49) | 0.98 (0.54–1.78) |
+| Mostly women | 22 | 0.75 (0.45–1.25) | 0.65 (0.35–1.19) |
+| Balanced | 93 (92 trials) | 0.80 (0.64–1.00) | 0.73 (0.56–0.95) |
+| Mostly men | 40 | 0.82 (0.62–1.09) | 0.62 (0.38–0.99) |
+| Men only | 3 | 1.03 (0.11–9.4) | 1.27 (0.08–20) |
+
+Far from the trend in both directions, by group (papers ÷ trend):
+- Women only: below, premenstrual syndrome (0.06), maternal sepsis (0.18), obstructed labour (0.26);
+  above, breast cancer (4.3), polycystic ovary syndrome (2.7), ovarian cancer (1.7).
+- Mostly women: below, iodine deficiency (0.12), tension-type headache (0.14), iron deficiency (0.21),
+  contact dermatitis (0.21); above, MS (5.0), infertility (3.9), thyroid cancer (2.9), RA (2.4), dementia (2.4).
+- Mostly men: below, conduct disorder (0.15), lymphatic filariasis (0.17), tetanus (0.21), G6PD deficiency
+  (0.23), acute glomerulonephritis (0.23); above, leprosy (5.4), liver cancer (3.1), lung cancer (2.4).
+
+ME/CFS and long COVID (not in any model or average; against the same trend as on the 173-disease page):
+
+| | Women (rough) | Papers ÷ trend | Trials ÷ trend |
+|---|---|---|---|
+| All ME/CFS | about 70% | 0.07 | 0.13 |
+| Long COVID, incl. post-COVID ME | about 62% | 0.58 | 0.97 |
+
+## Earlier results (176 diseases, 2026-12-17)
 
 | Outcome | Model | Multiplier per +10 pp female | 95% CI | p | Permutation p |
 |---|---|---|---|---|---|
@@ -136,7 +192,7 @@ many low balanced and male-dominant diseases.
 ## Caveats
 
 - **Labels are hand-coded approximations.** They reflect typical published sex ratios of cases
-  (prevalence or incidence), not GBD sex-specific DALYs. 58 of 176 are rated low confidence, mostly
+  (prevalence or incidence), not GBD sex-specific DALYs. 56 of 173 are rated low confidence, mostly
   infections with roughly equal ratios. Two of the added labels are judgement calls: infertility (GBD's
   female and male infertility together, coded 62% women) and G6PD deficiency (X-linked, coded 30%). The label-noise test says modest errors don't change the result,
   but a systematic bias in the labels would not be caught. A better version would use GBD 2023 DALYs
@@ -146,7 +202,7 @@ many low balanced and male-dominant diseases.
 - **DALYs are the yardstick.** If disability weights undervalue conditions common in women (often
   non-fatal, chronic), the adjustment itself hides a bias. This analysis cannot test that.
 - ME/CFS and long COVID are not used in any model or group average. The charts show them against the
-  same trend as the 176-disease page (burden from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html)).
+  same trend as the 173-disease page (burden from [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html)).
   Their female shares (about 70% and 62%) are approximations.
 - Observational; the diseases are the named GBD causes with a workable search (see `../expanded/README.md`). Many other things differ between diseases.
 - Same count caveats as `../expanded/README.md` (title searches, ClinicalTrials.gov only).

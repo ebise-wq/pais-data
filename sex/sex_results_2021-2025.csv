@@ -1,82 +1,82 @@
 table,metric,sample,model,term,n,coef,se,p,perm_p,multiplier,ci_low,ci_high,note
-model,papers,non-sex-specific,DALYs,f10,158,0.0072,0.0333,0.8283,0.8403159684031597,1.017,0.875,1.182,per +10 pp female
-model,papers,non-sex-specific,DALYs + group,f10,158,0.0532,0.0321,0.0971,0.10378962103789621,1.13,0.978,1.306,per +10 pp female
-model,papers,non-sex-specific,DALYs + low-income,f10,158,0.0089,0.0331,0.7886,,1.021,0.879,1.185,per +10 pp female
-model,papers,non-sex-specific,unadjusted,f10,158,0.0132,0.0423,0.7555,,1.031,0.852,1.248,no burden adjustment
-model,papers,all 176,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",176,-0.0848,0.1432,0.5539,,0.823,0.431,1.57,vs balanced
-model,papers,all 176,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",176,0.0639,0.1482,0.6661,,1.159,0.594,2.261,vs balanced
-model,papers,all 176,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",176,-0.0436,0.0966,0.6518,,0.904,0.585,1.399,vs balanced
-model,papers,all 176,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",176,0.1605,0.3279,0.6246,,1.447,0.329,6.355,vs balanced
-model,papers,all 176,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",176,-0.0666,0.1292,0.6065,,0.858,0.479,1.537,vs balanced
-model,papers,all 176,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",176,0.0929,0.1551,0.5492,,1.238,0.615,2.494,vs balanced
-model,papers,all 176,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",176,-0.1633,0.0911,0.073,,0.687,0.455,1.036,vs balanced
-model,papers,all 176,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",176,-0.1851,0.2749,0.5008,,0.653,0.189,2.258,vs balanced
-model,papers,non-sex-specific,DALYs,female-dominant minus male-dominant,158,-0.0391,0.1555,0.8016,,0.914,0.453,1.844,contrast
-model,papers,non-sex-specific,"NB, DALYs",f10,158,0.0463,0.0667,0.4873,,1.047,0.919,1.194,per +10 pp female
-model,papers,non-sex-specific,"NB, DALYs + group",f10,158,0.1067,0.0662,0.107,,1.113,0.977,1.267,per +10 pp female
-model,trials,non-sex-specific,DALYs,f10,157,0.0311,0.0397,0.4331,0.48525147485251474,1.074,0.898,1.285,per +10 pp female
-model,trials,non-sex-specific,DALYs + group,f10,157,0.0901,0.0397,0.0232,0.0217978202179782,1.23,1.029,1.472,per +10 pp female
-model,trials,non-sex-specific,DALYs + low-income,f10,157,0.0332,0.0401,0.4073,,1.079,0.901,1.294,per +10 pp female
-model,trials,non-sex-specific,unadjusted,f10,157,0.0388,0.0553,0.4825,,1.093,0.852,1.403,no burden adjustment
-model,trials,all 175,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",175,-0.0123,0.1533,0.9359,,0.972,0.487,1.941,vs balanced
-model,trials,all 175,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",175,0.1986,0.1566,0.2048,,1.58,0.779,3.203,vs balanced
-model,trials,all 175,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",175,-0.1207,0.1275,0.3438,,0.757,0.426,1.346,vs balanced
-model,trials,all 175,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",175,0.3524,0.3468,0.3096,,2.251,0.471,10.77,vs balanced
-model,trials,all 175,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",175,-0.06,0.1343,0.655,,0.871,0.475,1.596,vs balanced
-model,trials,all 175,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",175,0.1412,0.1273,0.2674,,1.384,0.779,2.459,vs balanced
-model,trials,all 175,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",175,-0.2993,0.1134,0.0083,,0.502,0.301,0.838,vs balanced
-model,trials,all 175,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",175,-0.1289,0.401,0.7479,,0.743,0.122,4.539,vs balanced
-model,trials,non-sex-specific,DALYs,female-dominant minus male-dominant,157,0.1107,0.1743,0.5252,,1.29,0.588,2.833,contrast
-model,trials,non-sex-specific,"NB, DALYs",f10,157,0.1143,0.081,0.1585,,1.121,0.956,1.314,per +10 pp female
-model,trials,non-sex-specific,"NB, DALYs + group",f10,157,0.1818,0.0733,0.0132,,1.199,1.039,1.385,per +10 pp female
-robustness,papers,non-sex-specific,main,f10,158,,,0.8283,,1.017,0.875,1.182,
-robustness,papers,non-sex-specific,only the first 120 diseases,f10,109,,,0.454,,0.936,0.786,1.114,
-robustness,papers,non-sex-specific,only the 56 added diseases,f10,49,,,0.416,,1.096,0.879,1.365,
-robustness,papers,non-sex-specific,only common worldwide diseases,f10,118,,,0.4595,,1.059,0.909,1.235,
-robustness,papers,non-sex-specific,adjusted for low-income,f10,158,,,0.7886,,1.021,0.879,1.185,
-robustness,papers,non-sex-specific,without original 13,f10,146,,,0.7033,,0.971,0.837,1.128,
-robustness,papers,non-sex-specific,only high/medium-confidence labels,f10,100,,,0.7164,,1.03,0.878,1.209,
-robustness,papers,non-sex-specific,only high-confidence labels,f10,39,,,0.4079,,1.098,0.88,1.371,
-robustness,papers,non-sex-specific,breast cancer included (share 0.99),f10,159,,,0.4694,,1.059,0.907,1.236,
-robustness,papers,non-sex-specific,without Cancer,f10,133,,,0.349,,1.085,0.915,1.287,
-robustness,papers,non-sex-specific,without Infectious,f10,130,,,0.6404,,1.041,0.88,1.232,
-robustness,papers,non-sex-specific,without MatNeo,f10,153,,,0.9883,,1.001,0.862,1.163,
-robustness,papers,non-sex-specific,without NCD,f10,78,,,0.1669,,0.834,0.645,1.079,
-robustness,papers,non-sex-specific,without NTD,f10,142,,,0.6738,,1.033,0.887,1.204,
-robustness,papers,non-sex-specific,without Nutritional,f10,154,,,0.5591,,1.045,0.901,1.213,
-robustness,papers,non-sex-specific,NCDs only,f10,80,,,0.1115,,1.169,0.965,1.416,
-robustness,papers,non-sex-specific,cancers only,f10,25,,,0.0296,,1.335,1.029,1.732,
-robustness,papers,non-sex-specific,infectious + NTD only,f10,44,,,0.6629,,0.926,0.656,1.308,
-robustness,papers,non-sex-specific,Huber robust regression,f10,158,,,0.8356,,1.017,0.864,1.198,
-robustness,papers,non-sex-specific,"label noise (2,000 draws): median, 5-95% of estimates",f10,158,,,0.004,,1.01,0.948,1.078,p = share of draws with p < 0.05
-robustness,trials,non-sex-specific,main,f10,157,,,0.4331,,1.074,0.898,1.285,
-robustness,trials,non-sex-specific,unweighted trial counts,f10,157,,,0.5126,,1.053,0.902,1.229,
-robustness,trials,non-sex-specific,only the first 120 diseases,f10,108,,,0.9264,,1.009,0.831,1.225,
-robustness,trials,non-sex-specific,only the 56 added diseases,f10,49,,,0.427,,1.128,0.838,1.52,
-robustness,trials,non-sex-specific,only common worldwide diseases,f10,118,,,0.3183,,1.103,0.91,1.337,
-robustness,trials,non-sex-specific,adjusted for low-income,f10,157,,,0.4073,,1.079,0.901,1.294,
-robustness,trials,non-sex-specific,without original 13,f10,145,,,0.8281,,1.02,0.856,1.215,
-robustness,trials,non-sex-specific,only high/medium-confidence labels,f10,100,,,0.4915,,1.069,0.884,1.292,
-robustness,trials,non-sex-specific,only high-confidence labels,f10,39,,,0.3056,,1.123,0.899,1.403,
-robustness,trials,non-sex-specific,breast cancer included (share 0.99),f10,158,,,0.2233,,1.116,0.935,1.331,
-robustness,trials,non-sex-specific,without Cancer,f10,132,,,0.1481,,1.175,0.944,1.462,
-robustness,trials,non-sex-specific,without Infectious,f10,130,,,0.235,,1.12,0.929,1.351,
-robustness,trials,non-sex-specific,without MatNeo,f10,152,,,0.5311,,1.058,0.886,1.264,
-robustness,trials,non-sex-specific,without NCD,f10,77,,,0.1572,,0.813,0.611,1.083,
-robustness,trials,non-sex-specific,without NTD,f10,141,,,0.3797,,1.088,0.902,1.312,
-robustness,trials,non-sex-specific,without Nutritional,f10,153,,,0.2771,,1.105,0.923,1.323,
-robustness,trials,non-sex-specific,NCDs only,f10,80,,,0.0156,,1.303,1.051,1.615,
-robustness,trials,non-sex-specific,cancers only,f10,25,,,0.2174,,1.344,0.84,2.149,
-robustness,trials,non-sex-specific,infectious + NTD only,f10,43,,,0.7783,,1.073,0.657,1.752,
-robustness,trials,non-sex-specific,Huber robust regression,f10,157,,,0.6563,,1.047,0.854,1.284,
-robustness,trials,non-sex-specific,"label noise (2,000 draws): median, 5-95% of estimates",f10,157,,,0.019,,1.048,0.964,1.143,p = share of draws with p < 0.05
-sex class,papers,all 176,site's default trend,female-specific,15,,,,,0.965,0.523,1.779,"geometric mean of actual / trend, 95% t interval"
-sex class,papers,all 176,site's default trend,female-dominant,22,,,,,0.679,0.374,1.231,"geometric mean of actual / trend, 95% t interval"
-sex class,papers,all 176,site's default trend,balanced,95,,,,,0.847,0.673,1.067,"geometric mean of actual / trend, 95% t interval"
-sex class,papers,all 176,site's default trend,male-dominant,41,,,,,0.754,0.523,1.088,"geometric mean of actual / trend, 95% t interval"
-sex class,papers,all 176,site's default trend,male-specific,3,,,,,1.143,0.087,15.022,"geometric mean of actual / trend, 95% t interval"
-sex class,trials,all 176,site's default trend,female-specific,15,,,,,1.108,0.608,2.019,"geometric mean of actual / trend, 95% t interval"
-sex class,trials,all 176,site's default trend,female-dominant,22,,,,,0.699,0.384,1.273,"geometric mean of actual / trend, 95% t interval"
-sex class,trials,all 176,site's default trend,balanced,94,,,,,0.751,0.562,1.003,"geometric mean of actual / trend, 95% t interval"
-sex class,trials,all 176,site's default trend,male-dominant,41,,,,,0.548,0.335,0.895,"geometric mean of actual / trend, 95% t interval"
-sex class,trials,all 176,site's default trend,male-specific,3,,,,,1.442,0.077,27.113,"geometric mean of actual / trend, 95% t interval"
+model,papers,non-sex-specific,DALYs,f10,155,0.0018,0.0286,0.95,0.954004599540046,1.004,0.883,1.143,per +10 pp female
+model,papers,non-sex-specific,DALYs + group,f10,155,0.0491,0.0256,0.0546,0.0750924907509249,1.12,0.998,1.257,per +10 pp female
+model,papers,non-sex-specific,DALYs + low-income,f10,155,0.0037,0.0284,0.8952,,1.009,0.887,1.146,per +10 pp female
+model,papers,non-sex-specific,unadjusted,f10,155,0.0074,0.0406,0.8549,,1.017,0.847,1.222,no burden adjustment
+model,papers,all 173,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",173,-0.0138,0.1251,0.9119,,0.969,0.551,1.704,vs balanced
+model,papers,all 173,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",173,0.0163,0.147,0.9116,,1.038,0.535,2.016,vs balanced
+model,papers,all 173,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",173,0.0167,0.082,0.8387,,1.039,0.718,1.504,vs balanced
+model,papers,all 173,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",173,0.1455,0.2811,0.6049,,1.398,0.393,4.971,vs balanced
+model,papers,all 173,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",173,-0.0061,0.1044,0.9537,,0.986,0.616,1.58,vs balanced
+model,papers,all 173,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",173,0.0193,0.1587,0.9033,,1.045,0.511,2.139,vs balanced
+model,papers,all 173,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",173,-0.1226,0.0784,0.1175,,0.754,0.529,1.074,vs balanced
+model,papers,all 173,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",173,-0.1908,0.2571,0.458,,0.644,0.202,2.056,vs balanced
+model,papers,non-sex-specific,DALYs,female-dominant minus male-dominant,155,-0.0287,0.1312,0.8267,,0.936,0.518,1.692,contrast
+model,papers,non-sex-specific,"NB, DALYs",f10,155,0.0546,0.0628,0.3846,,1.056,0.934,1.194,per +10 pp female
+model,papers,non-sex-specific,"NB, DALYs + group",f10,155,0.1104,0.0619,0.0744,,1.117,0.989,1.261,per +10 pp female
+model,trials,non-sex-specific,DALYs,f10,154,0.0106,0.0384,0.7832,0.7994200579942006,1.025,0.862,1.219,per +10 pp female
+model,trials,non-sex-specific,DALYs + group,f10,154,0.0741,0.0364,0.0416,0.035596440355964404,1.186,1.007,1.398,per +10 pp female
+model,trials,non-sex-specific,DALYs + low-income,f10,154,0.0129,0.0378,0.7318,,1.03,0.869,1.222,per +10 pp female
+model,trials,non-sex-specific,unadjusted,f10,154,0.0177,0.056,0.7523,,1.042,0.809,1.341,no burden adjustment
+model,trials,all 172,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",172,-0.0344,0.153,0.8219,,0.924,0.463,1.843,vs balanced
+model,trials,all 172,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",172,0.1558,0.1541,0.312,,1.431,0.714,2.869,vs balanced
+model,trials,all 172,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",172,-0.06,0.1228,0.6253,,0.871,0.5,1.516,vs balanced
+model,trials,all 172,DALYs,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",172,0.3084,0.3283,0.3476,,2.034,0.462,8.949,vs balanced
+model,trials,all 172,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-dominant]",172,-0.0803,0.1326,0.5445,,0.831,0.457,1.512,vs balanced
+model,trials,all 172,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.female-specific]",172,0.0923,0.13,0.4776,,1.237,0.688,2.224,vs balanced
+model,trials,all 172,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-dominant]",172,-0.2617,0.1068,0.0143,,0.547,0.338,0.887,vs balanced
+model,trials,all 172,DALYs + group,"C(sex_class, Treatment(reference='balanced'))[T.male-specific]",172,-0.1768,0.3811,0.6428,,0.666,0.119,3.717,vs balanced
+model,trials,non-sex-specific,DALYs,female-dominant minus male-dominant,154,0.0273,0.1742,0.8754,,1.065,0.485,2.337,contrast
+model,trials,non-sex-specific,"NB, DALYs",f10,154,0.0809,0.0743,0.2759,,1.084,0.937,1.254,per +10 pp female
+model,trials,non-sex-specific,"NB, DALYs + group",f10,154,0.1675,0.0675,0.0131,,1.182,1.036,1.35,per +10 pp female
+robustness,papers,non-sex-specific,main,f10,155,,,0.95,,1.004,0.883,1.143,
+robustness,papers,non-sex-specific,only the first 120 diseases,f10,109,,,0.998,,1.0,0.858,1.165,
+robustness,papers,non-sex-specific,only the 56 added diseases,f10,46,,,0.7454,,0.97,0.805,1.168,
+robustness,papers,non-sex-specific,only common worldwide diseases,f10,115,,,0.6268,,1.032,0.908,1.174,
+robustness,papers,non-sex-specific,adjusted for low-income,f10,155,,,0.8952,,1.009,0.887,1.146,
+robustness,papers,non-sex-specific,without original 13,f10,143,,,0.5457,,0.962,0.847,1.092,
+robustness,papers,non-sex-specific,only high/medium-confidence labels,f10,99,,,0.8416,,1.014,0.884,1.163,
+robustness,papers,non-sex-specific,only high-confidence labels,f10,38,,,0.4504,,1.069,0.899,1.27,
+robustness,papers,non-sex-specific,breast cancer included (share 0.99),f10,156,,,0.5579,,1.041,0.91,1.191,
+robustness,papers,non-sex-specific,without Cancer,f10,130,,,0.3076,,1.08,0.931,1.253,
+robustness,papers,non-sex-specific,without Infectious,f10,127,,,0.6377,,1.035,0.898,1.193,
+robustness,papers,non-sex-specific,without MatNeo,f10,151,,,0.9397,,0.995,0.876,1.131,
+robustness,papers,non-sex-specific,without NCD,f10,77,,,0.0301,,0.78,0.623,0.976,
+robustness,papers,non-sex-specific,without NTD,f10,139,,,0.7823,,1.019,0.894,1.161,
+robustness,papers,non-sex-specific,without Nutritional,f10,151,,,0.6064,,1.034,0.911,1.173,
+robustness,papers,non-sex-specific,NCDs only,f10,78,,,0.0318,,1.184,1.015,1.381,
+robustness,papers,non-sex-specific,cancers only,f10,25,,,0.0042,,1.176,1.053,1.314,
+robustness,papers,non-sex-specific,infectious + NTD only,f10,44,,,0.6164,,0.919,0.66,1.279,
+robustness,papers,non-sex-specific,Huber robust regression,f10,155,,,0.9481,,1.005,0.869,1.162,
+robustness,papers,non-sex-specific,"label noise (2,000 draws): median, 5-95% of estimates",f10,155,,,0.002,,1.004,0.944,1.065,p = share of draws with p < 0.05
+robustness,trials,non-sex-specific,main,f10,154,,,0.7832,,1.025,0.862,1.219,
+robustness,trials,non-sex-specific,unweighted trial counts,f10,154,,,0.5352,,1.05,0.9,1.224,
+robustness,trials,non-sex-specific,only the first 120 diseases,f10,108,,,0.8229,,1.022,0.846,1.235,
+robustness,trials,non-sex-specific,only the 56 added diseases,f10,46,,,0.8996,,0.982,0.745,1.296,
+robustness,trials,non-sex-specific,only common worldwide diseases,f10,115,,,0.6056,,1.049,0.876,1.255,
+robustness,trials,non-sex-specific,adjusted for low-income,f10,154,,,0.7318,,1.03,0.869,1.222,
+robustness,trials,non-sex-specific,without original 13,f10,142,,,0.7498,,0.973,0.822,1.151,
+robustness,trials,non-sex-specific,only high/medium-confidence labels,f10,99,,,0.9726,,1.003,0.837,1.202,
+robustness,trials,non-sex-specific,only high-confidence labels,f10,38,,,0.6822,,1.038,0.868,1.241,
+robustness,trials,non-sex-specific,breast cancer included (share 0.99),f10,155,,,0.4755,,1.065,0.896,1.265,
+robustness,trials,non-sex-specific,without Cancer,f10,129,,,0.1491,,1.168,0.946,1.443,
+robustness,trials,non-sex-specific,without Infectious,f10,127,,,0.4888,,1.066,0.889,1.278,
+robustness,trials,non-sex-specific,without MatNeo,f10,150,,,0.8608,,1.015,0.856,1.205,
+robustness,trials,non-sex-specific,without NCD,f10,76,,,0.0092,,0.712,0.551,0.919,
+robustness,trials,non-sex-specific,without NTD,f10,138,,,0.7262,,1.033,0.863,1.236,
+robustness,trials,non-sex-specific,without Nutritional,f10,150,,,0.5366,,1.056,0.888,1.256,
+robustness,trials,non-sex-specific,NCDs only,f10,78,,,0.0096,,1.31,1.068,1.606,
+robustness,trials,non-sex-specific,cancers only,f10,25,,,0.5766,,1.045,0.895,1.221,
+robustness,trials,non-sex-specific,infectious + NTD only,f10,43,,,0.8137,,1.059,0.655,1.713,
+robustness,trials,non-sex-specific,Huber robust regression,f10,154,,,0.9695,,0.996,0.826,1.202,
+robustness,trials,non-sex-specific,"label noise (2,000 draws): median, 5-95% of estimates",f10,154,,,0.002,,1.017,0.942,1.098,p = share of draws with p < 0.05
+sex class,papers,all 173,site's default trend,female-specific,15,,,,,0.813,0.443,1.491,"geometric mean of actual / trend, 95% t interval"
+sex class,papers,all 173,site's default trend,female-dominant,22,,,,,0.754,0.454,1.251,"geometric mean of actual / trend, 95% t interval"
+sex class,papers,all 173,site's default trend,balanced,93,,,,,0.803,0.644,1.001,"geometric mean of actual / trend, 95% t interval"
+sex class,papers,all 173,site's default trend,male-dominant,40,,,,,0.819,0.616,1.087,"geometric mean of actual / trend, 95% t interval"
+sex class,papers,all 173,site's default trend,male-specific,3,,,,,1.033,0.113,9.43,"geometric mean of actual / trend, 95% t interval"
+sex class,trials,all 173,site's default trend,female-specific,15,,,,,0.982,0.541,1.78,"geometric mean of actual / trend, 95% t interval"
+sex class,trials,all 173,site's default trend,female-dominant,22,,,,,0.647,0.352,1.19,"geometric mean of actual / trend, 95% t interval"
+sex class,trials,all 173,site's default trend,balanced,92,,,,,0.733,0.564,0.954,"geometric mean of actual / trend, 95% t interval"
+sex class,trials,all 173,site's default trend,male-dominant,40,,,,,0.616,0.382,0.992,"geometric mean of actual / trend, 95% t interval"
+sex class,trials,all 173,site's default trend,male-specific,3,,,,,1.273,0.08,20.162,"geometric mean of actual / trend, 95% t interval"

@@ -655,6 +655,54 @@ def draw():
 
 
 
+# Round 2 (user's request, 2026-12-18, after seeing round 1): where the 95% interval of a disease's corrected total
+# was wide, 120 more items from each of its fields (4 times the sample in all, which roughly halves the interval).
+SEED2 = 3571395068   # secrets.randbits(32), drawn 2026-12-18
+N_MORE = 120
+MORE = [("papers", "non-typhoidal Salmonella"), ("papers", "cannabis use"), ("papers", "group A streptococcus"),
+        ("papers", "glomerulonephritis without 'acute'"), ("papers", "headache without its type"),
+        ("trials", "PTSD and OCD"), ("trials", "anxiety"), ("trials", "head and neck cancer"),
+        ("trials", "disruptive and antisocial behaviour")]
+
+
+def draw_more():
+    """Append N_MORE items per MORE field, drawn from the items not sampled yet, with round = 2."""
+    import random
+    import trial_check as T
+    O = own()
+    old = list(csv.DictReader(open(SAMPLES)))
+    rng = random.Random(SEED2)
+    out = []
+    for m, name in MORE:
+        f0 = next(r for r in old if r["metric"] == m and r["field"] == name)
+        ds = f0["diseases"].split("; ")
+        taken = {r["id"] for r in old if r["metric"] == m and r["field"] == name}
+        f = next(x for x in (FIELDS if m == "papers" else TFIELDS)[ds[0]] if x["name"] == name)
+        base = dict(metric=m, field=name, diseases=f0["diseases"], serves=f0["serves"], label="", round=2)
+        if m == "papers":
+            nots = " OR ".join(f"({O[d][0]})" for d in ds)
+            ids = sorted(set(esearch_ids(f"({f['pm']}) NOT ({nots})")) - taken)
+            pick = rng.sample(ids, min(N_MORE, len(ids)))
+            tt = {}
+            for i in range(0, len(pick), 200):
+                tt.update(titles(pick[i:i + 200]))
+            out += [dict(base, id=i, text=tt.get(i, "")) for i in pick]
+        else:
+            own_ids = set().union(*(O[d][1] for d in ds))
+            st = [s for s in T.fetch("match_" + ds[0] + "_" + name, "cond", f["cond"]) if T.in_range(s)]
+            st = {s["protocolSection"]["identificationModule"]["nctId"]: s for s in st}
+            ids = sorted(set(st) - own_ids - taken)
+            pick = rng.sample(ids, min(N_MORE, len(ids)))
+            for i in pick:
+                p = T.parts(st[i])
+                out.append(dict(base, id=i, text=p["brief"] + " || conditions: " + "; ".join(p["cond"])))
+    for r in old:
+        r.setdefault("round", 1)
+    keys = list(old[0])
+    w = csv.DictWriter(open(SAMPLES, "w", newline=""), fieldnames=keys); w.writeheader(); w.writerows(old + out)
+    print(len(out), "items added")
+
+
 # ================================================================ estimates from the labels (rule 6a)
 # Labels (one reader, 2026-12-18), "about this disease" = the title's (or trial's) main subject is the condition
 # as GBD counts it: its patients, causes, diagnosis, treatment or outcomes.
@@ -702,6 +750,99 @@ def extras():
     out.sort(key=lambda r: (-r["material"], -r["factor"]))
     w = csv.DictWriter(open(EXTRAS, "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     return out
+
+
+# ================================================================ corrections for the chart (option C, user's choice)
+# Every disease whose fields were sampled gets, per metric, the papers or trials of each sampled field weighted by
+# the mean label value of its sample (both rounds), minus the items two of its fields share (overlap count x the mean
+# of the two fields' values). shortfalls.py redraws each field's sample in every bootstrap draw, so the 90% ranges
+# carry the labelling's sampling error. Fields that were not sampled (they could not move the dot outside its range)
+# add nothing. The ME/CFS and long COVID groups: the long COVID papers field goes to long COVID and to long COVID +
+# classic ME/CFS; the ME/CFS trials field to All ME/CFS and to long COVID + classic ME/CFS, and its items not about
+# COVID to classic ME/CFS.
+CORR = os.path.join(HERE, "match_corrections_2026-12-18.json")
+RULE7_OUT = ["Hypertensive heart disease", "Sudden infant death syndrome", "Pressure ulcers"]   # rule 7 (c) sources
+COVID = re.compile(r"covid|sars-cov|coronavirus", re.I)
+
+
+def corrections():
+    sys.path.insert(0, HERE)
+    import trial_check as T
+    from fetch import pubmed_count
+    O = own()
+    S = [r for r in csv.DictReader(open(SAMPLES)) if r["label"] != "x"]
+    counts = list(csv.DictReader(open(OUT)))
+    out = {}
+    for name in sorted(set(FIELDS) | set(TFIELDS)):
+        for m, FS in (("papers", FIELDS), ("trials", TFIELDS)):
+            fl, sets = [], []
+            for f in FS.get(name, []):
+                items = [r for r in S if r["metric"] == m and r["field"] == f["name"] and name in r["diseases"].split("; ")]
+                if not items:
+                    continue
+                c = next(c for c in counts if c["disease"] == name and c["metric"] == m and c["field"] == f["name"])
+                serves = c["serves"].split("; ")
+                e = dict(name=f["name"], count=float(c["count_per_year"]),
+                         v=[round(value(r["label"], name, serves), 4) for r in items],
+                         covid=[int(bool(COVID.search(r["text"]))) for r in items])
+                if m == "papers":
+                    e["q"] = f"({f['pm']}) NOT ({O[name][0]})"
+                else:
+                    st = [x for x in T.fetch("match_" + name + "_" + f["name"], "cond", f["cond"]) if T.in_range(x)]
+                    sets.append({x["protocolSection"]["identificationModule"]["nctId"] for x in st} - O[name][1])
+                fl.append(e)
+            if not fl:
+                continue
+            ov = []
+            for i in range(len(fl)):
+                for j in range(i + 1, len(fl)):
+                    if m == "papers":
+                        n = pubmed_count(f"(({fl[i]['q']}) AND ({fl[j]['q']})) AND 2021:2025[edat]") / 5
+                    else:
+                        n = len(sets[i] & sets[j]) / 5
+                    if n:
+                        ov.append([round(n, 1), i, j])
+            out.setdefault(name, {})[m] = {"fields": fl, "overlap": ov}
+    rows = {}
+    for name, v in out.items():
+        if name == "All ME/CFS":
+            t = v["trials"]
+            rows.setdefault(GROUP_ROW[name], {})["trials"] = t
+            rows.setdefault("Long COVID + non-COVID ME/CFS", {})["trials"] = t
+            rows.setdefault("Non-COVID (classic) ME/CFS", {})["trials"] = {
+                "fields": [dict(f, v=[0.0 if c else x for x, c in zip(f["v"], f["covid"])]) for f in t["fields"]],
+                "overlap": t["overlap"]}
+        elif name == "Long COVID":
+            rows.setdefault(GROUP_ROW[name], {})["papers"] = v["papers"]
+            rows.setdefault("Long COVID + non-COVID ME/CFS", {})["papers"] = v["papers"]
+        else:
+            rows[name] = v
+    for r in rows.values():
+        for m in r.values():
+            for f in m["fields"]:
+                f.pop("covid", None)
+    fix = {k: m for k, (ratio, m) in rule8().items() if ratio < 0.1}
+    json.dump({"rows": rows, "exclude": RULE7_OUT, "fix": fix}, open(CORR, "w"), ensure_ascii=False, indent=0)
+    print(len(rows), "rows corrected;", len(fix), "tagged 'A fix exists'")
+
+
+def extra(c, rng=None, draws=None):
+    """Extra per year from one row-metric entry of the corrections: the point value, or `draws` values with each
+    field's labels and count redrawn (bootstrap of the labels, Gamma noise on the 5-year count)."""
+    import numpy as np
+    if rng is None:
+        mean = [sum(f["v"]) / len(f["v"]) for f in c["fields"]]
+        return sum(f["count"] * m for f, m in zip(c["fields"], mean)) - sum(n * (mean[i] + mean[j]) / 2 for n, i, j in c["overlap"])
+    mean = []
+    tot = np.zeros(draws)
+    for f in c["fields"]:
+        v = np.array(f["v"])
+        mu = v[rng.integers(0, len(v), (draws, len(v)))].mean(1)
+        mean.append(mu)
+        tot += rng.gamma(f["count"] * 5 + 0.5, 1.0, draws) / 5 * mu
+    for n, i, j in c["overlap"]:
+        tot -= n * (mean[i] + mean[j]) / 2
+    return np.maximum(tot, 0)
 
 
 # ================================================================ rules 7 and 8, and one decision table
@@ -823,7 +964,7 @@ def decisions(rule8=None):
         verdict = []
         for m in METRICS_:
             e = ex.get((name, m))
-            o[f"{m}_per_year"] = r[m]["n"] if r[m] else None
+            o[f"{m}_per_year"] = r[m].get("n0", r[m]["n"]) if r[m] else None   # own search, before any correction
             if not e:
                 o[f"{m}_extra"], o[f"{m}_factor"], o[f"{m}_material"], o[f"{m}_fix"] = "", "", 0, ""
                 continue
@@ -866,6 +1007,10 @@ def decisions(rule8=None):
         o["a_fix_exists"] = rule8.get(r["label"], "")
         o["strict_outcome"] = "; ".join(verdict)
         out.append(o)
+    # Rows the chart has since dropped (rule 7) keep their earlier line, so the reason stays on record.
+    if os.path.exists(DECISIONS):
+        have = {o["disease"] for o in out}
+        out += [o for o in csv.DictReader(open(DECISIONS)) if o["disease"] not in have and o["disease"] in RULE7_OUT]
     w = csv.DictWriter(open(DECISIONS, "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     return out
 
@@ -874,7 +1019,11 @@ METRICS_ = ("papers", "trials")
 
 if __name__ == "__main__":
     sys.path.insert(0, HERE)
-    if "--draw" in sys.argv:
+    if "--corrections" in sys.argv:
+        corrections()
+    if "--draw-more" in sys.argv:
+        draw_more()
+    elif "--draw" in sys.argv:
         draw()
     if "--extras" in sys.argv:
         for r in extras():

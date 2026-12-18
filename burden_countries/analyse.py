@@ -1,13 +1,14 @@
 """Papers vs burden per country: trend per country, ME/CFS shortfall with 90% range, data for the interactive.
 
 Run from the repo root: python3 -I burden_countries/analyse.py
-Inputs: burden_countries/papers_by_country_<date>.csv (fetch.py); expanded/burden_interactive_2021-2025.json
+Inputs: burden_countries/papers_by_country_<date>.csv (fetch.py); field_papers_by_country_<date>.csv (fetch.py
+--fields) with expanded/match_corrections_2026-12-18.json (related topics added by the match check); expanded/burden_interactive_2021-2025.json
 (all rows, global DALYs and groups of the burden vs research chart); global_burden/model_output_2026-11-28.json
 (ME/CFS and long COVID burden per country); national GBD files in gbd/ when present.
 Output: burden_countries/countries_interactive_2021-2025.json. Checks are printed (see README).
 
 Method, per country and burden view:
-- The comparator diseases (176 since 2026-12-17; 120 before). Fit log10(papers a year) = a + b x log10(DALYs) by least squares. Papers a year =
+- The comparator diseases (173 since 2026-12-18, 176 on 2026-12-17, 120 before). Fit log10(papers a year) = a + b x log10(DALYs) by least squares. Papers a year =
   (5-year count + 0.5) / 5, so diseases with no papers from a small country still have a log (the + 0.5 changes
   counts above 50 by under 1%).
 - Shortfall = trend / actual, for every disease and the 4 ME/CFS and long COVID groups.
@@ -48,9 +49,30 @@ NAMES = {"WORLD": "World (all papers)", **{k: v[0] for k, v in C.items()}, "EU":
 # ---------- papers
 P, PNA = {c: [0] * len(ROWS) for c in CODES}, {c: [0] * len(ROWS) for c in CODES}
 for r in csv.DictReader(open(PAPERS)):
+    if r["disease"] not in LABELS:   # left out by the match check (rule 7)
+        continue
     i = LABELS.index(r["disease"])
     P[r["country_code"]][i] = int(r["papers"])
     PNA[r["country_code"]][i] = int(r["papers_no_animal"])
+# match check (expanded/match_check.py): add each corrected disease's related topics, counted per country
+# (fetch.py --fields), weighted by the share of the labelled sample about the disease; the overlap between two of a
+# disease's topics is the world overlap scaled by the country's share of the first topic. Point values only: the
+# labels' sampling error is in the global ranges, not the national ones. 5-year counts, rounded.
+CORR = json.load(open(os.path.join(ROOT, "expanded", "match_corrections_2026-12-18.json")))
+FIELDP = sorted(glob.glob(os.path.join(HERE, "field_papers_by_country_20??-??-??.csv")))[-1]
+FC = {(r["disease"], r["field"], r["country_code"]): int(r["papers"]) for r in csv.DictReader(open(FIELDP))}
+for lab, ms in CORR["rows"].items():
+    if lab not in LABELS or "papers" not in ms:
+        continue
+    i, c = LABELS.index(lab), ms["papers"]
+    mean = [sum(f["v"]) / len(f["v"]) for f in c["fields"]]
+    for code in CODES:
+        n = [FC[(lab, f["name"], code)] for f in c["fields"]]
+        w = [FC[(lab, f["name"], "WORLD")] for f in c["fields"]]
+        x = sum(k * m for k, m in zip(n, mean))
+        x -= sum(o * 5 * (n[a] / w[a] if w[a] else 0) * (mean[a] + mean[b]) / 2 for o, a, b in c["overlap"])
+        P[code][i] += round(max(x, 0))
+        PNA[code][i] += round(max(x, 0))   # no animal-filtered field counts; only used in a printed check
 
 
 # ---------- national burden

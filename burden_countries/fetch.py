@@ -11,6 +11,9 @@ Run from the repo root: python3 -I burden_countries/fetch.py
 Writes burden_countries/papers_by_country_<date>.csv. Counts are cached in cache/counts_<date>.json, so a
 stopped run picks up where it left off (set PULL_DATE=<date> to finish a pull begun on an earlier day).
 
+python3 -I burden_countries/fetch.py --fields counts, for every country, the related topics that the match check
+(expanded/match_check.py) adds to a disease's papers, into field_papers_by_country_<date>.csv.
+
 python3 -I burden_countries/fetch.py --eu fetches only the European Union rows (country code EU, one search over the 14
 member states in countries.EU; imported as EU_SET, since EU here is the E-utilities URL) and adds them to the newest papers_by_country file, replacing earlier EU rows.
 """
@@ -18,7 +21,7 @@ import csv, datetime, json, os, re, sys, threading, time, urllib.parse, urllib.r
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glob
-from countries import C, ANIMAL, DATES, diseases, HERE
+from countries import C, ANIMAL, DATES, diseases, HERE, ROOT
 from countries import EU as EU_SET
 
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
@@ -59,6 +62,32 @@ def count(term):
 if __name__ == "__main__":
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    if "--fields" in sys.argv:   # match check: the related topics of each corrected disease, by country
+        corr = json.load(open(os.path.join(ROOT, "expanded", "match_corrections_2026-12-18.json")))
+        codes = [("WORLD", "World", None)] + [(k, v[0], v[2]) for k, v in C.items()] + [("EU", EU_SET[0], EU_SET[2])]
+        rows, todo = [], set()
+        for lab, ms in corr["rows"].items():
+            if lab in corr["exclude"] or "papers" not in ms:
+                continue
+            for f in ms["papers"]["fields"]:
+                for code, name, cq in codes:
+                    t = f"({f['q']}) AND {DATES}" + (f" AND {cq}" if cq else "")
+                    rows.append({"disease": lab, "field": f["name"], "country_code": code, "papers": t})
+                    if t not in cache:
+                        todo.add(t)
+        todo = sorted(todo)
+        print(len(rows), "rows,", len(todo), "searches to run", flush=True)
+        for k in range(0, len(todo), 200):
+            with ThreadPoolExecutor(10) as ex:
+                for t, n in zip(todo[k:k + 200], ex.map(count, todo[k:k + 200])):
+                    cache[t] = n
+            json.dump(cache, open(CACHE, "w"))
+            print(k + 200, flush=True)
+        for r in rows:
+            r["papers"] = cache[r["papers"]]
+        with open(os.path.join(HERE, f"field_papers_by_country_{PULL}.csv"), "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=rows[0].keys()); wr.writeheader(); wr.writerows(rows)
+        sys.exit()
     eu = "--eu" in sys.argv
     countries = [("EU", EU_SET[0], EU_SET[2])] if eu else [("WORLD", "World", None)] + [(k, v[0], v[2]) for k, v in C.items()]
     rows = []

@@ -917,7 +917,7 @@ HEAD = MOVE_JS + ZOOM_JS + f"""<title>{e(CAT['title'] + ' · ' + CAT['subtitle']
 <meta property="og:image" content="{e(SITE)}preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Scatter plot of papers per year against disease burden for 176 diseases, with ME/CFS and long COVID marked.">
+<meta property="og:image:alt" content="Scatter plot of papers per year against disease burden for 173 diseases, with ME/CFS and long COVID marked.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

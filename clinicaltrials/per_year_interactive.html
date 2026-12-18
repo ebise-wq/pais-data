@@ -47,7 +47,7 @@
 .py button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
 </style>
 <div class="py" id="py">
-  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023; ME/CFS and long COVID: Rozendal, 2026. ME/CFS burden model." data-dl-ver="v14" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.">
+  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023; ME/CFS and long COVID: Rozendal, 2026. ME/CFS burden model." data-dl-ver="v15" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.">
     <div class="py-bar">
       <div class="py-seg" role="group" aria-label="Measure" data-k="m">
         <button type="button" data-v="papers" aria-pressed="true">Papers</button><button type="button" data-v="trials" aria-pressed="false">Trials</button>
@@ -122,8 +122,8 @@ function draw() {
   const plot = q("#py-plot"), m = S.m;
   q("#py-title").textContent = m === "papers" ? "Papers per year" : "Trials per year";
   q("#py-sub").textContent = m === "papers"
-    ? "PubMed papers with the disease in the title, 1996–2025."
-    : "Interventional trials on ClinicalTrials.gov by start year, weighted (a trial listing several conditions counts a share for each), 1996–2025. Few were registered before 2005.";
+    ? "PubMed papers naming the disease in the title, plus an estimate for related terms, 1996–2025."
+    : "Interventional trials on ClinicalTrials.gov by start year, weighted (a trial listing several conditions counts a share for each), plus an estimate for related terms, 1996–2025. Few were registered before 2005.";
   const W = plot.clientWidth || 640, H = Math.round(Math.min(460, Math.max(290, W * 0.62))) + (window.dlExtra ? window.dlExtra(plot) : 0);  // taller in the square download
   const on = S.on.filter((d) => series[d] && series[d][m]);
   // type sizes: line labels and axis numbers, larger in the square download (readable for older eyes)

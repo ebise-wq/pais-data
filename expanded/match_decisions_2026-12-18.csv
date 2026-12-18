@@ -1,181 +1,181 @@
 disease,category,papers_per_year,papers_extra,papers_factor,papers_material,papers_fix,trials_per_year,trials_extra,trials_factor,trials_material,trials_fix,rule7_spread,rule7,a_fix_exists,strict_outcome
 Neonatal encephalopathy,Maternal/neonatal,304.2,,,0,,8.95,0.9,1.1,0,,4.1,,,
-Rheumatic heart disease,NCD,204.2,1150.9,6.64,1,"FAILS: mitral stenosis (34%), group A streptococcus (5%), heart failure (45%)",4.1,,,0,,5.3,known reason: infection,,papers: exclude unless a narrower search passes
+Rheumatic heart disease,NCD,204.2,1149.0,6.63,1,"FAILS: mitral stenosis (34%), group A streptococcus (3%), heart failure (45%)",4.1,,,0,,5.3,known reason: infection,,papers: exclude unless a narrower search passes
 Neonatal sepsis,Maternal/neonatal,266.2,175.2,1.66,1,add sepsis in newborns; FAILS: group B streptococcus (36%),3.74,1.9,1.51,0,,10.4,known reason: infection,,papers: exclude unless a narrower search passes
-Ascariasis,NTD,63.0,30.5,1.48,1,use parent Intestinal nematode infections,0.25,0.7,3.64,0,,1294.3,known reason: infection,A fix exists: albendazole (rate in 22 high-income countries 0.001 of world),papers: fixable
-Scabies,NTD,126.8,,,0,,3.07,,,0,,52.2,known reason: infection,,
+Ascariasis,NTD,63.0,30.5,1.48,1,use parent Intestinal nematode infections,0.25,0.7,3.64,0,,1260.6,known reason: infection,A fix exists: albendazole (rate in 22 high-income countries 0.001 of world),papers: fixable
+Scabies,NTD,126.8,,,0,,3.07,,,0,,51.9,known reason: infection,,
 Lymphatic filariasis,NTD,101.2,,,0,,0.33,,,0,,inf,known reason: infection,,
 Onchocerciasis,NTD,80.2,14.0,1.18,0,,2.24,,,0,,inf,known reason: infection,A fix exists: ivermectin (rate in 22 high-income countries 0.0 of world),
-Typhoid & paratyphoid,Infectious,197.2,,,0,,3.1,,,0,,1391.7,known reason: infection,A fix exists: typhoid conjugate vaccine (rate in 22 high-income countries 0.0 of world),
-Pertussis,Infectious,256.8,,,0,,4.7,,,0,,35.6,known reason: infection,A fix exists: vaccine (rate in 22 high-income countries 0.004 of world),
+Typhoid & paratyphoid,Infectious,197.2,,,0,,3.1,,,0,,1385.3,known reason: infection,A fix exists: typhoid conjugate vaccine (rate in 22 high-income countries 0.0 of world),
+Pertussis,Infectious,256.8,,,0,,4.7,,,0,,34.8,known reason: infection,A fix exists: vaccine (rate in 22 high-income countries 0.004 of world),
 Measles,Infectious,363.2,,,0,,,,,0,,inf,known reason: infection,A fix exists: vaccine (WHO immunisation programme) (rate in 22 high-income countries 0.0 of world),
-Peptic ulcer disease,NCD,287.6,218.4,1.76,1,"FAILS: H. pylori (20%), upper GI bleeding (29%)",6.7,15.9,3.37,1,"FAILS: H. pylori (45%), upper GI bleeding (36%)",12.3,known reason: infection (H. pylori),,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Peptic ulcer disease,NCD,287.6,218.4,1.76,1,"FAILS: H. pylori (20%), upper GI bleeding (29%)",6.7,15.9,3.37,1,"FAILS: H. pylori (45%), upper GI bleeding (36%)",12.4,known reason: infection (H. pylori),,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
 Hookworm,NTD,99.2,,,0,,1.06,0.6,1.56,0,,inf,known reason: infection,A fix exists: albendazole (rate in 22 high-income countries 0.001 of world),
-Anxiety disorders,NCD,889.4,3803.0,5.28,1,add PTSD and OCD (in GBD's anxiety disorders); FAILS: anxiety without 'disorder' (29%),78.5,270.4,4.44,1,"FAILS: PTSD and OCD (66%), anxiety (19%)",4.7,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Anxiety disorders,NCD,889.4,3803.0,5.28,1,add PTSD and OCD (in GBD's anxiety disorders); FAILS: anxiety without 'disorder' (29%),78.5,228.5,3.91,1,"FAILS: PTSD and OCD (77%), anxiety (11%)",4.7,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
 Trachoma,NTD,62.4,,,0,,1.1,,,0,,inf,known reason: infection,A fix exists: azithromycin (SAFE strategy) (rate in 22 high-income countries 0.0 of world),
 Cysticercosis,NTD,165.4,,,0,,0.6,,,0,,inf,known reason: infection,,
-Neural tube defects,NCD,302.0,,,0,,5.7,,,0,,8.1,no known reason; source not yet searched,,
-Genital herpes,Infectious,83.4,23.5,1.28,0,,1.6,,,0,,4.4,,,
+Neural tube defects,NCD,302.0,,,0,,5.7,,,0,,7.9,no known reason; source not yet searched,,
+Genital herpes,Infectious,83.4,23.5,1.28,0,,1.6,,,0,,4.3,,,
 Urticaria,NCD,373.8,,,0,,16.53,,,0,,2.2,,,
 Otitis media,Infectious,297.6,,,0,,5.41,,,0,,2.3,,,
-GERD,NCD,469.8,201.0,1.43,1,use parent Upper digestive system diseases; FAILS: Barrett's oesophagus (15%),32.22,,,0,,2.3,,,papers: exclude unless a narrower search passes
-Alcohol use disorders,NCD,764.2,94.0,1.12,0,,64.3,,,0,,11.2,known reason: alcohol,,
+GERD,NCD,469.8,201.0,1.43,1,use parent Upper digestive system diseases; FAILS: Barrett's oesophagus (15%),32.22,,,0,,2.4,,,papers: exclude unless a narrower search passes
+Alcohol use disorders,NCD,764.2,94.0,1.12,0,,64.3,,,0,,11.4,known reason: alcohol,,
 Food-borne trematodiases,NTD,212.6,,,0,,0.47,,,0,,inf,known reason: infection,,
 Yellow fever,NTD,130.2,,,0,,3.72,,,0,,inf,known reason: infection,A fix exists: vaccine (rate in 22 high-income countries 0.0 of world),
 Meningitis,Infectious,822.2,348.2,1.42,1,"FAILS: meningococcus (42%), influenza and pneumonia pathogens (8%)",6.54,14.8,3.26,1,"FAILS: meningococcus (43%), influenza and pneumococcus (46%)",3.5,,"A fix exists: vaccines (meningococcal, pneumococcal, Hib) (rate in 22 high-income countries 0.049 of world)",papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
 Maternal hemorrhage,Maternal/neonatal,393.2,,,0,,18.01,,,0,,5.6,no known reason; source not yet searched,,
-Syphilis,Infectious,570.2,,,0,,6.1,,,0,,17.6,known reason: infection,A fix exists: benzathine penicillin (rate in 22 high-income countries 0.011 of world),
+Syphilis,Infectious,570.2,,,0,,6.1,,,0,,17.4,known reason: infection,A fix exists: benzathine penicillin (rate in 22 high-income countries 0.011 of world),
 Hearing loss,NCD,1609.4,833.8,1.52,1,"add cochlear implants, hearing aids",67.75,,,0,,2.4,,,papers: fixable
-Migraine,NCD,1444.4,191.5,1.13,0,,81.16,,,0,,2.7,,,
+Migraine,NCD,1444.4,208.4,1.14,0,,81.16,,,0,,2.7,,,
 Gallstones & biliary disease,NCD,697.4,398.0,1.57,1,FAILS: cholecystectomy (74%),20.45,,,0,,2.5,,,papers: exclude unless a narrower search passes
 Benign prostatic hyperplasia,NCD,429.6,163.6,1.38,1,"FAILS: prostate surgery, LUTS (55%)",27.58,,,0,,4.7,,,papers: exclude unless a narrower search passes
-Opioid use disorders,NCD,1006.4,494.6,1.49,1,FAILS: opioid treatments and overdose (39%),49.05,,,0,,45.5,known reason: drug use,,papers: exclude unless a narrower search passes
-Rabies,Infectious,321.4,,,0,,4.4,,,0,,112.5,known reason: infection,A fix exists: post-exposure prophylaxis and dog vaccination (rate in 22 high-income countries 0.004 of world),
+Opioid use disorders,NCD,1006.4,494.6,1.49,1,FAILS: opioid treatments and overdose (39%),49.05,,,0,,46.1,known reason: drug use,,papers: exclude unless a narrower search passes
+Rabies,Infectious,321.4,,,0,,4.4,,,0,,114.2,known reason: infection,A fix exists: post-exposure prophylaxis and dog vaccination (rate in 22 high-income countries 0.004 of world),
 African trypanosomiasis,NTD,124.6,,,0,,0.87,,,0,,inf,known reason: infection,,
-Encephalitis,Infectious,770.4,,,0,,5.67,,,0,,3.0,,,
-Testicular cancer,Cancer,314.4,,,0,,4.88,,,0,,8.9,no known reason; source not yet searched,,
-Lower respiratory infections,Infectious,3315.6,1413.5,1.43,1,FAILS: influenza and pneumonia pathogens (38%),100.29,88.9,1.89,1,add influenza and pneumococcus,8.9,known reason: infection,,papers: exclude unless a narrower search passes; trials: fixable
+Encephalitis,Infectious,770.4,,,0,,5.67,,,0,,3.1,,,
+Testicular cancer,Cancer,314.4,,,0,,4.88,,,0,,9.0,no known reason; source not yet searched,,
+Lower respiratory infections,Infectious,3315.6,1413.5,1.43,1,FAILS: influenza and pneumonia pathogens (38%),100.29,88.9,1.89,1,add influenza and pneumococcus,8.7,known reason: infection,,papers: exclude unless a narrower search passes; trials: fixable
 Diarrheal diseases,Infectious,2563.4,367.4,1.14,0,,42.52,,,0,,5.0,known reason: infection,"A fix exists: oral rehydration salts, zinc and rotavirus vaccine (rate in 22 high-income countries 0.088 of world)",
 Schistosomiasis,NTD,575.4,,,0,,2.69,,,0,,inf,known reason: infection,A fix exists: praziquantel (rate in 22 high-income countries 0.0 of world),
-Gout,NCD,549.2,29.2,1.05,0,,19.97,,,0,,5.3,non-fatal: death records do not apply,,
-COPD,NCD,3154.8,,,0,,159.08,,,0,,3.1,,,
-Down syndrome,NCD,667.4,,,0,,22.85,,,0,,12.8,known reason: genetics,,
+Gout,NCD,549.2,29.2,1.05,0,,19.97,,,0,,5.2,non-fatal: death records do not apply,,
+COPD,NCD,3154.8,,,0,,159.08,,,0,,3.0,,,
+Down syndrome,NCD,667.4,,,0,,22.85,,,0,,12.7,known reason: genetics,,
 Cataract,NCD,1108.4,604.4,1.55,1,add cataract surgery terms,57.82,,,0,,9.3,non-fatal: death records do not apply,,papers: fixable
-Preterm birth complications,Maternal/neonatal,3148.4,,,0,,107.3,,,0,,3.6,,,
+Preterm birth complications,Maternal/neonatal,3148.4,,,0,,107.3,,,0,,3.7,,,
 Malaria,Infectious,2766.2,,,0,,42.72,,,0,,inf,known reason: infection,,
 Bipolar disorder,NCD,1174.2,,,0,,44.74,,,0,,2.8,,,
 Congenital heart disease,NCD,2146.2,,,0,,29.67,,,0,,3.8,,,
 Hepatitis C,Infectious,1543.0,496.1,1.32,1,FAILS: cirrhosis without its cause (35%),15.65,,,0,,7.1,known reason: infection,,papers: exclude unless a narrower search passes
 Acne,NCD,553.2,,,0,,42.58,,,0,,2.8,,,
 Abdominal hernia,NCD,786.4,,,0,,32.83,,,0,,3.0,,,
-Appendicitis,NCD,659.0,115.4,1.18,0,,11.07,,,0,,2.4,,,
+Appendicitis,NCD,659.0,115.4,1.18,0,,11.07,,,0,,2.3,,,
 Atopic dermatitis,NCD,1696.8,,,0,,90.02,,,0,,5.7,non-fatal: death records do not apply,,
-Sickle cell disease,NCD,1113.6,,,0,,41.39,,,0,,145.3,known reason: genetics,,
+Sickle cell disease,NCD,1113.6,,,0,,41.39,,,0,,147.0,known reason: genetics,,
 Mesothelioma,Cancer,493.8,,,0,,14.75,,,0,,8.0,no known reason; source not yet searched,,
 Ischemic heart disease,NCD,6940.4,4535.4,1.65,1,"add coronary procedures and infarction terms; FAILS: atherosclerosis (39%), heart failure (50%)",257.67,,,0,,2.7,,,papers: exclude unless a narrower search passes
-Thalassemia,NCD,637.0,,,0,,17.41,,,0,,42.9,known reason: genetics,,
-Peripheral arterial disease,NCD,856.8,1026.1,2.2,1,"FAILS: limb ischaemia and leg revascularisation (64%), atherosclerosis (39%)",52.43,,,0,,7.2,no known reason; source not yet searched,,papers: exclude unless a narrower search passes
+Thalassemia,NCD,637.0,,,0,,17.41,,,0,,44.0,known reason: genetics,,
+Peripheral arterial disease,NCD,856.8,1026.1,2.2,1,"FAILS: limb ischaemia and leg revascularisation (64%), atherosclerosis (39%)",52.43,,,0,,7.3,no known reason; source not yet searched,,papers: exclude unless a narrower search passes
 Esophageal cancer,Cancer,2216.4,,,0,,60.04,,,0,,4.8,,,
-Endocarditis,NCD,1006.8,,,0,,5.16,,,0,,14.2,known reason: infection,,
+Endocarditis,NCD,1006.8,,,0,,5.16,,,0,,14.0,known reason: infection,,
 Hepatitis B,Infectious,2392.6,479.1,1.2,0,,50.28,,,0,,14.8,known reason: infection,,
-Uterine fibroids,NCD,348.2,,,0,,11.03,,,0,,5.6,non-fatal: death records do not apply,,
+Uterine fibroids,NCD,348.2,,,0,,11.03,,,0,,5.7,non-fatal: death records do not apply,,
 Dengue,Infectious,1170.0,,,0,,9.51,,,0,,inf,known reason: infection,,
-Varicella & herpes zoster,Infectious,671.2,,,0,,19.35,,,0,,7.3,known reason: infection,,
-Eating disorders,NCD,1368.0,,,0,,47.47,,,0,,5.9,no known reason; source not yet searched,,
-Pulmonary arterial hypertension,NCD,645.0,393.9,1.61,1,FAILS: pulmonary hypertension (38%),19.55,,,0,,5.7,no known reason; source not yet searched,,papers: exclude unless a narrower search passes
+Varicella & herpes zoster,Infectious,671.2,,,0,,19.35,,,0,,7.2,known reason: infection,,
+Eating disorders,NCD,1368.0,,,0,,47.47,,,0,,5.8,no known reason; source not yet searched,,
+Pulmonary arterial hypertension,NCD,645.0,393.9,1.61,1,FAILS: pulmonary hypertension (38%),19.55,,,0,,5.5,no known reason; source not yet searched,,papers: exclude unless a narrower search passes
 Kidney stones,NCD,793.0,,,0,,43.27,,,0,,3.9,,,
 Schizophrenia,NCD,2926.2,1406.6,1.48,1,"FAILS: psychosis, antipsychotics (64%)",101.27,,,0,,2.0,,,papers: exclude unless a narrower search passes
 Alopecia areata,NCD,315.4,,,0,,15.92,,,0,,1.9,,,
-Cervical cancer,Cancer,2739.2,752.2,1.27,1,FAILS: HPV (39%),88.59,,,0,,2.8,,,papers: exclude unless a narrower search passes
+Cervical cancer,Cancer,2739.2,752.2,1.27,1,FAILS: HPV (39%),88.59,,,0,,2.7,,,papers: exclude unless a narrower search passes
 Asthma,NCD,3789.8,,,0,,130.66,,,0,,3.5,,,
 Pancreatitis,NCD,1670.4,,,0,,24.79,,,0,,4.2,,,
 Pre-eclampsia & hypertensive disorders of pregnancy,Maternal/neonatal,1472.0,,,0,,32.21,,,0,,7.5,no known reason; source not yet searched,,
 Osteoarthritis,NCD,3725.6,3841.5,2.03,1,FAILS: joint replacement (78%),250.28,125.7,1.5,0,,2.0,,,papers: exclude unless a narrower search passes
-ADHD,NCD,1677.6,,,0,,66.67,,,0,,10.1,non-fatal: death records do not apply,,
+ADHD,NCD,1677.6,,,0,,66.67,,,0,,10.0,non-fatal: death records do not apply,,
 Chagas disease,NTD,527.6,,,0,,1.42,,,0,,inf,known reason: infection,,
 Type 2 diabetes,NCD,7235.6,5930.5,1.82,1,use parent Diabetes mellitus; FAILS: glucose-lowering drugs (13%),347.49,184.0,1.53,1,use parent Diabetes mellitus,2.2,,,papers: exclude unless a narrower search passes; trials: fixable
-Endometriosis,NCD,1393.0,,,0,,38.45,,,0,,3.3,,,
-Stomach cancer,Cancer,4338.8,,,0,,124.77,,,0,,7.2,known reason: infection (H. pylori),,
-Tuberculosis,Infectious,5869.6,,,0,,50.7,,,0,,16.9,known reason: infection,,
+Endometriosis,NCD,1393.0,,,0,,38.45,,,0,,3.2,,,
+Stomach cancer,Cancer,4338.8,,,0,,124.77,,,0,,7.1,known reason: infection (H. pylori),,
+Tuberculosis,Infectious,5869.6,,,0,,50.7,,,0,,17.0,known reason: infection,,
 Leishmaniasis,NTD,1097.0,,,0,,4.74,,,0,,inf,known reason: infection,,
-Gonorrhea,Infectious,343.6,,,0,,4.64,,,0,,6.6,known reason: infection,,
+Gonorrhea,Infectious,343.6,,,0,,4.64,,,0,,6.7,known reason: infection,,
 Aortic aneurysm,NCD,1995.6,,,0,,22.91,,,0,,5.7,no known reason; source not yet searched,,
-Cardiomyopathy & myocarditis,NCD,3554.2,1103.5,1.31,1,FAILS: heart failure (45%),39.59,52.2,2.32,1,FAILS: heart failure (41%),5.6,known reason: alcohol (alcoholic cardiomyopathy),,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Cardiomyopathy & myocarditis,NCD,3554.2,1103.5,1.31,1,FAILS: heart failure (45%),39.59,52.2,2.32,1,FAILS: heart failure (41%),5.7,known reason: alcohol (alcoholic cardiomyopathy),,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
 Stroke,NCD,11910.2,,,0,,549.71,,,0,,2.2,,,
 Pancreatic cancer,Cancer,3802.4,,,0,,150.5,,,0,,1.9,,,
-Cystic echinococcosis,NTD,425.0,,,0,,0.4,,,0,,66.3,known reason: infection,,
+Cystic echinococcosis,NTD,425.0,,,0,,0.4,,,0,,66.5,known reason: infection,,
 ALS / motor neuron disease,NCD,1398.8,,,0,,43.05,,,0,,3.3,,,
 Ovarian cancer,Cancer,3012.0,,,0,,102.08,,,0,,1.9,,,
 Chronic kidney disease,NCD,7488.2,2498.9,1.33,1,"add kidney transplant, glomerular diseases",214.78,56.2,1.26,0,,3.0,,,papers: fixable
 Kidney cancer,Cancer,2506.4,,,0,,61.84,,,0,,2.1,,,
-Type 1 diabetes,NCD,2260.0,,,0,,126.86,,,0,,9.3,known reason: genetics,,
-Interstitial lung disease & sarcoidosis,NCD,2740.8,,,0,,56.68,,,0,,7.6,no known reason; source not yet searched,,
-Macular degeneration,NCD,1020.8,,,0,,52.67,,,0,,7.4,non-fatal: death records do not apply,,
+Type 1 diabetes,NCD,2260.0,,,0,,126.86,,,0,,9.5,known reason: genetics,,
+Interstitial lung disease & sarcoidosis,NCD,2740.8,,,0,,56.68,,,0,,7.5,no known reason; source not yet searched,,
+Macular degeneration,NCD,1020.8,,,0,,52.67,,,0,,7.3,non-fatal: death records do not apply,,
 Multiple myeloma,Cancer,2195.0,,,0,,140.86,,,0,,2.1,,,
 Ulcerative colitis,NCD,1548.8,1373.7,1.89,1,use parent Inflammatory bowel disease,54.24,,,0,,9.6,known reason: genetics and geography,,papers: fixable
 Autism,NCD,3961.4,,,0,,130.67,,,0,,3.1,,,
-Bladder cancer,Cancer,2818.8,,,0,,95.72,,,0,,2.3,,,
+Bladder cancer,Cancer,2818.8,,,0,,95.72,,,0,,2.4,,,
 Atrial fibrillation,NCD,4077.6,,,0,,142.26,,,0,,2.8,,,
-HIV/AIDS,Infectious,8911.8,,,0,,216.45,,,0,,12.8,known reason: infection,,
-Polycystic ovary syndrome,NCD,1350.6,,,0,,45.16,,,0,,27.8,non-fatal: death records do not apply,,
+HIV/AIDS,Infectious,8911.8,,,0,,216.45,,,0,,12.7,known reason: infection,,
+Polycystic ovary syndrome,NCD,1350.6,,,0,,45.16,,,0,,28.1,non-fatal: death records do not apply,,
 Epilepsy,NCD,5780.6,,,0,,81.33,,,0,,2.0,,,
 Rheumatoid arthritis,NCD,2977.8,,,0,,65.26,,,0,,2.9,,,
 Psoriasis,NCD,2670.6,,,0,,86.81,,,0,,1.7,,,
-Leukemia,Cancer,5804.8,,,0,,298.37,,,0,,1.9,,,
+Leukemia,Cancer,5804.8,,,0,,298.37,,,0,,1.8,,,
 Depressive disorders,NCD,11851.4,,,0,,451.79,,,0,,3.3,,,
 Thyroid cancer,Cancer,2325.4,,,0,,25.96,,,0,,2.7,,,
 Leprosy,NTD,313.6,,,0,,2.04,,,0,,inf,known reason: infection,A fix exists: multidrug therapy (rate in 22 high-income countries 0.01 of world),
 Non-Hodgkin lymphoma,Cancer,5092.0,,,0,,318.59,,,0,,2.7,,,
-Crohn's disease,NCD,1354.6,1368.0,2.01,1,use parent Inflammatory bowel disease,56.08,,,0,,16.2,known reason: genetics and geography,,papers: fixable
+Crohn's disease,NCD,1354.6,1368.0,2.01,1,use parent Inflammatory bowel disease,56.08,,,0,,16.1,known reason: genetics and geography,,papers: fixable
 Alzheimer's & other dementias,NCD,10955.0,,,0,,235.24,,,0,,3.1,,,
-Parkinson's disease,NCD,5499.2,,,0,,214.08,,,0,,1.8,,,
+Parkinson's disease,NCD,5499.2,,,0,,214.08,,,0,,1.9,,,
 Lung cancer,Cancer,12277.8,,,0,,499.6,,,0,,1.9,,,
 Prostate cancer,Cancer,5953.8,,,0,,261.02,,,0,,4.1,,,
 Glaucoma,NCD,1928.4,,,0,,67.83,,,0,,4.1,,,
-Colorectal cancer,Cancer,10269.4,,,0,,333.38,,,0,,2.1,,,
-Liver cancer,Cancer,8142.2,,,0,,179.49,,,0,,12.1,known reason: infection (hepatitis B and C),,
+Colorectal cancer,Cancer,10269.4,,,0,,333.38,,,0,,2.0,,,
+Liver cancer,Cancer,8142.2,,,0,,179.49,,,0,,12.0,known reason: infection (hepatitis B and C),,
 Brain & CNS cancer,Cancer,6786.4,,,0,,155.43,,,0,,3.4,,,
 Melanoma,Cancer,3601.2,,,0,,94.66,,,0,,15.8,known reason: sunlight (geography),,
 Fatty liver disease (NAFLD/MASLD),NCD,4382.0,,,0,,100.66,,,0,,5.7,no known reason; source not yet searched,,
-Multiple sclerosis,NCD,3287.4,,,0,,133.66,,,0,,43.0,known reason: genetics and latitude,,
+Multiple sclerosis,NCD,3287.4,,,0,,133.66,,,0,,42.9,known reason: genetics and latitude,,
 Breast cancer,Cancer,15141.0,,,0,,588.22,,,0,,2.6,,,
 Iron deficiency,Nutritional,506.8,198.3,1.39,1,FAILS: anaemia and iron treatment (18%),30.8,0.0,1.0,0,,3.6,,,papers: exclude unless a narrower search passes
-Hypertensive heart disease,NCD,153.2,1113.6,8.27,1,FAILS: heart failure (45%),1.24,53.6,44.2,1,FAILS: heart failure (41%),8.6,"EXCLUDE: heart failure is GBD's largest garbage code and is redistributed to it at rates that differ by country (Naghavi et al., Popul Health Metr 2010, PMC3064613)",,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes; rule 7: exclude
 Malnutrition (protein-energy),Nutritional,1118.8,,,0,,37.49,,,0,,22.2,no known reason; source not yet searched,,
-Edentulism (tooth loss),NCD,355.0,152.4,1.43,1,FAILS: implants and dentures (12%),42.7,24.6,1.57,1,FAILS: implants and dentures (25%),2.7,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
-Alcohol-related liver disease,NCD,550.2,500.2,1.91,1,FAILS: cirrhosis without its cause (35%),27.53,,,0,,10.0,known reason: alcohol,,papers: exclude unless a narrower search passes
+Edentulism (tooth loss),NCD,355.0,152.4,1.43,1,FAILS: implants and dentures (12%),42.7,24.6,1.57,1,FAILS: implants and dentures (25%),2.6,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Alcohol-related liver disease,NCD,550.2,500.2,1.91,1,FAILS: cirrhosis without its cause (35%),27.53,,,0,,10.1,known reason: alcohol,,papers: exclude unless a narrower search passes
 Premenstrual syndrome,NCD,123.2,,,0,,17.87,,,0,,2.0,,,
-Intestinal obstruction & ileus,NCD,1012.6,,,0,,10.17,,,0,,5.1,no known reason; source not yet searched,,
+Intestinal obstruction & ileus,NCD,1012.6,,,0,,10.17,,,0,,5.0,no known reason; source not yet searched,,
 Periodontal disease,NCD,1628.4,356.0,1.22,0,,132.3,,,0,,7.1,non-fatal: death records do not apply,,
-Lip & oral cavity cancer,Cancer,1833.0,758.7,1.41,1,FAILS: head and neck cancer (48%),17.28,77.8,5.5,1,FAILS: head and neck cancer (24%),3.1,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
-Urinary tract infections,Infectious,1305.4,,,0,,33.72,,,0,,3.6,,,
-Invasive non-typhoidal Salmonella,Infectious,14.8,40.6,3.75,1,FAILS: non-typhoidal Salmonella (10%),0.42,0.4,1.95,0,,65.8,known reason: infection,,papers: exclude unless a narrower search passes
-Presbyopia,NCD,74.4,7.2,1.1,0,,16.37,6.6,1.4,0,,9.1,non-fatal: death records do not apply,,
+Lip & oral cavity cancer,Cancer,1833.0,758.7,1.41,1,FAILS: head and neck cancer (48%),17.28,59.2,4.43,1,FAILS: head and neck cancer (20%),3.1,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Urinary tract infections,Infectious,1305.4,,,0,,33.72,,,0,,3.5,,,
+Invasive non-typhoidal Salmonella,Infectious,14.8,30.5,3.06,1,FAILS: non-typhoidal Salmonella (8%),0.42,0.4,1.95,0,,65.9,known reason: infection,,papers: exclude unless a narrower search passes
+Presbyopia,NCD,74.4,7.2,1.1,0,,16.37,6.6,1.4,0,,9.2,non-fatal: death records do not apply,,
 Refractive error (myopia etc.),NCD,1286.8,,,0,,84.99,,,0,,3.4,,,
-Conduct disorder,NCD,67.6,148.9,3.2,1,FAILS: antisocial and disruptive behaviour (48%),1.8,4.8,3.68,1,FAILS: disruptive and antisocial behaviour (5%),3.7,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
-Neonatal jaundice,Maternal/neonatal,176.2,57.9,1.33,1,"FAILS: phototherapy, bilirubin (12%)",9.97,,,0,,14.2,no known reason; source not yet searched,A fix exists: phototherapy and anti-D immunoglobulin (rate in 22 high-income countries 0.06 of world),papers: exclude unless a narrower search passes
-Tension-type headache,NCD,52.8,115.3,3.18,1,use parent Headache disorders,7.81,0.0,1.0,0,,1.7,,,papers: fixable
-Gallbladder & biliary tract cancer,Cancer,1646.2,,,0,,66.73,,,0,,10.1,known reason: genetics and geography,,
+Conduct disorder,NCD,67.6,148.9,3.2,1,FAILS: antisocial and disruptive behaviour (48%),1.8,3.3,2.84,1,FAILS: disruptive and antisocial behaviour (3%),3.7,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Neonatal jaundice,Maternal/neonatal,176.2,57.9,1.33,1,"FAILS: phototherapy, bilirubin (12%)",9.97,,,0,,14.4,no known reason; source not yet searched,A fix exists: phototherapy and anti-D immunoglobulin (rate in 22 high-income countries 0.06 of world),papers: exclude unless a narrower search passes
+Tension-type headache,NCD,52.8,148.9,3.82,1,use parent Headache disorders,7.81,0.0,1.0,0,,1.7,,,papers: fixable
+Gallbladder & biliary tract cancer,Cancer,1646.2,,,0,,66.73,,,0,,10.0,known reason: genetics and geography,,
 Contact dermatitis,NCD,278.8,,,0,,3.52,,,0,,1.8,,,
-Laryngeal cancer,Cancer,296.0,881.8,3.98,1,add laryngectomy; FAILS: head and neck cancer (48%),4.4,47.5,11.8,1,FAILS: head and neck cancer (16%),6.4,known reason: alcohol and smoking,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Laryngeal cancer,Cancer,296.0,881.8,3.98,1,add laryngectomy; FAILS: head and neck cancer (48%),4.4,50.3,12.42,1,FAILS: head and neck cancer (17%),6.5,known reason: alcohol and smoking,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
 Valvular heart disease (non-rheumatic),NCD,1911.6,3196.6,2.67,1,"add valve procedures; FAILS: mitral stenosis (49%), heart failure (45%)",71.68,,,0,,4.2,,,papers: exclude unless a narrower search passes
-Bone cancer,Cancer,1785.2,117.2,1.07,0,,18.17,,,0,,3.4,,,
-Gastritis & duodenitis,NCD,300.0,188.9,1.63,1,FAILS: H. pylori (22%),6.03,11.0,2.83,1,FAILS: H. pylori (42%),7.0,known reason: infection (H. pylori),,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Bone cancer,Cancer,1785.2,117.2,1.07,0,,18.17,,,0,,3.3,,,
+Gastritis & duodenitis,NCD,300.0,188.9,1.63,1,FAILS: H. pylori (22%),6.03,11.0,2.83,1,FAILS: H. pylori (42%),7.1,known reason: infection (H. pylori),,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
 Uterine cancer,Cancer,1489.8,,,0,,45.45,,,0,,2.9,,,
-Nasopharyngeal cancer,Cancer,921.8,759.0,1.82,1,FAILS: head and neck cancer (48%),44.54,43.9,1.98,1,FAILS: head and neck cancer (16%),4.8,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
+Nasopharyngeal cancer,Cancer,921.8,759.0,1.82,1,FAILS: head and neck cancer (48%),44.54,48.9,2.1,1,FAILS: head and neck cancer (18%),4.7,,,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes
 Dental caries,NCD,1019.6,,,0,,65.39,,,0,,5.7,non-fatal: death records do not apply,,
 Hepatitis A,Infectious,208.0,,,0,,1.3,,,0,,2.9,,A fix exists: vaccine (rate in 22 high-income countries 0.093 of world),
-Sudden infant death syndrome,Maternal/neonatal,60.0,,,0,,1.5,,,0,,22.3,"EXCLUDE: countries certify sudden infant deaths differently, and SIDS was moved to 'unknown cause' and accidental suffocation (PMC6872710; CDC)",,rule 7: exclude
-Iodine deficiency,Nutritional,85.6,,,0,,1.13,,,0,,21.6,known reason: geography (iodine in soil),,
+Iodine deficiency,Nutritional,85.6,,,0,,1.13,,,0,,21.8,known reason: geography (iodine in soil),,
 Soft tissue sarcoma,Cancer,1509.4,764.9,1.51,1,FAILS: sarcoma without its type (46%),37.35,,,0,,2.5,,,papers: exclude unless a narrower search passes
-Amphetamine use disorders,NCD,99.6,178.3,2.79,1,"FAILS: methamphetamine, amphetamine (38%)",9.83,,,0,,11.2,known reason: drug use,,papers: exclude unless a narrower search passes
-Maternal sepsis,Maternal/neonatal,105.0,10.8,1.1,0,,1.51,,,0,,8.7,known reason: infection,,
+Amphetamine use disorders,NCD,99.6,178.3,2.79,1,"FAILS: methamphetamine, amphetamine (38%)",9.83,,,0,,11.3,known reason: drug use,,papers: exclude unless a narrower search passes
+Maternal sepsis,Maternal/neonatal,105.0,10.8,1.1,0,,1.51,,,0,,8.6,known reason: infection,,
 Cocaine use disorders,NCD,80.4,189.0,3.35,1,FAILS: cocaine (51%),7.31,,,0,,28.7,known reason: drug use,,papers: exclude unless a narrower search passes
-Non-melanoma skin cancer,Cancer,759.8,111.6,1.15,0,,18.75,,,0,,7.5,known reason: sunlight (geography),,
-Miscarriage & abortion complications,Maternal/neonatal,668.8,76.7,1.11,0,,13.03,,,0,,9.3,no known reason; source not yet searched,,
-Tetanus,Infectious,115.0,,,0,,4.98,,,0,,157.8,known reason: infection,A fix exists: vaccine (rate in 22 high-income countries 0.006 of world),
-Hodgkin lymphoma,Cancer,430.6,,,0,,19.81,,,0,,6.4,no known reason; source not yet searched,,
-Cellulitis,Infectious,187.0,46.9,1.25,0,,1.43,1.3,1.9,0,,17.5,known reason: infection,,
+Non-melanoma skin cancer,Cancer,759.8,111.6,1.15,0,,18.75,,,0,,7.4,known reason: sunlight (geography),,
+Miscarriage & abortion complications,Maternal/neonatal,668.8,76.7,1.11,0,,13.03,,,0,,9.4,no known reason; source not yet searched,,
+Tetanus,Infectious,115.0,,,0,,4.98,,,0,,160.1,known reason: infection,A fix exists: vaccine (rate in 22 high-income countries 0.006 of world),
+Hodgkin lymphoma,Cancer,430.6,,,0,,19.81,,,0,,6.3,no known reason; source not yet searched,,
+Cellulitis,Infectious,187.0,40.5,1.22,0,,1.43,1.3,1.9,0,,17.2,known reason: infection,,
 Obstructed labour & uterine rupture,Maternal/neonatal,133.4,,,0,,2.85,,,0,,6.5,no known reason; source not yet searched,,
-Pressure ulcers,NCD,493.4,,,0,,24.47,,,0,,24.2,EXCLUDE: rarely recorded as the underlying cause of death; recording differs by country (PubMed 16160463),,rule 7: exclude
-Vitamin A deficiency,Nutritional,70.0,,,0,,0.88,,,0,,194.6,non-fatal: death records do not apply,A fix exists: vitamin A supplements (WHO) (rate in 22 high-income countries 0.002 of world),
+Vitamin A deficiency,Nutritional,70.0,,,0,,0.88,,,0,,195.2,non-fatal: death records do not apply,A fix exists: vitamin A supplements (WHO) (rate in 22 high-income countries 0.002 of world),
 Infertility,NCD,2416.6,,,0,,77.68,,,0,,5.9,non-fatal: death records do not apply,,
 Ectopic pregnancy,Maternal/neonatal,277.6,,,0,,2.88,,,0,,9.8,no known reason; source not yet searched,,
-Cannabis use disorders,NCD,107.2,58.9,1.55,1,FAILS: cannabis use (10%),9.34,,,0,,4.8,,,papers: exclude unless a narrower search passes
-Cleft lip & palate,NCD,645.0,,,0,,14.58,,,0,,6.3,known reason: genetics,,
-G6PD deficiency,NCD,78.8,,,0,,0.8,,,0,,83.4,known reason: genetics,,
+Cannabis use disorders,NCD,107.2,47.8,1.45,1,FAILS: cannabis use (8%),9.34,,,0,,4.8,,,papers: exclude unless a narrower search passes
+Cleft lip & palate,NCD,645.0,,,0,,14.58,,,0,,6.4,known reason: genetics,,
+G6PD deficiency,NCD,78.8,,,0,,0.8,,,0,,83.5,known reason: genetics,,
 Pneumoconiosis,NCD,178.8,,,0,,1.83,,,0,,27.8,no known reason; source not yet searched,,
-Eye cancer,Cancer,667.4,,,0,,11.46,,,0,,9.6,no known reason; source not yet searched,,
+Eye cancer,Cancer,667.4,,,0,,11.46,,,0,,9.8,no known reason; source not yet searched,,
 Pelvic organ prolapse,NCD,326.8,,,0,,17.78,,,0,,3.2,,,
 Seborrhoeic dermatitis,NCD,54.6,1.3,1.02,0,,2.7,,,0,,1.6,,,
-Hepatitis E,Infectious,281.6,,,0,,0.88,,,0,,2.9,,,
+Hepatitis E,Infectious,281.6,,,0,,0.88,,,0,,3.0,,,
 Neuroblastoma,Cancer,677.8,,,0,,14.4,,,0,,3.1,,,
-Diphtheria,Infectious,115.6,,,0,,2.68,,,0,,221.4,known reason: infection,A fix exists: vaccine (rate in 22 high-income countries 0.007 of world),
-Acute glomerulonephritis,NCD,33.6,54.7,2.63,1,"FAILS: glomerulonephritis without 'acute' (19%), group A streptococcus (5%)",0.01,0.0,1.0,0,,708.4,known reason: infection (mostly after streptococcal infection),,papers: exclude unless a narrower search passes
+Diphtheria,Infectious,115.6,,,0,,2.68,,,0,,220.9,known reason: infection,A fix exists: vaccine (rate in 22 high-income countries 0.007 of world),
+Acute glomerulonephritis,NCD,33.6,45.0,2.34,1,"FAILS: glomerulonephritis without 'acute' (17%), group A streptococcus (2%)",0.01,0.0,1.0,0,,719.1,known reason: infection (mostly after streptococcal infection),,papers: exclude unless a narrower search passes
 Trichuriasis,NTD,31.8,30.4,1.96,1,use parent Intestinal nematode infections,1.65,0.8,1.51,0,,inf,known reason: infection,,papers: fixable
 Trichomoniasis,Infectious,89.4,,,0,,0.68,,,0,,18.6,known reason: infection,,
-Chlamydia,Infectious,198.0,,,0,,2.63,,,0,,4.3,,,
+Chlamydia,Infectious,198.0,,,0,,2.63,,,0,,4.2,,,
 Non-COVID (classic) ME/CFS,ME/CFS or long COVID,186.8,,,0,,5.71,,,0,,,,,
 All ME/CFS (classic + post-COVID),ME/CFS or long COVID,216.8,,,0,,8.73,3.6,1.41,0,,,,,
 "Long COVID, incl. post-COVID ME",ME/CFS or long COVID,1348.8,494.0,1.37,1,"FAILS: after COVID-19, without 'long COVID' (20%)",102.29,,,0,,,,,papers: exclude unless a narrower search passes
 Long COVID + non-COVID ME/CFS,ME/CFS or long COVID,1535.6,,,0,,108.27,,,0,,,,,
+Hypertensive heart disease,NCD,153.2,1113.6,8.27,1,FAILS: heart failure (45%),1.24,53.6,44.2,1,FAILS: heart failure (41%),8.6,"EXCLUDE: heart failure is GBD's largest garbage code and is redistributed to it at rates that differ by country (Naghavi et al., Popul Health Metr 2010, PMC3064613)",,papers: exclude unless a narrower search passes; trials: exclude unless a narrower search passes; rule 7: exclude
+Sudden infant death syndrome,Maternal/neonatal,60.0,,,0,,1.5,,,0,,22.3,"EXCLUDE: countries certify sudden infant deaths differently, and SIDS was moved to 'unknown cause' and accidental suffocation (PMC6872710; CDC)",,rule 7: exclude
+Pressure ulcers,NCD,493.4,,,0,,24.47,,,0,,24.2,EXCLUDE: rarely recorded as the underlying cause of death; recording differs by country (PubMed 16160463),,rule 7: exclude

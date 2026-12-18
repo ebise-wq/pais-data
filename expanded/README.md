@@ -1,7 +1,9 @@
 # Burden vs research with every named GBD disease
 
-Since 2026-12-17 (user's decision) the interactive charts use 176 diseases: the 120 below plus the 56 of
-`diseases_more.py`, with weighted trial counts. See "The site's data: 176 diseases" below. The rest of this README
+Since 2026-12-17 (user's decision) the interactive charts use the 120 diseases below plus the 56 of
+`diseases_more.py`, with weighted trial counts. See "The site's data: 176 diseases" below. Since 2026-12-18 the
+counts also include research filed under related terms, and three diseases are left out, so the chart has 173
+diseases. See "Match check" below. The rest of this README
 describes the 120-disease version and the checks that led to the switch.
 
 
@@ -237,7 +239,111 @@ Round 3: the one search fix of step c for melanoma, invasive non-typhoidal Salmo
   cholangiocarcinoma search includes intrahepatic tumours, which GBD counts as liver cancer; "edentulous" includes
   partial tooth loss. The first 120 diseases were not refetched, so their counts are from 2026-11-11.
 
+## Match check (2026-12-18, user's go-ahead)
+
+Why: some diseases sat far from the trend because the search and GBD's burden did not cover the same thing. The
+clearest case was hypertensive heart disease: its search found 153 papers a year, but most research that serves it is
+filed as heart failure or hypertension. The user asked for a check of every disease ("Either we fix it with proper
+search, or we exclude them"). Rules 6–8 were written and committed before any count was made; they are at the top of
+`match_check.py`.
+
+What was done:
+- Rule 6, research under other names. For every disease (and ME/CFS and long COVID), the topics where research that
+  serves it is published without naming it were listed in advance: other names and defining forms (PTSD and OCD for
+  anxiety disorders, which GBD includes), a specific cause (H. pylori for peptic ulcer), main treatments (joint
+  replacement for osteoarthritis), and conditions that trials list instead. Risk factors and prevention alone do not
+  count, nor topics that serve more than five diseases. Each topic was counted for 2021–2025 without the titles the
+  disease's own search already finds (`match_check_2026-12-18.csv`).
+- A topic that could not move the dot outside its own 90% range, even if every title counted, was not read. The others
+  were sampled: 40 random titles each, and 120 more for the 9 topics whose estimate was still too uncertain (160 in
+  all). 4,366 titles were labelled by one reader (`match_samples_2026-12-18.csv`): about this disease (1), borderline
+  (½), about several diseases without saying which (1 ÷ the number of diseases it serves), or about something else (0).
+- Option C (user's choice): every sampled topic adds its count × its average label, minus the titles two topics share
+  (`match_corrections_2026-12-18.json`; `extra()` in `match_check.py`). This changed 89 counts, of 61 diseases and the
+  ME/CFS and long COVID rows. `build_data.py --correct` applies it (`n` = own search `n0` + estimated extra `x`); the
+  pop-up shows the extra. The 90% ranges now include the sampling error: each of the 2,000 draws in `shortfalls.py`
+  resamples the labels and the topic counts.
+- Rule 7, burden not measured the same way. Left out: hypertensive heart disease, sudden infant death syndrome and
+  pressure ulcers. Their share of burden differs up to 24-fold among the 22 high-income countries with national data,
+  with no known reason, and published studies trace this to how deaths are coded.
+- Rule 8, "A fix exists": 19 diseases with a cheap, proven fix that are now rare in high-income countries (DALY rate
+  below a tenth of the world rate). They stay on the chart and in the trends; the pop-up names the fix.
+- `match_decisions_2026-12-18.csv` keeps what the strict rules said for each disease before option C, and
+  `match_extras_2026-12-18.csv` the estimated extras.
+
+Effect on the trend: the corrections make the diseases sit closer to the trend. Common worldwide diseases: papers
+R² 0.35 → 0.46, trials 0.34 → 0.43; the typical distance from the trend (a factor) fell from 3.0 to 2.5 for papers and
+from 3.8 to 3.3 for trials. Slopes: papers 0.51 → 0.54, trials 0.60 → 0.66.
+
+Largest changes (shortfall, papers): rheumatic heart disease 7.6× → 1.5×, anxiety disorders 4.6× → 1.2×, laryngeal
+cancer 3.4× → 1.1×, tension-type headache 21.9× → 7.2×, conduct disorder 17.4× → 6.9×, invasive non-typhoidal
+Salmonella 66.7× → 27.2×. Trials: laryngeal cancer 6.7× → 0.62×, ascariasis 28× → 8.4×. Above the trend, Crohn's
+disease moved further up (0.29× → 0.15×): half of the papers on inflammatory bowel disease that name neither type count
+for it, and half for ulcerative colitis.
+
+Not sampled, so one-sided. 47 pairs of disease and topic were not read because even counting every title could not
+move the dot outside its range (for example ME/CFS papers under "chronic fatigue" and "post-exertional malaise", 37 a
+year; long COVID trials; Alzheimer's disease; infertility). Together they could add up to about 16,000 papers a year.
+Since they add nothing now, diseases with such topics are counted a little low. A bound for all ME/CFS: adding none,
+half or all of its unread topics gives a papers shortfall of 13.7×, 12.8× or 12.1× (classic ME/CFS 10.2× to 10.6×;
+trials unchanged), all inside its 90% range.
+
+Other parts that follow the corrections: papers by country (`../burden_countries/`, each topic counted per country,
+point estimates only; the shared titles are scaled by the country's share), the per-year chart (topics counted per
+year and weighted by their 2021–2025 share on topic), NIH and Horizon Europe funding (the 3 diseases left out), the
+sex analysis, ICTRP and the commercial-sponsor comparison (own searches only).
+
+Furthest from the trend in both directions (173 diseases, each against its default trend; own search, extra from
+related terms, trend value, shortfall with 90% range, rank):
+
+| Papers | Own search / yr | Extra / yr | Trend | Shortfall | Rank |
+|---|---|---|---|---|---|
+| Invasive non-typhoidal Salmonella | 14.8 | 30.5 | 1,231 | 27.2× (20.1–37.5) | 1 |
+| Presbyopia | 74.4 | 7.1 | 1,615 | 19.8× (13.5–28.8) | 2 |
+| Premenstrual syndrome | 123 | 0 | 1,981 | 16.1× (12.5–20.4) | 3 |
+| Neonatal encephalopathy | 304 | 0 | 4,058 | 13.3× (9.9–17.0) | 5 |
+| Iodine deficiency | 85.6 | 0 | 739 | 8.6× (6.3–11.8) | 6 |
+| Tension-type headache | 52.8 | 149 | 1,454 | 7.2× (5.6–9.2) | 7 |
+| Vitamin A deficiency | 70.0 | 0 | 501 | 7.2× (5.5–9.4) | 8 |
+| Scabies | 127 | 0 | 893 | 7.0× (5.3–9.3) | 9 |
+| Fatty liver disease (NAFLD/MASLD) | 4,382 | 0 | 1,050 | 0.24× (0.19–0.29) | 170 |
+| Breast cancer | 15,141 | 0 | 3,564 | 0.23× (0.19–0.28) | 171 |
+| Multiple sclerosis | 3,287 | 0 | 661 | 0.20× (0.17–0.24) | 172 |
+| Leprosy | 314 | 0 | 57.6 | 0.18× (0.12–0.30) | 173 |
+| Crohn's disease | 1,355 | 1,368 | 397 | 0.15× (0.12–0.19) | 174 |
+| Classic ME/CFS | 187 | 0 | 1,910 | 10.2× (6.2–16.3) | 5 |
+| All ME/CFS | 217 | 0 | 2,968 | 13.7× (9.5–19.6) | 4 |
+| Long COVID | 1,349 | 494 | 3,171 | 1.7× (1.2–2.4) | 64 |
+| Long COVID + classic ME/CFS | 1,536 | 494 | 3,841 | 1.9× (1.4–2.6) | 58 |
+
+| Trials | Own search / yr | Extra / yr | Trend | Shortfall | Rank |
+|---|---|---|---|---|---|
+| Acute glomerulonephritis | 0.01 | 0 | 7.1 | 711× (19–9,637) | 1 |
+| Invasive non-typhoidal Salmonella | 0.42 | 0.40 | 31.0 | 37.8× (17.1–99.1) | 2 |
+| Lymphatic filariasis | 0.33 | 0 | 11.9 | 36.0× (11.4–147) | 3 |
+| Hepatitis A | 1.3 | 0 | 25.9 | 19.9× (10.2–42.0) | 4 |
+| Food-borne trematodiases | 0.47 | 0 | 9.2 | 19.5× (7.4–63.4) | 5 |
+| Cysticercosis | 0.60 | 0 | 10.1 | 16.8× (6.8–48.3) | 6 |
+| Neonatal encephalopathy | 8.9 | 0.90 | 150 | 15.2× (9.9–21.6) | 7 |
+| Rheumatic heart disease | 4.1 | 0 | 58.7 | 14.3× (9.0–22.4) | 8 |
+| Infertility | 77.7 | 0 | 14.4 | 0.18× (0.10–0.34) | 169 |
+| Macular degeneration | 52.7 | 0 | 9.6 | 0.18× (0.12–0.28) | 170 |
+| Glaucoma | 67.8 | 0 | 11.6 | 0.17× (0.12–0.26) | 171 |
+| Crohn's disease | 56.1 | 0 | 8.3 | 0.15× (0.10–0.23) | 172 |
+| Multiple sclerosis | 134 | 0 | 15.5 | 0.12× (0.09–0.16) | 173 |
+| Classic ME/CFS | 5.7 | 1.0 | 56.5 | 8.4× (4.3–16.5) | 19 |
+| All ME/CFS | 8.7 | 3.6 | 96.8 | 7.9× (4.8–12.6) | 20 |
+| Long COVID | 102 | 0 | 105 | 1.0× (0.71–1.4) | 92 |
+| Long COVID + classic ME/CFS | 108 | 3.6 | 133 | 1.2× (0.81–1.7) | 86 |
+
+- Ranks are among the 173 diseases plus the row (172 + 1 for trials, without measles). In these tables, vitamin A
+  deficiency, hepatitis A and leprosy carry the "A fix exists" tag.
+- Acute glomerulonephritis still has one trial in five years that lists it among other conditions, so its trials
+  shortfall stays huge and very uncertain.
+
 ## The site's data: 176 diseases (2026-12-17)
+
+(Before the match check of 2026-12-18; the numbers below are of that version.)
 
 `build_data.py` writes the input rows of `burden_interactive_2021-2025.json` (and `counts_all_2026-12-17.csv`); then
 `shortfalls.py` adds the trends, shortfalls, ranges and ranks. Run from the repo root:

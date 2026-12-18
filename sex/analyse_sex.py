@@ -1,7 +1,7 @@
 """Is research volume (papers, trials) linked to whether a disease mostly affects women or men?
 
 Run from the repo root: python3 -I sex/analyse_sex.py
-Inputs: expanded/burden_interactive_2021-2025.json (the site's 176 diseases: DALYs, papers and weighted
+Inputs: expanded/burden_interactive_2021-2025.json (the site's 173 diseases: DALYs, papers and weighted
 trials per year, shortfalls against the site's default trend), expanded/counts_all_2026-12-17.csv (number of
 trials found, for the unweighted check), sex/sex_labels.csv (approximate female share of cases, coded by hand).
 Outputs (sex/): sex_results_2021-2025.csv (all models, robustness checks and sex-class averages, one
@@ -36,13 +36,13 @@ for r in J["rows"]:
                  "original_13": bool(r["o13"]), "first_120": r["label"] in FIRST120, "dalys": r["d"],
                  "papers_per_year": r["papers"]["n"], "trials_per_year": r["trials"].get("n"),
                  "trials_unweighted_per_year": cnt[r["label"]] / 5 if r["trials"].get("n") is not None else None,
-                 # actual / trend against the site's default trend (common worldwide; all 176 for low-income)
+                 # actual / trend against the site's default trend (common worldwide; all 173 for low-income)
                  "papers_vs_trend": 1 / r["papers"]["sf"],
                  "trials_vs_trend": (1 / r["trials"]["sf"]) if r["trials"].get("n") is not None else None})
 d = pd.DataFrame(recs)
 lab = pd.read_csv(os.path.join(HERE, "sex_labels.csv"))
 d = d.merge(lab, on="label", how="left", validate="1:1")
-assert d["female_share"].notna().all() and len(d) == 176
+assert d["female_share"].notna().all() and len(d) == J["ncomp"]
 N = len(d)
 
 
@@ -202,7 +202,7 @@ for metric, y in OUT.items():
                 "multiplier": round(10 ** np.median(bs), 3), "ci_low": round(10 ** np.percentile(bs, 5), 3),
                 "ci_high": round(10 ** np.percentile(bs, 95), 3), "p": round(float(np.mean(np.array(ps) < 0.05)), 3)})
 
-# Per disease: actual / trend against the site's default trend (as on the 176-disease page), so the reader
+# Per disease: actual / trend against the site's default trend (as on the 173-disease page), so the reader
 # can see which diseases drive the result. Taken from the interactive's JSON, not refitted here.
 cols = ["label", "group", "low_income", "sex_class", "female_share", "confidence", "basis", "dalys", "papers_per_year",
         "trials_per_year", "papers_vs_trend", "trials_vs_trend"]
@@ -266,7 +266,7 @@ for m in ("papers", "trials"):
                "classes": {c: [int(summ.loc[c, f"{m}_n"])] + [None if pd.isna(summ.loc[c, f"{m}_{k}"]) else
                                                                 round(float(summ.loc[c, f"{m}_{k}"]), 3)
                                                                 for k in ("vs_trend", "lo", "hi")] for c in CLASSES}}
-# ME/CFS and long COVID: not in any model or average. Shown against the same trend as on the 176-disease page.
+# ME/CFS and long COVID: not in any model or average. Shown against the same trend as on the 173-disease page.
 # Female shares are approximations: about 70% for ME/CFS, about 62% for long COVID.
 EXTRA = {"All ME/CFS (classic + post-COVID)": ("ME/CFS", 0.70), "Long COVID, incl. post-COVID ME": ("Long COVID", 0.62)}
 extra = []

@@ -16,7 +16,9 @@ low-income diseases alone).
 
 90% ranges: 4,000 draws, each with a bootstrap resample of the diseases behind the trend, every row's burden drawn
 from a lognormal fitted to its interval (GBD 95% UI; ME/CFS model 90% range), and its count drawn from
-Gamma(5-year count + 0.5) (counting noise). Ranks: 1 = furthest below its trend; the diseases and All ME/CFS among those, the other groups among the diseases +
+Gamma(5-year count + 0.5) (counting noise). Since the match check (2026-12-18), a row's count is its own search (n0)
+plus papers or trials from related fields weighted by the share of a labelled sample about the disease (x); in each
+draw those samples are redrawn (match_check.extra), so the range includes the labelling's sampling error. Ranks: 1 = furthest below its trend; the diseases and All ME/CFS among those, the other groups among the diseases +
 itself;
 each disease measured against its own reference trend.
 
@@ -34,6 +36,9 @@ Z = {"95": 1.96, "90": 1.6449}
 METRICS = ("papers", "trials")
 
 D = json.load(open(PATH))
+sys.path.insert(0, HERE)
+import match_check as MC
+CORR = json.load(open(MC.CORR))
 R = D["rows"]
 N = len(R)
 grp = np.array([r["kind"] != "c" for r in R])               # ME/CFS and long COVID groups
@@ -61,12 +66,21 @@ def run(metric, noise=True, single=False):
     rng = np.random.default_rng(SEED)
     has = ok(metric)
     n = np.array([r[metric]["n"] if r[metric]["n"] is not None else np.nan for r in R], float)      # per year
-    cnt = np.nan_to_num(n) * 5
+    n0 = np.array([r[metric].get("n0", r[metric]["n"]) if r[metric]["n"] is not None else np.nan for r in R], float)
+    cnt = np.nan_to_num(n0) * 5
     x, y = np.log10(d), np.log10(n)
     out = {}
-    # draws shared by all reference sets: burden and counts of every row
+    # draws shared by all reference sets: burden and counts of every row (own search: counting noise; related
+    # fields of the match check: their labels redrawn, see match_check.extra)
     dd = d[None, :] * np.exp(rng.normal(0, 1, (DRAWS, N)) * sig[None, :])
-    nn = rng.gamma(cnt + 0.5, 1.0, (DRAWS, N)) / 5 if noise else np.broadcast_to(n, (DRAWS, N))
+    if noise:
+        nn = rng.gamma(cnt + 0.5, 1.0, (DRAWS, N)) / 5
+        for i, r in enumerate(R):
+            c = CORR["rows"].get(r["label"], {}).get(metric)
+            if c and r[metric]["n"] is not None:
+                nn[:, i] += MC.extra(c, rng, DRAWS)
+    else:
+        nn = np.broadcast_to(n, (DRAWS, N))
     xs, ys = np.log10(dd), np.log10(np.maximum(nn, 1e-9))
     for name, m in SETS.items():
         idx = np.where(m & has)[0]
@@ -134,7 +148,8 @@ if __name__ == "__main__":
                 r[metric] = {"n": None}
                 continue
             ref = res[ref_of(i)]
-            r[metric] = {"n": r[metric]["n"], "t": round(float(ref["t"][i]), 1), "sf": round(float(ref["sf"][i]), 3),
+            keep = {k: r[metric][k] for k in ("n0", "x") if k in r[metric]}   # match check: own search, related fields
+            r[metric] = {"n": r[metric]["n"], **keep, "t": round(float(ref["t"][i]), 1), "sf": round(float(ref["sf"][i]), 3),
                          "p5": round(float(ref["p5"][i]), 3), "p95": round(float(ref["p95"][i]), 3), "rank": rk[i]}
             # against each trend, for the page's trend switch: [trend, shortfall, p5, p95]
             r[metric]["ref"] = {k: [round(float(o["t"][i]), 1), round(float(o["sf"][i]), 3), round(float(o["p5"][i]), 3),

@@ -12,7 +12,7 @@ clinicaltrials/sponsor_trials_2026-11-25.csv`, then `python3 -I analysis/sponsor
   Long COVID, ME/CFS, schizophrenia and epilepsy use the NCT IDs in `nct_ids_2026-11-08.json` (same as the
   drug-trial chart). The other 22 comparators use the queries in `expanded/diseases.py`.
 - **Comparators** (25 Nov pull): the 24 causes in `expanded/burden_vs_research_expanded_2021-2025.csv` with 10–30M
-  DALYs (GBD 2023); since 18 Dec, 26 of the 176 (below). Long COVID (19.8M) and all ME/CFS (17.5M) are in the same range ([Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), v11.2).
+  DALYs (GBD 2023); since 18 Dec, 25 of the 173 (below). Long COVID (19.8M) and all ME/CFS (17.5M) are in the same range ([Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), v11.2).
 - `large_pharma_led`: commercial trials whose lead sponsor matches one of the ~20 largest drug companies
   (name regex in `sponsor_summary.py`; approximate).
 
@@ -36,12 +36,16 @@ trial a year (a few start dates were changed in the registry since).
 
 Every chart is also saved on solid green in `analysis/solid/`, for pasting on white backgrounds.
 
-## Comparison with similar-burden diseases (since 2026-12-18, 176 diseases)
+## Comparison with similar-burden diseases (since 2026-12-18, 173 diseases)
 
-The comparison chart (`sponsor_comparison.png`) now uses the trials of the 176-disease page, for every row alike
+The comparison chart (`sponsor_comparison.png`) now uses the trials of the 173-disease page, for every row alike
 (`sponsor_class.py`, default mode → `clinicaltrials/sponsor_trials_2026-12-18.csv`):
-- Comparators: the 176 diseases with 10–30M DALYs (GBD 2023), except measles, whose trial search failed the check: 26
-  diseases. Added since the 120: hypertensive heart disease, tooth loss (edentulism) and protein-energy malnutrition.
+- Comparators: the 173 diseases with 10–30M DALYs (GBD 2023), except measles, whose trial search failed the check: 25
+  diseases. Added since the 120: tooth loss (edentulism) and protein-energy malnutrition. Hypertensive heart disease
+  was a comparator until the match check of 2026-12-18 left it out of the site (its GBD burden is coded far more widely
+  than anywhere else; see `expanded/README.md`).
+- Only trials found by each disease's own search count here. Trials that the 173-disease page adds from related terms
+  (estimated from a labelled sample, so not a list of trials) are not in this comparison.
 - Trials: the ones that page counts (checked searches, interventional, started 2021–2025, pulled 17 Dec 2026), with the
   same weights: 1 if the brief title names the disease, else the share of its listed conditions that match. Their lead
   sponsor and interventions were fetched again on 18 Dec 2026; all were found. Drug or biologic as before.
@@ -52,8 +56,10 @@ The comparison chart (`sponsor_comparison.png`) now uses the trials of the 176-d
 |---|---|---|---|---|---|---|
 | Long COVID | 136.0 | 31.4 | 23% | 0 | 6.3 | 20.9 |
 | ME/CFS | 10.4 | 1.0 | 10% | 0 | 0.2 | 1.9 |
-| 26 comparators, median | | | 25% | | 12.3 | 16.5 |
-| 18 non-cancer comparators, median | | | 28% | | 3.4 | 8.6 |
+| 25 comparators, median | | | 27% | | 13.1 | 17.3 |
+| 17 non-cancer comparators, median | | | 33% | | 3.8 | 11.9 |
+
+(With hypertensive heart disease, until 2026-12-18: 26 comparators, median 25%; 18 non-cancer, 28%.)
 
 What changed against the 25 Nov version (24 comparators, median 35%):
 - The trials are almost the same: for the 23 diseases in both versions the unweighted drug trial counts differ by at
@@ -61,10 +67,9 @@ What changed against the 25 Nov version (24 comparators, median 35%):
 - Weighting lowers the cancers most: breast 34% → 28%, colorectal 31% → 22%, stomach 35% → 23%, pancreatic 40% → 27%,
   cervical 42% → 30%, oesophageal 35% → 19%. Company-run cancer trials often enrol many cancers at once, so each cancer
   gets only part of them; hospital-run trials more often name one cancer in their title. Non-cancer diseases barely move.
-- The three added diseases have few drug trials and almost none from companies (0–3%), which lowers the median a little
-  (26 diseases unweighted: 32%). Hypertensive heart disease has 2 commercial drug trials in its search (an essential
-  hypertension trial and a prazosin manufacturing study); both have weight 0, because none of their conditions is a
-  form of hypertensive heart disease.
+- The added diseases have few drug trials and almost none from companies (0–3%), which lowers the median a little.
+  (Hypertensive heart disease, a comparator until 2026-12-18, had 2 commercial drug trials in its search, both with
+  weight 0.)
 - ME/CFS: the same single commercial drug trial (Heilongjiang Quanle's Ciwujia granules, phase 4); 13 drug trials of which
   some count fractionally, so its share is 10% instead of 8%.
 - Pooled comparators: 29–36% commercial each year 2021–2025 (weighted).
@@ -101,4 +106,4 @@ Innovation; Laboratorios Viñas) and 1 "other" (Terra Biological).
 - Vaccine trials count as biologics. This pushes up pertussis, meningitis and hepatitis B.
 - Many cancer trials are led by Chinese hospitals (class OTHER), which lowers cancer commercial shares.
 - ClinicalTrials.gov only. ME/CFS counts are small, so its share is very uncertain (1 commercial of 13 drug trials).
-- Weighting is a choice (made for the 176-disease page): an unweighted count gives cancers about 10 points more.
+- Weighting is a choice (made for the site's disease page): an unweighted count gives cancers about 10 points more.

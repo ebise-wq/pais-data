@@ -15,10 +15,13 @@ Limits: ClinicalTrials.gov only (no EU CTR, ISRCTN, ChiCTR etc.). Regex filterin
 imperfect in both directions. 35 studies are counted under both ME/CFS and long COVID.
 
 `per_year_interactive.html`: the interactive chart on the catalog page ("Papers and trials per year,
-187 diseases"). Since 2026-12-17 it reads one file, `../expanded/per_year_*.csv` (from `../expanded/fetch_per_year.py`,
-all pulled on one date): the 176 diseases of the burden comparison, ME/CFS, long COVID and the nine conditions below,
+184 diseases"). Since 2026-12-17 it reads one file, `../expanded/per_year_*.csv` (from `../expanded/fetch_per_year.py`,
+all pulled on one date): the 173 diseases of the burden comparison, ME/CFS, long COVID and the nine conditions below,
 with the searches and the weighted trial counting of the 2021–2025 charts (a trial whose title names the disease counts
-1, otherwise the share of its listed conditions that match; measles has no trials figure). DALYs come from
+1, otherwise the share of its listed conditions that match; measles has no trials figure). Since 2026-12-18 it also adds
+the research filed under related terms, as the burden comparison does (`../expanded/README.md`, "Match check"): each
+related topic is counted per year and weighted by its share on topic in the 2021–2025 sample, so earlier years assume
+the same share. Hypertensive heart disease, SIDS and pressure ulcers are left out, as there. DALYs come from
 `../expanded/burden_interactive_2021-2025.json` (GBD 2023; ME/CFS 17.5M and long COVID 19.8M from
 [Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html)). Fibromyalgia, POTS,
 Gulf War illness, Sjögren's, lupus, celiac disease, IBS, post-treatment Lyme and cystic fibrosis are not GBD causes, so

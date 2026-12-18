@@ -380,7 +380,7 @@
   2026-12-17, weighted trials, measles trials null) into the JSON, then `shortfalls.py` (any N, null n); the fragment
   takes its counts from the data. Step 2: `burden_countries/` refetched for all 180 searches (cache per pull date).
   v108: NIH `MATCH` rule applied to the 56 (8 rows added, incl. skin cancer = melanoma + non-melanoma by rule 2; 60
-  rows); per-year chart from one file for 187 diseases (`expanded/fetch_per_year.py` reuses `build_data.py`'s list and
+  rows); per-year chart from one file for 187 diseases (184 since v114) (`expanded/fetch_per_year.py` reuses `build_data.py`'s list and
   weighted trial rules for all years; the fragment's data map is {"more", "burden"}).
   v109: sex analysis on 176 (labels for the 56 coded by hand as best guesses; reads the interactive JSON; charts now
   interactive, `sex/sex_interactive.html`, classes `sxi-`, the PNGs old); ICTRP rescaled to the 176 chart with the
@@ -393,6 +393,26 @@
   say its labels cover the first 120 diseases). Horizon Europe is not relabelled for the 56 added diseases (user,
   2026-12-18: too costly in tokens); its view stays on 120 diseases plus ME/CFS.
   The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
+
+## Match check: 173 diseases (v113–v114, user's go-ahead 2026-12-18)
+- Why: hypertensive heart disease looked far below the trend only because its research is filed as heart failure and
+  its burden is coded very differently between countries. User: "Applying a rule without looking at whether it leads to
+  an accurate picture is folly." Rules 6–8 (top of `expanded/match_check.py`) were committed before any count.
+- Rule 6: for each disease, topics where research that serves it is filed under other names (other names, defining
+  forms, specific cause, main treatment, conditions trials list) were counted without its own titles and, where they could
+  move the dot, sampled (40 titles; 160 for 9 uncertain topics; 4,366 labelled by one reader,
+  `match_samples_2026-12-18.csv`). Option C (user's choice): every sampled topic adds count × its mean label, minus
+  overlaps (`match_corrections_2026-12-18.json`, `match_check.extra()`). `build_data.py --correct` sets n = n0 + x (it
+  starts from n0, so it can be re-run); `shortfalls.py` resamples the labels in every draw, so ranges include them.
+  47 disease–topic pairs were not read (could not move the dot); this makes the correction one-sided (README gives a bound).
+- Rule 7: hypertensive heart disease, SIDS and pressure ulcers left out everywhere (`exclude` in the corrections JSON;
+  NIH, sponsor, sex, per-year and country scripts all read it). Rule 8: "A fix exists" tag on 19 diseases (`fix` in a
+  row; the pop-up names the fix); they stay in the trends.
+- Dependent parts: countries (`burden_countries/fetch.py --fields`, point estimates per country), per-year chart (topics
+  counted per year, weighted by the 2021–2025 share; columns `papers_related`, `trials_related`), NIH (59 rows), sex
+  analysis, ICTRP, commercial-sponsor comparison (25 comparators; own searches only). Order after a change: build_data.py
+  --correct, shortfalls.py, burden_countries/analyse.py, nih_funding/analyse.py, horizon_europe/analyse.py,
+  sex/analyse_sex.py, expanded/ictrp/analyse_ictrp.py, sponsor_class.py + sponsor_summary.py + sponsor_charts.py, rebuild.
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in

@@ -58,23 +58,24 @@ Chinese registries).
 Common worldwide and low-income diseases gain about equally: median 2.1× for the 10 common worldwide diseases
 covered, 2.0× for the 20 mainly in low-income regions (1.8× for the 8 of those with at least 20 ClinicalTrials.gov
 trials). So the extra registries would move both groups up by about the same factor, and the trend lines would
-shift rather than tilt. This rests on 30 of the 176 diseases; the 56 diseases added on 2026-12-17 were not
+shift rather than tilt. This rests on 30 of the 173 diseases; the 56 diseases added on 2026-12-17 were not
 searched in ICTRP (no new exports were made).
 
-Effect on ME/CFS (updated 2026-12-17): the trial shortfall of all ME/CFS on the 176-disease chart (8.8× below
-the trend of the common worldwide diseases, 90% range 5.4–14.2; weighted trials) is scaled by (comparator ratio ÷
-ME/CFS ratio), assuming the 176 diseases gain like these 30. The range is scaled the same way.
+Effect on ME/CFS (updated 2026-12-18, after the match check added research found under related terms): the trial
+shortfall of all ME/CFS on the 173-disease chart (7.9× below the trend of the common worldwide diseases, 90% range
+4.8–12.6; weighted trials) is scaled by (comparator ratio ÷ ME/CFS ratio), assuming the 173 diseases gain like these 30. The range is scaled the same way.
 
 | Registries | Comparator ratio from | Comparator ratio | ME/CFS ratio | Shortfall, ClinicalTrials.gov | Shortfall, adjusted (90% range) |
 |---|---|---|---|---|---|
-| All registries | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.89 | 2.49 | 8.8× | **6.7×** (4.1–10.8) |
-| All registries | median of the 6 original comparators covered | 1.91 | 2.49 | 8.8× | 6.8× (4.2–10.9) |
-| Without ChiCTR and ITMCTR | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.76 | 1.77 | 8.8× | **8.8×** (5.4–14.2) |
-| Without ChiCTR and ITMCTR | median of the 6 original comparators covered | 1.82 | 1.77 | 8.8× | 9.1× (5.6–14.6) |
+| All registries | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.89 | 2.49 | 7.9× | **6.0×** (3.6–9.6) |
+| All registries | median of the 6 original comparators covered | 1.91 | 2.49 | 7.9× | 6.0× (3.7–9.7) |
+| Without ChiCTR and ITMCTR | median of 18 diseases with ≥20 ClinicalTrials.gov trials | 1.76 | 1.77 | 7.9× | **7.8×** (4.8–12.5) |
+| Without ChiCTR and ITMCTR | median of the 6 original comparators covered | 1.82 | 1.77 | 7.9× | 8.1× (4.9–13.0) |
 
 ME/CFS gains more than most diseases only because of the two Chinese registries, which hold many
 traditional-medicine trials labelled "chronic fatigue syndrome". So the trial shortfall is about
-7–9× whichever way it is counted, against 8.8× from ClinicalTrials.gov alone. (Until 2026-12-17, against the
+6–8× whichever way it is counted, against 7.9× from ClinicalTrials.gov alone. (On 2026-12-17, before the match
+check: 8.8× from ClinicalTrials.gov, 6.7× and 8.8× adjusted. Until 2026-12-17, against the
 120-disease trend with unweighted trials: 7.7× from ClinicalTrials.gov, 5.8× and 7.7× adjusted.)
 
 ## Caveats

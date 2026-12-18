@@ -10,6 +10,11 @@ Same searches and counting as the 2021-2025 chart (build_data.py), for every yea
   non-typhoidal Salmonella and acute glomerulonephritis; fixes for melanoma, iNTS and conduct disorder). Measles has no
   trials figure (it failed the check). trials_raw is the unweighted count, for reference.
 The 2021-2025 rows add up to the counts in counts_all_<date>.csv when both are pulled on the same date.
+Since 2026-12-18 (match check, option C): papers and trials include the related topics each disease gets on the
+2021-2025 chart, counted per year and weighted by the share of the 2021-2025 sample about the disease (so earlier
+years assume the same share); papers_related and trials_related give that part. The three causes left out by rule 7
+(hypertensive heart disease, sudden infant death syndrome, pressure ulcers) are left out here too. The related counts
+were pulled on 2026-12-18 into the 2026-12-17 caches (PULL_DATE=2026-12-17).
 
 Run from the repo root: python3 -I expanded/fetch_per_year.py
 Writes expanded/per_year_<date>.csv (one row per disease and year). ClinicalTrials.gov pages are cached in
@@ -38,6 +43,55 @@ OTHER = {"ME/CFS": "All ME/CFS (classic + post-COVID)", "Long COVID": "Long COVI
          "Cystic fibrosis (rare ref.)": "Cystic fibrosis"}
 
 
+import match_check as MC
+CORR = json.load(open(MC.CORR))
+MC_NAME = {v: k for k, v in MC.GROUP_ROW.items()}   # chart row -> name in match_check's lists
+
+
+def related(lab, pm, own_ids):
+    """Match check, per year: the related topics of this row (papers by [edat] year, trials by start year, minus the
+    row's own trials), each weighted by the mean label of its 2021-2025 sample; overlaps scaled by the first topic's
+    count that year. Returns ({year: papers}, {year: trials}); empty when the row has no correction."""
+    c = CORR["rows"].get(lab, {})
+    rp, rt = {}, {}
+    if "papers" in c:
+        fs, mean = c["papers"]["fields"], [sum(f["v"]) / len(f["v"]) for f in c["papers"]["fields"]]
+        cnt = []
+        for f in fs:
+            got = pm.setdefault("related|" + lab + "|" + f["name"], {})
+            for y in YEARS:
+                if str(y) not in got:
+                    got[str(y)] = pubmed_count(f"({f['q']}) AND {y}[edat]")
+            cnt.append({y: got[str(y)] for y in YEARS})
+        json.dump(pm, open(PM_CACHE, "w"))
+        for y in YEARS:
+            x = sum(k[y] * m for k, m in zip(cnt, mean))
+            for o, a, b in c["papers"]["overlap"]:
+                avg = sum(cnt[a][yy] for yy in range(2021, 2026)) / 5
+                x -= o * (cnt[a][y] / avg if avg else 0) * (mean[a] + mean[b]) / 2
+            rp[y] = max(x, 0)
+    if "trials" in c:
+        name = MC_NAME.get(lab, lab)
+        if name == "Non-COVID (classic) ME/CFS" or lab not in MC_NAME and name not in MC.TFIELDS:
+            return rp, rt
+        fs, mean = c["trials"]["fields"], [sum(f["v"]) / len(f["v"]) for f in c["trials"]["fields"]]
+        sets = []
+        for f in fs:
+            cond = next(t["cond"] for t in MC.TFIELDS[name] if t["name"] == f["name"])
+            st = T.fetch("match_" + name + "_" + f["name"], "cond", cond)
+            sets.append({B.nct(x): B.year(x) for x in st if B.nct(x) not in own_ids
+                         and x["protocolSection"]["statusModule"].get("startDateStruct")})   # no start date: no year
+        for y in YEARS:
+            per = [sum(1 for v in S.values() if v == y) for S in sets]
+            x = sum(k * m for k, m in zip(per, mean))
+            for i in range(len(sets)):
+                for j in range(i + 1, len(sets)):
+                    both = sum(1 for k, v in sets[i].items() if v == y and k in sets[j])
+                    x -= both * (mean[i] + mean[j]) / 2
+            rt[y] = max(x, 0)
+    return rp, rt
+
+
 def main():
     pm = json.load(open(PM_CACHE)) if os.path.exists(PM_CACHE) else {}
     pq = B.pubmed_queries()
@@ -56,12 +110,18 @@ def main():
             W = B.trial_weights(name, sp, wide=lab in B.TRIALS_WIDE)
             wt = {y: round(sum(w for yy, w in W.values() if yy == y), 4) for y in YEARS}
             raw = {y: sum(1 for yy, _ in W.values() if yy == y) for y in YEARS}
-        rows += [{"disease": lab, "year": y, "papers": got[str(y)], "trials": wt.get(y, ""), "trials_raw": raw.get(y, "")}
-                 for y in YEARS]
+        if lab in CORR["exclude"]:
+            continue
+        rp, rt = related(lab, pm, set(W) if wt else set())
+        rows += [{"disease": lab, "year": y, "papers": round(got[str(y)] + rp.get(y, 0)),
+                  "trials": "" if lab in B.TRIALS_NONE else round(wt.get(y, 0) + rt.get(y, 0), 4),
+                  "trials_raw": raw.get(y, ""), "papers_related": round(rp[y], 1) if y in rp else "",
+                  "trials_related": round(rt[y], 2) if y in rt else ""} for y in YEARS]
         print(f"{lab:45s} papers 2025 {got['2025']:6d}  trials 2025 {wt.get(2025, '-')}", flush=True)
     out = os.path.join(HERE, f"per_year_{DATE}.csv")
     with open(out, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["disease", "year", "papers", "trials", "trials_raw"]); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=["disease", "year", "papers", "trials", "trials_raw", "papers_related",
+                                          "trials_related"]); w.writeheader(); w.writerows(rows)
     print("Wrote", out)
 
 
