@@ -1,19 +1,22 @@
 # Drug trials by sponsor type (commercial vs other)
 
 Scripts: `clinicaltrials/sponsor_class.py` (fetch, one row per trial) → `analysis/sponsor_summary.py`
-(tables) → `analysis/sponsor_charts.py` (charts). Pulled 25 Nov 2026 from the ClinicalTrials.gov API v2.
+(tables) → `analysis/sponsor_charts.py` (charts). From the ClinicalTrials.gov API v2: the per-year charts from the
+pull of 25 Nov 2026 (`sponsor_class.py --first-120`), the comparison chart from the pull of 18 Dec 2026 (default
+mode; see below). Run: `python3 -I analysis/sponsor_summary.py clinicaltrials/sponsor_trials_2026-12-18.csv
+clinicaltrials/sponsor_trials_2026-11-25.csv`, then `python3 -I analysis/sponsor_charts.py`.
 
 - **Commercial** = lead sponsor class `INDUSTRY`. **Other** = every other class (universities, hospitals,
   charities, NIH and other government, networks, individuals).
 - **Trials**: interventional with a drug, biological or genetic arm, start year 2020–2026.
   Long COVID, ME/CFS, schizophrenia and epilepsy use the NCT IDs in `nct_ids_2026-11-08.json` (same as the
   drug-trial chart). The other 22 comparators use the queries in `expanded/diseases.py`.
-- **Comparators**: the 24 causes in `expanded/burden_vs_research_expanded_2021-2025.csv` with 10–30M
-  DALYs (GBD 2023). Long COVID (19.8M) and all ME/CFS (17.5M) are in the same range ([Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), v11.2).
+- **Comparators** (25 Nov pull): the 24 causes in `expanded/burden_vs_research_expanded_2021-2025.csv` with 10–30M
+  DALYs (GBD 2023); since 18 Dec, 26 of the 176 (below). Long COVID (19.8M) and all ME/CFS (17.5M) are in the same range ([Rozendal, 2026. ME/CFS burden model.](https://data.howtosolveadisease.org/global-burden.html), v11.2).
 - `large_pharma_led`: commercial trials whose lead sponsor matches one of the ~20 largest drug companies
   (name regex in `sponsor_summary.py`; approximate).
 
-Files: `clinicaltrials/sponsor_trials_2026-11-25.csv`, `clinicaltrials/sponsor_all_types_2026-11-26.csv`,
+Files: `clinicaltrials/sponsor_trials_2026-11-25.csv`, `clinicaltrials/sponsor_trials_2026-12-18.csv`, `clinicaltrials/sponsor_all_types_2026-11-26.csv`,
 `sponsor_by_disease_2021-2025.csv`, `sponsor_by_year_2020-2026.csv`, the four per-year charts and
 `sponsor_comparison.png`.
 
@@ -33,7 +36,40 @@ trial a year (a few start dates were changed in the registry since).
 
 Every chart is also saved on solid green in `analysis/solid/`, for pasting on white backgrounds.
 
-## Results, 2021–2025
+## Comparison with similar-burden diseases (since 2026-12-18, 176 diseases)
+
+The comparison chart (`sponsor_comparison.png`) now uses the trials of the 176-disease page, for every row alike
+(`sponsor_class.py`, default mode → `clinicaltrials/sponsor_trials_2026-12-18.csv`):
+- Comparators: the 176 diseases with 10–30M DALYs (GBD 2023), except measles, whose trial search failed the check: 26
+  diseases. Added since the 120: hypertensive heart disease, tooth loss (edentulism) and protein-energy malnutrition.
+- Trials: the ones that page counts (checked searches, interventional, started 2021–2025, pulled 17 Dec 2026), with the
+  same weights: 1 if the brief title names the disease, else the share of its listed conditions that match. Their lead
+  sponsor and interventions were fetched again on 18 Dec 2026; all were found. Drug or biologic as before.
+- All ME/CFS and long COVID (incl. post-COVID ME) use that page's searches too, not the NCT ids of 8 Nov.
+- Shares and per-year figures are weighted sums; `sponsor_by_disease_2021-2025.csv` also gives the unweighted counts.
+
+| | Drug trials (weighted) | Commercial | Share | Large pharma | Commercial / yr | Other / yr |
+|---|---|---|---|---|---|---|
+| Long COVID | 136.0 | 31.4 | 23% | 0 | 6.3 | 20.9 |
+| ME/CFS | 10.4 | 1.0 | 10% | 0 | 0.2 | 1.9 |
+| 26 comparators, median | | | 25% | | 12.3 | 16.5 |
+| 18 non-cancer comparators, median | | | 28% | | 3.4 | 8.6 |
+
+What changed against the 25 Nov version (24 comparators, median 35%):
+- The trials are almost the same: for the 23 diseases in both versions the unweighted drug trial counts differ by at
+  most 2 per disease, and their unweighted median share is 35%, as before.
+- Weighting lowers the cancers most: breast 34% → 28%, colorectal 31% → 22%, stomach 35% → 23%, pancreatic 40% → 27%,
+  cervical 42% → 30%, oesophageal 35% → 19%. Company-run cancer trials often enrol many cancers at once, so each cancer
+  gets only part of them; hospital-run trials more often name one cancer in their title. Non-cancer diseases barely move.
+- The three added diseases have few drug trials and almost none from companies (0–3%), which lowers the median a little
+  (26 diseases unweighted: 32%). Hypertensive heart disease has 2 commercial drug trials in its search (an essential
+  hypertension trial and a prazosin manufacturing study); both have weight 0, because none of their conditions is a
+  form of hypertensive heart disease.
+- ME/CFS: the same single commercial drug trial (Heilongjiang Quanle's Ciwujia granules, phase 4); 13 drug trials of which
+  some count fractionally, so its share is 10% instead of 8%.
+- Pooled comparators: 29–36% commercial each year 2021–2025 (weighted).
+
+## Results of the 25 Nov 2026 pull (per-year charts; comparison chart until 2026-12-18)
 
 | | Drug trials | Commercial | Share | Large pharma | Commercial / yr | Other / yr |
 |---|---|---|---|---|---|---|
@@ -42,10 +78,6 @@ Every chart is also saved on solid green in `analysis/solid/`, for pasting on wh
 | 24 comparators, median | | | 35% | | 23.0 | 19.2 |
 | 16 non-cancer comparators, median | | | 41% | | 4.1 | 13.8 |
 
-- Long COVID ranks 20th of 26 on commercial share. Below it: opioid and alcohol use disorders, neonatal
-  sepsis, ME/CFS, congenital and rheumatic heart disease.
-- ME/CFS has 1 commercial drug trial in 2021–2025 (a Chinese herbal granule, Heilongjiang Quanle, phase 4).
-  Only neonatal sepsis (0.2/yr) and rheumatic heart disease (0) are as low.
 - None of the 39 commercial long COVID drug trials (2020–2026) is led by a large drug company. Sponsors are
   small biotechs (e.g. argenx, Tonix, AIM ImmunoTech, Berlin Cures, ImmunityBio, Invivyd), stem-cell
   companies and supplement firms.
@@ -68,4 +100,5 @@ Innovation; Laboratorios Viñas) and 1 "other" (Terra Biological).
 - "Commercial" covers very different firms, from large pharma to supplement makers and stem-cell clinics.
 - Vaccine trials count as biologics. This pushes up pertussis, meningitis and hepatitis B.
 - Many cancer trials are led by Chinese hospitals (class OTHER), which lowers cancer commercial shares.
-- ClinicalTrials.gov only. ME/CFS counts are small, so its share is very uncertain (1 of 13).
+- ClinicalTrials.gov only. ME/CFS counts are small, so its share is very uncertain (1 commercial of 13 drug trials).
+- Weighting is a choice (made for the 176-disease page): an unweighted count gives cancers about 10 points more.

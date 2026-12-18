@@ -383,8 +383,11 @@
   v109: sex analysis on 176 (labels for the 56 coded by hand as best guesses; reads the interactive JSON; charts now
   interactive, `sex/sex_interactive.html`, classes `sxi-`, the PNGs old); ICTRP rescaled to the 176 chart with the
   existing exports only (user: no new ICTRP pulls); per-page link previews; thumbnails redrawn.
-  Still to do: Horizon Europe labels, sponsor_class (the commercial-sponsor comparison uses the 120's 10–30M DALY
-  diseases and unchecked searches; with 176: 27 diseases, measles out of trials; asked the user), other findings.
+  v110 (user's go-ahead): the commercial-sponsor comparison chart uses the 176 page's trials with their weights for every
+  row (`sponsor_class.py` default mode, `sponsor_trials_2026-12-18.csv`; 26 diseases with 10–30M DALYs, measles out, plus
+  all ME/CFS and long COVID); the per-year drug charts keep the 25 Nov pull (`--first-120`). Weighting lowers cancer
+  shares (multi-cancer company trials); README has both.
+  Still to do: Horizon Europe labels, other findings.
   The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
 
 ## Model citation (v93, user's request)

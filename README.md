@@ -108,7 +108,7 @@ Notes: [`expanded/ictrp/README.md`](expanded/ictrp/README.md)
 
 ### Long COVID and ME/CFS trials
 
-Long COVID trial starts peaked at 155 in 2023 and fell to 70 in 2025. ME/CFS stayed at 8–12 a year. Drug or biologic trials only: long COVID went from 47 in 2023 to 23 in 2025, and ME/CFS had 1–6 a year. In 2021–2025, 23% of long COVID drug trials had a commercial lead sponsor (32 of 141), and 8% of ME/CFS drug trials (1 of 13), against a median of 35% for 24 diseases with 10–30M DALYs.
+Long COVID trial starts peaked at 155 in 2023 and fell to 70 in 2025. ME/CFS stayed at 8–12 a year. Drug or biologic trials only: long COVID went from 47 in 2023 to 23 in 2025, and ME/CFS had 1–6 a year. Among 26 diseases with 10–30M DALYs, a median of 25% of drug trials in 2021–2025 had a commercial lead sponsor (weighted as on the 176-disease page; from 0% to 83%). Long COVID: 23%; ME/CFS: 10% (1 commercial trial).
 
 Page: https://data.howtosolveadisease.org/trials.html
 
@@ -122,9 +122,10 @@ Long COVID and ME/CFS trials per year, all trial types, commercial sponsor: [`an
 
 | File | What it is | Rows |
 |---|---|---|
-| [`analysis/sponsor_by_disease_2021-2025.csv`](analysis/sponsor_by_disease_2021-2025.csv) | Per disease: drug trials, commercial count and share, large-pharma-led trials. | 26 |
-| [`analysis/sponsor_by_year_2020-2026.csv`](analysis/sponsor_by_year_2020-2026.csv) | Drug trials and commercial trials per disease per start year. | 182 |
-| [`clinicaltrials/sponsor_trials_2026-11-25.csv`](clinicaltrials/sponsor_trials_2026-11-25.csv) | One row per drug trial per disease: lead sponsor, sponsor class, phase, title. | 13,865 |
+| [`analysis/sponsor_by_disease_2021-2025.csv`](analysis/sponsor_by_disease_2021-2025.csv) | Per disease (26 with 10–30M DALYs, long COVID, ME/CFS): drug trials, commercial count and share, large-pharma-led trials; weighted, with unweighted counts. | 28 |
+| [`analysis/sponsor_by_year_2020-2026.csv`](analysis/sponsor_by_year_2020-2026.csv) | Drug trials and commercial trials per disease per start year, from the pull of 25 Nov 2026 (the per-year charts show long COVID and ME/CFS). | 182 |
+| [`clinicaltrials/sponsor_trials_2026-12-18.csv`](clinicaltrials/sponsor_trials_2026-12-18.csv) | One row per drug trial per disease for the comparison chart: the 176-disease page's trials with their weights, lead sponsor, sponsor class, phase, title. | 10,107 |
+| [`clinicaltrials/sponsor_trials_2026-11-25.csv`](clinicaltrials/sponsor_trials_2026-11-25.csv) | Pull of 25 Nov 2026: one row per drug trial per disease (lead sponsor, sponsor class, phase, title). Input of the per-year charts. | 13,865 |
 | [`clinicaltrials/sponsor_all_types_2026-11-26.csv`](clinicaltrials/sponsor_all_types_2026-11-26.csv) | Every interventional long COVID and ME/CFS trial started 2020–2026, any type, with its lead sponsor class. | 662 |
 
 Notes: [`analysis/README.md`](analysis/README.md), [`analysis/sponsor_README.md`](analysis/sponsor_README.md)

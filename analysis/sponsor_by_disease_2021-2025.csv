@@ -1,27 +1,29 @@
-disease,group,dalys,drug_trials_2021_2025,commercial,non_commercial,commercial_share,non_commercial_with_industry_collaborator,large_pharma_led,commercial_per_year,non_commercial_per_year
-Long COVID,Long COVID,19800000,141,32,109,0.227,10,0,6.4,21.8
-ME/CFS,ME/CFS,17500000,13,1,12,0.077,1,0,0.2,2.4
-Rheumatic heart disease,NCD,14474876,10,0,10,0.0,0,0,0.0,2.0
-Neonatal sepsis,Maternal/neonatal,22682248,10,1,9,0.1,0,0,0.2,1.8
-Pertussis,Infectious,10130882,30,20,10,0.667,1,1,4.0,2.0
-Measles,Infectious,12478559,11,4,7,0.364,3,1,0.8,1.4
-Alcohol use disorders,NCD,18035984,142,20,122,0.141,6,5,4.0,24.4
-Meningitis,Infectious,17483150,30,14,16,0.467,0,3,2.8,3.2
-Opioid use disorders,NCD,12785780,111,21,90,0.189,6,5,4.2,18.0
-Congenital heart disease,NCD,26502676,40,3,37,0.075,5,0,0.6,7.4
-Hepatitis C,Infectious,11326662,34,8,26,0.235,3,1,1.6,5.2
-Atopic dermatitis,NCD,11063906,346,286,60,0.827,17,54,57.2,12.0
-Esophageal cancer,Cancer,14029973,297,104,193,0.35,37,22,20.8,38.6
-Hepatitis B,Infectious,15618747,234,139,95,0.594,12,23,27.8,19.0
-Schizophrenia,NCD,16952603,223,126,97,0.565,9,29,25.2,19.4
-Cervical cancer,Cancer,13261257,362,152,210,0.42,46,18,30.4,42.0
-Asthma,NCD,25846781,354,206,148,0.582,20,75,41.2,29.6
-Osteoarthritis,NCD,22357934,423,126,297,0.298,12,12,25.2,59.4
-Stomach cancer,Cancer,22493976,672,238,434,0.354,56,42,47.6,86.8
-Cardiomyopathy & myocarditis,NCD,11992296,141,63,78,0.447,6,17,12.6,15.6
-Pancreatic cancer,Cancer,12276311,802,317,485,0.395,108,53,63.4,97.0
-Epilepsy,NCD,15422825,151,69,82,0.457,11,1,13.8,16.4
-Leukemia,Cancer,12185735,1522,452,1070,0.297,259,102,90.4,214.0
-Colorectal cancer,Cancer,26154109,1324,414,910,0.313,112,85,82.8,182.0
-Liver cancer,Cancer,13923251,769,202,567,0.263,100,37,40.4,113.4
-Breast cancer,Cancer,24615156,1870,629,1241,0.336,272,140,125.8,248.2
+disease,group,dalys,drug_trials_2021_2025,commercial,non_commercial,commercial_share,non_commercial_with_industry_collaborator,large_pharma_led,commercial_per_year,non_commercial_per_year,drug_trials_unweighted,commercial_unweighted
+Long COVID,Long COVID,19800000,136.01,31.45,104.56,0.231,9.11,0,6.29,20.91,142,33
+ME/CFS,ME/CFS,17500000,10.42,1.0,9.42,0.096,1.0,0,0.2,1.88,13,1
+Schizophrenia,NCD,16952603,203.39,117.05,86.34,0.575,8.5,29.0,23.41,17.27,223,126
+Epilepsy,NCD,15422825,144.49,65.48,79.01,0.453,10.33,1.0,13.1,15.8,153,69
+Rheumatic heart disease,NCD,14474876,7.67,0,7.67,0.0,0,0,0.0,1.53,10,0
+Cardiomyopathy & myocarditis,NCD,11992296,119.68,57.2,62.48,0.478,5.11,16.5,11.44,12.5,139,63
+Congenital heart disease,NCD,26502676,29.84,3.0,26.84,0.101,3.17,0,0.6,5.37,40,3
+Asthma,NCD,25846781,327.15,195.65,131.5,0.598,20.0,73.4,39.13,26.3,354,206
+Alcohol use disorders,NCD,18035984,130.2,18.83,111.37,0.145,4.5,5.0,3.77,22.27,142,20
+Opioid use disorders,NCD,12785780,91.04,20.23,70.81,0.222,4.67,5.0,4.05,14.16,112,22
+Osteoarthritis,NCD,22357934,365.95,119.76,246.19,0.327,11.12,11.25,23.95,49.24,425,126
+Atopic dermatitis,NCD,11063906,340.48,281.23,59.25,0.826,17.0,53.5,56.25,11.85,347,287
+Breast cancer,Cancer,24615156,1565.3,441.05,1124.25,0.282,247.28,110.02,88.21,224.85,1869,627
+Colorectal cancer,Cancer,26154109,1008.41,217.29,791.12,0.215,90.59,44.6,43.46,158.22,1324,414
+Stomach cancer,Cancer,22493976,462.34,105.86,356.48,0.229,38.09,21.52,21.17,71.3,671,237
+Liver cancer,Cancer,13923251,662.97,151.73,511.24,0.229,90.04,29.57,30.35,102.25,769,202
+Pancreatic cancer,Cancer,12276311,558.94,149.12,409.82,0.267,86.24,16.87,29.82,81.96,803,318
+Cervical cancer,Cancer,13261257,233.66,70.99,162.67,0.304,29.33,9.19,14.2,32.53,361,151
+Esophageal cancer,Cancer,14029973,188.61,36.45,152.16,0.193,24.07,9.16,7.29,30.43,298,105
+Leukemia,Cancer,12185735,1327.56,388.94,938.62,0.293,232.45,91.76,77.79,187.72,1523,452
+Meningitis,Infectious,17483150,25.78,12.83,12.95,0.498,0,3.0,2.57,2.59,30,14
+Pertussis,Infectious,10130882,22.62,14.7,7.92,0.65,1.0,1.0,2.94,1.58,30,20
+Hepatitis B,Infectious,15618747,225.54,134.83,90.71,0.598,13.0,22.5,26.97,18.14,235,139
+Hepatitis C,Infectious,11326662,31.79,7.33,24.46,0.231,3.0,1.0,1.47,4.89,34,8
+Neonatal sepsis,Maternal/neonatal,22682248,7.1,1.0,6.1,0.141,0,0,0.2,1.22,10,1
+Hypertensive heart disease,NCD,28392007,4.0,0.0,4.0,0.0,0,0.0,0.0,0.8,16,2
+Edentulism (tooth loss),NCD,10059058,6.83,0,6.83,0.0,0,0,0.0,1.37,8,0
+Malnutrition (protein-energy),Nutritional,14067119,18.66,0.5,18.16,0.027,3.0,0,0.1,3.63,26,1

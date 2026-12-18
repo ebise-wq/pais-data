@@ -135,14 +135,19 @@ def per_year(version, kind, split, wide=False):
 
 
 def comparison(version):
+    # since 2026-12-18: the 176-disease page's trials (weighted), 10-30M DALYs, measles left out (no trials figure)
     rows = list(csv.DictReader(open("analysis/sponsor_by_disease_2021-2025.csv")))
-    rows.sort(key=lambda r: float(r["commercial_share"]))
+    rows.sort(key=lambda r: float(r["commercial_share"] or 0))
     n = len(rows)
     short = {"Cardiomyopathy & myocarditis": "Cardiomyopathy", "Congenital heart disease": "Congenital heart dis.",
              "Rheumatic heart disease": "Rheumatic heart dis.", "Alcohol use disorders": "Alcohol use disorder",
-             "Opioid use disorders": "Opioid use disorder"}
-    fig = plt.figure(figsize=(6, 9.6), facecolor="none")
-    top, bot = 0.835, 0.085
+             "Opioid use disorders": "Opioid use disorder", "Hypertensive heart disease": "Hypertensive heart dis.",
+             "Edentulism (tooth loss)": "Tooth loss", "Malnutrition (protein-energy)": "Malnutrition"}
+    FH = 9.6 + 0.29 * (n - 26)            # same height per row as the 26-row chart
+    fig = plt.figure(figsize=(6, FH), facecolor="none")
+    fy = lambda inch: 1 - inch / FH          # inches from the top -> figure fraction
+    fb = lambda inch: inch / FH              # inches from the bottom
+    top, bot = fy(9.6 * (1 - 0.835)), fb(9.6 * 0.085)
     a1 = fig.add_axes([0.385, bot, 0.27, top - bot])
     a2 = fig.add_axes([0.70, bot, 0.255, top - bot])
     for i, r in enumerate(rows):
@@ -150,7 +155,7 @@ def comparison(version):
         if hi:
             for a in (a1, a2):
                 a.axhspan(i - 0.5, i + 0.5, color=BAND, zorder=0, lw=0)
-        sh = float(r["commercial_share"])
+        sh = float(r["commercial_share"] or 0)
         a1.barh(i, sh * 100, height=0.62, color=SUNSET, zorder=2, lw=0)
         a1.text(sh * 100 + 2, i, f"{sh:.0%}", va="center", fontsize=10.5, color=INK if hi else MUTED)
         c, o = float(r["commercial_per_year"]), float(r["non_commercial_per_year"])
@@ -171,14 +176,15 @@ def comparison(version):
     a2.xaxis.set_minor_locator(NullLocator()); a2.grid(True, axis="x", color=GRID, lw=1, zorder=0)
     fig.text(0.385, top + 0.012, "Commercial %", fontsize=12, color=INK, va="bottom")
     fig.text(0.70, top + 0.012, "Trials per year", fontsize=12, color=INK, va="bottom")
-    fig.text(M, 0.962, "Commercial drug trials vs", fontsize=20, fontweight="bold", color=INK, va="baseline")
-    fig.text(M, 0.932, "diseases with a similar burden", fontsize=20, fontweight="bold", color=INK, va="baseline")
-    fig.text(M, 0.902, "Drug or biologic trials, 2021–2025. Disease burden 10–30M DALYs.", fontsize=12.5, color=MUTED, va="baseline")
-    fig.text(M, 0.875, "● Commercial sponsor", fontsize=12.5, color=SUNSET, va="baseline")
-    fig.text(M + 0.42, 0.875, "● Other sponsor", fontsize=12.5, color=OCEAN, va="baseline")
-    fig.text(M, 0.03, "DALYs: GBD 2023; ME/CFS, long COVID: Rozendal, 2026. ME/CFS burden model.",
+    fig.text(M, fy(9.6 * 0.038), "Commercial drug trials vs", fontsize=20, fontweight="bold", color=INK, va="baseline")
+    fig.text(M, fy(9.6 * 0.068), "diseases with a similar burden", fontsize=20, fontweight="bold", color=INK, va="baseline")
+    fig.text(M, fy(9.6 * 0.098), "Drug or biologic trials, 2021–2025. Disease burden 10–30M DALYs.", fontsize=12.5, color=MUTED, va="baseline")
+    fig.text(M, fy(9.6 * 0.125), "● Commercial sponsor", fontsize=12.5, color=SUNSET, va="baseline")
+    fig.text(M + 0.42, fy(9.6 * 0.125), "● Other sponsor", fontsize=12.5, color=OCEAN, va="baseline")
+    fig.text(M, fb(9.6 * 0.03), "DALYs: GBD 2023; ME/CFS, long COVID: Rozendal, 2026. ME/CFS burden model.",
              fontsize=9.5, color=MUTED, va="baseline")
-    fig.text(M, 0.012, "ClinicalTrials.gov, Nov 2026.", fontsize=9.5, color=MUTED, va="baseline")
+    fig.text(M, fb(9.6 * 0.012), "ClinicalTrials.gov, Dec 2026. Trials weighted as on the 176-disease page.", fontsize=9.5,
+             color=MUTED, va="baseline")
     add_credit(fig, version)
     save(fig, "analysis/sponsor_comparison.png")
 
@@ -188,4 +194,4 @@ for wide in (False, True):
     per_year("v8", "drug", True, wide)
     per_year("v6", "all", False, wide)
     per_year("v5", "all", True, wide)
-comparison("v7")
+comparison("v8")
