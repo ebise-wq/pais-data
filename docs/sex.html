@@ -675,8 +675,12 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .sxi-tw { overflow: auto; margin-top: 0.6rem; max-height: max(260px, calc(100svh - 14rem)); }
 .sxi table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
 .sxi th, .sxi td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); }
-.sxi th:first-child, .sxi td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
-.sxi thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+/* frozen first column: opaque (a see-through one let the scrolled numbers show through) and wrapping, so it can't fill
+   a phone screen; a thin line marks its edge */
+.sxi th:first-child, .sxi td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #18332b;
+  box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
+@media (min-width: 700px) { .sxi th:first-child, .sxi td:first-child { width: 14rem; } }
+.sxi thead th { position: sticky; top: 0; background: #18332b; z-index: 1; }
 .sxi thead th:first-child { z-index: 2; }
 .sxi th { color: var(--muted); font-weight: 500; }
 .sxi td.l { text-align: left; white-space: normal; min-width: 14rem; color: var(--muted); }
@@ -1060,7 +1064,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v116 · built 2026-12-18</span>
+  <span class="ver">v117 · built 2026-12-18</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

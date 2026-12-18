@@ -646,7 +646,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      with pme- so they don't clash with the page or the other fragment. Fonts and colours come from the
      page's tokens. -->
 <style>
-.pme { display: grid; gap: 1rem; min-width: 0; max-width: 900px; font: 400 15px/1.5 var(--f-body); color: var(--ink);
+.pme { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; max-width: 900px; font: 400 15px/1.5 var(--f-body); color: var(--ink);
   --me: #f2b880; --lc: #9fd8b5; }
 .pme [hidden] { display: none !important; }
 .pme-seg { display: inline-flex; justify-self: start; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); }
@@ -990,7 +990,7 @@ setTab(location.hash==="#pme-symptoms"?2:1);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v116 · built 2026-12-18</span>
+  <span class="ver">v117 · built 2026-12-18</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

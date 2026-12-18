@@ -646,7 +646,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      (DALYs, incl. ME/CFS and long COVID).
      Colours and fonts come from the page's tokens. Classes and ids start with py-. -->
 <style>
-.py { display: grid; gap: 1rem; min-width: 0; font-family: var(--f-body); }
+.py { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; font-family: var(--f-body); }
 .py-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1rem 0.9rem; min-width: 0; }
 .py-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.7rem; }
 .py-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); }
@@ -948,7 +948,7 @@ render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v116 · built 2026-12-18</span>
+  <span class="ver">v117 · built 2026-12-18</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

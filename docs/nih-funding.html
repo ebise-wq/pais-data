@@ -648,7 +648,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      legend. ME/CFS and long COVID are the four groups of the papers-vs-burden scatterplot. Classes and ids start with nfb- so they don't clash with the papers and trials fragment on the overview.
      The parts between more:start and more:end are shown on the topic page only. -->
 <style>
-.nfb { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
+.nfb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
 .nfb-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); align-items: start; }
 .nfb-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; }
 .nfb-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
@@ -678,7 +678,11 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .nfb-tw { overflow-x: auto; margin-top: 0.6rem; }
 .nfb table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
 .nfb th, .nfb td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); }
-.nfb th:first-child, .nfb td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+/* frozen first column: opaque (a see-through one let the scrolled numbers show through) and wrapping, so it can't fill
+   a phone screen; a thin line marks its edge */
+.nfb th:first-child, .nfb td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #18332b;
+  box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
+@media (min-width: 700px) { .nfb th:first-child, .nfb td:first-child { width: 14rem; } }
 .nfb th { color: var(--muted); font-weight: 500; }
 .nfb-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
 .nfb-notes li { margin-bottom: 0.3rem; }
@@ -1320,7 +1324,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v116 · built 2026-12-18</span>
+  <span class="ver">v117 · built 2026-12-18</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
