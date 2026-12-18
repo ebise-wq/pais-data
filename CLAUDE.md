@@ -209,6 +209,10 @@
   measured against the trend of the common worldwide diseases; the 30 "mainly low-income regions" diseases against the
   trend of all 120, or their own trend when common worldwide is hidden (legend toggles). `expanded/shortfalls.py`
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
+  v118 (user's request): the comparator-set card ("Does the choice of diseases matter?") is off the page (data kept in
+  `sens`); the shortfall list is titled "Diseases ranked by shortfall" (subtitle names papers or trials and the order)
+  and sits above the ME/CFS-by-country list; the legends of the scatter plots and the list have an "A fix exists"
+  button (`FIX`: own colour by default, legend dot green -> yellow `#f0dc6e` -> hidden; hiding leaves the trends as they are).
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
@@ -437,7 +441,7 @@
     the lowest text line (the source) with " · <version>" and draws the rule and credit under it.
   - Panel footers (v66, user's request, so a screenshot of one panel carries the credit): the page script adds a
     footer to every `[data-dl]` element and every `[data-foot]` element (panels without a download, e.g. the
-    comparator-set table, the global model's country table, the overview's two model cards): a small line
+    the global model's country table, the overview's two model cards): a small line
     "Data: <source> · <version>" (from `data-dl-source`, or the shorter `data-foot-source` when the download's source
     is too long for a phone, and `data-dl-ver`), then the credit row (`.pfoot`). Kept to two lines, about 45px, on
     phones from 375px wide: keep `data-foot-source` short (one line at ~330px, 0.78rem Inter), and the credit

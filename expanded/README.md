@@ -44,12 +44,13 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
   catalog site by the interactive charts below.
 - `burden_interactive.html` + `burden_interactive_2021-2025.json`: interactive charts on the catalog site
   (https://data.howtosolveadisease.org/burden-120.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
-  the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden), trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers-vs-burden scatterplot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
-  from `../burden_countries/`), the ME/CFS shortfall per country, shortfall rankings with 90% ranges, the
-  comparator-set table, and download buttons (the papers and trials shortfall rankings are one list with a
+  the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden; "A fix exists": own colour, yellow, hidden; v118), trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers-vs-burden scatterplot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
+  from `../burden_countries/`), the list "Diseases ranked by shortfall" with 90% ranges, the ME/CFS shortfall per
+  country, and download buttons (the papers and trials shortfall rankings are one list with a
   Papers / Trials switch). The per-disease counts, burden, groups and "mainly low-income regions"
   flag in the JSON were assembled in an earlier claude.ai session; since 2026-11-28 the shortfalls, ranges, ranks,
-  fits and comparator-set table are computed by `shortfalls.py` (see "Two trends" below).
+  fits and comparator-set table are computed by `shortfalls.py` (see "Two trends" below). The comparator-set table
+  ("Does the choice of diseases matter?") was taken off the page in v118 at the user's request; it stays in the JSON (`sens`).
 - `shortfalls.py`: rewrites those derived fields of the JSON. `--check` also runs the old method (one trend over
   all 120, no counting noise): ME/CFS papers 10.30× (7.41–14.65) and trials 7.67× (5.04–11.76), against the
   published 10.3× (7.5–14.5) and 7.7× (5.0–11.7); the small differences are random draws.

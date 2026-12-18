@@ -392,7 +392,7 @@ they are left off the national ME/CFS ranking. The points are drawn as rings and
 
 ## Shortfall list by country (added 2026-12-14)
 
-The "Largest papers shortfalls" list on the topic page has its own country picker and burden switch (they share the
+The "Diseases ranked by shortfall" list on the topic page (called "Largest papers shortfalls" before v118) has its own country picker and burden switch (they share the
 scatter plot's choice). For a country it lists every disease against that country's trend. `analyse.py` also gives
 the 120 diseases 90% ranges there (`rng` in the JSON), with the method used for ME/CFS above: bootstrap of the trend's
 diseases, burden from a lognormal fitted to the GBD 95% interval, count from Gamma(count + 0.5). They come from a second
