@@ -79,7 +79,7 @@
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v44">
+    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v45">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -91,21 +91,21 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v44">
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v45">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk-ctry"></div>
     <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country for details.</p>
   </div>
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v44">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v45">
     <h3 id="bvr-t-rk">Largest papers shortfalls</h3>
     <p class="bvr-sub" id="bvr-s-rk">All diseases, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div><div class="bvr-pk" id="bvr-pk2"><button type="button" class="bvr-sel" id="bvr-pick2" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop2" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view2" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
   </div>
-  <div class="bvr-card" data-foot data-dl-source="PubMed, ClinicalTrials.gov, GBD, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v44">
+  <div class="bvr-card" data-foot data-dl-source="PubMed, ClinicalTrials.gov, GBD, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v45">
     <h3>Does the choice of diseases matter?</h3>
     <p class="bvr-sub">All ME/CFS shortfall and rank, by comparator set.</p>
     <table class="bvr-sens" id="bvr-sens"></table>
@@ -124,7 +124,7 @@
       <li>The trend is rough. Burden explains a bit under half of the differences between diseases (R² 0.46 for papers, 0.43 for trials). A typical disease sits about 2.5 times (papers) or 3.3 times (trials) above or below the line; cancers mostly sit above it. The bars show the 90% range: they allow for uncertainty in the burden, in the line itself and in the counts (random seeds 2558632273 and 3208154413), and, where related topics were added (see below), in the samples behind them.</li>
       <li>Papers are counted by searching titles in PubMed, 2021–2025. Papers titled only “long COVID” are not counted for ME/CFS, so the ME/CFS shortfall is slightly too large. Trials are interventional trials on ClinicalTrials.gov only; trials in other registries are covered further down this page.</li>
       <li>Which diseases: every named disease in GBD 2023, without groups such as “other cardiovascular diseases”, injuries or risk factors. Low back pain and neck pain are left out as single symptoms. COVID-19 and pyoderma are left out because their searches found too many papers about something else. Each search was checked by reading a random sample of 25 titles (at least 80% had to be on topic), and wider searches were tried for the diseases furthest from the trend. Measles has papers but no trials figure: its trials are mostly combined vaccines (measles, mumps, rubella), so no trials search passed the check.</li>
-      <li>Research filed under other names: some research on a disease uses other words, for example valve surgery for valvular heart disease, or PTSD and OCD, which GBD counts as anxiety disorders. For 61 diseases and ME/CFS and long COVID, papers or trials on related topics like these were counted too. A random sample of each topic (40 titles, or 160 where the estimate was uncertain; 4,366 in all, read by one reader) was labelled by whether it was about the disease, and the topic adds its count times the share on topic. The pop-up shows how much this adds.</li>
+      <li>Research filed under other names: some research on a disease uses other words, for example valve surgery for valvular heart disease, or PTSD and OCD, which GBD counts as anxiety disorders. For 99 diseases and ME/CFS and long COVID, papers or trials on related topics like these were counted too. A random sample of each topic (40 titles, or 160 where the estimate was uncertain; 6,143 in all, read by one reader) was labelled by whether it was about the disease, and the topic adds its count times the share on topic. The pop-up shows how much this adds.</li>
       <li>Left out because their burden is not comparable between countries: hypertensive heart disease, sudden infant death syndrome and pressure ulcers. Countries record them on death certificates so differently that rich countries differ up to 24-fold, and published studies trace this to coding.</li>
       <li>“A fix exists”: for 19 diseases a cheap, proven fix exists (for example a vaccine or a cheap drug), and they are now rare in high-income countries (less than a tenth of the world rate). Their pop-up names the fix. Little research is not their main problem.</li>
       <li>Trials are counted with weights. A trial counts fully if its title names the disease; otherwise it counts the share of its listed conditions that match (a trial listing three conditions counts a third for each). This stops trials with many conditions from counting fully for each of them. For the 19 diseases checked (the 8 furthest below and 8 furthest above the trend, ME/CFS, tension-type headache and conduct disorder), a random 25 trials were read: at least 70% of the weighted count had to be on topic.</li>

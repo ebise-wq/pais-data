@@ -1,5 +1,59 @@
 {
 "rows": {
+"Abdominal hernia": {
+"papers": {
+"fields": [
+{
+"name": "hernia repair",
+"count": 143.0,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"q": "((hernioplasty[ti] OR herniorrhaphy[ti] OR \"hernia repair\"[ti]) NOT (hiatal[ti] OR hiatus[ti] OR diaphragmatic[ti])) NOT ((\"inguinal hernia\"[ti] OR \"inguinal hernias\"[ti] OR \"femoral hernia\"[ti] OR \"ventral hernia\"[ti] OR \"ventral hernias\"[ti] OR \"incisional hernia\"[ti] OR \"incisional hernias\"[ti] OR \"umbilical hernia\"[ti] OR \"abdominal wall hernia\"[ti] OR \"groin hernia\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Acute glomerulonephritis": {
 "papers": {
 "fields": [
@@ -506,6 +560,58 @@
 }
 },
 "All ME/CFS (classic + post-COVID)": {
+"papers": {
+"fields": [
+{
+"name": "chronic fatigue, PEM",
+"count": 37.2,
+"v": [
+0.0,
+0.0,
+0.5,
+0.5,
+0.0,
+0.0,
+0.5,
+0.5,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.5,
+0.5,
+0.0,
+0.5,
+0.5,
+0.0,
+0.0,
+1.0,
+0.0,
+0.5,
+0.0,
+0.5,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.5
+],
+"q": "((\"chronic fatigue\"[ti] OR \"post-exertional malaise\"[ti] OR \"postexertional malaise\"[ti] OR \"post-viral fatigue\"[ti] OR \"postviral fatigue\"[ti] OR \"post-infectious fatigue\"[ti] OR \"postinfectious fatigue\"[ti] OR myalgic[ti])) NOT (\"chronic fatigue syndrome\"[ti] OR \"myalgic encephalomyelitis\"[ti] OR \"myalgic encephalopathy\"[ti] OR \"ME/CFS\"[ti] OR \"CFS/ME\"[ti] OR \"systemic exertion intolerance\"[ti])"
+}
+],
+"overlap": []
+},
 "trials": {
 "fields": [
 {
@@ -551,6 +657,111 @@
 0.5,
 0.0,
 0.5,
+0.0
+]
+}
+],
+"overlap": []
+}
+},
+"Non-COVID (classic) ME/CFS": {
+"papers": {
+"fields": [
+{
+"name": "chronic fatigue, PEM",
+"count": 37.2,
+"v": [
+0.0,
+0.0,
+0.5,
+0.5,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+0.5,
+0.5,
+0.0,
+0.0,
+1.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0
+],
+"q": "((\"chronic fatigue\"[ti] OR \"post-exertional malaise\"[ti] OR \"postexertional malaise\"[ti] OR \"post-viral fatigue\"[ti] OR \"postviral fatigue\"[ti] OR \"post-infectious fatigue\"[ti] OR \"postinfectious fatigue\"[ti] OR myalgic[ti])) NOT (\"chronic fatigue syndrome\"[ti] OR \"myalgic encephalomyelitis\"[ti] OR \"myalgic encephalopathy\"[ti] OR \"ME/CFS\"[ti] OR \"CFS/ME\"[ti] OR \"systemic exertion intolerance\"[ti])"
+}
+],
+"overlap": []
+},
+"trials": {
+"fields": [
+{
+"name": "chronic fatigue, PEM",
+"count": 41.0,
+"v": [
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
 0.0
 ]
 }
@@ -559,32 +770,16 @@
 }
 },
 "Long COVID + non-COVID ME/CFS": {
-"trials": {
+"papers": {
 "fields": [
 {
 "name": "chronic fatigue, PEM",
-"count": 41.0,
+"count": 37.2,
 "v": [
 0.0,
 0.0,
-0.0,
-0.0,
-0.0,
-0.0,
 0.5,
-0.0,
-0.0,
-0.0,
-0.0,
-0.0,
 0.5,
-0.0,
-0.0,
-0.0,
-0.0,
-0.0,
-0.0,
-0.0,
 0.0,
 0.0,
 0.0,
@@ -597,21 +792,33 @@
 0.0,
 0.0,
 0.0,
+0.5,
+0.5,
+0.0,
+0.0,
+1.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
 0.0,
 0.0,
 0.5,
 0.0,
-0.5,
+0.0,
+0.0,
+0.0,
+0.0,
 0.0,
 0.5,
+0.0,
 0.0
-]
-}
 ],
-"overlap": []
+"q": "((\"chronic fatigue\"[ti] OR \"post-exertional malaise\"[ti] OR \"postexertional malaise\"[ti] OR \"post-viral fatigue\"[ti] OR \"postviral fatigue\"[ti] OR \"post-infectious fatigue\"[ti] OR \"postinfectious fatigue\"[ti] OR myalgic[ti])) NOT (\"chronic fatigue syndrome\"[ti] OR \"myalgic encephalomyelitis\"[ti] OR \"myalgic encephalopathy\"[ti] OR \"ME/CFS\"[ti] OR \"CFS/ME\"[ti] OR \"systemic exertion intolerance\"[ti])"
 },
-"papers": {
-"fields": [
 {
 "name": "after COVID-19, without 'long COVID'",
 "count": 2469.8,
@@ -661,9 +868,7 @@
 }
 ],
 "overlap": []
-}
 },
-"Non-COVID (classic) ME/CFS": {
 "trials": {
 "fields": [
 {
@@ -711,6 +916,106 @@
 0.0,
 0.0
 ]
+},
+{
+"name": "after COVID-19",
+"count": 29.2,
+"v": [
+1.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.5,
+0.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+0.5,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0
+]
+}
+],
+"overlap": []
+}
+},
+"Alzheimer's & other dementias": {
+"papers": {
+"fields": [
+{
+"name": "amyloid, tau, mild cognitive impairment",
+"count": 2199.2,
+"v": [
+0.5,
+0.5,
+1.0,
+0.5,
+0.5,
+0.0,
+0.5,
+0.5,
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+0.0,
+0.5,
+0.0,
+1.0,
+1.0,
+0.0,
+0.5,
+0.5,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.0,
+0.5,
+1.0,
+0.0,
+0.5,
+0.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.0
+],
+"q": "((\"amyloid-beta\"[ti] OR \"amyloid beta\"[ti] OR \"beta-amyloid\"[ti] OR tauopathy[ti] OR tauopathies[ti] OR \"mild cognitive impairment\"[ti] OR \"cognitive decline\"[ti] OR \"neurocognitive disorder\"[ti] OR \"neurocognitive disorders\"[ti])) NOT ((alzheimer*[ti] OR dementia*[ti]))"
 }
 ],
 "overlap": []
@@ -1220,6 +1525,60 @@
 ]
 }
 },
+"Aortic aneurysm": {
+"papers": {
+"fields": [
+{
+"name": "aortic repair",
+"count": 331.6,
+"v": [
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"q": "((\"endovascular aneurysm repair\"[ti] OR EVAR[ti] OR TEVAR[ti] OR \"thoracic endovascular\"[ti] OR \"aortic arch repair\"[ti] OR \"acute aortic syndrome\"[ti] OR \"aortic arch replacement\"[ti])) NOT ((\"aortic aneurysm\"[ti] OR \"aortic aneurysms\"[ti] OR \"aortic dissection\"[ti] OR \"aortic dissections\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Appendicitis": {
 "papers": {
 "fields": [
@@ -1379,6 +1738,114 @@
 "overlap": []
 }
 },
+"Asthma": {
+"papers": {
+"fields": [
+{
+"name": "wheeze",
+"count": 83.6,
+"v": [
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.5,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+0.0
+],
+"q": "(wheez*[ti]) NOT ((asthma*[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Atrial fibrillation": {
+"papers": {
+"fields": [
+{
+"name": "ablation, left atrial appendage",
+"count": 642.4,
+"v": [
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.5,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0
+],
+"q": "((\"left atrial appendage\"[ti] OR \"pulmonary vein isolation\"[ti] OR \"catheter ablation\"[ti])) NOT ((\"atrial fibrillation\"[ti] OR \"atrial flutter\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Benign prostatic hyperplasia": {
 "papers": {
 "fields": [
@@ -1428,6 +1895,60 @@
 1.0
 ],
 "q": "((TURP[ti] OR \"transurethral resection of the prostate\"[ti] OR HoLEP[ti] OR \"holmium laser enucleation\"[ti] OR \"prostatic urethral lift\"[ti] OR \"lower urinary tract symptoms\"[ti] OR \"prostate artery embolization\"[ti])) NOT (((\"benign prostatic hyperplasia\"[ti] OR \"benign prostatic hypertrophy\"[ti] OR \"benign prostatic obstruction\"[ti] OR \"benign prostatic enlargement\"[ti]) OR (BPH[ti])))"
+}
+],
+"overlap": []
+}
+},
+"Bipolar disorder": {
+"papers": {
+"fields": [
+{
+"name": "mania, lithium treatment",
+"count": 119.4,
+"v": [
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.5,
+1.0,
+1.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.0,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.5,
+0.5,
+1.0,
+0.0,
+0.5,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5
+],
+"q": "((mania[ti] OR manic[ti] OR \"manic episode\"[ti] OR \"lithium treatment\"[ti] OR \"lithium therapy\"[ti] OR \"lithium-treated\"[ti])) NOT (\"bipolar disorder\"[ti] OR \"bipolar disorders\"[ti] OR \"bipolar depression\"[ti] OR \"bipolar affective\"[ti] OR \"bipolar I\"[ti] OR \"bipolar II\"[ti] OR \"bipolar spectrum\"[ti] OR \"bipolar mania\"[ti] OR \"bipolar patients\"[ti] OR \"bipolar illness\"[ti])"
 }
 ],
 "overlap": []
@@ -2151,6 +2672,60 @@
 "overlap": []
 }
 },
+"Chlamydia": {
+"papers": {
+"fields": [
+{
+"name": "Chlamydia without its species",
+"count": 132.8,
+"v": [
+1.0,
+1.0,
+0.5,
+0.0,
+0.5,
+0.5,
+1.0,
+0.0,
+0.0,
+0.5,
+1.0,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.5,
+0.0,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.5,
+0.0
+],
+"q": "(chlamydia*[ti] NOT (pneumoniae[ti] OR psittaci[ti] OR abortus[ti] OR pecorum[ti] OR suis[ti] OR muridarum[ti])) NOT ((\"Chlamydia trachomatis\"[ti] OR \"chlamydial infection\"[ti] OR \"chlamydial infections\"[ti] OR \"chlamydia infection\"[ti] OR \"chlamydia infections\"[ti] OR \"genital chlamydia\"[ti] OR \"urogenital chlamydia\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Chronic kidney disease": {
 "papers": {
 "fields": [
@@ -2305,6 +2880,60 @@
 0.5
 ],
 "q": "(cocaine[ti]) NOT ((\"cocaine use disorder\"[ti] OR \"cocaine use disorders\"[ti] OR \"cocaine dependence\"[ti] OR \"cocaine addiction\"[ti] OR \"cocaine abuse\"[ti] OR \"cocaine-dependent\"[ti] OR \"crack cocaine\"[ti] OR \"cocaine users\"[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Colorectal cancer": {
+"papers": {
+"fields": [
+{
+"name": "colonoscopy, adenomas",
+"count": 686.2,
+"v": [
+1.0,
+1.0,
+0.5,
+1.0,
+0.5,
+1.0,
+0.0,
+0.5,
+0.5,
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.0,
+0.5,
+0.5,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+0.5,
+0.5,
+1.0,
+1.0
+],
+"q": "((colonoscopy[ti] OR \"colorectal adenoma\"[ti] OR \"colorectal adenomas\"[ti] OR \"colorectal polyp\"[ti] OR \"colorectal polyps\"[ti] OR \"adenoma detection\"[ti])) NOT (((\"colorectal cancer\"[ti] OR \"colorectal cancers\"[ti] OR \"colon cancer\"[ti] OR \"rectal cancer\"[ti] OR \"colorectal carcinoma\"[ti] OR \"colon carcinoma\"[ti] OR \"rectal carcinoma\"[ti] OR \"colorectal adenocarcinoma\"[ti] OR \"colorectal neoplasms\"[ti] OR \"colorectal liver metastases\"[ti]) OR (CRC[ti])))"
 }
 ],
 "overlap": []
@@ -2535,6 +3164,113 @@
 "overlap": []
 }
 },
+"Congenital heart disease": {
+"papers": {
+"fields": [
+{
+"name": "named defects",
+"count": 445.0,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.5,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0
+],
+"q": "((coarctation[ti] OR \"patent ductus arteriosus\"[ti] OR Ebstein[ti] OR \"truncus arteriosus\"[ti] OR \"atrioventricular septal defect\"[ti] OR \"double outlet right ventricle\"[ti])) NOT ((\"congenital heart disease\"[ti] OR \"congenital heart diseases\"[ti] OR \"congenital heart defect\"[ti] OR \"congenital heart defects\"[ti] OR \"tetralogy of Fallot\"[ti] OR \"hypoplastic left heart\"[ti] OR \"single ventricle\"[ti] OR \"transposition of the great arteries\"[ti] OR \"atrial septal defect\"[ti] OR \"ventricular septal defect\"[ti] OR \"Fontan\"[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Contact dermatitis": {
+"papers": {
+"fields": [
+{
+"name": "hand eczema, patch tests",
+"count": 128.8,
+"v": [
+1.0,
+0.5,
+0.5,
+1.0,
+0.5,
+1.0,
+0.0,
+1.0,
+0.5,
+0.0,
+0.5,
+0.5,
+0.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+0.5,
+1.0,
+0.5,
+1.0,
+0.5,
+1.0,
+1.0
+],
+"q": "((\"hand eczema\"[ti] OR \"hand dermatitis\"[ti] OR \"occupational dermatitis\"[ti] OR \"patch test\"[ti] OR \"patch testing\"[ti])) NOT ((\"contact dermatitis\"[ti] OR \"contact eczema\"[ti] OR \"contact allergy\"[ti] OR \"contact allergies\"[ti] OR \"allergic contact\"[ti] OR \"irritant dermatitis\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Crohn's disease": {
 "papers": {
 "fields": [
@@ -2589,6 +3325,114 @@
 "overlap": []
 }
 },
+"Dental caries": {
+"papers": {
+"fields": [
+{
+"name": "fillings and pulp treatment",
+"count": 368.2,
+"v": [
+1.0,
+1.0,
+0.5,
+1.0,
+0.0,
+0.5,
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+0.5,
+0.5,
+0.0,
+1.0,
+0.5,
+1.0,
+1.0
+],
+"q": "((\"dental restoration\"[ti] OR \"dental restorations\"[ti] OR \"composite restoration\"[ti] OR \"composite restorations\"[ti] OR \"glass ionomer\"[ti] OR pulpotomy[ti] OR \"pulp capping\"[ti] OR \"silver diamine fluoride\"[ti] OR \"fluoride varnish\"[ti])) NOT (((caries[ti] OR carious[ti]) OR \"tooth decay\"[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Depressive disorders": {
+"papers": {
+"fields": [
+{
+"name": "antidepressants",
+"count": 745.2,
+"v": [
+0.0,
+1.0,
+0.5,
+1.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.5,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.0,
+0.0,
+0.0,
+0.5,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+0.5,
+0.0,
+0.0,
+0.5,
+0.5
+],
+"q": "(antidepressant*[ti]) NOT ((depression[ti] OR depressive[ti]) NOT (\"respiratory depression\"[ti] OR \"ST depression\"[ti] OR \"ST-segment depression\"[ti] OR \"spreading depression\"[ti] OR \"inbreeding depression\"[ti] OR \"long-term depression\"[ti] OR \"myocardial depression\"[ti] OR \"bipolar depression\"[ti] OR \"freezing point depression\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Diarrheal diseases": {
 "papers": {
 "fields": [
@@ -2638,6 +3482,81 @@
 0.0
 ],
 "q": "((Campylobacter[ti] OR Cryptosporidium[ti] OR cryptosporidiosis[ti] OR Giardia[ti] OR giardiasis[ti] OR enterotoxigenic[ti] OR ETEC[ti] OR enteropathogenic[ti] OR \"Vibrio cholerae\"[ti] OR \"oral rehydration\"[ti])) NOT (((diarrhea[ti] OR diarrhoea[ti] OR diarrheal[ti] OR diarrhoeal[ti] OR gastroenteritis[ti] OR cholera[ti] OR rotavirus[ti] OR norovirus[ti] OR shigella*[ti] OR shigellosis[ti]) OR (\"clostridioides difficile\"[ti] OR \"clostridium difficile\"[ti])) NOT (chemotherapy-induced[ti] OR irritable[ti]))"
+}
+],
+"overlap": []
+},
+"trials": {
+"fields": [
+{
+"name": "diarrhoeal pathogens",
+"count": 2.0,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0
+]
+}
+],
+"overlap": []
+}
+},
+"Eating disorders": {
+"papers": {
+"fields": [
+{
+"name": "binge eating, disordered eating",
+"count": 370.4,
+"v": [
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+1.0,
+0.5,
+0.5,
+0.5,
+0.5,
+0.0,
+0.0,
+1.0,
+0.0,
+0.5,
+0.5,
+1.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+1.0,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5,
+0.5
+],
+"q": "((\"binge eating\"[ti] OR \"binge-eating\"[ti] OR ARFID[ti] OR \"avoidant/restrictive\"[ti] OR \"disordered eating\"[ti] OR anorexia[ti])) NOT ((\"anorexia nervosa\"[ti] OR \"bulimia nervosa\"[ti] OR \"bulimia\"[ti] OR \"eating disorder\"[ti] OR \"eating disorders\"[ti] OR \"binge eating disorder\"[ti]))"
 }
 ],
 "overlap": []
@@ -2743,6 +3662,168 @@
 0.0,
 0.0
 ]
+}
+],
+"overlap": []
+}
+},
+"Epilepsy": {
+"papers": {
+"fields": [
+{
+"name": "named epilepsy syndromes",
+"count": 354.0,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+0.5,
+0.5,
+0.5,
+0.5,
+0.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.5,
+0.0
+],
+"q": "((Dravet[ti] OR \"Lennox-Gastaut\"[ti] OR \"infantile spasms\"[ti] OR \"West syndrome\"[ti] OR anticonvulsant[ti] OR antiepileptic[ti] OR antiseizure[ti])) NOT (epilep*[ti] OR seizure*[ti])"
+}
+],
+"overlap": []
+}
+},
+"Esophageal cancer": {
+"papers": {
+"fields": [
+{
+"name": "Barrett's oesophagus",
+"count": 178.6,
+"v": [
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+0.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.0,
+0.5,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5
+],
+"q": "(barrett*[ti]) NOT (((\"esophageal cancer\"[ti] OR \"oesophageal cancer\"[ti] OR \"esophageal cancers\"[ti] OR \"esophageal squamous cell carcinoma\"[ti] OR \"oesophageal squamous cell carcinoma\"[ti] OR \"esophageal adenocarcinoma\"[ti] OR \"oesophageal adenocarcinoma\"[ti] OR \"esophageal carcinoma\"[ti] OR \"oesophageal carcinoma\"[ti]) OR (ESCC[ti])))"
+}
+],
+"overlap": []
+}
+},
+"Fatty liver disease (NAFLD/MASLD)": {
+"papers": {
+"fields": [
+{
+"name": "cirrhosis without its cause",
+"count": 2827.2,
+"v": [
+0.25,
+0.0,
+0.25,
+0.0,
+0.25,
+0.0,
+0.0,
+0.25,
+0.25,
+0.25,
+0.0,
+0.0,
+0.25,
+0.25,
+0.25,
+0.25,
+0.0,
+0.0,
+0.0,
+0.25,
+0.0,
+0.0,
+0.25,
+0.0,
+0.25,
+0.25,
+0.0,
+0.0,
+0.25,
+0.25,
+0.0,
+0.25,
+0.25,
+0.0,
+0.0,
+0.25,
+0.0,
+0.25,
+0.0,
+0.0
+],
+"q": "(cirrho*[ti] OR (\"liver failure\"[ti] OR \"portal hypertension\"[ti] OR variceal[ti] OR \"hepatic encephalopathy\"[ti] OR decompensated[ti])) NOT (((\"fatty liver\"[ti] OR \"steatohepatitis\"[ti] OR \"steatotic liver\"[ti]) OR (NAFLD[ti] OR NASH[ti] OR MASLD[ti] OR MASH[ti] OR MAFLD[ti])))"
 }
 ],
 "overlap": []
@@ -3067,6 +4148,60 @@
 "overlap": []
 }
 },
+"Glaucoma": {
+"papers": {
+"fields": [
+{
+"name": "intraocular pressure, trabeculectomy",
+"count": 334.8,
+"v": [
+1.0,
+0.0,
+0.5,
+0.0,
+1.0,
+0.5,
+0.0,
+1.0,
+0.5,
+1.0,
+0.0,
+0.0,
+0.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.5,
+1.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.0,
+1.0,
+1.0,
+0.5,
+0.5,
+0.0,
+1.0,
+0.5,
+1.0,
+0.5,
+0.5,
+1.0
+],
+"q": "((\"intraocular pressure\"[ti] OR trabeculectomy[ti] OR \"ocular hypertension\"[ti] OR \"minimally invasive glaucoma surgery\"[ti])) NOT ((glaucom*[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Gout": {
 "papers": {
 "fields": [
@@ -3116,6 +4251,60 @@
 0.0
 ],
 "q": "(hyperuric*[ti] OR \"urate-lowering\"[ti] OR allopurinol[ti] OR febuxostat[ti]) NOT ((gout[ti] OR gouty[ti]))"
+}
+],
+"overlap": []
+}
+},
+"HIV/AIDS": {
+"papers": {
+"fields": [
+{
+"name": "antiretrovirals, PrEP",
+"count": 907.4,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0
+],
+"q": "((antiretroviral[ti] OR antiretrovirals[ti] OR \"pre-exposure prophylaxis\"[ti] OR PrEP[ti] OR dolutegravir[ti] OR tenofovir[ti])) NOT (HIV[ti] OR \"human immunodeficiency virus\"[ti] OR \"acquired immunodeficiency syndrome\"[ti])"
 }
 ],
 "overlap": []
@@ -3284,6 +4473,58 @@
 }
 },
 "Hookworm": {
+"papers": {
+"fields": [
+{
+"name": "soil-transmitted helminths",
+"count": 98.6,
+"v": [
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+1.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333
+],
+"q": "((\"soil-transmitted helminth\"[ti] OR \"soil-transmitted helminths\"[ti] OR \"soil transmitted helminth\"[ti] OR \"soil transmitted helminths\"[ti] OR STH[ti] OR geohelminth[ti] OR geohelminths[ti] OR \"intestinal helminth\"[ti] OR \"intestinal helminths\"[ti] OR \"intestinal nematode\"[ti] OR \"intestinal nematodes\"[ti])) NOT ((hookworm*[ti] OR ancylostom*[ti] OR necator[ti]))"
+}
+],
+"overlap": []
+},
 "trials": {
 "fields": [
 {
@@ -3436,6 +4677,60 @@
 0.2,
 0.2
 ]
+}
+],
+"overlap": []
+}
+},
+"Infertility": {
+"papers": {
+"fields": [
+{
+"name": "assisted reproduction steps",
+"count": 716.0,
+"v": [
+1.0,
+1.0,
+0.5,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.5,
+1.0,
+0.0
+],
+"q": "((\"embryo transfer\"[ti] OR \"ovarian stimulation\"[ti] OR \"frozen embryo\"[ti] OR \"oocyte retrieval\"[ti] OR \"poor ovarian response\"[ti] OR \"recurrent implantation failure\"[ti] OR azoospermia[ti] OR oligozoospermia[ti] OR \"semen quality\"[ti])) NOT (((infertility[ti] OR infertile[ti] OR subfertility[ti] OR subfertile[ti] OR IVF[ti] OR ICSI[ti]) OR (\"in vitro fertilization\"[ti] OR \"in vitro fertilisation\"[ti] OR \"intracytoplasmic sperm injection\"[ti] OR \"assisted reproduction\"[ti] OR \"assisted reproductive technology\"[ti] OR \"assisted reproductive technologies\"[ti])))"
 }
 ],
 "overlap": []
@@ -3916,6 +5211,57 @@
 2
 ]
 ]
+},
+"trials": {
+"fields": [
+{
+"name": "PCI and atherosclerosis",
+"count": 170.2,
+"v": [
+0.3333,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.0,
+0.0,
+1.0,
+0.3333,
+0.3333,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.3333,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.3333
+]
+}
+],
+"overlap": []
 }
 },
 "Laryngeal cancer": {
@@ -4190,6 +5536,60 @@
 0.0,
 0.3333
 ]
+}
+],
+"overlap": []
+}
+},
+"Leukemia": {
+"papers": {
+"fields": [
+{
+"name": "CAR-T",
+"count": 1510.4,
+"v": [
+0.3333,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.3333,
+0.0,
+0.3333,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.3333,
+0.0,
+0.0,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.3333,
+0.0,
+1.0
+],
+"q": "((\"CAR-T\"[ti] OR \"CAR T\"[ti] OR \"chimeric antigen receptor\"[ti])) NOT ((leukemia*[ti] OR leukaemia*[ti]))"
 }
 ],
 "overlap": []
@@ -4472,6 +5872,57 @@
 }
 ],
 "overlap": []
+},
+"trials": {
+"fields": [
+{
+"name": "after COVID-19",
+"count": 29.2,
+"v": [
+1.0,
+0.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.5,
+0.5,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+0.5,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0
+]
+}
+],
+"overlap": []
 }
 },
 "Lower respiratory infections": {
@@ -4574,6 +6025,257 @@
 1.0,
 0.5
 ]
+}
+],
+"overlap": []
+}
+},
+"Lung cancer": {
+"papers": {
+"fields": [
+{
+"name": "lung nodules",
+"count": 413.8,
+"v": [
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.5
+],
+"q": "((\"pulmonary nodule\"[ti] OR \"pulmonary nodules\"[ti] OR \"lung nodule\"[ti] OR \"lung nodules\"[ti])) NOT (((\"lung cancer\"[ti] OR \"lung cancers\"[ti] OR \"lung adenocarcinoma\"[ti] OR \"lung squamous cell carcinoma\"[ti] OR \"non-small cell lung\"[ti] OR \"non-small-cell lung\"[ti] OR \"small cell lung\"[ti] OR \"small-cell lung\"[ti] OR \"lung carcinoma\"[ti] OR \"pulmonary adenocarcinoma\"[ti]) OR (NSCLC[ti] OR SCLC[ti])))"
+}
+],
+"overlap": []
+}
+},
+"Lymphatic filariasis": {
+"papers": {
+"fields": [
+{
+"name": "filarial",
+"count": 54.4,
+"v": [
+0.0,
+0.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.5,
+0.5,
+0.5,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.5,
+0.0,
+1.0,
+0.0,
+0.5,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0
+],
+"q": "(filaria*[ti]) NOT (((\"lymphatic filariasis\"[ti]) OR (elephantiasis[ti] OR wuchereria[ti] OR brugia[ti])))"
+}
+],
+"overlap": []
+}
+},
+"Macular degeneration": {
+"papers": {
+"fields": [
+{
+"name": "anti-VEGF, neovascularisation",
+"count": 788.6,
+"v": [
+1.0,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.3333,
+0.0,
+0.0,
+1.0,
+1.0,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.0
+],
+"q": "((\"choroidal neovascularization\"[ti] OR \"choroidal neovascularisation\"[ti] OR intravitreal[ti] OR \"anti-VEGF\"[ti] OR ranibizumab[ti] OR aflibercept[ti] OR faricimab[ti])) NOT (((\"macular degeneration\"[ti] OR \"age-related maculopathy\"[ti] OR \"geographic atrophy\"[ti]) OR (AMD[ti] OR nAMD[ti])))"
+}
+],
+"overlap": []
+}
+},
+"Malnutrition (protein-energy)": {
+"papers": {
+"fields": [
+{
+"name": "wasting, therapeutic food",
+"count": 4.4,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"q": "((\"child wasting\"[ti] OR \"ready-to-use therapeutic food\"[ti] OR RUTF[ti] OR \"therapeutic feeding\"[ti] OR \"acute malnutrition\"[ti] OR \"severe acute malnutrition\"[ti])) NOT ((malnutrition[ti] OR undernutrition[ti] OR malnourished[ti] OR undernourished[ti] OR kwashiorkor[ti] OR marasmus[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Maternal hemorrhage": {
+"papers": {
+"fields": [
+{
+"name": "uterotonics, atony",
+"count": 22.8,
+"v": [
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+0.5
+],
+"q": "((\"uterine atony\"[ti] OR uterotonic[ti] OR uterotonics[ti] OR carbetocin[ti])) NOT (((\"postpartum hemorrhage\"[ti] OR \"postpartum haemorrhage\"[ti] OR \"post-partum hemorrhage\"[ti] OR \"post-partum haemorrhage\"[ti] OR \"obstetric hemorrhage\"[ti] OR \"obstetric haemorrhage\"[ti] OR \"placenta previa\"[ti] OR \"placental abruption\"[ti] OR \"antepartum hemorrhage\"[ti] OR \"antepartum haemorrhage\"[ti]) OR (PPH[ti])))"
 }
 ],
 "overlap": []
@@ -5339,6 +7041,58 @@
 }
 },
 "Neonatal encephalopathy": {
+"papers": {
+"fields": [
+{
+"name": "cooling, resuscitation, neonatal seizures",
+"count": 188.6,
+"v": [
+1.0,
+1.0,
+0.5,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+0.5,
+1.0,
+1.0
+],
+"q": "((\"therapeutic hypothermia\"[ti] OR \"neonatal resuscitation\"[ti] OR \"newborn resuscitation\"[ti] OR \"neonatal seizure\"[ti] OR \"neonatal seizures\"[ti] OR \"Helping Babies Breathe\"[ti])) NOT ((\"hypoxic-ischemic encephalopathy\"[ti] OR \"hypoxic ischemic encephalopathy\"[ti] OR \"hypoxic-ischaemic encephalopathy\"[ti] OR \"neonatal encephalopathy\"[ti] OR \"birth asphyxia\"[ti] OR \"perinatal asphyxia\"[ti] OR \"neonatal asphyxia\"[ti]))"
+}
+],
+"overlap": []
+},
 "trials": {
 "fields": [
 {
@@ -5828,6 +7582,167 @@
 "overlap": []
 }
 },
+"Otitis media": {
+"papers": {
+"fields": [
+{
+"name": "ear tubes, middle ear effusion",
+"count": 39.0,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0
+],
+"q": "((tympanostomy[ti] OR \"ventilation tube\"[ti] OR \"ventilation tubes\"[ti] OR \"middle ear effusion\"[ti] OR grommets[ti])) NOT ((\"otitis media\"[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Parkinson's disease": {
+"papers": {
+"fields": [
+{
+"name": "synuclein research",
+"count": 1064.6,
+"v": [
+0.5,
+1.0,
+0.0,
+1.0,
+0.5,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.5,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0
+],
+"q": "((synuclein[ti] OR \"alpha-synuclein\"[ti] OR synucleinopathy[ti] OR synucleinopathies[ti] OR levodopa[ti] OR \"deep brain stimulation\"[ti])) NOT (parkinson*[ti])"
+}
+],
+"overlap": []
+}
+},
+"Pelvic organ prolapse": {
+"papers": {
+"fields": [
+{
+"name": "prolapse surgery and pessaries",
+"count": 118.6,
+"v": [
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.5,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"q": "((sacrocolpopexy[ti] OR colpocleisis[ti] OR pessary[ti] OR pessaries[ti] OR sacrospinous[ti])) NOT ((\"pelvic organ prolapse\"[ti] OR \"uterine prolapse\"[ti] OR \"vaginal prolapse\"[ti] OR \"vaginal vault prolapse\"[ti] OR \"genital prolapse\"[ti] OR \"uterovaginal prolapse\"[ti]) OR (cystocele[ti] OR rectocele[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Peptic ulcer disease": {
 "papers": {
 "fields": [
@@ -6193,6 +8108,48 @@
 ]
 }
 },
+"Pneumoconiosis": {
+"papers": {
+"fields": [
+{
+"name": "coal workers' disease",
+"count": 5.6,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+0.5,
+0.5,
+0.5
+],
+"q": "((\"coal workers\"[ti] OR \"black lung\"[ti] OR \"progressive massive fibrosis\"[ti])) NOT ((pneumoconiosis[ti] OR pneumoconioses[ti] OR silicosis[ti] OR asbestosis[ti] OR berylliosis[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Presbyopia": {
 "papers": {
 "fields": [
@@ -6351,6 +8308,114 @@
 "overlap": []
 }
 },
+"Preterm birth complications": {
+"papers": {
+"fields": [
+{
+"name": "preterm complications",
+"count": 2379.8,
+"v": [
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0
+],
+"q": "((\"necrotizing enterocolitis\"[ti] OR \"necrotising enterocolitis\"[ti] OR \"neonatal respiratory distress\"[ti] OR \"respiratory distress syndrome\"[ti] OR \"intraventricular hemorrhage\"[ti] OR \"intraventricular haemorrhage\"[ti] OR surfactant[ti] OR \"low birth weight\"[ti] OR \"neonatal intensive care\"[ti] OR NICU[ti])) NOT ((\"preterm birth\"[ti] OR \"preterm births\"[ti] OR \"preterm infant\"[ti] OR \"preterm infants\"[ti] OR \"preterm neonates\"[ti] OR \"preterm neonate\"[ti] OR \"preterm labor\"[ti] OR \"preterm labour\"[ti] OR \"prematurity\"[ti] OR \"premature infant\"[ti] OR \"premature infants\"[ti] OR \"very low birth weight\"[ti] OR \"extremely preterm\"[ti] OR \"very preterm\"[ti] OR \"preterm delivery\"[ti] OR \"bronchopulmonary dysplasia\"[ti] OR \"retinopathy of prematurity\"[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Prostate cancer": {
+"papers": {
+"fields": [
+{
+"name": "prostatectomy, PSA, PSMA",
+"count": 959.6,
+"v": [
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"q": "((\"radical prostatectomy\"[ti] OR PSMA[ti] OR \"prostate biopsy\"[ti] OR \"prostate-specific antigen\"[ti] OR \"prostate specific antigen\"[ti])) NOT ((\"prostate cancer\"[ti] OR \"prostate cancers\"[ti] OR \"prostatic cancer\"[ti] OR \"prostate carcinoma\"[ti] OR \"prostatic carcinoma\"[ti] OR \"prostate adenocarcinoma\"[ti] OR \"prostatic adenocarcinoma\"[ti] OR \"prostatic neoplasms\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Pulmonary arterial hypertension": {
 "papers": {
 "fields": [
@@ -6400,6 +8465,60 @@
 1.0
 ],
 "q": "((\"pulmonary hypertension\"[ti])) NOT ((\"pulmonary arterial hypertension\"[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Refractive error (myopia etc.)": {
+"papers": {
+"fields": [
+{
+"name": "glasses and contact lenses",
+"count": 347.2,
+"v": [
+0.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+0.0
+],
+"q": "((spectacle[ti] OR spectacles[ti] OR eyeglasses[ti] OR eyeglass[ti] OR \"contact lens\"[ti] OR \"contact lenses\"[ti] OR orthokeratology[ti])) NOT (((myopia[ti] OR myopic[ti] OR hyperopia[ti] OR hypermetropia[ti] OR astigmatism[ti] OR ametropia[ti] OR anisometropia[ti]) OR (\"refractive error\"[ti] OR \"refractive errors\"[ti])))"
 }
 ],
 "overlap": []
@@ -6678,6 +8797,60 @@
 ]
 }
 },
+"Schistosomiasis": {
+"papers": {
+"fields": [
+{
+"name": "praziquantel",
+"count": 37.0,
+"v": [
+0.0,
+0.3333,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.0,
+1.0,
+1.0,
+0.3333,
+0.0,
+0.3333,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.3333,
+1.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.0,
+1.0
+],
+"q": "(praziquantel[ti]) NOT ((schistosom*[ti] OR bilharzia*[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Schizophrenia": {
 "papers": {
 "fields": [
@@ -6838,6 +9011,167 @@
 }
 ],
 "overlap": []
+}
+},
+"Stomach cancer": {
+"papers": {
+"fields": [
+{
+"name": "H. pylori",
+"count": 1115.4,
+"v": [
+0.0,
+0.0,
+0.3333,
+1.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.0,
+0.0
+],
+"q": "((\"Helicobacter pylori\"[ti] OR \"H. pylori\"[ti] OR \"H pylori\"[ti])) NOT ((\"gastric cancer\"[ti] OR \"gastric cancers\"[ti] OR \"stomach cancer\"[ti] OR \"gastric carcinoma\"[ti] OR \"gastric adenocarcinoma\"[ti] OR \"gastroesophageal junction adenocarcinoma\"[ti]))"
+}
+],
+"overlap": []
+}
+},
+"Stroke": {
+"papers": {
+"fields": [
+{
+"name": "brain ischaemia, aneurysm, thrombectomy",
+"count": 1571.2,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+0.5
+],
+"q": "((\"cerebral ischemia\"[ti] OR \"cerebral ischaemia\"[ti] OR \"brain ischemia\"[ti] OR \"brain ischaemia\"[ti] OR \"large vessel occlusion\"[ti] OR \"intracranial aneurysm\"[ti] OR \"intracranial aneurysms\"[ti] OR \"cerebral aneurysm\"[ti] OR \"cerebral aneurysms\"[ti] OR \"mechanical thrombectomy\"[ti] OR \"endovascular thrombectomy\"[ti])) NOT (((stroke[ti] OR strokes[ti]) OR (\"cerebral infarction\"[ti] OR \"intracerebral hemorrhage\"[ti] OR \"intracerebral haemorrhage\"[ti] OR \"subarachnoid hemorrhage\"[ti] OR \"subarachnoid haemorrhage\"[ti] OR \"cerebrovascular accident\"[ti])) NOT (\"stroke volume\"[ti] OR \"heat stroke\"[ti] OR \"heatstroke\"[ti]))"
+},
+{
+"name": "atherosclerosis",
+"count": 2771.6,
+"v": [
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+1.0,
+0.3333,
+0.0,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.0,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+1.0,
+0.0,
+0.3333,
+0.3333,
+0.3333,
+0.0,
+0.3333,
+0.3333,
+1.0,
+1.0,
+0.3333,
+1.0
+],
+"q": "((atherosclerosis[ti] OR atherosclerotic[ti] OR \"atherosclerotic cardiovascular disease\"[ti] OR ASCVD[ti])) NOT (((stroke[ti] OR strokes[ti]) OR (\"cerebral infarction\"[ti] OR \"intracerebral hemorrhage\"[ti] OR \"intracerebral haemorrhage\"[ti] OR \"subarachnoid hemorrhage\"[ti] OR \"subarachnoid haemorrhage\"[ti] OR \"cerebrovascular accident\"[ti])) NOT (\"stroke volume\"[ti] OR \"heat stroke\"[ti] OR \"heatstroke\"[ti]))"
+}
+],
+"overlap": [
+[
+15.6,
+0,
+1
+]
+]
 }
 },
 "Tension-type headache": {
@@ -7065,6 +9399,60 @@
 "overlap": []
 }
 },
+"Thyroid cancer": {
+"papers": {
+"fields": [
+{
+"name": "thyroid nodules",
+"count": 457.6,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.5,
+0.5,
+0.5,
+1.0,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0
+],
+"q": "((\"thyroid nodule\"[ti] OR \"thyroid nodules\"[ti])) NOT ((\"thyroid cancer\"[ti] OR \"thyroid cancers\"[ti] OR \"thyroid carcinoma\"[ti] OR \"papillary thyroid\"[ti] OR \"follicular thyroid carcinoma\"[ti] OR \"anaplastic thyroid\"[ti] OR \"medullary thyroid\"[ti] OR \"differentiated thyroid\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Trichuriasis": {
 "papers": {
 "fields": [
@@ -7165,6 +9553,60 @@
 0.0,
 0.0
 ]
+}
+],
+"overlap": []
+}
+},
+"Type 1 diabetes": {
+"papers": {
+"fields": [
+{
+"name": "insulin pumps, closed loop, DKA",
+"count": 703.2,
+"v": [
+0.0,
+0.0,
+0.5,
+1.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.5,
+0.0,
+0.5,
+1.0,
+0.0,
+0.0,
+0.5,
+0.0,
+0.5,
+1.0,
+0.0,
+0.0,
+0.5,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.0,
+1.0,
+0.5,
+0.0,
+0.0,
+0.0,
+0.0,
+1.0
+],
+"q": "((\"closed-loop\"[ti] OR \"artificial pancreas\"[ti] OR \"insulin pump\"[ti] OR \"insulin pumps\"[ti] OR \"automated insulin delivery\"[ti] OR \"diabetic ketoacidosis\"[ti] OR \"islet transplantation\"[ti])) NOT ((\"type 1 diabetes\"[ti] OR \"type I diabetes\"[ti] OR \"type 1 diabetic\"[ti] OR \"type I diabetic\"[ti] OR \"insulin-dependent diabetes\"[ti] OR \"juvenile diabetes\"[ti] OR T1D[ti] OR T1DM[ti]) NOT \"non-insulin-dependent\"[ti])"
 }
 ],
 "overlap": []
@@ -7381,6 +9823,60 @@
 "overlap": []
 }
 },
+"Uterine fibroids": {
+"papers": {
+"fields": [
+{
+"name": "myomectomy",
+"count": 96.4,
+"v": [
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5
+],
+"q": "(myomectom*[ti]) NOT ((\"uterine fibroid\"[ti] OR \"uterine fibroids\"[ti] OR \"uterine leiomyoma\"[ti] OR \"uterine leiomyomas\"[ti] OR \"uterine myoma\"[ti] OR \"uterine myomas\"[ti] OR \"fibroids\"[ti] OR \"leiomyomata\"[ti]))"
+}
+],
+"overlap": []
+}
+},
 "Valvular heart disease (non-rheumatic)": {
 "papers": {
 "fields": [
@@ -7543,6 +10039,57 @@
 2
 ]
 ]
+},
+"trials": {
+"fields": [
+{
+"name": "valve procedures",
+"count": 20.8,
+"v": [
+1.0,
+0.5,
+0.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+0.5,
+0.0,
+1.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+1.0,
+0.5,
+1.0,
+1.0,
+1.0,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0,
+0.0,
+0.5,
+0.0,
+1.0,
+1.0,
+0.5,
+0.5,
+0.0,
+1.0,
+0.0,
+1.0,
+1.0,
+1.0
+]
+}
+],
+"overlap": []
 }
 }
 },

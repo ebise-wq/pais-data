@@ -197,48 +197,50 @@ The world row here gives 13.5× (10.0–18.6); the chart's "All countries" row u
 Since 2026-12-18 the chart counts research filed under related terms (the match check, `../expanded/README.md`) and
 leaves out hypertensive heart disease, sudden infant death syndrome and pressure ulcers. For the countries:
 - `fetch.py --fields` counts every sampled related topic for each country and the EU, without the titles the disease's
-  own search finds (`field_papers_by_country_2026-12-18.csv`, 2,133 rows; same PubMed method as the own searches).
+  own search finds (`field_papers_by_country_2026-12-18.csv`, 3,321 rows; same PubMed method as the own searches; round 3 of the match
+  check added the topics first left unread).
 - Each topic adds its country count × the share on topic from the world sample. Titles that two topics share are
   counted for the world only; for a country they are scaled by its share of the first topic.
 - These extras are point estimates: the ranges below (the world row too) include the noise of the counts but not the
-  uncertainty of the labelled samples. The papers-vs-burden scatterplot's own world figure includes both and comes out
-  the same here (13.7×, 9.5–19.6).
-- Effect: most countries' trends rose, as the world trend did (other diseases gained papers; all ME/CFS gained none,
-  since its related topics were too small to read). So the ME/CFS shortfall rose in every country by about the same
-  factor as in the world (10.4× → 13.7×), and the order of the countries barely changed.
+  uncertainty of the labelled samples. The papers-vs-burden scatterplot's own world figure includes both: 13.6×
+  (9.5–19.2), against 13.5× (9.5–19.4) here.
+- Effect: most countries' trends rose, as the world trend did (other diseases gained papers; all ME/CFS gained few:
+  its related topic, "chronic fatigue" and "post-exertional malaise" without ME/CFS in the title, is mostly about
+  fatigue in other diseases and adds about 9 papers a year worldwide). So the ME/CFS shortfall rose in every country by
+  about the same factor as in the world (10.4× → 13.6×), and the order of the countries barely changed.
 
-All ME/CFS papers 2021–2025 (whole counting), its shortfall against the country's own common-worldwide trend with
-global burden (90% range), its rank among the 173 diseases + itself, and the shortfall with national burden:
+All ME/CFS papers 2021–2025 (whole counting, with its related topic), its shortfall against the country's own
+common-worldwide trend with global burden (90% range), its rank among the 173 diseases + itself, and the shortfall with national burden:
 
 | Country | ME/CFS papers | Shortfall (global burden) | Rank | Shortfall (national burden) |
 |---|---|---|---|---|
-| India | 11 | 47.6× (27.6–93.4) | 1 | – |
-| China | 104 | 30.3× (19.3–48.4) | 3 | – |
-| Brazil | 9 | 27.9× (15.5–57.6) | 1 | – |
-| Italy | 27 | 25.0× (16.0–41.5) | 4 | 26.3× (17.1–42.7) |
-| Finland | 3 | 21.6× (9.9–77.2) | 4 | 19.7× (9.1–64.6) |
-| South Korea | 19 | 20.2× (11.8–37.0) | 4 | 21.8× (13.6–38.7) |
-| Japan | 43 | 16.8× (10.7–28.2) | 6 | 15.5× (10.2–24.1) |
-| France | 24 | 16.5× (10.3–28.0) | 6 | 16.7× (10.7–27.9) |
-| Switzerland | 14 | 15.9× (9.5–29.7) | 4 | 17.1× (10.4–32.1) |
-| World (all papers) | 1,084 | 13.7× (9.5–19.6) | 4 | – |
-| Denmark | 16 | 11.4× (6.7–21.5) | 10 | 10.6× (6.2–19.2) |
-| United States | 303 | 11.0× (7.7–15.9) | 7 | 10.4× (7.6–14.3) |
-| Canada | 53 | 9.6× (6.4–15.1) | 7 | 8.9× (6.0–13.8) |
-| European Union | 330 | 9.3× (6.6–13.6) | 8 | 8.9× (6.5–12.7) |
-| Ireland | 9 | 9.1× (5.2–18.8) | 9 | 9.2× (5.2–18.9) |
-| Belgium | 19 | 8.2× (5.0–14.6) | 12 | 8.0× (5.0–13.8) |
-| Sweden | 28 | 8.1× (5.0–13.9) | 15 | 8.1× (5.2–13.1) |
-| Israel | 14 | 7.3× (4.4–13.5) | 16 | 8.4× (5.1–15.4) |
-| Germany | 97 | 6.8× (4.5–10.5) | 19 | 6.2× (4.3–9.2) |
-| Spain | 69 | 6.7× (4.5–10.3) | 18 | 6.8× (4.7–10.2) |
-| Netherlands | 63 | 5.4× (3.5–8.7) | 28 | 5.7× (3.8–8.6) |
-| United Kingdom | 176 | 5.4× (3.8–8.1) | 18 | 4.8× (3.5–6.9) |
-| Poland | 36 | 5.2× (3.4–8.4) | 33 | 4.8× (3.3–7.3) |
-| Australia | 93 | 4.7× (3.2–7.2) | 16 | 4.5× (3.1–6.5) |
-| Austria | 27 | 4.2× (2.7–7.1) | 40 | 4.5× (2.9–7.4) |
-| New Zealand | 21 | 2.4× (1.5–4.1) | 47 | 2.2× (1.4–3.8) |
-| Norway | 50 | 1.9× (1.2–3.2) | 59 | 1.9× (1.2–3.1) |
+| India | 11 | 49.2× (28.7–94.4) | 1 | – |
+| China | 108 | 30.0× (19.2–47.9) | 3 | – |
+| Brazil | 10 | 26.1× (14.9–52.0) | 2 | – |
+| Italy | 29 | 24.1× (15.5–39.6) | 5 | 25.4× (16.7–40.8) |
+| South Korea | 21 | 18.8× (11.1–33.8) | 4 | 20.4× (12.3–35.5) |
+| Japan | 43 | 17.4× (11.1–29.0) | 6 | 16.0× (10.6–24.9) |
+| Finland | 4 | 17.3× (8.5–51.4) | 7 | 15.7× (7.6–44.1) |
+| Switzerland | 14 | 16.4× (9.9–30.4) | 4 | 17.8× (10.8–33.0) |
+| France | 26 | 15.8× (9.9–26.3) | 6 | 16.0× (10.1–26.1) |
+| World (all papers) | 1,128 | 13.5× (9.5–19.4) | 4 | – |
+| United States | 310 | 11.2× (7.8–16.1) | 6 | 10.5× (7.7–14.3) |
+| Denmark | 17 | 11.1× (6.5–20.9) | 12 | 10.3× (6.3–18.2) |
+| Canada | 56 | 9.4× (6.2–14.9) | 7 | 8.7× (5.9–13.4) |
+| Ireland | 9 | 9.3× (5.3–19.0) | 8 | 9.4× (5.3–19.8) |
+| European Union | 349 | 9.1× (6.4–13.2) | 8 | 8.7× (6.4–12.3) |
+| Belgium | 20 | 8.0× (4.9–13.9) | 12 | 7.9× (5.0–13.7) |
+| Sweden | 29 | 8.0× (5.0–13.6) | 16 | 8.0× (5.1–12.9) |
+| Israel | 14 | 7.5× (4.6–13.9) | 16 | 8.7× (5.3–15.8) |
+| Spain | 70 | 6.9× (4.6–10.5) | 17 | 6.9× (4.8–10.3) |
+| Germany | 102 | 6.7× (4.4–10.4) | 21 | 6.2× (4.2–9.1) |
+| United Kingdom | 180 | 5.4× (3.8–8.1) | 18 | 4.9× (3.5–6.9) |
+| Netherlands | 67 | 5.3× (3.4–8.3) | 28 | 5.5× (3.7–8.4) |
+| Poland | 38 | 5.1× (3.4–8.2) | 33 | 4.7× (3.2–7.2) |
+| Australia | 95 | 4.8× (3.2–7.2) | 20 | 4.5× (3.1–6.7) |
+| Austria | 28 | 4.2× (2.6–7.1) | 38 | 4.5× (2.9–7.3) |
+| New Zealand | 21 | 2.5× (1.5–4.2) | 44 | 2.3× (1.5–3.8) |
+| Norway | 55 | 1.8× (1.1–3.0) | 66 | 1.8× (1.2–2.9) |
 
 ## Results with 176 diseases (pulled 2026-12-17)
 

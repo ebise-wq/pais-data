@@ -526,7 +526,7 @@ def own():
             q, sp, row = pq[name if name != "All ME/CFS" else "ME/CFS"], T.orig("ME/CFS" if name == "All ME/CFS" else name), rows[GROUP_ROW[name]]
             ids = set(B.trial_weights("ME/CFS" if name == "All ME/CFS" else name, sp))
         else:
-            e = ds[name]; q, row = e["pm"], rows[name]
+            e = ds[name]; q, row = e["pm"], rows.get(name)   # None for the rows rule 7 left out
             ids = set(B.trial_weights(name, e["tr"], wide=name in B.TRIALS_WIDE)) if name not in B.TRIALS_NONE else set()
         out[name] = (q, ids, row)
     return out
@@ -703,6 +703,50 @@ def draw_more():
     print(len(out), "items added")
 
 
+# Round 3 (user's request, 2026-12-18, after seeing option C applied): the pairs of disease and field that were not
+# read because they could not move the dot on their own. Left unread, they made the correction one-sided (only
+# diseases near or below the trend were read). Each gets its own sample of N_SAMPLE items from the field minus that
+# disease's own search (the population its count in OUT describes), labelled for that disease only, round = 3.
+# Fields already sampled for other diseases are drawn again, because their earlier samples left out other diseases'
+# own searches instead of this one's. Diseases rule 7 left out are skipped.
+SEED3 = 3235363864   # secrets.randbits(32), drawn 2026-12-18, before any round 3 item was seen
+
+
+def unread():
+    need = screen()
+    return [r for r in csv.DictReader(open(OUT)) if not need[(r["disease"], r["metric"])][0]
+            and r["disease"] not in RULE7_OUT]
+
+
+def draw_unread():
+    import random
+    import trial_check as T
+    O = own()
+    old = list(csv.DictReader(open(SAMPLES)))
+    rng = random.Random(SEED3)
+    out = []
+    for c in unread():
+        d, m, name = c["disease"], c["metric"], c["field"]
+        f = next(x for x in (FIELDS if m == "papers" else TFIELDS)[d] if x["name"] == name)
+        base = dict(metric=m, field=name, diseases=d, serves=c["serves"], label="", round=3)
+        if m == "papers":
+            ids = sorted(set(esearch_ids(f"({f['pm']}) NOT ({O[d][0]})")))
+            pick = rng.sample(ids, min(N_SAMPLE, len(ids)))
+            tt = titles(pick) if pick else {}
+            out += [dict(base, id=i, text=tt.get(i, "")) for i in pick]
+        else:
+            st = [s for s in T.fetch("match_" + d + "_" + name, "cond", f["cond"]) if T.in_range(s)]
+            st = {s["protocolSection"]["identificationModule"]["nctId"]: s for s in st}
+            ids = sorted(set(st) - O[d][1])
+            pick = rng.sample(ids, min(N_SAMPLE, len(ids)))
+            for i in pick:
+                p = T.parts(st[i])
+                out.append(dict(base, id=i, text=p["brief"] + " || conditions: " + "; ".join(p["cond"])))
+    keys = list(old[0])
+    w = csv.DictWriter(open(SAMPLES, "w", newline=""), fieldnames=keys); w.writeheader(); w.writerows(old + out)
+    print(len(out), "items added for", len(unread()), "pairs")
+
+
 # ================================================================ estimates from the labels (rule 6a)
 # Labels (one reader, 2026-12-18), "about this disease" = the title's (or trial's) main subject is the condition
 # as GBD counts it: its patients, causes, diagnosis, treatment or outcomes.
@@ -754,12 +798,11 @@ def extras():
 
 # ================================================================ corrections for the chart (option C, user's choice)
 # Every disease whose fields were sampled gets, per metric, the papers or trials of each sampled field weighted by
-# the mean label value of its sample (both rounds), minus the items two of its fields share (overlap count x the mean
-# of the two fields' values). shortfalls.py redraws each field's sample in every bootstrap draw, so the 90% ranges
-# carry the labelling's sampling error. Fields that were not sampled (they could not move the dot outside its range)
-# add nothing. The ME/CFS and long COVID groups: the long COVID papers field goes to long COVID and to long COVID +
-# classic ME/CFS; the ME/CFS trials field to All ME/CFS and to long COVID + classic ME/CFS, and its items not about
-# COVID to classic ME/CFS.
+# the mean label value of its sample (all three rounds), minus the items two of its fields share (overlap count x the
+# mean of the two fields' values). shortfalls.py redraws each field's sample in every bootstrap draw, so the 90% ranges
+# carry the labelling's sampling error. Since round 3 every field is sampled. The ME/CFS and long COVID groups: see the
+# comment inside corrections(). extras() and decisions() still cover only the fields the screen flagged (the strict
+# rules' record); the chart uses this file.
 CORR = os.path.join(HERE, "match_corrections_2026-12-18.json")
 RULE7_OUT = ["Hypertensive heart disease", "Sudden infant death syndrome", "Pressure ulcers"]   # rule 7 (c) sources
 COVID = re.compile(r"covid|sars-cov|coronavirus", re.I)
@@ -804,17 +847,27 @@ def corrections():
                         ov.append([round(n, 1), i, j])
             out.setdefault(name, {})[m] = {"fields": fl, "overlap": ov}
     rows = {}
+    LCC, CLASSIC = "Long COVID + non-COVID ME/CFS", "Non-COVID (classic) ME/CFS"
+
+    def nocovid(e):   # the same entry with the titles that name COVID-19 set to 0
+        return {"fields": [dict(f, v=[0.0 if c else x for x, c in zip(f["v"], f["covid"])]) for f in e["fields"]],
+                "overlap": e["overlap"]}
+    # The group rows (2026-12-18, round 3 added a papers field for All ME/CFS and a trials field for long COVID):
+    # an All ME/CFS field counts in full for the All ME/CFS row; for classic ME/CFS and for long COVID + classic
+    # ME/CFS its titles that name COVID-19 count 0 (classic: they are not classic ME/CFS; long COVID + classic: the
+    # long COVID search and field already hold them). A long COVID field counts for the long COVID row and for long
+    # COVID + classic ME/CFS. Where long COVID + classic gets two fields of one kind (trials), they are added with no
+    # overlap term: after the COVID titles of the ME/CFS field are set to 0, the two share almost no trials.
     for name, v in out.items():
         if name == "All ME/CFS":
-            t = v["trials"]
-            rows.setdefault(GROUP_ROW[name], {})["trials"] = t
-            rows.setdefault("Long COVID + non-COVID ME/CFS", {})["trials"] = t
-            rows.setdefault("Non-COVID (classic) ME/CFS", {})["trials"] = {
-                "fields": [dict(f, v=[0.0 if c else x for x, c in zip(f["v"], f["covid"])]) for f in t["fields"]],
-                "overlap": t["overlap"]}
+            for m, e in v.items():
+                rows.setdefault(GROUP_ROW[name], {})[m] = e
+                rows.setdefault(CLASSIC, {})[m] = nocovid(e)
+                rows.setdefault(LCC, {}).setdefault(m, {"fields": [], "overlap": []})["fields"] += nocovid(e)["fields"]
         elif name == "Long COVID":
-            rows.setdefault(GROUP_ROW[name], {})["papers"] = v["papers"]
-            rows.setdefault("Long COVID + non-COVID ME/CFS", {})["papers"] = v["papers"]
+            for m, e in v.items():
+                rows.setdefault(GROUP_ROW[name], {})[m] = e
+                rows.setdefault(LCC, {}).setdefault(m, {"fields": [], "overlap": []})["fields"] += [dict(f) for f in e["fields"]]
         else:
             rows[name] = v
     for r in rows.values():
@@ -1021,6 +1074,8 @@ if __name__ == "__main__":
     sys.path.insert(0, HERE)
     if "--corrections" in sys.argv:
         corrections()
+    if "--draw-unread" in sys.argv:
+        draw_unread()
     if "--draw-more" in sys.argv:
         draw_more()
     elif "--draw" in sys.argv:

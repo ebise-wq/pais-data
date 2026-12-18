@@ -394,17 +394,19 @@
   2026-12-18: too costly in tokens); its view stays on 120 diseases plus ME/CFS.
   The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
 
-## Match check: 173 diseases (v113–v114, user's go-ahead 2026-12-18)
+## Match check: 173 diseases (v113–v115, user's go-ahead 2026-12-18)
 - Why: hypertensive heart disease looked far below the trend only because its research is filed as heart failure and
   its burden is coded very differently between countries. User: "Applying a rule without looking at whether it leads to
   an accurate picture is folly." Rules 6–8 (top of `expanded/match_check.py`) were committed before any count.
 - Rule 6: for each disease, topics where research that serves it is filed under other names (other names, defining
   forms, specific cause, main treatment, conditions trials list) were counted without its own titles and, where they could
-  move the dot, sampled (40 titles; 160 for 9 uncertain topics; 4,366 labelled by one reader,
+  move the dot, sampled (40 titles; 160 for 9 uncertain topics; 6,143 labelled by one reader,
   `match_samples_2026-12-18.csv`). Option C (user's choice): every sampled topic adds count × its mean label, minus
   overlaps (`match_corrections_2026-12-18.json`, `match_check.extra()`). `build_data.py --correct` sets n = n0 + x (it
   starts from n0, so it can be re-run); `shortfalls.py` resamples the labels in every draw, so ranges include them.
-  47 disease–topic pairs were not read (could not move the dot); this makes the correction one-sided (README gives a bound).
+  Round 3 (v115, user's request): the 46 pairs first left unread (they could not move the dot) were sampled too
+  (`match_check.py --draw-unread`, column `round`), so the correction works in both directions. Group rows: an All ME/CFS
+  topic counts in full for All ME/CFS; for classic and for long COVID + classic its COVID-19 titles count 0.
 - Rule 7: hypertensive heart disease, SIDS and pressure ulcers left out everywhere (`exclude` in the corrections JSON;
   NIH, sponsor, sex, per-year and country scripts all read it). Rule 8: "A fix exists" tag on 19 diseases (`fix` in a
   row; the pop-up names the fix); they stay in the trends.

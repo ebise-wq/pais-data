@@ -53,32 +53,31 @@ Pneumoconiosis (8% women) is male-dominant: it is occupational, not sex-specific
 
 ## Results (173 diseases, 2026-12-18)
 
-Since 2026-12-18 the counts include research found under related terms, and hypertensive heart disease, SIDS
+Since 2026-12-18 the counts include research found under related terms (all three sampling rounds), and hypertensive heart disease, SIDS
 and pressure ulcers are left out (see `expanded/README.md`, "Match check"). So there are 173 diseases, 155
 of them neither women-only nor men-only (154 with trials).
 
 | Outcome | Model | Multiplier per +10 pp female | 95% CI | p | Permutation p |
 |---|---|---|---|---|---|
-| Papers | DALYs | 1.00 | 0.88–1.14 | 0.95 | 0.95 |
-| Papers | DALYs + group | 1.12 | 1.00–1.26 | 0.055 | 0.075 |
-| Papers | DALYs + low-income | 1.01 | 0.89–1.15 | 0.90 | |
+| Papers | DALYs | 1.01 | 0.89–1.15 | 0.89 | 0.90 |
+| Papers | DALYs + group | 1.13 | 1.00–1.27 | 0.045 | 0.063 |
+| Papers | DALYs + low-income | 1.01 | 0.89–1.15 | 0.83 | |
 | Trials | DALYs | 1.03 | 0.86–1.22 | 0.78 | 0.80 |
 | Trials | DALYs + group | 1.19 | 1.01–1.40 | 0.042 | 0.036 |
 | Trials | DALYs + low-income | 1.03 | 0.87–1.22 | 0.73 | |
 
-Female-dominant vs male-dominant (DALYs adjusted): papers 0.94× (0.52–1.69), trials 1.07× (0.49–2.34).
+Female-dominant vs male-dominant (DALYs adjusted): papers 0.96× (0.53–1.74), trials 1.06× (0.49–2.34).
 
 Adjusted only for burden, there is still no link: both estimates are close to 1. Within disease groups,
-diseases with more women get somewhat more trials (1.19× per 10 pp, p = 0.04) and perhaps more papers
-(1.12×, p = 0.055). With four main tests, the trials result does not pass a Bonferroni bar (0.0125), so treat
-it as a hint. The checks pull in opposite directions by disease group: within NCDs, more women goes with more
-research (papers 1.18×, 1.02–1.38; trials 1.31×, 1.07–1.61), and without NCDs with less (papers 0.78×,
-0.62–0.98; trials 0.71×, 0.55–0.92). Cancers only: papers 1.18× (1.05–1.31). None of the other checks
+diseases with more women get somewhat more trials (1.19× per 10 pp, p = 0.04) and papers (1.13×, p = 0.045;
+permutation p = 0.063). With four main tests, neither passes a Bonferroni bar (0.0125), so treat them as a hint. The checks pull in opposite directions by disease group: within NCDs, more women goes with more
+research (papers 1.19×, 1.02–1.39; trials 1.31×, 1.07–1.61), and without NCDs with less (papers 0.78×,
+0.62–0.99; trials 0.71×, 0.55–0.92). Cancers only: papers 1.19× (1.06–1.34). None of the other checks
 reaches p < 0.05.
 
-Robustness (papers, DALYs model): first 120 only 1.00 (0.86–1.17), the 56 added only 0.97 (0.81–1.17),
-common worldwide only 1.03, high-confidence labels only 1.07, Huber 1.00, NB 1.06, without the original 13
-0.96. Trials: between 0.97 and 1.17 in all but the NCD checks above. Label noise: median 1.00 (papers) and
+Robustness (papers, DALYs model): first 120 only 1.00 (0.86–1.17), the 56 added only 0.98 (0.81–1.19),
+common worldwide only 1.04, high-confidence labels only 1.08, Huber 1.01, NB 1.07, without the original 13
+0.97. Trials: between 0.97 and 1.17 in all but the NCD checks above. Label noise: median 1.01 (papers) and
 1.02 (trials). All numbers are in `sex_results_2021-2025.csv`.
 
 Group averages, actual ÷ trend (geometric mean, 95% interval; the trend is the site's default, so most
@@ -86,26 +85,26 @@ groups sit a little below 1):
 
 | Group | n | Papers | Trials |
 |---|---|---|---|
-| Women only | 15 | 0.81 (0.44–1.49) | 0.98 (0.54–1.78) |
-| Mostly women | 22 | 0.75 (0.45–1.25) | 0.65 (0.35–1.19) |
-| Balanced | 93 (92 trials) | 0.80 (0.64–1.00) | 0.73 (0.56–0.95) |
-| Mostly men | 40 | 0.82 (0.62–1.09) | 0.62 (0.38–0.99) |
-| Men only | 3 | 1.03 (0.11–9.4) | 1.27 (0.08–20) |
+| Women only | 15 | 0.81 (0.44–1.50) | 0.98 (0.54–1.78) |
+| Mostly women | 22 | 0.76 (0.45–1.27) | 0.65 (0.35–1.19) |
+| Balanced | 93 (92 trials) | 0.80 (0.64–1.00) | 0.73 (0.56–0.96) |
+| Mostly men | 40 | 0.81 (0.61–1.07) | 0.62 (0.38–0.99) |
+| Men only | 3 | 1.04 (0.09–11.5) | 1.27 (0.08–20) |
 
 Far from the trend in both directions, by group (papers ÷ trend):
 - Women only: below, premenstrual syndrome (0.06), maternal sepsis (0.18), obstructed labour (0.26);
-  above, breast cancer (4.3), polycystic ovary syndrome (2.7), ovarian cancer (1.7).
-- Mostly women: below, iodine deficiency (0.12), tension-type headache (0.14), iron deficiency (0.21),
-  contact dermatitis (0.21); above, MS (5.0), infertility (3.9), thyroid cancer (2.9), RA (2.4), dementia (2.4).
-- Mostly men: below, conduct disorder (0.15), lymphatic filariasis (0.17), tetanus (0.21), G6PD deficiency
-  (0.23), acute glomerulonephritis (0.23); above, leprosy (5.4), liver cancer (3.1), lung cancer (2.4).
+  above, breast cancer (4.1), polycystic ovary syndrome (2.6), ovarian cancer (1.7).
+- Mostly women: below, iodine deficiency (0.11), tension-type headache (0.13), iron deficiency (0.20),
+  urticaria (0.24); above, MS (4.8), infertility (4.6), thyroid cancer (3.2), dementia (2.6), RA (2.4).
+- Mostly men: below, conduct disorder (0.14), tetanus (0.21), acute glomerulonephritis (0.22), G6PD deficiency
+  (0.22), lymphatic filariasis (0.22); above, leprosy (5.3), liver cancer (3.0), lung cancer (2.4).
 
 ME/CFS and long COVID (not in any model or average; against the same trend as on the 173-disease page):
 
 | | Women (rough) | Papers ÷ trend | Trials ÷ trend |
 |---|---|---|---|
 | All ME/CFS | about 70% | 0.07 | 0.13 |
-| Long COVID, incl. post-COVID ME | about 62% | 0.58 | 0.97 |
+| Long COVID, incl. post-COVID ME | about 62% | 0.56 | 1.08 |
 
 ## Earlier results (176 diseases, 2026-12-17)
 

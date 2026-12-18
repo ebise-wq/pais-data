@@ -1,4 +1,31 @@
 disease,field,country_code,papers
+Abdominal hernia,hernia repair,WORLD,715
+Abdominal hernia,hernia repair,US,197
+Abdominal hernia,hernia repair,GB,27
+Abdominal hernia,hernia repair,DE,15
+Abdominal hernia,hernia repair,CN,84
+Abdominal hernia,hernia repair,JP,34
+Abdominal hernia,hernia repair,FR,17
+Abdominal hernia,hernia repair,IT,51
+Abdominal hernia,hernia repair,CA,9
+Abdominal hernia,hernia repair,AU,18
+Abdominal hernia,hernia repair,ES,34
+Abdominal hernia,hernia repair,NL,13
+Abdominal hernia,hernia repair,KR,16
+Abdominal hernia,hernia repair,IN,43
+Abdominal hernia,hernia repair,BR,18
+Abdominal hernia,hernia repair,SE,5
+Abdominal hernia,hernia repair,CH,13
+Abdominal hernia,hernia repair,BE,11
+Abdominal hernia,hernia repair,NO,6
+Abdominal hernia,hernia repair,DK,16
+Abdominal hernia,hernia repair,PL,6
+Abdominal hernia,hernia repair,IL,0
+Abdominal hernia,hernia repair,IE,2
+Abdominal hernia,hernia repair,NZ,1
+Abdominal hernia,hernia repair,FI,4
+Abdominal hernia,hernia repair,AT,7
+Abdominal hernia,hernia repair,EU,173
 Acute glomerulonephritis,glomerulonephritis without 'acute',WORLD,1242
 Acute glomerulonephritis,glomerulonephritis without 'acute',US,249
 Acute glomerulonephritis,glomerulonephritis without 'acute',GB,55
@@ -107,6 +134,87 @@ Alcohol-related liver disease,cirrhosis without its cause,NZ,22
 Alcohol-related liver disease,cirrhosis without its cause,FI,16
 Alcohol-related liver disease,cirrhosis without its cause,AT,210
 Alcohol-related liver disease,cirrhosis without its cause,EU,2946
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",WORLD,186
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",US,30
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",GB,18
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",DE,22
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",CN,15
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",JP,2
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",FR,10
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",IT,10
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",CA,12
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",AU,9
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",ES,4
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",NL,16
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",KR,9
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",IN,1
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",BR,3
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",SE,6
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",CH,1
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",BE,4
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",NO,19
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",DK,4
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",PL,7
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",IL,1
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",IE,0
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",NZ,2
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",FI,5
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",AT,6
+All ME/CFS (classic + post-COVID),"chronic fatigue, PEM",EU,82
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",WORLD,186
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",US,30
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",GB,18
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",DE,22
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",CN,15
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",JP,2
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",FR,10
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",IT,10
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",CA,12
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",AU,9
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",ES,4
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",NL,16
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",KR,9
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",IN,1
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",BR,3
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",SE,6
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",CH,1
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",BE,4
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",NO,19
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",DK,4
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",PL,7
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",IL,1
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",IE,0
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",NZ,2
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",FI,5
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",AT,6
+Non-COVID (classic) ME/CFS,"chronic fatigue, PEM",EU,82
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",WORLD,186
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",US,30
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",GB,18
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",DE,22
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",CN,15
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",JP,2
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",FR,10
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",IT,10
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",CA,12
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",AU,9
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",ES,4
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",NL,16
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",KR,9
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",IN,1
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",BR,3
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",SE,6
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",CH,1
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",BE,4
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",NO,19
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",DK,4
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",PL,7
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",IL,1
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",IE,0
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",NZ,2
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",FI,5
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",AT,6
+Long COVID + non-COVID ME/CFS,"chronic fatigue, PEM",EU,82
 Long COVID + non-COVID ME/CFS,"after COVID-19, without 'long COVID'",WORLD,12349
 Long COVID + non-COVID ME/CFS,"after COVID-19, without 'long COVID'",US,2699
 Long COVID + non-COVID ME/CFS,"after COVID-19, without 'long COVID'",GB,952
@@ -134,6 +242,33 @@ Long COVID + non-COVID ME/CFS,"after COVID-19, without 'long COVID'",NZ,69
 Long COVID + non-COVID ME/CFS,"after COVID-19, without 'long COVID'",FI,53
 Long COVID + non-COVID ME/CFS,"after COVID-19, without 'long COVID'",AT,145
 Long COVID + non-COVID ME/CFS,"after COVID-19, without 'long COVID'",EU,3162
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",WORLD,10996
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",US,3047
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",GB,779
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",DE,505
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",CN,3044
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",JP,614
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",FR,317
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",IT,548
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",CA,531
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",AU,407
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",ES,447
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",NL,289
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",KR,579
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",IN,303
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",BR,197
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",SE,368
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",CH,244
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",BE,135
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",NO,87
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",DK,72
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",PL,110
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",IL,67
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",IE,78
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",NZ,31
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",FI,67
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",AT,63
+Alzheimer's & other dementias,"amyloid, tau, mild cognitive impairment",EU,2455
 Amphetamine use disorders,"methamphetamine, amphetamine",WORLD,2377
 Amphetamine use disorders,"methamphetamine, amphetamine",US,964
 Amphetamine use disorders,"methamphetamine, amphetamine",GB,47
@@ -215,6 +350,33 @@ Anxiety disorders,anxiety without 'disorder',NZ,130
 Anxiety disorders,anxiety without 'disorder',FI,184
 Anxiety disorders,anxiety without 'disorder',AT,148
 Anxiety disorders,anxiety without 'disorder',EU,5276
+Aortic aneurysm,aortic repair,WORLD,1658
+Aortic aneurysm,aortic repair,US,288
+Aortic aneurysm,aortic repair,GB,138
+Aortic aneurysm,aortic repair,DE,136
+Aortic aneurysm,aortic repair,CN,217
+Aortic aneurysm,aortic repair,JP,228
+Aortic aneurysm,aortic repair,FR,70
+Aortic aneurysm,aortic repair,IT,198
+Aortic aneurysm,aortic repair,CA,52
+Aortic aneurysm,aortic repair,AU,22
+Aortic aneurysm,aortic repair,ES,39
+Aortic aneurysm,aortic repair,NL,122
+Aortic aneurysm,aortic repair,KR,34
+Aortic aneurysm,aortic repair,IN,23
+Aortic aneurysm,aortic repair,BR,5
+Aortic aneurysm,aortic repair,SE,50
+Aortic aneurysm,aortic repair,CH,26
+Aortic aneurysm,aortic repair,BE,15
+Aortic aneurysm,aortic repair,NO,9
+Aortic aneurysm,aortic repair,DK,23
+Aortic aneurysm,aortic repair,PL,16
+Aortic aneurysm,aortic repair,IL,2
+Aortic aneurysm,aortic repair,IE,10
+Aortic aneurysm,aortic repair,NZ,15
+Aortic aneurysm,aortic repair,FI,15
+Aortic aneurysm,aortic repair,AT,19
+Aortic aneurysm,aortic repair,EU,633
 Appendicitis,appendectomy,WORLD,871
 Appendicitis,appendectomy,US,193
 Appendicitis,appendectomy,GB,87
@@ -269,6 +431,60 @@ Ascariasis,soil-transmitted helminths,NZ,3
 Ascariasis,soil-transmitted helminths,FI,2
 Ascariasis,soil-transmitted helminths,AT,0
 Ascariasis,soil-transmitted helminths,EU,132
+Asthma,wheeze,WORLD,418
+Asthma,wheeze,US,104
+Asthma,wheeze,GB,59
+Asthma,wheeze,DE,9
+Asthma,wheeze,CN,52
+Asthma,wheeze,JP,26
+Asthma,wheeze,FR,19
+Asthma,wheeze,IT,31
+Asthma,wheeze,CA,16
+Asthma,wheeze,AU,23
+Asthma,wheeze,ES,16
+Asthma,wheeze,NL,13
+Asthma,wheeze,KR,12
+Asthma,wheeze,IN,16
+Asthma,wheeze,BR,8
+Asthma,wheeze,SE,7
+Asthma,wheeze,CH,8
+Asthma,wheeze,BE,5
+Asthma,wheeze,NO,2
+Asthma,wheeze,DK,4
+Asthma,wheeze,PL,1
+Asthma,wheeze,IL,4
+Asthma,wheeze,IE,0
+Asthma,wheeze,NZ,2
+Asthma,wheeze,FI,20
+Asthma,wheeze,AT,3
+Asthma,wheeze,EU,107
+Atrial fibrillation,"ablation, left atrial appendage",WORLD,3212
+Atrial fibrillation,"ablation, left atrial appendage",US,976
+Atrial fibrillation,"ablation, left atrial appendage",GB,169
+Atrial fibrillation,"ablation, left atrial appendage",DE,392
+Atrial fibrillation,"ablation, left atrial appendage",CN,332
+Atrial fibrillation,"ablation, left atrial appendage",JP,385
+Atrial fibrillation,"ablation, left atrial appendage",FR,118
+Atrial fibrillation,"ablation, left atrial appendage",IT,273
+Atrial fibrillation,"ablation, left atrial appendage",CA,174
+Atrial fibrillation,"ablation, left atrial appendage",AU,75
+Atrial fibrillation,"ablation, left atrial appendage",ES,151
+Atrial fibrillation,"ablation, left atrial appendage",NL,104
+Atrial fibrillation,"ablation, left atrial appendage",KR,46
+Atrial fibrillation,"ablation, left atrial appendage",IN,40
+Atrial fibrillation,"ablation, left atrial appendage",BR,25
+Atrial fibrillation,"ablation, left atrial appendage",SE,19
+Atrial fibrillation,"ablation, left atrial appendage",CH,103
+Atrial fibrillation,"ablation, left atrial appendage",BE,120
+Atrial fibrillation,"ablation, left atrial appendage",NO,10
+Atrial fibrillation,"ablation, left atrial appendage",DK,109
+Atrial fibrillation,"ablation, left atrial appendage",PL,120
+Atrial fibrillation,"ablation, left atrial appendage",IL,27
+Atrial fibrillation,"ablation, left atrial appendage",IE,21
+Atrial fibrillation,"ablation, left atrial appendage",NZ,12
+Atrial fibrillation,"ablation, left atrial appendage",FI,13
+Atrial fibrillation,"ablation, left atrial appendage",AT,35
+Atrial fibrillation,"ablation, left atrial appendage",EU,1109
 Benign prostatic hyperplasia,"prostate surgery, LUTS",WORLD,1487
 Benign prostatic hyperplasia,"prostate surgery, LUTS",US,322
 Benign prostatic hyperplasia,"prostate surgery, LUTS",GB,103
@@ -296,6 +512,33 @@ Benign prostatic hyperplasia,"prostate surgery, LUTS",NZ,3
 Benign prostatic hyperplasia,"prostate surgery, LUTS",FI,12
 Benign prostatic hyperplasia,"prostate surgery, LUTS",AT,22
 Benign prostatic hyperplasia,"prostate surgery, LUTS",EU,327
+Bipolar disorder,"mania, lithium treatment",WORLD,597
+Bipolar disorder,"mania, lithium treatment",US,189
+Bipolar disorder,"mania, lithium treatment",GB,38
+Bipolar disorder,"mania, lithium treatment",DE,35
+Bipolar disorder,"mania, lithium treatment",CN,41
+Bipolar disorder,"mania, lithium treatment",JP,18
+Bipolar disorder,"mania, lithium treatment",FR,19
+Bipolar disorder,"mania, lithium treatment",IT,39
+Bipolar disorder,"mania, lithium treatment",CA,36
+Bipolar disorder,"mania, lithium treatment",AU,28
+Bipolar disorder,"mania, lithium treatment",ES,26
+Bipolar disorder,"mania, lithium treatment",NL,18
+Bipolar disorder,"mania, lithium treatment",KR,10
+Bipolar disorder,"mania, lithium treatment",IN,46
+Bipolar disorder,"mania, lithium treatment",BR,22
+Bipolar disorder,"mania, lithium treatment",SE,19
+Bipolar disorder,"mania, lithium treatment",CH,11
+Bipolar disorder,"mania, lithium treatment",BE,5
+Bipolar disorder,"mania, lithium treatment",NO,6
+Bipolar disorder,"mania, lithium treatment",DK,11
+Bipolar disorder,"mania, lithium treatment",PL,12
+Bipolar disorder,"mania, lithium treatment",IL,6
+Bipolar disorder,"mania, lithium treatment",IE,5
+Bipolar disorder,"mania, lithium treatment",NZ,0
+Bipolar disorder,"mania, lithium treatment",FI,0
+Bipolar disorder,"mania, lithium treatment",AT,1
+Bipolar disorder,"mania, lithium treatment",EU,173
 Bone cancer,sarcoma without its type,WORLD,9377
 Bone cancer,sarcoma without its type,US,2489
 Bone cancer,sarcoma without its type,GB,582
@@ -485,6 +728,33 @@ Cervical cancer,HPV,NZ,60
 Cervical cancer,HPV,FI,78
 Cervical cancer,HPV,AT,65
 Cervical cancer,HPV,EU,2121
+Chlamydia,Chlamydia without its species,WORLD,664
+Chlamydia,Chlamydia without its species,US,268
+Chlamydia,Chlamydia without its species,GB,54
+Chlamydia,Chlamydia without its species,DE,17
+Chlamydia,Chlamydia without its species,CN,84
+Chlamydia,Chlamydia without its species,JP,14
+Chlamydia,Chlamydia without its species,FR,21
+Chlamydia,Chlamydia without its species,IT,13
+Chlamydia,Chlamydia without its species,CA,25
+Chlamydia,Chlamydia without its species,AU,73
+Chlamydia,Chlamydia without its species,ES,7
+Chlamydia,Chlamydia without its species,NL,23
+Chlamydia,Chlamydia without its species,KR,3
+Chlamydia,Chlamydia without its species,IN,17
+Chlamydia,Chlamydia without its species,BR,5
+Chlamydia,Chlamydia without its species,SE,18
+Chlamydia,Chlamydia without its species,CH,38
+Chlamydia,Chlamydia without its species,BE,20
+Chlamydia,Chlamydia without its species,NO,2
+Chlamydia,Chlamydia without its species,DK,4
+Chlamydia,Chlamydia without its species,PL,4
+Chlamydia,Chlamydia without its species,IL,1
+Chlamydia,Chlamydia without its species,IE,1
+Chlamydia,Chlamydia without its species,NZ,5
+Chlamydia,Chlamydia without its species,FI,3
+Chlamydia,Chlamydia without its species,AT,10
+Chlamydia,Chlamydia without its species,EU,106
 Chronic kidney disease,"kidney transplant, glomerular diseases",WORLD,15618
 Chronic kidney disease,"kidney transplant, glomerular diseases",US,3814
 Chronic kidney disease,"kidney transplant, glomerular diseases",GB,917
@@ -539,6 +809,33 @@ Cocaine use disorders,cocaine,NZ,4
 Cocaine use disorders,cocaine,FI,2
 Cocaine use disorders,cocaine,AT,6
 Cocaine use disorders,cocaine,EU,383
+Colorectal cancer,"colonoscopy, adenomas",WORLD,3431
+Colorectal cancer,"colonoscopy, adenomas",US,889
+Colorectal cancer,"colonoscopy, adenomas",GB,210
+Colorectal cancer,"colonoscopy, adenomas",DE,132
+Colorectal cancer,"colonoscopy, adenomas",CN,695
+Colorectal cancer,"colonoscopy, adenomas",JP,331
+Colorectal cancer,"colonoscopy, adenomas",FR,33
+Colorectal cancer,"colonoscopy, adenomas",IT,211
+Colorectal cancer,"colonoscopy, adenomas",CA,165
+Colorectal cancer,"colonoscopy, adenomas",AU,136
+Colorectal cancer,"colonoscopy, adenomas",ES,100
+Colorectal cancer,"colonoscopy, adenomas",NL,85
+Colorectal cancer,"colonoscopy, adenomas",KR,149
+Colorectal cancer,"colonoscopy, adenomas",IN,66
+Colorectal cancer,"colonoscopy, adenomas",BR,51
+Colorectal cancer,"colonoscopy, adenomas",SE,36
+Colorectal cancer,"colonoscopy, adenomas",CH,17
+Colorectal cancer,"colonoscopy, adenomas",BE,37
+Colorectal cancer,"colonoscopy, adenomas",NO,79
+Colorectal cancer,"colonoscopy, adenomas",DK,46
+Colorectal cancer,"colonoscopy, adenomas",PL,47
+Colorectal cancer,"colonoscopy, adenomas",IL,44
+Colorectal cancer,"colonoscopy, adenomas",IE,23
+Colorectal cancer,"colonoscopy, adenomas",NZ,13
+Colorectal cancer,"colonoscopy, adenomas",FI,10
+Colorectal cancer,"colonoscopy, adenomas",AT,19
+Colorectal cancer,"colonoscopy, adenomas",EU,653
 Conduct disorder,antisocial and disruptive behaviour,WORLD,1567
 Conduct disorder,antisocial and disruptive behaviour,US,728
 Conduct disorder,antisocial and disruptive behaviour,GB,178
@@ -566,6 +863,60 @@ Conduct disorder,antisocial and disruptive behaviour,NZ,13
 Conduct disorder,antisocial and disruptive behaviour,FI,22
 Conduct disorder,antisocial and disruptive behaviour,AT,11
 Conduct disorder,antisocial and disruptive behaviour,EU,431
+Congenital heart disease,named defects,WORLD,2225
+Congenital heart disease,named defects,US,572
+Congenital heart disease,named defects,GB,130
+Congenital heart disease,named defects,DE,84
+Congenital heart disease,named defects,CN,302
+Congenital heart disease,named defects,JP,169
+Congenital heart disease,named defects,FR,51
+Congenital heart disease,named defects,IT,86
+Congenital heart disease,named defects,CA,104
+Congenital heart disease,named defects,AU,46
+Congenital heart disease,named defects,ES,44
+Congenital heart disease,named defects,NL,56
+Congenital heart disease,named defects,KR,49
+Congenital heart disease,named defects,IN,145
+Congenital heart disease,named defects,BR,25
+Congenital heart disease,named defects,SE,24
+Congenital heart disease,named defects,CH,17
+Congenital heart disease,named defects,BE,22
+Congenital heart disease,named defects,NO,9
+Congenital heart disease,named defects,DK,13
+Congenital heart disease,named defects,PL,27
+Congenital heart disease,named defects,IL,18
+Congenital heart disease,named defects,IE,23
+Congenital heart disease,named defects,NZ,5
+Congenital heart disease,named defects,FI,8
+Congenital heart disease,named defects,AT,10
+Congenital heart disease,named defects,EU,404
+Contact dermatitis,"hand eczema, patch tests",WORLD,644
+Contact dermatitis,"hand eczema, patch tests",US,135
+Contact dermatitis,"hand eczema, patch tests",GB,43
+Contact dermatitis,"hand eczema, patch tests",DE,93
+Contact dermatitis,"hand eczema, patch tests",CN,31
+Contact dermatitis,"hand eczema, patch tests",JP,11
+Contact dermatitis,"hand eczema, patch tests",FR,22
+Contact dermatitis,"hand eczema, patch tests",IT,49
+Contact dermatitis,"hand eczema, patch tests",CA,50
+Contact dermatitis,"hand eczema, patch tests",AU,9
+Contact dermatitis,"hand eczema, patch tests",ES,33
+Contact dermatitis,"hand eczema, patch tests",NL,53
+Contact dermatitis,"hand eczema, patch tests",KR,13
+Contact dermatitis,"hand eczema, patch tests",IN,25
+Contact dermatitis,"hand eczema, patch tests",BR,9
+Contact dermatitis,"hand eczema, patch tests",SE,28
+Contact dermatitis,"hand eczema, patch tests",CH,19
+Contact dermatitis,"hand eczema, patch tests",BE,9
+Contact dermatitis,"hand eczema, patch tests",NO,4
+Contact dermatitis,"hand eczema, patch tests",DK,86
+Contact dermatitis,"hand eczema, patch tests",PL,9
+Contact dermatitis,"hand eczema, patch tests",IL,9
+Contact dermatitis,"hand eczema, patch tests",IE,2
+Contact dermatitis,"hand eczema, patch tests",NZ,5
+Contact dermatitis,"hand eczema, patch tests",FI,9
+Contact dermatitis,"hand eczema, patch tests",AT,7
+Contact dermatitis,"hand eczema, patch tests",EU,305
 Crohn's disease,IBD without its type,WORLD,13680
 Crohn's disease,IBD without its type,US,3493
 Crohn's disease,IBD without its type,GB,1177
@@ -593,6 +944,60 @@ Crohn's disease,IBD without its type,NZ,148
 Crohn's disease,IBD without its type,FI,84
 Crohn's disease,IBD without its type,AT,122
 Crohn's disease,IBD without its type,EU,4152
+Dental caries,fillings and pulp treatment,WORLD,1841
+Dental caries,fillings and pulp treatment,US,226
+Dental caries,fillings and pulp treatment,GB,84
+Dental caries,fillings and pulp treatment,DE,67
+Dental caries,fillings and pulp treatment,CN,124
+Dental caries,fillings and pulp treatment,JP,65
+Dental caries,fillings and pulp treatment,FR,17
+Dental caries,fillings and pulp treatment,IT,43
+Dental caries,fillings and pulp treatment,CA,22
+Dental caries,fillings and pulp treatment,AU,33
+Dental caries,fillings and pulp treatment,ES,36
+Dental caries,fillings and pulp treatment,NL,31
+Dental caries,fillings and pulp treatment,KR,25
+Dental caries,fillings and pulp treatment,IN,359
+Dental caries,fillings and pulp treatment,BR,150
+Dental caries,fillings and pulp treatment,SE,6
+Dental caries,fillings and pulp treatment,CH,46
+Dental caries,fillings and pulp treatment,BE,6
+Dental caries,fillings and pulp treatment,NO,4
+Dental caries,fillings and pulp treatment,DK,3
+Dental caries,fillings and pulp treatment,PL,21
+Dental caries,fillings and pulp treatment,IL,5
+Dental caries,fillings and pulp treatment,IE,15
+Dental caries,fillings and pulp treatment,NZ,7
+Dental caries,fillings and pulp treatment,FI,7
+Dental caries,fillings and pulp treatment,AT,2
+Dental caries,fillings and pulp treatment,EU,233
+Depressive disorders,antidepressants,WORLD,3726
+Depressive disorders,antidepressants,US,812
+Depressive disorders,antidepressants,GB,331
+Depressive disorders,antidepressants,DE,209
+Depressive disorders,antidepressants,CN,847
+Depressive disorders,antidepressants,JP,137
+Depressive disorders,antidepressants,FR,138
+Depressive disorders,antidepressants,IT,165
+Depressive disorders,antidepressants,CA,186
+Depressive disorders,antidepressants,AU,152
+Depressive disorders,antidepressants,ES,144
+Depressive disorders,antidepressants,NL,134
+Depressive disorders,antidepressants,KR,86
+Depressive disorders,antidepressants,IN,127
+Depressive disorders,antidepressants,BR,179
+Depressive disorders,antidepressants,SE,100
+Depressive disorders,antidepressants,CH,92
+Depressive disorders,antidepressants,BE,39
+Depressive disorders,antidepressants,NO,58
+Depressive disorders,antidepressants,DK,128
+Depressive disorders,antidepressants,PL,103
+Depressive disorders,antidepressants,IL,17
+Depressive disorders,antidepressants,IE,21
+Depressive disorders,antidepressants,NZ,14
+Depressive disorders,antidepressants,FI,56
+Depressive disorders,antidepressants,AT,43
+Depressive disorders,antidepressants,EU,1031
 Diarrheal diseases,diarrhoeal pathogens,WORLD,4741
 Diarrheal diseases,diarrhoeal pathogens,US,1142
 Diarrheal diseases,diarrhoeal pathogens,GB,330
@@ -620,6 +1025,33 @@ Diarrheal diseases,diarrhoeal pathogens,NZ,39
 Diarrheal diseases,diarrhoeal pathogens,FI,31
 Diarrheal diseases,diarrhoeal pathogens,AT,37
 Diarrheal diseases,diarrhoeal pathogens,EU,1074
+Eating disorders,"binge eating, disordered eating",WORLD,1852
+Eating disorders,"binge eating, disordered eating",US,782
+Eating disorders,"binge eating, disordered eating",GB,207
+Eating disorders,"binge eating, disordered eating",DE,62
+Eating disorders,"binge eating, disordered eating",CN,140
+Eating disorders,"binge eating, disordered eating",JP,53
+Eating disorders,"binge eating, disordered eating",FR,36
+Eating disorders,"binge eating, disordered eating",IT,96
+Eating disorders,"binge eating, disordered eating",CA,115
+Eating disorders,"binge eating, disordered eating",AU,160
+Eating disorders,"binge eating, disordered eating",ES,53
+Eating disorders,"binge eating, disordered eating",NL,31
+Eating disorders,"binge eating, disordered eating",KR,24
+Eating disorders,"binge eating, disordered eating",IN,14
+Eating disorders,"binge eating, disordered eating",BR,66
+Eating disorders,"binge eating, disordered eating",SE,59
+Eating disorders,"binge eating, disordered eating",CH,27
+Eating disorders,"binge eating, disordered eating",BE,15
+Eating disorders,"binge eating, disordered eating",NO,13
+Eating disorders,"binge eating, disordered eating",DK,37
+Eating disorders,"binge eating, disordered eating",PL,19
+Eating disorders,"binge eating, disordered eating",IL,28
+Eating disorders,"binge eating, disordered eating",IE,10
+Eating disorders,"binge eating, disordered eating",NZ,10
+Eating disorders,"binge eating, disordered eating",FI,7
+Eating disorders,"binge eating, disordered eating",AT,4
+Eating disorders,"binge eating, disordered eating",EU,385
 Edentulism (tooth loss),implants and dentures,WORLD,6097
 Edentulism (tooth loss),implants and dentures,US,700
 Edentulism (tooth loss),implants and dentures,GB,212
@@ -647,6 +1079,87 @@ Edentulism (tooth loss),implants and dentures,NZ,23
 Edentulism (tooth loss),implants and dentures,FI,23
 Edentulism (tooth loss),implants and dentures,AT,59
 Edentulism (tooth loss),implants and dentures,EU,1316
+Epilepsy,named epilepsy syndromes,WORLD,1770
+Epilepsy,named epilepsy syndromes,US,440
+Epilepsy,named epilepsy syndromes,GB,137
+Epilepsy,named epilepsy syndromes,DE,88
+Epilepsy,named epilepsy syndromes,CN,188
+Epilepsy,named epilepsy syndromes,JP,77
+Epilepsy,named epilepsy syndromes,FR,75
+Epilepsy,named epilepsy syndromes,IT,135
+Epilepsy,named epilepsy syndromes,CA,77
+Epilepsy,named epilepsy syndromes,AU,90
+Epilepsy,named epilepsy syndromes,ES,82
+Epilepsy,named epilepsy syndromes,NL,42
+Epilepsy,named epilepsy syndromes,KR,36
+Epilepsy,named epilepsy syndromes,IN,136
+Epilepsy,named epilepsy syndromes,BR,55
+Epilepsy,named epilepsy syndromes,SE,51
+Epilepsy,named epilepsy syndromes,CH,31
+Epilepsy,named epilepsy syndromes,BE,40
+Epilepsy,named epilepsy syndromes,NO,35
+Epilepsy,named epilepsy syndromes,DK,24
+Epilepsy,named epilepsy syndromes,PL,74
+Epilepsy,named epilepsy syndromes,IL,27
+Epilepsy,named epilepsy syndromes,IE,9
+Epilepsy,named epilepsy syndromes,NZ,4
+Epilepsy,named epilepsy syndromes,FI,22
+Epilepsy,named epilepsy syndromes,AT,19
+Epilepsy,named epilepsy syndromes,EU,515
+Esophageal cancer,Barrett's oesophagus,WORLD,893
+Esophageal cancer,Barrett's oesophagus,US,384
+Esophageal cancer,Barrett's oesophagus,GB,113
+Esophageal cancer,Barrett's oesophagus,DE,61
+Esophageal cancer,Barrett's oesophagus,CN,72
+Esophageal cancer,Barrett's oesophagus,JP,62
+Esophageal cancer,Barrett's oesophagus,FR,24
+Esophageal cancer,Barrett's oesophagus,IT,44
+Esophageal cancer,Barrett's oesophagus,CA,44
+Esophageal cancer,Barrett's oesophagus,AU,59
+Esophageal cancer,Barrett's oesophagus,ES,18
+Esophageal cancer,Barrett's oesophagus,NL,95
+Esophageal cancer,Barrett's oesophagus,KR,9
+Esophageal cancer,Barrett's oesophagus,IN,19
+Esophageal cancer,Barrett's oesophagus,BR,15
+Esophageal cancer,Barrett's oesophagus,SE,16
+Esophageal cancer,Barrett's oesophagus,CH,16
+Esophageal cancer,Barrett's oesophagus,BE,19
+Esophageal cancer,Barrett's oesophagus,NO,3
+Esophageal cancer,Barrett's oesophagus,DK,2
+Esophageal cancer,Barrett's oesophagus,PL,16
+Esophageal cancer,Barrett's oesophagus,IL,10
+Esophageal cancer,Barrett's oesophagus,IE,4
+Esophageal cancer,Barrett's oesophagus,NZ,1
+Esophageal cancer,Barrett's oesophagus,FI,6
+Esophageal cancer,Barrett's oesophagus,AT,7
+Esophageal cancer,Barrett's oesophagus,EU,244
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,WORLD,14136
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,US,2918
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,GB,768
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,DE,723
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,CN,3966
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,JP,867
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,FR,461
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,IT,773
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,CA,411
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,AU,262
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,ES,653
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,NL,193
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,KR,367
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,IN,1010
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,BR,283
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,SE,95
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,CH,233
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,BE,175
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,NO,14
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,DK,221
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,PL,103
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,IL,62
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,IE,23
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,NZ,23
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,FI,16
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,AT,211
+Fatty liver disease (NAFLD/MASLD),cirrhosis without its cause,EU,2920
 GERD,"reflux, heartburn, PPIs",WORLD,2518
 GERD,"reflux, heartburn, PPIs",US,596
 GERD,"reflux, heartburn, PPIs",GB,125
@@ -782,6 +1295,33 @@ Genital herpes,herpes simplex without its type,NZ,5
 Genital herpes,herpes simplex without its type,FI,10
 Genital herpes,herpes simplex without its type,AT,2
 Genital herpes,herpes simplex without its type,EU,231
+Glaucoma,"intraocular pressure, trabeculectomy",WORLD,1674
+Glaucoma,"intraocular pressure, trabeculectomy",US,369
+Glaucoma,"intraocular pressure, trabeculectomy",GB,106
+Glaucoma,"intraocular pressure, trabeculectomy",DE,92
+Glaucoma,"intraocular pressure, trabeculectomy",CN,283
+Glaucoma,"intraocular pressure, trabeculectomy",JP,123
+Glaucoma,"intraocular pressure, trabeculectomy",FR,26
+Glaucoma,"intraocular pressure, trabeculectomy",IT,52
+Glaucoma,"intraocular pressure, trabeculectomy",CA,48
+Glaucoma,"intraocular pressure, trabeculectomy",AU,34
+Glaucoma,"intraocular pressure, trabeculectomy",ES,57
+Glaucoma,"intraocular pressure, trabeculectomy",NL,11
+Glaucoma,"intraocular pressure, trabeculectomy",KR,70
+Glaucoma,"intraocular pressure, trabeculectomy",IN,132
+Glaucoma,"intraocular pressure, trabeculectomy",BR,30
+Glaucoma,"intraocular pressure, trabeculectomy",SE,8
+Glaucoma,"intraocular pressure, trabeculectomy",CH,28
+Glaucoma,"intraocular pressure, trabeculectomy",BE,7
+Glaucoma,"intraocular pressure, trabeculectomy",NO,5
+Glaucoma,"intraocular pressure, trabeculectomy",DK,13
+Glaucoma,"intraocular pressure, trabeculectomy",PL,13
+Glaucoma,"intraocular pressure, trabeculectomy",IL,24
+Glaucoma,"intraocular pressure, trabeculectomy",IE,5
+Glaucoma,"intraocular pressure, trabeculectomy",NZ,2
+Glaucoma,"intraocular pressure, trabeculectomy",FI,4
+Glaucoma,"intraocular pressure, trabeculectomy",AT,10
+Glaucoma,"intraocular pressure, trabeculectomy",EU,282
 Gout,hyperuricaemia,WORLD,2334
 Gout,hyperuricaemia,US,197
 Gout,hyperuricaemia,GB,41
@@ -809,6 +1349,33 @@ Gout,hyperuricaemia,NZ,21
 Gout,hyperuricaemia,FI,13
 Gout,hyperuricaemia,AT,9
 Gout,hyperuricaemia,EU,176
+HIV/AIDS,"antiretrovirals, PrEP",WORLD,4537
+HIV/AIDS,"antiretrovirals, PrEP",US,2051
+HIV/AIDS,"antiretrovirals, PrEP",GB,437
+HIV/AIDS,"antiretrovirals, PrEP",DE,103
+HIV/AIDS,"antiretrovirals, PrEP",CN,395
+HIV/AIDS,"antiretrovirals, PrEP",JP,98
+HIV/AIDS,"antiretrovirals, PrEP",FR,160
+HIV/AIDS,"antiretrovirals, PrEP",IT,186
+HIV/AIDS,"antiretrovirals, PrEP",CA,161
+HIV/AIDS,"antiretrovirals, PrEP",AU,139
+HIV/AIDS,"antiretrovirals, PrEP",ES,157
+HIV/AIDS,"antiretrovirals, PrEP",NL,137
+HIV/AIDS,"antiretrovirals, PrEP",KR,102
+HIV/AIDS,"antiretrovirals, PrEP",IN,130
+HIV/AIDS,"antiretrovirals, PrEP",BR,133
+HIV/AIDS,"antiretrovirals, PrEP",SE,32
+HIV/AIDS,"antiretrovirals, PrEP",CH,111
+HIV/AIDS,"antiretrovirals, PrEP",BE,72
+HIV/AIDS,"antiretrovirals, PrEP",NO,10
+HIV/AIDS,"antiretrovirals, PrEP",DK,28
+HIV/AIDS,"antiretrovirals, PrEP",PL,23
+HIV/AIDS,"antiretrovirals, PrEP",IL,13
+HIV/AIDS,"antiretrovirals, PrEP",IE,10
+HIV/AIDS,"antiretrovirals, PrEP",NZ,21
+HIV/AIDS,"antiretrovirals, PrEP",FI,4
+HIV/AIDS,"antiretrovirals, PrEP",AT,25
+HIV/AIDS,"antiretrovirals, PrEP",EU,783
 Hearing loss,"cochlear implants, hearing aids",WORLD,4276
 Hearing loss,"cochlear implants, hearing aids",US,1322
 Hearing loss,"cochlear implants, hearing aids",GB,326
@@ -890,6 +1457,60 @@ Hepatitis C,cirrhosis without its cause,NZ,23
 Hepatitis C,cirrhosis without its cause,FI,16
 Hepatitis C,cirrhosis without its cause,AT,215
 Hepatitis C,cirrhosis without its cause,EU,2925
+Hookworm,soil-transmitted helminths,WORLD,493
+Hookworm,soil-transmitted helminths,US,121
+Hookworm,soil-transmitted helminths,GB,100
+Hookworm,soil-transmitted helminths,DE,31
+Hookworm,soil-transmitted helminths,CN,19
+Hookworm,soil-transmitted helminths,JP,4
+Hookworm,soil-transmitted helminths,FR,24
+Hookworm,soil-transmitted helminths,IT,16
+Hookworm,soil-transmitted helminths,CA,12
+Hookworm,soil-transmitted helminths,AU,53
+Hookworm,soil-transmitted helminths,ES,17
+Hookworm,soil-transmitted helminths,NL,28
+Hookworm,soil-transmitted helminths,KR,4
+Hookworm,soil-transmitted helminths,IN,49
+Hookworm,soil-transmitted helminths,BR,16
+Hookworm,soil-transmitted helminths,SE,10
+Hookworm,soil-transmitted helminths,CH,35
+Hookworm,soil-transmitted helminths,BE,23
+Hookworm,soil-transmitted helminths,NO,4
+Hookworm,soil-transmitted helminths,DK,8
+Hookworm,soil-transmitted helminths,PL,10
+Hookworm,soil-transmitted helminths,IL,1
+Hookworm,soil-transmitted helminths,IE,1
+Hookworm,soil-transmitted helminths,NZ,3
+Hookworm,soil-transmitted helminths,FI,2
+Hookworm,soil-transmitted helminths,AT,0
+Hookworm,soil-transmitted helminths,EU,133
+Infertility,assisted reproduction steps,WORLD,3580
+Infertility,assisted reproduction steps,US,497
+Infertility,assisted reproduction steps,GB,120
+Infertility,assisted reproduction steps,DE,95
+Infertility,assisted reproduction steps,CN,1311
+Infertility,assisted reproduction steps,JP,122
+Infertility,assisted reproduction steps,FR,98
+Infertility,assisted reproduction steps,IT,175
+Infertility,assisted reproduction steps,CA,74
+Infertility,assisted reproduction steps,AU,96
+Infertility,assisted reproduction steps,ES,159
+Infertility,assisted reproduction steps,NL,39
+Infertility,assisted reproduction steps,KR,50
+Infertility,assisted reproduction steps,IN,125
+Infertility,assisted reproduction steps,BR,104
+Infertility,assisted reproduction steps,SE,31
+Infertility,assisted reproduction steps,CH,43
+Infertility,assisted reproduction steps,BE,93
+Infertility,assisted reproduction steps,NO,11
+Infertility,assisted reproduction steps,DK,96
+Infertility,assisted reproduction steps,PL,48
+Infertility,assisted reproduction steps,IL,66
+Infertility,assisted reproduction steps,IE,14
+Infertility,assisted reproduction steps,NZ,9
+Infertility,assisted reproduction steps,FI,17
+Infertility,assisted reproduction steps,AT,17
+Infertility,assisted reproduction steps,EU,756
 Invasive non-typhoidal Salmonella,non-typhoidal Salmonella,WORLD,2032
 Invasive non-typhoidal Salmonella,non-typhoidal Salmonella,US,408
 Invasive non-typhoidal Salmonella,non-typhoidal Salmonella,GB,124
@@ -1079,6 +1700,33 @@ Laryngeal cancer,laryngectomy,NZ,1
 Laryngeal cancer,laryngectomy,FI,2
 Laryngeal cancer,laryngectomy,AT,6
 Laryngeal cancer,laryngectomy,EU,208
+Leukemia,CAR-T,WORLD,7552
+Leukemia,CAR-T,US,2872
+Leukemia,CAR-T,GB,390
+Leukemia,CAR-T,DE,700
+Leukemia,CAR-T,CN,1944
+Leukemia,CAR-T,JP,216
+Leukemia,CAR-T,FR,366
+Leukemia,CAR-T,IT,390
+Leukemia,CAR-T,CA,192
+Leukemia,CAR-T,AU,194
+Leukemia,CAR-T,ES,358
+Leukemia,CAR-T,NL,130
+Leukemia,CAR-T,KR,94
+Leukemia,CAR-T,IN,124
+Leukemia,CAR-T,BR,50
+Leukemia,CAR-T,SE,64
+Leukemia,CAR-T,CH,201
+Leukemia,CAR-T,BE,76
+Leukemia,CAR-T,NO,37
+Leukemia,CAR-T,DK,29
+Leukemia,CAR-T,PL,57
+Leukemia,CAR-T,IL,111
+Leukemia,CAR-T,IE,23
+Leukemia,CAR-T,NZ,22
+Leukemia,CAR-T,FI,9
+Leukemia,CAR-T,AT,61
+Leukemia,CAR-T,EU,1799
 Lip & oral cavity cancer,head and neck cancer,WORLD,11980
 Lip & oral cavity cancer,head and neck cancer,US,3077
 Lip & oral cavity cancer,head and neck cancer,GB,788
@@ -1160,6 +1808,141 @@ Lower respiratory infections,influenza and pneumonia pathogens,NZ,102
 Lower respiratory infections,influenza and pneumonia pathogens,FI,134
 Lower respiratory infections,influenza and pneumonia pathogens,AT,153
 Lower respiratory infections,influenza and pneumonia pathogens,EU,4193
+Lung cancer,lung nodules,WORLD,2069
+Lung cancer,lung nodules,US,377
+Lung cancer,lung nodules,GB,92
+Lung cancer,lung nodules,DE,57
+Lung cancer,lung nodules,CN,937
+Lung cancer,lung nodules,JP,82
+Lung cancer,lung nodules,FR,34
+Lung cancer,lung nodules,IT,65
+Lung cancer,lung nodules,CA,34
+Lung cancer,lung nodules,AU,34
+Lung cancer,lung nodules,ES,43
+Lung cancer,lung nodules,NL,64
+Lung cancer,lung nodules,KR,53
+Lung cancer,lung nodules,IN,53
+Lung cancer,lung nodules,BR,21
+Lung cancer,lung nodules,SE,10
+Lung cancer,lung nodules,CH,31
+Lung cancer,lung nodules,BE,14
+Lung cancer,lung nodules,NO,1
+Lung cancer,lung nodules,DK,14
+Lung cancer,lung nodules,PL,4
+Lung cancer,lung nodules,IL,6
+Lung cancer,lung nodules,IE,5
+Lung cancer,lung nodules,NZ,2
+Lung cancer,lung nodules,FI,2
+Lung cancer,lung nodules,AT,6
+Lung cancer,lung nodules,EU,299
+Lymphatic filariasis,filarial,WORLD,272
+Lymphatic filariasis,filarial,US,54
+Lymphatic filariasis,filarial,GB,27
+Lymphatic filariasis,filarial,DE,38
+Lymphatic filariasis,filarial,CN,9
+Lymphatic filariasis,filarial,JP,5
+Lymphatic filariasis,filarial,FR,11
+Lymphatic filariasis,filarial,IT,3
+Lymphatic filariasis,filarial,CA,4
+Lymphatic filariasis,filarial,AU,4
+Lymphatic filariasis,filarial,ES,8
+Lymphatic filariasis,filarial,NL,2
+Lymphatic filariasis,filarial,KR,2
+Lymphatic filariasis,filarial,IN,97
+Lymphatic filariasis,filarial,BR,13
+Lymphatic filariasis,filarial,SE,0
+Lymphatic filariasis,filarial,CH,5
+Lymphatic filariasis,filarial,BE,4
+Lymphatic filariasis,filarial,NO,0
+Lymphatic filariasis,filarial,DK,0
+Lymphatic filariasis,filarial,PL,2
+Lymphatic filariasis,filarial,IL,0
+Lymphatic filariasis,filarial,IE,0
+Lymphatic filariasis,filarial,NZ,0
+Lymphatic filariasis,filarial,FI,0
+Lymphatic filariasis,filarial,AT,0
+Lymphatic filariasis,filarial,EU,61
+Macular degeneration,"anti-VEGF, neovascularisation",WORLD,3943
+Macular degeneration,"anti-VEGF, neovascularisation",US,928
+Macular degeneration,"anti-VEGF, neovascularisation",GB,304
+Macular degeneration,"anti-VEGF, neovascularisation",DE,224
+Macular degeneration,"anti-VEGF, neovascularisation",CN,758
+Macular degeneration,"anti-VEGF, neovascularisation",JP,303
+Macular degeneration,"anti-VEGF, neovascularisation",FR,160
+Macular degeneration,"anti-VEGF, neovascularisation",IT,248
+Macular degeneration,"anti-VEGF, neovascularisation",CA,98
+Macular degeneration,"anti-VEGF, neovascularisation",AU,106
+Macular degeneration,"anti-VEGF, neovascularisation",ES,129
+Macular degeneration,"anti-VEGF, neovascularisation",NL,32
+Macular degeneration,"anti-VEGF, neovascularisation",KR,141
+Macular degeneration,"anti-VEGF, neovascularisation",IN,263
+Macular degeneration,"anti-VEGF, neovascularisation",BR,78
+Macular degeneration,"anti-VEGF, neovascularisation",SE,21
+Macular degeneration,"anti-VEGF, neovascularisation",CH,154
+Macular degeneration,"anti-VEGF, neovascularisation",BE,24
+Macular degeneration,"anti-VEGF, neovascularisation",NO,25
+Macular degeneration,"anti-VEGF, neovascularisation",DK,33
+Macular degeneration,"anti-VEGF, neovascularisation",PL,32
+Macular degeneration,"anti-VEGF, neovascularisation",IL,77
+Macular degeneration,"anti-VEGF, neovascularisation",IE,21
+Macular degeneration,"anti-VEGF, neovascularisation",NZ,16
+Macular degeneration,"anti-VEGF, neovascularisation",FI,26
+Macular degeneration,"anti-VEGF, neovascularisation",AT,35
+Macular degeneration,"anti-VEGF, neovascularisation",EU,870
+Malnutrition (protein-energy),"wasting, therapeutic food",WORLD,22
+Malnutrition (protein-energy),"wasting, therapeutic food",US,7
+Malnutrition (protein-energy),"wasting, therapeutic food",GB,2
+Malnutrition (protein-energy),"wasting, therapeutic food",DE,1
+Malnutrition (protein-energy),"wasting, therapeutic food",CN,0
+Malnutrition (protein-energy),"wasting, therapeutic food",JP,0
+Malnutrition (protein-energy),"wasting, therapeutic food",FR,1
+Malnutrition (protein-energy),"wasting, therapeutic food",IT,1
+Malnutrition (protein-energy),"wasting, therapeutic food",CA,2
+Malnutrition (protein-energy),"wasting, therapeutic food",AU,0
+Malnutrition (protein-energy),"wasting, therapeutic food",ES,0
+Malnutrition (protein-energy),"wasting, therapeutic food",NL,1
+Malnutrition (protein-energy),"wasting, therapeutic food",KR,1
+Malnutrition (protein-energy),"wasting, therapeutic food",IN,1
+Malnutrition (protein-energy),"wasting, therapeutic food",BR,0
+Malnutrition (protein-energy),"wasting, therapeutic food",SE,1
+Malnutrition (protein-energy),"wasting, therapeutic food",CH,1
+Malnutrition (protein-energy),"wasting, therapeutic food",BE,0
+Malnutrition (protein-energy),"wasting, therapeutic food",NO,0
+Malnutrition (protein-energy),"wasting, therapeutic food",DK,1
+Malnutrition (protein-energy),"wasting, therapeutic food",PL,0
+Malnutrition (protein-energy),"wasting, therapeutic food",IL,0
+Malnutrition (protein-energy),"wasting, therapeutic food",IE,0
+Malnutrition (protein-energy),"wasting, therapeutic food",NZ,0
+Malnutrition (protein-energy),"wasting, therapeutic food",FI,1
+Malnutrition (protein-energy),"wasting, therapeutic food",AT,0
+Malnutrition (protein-energy),"wasting, therapeutic food",EU,5
+Maternal hemorrhage,"uterotonics, atony",WORLD,114
+Maternal hemorrhage,"uterotonics, atony",US,23
+Maternal hemorrhage,"uterotonics, atony",GB,3
+Maternal hemorrhage,"uterotonics, atony",DE,0
+Maternal hemorrhage,"uterotonics, atony",CN,8
+Maternal hemorrhage,"uterotonics, atony",JP,2
+Maternal hemorrhage,"uterotonics, atony",FR,2
+Maternal hemorrhage,"uterotonics, atony",IT,0
+Maternal hemorrhage,"uterotonics, atony",CA,8
+Maternal hemorrhage,"uterotonics, atony",AU,6
+Maternal hemorrhage,"uterotonics, atony",ES,3
+Maternal hemorrhage,"uterotonics, atony",NL,1
+Maternal hemorrhage,"uterotonics, atony",KR,0
+Maternal hemorrhage,"uterotonics, atony",IN,11
+Maternal hemorrhage,"uterotonics, atony",BR,4
+Maternal hemorrhage,"uterotonics, atony",SE,1
+Maternal hemorrhage,"uterotonics, atony",CH,5
+Maternal hemorrhage,"uterotonics, atony",BE,1
+Maternal hemorrhage,"uterotonics, atony",NO,3
+Maternal hemorrhage,"uterotonics, atony",DK,0
+Maternal hemorrhage,"uterotonics, atony",PL,4
+Maternal hemorrhage,"uterotonics, atony",IL,2
+Maternal hemorrhage,"uterotonics, atony",IE,1
+Maternal hemorrhage,"uterotonics, atony",NZ,1
+Maternal hemorrhage,"uterotonics, atony",FI,0
+Maternal hemorrhage,"uterotonics, atony",AT,0
+Maternal hemorrhage,"uterotonics, atony",EU,15
 Maternal sepsis,group B streptococcus,WORLD,1443
 Maternal sepsis,group B streptococcus,US,287
 Maternal sepsis,group B streptococcus,GB,159
@@ -1349,6 +2132,33 @@ Nasopharyngeal cancer,head and neck cancer,NZ,40
 Nasopharyngeal cancer,head and neck cancer,FI,148
 Nasopharyngeal cancer,head and neck cancer,AT,104
 Nasopharyngeal cancer,head and neck cancer,EU,3024
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",WORLD,943
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",US,318
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",GB,78
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",DE,45
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",CN,71
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",JP,16
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",FR,29
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",IT,72
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",CA,73
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",AU,53
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",ES,21
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",NL,32
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",KR,31
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",IN,62
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",BR,21
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",SE,32
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",CH,9
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",BE,23
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",NO,45
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",DK,11
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",PL,12
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",IL,6
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",IE,15
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",NZ,11
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",FI,13
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",AT,21
+Neonatal encephalopathy,"cooling, resuscitation, neonatal seizures",EU,241
 Neonatal jaundice,"phototherapy, bilirubin",WORLD,2509
 Neonatal jaundice,"phototherapy, bilirubin",US,369
 Neonatal jaundice,"phototherapy, bilirubin",GB,84
@@ -1538,6 +2348,87 @@ Osteoarthritis,joint replacement,NZ,141
 Osteoarthritis,joint replacement,FI,98
 Osteoarthritis,joint replacement,AT,328
 Osteoarthritis,joint replacement,EU,5259
+Otitis media,"ear tubes, middle ear effusion",WORLD,195
+Otitis media,"ear tubes, middle ear effusion",US,97
+Otitis media,"ear tubes, middle ear effusion",GB,3
+Otitis media,"ear tubes, middle ear effusion",DE,6
+Otitis media,"ear tubes, middle ear effusion",CN,11
+Otitis media,"ear tubes, middle ear effusion",JP,6
+Otitis media,"ear tubes, middle ear effusion",FR,3
+Otitis media,"ear tubes, middle ear effusion",IT,4
+Otitis media,"ear tubes, middle ear effusion",CA,11
+Otitis media,"ear tubes, middle ear effusion",AU,5
+Otitis media,"ear tubes, middle ear effusion",ES,4
+Otitis media,"ear tubes, middle ear effusion",NL,2
+Otitis media,"ear tubes, middle ear effusion",KR,3
+Otitis media,"ear tubes, middle ear effusion",IN,3
+Otitis media,"ear tubes, middle ear effusion",BR,1
+Otitis media,"ear tubes, middle ear effusion",SE,2
+Otitis media,"ear tubes, middle ear effusion",CH,0
+Otitis media,"ear tubes, middle ear effusion",BE,2
+Otitis media,"ear tubes, middle ear effusion",NO,5
+Otitis media,"ear tubes, middle ear effusion",DK,5
+Otitis media,"ear tubes, middle ear effusion",PL,1
+Otitis media,"ear tubes, middle ear effusion",IL,9
+Otitis media,"ear tubes, middle ear effusion",IE,4
+Otitis media,"ear tubes, middle ear effusion",NZ,1
+Otitis media,"ear tubes, middle ear effusion",FI,3
+Otitis media,"ear tubes, middle ear effusion",AT,3
+Otitis media,"ear tubes, middle ear effusion",EU,30
+Parkinson's disease,synuclein research,WORLD,5323
+Parkinson's disease,synuclein research,US,1837
+Parkinson's disease,synuclein research,GB,554
+Parkinson's disease,synuclein research,DE,643
+Parkinson's disease,synuclein research,CN,725
+Parkinson's disease,synuclein research,JP,295
+Parkinson's disease,synuclein research,FR,253
+Parkinson's disease,synuclein research,IT,340
+Parkinson's disease,synuclein research,CA,368
+Parkinson's disease,synuclein research,AU,156
+Parkinson's disease,synuclein research,ES,204
+Parkinson's disease,synuclein research,NL,175
+Parkinson's disease,synuclein research,KR,151
+Parkinson's disease,synuclein research,IN,195
+Parkinson's disease,synuclein research,BR,109
+Parkinson's disease,synuclein research,SE,170
+Parkinson's disease,synuclein research,CH,166
+Parkinson's disease,synuclein research,BE,73
+Parkinson's disease,synuclein research,NO,18
+Parkinson's disease,synuclein research,DK,115
+Parkinson's disease,synuclein research,PL,67
+Parkinson's disease,synuclein research,IL,55
+Parkinson's disease,synuclein research,IE,33
+Parkinson's disease,synuclein research,NZ,11
+Parkinson's disease,synuclein research,FI,36
+Parkinson's disease,synuclein research,AT,57
+Parkinson's disease,synuclein research,EU,1748
+Pelvic organ prolapse,prolapse surgery and pessaries,WORLD,593
+Pelvic organ prolapse,prolapse surgery and pessaries,US,166
+Pelvic organ prolapse,prolapse surgery and pessaries,GB,32
+Pelvic organ prolapse,prolapse surgery and pessaries,DE,21
+Pelvic organ prolapse,prolapse surgery and pessaries,CN,51
+Pelvic organ prolapse,prolapse surgery and pessaries,JP,34
+Pelvic organ prolapse,prolapse surgery and pessaries,FR,42
+Pelvic organ prolapse,prolapse surgery and pessaries,IT,27
+Pelvic organ prolapse,prolapse surgery and pessaries,CA,8
+Pelvic organ prolapse,prolapse surgery and pessaries,AU,31
+Pelvic organ prolapse,prolapse surgery and pessaries,ES,23
+Pelvic organ prolapse,prolapse surgery and pessaries,NL,26
+Pelvic organ prolapse,prolapse surgery and pessaries,KR,14
+Pelvic organ prolapse,prolapse surgery and pessaries,IN,8
+Pelvic organ prolapse,prolapse surgery and pessaries,BR,14
+Pelvic organ prolapse,prolapse surgery and pessaries,SE,5
+Pelvic organ prolapse,prolapse surgery and pessaries,CH,15
+Pelvic organ prolapse,prolapse surgery and pessaries,BE,9
+Pelvic organ prolapse,prolapse surgery and pessaries,NO,4
+Pelvic organ prolapse,prolapse surgery and pessaries,DK,4
+Pelvic organ prolapse,prolapse surgery and pessaries,PL,8
+Pelvic organ prolapse,prolapse surgery and pessaries,IL,17
+Pelvic organ prolapse,prolapse surgery and pessaries,IE,1
+Pelvic organ prolapse,prolapse surgery and pessaries,NZ,3
+Pelvic organ prolapse,prolapse surgery and pessaries,FI,0
+Pelvic organ prolapse,prolapse surgery and pessaries,AT,7
+Pelvic organ prolapse,prolapse surgery and pessaries,EU,160
 Peptic ulcer disease,H. pylori,WORLD,6140
 Peptic ulcer disease,H. pylori,US,734
 Peptic ulcer disease,H. pylori,GB,185
@@ -1673,6 +2564,33 @@ Peripheral arterial disease,atherosclerosis,NZ,35
 Peripheral arterial disease,atherosclerosis,FI,121
 Peripheral arterial disease,atherosclerosis,AT,163
 Peripheral arterial disease,atherosclerosis,EU,3068
+Pneumoconiosis,coal workers' disease,WORLD,28
+Pneumoconiosis,coal workers' disease,US,13
+Pneumoconiosis,coal workers' disease,GB,1
+Pneumoconiosis,coal workers' disease,DE,0
+Pneumoconiosis,coal workers' disease,CN,7
+Pneumoconiosis,coal workers' disease,JP,0
+Pneumoconiosis,coal workers' disease,FR,0
+Pneumoconiosis,coal workers' disease,IT,0
+Pneumoconiosis,coal workers' disease,CA,2
+Pneumoconiosis,coal workers' disease,AU,0
+Pneumoconiosis,coal workers' disease,ES,0
+Pneumoconiosis,coal workers' disease,NL,0
+Pneumoconiosis,coal workers' disease,KR,0
+Pneumoconiosis,coal workers' disease,IN,0
+Pneumoconiosis,coal workers' disease,BR,0
+Pneumoconiosis,coal workers' disease,SE,0
+Pneumoconiosis,coal workers' disease,CH,0
+Pneumoconiosis,coal workers' disease,BE,0
+Pneumoconiosis,coal workers' disease,NO,0
+Pneumoconiosis,coal workers' disease,DK,0
+Pneumoconiosis,coal workers' disease,PL,0
+Pneumoconiosis,coal workers' disease,IL,0
+Pneumoconiosis,coal workers' disease,IE,0
+Pneumoconiosis,coal workers' disease,NZ,0
+Pneumoconiosis,coal workers' disease,FI,0
+Pneumoconiosis,coal workers' disease,AT,0
+Pneumoconiosis,coal workers' disease,EU,0
 Presbyopia,"near vision, reading glasses",WORLD,723
 Presbyopia,"near vision, reading glasses",US,203
 Presbyopia,"near vision, reading glasses",GB,105
@@ -1727,6 +2645,60 @@ Presbyopia,glasses and contact lenses,NZ,11
 Presbyopia,glasses and contact lenses,FI,5
 Presbyopia,glasses and contact lenses,AT,3
 Presbyopia,glasses and contact lenses,EU,406
+Preterm birth complications,preterm complications,WORLD,11899
+Preterm birth complications,preterm complications,US,3150
+Preterm birth complications,preterm complications,GB,678
+Preterm birth complications,preterm complications,DE,480
+Preterm birth complications,preterm complications,CN,2662
+Preterm birth complications,preterm complications,JP,444
+Preterm birth complications,preterm complications,FR,501
+Preterm birth complications,preterm complications,IT,534
+Preterm birth complications,preterm complications,CA,558
+Preterm birth complications,preterm complications,AU,336
+Preterm birth complications,preterm complications,ES,373
+Preterm birth complications,preterm complications,NL,305
+Preterm birth complications,preterm complications,KR,249
+Preterm birth complications,preterm complications,IN,628
+Preterm birth complications,preterm complications,BR,312
+Preterm birth complications,preterm complications,SE,167
+Preterm birth complications,preterm complications,CH,157
+Preterm birth complications,preterm complications,BE,140
+Preterm birth complications,preterm complications,NO,61
+Preterm birth complications,preterm complications,DK,115
+Preterm birth complications,preterm complications,PL,117
+Preterm birth complications,preterm complications,IL,61
+Preterm birth complications,preterm complications,IE,80
+Preterm birth complications,preterm complications,NZ,46
+Preterm birth complications,preterm complications,FI,69
+Preterm birth complications,preterm complications,AT,105
+Preterm birth complications,preterm complications,EU,2450
+Prostate cancer,"prostatectomy, PSA, PSMA",WORLD,4798
+Prostate cancer,"prostatectomy, PSA, PSMA",US,1052
+Prostate cancer,"prostatectomy, PSA, PSMA",GB,259
+Prostate cancer,"prostatectomy, PSA, PSMA",DE,565
+Prostate cancer,"prostatectomy, PSA, PSMA",CN,780
+Prostate cancer,"prostatectomy, PSA, PSMA",JP,366
+Prostate cancer,"prostatectomy, PSA, PSMA",FR,168
+Prostate cancer,"prostatectomy, PSA, PSMA",IT,502
+Prostate cancer,"prostatectomy, PSA, PSMA",CA,206
+Prostate cancer,"prostatectomy, PSA, PSMA",AU,179
+Prostate cancer,"prostatectomy, PSA, PSMA",ES,124
+Prostate cancer,"prostatectomy, PSA, PSMA",NL,188
+Prostate cancer,"prostatectomy, PSA, PSMA",KR,122
+Prostate cancer,"prostatectomy, PSA, PSMA",IN,141
+Prostate cancer,"prostatectomy, PSA, PSMA",BR,95
+Prostate cancer,"prostatectomy, PSA, PSMA",SE,96
+Prostate cancer,"prostatectomy, PSA, PSMA",CH,159
+Prostate cancer,"prostatectomy, PSA, PSMA",BE,116
+Prostate cancer,"prostatectomy, PSA, PSMA",NO,34
+Prostate cancer,"prostatectomy, PSA, PSMA",DK,52
+Prostate cancer,"prostatectomy, PSA, PSMA",PL,81
+Prostate cancer,"prostatectomy, PSA, PSMA",IL,18
+Prostate cancer,"prostatectomy, PSA, PSMA",IE,20
+Prostate cancer,"prostatectomy, PSA, PSMA",NZ,19
+Prostate cancer,"prostatectomy, PSA, PSMA",FI,12
+Prostate cancer,"prostatectomy, PSA, PSMA",AT,118
+Prostate cancer,"prostatectomy, PSA, PSMA",EU,1562
 Pulmonary arterial hypertension,pulmonary hypertension,WORLD,5835
 Pulmonary arterial hypertension,pulmonary hypertension,US,1814
 Pulmonary arterial hypertension,pulmonary hypertension,GB,416
@@ -1754,6 +2726,33 @@ Pulmonary arterial hypertension,pulmonary hypertension,NZ,6
 Pulmonary arterial hypertension,pulmonary hypertension,FI,10
 Pulmonary arterial hypertension,pulmonary hypertension,AT,163
 Pulmonary arterial hypertension,pulmonary hypertension,EU,1359
+Refractive error (myopia etc.),glasses and contact lenses,WORLD,1736
+Refractive error (myopia etc.),glasses and contact lenses,US,390
+Refractive error (myopia etc.),glasses and contact lenses,GB,184
+Refractive error (myopia etc.),glasses and contact lenses,DE,36
+Refractive error (myopia etc.),glasses and contact lenses,CN,363
+Refractive error (myopia etc.),glasses and contact lenses,JP,94
+Refractive error (myopia etc.),glasses and contact lenses,FR,21
+Refractive error (myopia etc.),glasses and contact lenses,IT,50
+Refractive error (myopia etc.),glasses and contact lenses,CA,96
+Refractive error (myopia etc.),glasses and contact lenses,AU,155
+Refractive error (myopia etc.),glasses and contact lenses,ES,151
+Refractive error (myopia etc.),glasses and contact lenses,NL,19
+Refractive error (myopia etc.),glasses and contact lenses,KR,64
+Refractive error (myopia etc.),glasses and contact lenses,IN,118
+Refractive error (myopia etc.),glasses and contact lenses,BR,21
+Refractive error (myopia etc.),glasses and contact lenses,SE,4
+Refractive error (myopia etc.),glasses and contact lenses,CH,24
+Refractive error (myopia etc.),glasses and contact lenses,BE,12
+Refractive error (myopia etc.),glasses and contact lenses,NO,3
+Refractive error (myopia etc.),glasses and contact lenses,DK,7
+Refractive error (myopia etc.),glasses and contact lenses,PL,22
+Refractive error (myopia etc.),glasses and contact lenses,IL,22
+Refractive error (myopia etc.),glasses and contact lenses,IE,9
+Refractive error (myopia etc.),glasses and contact lenses,NZ,9
+Refractive error (myopia etc.),glasses and contact lenses,FI,4
+Refractive error (myopia etc.),glasses and contact lenses,AT,3
+Refractive error (myopia etc.),glasses and contact lenses,EU,334
 Rheumatic heart disease,mitral stenosis,WORLD,265
 Rheumatic heart disease,mitral stenosis,US,72
 Rheumatic heart disease,mitral stenosis,GB,14
@@ -1835,6 +2834,33 @@ Rheumatic heart disease,heart failure,NZ,150
 Rheumatic heart disease,heart failure,FI,116
 Rheumatic heart disease,heart failure,AT,355
 Rheumatic heart disease,heart failure,EU,9413
+Schistosomiasis,praziquantel,WORLD,185
+Schistosomiasis,praziquantel,US,49
+Schistosomiasis,praziquantel,GB,27
+Schistosomiasis,praziquantel,DE,30
+Schistosomiasis,praziquantel,CN,25
+Schistosomiasis,praziquantel,JP,6
+Schistosomiasis,praziquantel,FR,36
+Schistosomiasis,praziquantel,IT,16
+Schistosomiasis,praziquantel,CA,1
+Schistosomiasis,praziquantel,AU,9
+Schistosomiasis,praziquantel,ES,3
+Schistosomiasis,praziquantel,NL,3
+Schistosomiasis,praziquantel,KR,3
+Schistosomiasis,praziquantel,IN,5
+Schistosomiasis,praziquantel,BR,12
+Schistosomiasis,praziquantel,SE,5
+Schistosomiasis,praziquantel,CH,16
+Schistosomiasis,praziquantel,BE,0
+Schistosomiasis,praziquantel,NO,0
+Schistosomiasis,praziquantel,DK,1
+Schistosomiasis,praziquantel,PL,2
+Schistosomiasis,praziquantel,IL,0
+Schistosomiasis,praziquantel,IE,2
+Schistosomiasis,praziquantel,NZ,1
+Schistosomiasis,praziquantel,FI,0
+Schistosomiasis,praziquantel,AT,1
+Schistosomiasis,praziquantel,EU,74
 Schizophrenia,"psychosis, antipsychotics",WORLD,11032
 Schizophrenia,"psychosis, antipsychotics",US,3387
 Schizophrenia,"psychosis, antipsychotics",GB,2020
@@ -1916,6 +2942,87 @@ Soft tissue sarcoma,sarcoma without its type,NZ,22
 Soft tissue sarcoma,sarcoma without its type,FI,19
 Soft tissue sarcoma,sarcoma without its type,AT,121
 Soft tissue sarcoma,sarcoma without its type,EU,1828
+Stomach cancer,H. pylori,WORLD,5577
+Stomach cancer,H. pylori,US,661
+Stomach cancer,H. pylori,GB,172
+Stomach cancer,H. pylori,DE,217
+Stomach cancer,H. pylori,CN,1798
+Stomach cancer,H. pylori,JP,385
+Stomach cancer,H. pylori,FR,130
+Stomach cancer,H. pylori,IT,223
+Stomach cancer,H. pylori,CA,88
+Stomach cancer,H. pylori,AU,120
+Stomach cancer,H. pylori,ES,158
+Stomach cancer,H. pylori,NL,27
+Stomach cancer,H. pylori,KR,255
+Stomach cancer,H. pylori,IN,216
+Stomach cancer,H. pylori,BR,92
+Stomach cancer,H. pylori,SE,63
+Stomach cancer,H. pylori,CH,81
+Stomach cancer,H. pylori,BE,54
+Stomach cancer,H. pylori,NO,31
+Stomach cancer,H. pylori,DK,13
+Stomach cancer,H. pylori,PL,100
+Stomach cancer,H. pylori,IL,59
+Stomach cancer,H. pylori,IE,64
+Stomach cancer,H. pylori,NZ,9
+Stomach cancer,H. pylori,FI,21
+Stomach cancer,H. pylori,AT,32
+Stomach cancer,H. pylori,EU,962
+Stroke,"brain ischaemia, aneurysm, thrombectomy",WORLD,7856
+Stroke,"brain ischaemia, aneurysm, thrombectomy",US,1507
+Stroke,"brain ischaemia, aneurysm, thrombectomy",GB,250
+Stroke,"brain ischaemia, aneurysm, thrombectomy",DE,450
+Stroke,"brain ischaemia, aneurysm, thrombectomy",CN,3463
+Stroke,"brain ischaemia, aneurysm, thrombectomy",JP,625
+Stroke,"brain ischaemia, aneurysm, thrombectomy",FR,251
+Stroke,"brain ischaemia, aneurysm, thrombectomy",IT,215
+Stroke,"brain ischaemia, aneurysm, thrombectomy",CA,211
+Stroke,"brain ischaemia, aneurysm, thrombectomy",AU,151
+Stroke,"brain ischaemia, aneurysm, thrombectomy",ES,147
+Stroke,"brain ischaemia, aneurysm, thrombectomy",NL,130
+Stroke,"brain ischaemia, aneurysm, thrombectomy",KR,285
+Stroke,"brain ischaemia, aneurysm, thrombectomy",IN,162
+Stroke,"brain ischaemia, aneurysm, thrombectomy",BR,106
+Stroke,"brain ischaemia, aneurysm, thrombectomy",SE,32
+Stroke,"brain ischaemia, aneurysm, thrombectomy",CH,201
+Stroke,"brain ischaemia, aneurysm, thrombectomy",BE,45
+Stroke,"brain ischaemia, aneurysm, thrombectomy",NO,25
+Stroke,"brain ischaemia, aneurysm, thrombectomy",DK,19
+Stroke,"brain ischaemia, aneurysm, thrombectomy",PL,85
+Stroke,"brain ischaemia, aneurysm, thrombectomy",IL,19
+Stroke,"brain ischaemia, aneurysm, thrombectomy",IE,24
+Stroke,"brain ischaemia, aneurysm, thrombectomy",NZ,26
+Stroke,"brain ischaemia, aneurysm, thrombectomy",FI,82
+Stroke,"brain ischaemia, aneurysm, thrombectomy",AT,75
+Stroke,"brain ischaemia, aneurysm, thrombectomy",EU,1208
+Stroke,atherosclerosis,WORLD,13858
+Stroke,atherosclerosis,US,3432
+Stroke,atherosclerosis,GB,756
+Stroke,atherosclerosis,DE,663
+Stroke,atherosclerosis,CN,5357
+Stroke,atherosclerosis,JP,486
+Stroke,atherosclerosis,FR,291
+Stroke,atherosclerosis,IT,682
+Stroke,atherosclerosis,CA,431
+Stroke,atherosclerosis,AU,392
+Stroke,atherosclerosis,ES,431
+Stroke,atherosclerosis,NL,551
+Stroke,atherosclerosis,KR,341
+Stroke,atherosclerosis,IN,245
+Stroke,atherosclerosis,BR,197
+Stroke,atherosclerosis,SE,390
+Stroke,atherosclerosis,CH,258
+Stroke,atherosclerosis,BE,98
+Stroke,atherosclerosis,NO,78
+Stroke,atherosclerosis,DK,222
+Stroke,atherosclerosis,PL,275
+Stroke,atherosclerosis,IL,86
+Stroke,atherosclerosis,IE,74
+Stroke,atherosclerosis,NZ,34
+Stroke,atherosclerosis,FI,116
+Stroke,atherosclerosis,AT,166
+Stroke,atherosclerosis,EU,3020
 Tension-type headache,headache without its type,WORLD,3843
 Tension-type headache,headache without its type,US,1175
 Tension-type headache,headache without its type,GB,312
@@ -1943,6 +3050,33 @@ Tension-type headache,headache without its type,NZ,16
 Tension-type headache,headache without its type,FI,12
 Tension-type headache,headache without its type,AT,46
 Tension-type headache,headache without its type,EU,1037
+Thyroid cancer,thyroid nodules,WORLD,2288
+Thyroid cancer,thyroid nodules,US,424
+Thyroid cancer,thyroid nodules,GB,74
+Thyroid cancer,thyroid nodules,DE,49
+Thyroid cancer,thyroid nodules,CN,803
+Thyroid cancer,thyroid nodules,JP,31
+Thyroid cancer,thyroid nodules,FR,46
+Thyroid cancer,thyroid nodules,IT,182
+Thyroid cancer,thyroid nodules,CA,59
+Thyroid cancer,thyroid nodules,AU,33
+Thyroid cancer,thyroid nodules,ES,33
+Thyroid cancer,thyroid nodules,NL,26
+Thyroid cancer,thyroid nodules,KR,113
+Thyroid cancer,thyroid nodules,IN,59
+Thyroid cancer,thyroid nodules,BR,36
+Thyroid cancer,thyroid nodules,SE,5
+Thyroid cancer,thyroid nodules,CH,59
+Thyroid cancer,thyroid nodules,BE,8
+Thyroid cancer,thyroid nodules,NO,3
+Thyroid cancer,thyroid nodules,DK,19
+Thyroid cancer,thyroid nodules,PL,23
+Thyroid cancer,thyroid nodules,IL,22
+Thyroid cancer,thyroid nodules,IE,7
+Thyroid cancer,thyroid nodules,NZ,3
+Thyroid cancer,thyroid nodules,FI,3
+Thyroid cancer,thyroid nodules,AT,8
+Thyroid cancer,thyroid nodules,EU,379
 Trichuriasis,soil-transmitted helminths,WORLD,493
 Trichuriasis,soil-transmitted helminths,US,119
 Trichuriasis,soil-transmitted helminths,GB,102
@@ -1970,6 +3104,33 @@ Trichuriasis,soil-transmitted helminths,NZ,3
 Trichuriasis,soil-transmitted helminths,FI,2
 Trichuriasis,soil-transmitted helminths,AT,0
 Trichuriasis,soil-transmitted helminths,EU,132
+Type 1 diabetes,"insulin pumps, closed loop, DKA",WORLD,3516
+Type 1 diabetes,"insulin pumps, closed loop, DKA",US,1102
+Type 1 diabetes,"insulin pumps, closed loop, DKA",GB,344
+Type 1 diabetes,"insulin pumps, closed loop, DKA",DE,136
+Type 1 diabetes,"insulin pumps, closed loop, DKA",CN,614
+Type 1 diabetes,"insulin pumps, closed loop, DKA",JP,145
+Type 1 diabetes,"insulin pumps, closed loop, DKA",FR,93
+Type 1 diabetes,"insulin pumps, closed loop, DKA",IT,127
+Type 1 diabetes,"insulin pumps, closed loop, DKA",CA,130
+Type 1 diabetes,"insulin pumps, closed loop, DKA",AU,125
+Type 1 diabetes,"insulin pumps, closed loop, DKA",ES,69
+Type 1 diabetes,"insulin pumps, closed loop, DKA",NL,101
+Type 1 diabetes,"insulin pumps, closed loop, DKA",KR,70
+Type 1 diabetes,"insulin pumps, closed loop, DKA",IN,140
+Type 1 diabetes,"insulin pumps, closed loop, DKA",BR,32
+Type 1 diabetes,"insulin pumps, closed loop, DKA",SE,18
+Type 1 diabetes,"insulin pumps, closed loop, DKA",CH,94
+Type 1 diabetes,"insulin pumps, closed loop, DKA",BE,35
+Type 1 diabetes,"insulin pumps, closed loop, DKA",NO,10
+Type 1 diabetes,"insulin pumps, closed loop, DKA",DK,40
+Type 1 diabetes,"insulin pumps, closed loop, DKA",PL,24
+Type 1 diabetes,"insulin pumps, closed loop, DKA",IL,42
+Type 1 diabetes,"insulin pumps, closed loop, DKA",IE,34
+Type 1 diabetes,"insulin pumps, closed loop, DKA",NZ,35
+Type 1 diabetes,"insulin pumps, closed loop, DKA",FI,15
+Type 1 diabetes,"insulin pumps, closed loop, DKA",AT,31
+Type 1 diabetes,"insulin pumps, closed loop, DKA",EU,610
 Type 2 diabetes,diabetes without its type,WORLD,67619
 Type 2 diabetes,diabetes without its type,US,13269
 Type 2 diabetes,diabetes without its type,GB,4630
@@ -2051,6 +3212,33 @@ Ulcerative colitis,IBD without its type,NZ,150
 Ulcerative colitis,IBD without its type,FI,87
 Ulcerative colitis,IBD without its type,AT,123
 Ulcerative colitis,IBD without its type,EU,4171
+Uterine fibroids,myomectomy,WORLD,482
+Uterine fibroids,myomectomy,US,81
+Uterine fibroids,myomectomy,GB,20
+Uterine fibroids,myomectomy,DE,8
+Uterine fibroids,myomectomy,CN,92
+Uterine fibroids,myomectomy,JP,29
+Uterine fibroids,myomectomy,FR,12
+Uterine fibroids,myomectomy,IT,39
+Uterine fibroids,myomectomy,CA,12
+Uterine fibroids,myomectomy,AU,4
+Uterine fibroids,myomectomy,ES,6
+Uterine fibroids,myomectomy,NL,7
+Uterine fibroids,myomectomy,KR,38
+Uterine fibroids,myomectomy,IN,18
+Uterine fibroids,myomectomy,BR,3
+Uterine fibroids,myomectomy,SE,0
+Uterine fibroids,myomectomy,CH,2
+Uterine fibroids,myomectomy,BE,6
+Uterine fibroids,myomectomy,NO,0
+Uterine fibroids,myomectomy,DK,1
+Uterine fibroids,myomectomy,PL,1
+Uterine fibroids,myomectomy,IL,4
+Uterine fibroids,myomectomy,IE,3
+Uterine fibroids,myomectomy,NZ,0
+Uterine fibroids,myomectomy,FI,1
+Uterine fibroids,myomectomy,AT,1
+Uterine fibroids,myomectomy,EU,84
 Valvular heart disease (non-rheumatic),valve procedures,WORLD,11234
 Valvular heart disease (non-rheumatic),valve procedures,US,3577
 Valvular heart disease (non-rheumatic),valve procedures,GB,737

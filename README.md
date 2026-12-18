@@ -60,7 +60,7 @@ Code is GPL-3.0 (see [`LICENSE`](LICENSE)).
 
 ### Research vs disease burden, 173 diseases
 
-Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 173 diseases: every named disease in GBD whose burden can be compared between countries. ME/CFS, long COVID and the 130 common worldwide diseases are measured against the trend of the common worldwide diseases; the 43 found mainly in low-income regions against the trend of all 173. Trials are weighted: a trial listing several conditions counts a share for each. For 61 diseases, research filed under other names is added (for example valve surgery for valvular heart disease), weighted by the share of a labelled sample that is about the disease. All ME/CFS has 13.7× fewer papers than the trend predicts for its burden (90% range 9.5–19.6) and 7.9× fewer trials (4.8–12.6). Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.46 for papers, 0.43 for trials).
+Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 173 diseases: every named disease in GBD whose burden can be compared between countries. ME/CFS, long COVID and the 130 common worldwide diseases are measured against the trend of the common worldwide diseases; the 43 found mainly in low-income regions against the trend of all 173. Trials are weighted: a trial listing several conditions counts a share for each. For 99 diseases, research filed under other names is added (for example valve surgery for valvular heart disease), weighted by the share of a labelled sample that is about the disease. All ME/CFS has 13.6× fewer papers than the trend predicts for its burden (90% range 9.5–19.2) and 7.9× fewer trials (4.8–12.6). Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.45 for papers, 0.43 for trials).
 
 Page: https://data.howtosolveadisease.org/burden-120.html
 
@@ -75,7 +75,7 @@ Page: https://data.howtosolveadisease.org/burden-120.html
 | [`expanded/search_checks_2026-12-17.csv`](expanded/search_checks_2026-12-17.csv) | Search check for the 176 diseases: share of 25 random titles on topic for each search and its wider version, then every sampled title with its label. | 698 |
 | [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 673 |
 | [`expanded/match_check_2026-12-18.csv`](expanded/match_check_2026-12-18.csv) | Match check: papers and trials per year, 2021–2025, in fields where research on a disease is filed under other names, minus the disease's own search. | 157 |
-| [`expanded/match_samples_2026-12-18.csv`](expanded/match_samples_2026-12-18.csv) | Match check: 40 random titles from each field that could move a dot, with the label given to each (which disease it is about, if any). | 4,371 |
+| [`expanded/match_samples_2026-12-18.csv`](expanded/match_samples_2026-12-18.csv) | Match check: 40 random titles from each field that could move a dot, with the label given to each (which disease it is about, if any). | 6,151 |
 | [`expanded/match_extras_2026-12-18.csv`](expanded/match_extras_2026-12-18.csv) | Match check: the extra papers and trials per year each disease would get from those fields, and whether that moves its dot outside its 90% range. | 88 |
 | [`expanded/match_corrections_2026-12-18.json`](expanded/match_corrections_2026-12-18.json) | Match check, as used on the chart: for each corrected disease, its related topics (search, papers or trials per year, the label value of every sampled item) and their overlaps; the 3 diseases left out; the 19 "A fix exists" tags. | 3 |
 | [`expanded/match_decisions_2026-12-18.csv`](expanded/match_decisions_2026-12-18.csv) | Match check: per disease, the fix each field allows under rules 6–8, the burden spread among 22 high-income countries, and the "A fix exists" tag. | 180 |
@@ -84,14 +84,14 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 #### By country (25 countries and the EU)
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers-vs-burden scatterplot above. Each country is measured against its own trend of common worldwide diseases; research filed under other names is added for each country as on the global chart. All ME/CFS sits below the trend in every country; Norway is closest (1.9×, 90% range 1.2–3.2), then New Zealand (2.4×). The UK is at 5.4×, the US at 11×, India furthest below at 48×. National burden gives almost the same: Norway 1.9×, UK 4.8×, US 10.4×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil). The European Union as one (14 member states, about 85% of its people; a paper counts once if any author is in one of them): 8.9× (6.5–12.7) on EU burden.
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers-vs-burden scatterplot above. Each country is measured against its own trend of common worldwide diseases; research filed under other names is added for each country as on the global chart. All ME/CFS sits below the trend in every country; Norway is closest (1.8×, 90% range 1.1–3.0), then New Zealand (2.5×). The UK is at 5.4×, the US at 11×, India furthest below at 49×. National burden gives almost the same: Norway 1.8×, UK 4.9×, US 10.5×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil). The European Union as one (14 member states, about 85% of its people; a paper counts once if any author is in one of them): 8.7× (6.4–12.3) on EU burden.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 
 | File | What it is | Rows |
 |---|---|---|
 | [`burden_countries/papers_by_country_2026-12-17.csv`](burden_countries/papers_by_country_2026-12-17.csv) | PubMed papers 2021–2025 for each of the 180 diseases and groups (176 + 4) in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one, and worldwide, with and without animal-only studies; all pulled 2026-12-17. | 4,860 |
-| [`burden_countries/field_papers_by_country_2026-12-18.csv`](burden_countries/field_papers_by_country_2026-12-18.csv) | Match check by country: papers 2021–2025 on each related topic that the chart adds to a disease, in each country, the 14 EU members as one and worldwide; pulled 2026-12-18. | 2,133 |
+| [`burden_countries/field_papers_by_country_2026-12-18.csv`](burden_countries/field_papers_by_country_2026-12-18.csv) | Match check by country: papers 2021–2025 on each related topic that the chart adds to a disease, in each country, the 14 EU members as one and worldwide; pulled 2026-12-18. | 3,321 |
 | [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 177 |
 | [`burden_countries/term_test_2026-11-28.csv`](burden_countries/term_test_2026-11-28.csv) | Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country. | 25 |
 
@@ -138,7 +138,7 @@ Notes: [`analysis/README.md`](analysis/README.md), [`analysis/sponsor_README.md`
 
 ### Research by which sex a disease mostly affects, 173 diseases
 
-After adjusting for burden, the share of patients who are women shows no clear link with research volume across 173 diseases: 1.00× papers per 10 percentage points more women (95% CI 0.88–1.14) and 1.03× trials (0.86–1.22). Adjusting also for disease group, diseases with more women get somewhat more trials (1.19×, 1.01–1.40) and papers (1.12×, 1.00–1.26). The female shares are hand-coded best guesses.
+After adjusting for burden, the share of patients who are women shows no clear link with research volume across 173 diseases: 1.01× papers per 10 percentage points more women (95% CI 0.89–1.15) and 1.03× trials (0.86–1.22). Adjusting also for disease group, diseases with more women get somewhat more trials (1.19×, 1.01–1.40) and papers (1.13×, 1.00–1.27). The female shares are hand-coded best guesses.
 
 Page: https://data.howtosolveadisease.org/sex.html
 
