@@ -79,7 +79,7 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 #### By country (25 countries and the EU)
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Against each country's own trend of common worldwide diseases, ME/CFS sits furthest below in India (44×), China (31×) and Brazil (27×), and closest in Norway (1.9×, 90% range 1.2–3.0) and New Zealand (2.4×). The UK is at 5.5×, the US at 11×. National burden gives almost the same: Norway 2.0×, UK 5.2×, US 11×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil). The European Union as one (14 member states, about 85% of its people; a paper counts once if any author is in one of them): 9.2× (6.8–12.7) on EU burden, 4th of 111 diseases.
+Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers scatter plot above. Each country is measured against its own trend of common worldwide diseases. All ME/CFS sits below it in every country; Norway is closest (1.4×, 90% range 0.9–2.4, which reaches the trend), then New Zealand (1.8×). The UK is at 4.1×, the US at 8.1×, India furthest below at 34×. National burden gives almost the same: Norway 1.5×, UK 3.7×, US 7.5×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil). The European Union as one (14 member states, about 85% of its people; a paper counts once if any author is in one of them): 6.7× (4.8–9.5) on EU burden.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 
@@ -157,7 +157,7 @@ Notes: [`funding/README.md`](funding/README.md)
 
 ### Funding vs disease burden, NIH and Horizon Europe
 
-NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 60 diseases (of the 176 in the papers chart) that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.48 with US burden). Furthest below the trend with US burden: hepatitis A ($1M, 15×), peptic ulcer disease, gallstones, migraine and SIDS; furthest above: infertility, Alzheimer's & other dementias, neuroblastoma and macular degeneration. All ME/CFS gets $12M where the trend of common worldwide diseases predicts $162M: 13.5× below (90% range 9.2–19.7). Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden; projects labelled for the earlier 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6). Long COVID is left off the Horizon Europe view (see its notes). Pick the funder in the chart.
+NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 60 diseases (of the 176 in the papers chart) that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.48 with US burden). Furthest below the trend with US burden: hepatitis A ($1M, 15×), peptic ulcer disease, gallstones, migraine and SIDS; furthest above: infertility, Alzheimer's & other dementias, neuroblastoma and macular degeneration. All ME/CFS gets $12M where the trend of common worldwide diseases predicts $162M: 13.5× below (90% range 9.2–19.7). Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden; projects labelled for the first 120 of the 176 diseases): All ME/CFS gets €17.4M from 4 projects, 2.4× below the trend (90% range 1.6–3.6). Long COVID is left off the Horizon Europe view (see its notes). Pick the funder in the chart.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html
 
@@ -170,7 +170,7 @@ Notes: [`nih_funding/README.md`](nih_funding/README.md)
 
 #### Horizon Europe, 2021–2026
 
-Every Horizon Europe project (24,911, signed July 2021 to early December 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,134 projects (€5.1 billion of €67.6 billion) target at least one of the 120 diseases, ME/CFS or long COVID. ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. The 2026 call on post-infection long-term conditions funded four projects; one is about long COVID (REALIGN, €7.9M) and none about ME/CFS. 13 of the 120 diseases have no project. Shown with the funder picker in the chart above.
+Every Horizon Europe project (24,911, signed July 2021 to early December 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,134 projects (€5.1 billion of €67.6 billion) target at least one of the first 120 diseases of the papers chart, ME/CFS or long COVID (the 56 diseases added in December 2026 were not labelled). ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. The 2026 call on post-infection long-term conditions funded four projects; one is about long COVID (REALIGN, €7.9M) and none about ME/CFS. 13 of those 120 diseases have no project. Shown with the funder picker in the chart above.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html#horizon-europe
 

@@ -387,7 +387,9 @@
   row (`sponsor_class.py` default mode, `sponsor_trials_2026-12-18.csv`; 26 diseases with 10–30M DALYs, measles out, plus
   all ME/CFS and long COVID); the per-year drug charts keep the 25 Nov pull (`--first-120`). Weighting lowers cancer
   shares (multi-cancer company trials); README has both.
-  Still to do: Horizon Europe labels, other findings.
+  v111: remaining texts brought up to date (by-country finding with the 176 numbers, without a rank; Horizon Europe texts
+  say its labels cover the first 120 diseases). Horizon Europe is not relabelled for the 56 added diseases (user,
+  2026-12-18: too costly in tokens); its view stays on 120 diseases plus ME/CFS.
   The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
 
 ## Model citation (v93, user's request)

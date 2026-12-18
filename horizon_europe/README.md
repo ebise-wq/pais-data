@@ -6,6 +6,10 @@ the funding chart of the NIH section (`../nih_funding/`): a dropdown picks NIH o
 
 Unlike NIH, the EU does not publish funding per disease. So every project was read and labelled here.
 
+The labels cover the first 120 diseases of the papers chart. When that chart grew to 176 diseases (December 2026),
+the 56 new ones were not labelled: reading every project again was too costly (user's decision, 2026-12-18). So the
+Horizon Europe view has 120 diseases plus ME/CFS, and its trend is fitted on those.
+
 ## Files
 
 - `fetch.py`: downloads the CORDIS open data for Horizon Europe

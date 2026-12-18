@@ -13,7 +13,7 @@ harm the disease does, in the US or worldwide? And where do ME/CFS and long COVI
   their text is in `cache/` after a run, and the ones that matter here are below.
 - `analyse.py` → `funding_vs_burden_fy2025.csv`: one row per included disease (52, including malaria) and
   the four ME/CFS and long COVID groups. Columns: `kind` (c = common worldwide, g = mainly low-income regions,
-  m = ME/CFS, l = long COVID), `group` (as in the 120-disease chart: Cancer, NCD, Infectious, ME/CFS or long COVID), FY2025 funding; then for `us` and `global` burden: DALYs with range (GBD 95%, model 90%), rank against
+  m = ME/CFS, l = long COVID), `group` (as in the papers chart: Cancer, NCD, Infectious, ME/CFS or long COVID), FY2025 funding; then for `us` and `global` burden: DALYs with range (GBD 95%, model 90%), rank against
   the default trend, and shortfall (trend ÷ actual; above 1 = below the trend) with its 90% range against each trend
   (`_common`, `_all`, `_own` = the low-income diseases alone; blank where the burden is 0); then the RCDC categories,
   GBD causes.
@@ -125,7 +125,7 @@ Run from the repo root: `python3 -I nih_funding/fetch.py`, then `python3 -I nih_
   diseases, infertility, perinatal and maternal conditions, STIs).
 - Malaria has no US burden (GBD: 0 DALYs; cases brought back by travellers are not counted), so it appears only with
   global burden.
-- Groups: "common worldwide" or "mainly low-income regions", as in the 120-disease chart. Of the 52, malaria,
+- Groups: "common worldwide" or "mainly low-income regions", as in the papers chart. Of the 52, malaria,
   tuberculosis, hepatitis B and sickle cell disease are mainly low-income; the other 48 are common worldwide.
 - Trends, as in `../expanded/shortfalls.py`, for each burden view: least squares of log10(funding) on log10(DALYs). By
   default ME/CFS, long COVID and the 48 common worldwide diseases are measured against the trend of the common

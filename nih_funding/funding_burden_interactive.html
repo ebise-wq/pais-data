@@ -4,7 +4,7 @@
      "he": horizon_europe/funding_vs_burden_he.csv} (one object per row; analyse.py in each folder). A dropdown picks the
      funder (FUNDERS below); for NIH a switch picks US or global burden, Horizon Europe has global burden only. ME/CFS, long COVID and the common worldwide diseases are measured
      against the trend of the common worldwide diseases by default; the reader can pick the trend of all 71 in the
-     legend. ME/CFS and long COVID are the four groups of the papers chart. Classes and ids start with nfb- so they don't clash with the 120-disease fragment on the overview.
+     legend. ME/CFS and long COVID are the four groups of the papers chart. Classes and ids start with nfb- so they don't clash with the papers and trials fragment on the overview.
      The parts between more:start and more:end are shown on the topic page only. -->
 <style>
 .nfb { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
@@ -74,7 +74,7 @@
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v10">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11">
       <h3 id="nfb-t-sc">NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -84,7 +84,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v10">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
     <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -116,7 +116,7 @@
       <li>A project that targets several diseases counts in full for each, as NIH counts its grants. The data file also has a column that splits such projects equally.</li>
       <li>ME/CFS: 4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Classic ME/CFS and all ME/CFS both use the ME/CFS projects.</li>
       <li>Long COVID is not shown for Horizon Europe. Most EU long COVID money is in COVID-19 projects (variants, cohorts, severe disease) that have long COVID as one aim among several. This chart counts a project in full for each disease it targets, which gives long COVID €72.8M from 14 projects. Giving such projects only a share of their money, one per listed aim, gives €40.5M from 12 Horizon Europe projects; that is the figure we prefer, and the one used in the funding-over-time charts. Giving one disease its own rule would make it incomparable with the others, so it is left out here.</li>
-      <li>Diseases: all 120 of the papers and trials charts, because each project was read. 13 have no project at all (the “0” row at the bottom of the log chart; one row in the list). A log scale has no zero, so they are not part of the trend; they rank below every disease with funding.</li>
+      <li>Diseases: the first 120 of the papers and trials charts, because each project was read for these. The 56 diseases added to those charts in December 2026 were not labelled (reading every project again costs too much), so they are not in this view. 13 of the 120 have no project at all (the “0” row at the bottom of the log chart; one row in the list). A log scale has no zero, so they are not part of the trend; they rank below every disease with funding.</li>
       <li>Disease burden is counted in DALYs (disability-adjusted life years) worldwide, from GBD 2023 (with its 95% interval). GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__ Horizon Europe pays for research meant to help patients everywhere, and some of it is mainly for other regions; the GBD data used here has no EU total.</li>
       <li>Which trend: by default every disease is compared with the trend of the common worldwide diseases that have funding. You can pick the trend of all the diseases in the legend instead.</li>
       <li>The trend is rough. Burden explains less than a third of the differences in Horizon Europe funding (R² 0.31). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1401327035).</li>
@@ -236,7 +236,7 @@ function logTicks(d0,d1,px,minGap){
   const ev=[];for(let e=Math.ceil(d0);e<=Math.floor(d1);e++)if(e%2===0)ev.push(+Math.pow(10,e).toPrecision(2));  // every other decade
   return ev.length?ev:[1];}
 const fmtTick=v=>v===0?'0':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1000?(+(v/1000).toPrecision(3))+'k':String(+v.toPrecision(3));
-// funder picker (one in each card, kept in step): a small panel, as the country picker of the 120-disease chart
+// funder picker (one in each card, kept in step): a small panel, as the country picker of the papers chart
 function setFunder(f){FUND=f;R=RS[f];ME=R.find(r=>r.short==='All ME/CFS');
   ROOT.querySelectorAll('.nfb-sel').forEach(b=>b.textContent=FN().name);
   ROOT.querySelectorAll('.nfb-pop button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===f)));

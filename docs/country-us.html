@@ -744,7 +744,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
      "he": horizon_europe/funding_vs_burden_he.csv} (one object per row; analyse.py in each folder). A dropdown picks the
      funder (FUNDERS below); for NIH a switch picks US or global burden, Horizon Europe has global burden only. ME/CFS, long COVID and the common worldwide diseases are measured
      against the trend of the common worldwide diseases by default; the reader can pick the trend of all 71 in the
-     legend. ME/CFS and long COVID are the four groups of the papers chart. Classes and ids start with nfb- so they don't clash with the 120-disease fragment on the overview.
+     legend. ME/CFS and long COVID are the four groups of the papers chart. Classes and ids start with nfb- so they don't clash with the papers and trials fragment on the overview.
      The parts between more:start and more:end are shown on the topic page only. -->
 <style>
 .nfb { display: grid; gap: 1.25rem; min-width: 0; font-family: var(--f-body); overflow-anchor: none; }
@@ -814,7 +814,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v10">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11">
       <h3 id="nfb-t-sc">NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -937,7 +937,7 @@ function logTicks(d0,d1,px,minGap){
   const ev=[];for(let e=Math.ceil(d0);e<=Math.floor(d1);e++)if(e%2===0)ev.push(+Math.pow(10,e).toPrecision(2));  // every other decade
   return ev.length?ev:[1];}
 const fmtTick=v=>v===0?'0':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1000?(+(v/1000).toPrecision(3))+'k':String(+v.toPrecision(3));
-// funder picker (one in each card, kept in step): a small panel, as the country picker of the 120-disease chart
+// funder picker (one in each card, kept in step): a small panel, as the country picker of the papers chart
 function setFunder(f){FUND=f;R=RS[f];ME=R.find(r=>r.short==='All ME/CFS');
   ROOT.querySelectorAll('.nfb-sel').forEach(b=>b.textContent=FN().name);
   ROOT.querySelectorAll('.nfb-pop button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===f)));
@@ -2067,7 +2067,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v110 · built 2026-12-18</span>
+  <span class="ver">v111 · built 2026-12-18</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
