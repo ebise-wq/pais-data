@@ -712,7 +712,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
 .bvr-hdr { position: sticky; top: 0; z-index: 3; background: rgba(25, 52, 44, 0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
 .bvr-hdr svg { display: block; }
-.dl-capturing .bvr-scroll { max-height: none; overflow: visible; }
+/* square image: the whole (cut) list; "As on screen": the panel's window, as scrolled (page script) */
+.dl-sq .bvr-scroll { max-height: none; overflow: visible; }
 .dl-capturing .bvr-hdr { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .bvr-sort { position: absolute; top: 0; right: 0; z-index: 2; width: 26px; height: 24px; display: grid; place-items: center; padding: 0;
   font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
@@ -720,7 +721,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v46">
+    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v47">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -732,14 +733,14 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v46">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v47">
     <h3 id="bvr-t-rk">Diseases ranked by shortfall</h3>
     <p class="bvr-sub" id="bvr-s-rk">All diseases, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div><div class="bvr-pk" id="bvr-pk2"><button type="button" class="bvr-sel" id="bvr-pick2" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop2" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view2" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
   </div>
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v46">
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v47">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -1636,7 +1637,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v118 · built 2026-12-18</span>
+  <span class="ver">v119 · built 2026-12-18</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1834,9 +1835,25 @@ window.srcHTML = function (t) {
         // left-out parts are hidden on the page too, so the image is sized without them
         var gone = Array.prototype.slice.call(root.querySelectorAll(skip));
         gone.forEach(function (n) { n.classList.add("dl-hidden"); });
+        // "As on screen": a list that scrolls inside its panel keeps the panel's height and shows the rows in view
+        // (the image renders a copy at scroll 0, so the rows are moved up and cut under the pinned header)
+        var kept = [];
+        if (fmt !== "square") Array.prototype.slice.call(root.querySelectorAll("*")).forEach(function (el) {
+          var oy = getComputedStyle(el).overflowY; if ((oy !== "auto" && oy !== "scroll") || el.scrollHeight <= el.clientHeight + 1) return;
+          var s = el.scrollTop, kids = Array.prototype.slice.call(el.children), hh = 0;
+          kept.push([el, el.getAttribute("style"), s]); el.style.overflow = "hidden";
+          kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") hh = Math.max(hh, k.offsetHeight); });
+          if (s > 0) kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") return;
+            kept.push([k, k.getAttribute("style")]);
+            k.style.transform = "translateY(" + -s + "px)"; k.style.clipPath = "inset(" + (s + hh) + "px 0 0 0)"; });
+        });
         var un = function (v) { root.classList.remove("dl-capturing", "dl-sq"); root.setAttribute("style", css); cover.remove();
           gone.forEach(function (n) { n.classList.remove("dl-hidden"); });
-          window.dispatchEvent(new Event("resize")); return v; };
+          kept.forEach(function (p) { if (p[1] == null) p[0].removeAttribute("style"); else p[0].setAttribute("style", p[1]); });
+          window.dispatchEvent(new Event("resize"));
+          // the lists redraw on resize: put each back where the reader had scrolled it
+          var back = function () { kept.forEach(function (p) { if (p[2]) p[0].scrollTop = p[2]; }); };
+          back(); setTimeout(back, 300); return v; };
         var ready = wait(60);
         if (fmt === "square") {  // data-dl-square-width: another layout width; class dl-sq lets CSS change the layout
           var swn = +(d.dlSquareWidth || 560), sw = swn + "px"; root.classList.add("dl-sq");

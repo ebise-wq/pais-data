@@ -233,7 +233,9 @@
   above the numbers (↓ largest first, ↑ smallest first; v58, replacing a "Furthest below" switch); the papers and trials shortfall lists are one card with a Papers / Trials switch (v57).
   Both lists show every row (all 121 diseases; all countries) in a panel no taller than the screen that scrolls inside
   (`.bvr-scroll`, v59, user's request); the axis numbers and the arrow sit in a header pinned to the panel's top (`hdr()`).
-  Downloads lift the height cap: "As on screen" shows the whole list, the square image still 15 rows. Long disease names
+  Downloads (v119, user's request): "As on screen" shows the panel as on screen, at the rows in view (the page script
+  moves them up and cuts them under the pinned header, since the image renders a copy at scroll 0; the list keeps its scroll
+  afterwards); the square image lifts the height cap (`.dl-sq .bvr-scroll`) and shows 15 rows. Long disease names
   wrap to the name column in as many lines as needed. Pop-ups (details of a dot or row) open on click/tap only, never on
   hover or touch-down, so they don't appear while scrolling; a list's pop-up closes when the list or page scrolls (v63).
   Tapping a country row shows its pop-up (it does not pick the country or jump to the scatter plot; v64, user's request). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has

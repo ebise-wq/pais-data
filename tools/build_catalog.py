@@ -1417,9 +1417,25 @@ window.srcHTML = function (t) {
         // left-out parts are hidden on the page too, so the image is sized without them
         var gone = Array.prototype.slice.call(root.querySelectorAll(skip));
         gone.forEach(function (n) { n.classList.add("dl-hidden"); });
+        // "As on screen": a list that scrolls inside its panel keeps the panel's height and shows the rows in view
+        // (the image renders a copy at scroll 0, so the rows are moved up and cut under the pinned header)
+        var kept = [];
+        if (fmt !== "square") Array.prototype.slice.call(root.querySelectorAll("*")).forEach(function (el) {
+          var oy = getComputedStyle(el).overflowY; if ((oy !== "auto" && oy !== "scroll") || el.scrollHeight <= el.clientHeight + 1) return;
+          var s = el.scrollTop, kids = Array.prototype.slice.call(el.children), hh = 0;
+          kept.push([el, el.getAttribute("style"), s]); el.style.overflow = "hidden";
+          kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") hh = Math.max(hh, k.offsetHeight); });
+          if (s > 0) kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") return;
+            kept.push([k, k.getAttribute("style")]);
+            k.style.transform = "translateY(" + -s + "px)"; k.style.clipPath = "inset(" + (s + hh) + "px 0 0 0)"; });
+        });
         var un = function (v) { root.classList.remove("dl-capturing", "dl-sq"); root.setAttribute("style", css); cover.remove();
           gone.forEach(function (n) { n.classList.remove("dl-hidden"); });
-          window.dispatchEvent(new Event("resize")); return v; };
+          kept.forEach(function (p) { if (p[1] == null) p[0].removeAttribute("style"); else p[0].setAttribute("style", p[1]); });
+          window.dispatchEvent(new Event("resize"));
+          // the lists redraw on resize: put each back where the reader had scrolled it
+          var back = function () { kept.forEach(function (p) { if (p[2]) p[0].scrollTop = p[2]; }); };
+          back(); setTimeout(back, 300); return v; };
         var ready = wait(60);
         if (fmt === "square") {  // data-dl-square-width: another layout width; class dl-sq lets CSS change the layout
           var swn = +(d.dlSquareWidth || 560), sw = swn + "px"; root.classList.add("dl-sq");
