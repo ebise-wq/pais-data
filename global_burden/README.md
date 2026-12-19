@@ -126,6 +126,81 @@ Added on 2026-11-28 (CCC, both routes, now, medians with 90% ranges). The UK, fo
   studies gave 0.77% in Korea and 0.76% in Japan with the Fukuda definition (Lim 2021), mostly
   from questionnaires. Korean insurance claims show only 0.058% with a doctor's diagnosis.
 
+## All long COVID: a second route (2026-12-19, not yet on the page)
+
+The page's all-long-COVID figure rests on one source: the UK ONS survey, where people say themselves whether they
+have long COVID, plus a judgement of how much of it infection caused. Route 2 uses neither. It counts infections and
+takes the risk of long COVID from studies that compared infected people with uninfected people, so the comparison
+group removes symptoms that would have happened anyway. Code: the "ROUTE 2" section of `me_model.py`; output in
+`model_output_2026-11-28.json` under `lc.route2`. It has its own random generator (seed 20260823), so every
+earlier number is unchanged (checked: the output is identical apart from the new key).
+
+**Method.** People with long COVID now = people ever infected × risk per infection (6 months after it, above the
+uninfected) × share of those cases still ill now, summed over first infections (before Omicron, Omicron with and
+without vaccination) and reinfections, then spread over ages and adjusted from rich countries to the world as in
+route 1. Severity comes from a split into limited a lot / a little / not limited, with the same disability weights.
+
+| Step | Range (5th–95th) | Evidence | Kind |
+|---|---|---|---|
+| Risk 6 months after a first Omicron infection, vaccinated adult, confirmed infection | 4.5–10% (6.7%) | Above uninfected: Netherlands RIVM 10.4% at 3 months (de Bruijn 2024, Heliyon); Scotland 7.9% at 6 months, adjusted (Hastie 2023, Nat Commun); Japan BA.5 6.3% (Iba 2024, EID); RECOVER-Adult 5.4% at 3 and 5.7% at 15 months on its stricter index (Thaweethai 2025, Nat Commun) | data |
+| Who answers the survey | ×0.65–1.0 | Scotland had a 9% response; people still ill are likelier to answer. Lifelines and RECOVER-Adult enrolled people before the outcome was known | judgement |
+| Unconfirmed infections | ×0.64–0.85 | The cohorts counted confirmed, mostly symptomatic infections; the model counts all. 25–45% of infections without symptoms, at 10–50% of the risk | judgement |
+| Before Omicron, unvaccinated, vs Omicron vaccinated | 1.0–2.6× | RIVM Delta vs Omicron 1.7; EPILOC 2.0 (Peter 2026, Sci Rep); Zurich OR 0.42; Scotland found the reverse (Omicron higher). Health-record studies with untested controls (VA: 3×) left out: Nilforoshan 2026 shows that design inflates | data + judgement |
+| Omicron unvaccinated vs vaccinated | 1.0–1.8× | Meta-analysis OR 0.77 for any dose (Green 2025, Nat Commun; low-quality evidence) | data |
+| Reinfections | model's existing inputs | Each at 30–85% of a first infection's risk (ONS 2023), further ones lower | data + judgement |
+| Still ill: share of 6-month cases on a slow course | 40–85% | Controlled excess flat from 6 to 12–18 months in Scotland and RECOVER-Adult; fell 40% from 4–8 to 9–12 months in CHASING COVID (Shen 2026, IJID) | data + judgement |
+| Recovery per year, slow course | 5–25% | Of RECOVER's likely long COVID at 12 months, about half crossed below its threshold by 36 months (Reeder 2026; an upper bound, no comparison group); Zurich work ability flat to 3 years (Ballouz 2026); Swiss health workers, 59% of those followed still had symptoms at 4 years (Saurer 2026) | judgement |
+| Recovery per year, fast course | 50–180% | | judgement |
+| Limited a lot / a little / not limited | 15% / 47% / 37% (medians) | The cohorts count anyone with one symptom above the uninfected, so many cases are mild. Swiss health workers: 38% of those with such symptoms said they had long COVID, 71% of those with no or minor limits; Zurich: of the not recovered at 12 months, 14% moderate and 9% severe impairment; RECOVER-Adult: persistently high symptoms in 37% of the excess still above its threshold at 15 months | judgement |
+
+Share still ill, relative to 6 months (medians): 81% at 1 year, 69% at 1.5 years, 48% at 3 years, 36% at 5 years.
+
+**Results, worldwide, 2026 (medians, 90% ranges).**
+
+| | Route 1 (UK survey) | Route 2 (controlled cohorts) | Both (geometric mean) |
+|---|---|---|---|
+| People with long COVID | 87.8M (56.3–137M) | 210M (98.6–430M) | 136M (86.4–210M) |
+| Limited a lot | 27.2M (17.3–42.6M) | 32.5M (11.9–86.1M) | 29.7M (17.0–51.4M) |
+| Limited a little | 47.8M (27.5–82.6M) | 93.1M (34.9–210M) | 66.3M (37.6–110M) |
+| Not limited | 11.6M (6.2–21.7M) | 77.8M (33.1–176M) | 30.0M (17.5–50.8M) |
+| DALYs | 18.3M (11.5–29.7M) | 30.8M (13.6–67.2M) | 23.7M (14.4–39.0M) |
+
+- Route 2 is 2.4 times route 1 (per draw: 1.0–5.4). The routes are close for people limited a lot; most of the gap is
+  people with milder or no limits, who would not all call themselves long COVID patients. For comparison, the two
+  post-COVID ME routes differ 2.4-fold too.
+- Check against the UK in early 2024 (all ages): route 2 gives 3.6% (2.0–6.7%) caused by infection, route 1 1.2%
+  (0.8–1.7%), and the ONS survey itself 2.5% (1.9–3.3%) before removing what infection did not cause. Limited a lot:
+  route 2 0.56% (0.23–1.4%), route 1 0.36%, ONS 0.48%. Route 2 is above what people report, which fits the controlled
+  cohorts: in Scotland 6.6–10% of infected adults had symptoms caused by infection, against 2.7% self-reported in the UK,
+  and among Swiss health workers only 38% of those with such symptoms said they had long COVID.
+- Check against the US, adults, 2024: route 2 3.9% (2.1–7.2%); the National Health Interview Survey (self-report, no
+  comparison group) about 3.3% (13.7% of the 60.4% who knew they had been infected, of whom 59.7% had recovered;
+  Shah 2026, JAMA Netw Open).
+- What drives the spread of route 2 (share of the uncertainty, Spearman r²): the risk at 6 months 29%, the share
+  still ill now 56% (slow course share 17%, its recovery rate 17%, reinfections 8%, before-Omicron risk 5%), who
+  answers 8%, unconfirmed infections 4%, rich to world 2%.
+- Nilforoshan 2026 (PNAS; insurance claims, test-negative controls) cannot serve as a route: it reports how many
+  diagnosis codes rise on average across all infected people, not how many people have long COVID. Route 2 implies
+  that 3–5% of infected people still have symptoms caused by infection one to two years later. Spread over everyone
+  infected, that raises fatigue claims by a few percent, below the paper's 1.1 cut-off, so the two do not conflict.
+  Its finding that untested controls inflate effects is why route 2 does not take its risk ratios from the VA
+  health-record studies.
+
+**Caveats.**
+- Beyond 18 months there is no controlled study of how many recover. The share still ill after 3–5 years, which
+  decides most of the 2026 figure, is judgement guided by uncontrolled cohorts.
+- The risk at 6 months uses loose definitions (one or more symptoms raised above the uninfected, at moderate
+  severity). The severity split carries much of the burden and rests on few studies.
+- Controls without a positive test include some undetected infections, which pulls the risk down; survey response
+  pushes it up. Neither is measured well.
+- No step comes from a low- or middle-income country. Hospitalised infections (more common before Omicron and where
+  care was scarce) carry more risk; route 2 does not add for them.
+- Route 2 shares some inputs with route 1 (age pattern, rich-to-world step, disability weights, early death share) and
+  with the post-COVID ME route 1 (infection history, reinfections).
+- Not yet on the page: putting it there changes the headline long COVID numbers, the country pages and the 2040
+  projection. Post-COVID ME route 2 would stay on the UK survey, since its ME shares are defined on the survey's
+  limitation levels.
+
 ## Caveats
 
 - Four steps explain 90% of the spread in post-COVID ME: extra ME after infection in RECOVER, the

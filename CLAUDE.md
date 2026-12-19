@@ -379,6 +379,12 @@
   sources and the new "Changes" list (update it with every model or page change) are folded. YLD and YLL shown apart.
   Rerunning `me_model.py` must leave every earlier number unchanged (it did on 2026-12-08: only keys were added).
 
+## All long COVID, route 2 (2026-12-19, not on the page yet)
+- `me_model.py` has a second all-long-COVID route from controlled cohorts (infections x risk above the uninfected x
+  share still ill; own generator, seed 20260823; output `lc.route2`). Method, sources and results in
+  `global_burden/README.md`. The page still shows route 1 only; ask the user before putting route 2 (or the geometric
+  mean of both) on the page, since it changes the headline long COVID numbers, country pages and 2040.
+
 ## Reporting results (user's request, 2026-12-17)
 - The user wants accuracy, not a narrative that ME/CFS is the most neglected disease. Don't lead summaries, findings or
   commit messages with ME/CFS's rank or shortfall, and don't call out each time it moves. Report what changed in the

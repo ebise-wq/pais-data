@@ -1,7 +1,9 @@
 """ME/CFS and long COVID global burden model, v11.8 (page v11.8; the numbers are those of v11.2, plus Japan, South Korea and Israel).
 Monte Carlo, 300,000 draws, seed 20260821. Reads model_inputs_<date>.json (made by build_inputs.py) and
 writes model_output_<date>.json, which global_burden/burden_interactive.html reads.
-Run from the repo root: python3 -I global_burden/me_model.py   (about 1 minute; needs numpy and scipy)"""
+Run from the repo root: python3 -I global_burden/me_model.py   (about 1 minute; needs numpy and scipy)
+2026-12-19: a second route for all long COVID (controlled cohorts), in out["lc"]["route2"]; its own random generator,
+so every earlier number stays the same. Not yet on the page."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 import numpy as np
@@ -602,6 +604,137 @@ for c in CRIT:
 print(f"LONG COVID 2026 {lc_res['2026']['cases'][1]/1e6:.1f}M ({lc_res['2026']['cases'][0]/1e6:.0f}-{lc_res['2026']['cases'][2]/1e6:.0f})  DALY {lc_res['2026']['daly'][1]/1e6:.1f}M  "
       f"2040 {lc_res['2040']['cases'][1]/1e6:.1f}M  surv {lc_res['surv'][1]/1e6:.1f} new {lc_res['new'][1]/1e6:.1f}  ME share {lc_res['me_share']}")
 print("chainLC", [(c[0], round(c[1], 3) if c[1] else None, round(c[2] / 1e6, 1)) for c in chainLC])
+
+# ================= ALL LONG COVID, ROUTE 2: CONTROLLED COHORTS =================
+# Infections x share still ill. Each infection carries a risk of long COVID that is measured against people
+# without infection (controlled cohorts), and each case has a chance of still being ill now. No self-reported
+# long COVID and no judgement about which symptoms infection caused: the uninfected comparison groups do that.
+# Its draws come from their own generator, so every number above stays the same.
+rng_lc2 = np.random.default_rng(20260821 + 2)
+def L2(lo, hi): return logn(lo, hi, r=rng_lc2)
+# risk 6 months after a first Omicron infection in a vaccinated adult with a confirmed infection, above the
+# uninfected: RIVM 10.4% at 3 months (de Bruijn 2024), Scotland 7.9% at 6 months (Hastie 2023), Japan 6.3% (Iba
+# 2024), RECOVER-Adult 5.4% at 3 and 5.7% at 15 months with a stricter index (Thaweethai 2025)
+a6 = L2(0.045, 0.10)
+# who answers: people still ill after a positive test are more likely to fill in a long COVID survey (Scotland 9%
+# response, the Dutch study by invitation); Lifelines and RECOVER-Adult enrolled people before the outcome was known
+resp = cl(L2(0.65, 1.0))
+# infections that were never confirmed: the cohorts counted tested (mostly symptomatic) infections; the model counts all
+asym = cl(L2(0.25, 0.45)); asym_rr = cl(L2(0.10, 0.50))
+c_asym = (1 - asym) + asym * asym_rr
+# relative risks, controlled cohorts: pre-Omicron unvaccinated vs Omicron vaccinated (RIVM Delta/Omicron 1.7,
+# EPILOC 2.0, Zurich OR 0.42, Scotland the other way 0.5-0.85; VA records 3.0); Omicron unvaccinated vs vaccinated
+# (meta-analysis OR 0.77 for any dose, Green 2025)
+r_pre2 = L2(1.0, 2.6)
+r_ou2 = L2(1.0, 1.8)
+# still ill: two courses from 6 months on. Controlled excess was flat from 6 to 12-18 months in Scotland and
+# RECOVER, fell 40% from 4-8 to 9-12 months in CHASING COVID; of RECOVER's likely long COVID at 12 months about half
+# crossed below the threshold by 36 months (Reeder 2026, an upper bound); Zurich work ability flat to 3 years.
+f_slow = cl(L2(0.40, 0.85))    # share of 6-month cases on the slow course
+h_fast = L2(0.5, 1.8)          # recovery rate per year, fast course
+h_slow = L2(0.05, 0.25)        # recovery rate per year, slow course
+s3 = L2(1.0, 1.5)              # cases at 3-6 months relative to 6 months
+# severity of cases now (limited a lot / a little / not limited). The cohorts count anyone with one or more symptoms
+# above the uninfected, so many cases are mild: Swiss health workers, only 38% of those with such symptoms said they
+# had long COVID, and 71% of those had no or minor limits (Saurer 2026); Zurich, of those not recovered at 12 months,
+# 14% moderate and 9% severe impairment (Ballouz 2026); RECOVER-Adult, persistently high symptoms in 37% of the excess
+# still above its threshold at 15 months (a stricter definition)
+s_lot = cl(L2(0.08, 0.30)); s_not = cl(L2(0.25, 0.55))
+s_lit = np.clip(1 - s_lot - s_not, 0.10, 1)
+SEV2 = np.stack([s_lot, s_lit, s_not]); SEV2 = SEV2 / SEV2.sum(0)
+
+def S_avg(a, b):
+    """Share of 6-month cases still ill, averaged over infections spread evenly from a to b years ago."""
+    a = np.broadcast_to(a, (N,)) if np.ndim(a) == 0 else a
+    b = np.broadcast_to(b, (N,)) if np.ndim(b) == 0 else b
+    lo1, hi1 = np.clip(a, 0.25, 0.5), np.clip(b, 0.25, 0.5)
+    part = s3 * (hi1 - lo1)
+    lo2, hi2 = np.maximum(a, 0.5), np.maximum(b, 0.5)
+    def ex(h): return (np.exp(-h * (lo2 - 0.5)) - np.exp(-h * (hi2 - 0.5))) / h
+    part = part + f_slow * ex(h_slow) + (1 - f_slow) * ex(h_fast)
+    return part / (b - a)
+
+def S_at(t):
+    return np.where(t < 0.25, 0.0, np.where(t < 0.5, s3, f_slow * np.exp(-h_slow * (t - 0.5)) + (1 - f_slow) * np.exp(-h_fast * (t - 0.5))))
+
+def reinf_units(m_old, m_new, t_start, t_mid):
+    """Reinfections per ever-infected person, weighted by risk (r_re, decay) and by the share still ill:
+    m_old of them evenly from t_start to t_mid years ago, then m_new from t_mid years ago to now."""
+    tot = 0.0; K = 24
+    for seg, (m0, m1, ta, tb) in enumerate([(0, m_old, t_start, t_mid), (m_old, m_old + m_new, t_mid, 0.0)]):
+        width = (m1 - m0) / K
+        for k in range(K):
+            x = m0 + (k + 0.5) * width
+            t = ta + (tb - ta) * (k + 0.5) / K
+            tot = tot + r_re * decay ** x * S_at(t) * width
+    return tot
+
+def units(q, v, t_pre, t_om, m_old, m_new, t_start, t_mid):
+    first = q * r_pre2 * S_avg(*t_pre) + (1 - q) * (v + (1 - v) * r_ou2) * S_avg(*t_om)
+    return first, reinf_units(m_old, m_new, t_start, t_mid)
+
+# world, mid-2026: first infections before Omicron mostly mid-2020 to end 2021, Omicron first infections Dec 2021 to
+# early 2023 (China); reinfections from early 2022, the later ones at the model's attack rate since early 2024
+m_new26 = np.minimum(attack * 2.4, m26); m_old26 = m26 - m_new26
+U1_w, Ur_w = units(q_g, v_w, (4.5, 6.0), (3.3, 4.5), m_old26, m_new26, 4.3, 2.4)
+U_w = U1_w + Ur_w
+p_ad2 = ever_inf * a6 * resp * c_asym * U_w * g_B               # adults, now
+LC2_b = band_rates(profB, p_ad2, 2026) * (SH[2026] * POP[2026])[:, None]
+LC2 = LC2_b.sum(0)
+dw2 = (SEV2 * DW_LV).sum(0)
+
+def f_r2(e):
+    """Route 2, world 2026, as a product of its steps (for the sensitivity analysis)."""
+    return POP[2026] * e["age"] * e["ever_inf"] * e["a6"] * e["resp"] * e["c_asym"] * e["U"] * e["g_B"]
+age2 = LC2 / (POP[2026] * p_ad2)
+env2 = {"age": age2, "ever_inf": ever_inf, "a6": a6, "resp": resp, "c_asym": c_asym, "U": U_w, "g_B": g_B}
+assert np.allclose(f_r2(env2), LC2)
+
+# UK, early 2024 (when the ONS survey of route 1 was taken): first infections before Omicron Mar 2020 to Dec 2021,
+# Omicron first infections Dec 2021 to 2023, reinfections from March 2022
+q_uk, v_uk = CH["United Kingdom"][0], CH["United Kingdom"][1]
+m24b = np.clip(m26 - attack * 2.4, 0, None)
+U1_uk, Ur_uk = units(q_uk, v_uk, (2.2, 3.9), (1.0, 2.2), m24b, np.zeros(N), 1.9, 0.0)
+uk_adult = ever_inf * a6 * resp * c_asym * (U1_uk + Ur_uk)
+uk_all = (band_rates(profB, uk_adult, 2026) * UK[:, None]).sum(0)
+uk_r1 = lc_uk * att_avg0                                   # route 1, UK early 2024, caused by infection
+# US adults, 2024 (NHIS: self-reported, no comparison group)
+q_us, v_us = CH["United States"][0], CH["United States"][1]
+U1_us, Ur_us = units(q_us, v_us, (2.5, 4.3), (1.4, 2.6), m24b, np.zeros(N), 2.3, 0.0)
+us_adult = ever_inf * a6 * resp * c_asym * (U1_us + Ur_us)
+
+both_lc = np.sqrt(LC26 * LC2)                               # geometric mean of the two routes, per draw
+r2 = {
+    "2026": {"cases": summ(LC2), "daly": summ(LC2 * dw2 * (1 + yllr)), "yld": summ(LC2 * dw2),
+             "band_cases": [summ(LC2_b[i]) for i in range(5)], "parts": [summ(LC2 * SEV2[i]) for i in range(3)]},
+    "both": {"cases": summ(both_lc), "daly": summ(np.sqrt(LC26 * dw_lc * LC2 * dw2) * (1 + yllr)), "ratio": summ(LC2 / LC26),
+             "parts": [summ(np.sqrt(LC26 * sev_parts[i] * LC2 * SEV2[i])) for i in range(3)]},
+    "inputs": {k: summ(v) for k, v in {"a6": a6, "resp": resp, "c_asym": c_asym, "r_pre2": r_pre2, "r_ou2": r_ou2, "f_slow": f_slow,
+               "h_fast": h_fast, "h_slow": h_slow, "s3": s3, "dw2": dw2, "U_w": U_w, "U1_w": U1_w, "Ur_w": Ur_w,
+               "S1": S_at(np.full(N, 1.0)), "S1_5": S_at(np.full(N, 1.5)), "S3": S_at(np.full(N, 3.0)), "S5": S_at(np.full(N, 5.0))}.items()},
+    "sev": [summ(SEV2[i]) for i in range(3)],
+    "uk2024": {"route2": summ(uk_all), "route1": summ(uk_r1), "route1_selfrep": summ(lc_uk),
+               "route2_lot": summ(uk_all * SEV2[0]), "route1_lot": summ(lc_uk * LC_SPLIT[0] * att[0]), "selfrep_lot": summ(lc_uk * LC_SPLIT[0]),
+               "route2_lim": summ(uk_all * (SEV2[0] + SEV2[1])), "route1_lim": summ(lc_uk * (LC_SPLIT[0] * att[0] + LC_SPLIT[1] * att[1]))},
+    "us2024_adult": summ(us_adult),
+}
+# sensitivity: each step at its 5th / 95th percentile, others varying; share of the spread (Spearman r^2)
+rows = []
+base = LC2; mid = float(np.median(base))
+for nm in ["age", "ever_inf", "a6", "resp", "c_asym", "U", "g_B"]:
+    v = env2[nm]; lo, hi = np.percentile(v, [5, 95])
+    rows.append([nm, float(np.median(f_r2({**env2, nm: lo}))), float(np.median(f_r2({**env2, nm: hi}))),
+                 stats.spearmanr(v[sub], base[sub]).statistic ** 2])
+# inside U: which inputs drive it
+for nm, v in {"r_pre2": r_pre2, "r_ou2": r_ou2, "r_re": r_re, "decay": decay, "n26": n26, "f_slow": f_slow,
+              "h_fast": h_fast, "h_slow": h_slow, "s3": s3, "q_g": q_g, "v_w": v_w, "attack": attack}.items():
+    rows.append(["U:" + nm, None, None, stats.spearmanr(v[sub], base[sub]).statistic ** 2])
+tot2 = sum(r[3] for r in rows[:7])
+r2["sens"] = [[r[0], None if r[1] is None else float(f"{r[1]:.4g}"), None if r[2] is None else float(f"{r[2]:.4g}"),
+               round(100 * r[3] / tot2, 1)] for r in rows]       # shares of the inputs inside U are of the same total
+lc_res["route2"] = r2
+print(f"LC ROUTE 2 2026 {np.median(LC2)/1e6:.1f}M ({np.percentile(LC2,5)/1e6:.0f}-{np.percentile(LC2,95)/1e6:.0f})"
+      f"  DALY {np.median(LC2*dw2*(1+yllr))/1e6:.1f}M  both {np.median(both_lc)/1e6:.1f}M  UK2024 r2 {np.median(uk_all):.2%} r1 {np.median(uk_r1):.2%}")
 
 out["shared"] = {k: summ(v) for k, v in {
     "p_fukuda": p_fukuda, "secular": secular, "drift40": drift40, "ever_inf": ever_inf, "exc_iom": exc_iom,
