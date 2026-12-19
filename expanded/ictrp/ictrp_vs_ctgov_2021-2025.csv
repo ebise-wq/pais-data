@@ -1,10 +1,10 @@
 disease,ictrp_ctgov_records,ictrp_other_registries,ictrp_all,ratio_all_to_ctgov,ratio_excl_chictr_itmctr,ctgov_site_weighted_per_year,ictrp_all_per_year,other_registries
 Cystic echinococcosis,1,7,8,8.0,7.0,0.4,1.6,"IRCT 4, ChiCTR 1, EU Clinical Trials Register 1, CTRI 1"
 Leprosy,10,44,54,5.4,5.4,2.04,10.8,"CTRI 25, ISRCTN 6, PACTR 4, REBEC 4, German Clinical Trials Register 2, IRCT 1, EU Clinical Trials Register 1, TCTR 1"
-Lymphatic filariasis,2,6,8,4.0,4.0,0.33,1.6,"PACTR 3, ISRCTN 2, REBEC 1"
 Scabies,15,35,50,3.33,3.33,3.07,10.0,"CTRI 25, Clinical Trials Information System 3, PACTR 2, EU Clinical Trials Register 2, RPCEC 1, German Clinical Trials Register 1, IRCT 1"
 Gout,99,219,318,3.21,2.63,19.97,63.6,"CTRI 125, ChiCTR 38, ITMCTR 20, ANZCTR 9, IRCT 5, TCTR 5, Clinical Trials Information System 4, NL-OMON 4, EU Clinical Trials Register 4, JPRN 3, ISRCTN 2"
 Ascariasis,5,11,16,3.2,3.2,0.25,3.2,CTRI 11
+Lymphatic filariasis,3,6,9,3.0,3.0,0.47,1.8,"PACTR 3, ISRCTN 2, REBEC 1"
 Rheumatoid arthritis,347,695,1042,3.0,2.57,65.26,208.4,"CTRI 278, ChiCTR 115, IRCT 57, Clinical Trials Information System 51, JPRN 46, ITMCTR 36, ANZCTR 33, ISRCTN 23, German Clinical Trials Register 20, EU Clinical Trials Register 18, NL-OMON 10, REBEC 4, RPCEC 2, PACTR 1, TCTR 1"
 Polycystic ovary syndrome,154,270,424,2.75,1.9,45.16,84.8,"IRCT 109, ChiCTR 100, ITMCTR 31, ANZCTR 6, Clinical Trials Information System 5, REBEC 4, ISRCTN 3, TCTR 3, PACTR 2, SLCTR 2, JPRN 2, NL-OMON 1, CTRI 1, EU Clinical Trials Register 1"
 Cysticercosis,3,5,8,2.67,2.67,0.6,1.6,"CTRI 3, REPEC 1, PACTR 1"

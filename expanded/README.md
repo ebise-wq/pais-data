@@ -383,6 +383,17 @@ v124, user's request after asking about malaria), with the same rate ratio and t
 (`considered` in the JSON). Malaria (ratio about 0), lymphatic filariasis and trichuriasis would pass test 2 easily;
 tuberculosis, HIV and gonorrhoea are above their papers trend already.
 
+Trial search check (v125, 2026-12-19, user's request after lymphatic filariasis showed 36× below its trials trend): the
+condition filters missed ClinicalTrials.gov's plural condition names ("Lymphatic Filariases", "Cholelithiases",
+"Pulmonary Fibroses, Idiopathic"). A scan of every disease's filter found only these three; their filters now accept
+both forms (`diseases.py`). Trials a year: lymphatic filariasis 0.33 → 0.47 (shortfall 36× → 25×), gallstones 20.45 →
+21.3, interstitial lung disease 56.68 → 56.88. Re-run with PULL_DATE=2026-12-17 (build_data.py, fetch_per_year.py; all
+from the cache), then shortfalls.py, fix_adjust.py, sex and ICTRP. Both trial lists were read in full against wider
+ClinicalTrials.gov searches: lymphatic filariasis has very few trials on ClinicalTrials.gov (many filariasis studies
+are registered elsewhere or are run as programmes, not trials); rheumatic heart disease's 26 are all on topic, and the
+nearby trials not counted (mitral stenosis of any cause, group A strep vaccines and throat infections) are other topics
+under rule 6, which was applied to papers only for this disease.
+
 Papers: 27 adjusted, 25 below the trend as they are, 8 after (presbyopia 20.5× → 9.0×, iodine deficiency 8.9× → 4.2×,
 scabies 7.3× → 2.9×, trichomoniasis 3.4× → 2.8×, iron deficiency 5.0× → 2.5×, hepatitis A 5.0× → 1.4×, neonatal jaundice
 4.8× → 1.1×, malnutrition 1.8× → 1.04×). Trials: 26 adjusted (measles has no trial figure), 24 below as they are, 6 after.

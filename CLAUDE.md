@@ -233,6 +233,10 @@
   log axis; file names get "-fix-adjusted"). The card's list scrolls in a panel with the axis pinned (`.fxa-scroll`,
   `.fxa-hdr`); the page's table has four columns (fix under the name, adjusted under as is) so it fits a phone. v124: a second
   table, "Considered but not counted as a fix" (`match_check.NOT_FIX`, test-1 failures with reasons; `considered` in the JSON).
+  v125: the pop-ups name the fix for all 28 (`fxm` from `shortfalls.py`; "A fix exists:" for the 19 tagged, "Fix:"
+  for the others) and no longer show the "found under related terms" line (user's request). Trial filters accept
+  plural condition names (Filariases, Cholelithiases, Fibroses). `build_data.py` and `fetch_per_year.py` take their
+  date from PULL_DATE (default today, which refetches everything): run them with PULL_DATE=2026-12-17.
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.

@@ -62,11 +62,11 @@ of them neither women-only nor men-only (154 with trials).
 | Papers | DALYs | 1.01 | 0.89–1.15 | 0.89 | 0.90 |
 | Papers | DALYs + group | 1.13 | 1.00–1.27 | 0.045 | 0.063 |
 | Papers | DALYs + low-income | 1.01 | 0.89–1.15 | 0.83 | |
-| Trials | DALYs | 1.03 | 0.86–1.22 | 0.78 | 0.80 |
+| Trials | DALYs | 1.02 | 0.86–1.22 | 0.79 | 0.80 |
 | Trials | DALYs + group | 1.19 | 1.01–1.40 | 0.042 | 0.036 |
-| Trials | DALYs + low-income | 1.03 | 0.87–1.22 | 0.73 | |
+| Trials | DALYs + low-income | 1.03 | 0.87–1.22 | 0.74 | |
 
-Female-dominant vs male-dominant (DALYs adjusted): papers 0.96× (0.53–1.74), trials 1.06× (0.49–2.34).
+Female-dominant vs male-dominant (DALYs adjusted): papers 0.96× (0.53–1.74), trials 1.06× (0.48–2.31).
 
 Adjusted only for burden, there is still no link: both estimates are close to 1. Within disease groups,
 diseases with more women get somewhat more trials (1.19× per 10 pp, p = 0.04) and papers (1.13×, p = 0.045;

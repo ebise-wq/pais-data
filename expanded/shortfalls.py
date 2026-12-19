@@ -182,7 +182,9 @@ if __name__ == "__main__":
                 r[metric]["fx"] = {k: [round(float(v), 1) if j in (0, 4, 5) else round(float(v), 4)
                                        for j, v in enumerate(o["fx"][i])] for k, o in res.items()}
         for i, r in enumerate(R):
-            r.pop("fxr", None)
+            r.pop("fxr", None); r.pop("fxm", None)
+            if r["label"] in _r8:
+                r["fxm"] = _r8[r["label"]][1]   # the fix (match_check.FIX), for the pop-up: all 28, tagged or not
             if not np.isnan(FXR[i]):
                 r["fxr"] = round(float(FXR[i]), 4)   # high-income rate / world rate (below FIX_CUT)
         g = r = R[me][metric]

@@ -138,7 +138,7 @@ Notes: [`analysis/README.md`](analysis/README.md), [`analysis/sponsor_README.md`
 
 ### Research by which sex a disease mostly affects, 173 diseases
 
-After adjusting for burden, the share of patients who are women shows no clear link with research volume across 173 diseases: 1.01× papers per 10 percentage points more women (95% CI 0.89–1.15) and 1.03× trials (0.86–1.22). Adjusting also for disease group, diseases with more women get somewhat more trials (1.19×, 1.01–1.40) and papers (1.13×, 1.00–1.27). The female shares are hand-coded best guesses.
+After adjusting for burden, the share of patients who are women shows no clear link with research volume across 173 diseases: 1.01× papers per 10 percentage points more women (95% CI 0.89–1.15) and 1.02× trials (0.86–1.22). Adjusting also for disease group, diseases with more women get somewhat more trials (1.19×, 1.01–1.40) and papers (1.13×, 1.00–1.27). The female shares are hand-coded best guesses.
 
 Page: https://data.howtosolveadisease.org/sex.html
 

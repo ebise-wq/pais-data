@@ -92,7 +92,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v49">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v50">
     <h3 id="bvr-t-rk">Diseases ranked by shortfall</h3>
     <p class="bvr-sub" id="bvr-s-rk">All diseases, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div><div class="bvr-pk" id="bvr-pk2"><button type="button" class="bvr-sel" id="bvr-pick2" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop2" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view2" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div><div class="bvr-seg bvr-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div><div class="bvr-seg bvr-fxs" id="bvr-fxs" role="group" aria-label="Diseases with a fix"><button type="button" data-f="0">As it is</button><button type="button" data-f="1">Adjust for fixes</button></div></div>
@@ -145,7 +145,7 @@ const C={blue:'#9fd8b5',teal:'#7fb2f0',coral:'#f2b880',gold:'#b48cf0',ink:'#e9ef
 const ROOT=document.querySelector('.bvr');
 const $=id=>document.getElementById(id);
 const KIND={'Classic ME/CFS':'m','All ME/CFS':'m','Long COVID':'l','Long COVID + classic ME/CFS':'l'};
-const R=D.rows.map((r,i)=>({i,label:r.label,short:r.short,kind:r.kind==='c'?(r.gh?'g':'c'):KIND[r.short],cat:r.cat,dalys:r.d,lo:r.lo,hi:r.hi,papers:r.papers,trials:r.trials,fix:r.fix,fxr:r.fxr}));
+const R=D.rows.map((r,i)=>({i,label:r.label,short:r.short,kind:r.kind==='c'?(r.gh?'g':'c'):KIND[r.short],cat:r.cat,dalys:r.d,lo:r.lo,hi:r.hi,papers:r.papers,trials:r.trials,fix:r.fix,fxr:r.fxr,fxm:r.fxm}));
 const isComp=r=>r.kind==='c'||r.kind==='g';
 // how many diseases (written into the texts, so they follow the data)
 const NCOMP=R.filter(isComp).length,NCOM=R.filter(r=>r.kind==='c').length;
@@ -407,9 +407,9 @@ function tipHtml(p,m,X){
   const r=p.r,unit=m==='papers'?'Papers':'Trials';
   const est=p.est===1?'<br><span>Burden: Rozendal, 2026. ME/CFS burden model.</span>':'';
   const cnt=X.ctry?`<span>${unit} 2021–2025:</span> ${p.cnt.toLocaleString('en-US')} <span>(${fmtN(p.n)} a year, trend ${fmtN(p.t)})</span>`
-                  :`<span>${unit} a year:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span>`+
-                   (r[m]&&r[m].x?`<br><span>incl. about ${fmtN(r[m].x)} a year found under related terms (estimated from a labelled sample)</span>`:'');
-  const fix=r.fix?`<br><span>A fix exists:</span> ${esc(r.fix)}`:'';
+                  :`<span>${unit} a year:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span>`;
+  // the fix: tagged "A fix exists" (rare in high-income countries), or one of the other diseases with a cheap, proven fix
+  const fix=r.fix?`<br><span>A fix exists:</span> ${esc(r.fix)}`:r.fxm?`<br><span>Fix:</span> ${esc(r.fxm)}`:'';
   return `<b>${esc(r.label)}</b>
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
   <span>${X.v==='national'?'Disease burden in '+esc(inN(CODE)):'Disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
