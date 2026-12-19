@@ -36,8 +36,8 @@
 .dl-capturing .fxa-sub { font-size: 1.05rem !important; }
 .dl-capturing .fxa-legend { font-size: 1rem !important; }
 </style>
-<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v2">
-  <h3>Diseases with a fix</h3>
+<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v3">
+  <h3>Research shortfall of diseases with a fix</h3>
   <p class="fxa-sub" id="fxa-s"></p>
   <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
   <div class="fxa-legend"><span><i class="fi"></i>As it is</span><span><i class="ho"></i>At high-income rates</span><span><i style="background:#f0dc6e"></i>“A fix exists” (under 0.1)</span><span><i style="background:#9fd8b5"></i>0.1 to 0.9</span><span><i style="background:#7e978b"></i>Not adjusted</span></div>
@@ -65,7 +65,8 @@ function draw(){
   card.querySelectorAll('.fxa-seg button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   card.dataset.dl='fix-adjusted-'+m;
   const rows=FX.rows.filter(o=>o[m]).sort((a,b)=>b[m].sf-a[m].sf);
-  if(sub)sub.textContent=`${m==='papers'?'Papers':'Trials'}. ${rows.length} diseases with a cheap, proven fix. Burden adjusted below a rate ratio of ${FX.cut.toFixed(2)}.`;
+  const u=m==='papers'?'papers':'trials';
+  if(sub)sub.textContent=`Shortfall in ${u} a year: what its burden predicts ÷ what it gets (2× = half). ${rows.length} diseases.`;
   const hd=document.createElement('div');hd.className='fxa-hdr';hd.style.height='28px';hd.style.marginBottom='-28px';host.appendChild(hd);
   const hs=el('svg',{width:W,height:28,viewBox:`0 0 ${W} 28`,'aria-hidden':'true'},hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of ${rows.length} diseases with a fix, as it is and at high-income rates`},host);

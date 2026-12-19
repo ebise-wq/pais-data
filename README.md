@@ -149,9 +149,9 @@ Page: https://data.howtosolveadisease.org/sex.html
 
 Notes: [`sex/README.md`](sex/README.md)
 
-### Diseases with a fix, 28 diseases
+### Research shortfall of diseases with a fix, 28 diseases
 
-28 diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. For 27 of them the burden per person is lower in 22 high-income countries than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).
+How short of research are the 28 diseases with a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses? The shortfall is the number of papers (or trials) a year that a disease's burden predicts, divided by the number it gets: 2× means half. Most research is done in high-income countries, where 27 of these diseases are rarer than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).
 
 Page: https://data.howtosolveadisease.org/fix-exists.html
 
