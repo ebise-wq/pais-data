@@ -169,7 +169,7 @@
 })();
 </script><title>PAIS burden and ME · Data &amp; Graphs · How To Solve A Disease?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about half of PAIS patients (0.52%…">
+<meta name="description" content="An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about 40% of PAIS patients (0.54%…">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Data &amp; Graphs">
 <meta property="og:title" content="PAIS burden and ME · Data &amp; Graphs">
@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/pais-burden.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/pais-burden.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PAIS burden and ME", "description": "An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about half of PAIS patients (0.52% of 1.06% of the population) but about 80% of the PAIS disease burden, because ME is much more disabling than most PAIS without ME. A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: these numbers are not grounded in hard data. They're my guesses of absolute and relative prevalence in The Netherlands based on reading the literature.", "url": "https://data.howtosolveadisease.org/pais-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PAIS burden and ME", "description": "An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about 40% of PAIS patients (0.54% of 1.4% of the population) but about 60% of the PAIS disease burden, because ME is more disabling than most PAIS without ME. A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: Long COVID and ME come from Rozendal, 2026. ME/CFS burden model. Post-Lyme and post-sepsis are based on Dutch studies. The other numbers are my guesses based on reading the literature.", "url": "https://data.howtosolveadisease.org/pais-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -638,10 +638,11 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <h2>PAIS burden and ME</h2>
       <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/pais/README.md" target="_blank" rel="noopener">pais/README.md</a></div>
     </header>
-    <p class="finding">An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about half of PAIS patients (0.52% of 1.06% of the population) but about 80% of the PAIS disease burden, because ME is much more disabling than most PAIS without ME. A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: these numbers are not grounded in hard data. They&#x27;re my guesses of absolute and relative prevalence in The Netherlands based on reading the literature.</p>
+    <p class="finding">An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about 40% of PAIS patients (0.54% of 1.4% of the population) but about 60% of the PAIS disease burden, because ME is more disabling than most PAIS without ME. A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: Long COVID and ME come from <a class="cite" href="global-burden.html">Rozendal, 2026. ME/CFS burden model.</a> Post-Lyme and post-sepsis are based on Dutch studies. The other numbers are my guesses based on reading the literature.</p>
 <!-- Interactive "PAIS disease burden and ME" model for the catalog pages.
-     tools/build_catalog.py inserts this into docs/index.html and docs/pais-burden.html. All numbers
-     are in the script below (no data file). The assumption cards between more:start and more:end show
+     tools/build_catalog.py inserts this into docs/index.html and docs/pais-burden.html. Long COVID and ME
+     come from the burden model's Netherlands row (filled by the build from country/country_profiles.csv);
+     the other numbers are in the script below. The assumption cards between more:start and more:end show
      on the topic page only; without them the script uses the default values. Classes and ids start
      with pme- so they don't clash with the page or the other fragment. Fonts and colours come from the
      page's tokens. -->
@@ -700,7 +701,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button type="button" id="pme-tab2" aria-pressed="false">Dysautonomia and MCAS</button>
   </div>
 
-  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="illustrative model; prevalence based on Dutch estimates; severity: GBD, EQ-5D (Denmark, Australia)" data-dl-ver="v14" data-foot-source="Illustrative model, Dutch data, GBD, EQ-5D">
+  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="illustrative model for the Netherlands; Lyme: RIVM, LymeProspect; sepsis: Luijks 2024; Rozendal, 2026. ME/CFS burden model." data-dl-ver="v15" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3 id="pme-ttl">ME is about half of PAIS patients, but most of the PAIS disease burden</h3>
     <p class="pme-lede">Post-Acute Infection Syndromes</p>
     <div class="pme-panels">
@@ -711,7 +712,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </div>
   </div>
 
-  <div class="pme-poster" id="pme-p2" hidden data-dl="pais-overlap" data-dl-square-width="860" data-dl-source="rough estimate; dysautonomia = OI/POTS; MCAS = mast cell activation syndrome; overlaps approximate" data-dl-ver="v14" data-foot-source="Rough estimate; overlaps approximate">
+  <div class="pme-poster" id="pme-p2" hidden data-dl="pais-overlap" data-dl-square-width="860" data-dl-source="rough estimate; dysautonomia = OI/POTS; MCAS = mast cell activation syndrome; overlaps approximate" data-dl-ver="v15" data-foot-source="Rough estimate; overlaps approximate">
     <h3>How Long COVID, ME, dysautonomia and MCAS may overlap</h3>
     <p class="pme-lede">Rough estimate.</p>
     <div class="pme-panels">
@@ -747,9 +748,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   <div class="pme-card" id="pme-a1">
     <h3>Assumptions: disease burden</h3>
     <div class="pme-mew">
-      <span>Severity of ME:</span>
-      <label>house/bedbound <input class="pme-s" type="number" id="pme-wMeH" min="0" max="1" step="0.05" value="0.55"></label>
-      <label>not housebound <input class="pme-s" type="number" id="pme-wMeO" min="0" max="1" step="0.01" value="0.22"></label>
+      <label>Severity of ME (burden model average) <input class="pme-s" type="number" id="pme-wMe" min="0" max="1" step="0.01" value="0.39"></label>
     </div>
     <div class="pme-tbl"><table>
       <thead><tr><th>Group</th><th>Prevalence (%)</th><th>% ME</th><th>Severity without ME</th><th>Burden</th></tr></thead>
@@ -757,16 +756,15 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <tfoot><tr><td>Total</td><td class="pme-o" id="pme-totN"></td><td class="pme-o" id="pme-totMe"></td><td></td><td class="pme-o" id="pme-totB"></td></tr></tfoot>
     </table></div>
     <ul class="pme-notes">
-      <li><b>ME, not housebound: 0.22.</b> The GBD weight for "infectious disease, post-acute consequences" (fatigue, pain, low mood) is 0.219. An Australian study found an EQ-5D of 0.69 in mild ME against 0.89 in the population, a loss of 0.20 (<a href="https://www.ispor.org/heor-resources/presentations-database/presentation/euro2023-3788/130321" target="_blank" rel="noopener">abstract, later withdrawn</a>).</li>
-      <li><b>ME, house/bedbound: 0.55.</b> In the same study, moderate ME (ICC: mostly housebound) gave a loss of 0.45; severe ME scored much lower. For comparison: GBD moderate MS 0.46, severe MS 0.72. Mean ME utility in patient associations is 0.46–0.47 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4492975" target="_blank" rel="noopener">DK</a>, <a href="https://link.springer.com/article/10.1007/s11136-023-03498-8" target="_blank" rel="noopener">AU</a>), but those groups are sicker than average.</li>
-      <li><b>Long COVID without ME: 0.07 (other) and 0.40 (housebound).</b> GBD weights for Long COVID: mild cognitive symptoms 0.069, mild respiratory symptoms 0.019, severe 0.38–0.41 (<a href="https://doi.org/10.1001/jama.2022.18931" target="_blank" rel="noopener">JAMA 2022</a>). In a Japanese population study, Long COVID scored 0.94 against 0.97 (<a href="https://journals.sagepub.com/doi/reader/10.1177/00469580241246461" target="_blank" rel="noopener">INQUIRY 2024</a>).</li>
-      <li><b>Post-vax (0.0037%)</b> is an assumption, with the same split as Long COVID. <b>Post-Legionella (0.0083%)</b>: 300 new cases a year in the Netherlands (the Dutch PAIS Alliance cites 500) × an average illness duration of about 5 years = 1,500 people.</li>
-      <li><b>Post-Lyme: 0.029% (about 5,200 people).</b> About 27,000 people a year get Lyme in the Netherlands (<a href="https://www.rivm.nl/ziekte-van-lyme" target="_blank" rel="noopener">RIVM</a>; <a href="https://doi.org/10.1186/s12889-016-3105-y" target="_blank" rel="noopener">GP survey</a>: 140 per 100,000 with erythema migrans in 2014, plus disseminated Lyme). After a year, 27.2% of treated patients had persistent symptoms, against 21.2% of the general population and 23.3% of people with a tick bite but no Lyme (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8454881" target="_blank" rel="noopener">LymeProspect</a>). So about 5% (4–6%) have symptoms because of Lyme: about 1,300 people a year (RIVM: 1,000–1,500). A Belgian cohort found 5.9% after erythema migrans (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9518937/" target="_blank" rel="noopener">HUMTICK</a>). How long it lasts is not known. Patients still ill had been ill 4.6 years on average so far (<a href="https://www.tekenbeetziekten.nl/site/assets/files/1579/the-burden-of-lyme-borreliosis-expressed-in-disability-adjusted-life-years.pdf" target="_blank" rel="noopener">RIVM DALY study</a>); in a small US cohort few had symptoms 11–20 years later (<a href="https://pubmed.ncbi.nlm.nih.gov/26385994/" target="_blank" rel="noopener">Wormser 2015</a>). I assume 4 years: 1,300 × 4 ≈ 5,200 (plausible range 2,000–11,000).</li>
-      <li><b>Post-sepsis without ICU: 0.028% (about 5,000 people).</b> About 58,700 people a year get sepsis in the Netherlands, 43,500 of them treated on a ward, not in the ICU (<a href="https://doi.org/10.1186/s13054-024-04816-3" target="_blank" rel="noopener">Luijks 2024</a>, from GBD). I assume 3 in 4 survive the first year: about 33,000. The share with lasting symptoms after ward-treated sepsis has not been measured against a control group. In a German insurance study, 23% of working-age sepsis survivors were not back at work after a year; for those never in the ICU about 17% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10248449/" target="_blank" rel="noopener">Fleischmann-Struzek 2023</a>; part of this is their other illnesses). I assume 5%, as after Lyme, lasting 3 years on average (these patients are older and many die in the following years): 33,000 × 5% × 3 ≈ 5,000 (plausible range 1,000–30,000).</li>
-      <li><b>Severity without ME, after Lyme, Q fever, Legionella and sepsis: 0.15.</b> Between mild Long COVID (0.07) and the GBD weight for post-acute consequences of infection (0.219). Patients with persisting symptoms after Lyme who were enrolled by their doctor scored 0.36 in the RIVM DALY study, but that includes people with ME, everyday complaints that people without Lyme also have, and more long and severe cases than average. ME after these triggers gets the average ME severity.</li>
+      <li><b>Long COVID and ME</b> are the burden model's figures for the Netherlands (Canadian Consensus Criteria, both routes averaged, medians; <a class="cite" href="global-burden.html">Rozendal, 2026. ME/CFS burden model.</a>) Long COVID: <span class="pme-v" data-k="lc"></span> people, of whom <span class="pme-v" data-k="pc"></span> have post-COVID ME. ME not after COVID: <span class="pme-v" data-k="cl"></span>. The model counts ME after Lyme, Q fever, Legionella and sepsis in that group, so those are taken out of "ME, other trigger": <span class="pme-v" data-k="oth"></span> remain.</li>
+      <li><b>Severity: ME <span class="pme-v" data-k="wme"></span>, Long COVID without ME <span class="pme-v" data-k="wlc"></span>.</b> The burden model's DALYs per person. For ME that is a mix of 28% mild, 54% moderate, 14% severe and 4% very severe. A small part of these DALYs comes from deaths; the other groups have none.</li>
+      <li><b>Post-vax (about 670 people)</b> is an assumption, with the same ME share and severity as Long COVID. <b>Post-Legionella (about 1,500 people)</b>: 300 new cases a year in the Netherlands (the Dutch PAIS Alliance cites 500) × an average illness duration of about 5 years.</li>
+      <li><b>Post-Lyme: about 5,200 people.</b> About 27,000 people a year get Lyme in the Netherlands (<a href="https://www.rivm.nl/ziekte-van-lyme" target="_blank" rel="noopener">RIVM</a>; <a href="https://doi.org/10.1186/s12889-016-3105-y" target="_blank" rel="noopener">GP survey</a>: 140 per 100,000 with erythema migrans in 2014, plus disseminated Lyme). After a year, 27.2% of treated patients had persistent symptoms, against 21.2% of the general population and 23.3% of people with a tick bite but no Lyme (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8454881" target="_blank" rel="noopener">LymeProspect</a>). So about 5% (4–6%) have symptoms because of Lyme: about 1,300 people a year (RIVM: 1,000–1,500). A Belgian cohort found 5.9% after erythema migrans (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9518937/" target="_blank" rel="noopener">HUMTICK</a>). How long it lasts is not known. Patients still ill had been ill 4.6 years on average so far (<a href="https://www.tekenbeetziekten.nl/site/assets/files/1579/the-burden-of-lyme-borreliosis-expressed-in-disability-adjusted-life-years.pdf" target="_blank" rel="noopener">RIVM DALY study</a>); in a small US cohort few had symptoms 11–20 years later (<a href="https://pubmed.ncbi.nlm.nih.gov/26385994/" target="_blank" rel="noopener">Wormser 2015</a>). I assume 4 years: 1,300 × 4 ≈ 5,200 (plausible range 2,000–11,000).</li>
+      <li><b>Post-sepsis without ICU: about 5,000 people.</b> About 58,700 people a year get sepsis in the Netherlands, 43,500 of them treated on a ward, not in the ICU (<a href="https://doi.org/10.1186/s13054-024-04816-3" target="_blank" rel="noopener">Luijks 2024</a>, from GBD). I assume 3 in 4 survive the first year: about 33,000. The share with lasting symptoms after ward-treated sepsis has not been measured against a control group. In a German insurance study, 23% of working-age sepsis survivors were not back at work after a year; for those never in the ICU about 17% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10248449/" target="_blank" rel="noopener">Fleischmann-Struzek 2023</a>; part of this is their other illnesses). I assume 5%, as after Lyme, lasting 3 years on average (these patients are older and many die in the following years): 33,000 × 5% × 3 ≈ 5,000 (plausible range 1,000–30,000).</li>
+      <li><b>Severity without ME, after Lyme, Q fever, Legionella and sepsis: 0.15.</b> Between mild Long COVID (0.07) and the GBD weight for post-acute consequences of infection (0.219). Patients with persisting symptoms after Lyme who were enrolled by their doctor scored 0.36 in the RIVM DALY study, but that includes people with ME, everyday complaints that people without Lyme also have, and more long and severe cases than average. ME after these triggers gets the same ME severity.</li>
       <li><b>Share with ME.</b> It has not been measured with ME criteria after Lyme, Legionella or sepsis: 20%, 20% and 10% are guesses. After Q fever, 19–28% of patients met the CDC criteria for chronic fatigue syndrome 5–14 years later, against 0–4% of controls (<a href="https://pubmed.ncbi.nlm.nih.gov/27223465/" target="_blank" rel="noopener">review</a>). That is about as many as have QFS, so most people with QFS probably meet those criteria. They don't require post-exertional malaise, so 80% with ME is an assumption.</li>
       <li><b>Other countries.</b> Sepsis is about as common in other high-income countries, so the post-sepsis share carries over. Lyme does not: the Dutch rate is high. The US rate of diagnosed Lyme is similar (about 476,000 a year, <a href="https://doi.org/10.3201/eid2702.202731" target="_blank" rel="noopener">Kugeler 2021</a>); in many countries it is much lower.</li>
-      <li>Prevalence is the share of the population, converted from Dutch estimates (population 18.0 million). Burden is DALYs per person per year: prevalence × severity, so 1% means the population loses 1% of its healthy life-years. Starting point for Long COVID and ME: the <a href="https://paisalliantie.nl/over-pais-aandoeningen/" target="_blank" rel="noopener">Dutch PAIS Alliance</a>, whose figures are divided by 3 here. Post-Q fever is the Alliance's 1,500. Post-Lyme and post-sepsis come from the sources above. The Alliance's figures for these (100,000 with chronic Lyme; 25,000 new post-sepsis cases a year) are much higher and give no source.</li>
+      <li>Prevalence is the share of the population (<span class="pme-v" data-k="pop"></span> in 2026, as in the burden model). Burden is DALYs per person per year: prevalence × severity, so 1% means the population loses 1% of its healthy life-years. Post-Q fever is the <a href="https://paisalliantie.nl/over-pais-aandoeningen/" target="_blank" rel="noopener">Dutch PAIS Alliance</a>'s 1,500. Post-intensive care syndrome after sepsis: about 3,400 people. The Alliance's figures for post-Lyme and post-sepsis (100,000 with chronic Lyme; 25,000 new post-sepsis cases a year) are much higher than the numbers above and give no source.</li>
     </ul>
   </div>
   <!-- more:end -->
@@ -782,19 +780,26 @@ const INK="#e9efe9",MUTED="#a7bdb2",HALO="#133329";
 const TR={LC:{n:"Long COVID",c:"#9fd8b5"},ME:{n:"ME",c:"#f2b880"},PV:{n:"Post-vax",c:"#c6e8d4"},LY:{n:"Post-Lyme",c:"#a8dcc0"},
   Q:{n:"Post-Q fever",c:"#e6d9a8"},PL:{n:"Post-Legionella",c:"#dcefe3"},S:{n:"Post-sepsis",sub:"(excl. post-ICU)",c:"#5fae85"}};
 const SMALL=["PV","LY","Q","PL","S"];
+// Long COVID and ME: the burden model's figures for the Netherlands (medians; the build fills the placeholder from
+// country/country_profiles.csv). Severity = the model's DALYs per person. The other groups are counts of people.
+const PR={"iso2":"NL","country":"Netherlands","name_in":"the Netherlands","population_2026":18495842,"me_cases":104600,"me_lo":64260,"me_hi":173000,"me_pct_of_people":0.57,"me_classic":48730,"me_post_covid":51860,"sev_mild_pct":28,"sev_moderate_pct":54,"sev_severe_pct":14,"sev_very_severe_pct":4,"children_u15":2744035,"me_u15":5530,"me_u15_lo":2766,"me_u15_hi":11370,"lc_u15":8397,"lc_u15_lo":3883,"lc_u15_hi":17860,"lc_cases":191400,"lc_lo":124700,"lc_hi":294500,"lc_pct_of_people":1.03,"lc_without_me":139540,"lc_not_pct":13.8,"lc_little_pct":54.8,"lc_lot_pct":31.4,"me_daly":40630,"me_daly_lo":23520,"me_daly_hi":71650,"me_classic_daly":18910,"me_post_covid_daly":20130,"lc_daly":43190,"lc_daly_lo":27600,"lc_daly_hi":68250,"lc_without_me_daly":23060,"both_daly":63830,"papers_mecfs_2021_2025":63,"papers_burden":"national","papers_gap":5.512,"papers_gap_lo":3.699,"papers_gap_hi":8.428,"papers_gap_rank":7,"papers_gap_of":23,"papers_gap_lc":1.708,"rnd_pct_gdp":0.21,"rnd_rank":1,"rnd_of":19,"money_year":2025,"money_currency":"EUR","money_mecfs_m":3.2,"money_mecfs_pct_of_grants":0.4,"money_mecfs_per_patient":31,"money_lc_m":8.5,"money_lc_pct_of_grants":1.06};
+const POP=PR.population_2026,pct=v=>+(v/POP*100).toPrecision(3);
+const W_ME=+((PR.me_classic_daly+PR.me_post_covid_daly)/(PR.me_classic+PR.me_post_covid)).toFixed(2);
+const W_LC=+(PR.lc_without_me_daly/PR.lc_without_me).toFixed(2);
+const LC_ME=+(PR.me_post_covid/PR.lc_cases*100).toFixed(1);
 const R=[
-  {id:"lcH",t:"LC",l:"Long COVID, house/bedbound",n:0.167,me:90,w:0.40,mw:"H"},
-  {id:"lcO",t:"LC",l:"Long COVID, other",n:0.667,me:30,w:0.07,mw:"O"},
-  {id:"meH",t:"ME",l:"ME other trigger, house/bedbound",n:0.0367,me:100,w:null,mw:"H",lockMe:1},
-  {id:"meO",t:"ME",l:"ME other trigger, other",n:0.11,me:100,w:null,mw:"O",lockMe:1},
-  {id:"pvH",t:"PV",l:"Post-vax, house/bedbound",n:0.00067,me:90,w:0.40,mw:"H"},
-  {id:"pvO",t:"PV",l:"Post-vax, other",n:0.003,me:30,w:0.07,mw:"O"},
-  {id:"ly",t:"LY",l:"Post-Lyme (PTLDS)",n:0.029,me:20,w:0.15,mw:"X"},
-  {id:"q",t:"Q",l:"Post-Q fever (QFS)",n:0.008,me:80,w:0.15,mw:"X"},
-  {id:"pl",t:"PL",l:"Post-Legionella",n:0.0083,me:20,w:0.15,mw:"X"},
-  {id:"s",t:"S",l:"Post-sepsis, excl. post-ICU",n:0.028,me:10,w:0.15,mw:"X"},
-  {id:"p",t:"S",l:"Post-intensive care syndrome after sepsis",n:0.0187,me:0,w:0.20,mw:"X",pics:1,lockMe:1,inc:false}
+  {id:"lc",t:"LC",l:"Long COVID",n:pct(PR.lc_cases),me:LC_ME,w:W_LC},
+  {id:"me",t:"ME",l:"ME, other trigger",n:0,me:100,w:null,lockMe:1},
+  {id:"pv",t:"PV",l:"Post-vax",n:pct(670),me:LC_ME,w:W_LC},
+  {id:"ly",t:"LY",l:"Post-Lyme (PTLDS)",n:pct(5200),me:20,w:0.15},
+  {id:"q",t:"Q",l:"Post-Q fever (QFS)",n:pct(1500),me:80,w:0.15},
+  {id:"pl",t:"PL",l:"Post-Legionella",n:pct(1500),me:20,w:0.15},
+  {id:"s",t:"S",l:"Post-sepsis, excl. post-ICU",n:pct(5000),me:10,w:0.15},
+  {id:"p",t:"S",l:"Post-intensive care syndrome after sepsis",n:pct(3370),me:0,w:0.20,pics:1,lockMe:1,inc:false}
 ];
+// The model counts ME after Lyme, Q fever, Legionella and sepsis in its "classic" (not after COVID) ME, so take it out here.
+const ME_IN_SMALL=R.filter(r=>["ly","q","pl","s"].includes(r.id)).reduce((a,r)=>a+r.n*r.me/100,0);
+R[1].n=+(pct(PR.me_classic)-ME_IN_SMALL).toPrecision(3);
 const N=v=>(v>=1?v.toFixed(1):v>=0.1?v.toFixed(2):v>=0.01?v.toFixed(3):v.toFixed(4))+"%";
 const K=N;
 const P=v=>v>0&&v<1?"<1%":Math.round(v)+"%";
@@ -802,20 +807,23 @@ let hide=$("hide")?$("hide").checked:true,tab=1;
 
 const tb=$("tb");
 if(tb)tb.innerHTML=R.map(r=>`<tr id="pme-r-${r.id}"><td><i class="pme-sw" style="background:${TR[r.t].c}"></i>${r.l}${r.pics?` <label class="pme-chk"><input type="checkbox" id="pme-inc">include</label>`:""}</td>
-<td><input type="number" id="pme-n-${r.id}" min="0" step="0.001" value="${r.n}" aria-label="Prevalence ${r.l}"></td>
-<td>${r.lockMe?`<span class="pme-na">${r.pics?"–":"100"}</span>`:`<input class="pme-s" type="number" id="pme-m-${r.id}" min="0" max="100" step="5" value="${r.me}" aria-label="% ME ${r.l}">`}</td>
+<td><input type="number" id="pme-n-${r.id}" min="0" step="any" value="${r.n}" aria-label="Prevalence ${r.l}"></td>
+<td>${r.lockMe?`<span class="pme-na">${r.pics?"–":"100"}</span>`:`<input class="pme-s" type="number" id="pme-m-${r.id}" min="0" max="100" step="any" value="${r.me}" aria-label="% ME ${r.l}">`}</td>
 <td>${r.w===null?`<span class="pme-na">–</span>`:`<input class="pme-s" type="number" id="pme-w-${r.id}" min="0" max="1" step="0.01" value="${r.w.toFixed(2)}" aria-label="Severity without ME ${r.l}">`}</td>
 <td class="pme-o" id="pme-b-${r.id}"></td></tr>`).join("");
+
+{const f=v=>Math.round(v).toLocaleString("en-US"),V={lc:f(PR.lc_cases),pc:f(PR.me_post_covid),cl:f(PR.me_classic),
+  oth:f(Math.round(R[1].n/100*POP/100)*100),wme:W_ME.toFixed(2),wlc:W_LC.toFixed(2),pop:(POP/1e6).toFixed(1)+" million"};
+  root.querySelectorAll(".pme-v").forEach(e=>{e.textContent=V[e.dataset.k]});if($("wMe"))$("wMe").value=W_ME.toFixed(2)}
 
 // Read an input; on the overview page the assumption cards are left out, so fall back to the default.
 function num(id,lo,hi,def){const e=$(id);let v=e?parseFloat(e.value):def;if(isNaN(v))v=0;return Math.min(hi,Math.max(lo,v))}
 function model(){
   R.forEach(r=>{r.n=num("n-"+r.id,0,1e7,r.n);if(!r.lockMe)r.me=num("m-"+r.id,0,100,r.me);if(r.w!==null)r.w=num("w-"+r.id,0,1,r.w)});
   const inc=$("inc");R.find(r=>r.pics).inc=inc?inc.checked:false;
-  const wH=num("wMeH",0,1,0.55),wO=num("wMeO",0,1,0.22);
-  const mH=R.find(r=>r.id==="meH").n,mO=R.find(r=>r.id==="meO").n,f=mH+mO>0?mH/(mH+mO):0,mix=f*wH+(1-f)*wO;
+  const wM=num("wMe",0,1,W_ME);
   const T={};Object.keys(TR).forEach(t=>T[t]={nMe:0,nNo:0,bMe:0,bNo:0});
-  R.forEach(r=>{r.on=!r.pics||r.inc;const mw=r.mw==="H"?wH:r.mw==="O"?wO:mix;
+  R.forEach(r=>{r.on=!r.pics||r.inc;const mw=wM;
     const nMe=r.n*r.me/100,nNo=r.n-nMe;r.daly=nMe*mw+nNo*(r.w||0);
     if(!r.on)return;const g=T[r.t];g.nMe+=nMe;g.nNo+=nNo;g.bMe+=nMe*mw;g.bNo+=nNo*(r.w||0)});
   return T;
@@ -863,13 +871,20 @@ function euler(svgId,T,key){
     {x:lcR+(meR-lcR)*0.18,w:meR-lcR,l:["ME",hide?"other trigger":"other trigger · "+P(T.ME[me]/all*100)]}
   ];
   const topAt=(x,cx,r)=>Y(0)-Math.sqrt(Math.max(0,(r*sc)**2-(x-cx)**2));
+  // Zones too narrow for their label get it above the circles, with a leader line; those labels are pushed apart
+  // sideways so they never overlap (a narrow Long COVID-ME overlap put two of them at the same spot).
+  const out=[];
   zones.forEach((z,i)=>{
     if(z.w>=92*FS)h+=texts(z.x,Y(0)-4-(z.l.length-1)*7*FS,z.l,"middle",INK);
-    else{const tx=Math.min(Math.max(z.x,52*FS),W-padR-30*FS);
+    else out.push({z,i,tx:Math.min(Math.max(z.x,52*FS),W-padR-30*FS),hw:Math.max(...z.l.map((l,k)=>l.length*(k?7:8.2)))*FS/2+4})});
+  for(let k=1;k<out.length;k++){const a=out[k-1],b=out[k],gap=a.tx+a.hw+b.hw-b.tx;if(gap>0){a.tx-=gap/2;b.tx+=gap/2}}
+  if(out.length){const lo=out[0].hw+2,dl=lo-out[0].tx;if(dl>0)out.forEach(o=>o.tx+=dl);
+    const L=out[out.length-1],hi=W-L.hw-2,dr=L.tx-hi;if(dr>0)out.forEach(o=>o.tx-=dr)}
+  out.forEach(({z,i,tx})=>{
       const yE=i===0?topAt(z.x,X(-dLC),rLC):topAt(z.x,X(0),rME);
-      const ty=Math.max(14*FS,Y(minY)-12*FS-(z.l.length-1)*15*FS);
-      h+=`<line x1="${z.x}" y1="${ty+(z.l.length-1)*15*FS+6*FS}" x2="${z.x}" y2="${yE}" stroke="${MUTED}" stroke-width=".8"/>`;
-      h+=texts(tx,ty,z.l,"middle",INK)}
+      const ty=Math.max(14*FS,Y(minY)-12*FS-(z.l.length-1)*15*FS),y0=ty+(z.l.length-1)*15*FS+6*FS;
+      h+=`<polyline points="${tx},${y0} ${tx},${y0+4} ${z.x},${y0+14} ${z.x},${yE}" fill="none" stroke="${MUTED}" stroke-width=".8"/>`;
+      h+=texts(tx,ty,z.l,"middle",INK)
   });
   const lx=Math.max(meR,...small.map(s=>X(s.x)+Math.max(2,s.r*sc)))+16*FS;
   const labs=small.map(s=>{const lines=[TR[s.t].n];if(TR[s.t].sub)lines.push(TR[s.t].sub);
@@ -994,7 +1009,7 @@ setTab(location.hash==="#pme-symptoms"?2:1);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v126 · built 2026-12-19</span>
+  <span class="ver">v127 · built 2026-12-19</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

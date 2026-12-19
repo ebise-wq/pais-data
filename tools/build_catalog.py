@@ -265,6 +265,17 @@ def model_link():
     return page_link("global-burden", e(MODEL_CITE), "cite")
 
 
+def profile_row(iso):
+    with open(os.path.join("country", "country_profiles.csv"), newline="") as f:
+        row = next(r for r in csv.DictReader(f) if r["iso2"] == iso)
+    def num(v):
+        try:
+            return float(v) if any(c in v for c in ".eE") else int(v)
+        except ValueError:
+            return v
+    return {k: num(v) for k, v in row.items()}
+
+
 def fill_credit(frag):
     # <!-- include:path --> puts a shared file in place (the global burden flowchart, on the model page and the overview)
     frag = re.sub(r"<!-- include:([\w./-]+) -->", lambda m: open(m.group(1)).read(), frag)
@@ -272,6 +283,9 @@ def fill_credit(frag):
     # a fix" card, on the 173-disease page and on its own page)
     frag = re.sub(r"__JSON\(([\w./-]+)\)__", lambda m: json.dumps(json.load(open(m.group(1))), separators=(",", ":"),
                                                                  ensure_ascii=False).replace("</", "<\\/"), frag)
+    # __PROFILE(NL)__ puts a country's row of country/country_profiles.csv in place (numbers as numbers), so a fragment
+    # takes the burden model's national figures (the PAIS burden diagram uses the Netherlands)
+    frag = re.sub(r"__PROFILE\((\w\w)\)__", lambda m: json.dumps(profile_row(m.group(1)), separators=(",", ":")), frag)
     return (frag.replace("__CREDIT__", CREDIT_HTML).replace("__MODEL__", model_link())
             .replace("__MODEL_URL__", page_href("global-burden")))
 
