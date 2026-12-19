@@ -389,8 +389,8 @@ condition filters missed ClinicalTrials.gov's plural condition names ("Lymphatic
 both forms (`diseases.py`). Trials a year: lymphatic filariasis 0.33 → 0.47 (shortfall 36× → 25×), gallstones 20.45 →
 21.3, interstitial lung disease 56.68 → 56.88. Re-run with PULL_DATE=2026-12-17 (build_data.py, fetch_per_year.py; all
 from the cache), then shortfalls.py, fix_adjust.py, sex and ICTRP. Both trial lists were read in full against wider
-ClinicalTrials.gov searches: lymphatic filariasis has very few trials on ClinicalTrials.gov (many filariasis studies
-are registered elsewhere or are run as programmes, not trials); rheumatic heart disease's 26 are all on topic, and the
+ClinicalTrials.gov searches: lymphatic filariasis has very few trials on ClinicalTrials.gov (perhaps because studies of
+mass drug administration are registered elsewhere or run as programmes rather than trials; not checked); rheumatic heart disease's 26 are all on topic, and the
 nearby trials not counted (mitral stenosis of any cause, group A strep vaccines and throat infections) are other topics
 under rule 6, which was applied to papers only for this disease.
 
