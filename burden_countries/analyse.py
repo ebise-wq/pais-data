@@ -194,7 +194,8 @@ def analyse(n, d, lo, hi, rng):
     """n: 5-year counts, d/lo/hi: burden per row. Returns the common fit and, per group (ME/CFS, long COVID):
     - groups[label] = [shortfall, p5, p95, rank] against the trend of the common worldwide diseases (the default on the
       page; rank among the comparators, common ones against the common trend and low-income ones against all 120);
-    - refs[label] = {"common"|"all"|"own": [shortfall, p5, p95, rank]}: against each trend the reader can select, with
+    - refs[label] = {"common"|"all"|"own": [shortfall, p5, p95, rank, g5, g95]} (g5-g95: 90% range of the absolute
+      shortfall, trend - actual, papers a year): against each trend the reader can select, with
       every comparator measured against that same trend for the rank ("own" = the low-income diseases alone)."""
     n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
     ok = COMP & np.isfinite(d) & (d > 0)
@@ -226,10 +227,12 @@ def analyse(n, d, lo, hi, rng):
         refs[r["label"]] = {}
         for k in fits:
             aa, bb = boot[k]
-            sd = 10 ** (aa + bb * np.log10(dd)) / nn
+            T = 10 ** (aa + bb * np.log10(dd))
+            sd, gd = T / nn, T - nn
             rank = 1 + int((sfs[k][ok] > sfs[k][i]).sum())
             refs[r["label"]][k] = [round(float(sfs[k][i]), 3), round(float(np.percentile(sd, 5)), 3),
-                                   round(float(np.percentile(sd, 95)), 3), rank]
+                                   round(float(np.percentile(sd, 95)), 3), rank,
+                                   round(float(np.percentile(gd, 5)), 1), round(float(np.percentile(gd, 95)), 1)]
         c = refs[r["label"]]["common"]
         groups[r["label"]] = c[:3] + [1 + int((sf_mixed[ok] > sfs["common"][i]).sum())]
     a, b, r2 = fits["common"]
@@ -245,7 +248,10 @@ def ranges(n, d, lo, hi, rng):
     Same method as the groups' ranges in analyse() (bootstrap of the trend's diseases, burden from a lognormal fitted
     to the GBD 95% interval, count from Gamma(count + 0.5)). Returns {ref: [p5 list, p95 list]} over all rows, with
     None for the groups (their ranges are in refs) and for diseases with no burden there. Stored as round(100 x log10)
-    (shortfall = 10 ** (v / 100), within about 1%) to keep the page light: these are only drawn as bars."""
+    (shortfall = 10 ** (v / 100), within about 1%) to keep the page light: these are only drawn as bars. The same ranges
+for the absolute shortfall (trend - actual) would add about 100 KB to the page, so the page works them out itself with
+this method when the list shows them (absRange() in expanded/burden_interactive.html; checked against this script on
+2026-12-19: median difference 1%, 90% of ends within 5%, the chance of the draws)."""
     n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
     lo = np.array([np.nan if v is None else v for v in lo], float); hi = np.array([np.nan if v is None else v for v in hi], float)
     ok = COMP & np.isfinite(d) & (d > 0)

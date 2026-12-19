@@ -213,6 +213,10 @@
   `sens`); the shortfall list is titled "Diseases ranked by shortfall" (subtitle names papers or trials and the order)
   and sits above the ME/CFS-by-country list; the legends of the scatter plots and the list have an "A fix exists"
   button (`FIX`: own colour by default, legend dot green -> yellow `#f0dc6e` -> hidden; hiding leaves the trends as they are).
+  v120 (user's request): the list has a Ratio / Absolute switch (`ABS`, list only; `ctx(m, world, abs)` ranks by `p.ab`
+  = trend − actual, a year). Linear axis with 0 at the trend. World ranges from `shortfalls.py` (`ref` [t, sf, p5, p95,
+  g5, g95]); country ranges worked out on the page (`absRange()`, same method as `burden_countries/analyse.py` `ranges()`,
+  seeded; storing them cost about 100 KB compressed). File names get "-absolute".
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.

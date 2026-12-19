@@ -78,6 +78,16 @@ legend, and every disease, ME/CFS included, is measured against that one trend, 
 like: against all 120, ME/CFS papers are 10.3× (7.4–14.2) below. `shortfalls.py` writes each row's shortfall and
 range against all three trends (`ref`). The lists can also be sorted the other way, furthest above the trend first.
 
+Absolute shortfall (v120, 2026-12-19, user's request): the list can also rank by trend − actual, in papers or trials a
+year, instead of trend ÷ actual. `ref` holds its 90% range too ([trend, ratio, p5, p95, g5, g95]), from the same draws as
+the ratio's range, so no other number moved. For a country the page works out that range itself, with the method of
+`burden_countries/analyse.py` (`absRange()` in the fragment; storing it would add about 100 KB to the page); against
+the Python figures the ends differed by 1% (median), 5% or less for 90% of them. The ratio treats small and large diseases
+alike; the absolute gap puts diseases with a large burden first more often. Largest gaps, papers, against the common
+worldwide trend: neonatal encephalopathy 5,201 a year, iron deficiency 4,010, COPD 3,494, migraine 3,162, hearing loss
+3,091; furthest above: breast cancer −11,471, lung cancer −7,434, Alzheimer's & other dementias −7,424. All ME/CFS:
+2,832 (8th of 174).
+
 | | Common-worldwide trend: slope, R² | All-120 trend: slope, R² | Own trend of the 30: slope, R² |
 |---|---|---|---|
 | Papers | 0.43, 0.43 | 0.45, 0.39 | 0.27, 0.23 |

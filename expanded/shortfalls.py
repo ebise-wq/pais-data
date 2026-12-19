@@ -11,8 +11,9 @@ Which trend each row is measured against (log10 count on log10 DALYs, least squa
   ("common" fit).
 - The "mainly low-income regions" diseases: the trend of all diseases ("all" fit).
 These are the default fields (t, sf, p5, p95, rank). On the page every row is measured against the trend the reader
-selects, so `ref` holds [trend, shortfall, p5, p95] against each of the three fits for every row ("own" = the 30
-low-income diseases alone).
+selects, so `ref` holds [trend, shortfall, p5, p95, g5, g95] against each of the three fits for every row ("own" = the
+low-income diseases alone). g5-g95 is the 90% range of the absolute shortfall (trend - actual, papers or trials a year),
+from the same draws as the ratio's range (added 2026-12-19; no other number moved).
 
 90% ranges: 4,000 draws, each with a bootstrap resample of the diseases behind the trend, every row's burden drawn
 from a lognormal fitted to its interval (GBD 95% UI; ME/CFS model 90% range), and its count drawn from
@@ -88,10 +89,12 @@ def run(metric, noise=True, single=False):
         trend = 10 ** (a + b * x)
         B = idx[rng.integers(0, len(idx), (DRAWS, len(idx)))]
         aa, bb = fit(np.take_along_axis(xs, B, 1), np.take_along_axis(ys, B, 1))
-        s = 10 ** (aa[:, None] + bb[:, None] * xs) / nn
+        T = 10 ** (aa[:, None] + bb[:, None] * xs)
+        s, g = T / nn, T - nn   # ratio and absolute shortfall (trend - actual, a year) from the same draws
         r2 = 1 - ((y[idx] - a - b * x[idx]) ** 2).sum() / ((y[idx] - y[idx].mean()) ** 2).sum()
         out[name] = {"a": float(a), "b": float(b), "r2": float(r2), "t": trend, "sf": trend / n,
-                     "p5": np.percentile(s, 5, 0), "p95": np.percentile(s, 95, 0)}
+                     "p5": np.percentile(s, 5, 0), "p95": np.percentile(s, 95, 0),
+                     "g5": np.percentile(g, 5, 0), "g95": np.percentile(g, 95, 0)}
     return out
 
 
@@ -151,9 +154,11 @@ if __name__ == "__main__":
             keep = {k: r[metric][k] for k in ("n0", "x") if k in r[metric]}   # match check: own search, related fields
             r[metric] = {"n": r[metric]["n"], **keep, "t": round(float(ref["t"][i]), 1), "sf": round(float(ref["sf"][i]), 3),
                          "p5": round(float(ref["p5"][i]), 3), "p95": round(float(ref["p95"][i]), 3), "rank": rk[i]}
-            # against each trend, for the page's trend switch: [trend, shortfall, p5, p95]
+            # against each trend, for the page's trend switch: [trend, shortfall, p5, p95, g5, g95]; g5-g95 = 90% range of
+            # the absolute shortfall (trend - actual, a year; the point value is trend - n)
             r[metric]["ref"] = {k: [round(float(o["t"][i]), 1), round(float(o["sf"][i]), 3), round(float(o["p5"][i]), 3),
-                                    round(float(o["p95"][i]), 3)] for k, o in res.items()}
+                                    round(float(o["p95"][i]), 3), round(float(o["g5"][i]), 1), round(float(o["g95"][i]), 1)]
+                                for k, o in res.items()}
         g = r = R[me][metric]
         print(f"{metric}: All ME/CFS {g['sf']:.1f}x ({g['p5']:.1f}-{g['p95']:.1f}), rank {g['rank']} of {int(has[~grp].sum()) + 1}; "
               f"common fit slope {fits[metric]['common']['b']}, R2 {fits[metric]['common']['r2']}")
