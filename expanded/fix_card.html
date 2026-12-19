@@ -1,0 +1,121 @@
+<!-- "Diseases with a fix" card: each disease with a cheap, proven fix (expanded/match_check.FIX), its shortfall as it is
+     and with its burden at the rate of high-income countries (expanded/fix_adjust.py). One file, put in two places by the
+     build's include: the 173-disease page (expanded/burden_interactive.html) and its own page (expanded/fix_page.html).
+     Its numbers come in through the JSON include below (tools/build_catalog.py, fill_credit). Classes and ids start
+     with fxa-. -->
+<style>
+.fxa-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; font-family: var(--f-body); }
+.fxa-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
+.fxa-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.6rem; }
+.fxa-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0.35rem 0.6rem; background: var(--bg); }
+.fxa-seg button { font: 500 0.88rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.25rem 0.85rem; cursor: pointer; }
+.fxa-seg button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.fxa-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0.35rem 0.5rem; font-size: 0.88rem; color: var(--muted); }
+.fxa-legend span { display: inline-flex; align-items: center; }
+.fxa-legend i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.fxa-legend i.ho { background: transparent; box-shadow: inset 0 0 0 2px #e9efe9; }
+.fxa-legend i.fi { background: #e9efe9; }
+.fxa-plot { position: relative; width: 100%; }
+.fxa-card svg { display: block; max-width: 100%; overflow: visible; }
+.fxa-card svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.fxa-tip { position: absolute; pointer-events: none; background: #0c2620; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.55rem 0.7rem; font-size: 0.88rem; line-height: 1.4; color: var(--ink); max-width: 280px; z-index: 5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); display: none; }
+.fxa-tip b { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+.fxa-tip span { color: var(--muted); }
+.fxa-more { margin: 0.6rem 0.35rem 0.2rem; font-size: 0.92rem; }
+.fxa-more a { color: var(--accent, #9fd8b5); }
+.fxa-page .fxa-more { display: none; }
+.dl-capturing .fxa-sub { font-size: 1.05rem !important; }
+.dl-capturing .fxa-legend { font-size: 1rem !important; }
+</style>
+<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v1">
+  <h3>Diseases with a fix</h3>
+  <p class="fxa-sub" id="fxa-s"></p>
+  <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
+  <div class="fxa-legend"><span><i class="fi"></i>As it is</span><span><i class="ho"></i>At high-income rates</span><span><i style="background:#f0dc6e"></i>“A fix exists” (under 0.1)</span><span><i style="background:#9fd8b5"></i>0.1 to 0.9</span><span><i style="background:#7e978b"></i>Not adjusted</span></div>
+  <div class="fxa-plot" id="fxa-p"></div>
+  <p class="fxa-more"><a href="fix-exists.html">The fixes, and how the adjustment works →</a></p>
+</div>
+<script>
+(function(){
+const FX=__JSON(expanded/fix_adjusted_2021-2025.json)__;
+const card=document.getElementById('fxa-c');if(!card)return;
+const host=document.getElementById('fxa-p'),sub=document.getElementById('fxa-s');
+const C={fix:'#f0dc6e',mint:'#9fd8b5',grey:'#7e978b',ink:'#e9efe9',ink2:'#a7bdb2',muted:'#7e978b',grid:'#24463b',bg:'#133329',trend:'#dfe9e3'};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fX=v=>v===0?'0':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const fD=v=>v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1e3?(+(v/1e3).toPrecision(3))+'k':String(Math.round(v));
+const fN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
+const pct=r=>r===0?'0%':r<0.01?'under 1%':Math.round(r*100)+'%';
+const col=o=>!o.adj?C.grey:o.tag?C.fix:C.mint;
+function draw(){
+  const m=card.dataset.m,W=host.clientWidth;if(!W)return;host.innerHTML='';
+  const sq=!!card.closest('.dl-sq'),narrow=W<520,fs=sq?16:(narrow?14:14.5);
+  card.querySelectorAll('.fxa-seg button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  card.dataset.dl='fix-adjusted-'+m;
+  const rows=FX.rows.filter(o=>o[m]).sort((a,b)=>b[m].sf-a[m].sf);
+  if(sub)sub.textContent=`${m==='papers'?'Papers':'Trials'}. ${rows.length} diseases with a cheap, proven fix. Burden adjusted below a rate ratio of ${FX.cut.toFixed(2)}.`;
+  const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of ${rows.length} diseases with a fix, as it is and at high-income rates`},host);
+  const meas=el('text',{'font-size':fs},svg),tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
+  const colMax=Math.round(W*(narrow?0.32:0.3));
+  const lines=rows.map(o=>{const t=o.short;if(tw(t)<=colMax)return [t];const out=[];let cur='';
+    t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);return out;});
+  // values: "as is → adjusted" on one line; on a phone the two stacked (adjusted below, muted)
+  const stack=narrow&&!sq,valTxt=rows.map(o=>o.adj?`${fX(o[m].sf)} → ${fX(o[m].sf_adj)}`:fX(o[m].sf));
+  const nameW=Math.max(60,...lines.flat().map(tw));
+  const valW=(stack?Math.max(...rows.flatMap(o=>[tw(fX(o[m].sf)),tw('→ '+fX(o[m].sf_adj))])):Math.max(...valTxt.map(tw)))+6;meas.remove();
+  const zero=rows.some(o=>o.adj&&o[m].sf_adj===0),L=nameW+14,Z=zero?L+10:L,L2=zero?L+34:L,Rr=W-valW-12,top0=30;
+  const rh=lines.map((ls,i)=>(sq?28:30)+14*(Math.max(ls.length,stack&&rows[i].adj?2:1)-1)),ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});
+  const H=acc+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pos=rows.flatMap(o=>[o[m].sf,o[m].sf_adj]).filter(v=>v>0);
+  const d0=Math.floor(Math.log10(Math.min(1,...pos))*2)/2-0.05,d1=Math.log10(Math.max(1,...pos))+0.08;
+  const x=v=>v===0?Z:L2+(Math.log10(v)-d0)/(d1-d0)*(Rr-L2);
+  const ticks=[];for(let e=Math.ceil(d0);e<=Math.floor(d1);e++){const t=Math.pow(10,e);
+    if(t===1||ticks.every(u=>Math.abs(x(u)-x(t))>=34))ticks.push(t);}   // labels at least 34px apart; 1× always
+  for(let j=ticks.length-1;j>0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(1))<34)ticks.splice(j,1);
+  if(zero)for(let j=ticks.length-1;j>=0;j--)if(ticks[j]!==1&&x(ticks[j])-Z<26)ticks.splice(j,1);
+  if(zero){el('text',{x:Z,y:top0-12,'text-anchor':'middle','font-size':13,fill:C.muted},svg).textContent='0';
+    el('line',{x1:Z,x2:Z,y1:top0-4,y2:H-4,stroke:C.grid,'stroke-dasharray':'2 4'},svg);}
+  ticks.forEach(t=>{const one=t===1;el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:one?C.trend:C.grid,'stroke-width':one?1.5:1,opacity:one?.6:1},svg);
+    el('text',{x:x(t),y:top0-12,'text-anchor':'middle','font-size':13,fill:one?C.ink2:C.muted},svg).textContent=(+t.toPrecision(1))+'×';});
+  const tip=document.createElement('div');tip.className='fxa-tip';host.appendChild(tip);
+  rows.forEach((o,i)=>{
+    const p=o[m],cy=ys[i]+rh[i]/2,c=col(o),ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
+    ls.forEach((ln,k)=>{const t=el('text',{x:nameW+4,y:ty0+k*lh,'text-anchor':'end','font-size':fs},svg);t.textContent=ln;t.style.fill=C.ink2;});
+    if(o.adj)el('line',{x1:x(p.sf_adj),x2:x(p.sf),y1:cy,y2:cy,stroke:c,'stroke-width':3,opacity:.45,'stroke-linecap':'round'},svg);
+    if(o.adj)el('circle',{cx:x(p.sf_adj),cy,r:5,fill:C.bg,stroke:c,'stroke-width':2},svg);
+    el('circle',{cx:x(p.sf),cy,r:5.5,fill:c,stroke:C.bg,'stroke-width':1},svg);
+    if(stack&&o.adj){const v=el('text',{x:W-4,y:cy-lh/2+fs*.35,'text-anchor':'end','font-size':fs},svg);v.textContent=fX(p.sf);v.style.fill=C.ink2;
+      const v2=el('text',{x:W-4,y:cy+lh/2+fs*.35,'text-anchor':'end','font-size':fs},svg);v2.textContent='→ '+fX(p.sf_adj);v2.style.fill=C.muted;}
+    else{const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs},svg);v.textContent=valTxt[i];v.style.fill=C.ink2;}
+    const hr=el('rect',{x:0,y:ys[i],width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
+    hr.addEventListener('click',()=>{
+      const unit=m==='papers'?'Papers':'Trials';
+      tip.innerHTML=`<b>${esc(o.label)}</b><span>Fix:</span> ${esc(o.fix)}<br>`+
+        `<span>Rate in high-income countries:</span> ${pct(o.ratio)} of the world rate<br>`+
+        `<span>Burden:</span> ${fD(o.d)} DALYs`+(o.adj?` <span>→ at high-income rates</span> ${fD(o.d_adj)}`:'')+`<br>`+
+        `<span>${unit} a year:</span> ${fN(p.n)} <span>(trend ${fN(p.t)}`+(o.adj?` → ${fN(p.t_adj)}`:'')+`)</span><br>`+
+        `<span>Shortfall:</span> ${fX(p.sf)} <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`+(o.adj?` → ${fX(p.sf_adj)}`:' <span>(not adjusted: ratio 0.9 or more)</span>')+`<br>`+
+        `<span>Rank:</span> ${p.rank}`+(o.adj?` → ${p.rank_adj}`:'')+` <span>of ${p.of}</span>`+(o.tag?`<br><span>Tagged “A fix exists” on the 173-disease page</span>`:'');
+      tip.style.display='block';const tw2=tip.offsetWidth,th=tip.offsetHeight;let l=x(p.sf)-tw2/2;l=Math.max(2,Math.min(W-tw2-2,l));
+      let tp=cy-th-12;if(tp<0)tp=cy+16;tip.style.left=l+'px';tip.style.top=tp+'px';});
+    hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
+  });
+}
+function table(tb){
+  const r=FX.rows.slice().sort((a,b)=>a.ratio-b.ratio),f=v=>v==null?'–':fX(v);
+  tb.innerHTML='<tr><th>Disease</th><th>Fix</th><th>High-income rate ÷ world rate</th><th>Tagged</th><th>Papers: as is</th><th>adjusted</th><th>Trials: as is</th><th>adjusted</th></tr>'+
+    r.map(o=>`<tr><td>${esc(o.label)}</td><td style="text-align:left">${esc(o.fix)}</td><td>${o.ratio.toFixed(o.ratio<0.01?4:2)}</td><td>${o.tag?'yes':''}</td>`+
+      `<td>${f(o.papers&&o.papers.sf)}</td><td>${o.adj?f(o.papers&&o.papers.sf_adj):'–'}</td><td>${f(o.trials&&o.trials.sf)}</td><td>${o.adj&&o.trials?f(o.trials.sf_adj):'–'}</td></tr>`).join('');}
+card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{card.dataset.m=b.dataset.m;draw();}));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))card.querySelectorAll('.fxa-tip').forEach(t=>t.style.display='none');});
+let lw=0;window.addEventListener('resize',()=>{const w=host.clientWidth;if(w!==lw){lw=w;draw();}});
+draw();lw=host.clientWidth;
+// the table of fixes (own page only) sits below this script: fill it once the page has loaded
+const fill=()=>{const tb=document.getElementById('fxa-tbl');if(tb)table(tb);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
+})();
+</script>

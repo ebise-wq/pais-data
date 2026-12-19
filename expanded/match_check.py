@@ -954,9 +954,9 @@ HIC_NAMES = ["Austria", "Australia", "Belgium", "Canada", "Switzerland", "German
              "Norway", "New Zealand", "Poland", "Sweden", "United States of America"]
 
 
-def rule8():
+def rule8(digits=3):
     """Rule 8(2) for the FIX candidates: DALY rate of the 22 pooled / world rate, GBD 2023 (populations from
-    Number / Rate). Returns {disease: (ratio, tag)}."""
+    Number / Rate). Returns {disease: (ratio, tag)}; digits=None: the ratio unrounded (expanded/fix_adjust.py)."""
     import glob
     import build_data as B
     ds = B.diseases()
@@ -978,7 +978,7 @@ def rule8():
         cs = ds[lab]["gbd"]
         hic = sum(V[(h, c, "Number")] for h in HIC_NAMES for c in cs) / P
         glo = sum(V[("Global", c, "Number")] for c in cs) / PG
-        out[lab] = (round(hic / glo, 3), measure)
+        out[lab] = (hic / glo if digits is None else round(hic / glo, digits), measure)
     return out
 
 

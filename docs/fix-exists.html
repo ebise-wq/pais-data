@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(location.hostname==="ebise-wq.github.io")location.replace("https://data.howtosolveadisease.org/"+location.pathname.replace(/^\/pais-data\/?/,"")+location.search+location.hash);</script>
+<script>
+(function () {
+  var MAXZ = 50, lastScroll = 0, lastWheel = 0;
+  addEventListener("scroll", function () { lastScroll = Date.now(); }, { passive: true, capture: true });
+  function shift(a, w, lo, hi) { a = Math.max(lo, Math.min(hi - w, a)); return [a, a + w]; }
+  var Z = window.plotZoom = {
+    // d = the full window [x0, x1, y0, y1]; key = the reader's choices that make a new chart (zoom resets when it changes)
+    view: function (host, key, d) {
+      if (host.pzKey !== key) { host.pzKey = key; host.pz = null; }
+      host.pzD = d.slice();
+      var z = host.pz;
+      if (z) {
+        var x = shift(z[0], Math.min(z[1] - z[0], d[1] - d[0]), d[0], d[1]), y = shift(z[2], Math.min(z[3] - z[2], d[3] - d[2]), d[2], d[3]);
+        host.pz = [x[0], x[1], y[0], y[1]];
+        if (!Z.zoomed(host)) host.pz = null;
+      }
+      return (host.pz || d).slice();
+    },
+    zoomed: function (host) {
+      var z = host.pz, d = host.pzD;
+      return !!(z && d) && (z[1] - z[0] < (d[1] - d[0]) * 0.999 || z[3] - z[2] < (d[3] - d[2]) * 0.999);
+    },
+    // box = the plot area {l, t, r, b} in svg pixels; redraw draws the chart again on the same host
+    on: function (host, box, redraw) {
+      host.pzBox = box; host.pzRedraw = redraw;
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      host.style.touchAction = "pan-x pan-y";  // the browser leaves pinches on the plot to us
+      if (!host.pzOn) { host.pzOn = 1; listen(host); }
+      var zm = Z.zoomed(host), svg = plotSvg(host);
+      host.classList.toggle("pz-zoomed", zm);
+      if (zm && svg) {
+        var b = document.createElement("button"), sr = svg.getBoundingClientRect(), hr = host.getBoundingClientRect(), k = sr.width / svg.viewBox.baseVal.width;
+        b.type = "button"; b.className = "pz-reset"; b.textContent = "Reset zoom";
+        b.style.left = (sr.left - hr.left + box.l * k + 6) + "px"; b.style.top = (sr.top - hr.top + box.t * k + 6) + "px";
+        b.addEventListener("click", function (e) { e.stopPropagation(); host.pz = null; schedule(host); });
+        host.appendChild(b);
+      }
+      // a pinch's first touch targets stay in the page (hidden) while the chart redraws, so their touch events still arrive
+      if (host.pzHold) {
+        host.pzHold.forEach(function (n) { if (!n.isConnected) host.pzKeep.appendChild(n); });
+        host.appendChild(host.pzKeep);
+      }
+    },
+    // ticks for a zoomed log axis from 10^lo to 10^hi: powers of ten, or finer as the window narrows
+    logTicks: function (lo, hi) {
+      var sets = [[1], [1, 3], [1, 2, 5], [1, 2, 3, 5], [1, 1.5, 2, 3, 5, 7], [1, 2, 3, 4, 5, 6, 7, 8, 9]];
+      for (var s = 0; s < sets.length; s++) {
+        var out = [];
+        for (var e = Math.floor(lo); e <= Math.ceil(hi); e++) sets[s].forEach(function (m) {
+          var v = +(m * Math.pow(10, e)).toPrecision(3), l = Math.log10(v);
+          if (l >= lo - 1e-9 && l <= hi + 1e-9) out.push(v); });
+        if (out.length >= 3) return out;
+      }
+      return Z.linTicks(Math.pow(10, lo), Math.pow(10, hi));
+    },
+    linTicks: function (lo, hi) {
+      var raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / p, st = (r < 1.5 ? 1 : r < 3.5 ? 2 : 5) * p, out = [];
+      for (var v = Math.ceil(lo / st - 1e-9) * st; v <= hi + st * 1e-6; v += st) out.push(+v.toPrecision(12));
+      return out;
+    }
+  };
+  function plotSvg(host) { return host.querySelector(":scope > svg"); }
+  function schedule(host) {
+    if (host.pzRaf) return;
+    host.pzRaf = requestAnimationFrame(function () { host.pzRaf = 0; if (host.pzRedraw) host.pzRedraw(); });
+  }
+  function cur(host) { return (host.pz || host.pzD).slice(); }
+  function set(host, z) {
+    var d = host.pzD, x = shift(z[0], z[1] - z[0], d[0], d[1]), y = shift(z[2], z[3] - z[2], d[2], d[3]);
+    host.pz = [x[0], x[1], y[0], y[1]];
+    if (!Z.zoomed(host)) host.pz = null;
+    schedule(host);
+  }
+  // a point on screen as a share of the plot's width (u, from the left) and height (v, from the bottom)
+  function at(host, cx, cy) {
+    var svg = plotSvg(host), b = host.pzBox;
+    if (!svg || !b) return null;
+    var r = svg.getBoundingClientRect(), k = r.width / svg.viewBox.baseVal.width, x = (cx - r.left) / k, y = (cy - r.top) / k;
+    return { u: (x - b.l) / (b.r - b.l), v: (b.b - y) / (b.b - b.t), pw: (b.r - b.l) * k, ph: (b.b - b.t) * k,
+             inside: x >= b.l && x <= b.r && y >= b.t && y <= b.b };
+  }
+  // window z zoomed in f times around the point (u0, v0), that point then moved to (u1, v1)
+  function zoomed(z, d, f, u0, v0, u1, v1) {
+    var out = [];
+    [[0, u0, u1], [2, v0, v1]].forEach(function (a) {
+      var i = a[0], full = d[i + 1] - d[i], w0 = z[i + 1] - z[i], p = z[i] + a[1] * w0, w = Math.min(full, Math.max(full / MAXZ, w0 / f));
+      out[i] = p - a[2] * w; out[i + 1] = out[i] + w;
+    });
+    return out;
+  }
+  function listen(host) {
+    host.addEventListener("wheel", function (e) {
+      if (!host.pzD || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var p = at(host, e.clientX, e.clientY);
+      if (!p || !p.inside) return;
+      var now = Date.now(), going = now - lastWheel < 300;
+      if (!e.ctrlKey && !going && now - lastScroll < 400) return;  // the page is scrolling: let it go on
+      var dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1), f = Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0025));
+      if (f < 1 && !Z.zoomed(host) && !going && !e.ctrlKey) return;  // fully zoomed out: the wheel scrolls the page
+      e.preventDefault(); lastWheel = now;
+      set(host, zoomed(cur(host), host.pzD, f, p.u, p.v, p.u, p.v));
+    }, { passive: false });
+    // mouse: drag to pan once zoomed in; a drag is not a click on a dot
+    var drag = null;
+    host.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !Z.zoomed(host) || e.target.closest(".pz-reset")) return;
+      var p = at(host, e.clientX, e.clientY);
+      if (p && p.inside) drag = { x: e.clientX, y: e.clientY, z: cur(host), pw: p.pw, ph: p.ph, id: e.pointerId, moved: false };
+    });
+    host.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y, z = drag.z;
+      if (!drag.moved) {
+        if (dx * dx + dy * dy < 16) return;
+        drag.moved = true; host.classList.add("pz-drag");
+        try { host.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      var sx = (z[1] - z[0]) * dx / drag.pw, sy = (z[3] - z[2]) * dy / drag.ph;
+      set(host, [z[0] - sx, z[1] - sx, z[2] + sy, z[3] + sy]);
+    });
+    var end = function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) { host.pzNoClick = Date.now(); host.classList.remove("pz-drag"); }
+      drag = null;
+    };
+    host.addEventListener("pointerup", end); host.addEventListener("pointercancel", end);
+    host.addEventListener("click", function (e) {
+      if (host.pzNoClick && Date.now() - host.pzNoClick < 400 && !e.target.closest(".pz-reset")) { e.stopPropagation(); e.preventDefault(); }
+      host.pzNoClick = 0;
+    }, true);
+    host.addEventListener("dblclick", function (e) {
+      var p = at(host, e.clientX, e.clientY);
+      if (Z.zoomed(host) && p && p.inside) { host.pz = null; schedule(host); }
+    });
+    // touch: two fingers zoom and pan; one finger is left to the page
+    var pinch = null;
+    var two = function (e) { return [].filter.call(e.touches, function (t) { return host.contains(t.target) || (host.pzKeep && host.pzKeep.contains(t.target)); }); };
+    var mid = function (t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 }; };
+    var dist = function (t) { return Math.max(10, Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY)); };
+    host.addEventListener("touchstart", function (e) {
+      var t = two(e);
+      if (t.length !== 2 || !host.pzD) { pinch = null; return; }
+      var m = mid(t), p = at(host, m.x, m.y);
+      if (!p) return;
+      pinch = { z: cur(host), u: p.u, v: p.v, dist: dist(t) };
+      if (!host.pzKeep) { host.pzKeep = document.createElement("div"); host.pzKeep.hidden = true; }
+      host.pzHold = [];
+      t.forEach(function (x) { var n = x.target; while (n && n.parentNode !== host) n = n.parentNode; if (n && host.pzHold.indexOf(n) < 0) host.pzHold.push(n); });
+    }, { passive: true });
+    host.addEventListener("touchmove", function (e) {
+      if (!pinch || e.touches.length !== 2 || !e.cancelable) return;
+      e.preventDefault();
+      var t = e.touches, m = mid(t), p = at(host, m.x, m.y);
+      if (p) set(host, zoomed(pinch.z, host.pzD, dist(t) / pinch.dist, pinch.u, pinch.v, p.u, p.v));
+    }, { passive: false });
+    var tend = function (e) {
+      if (e.touches.length < 2) pinch = null;
+      if (!e.touches.length && host.pzHold) { host.pzHold = null; host.pzKeep.remove(); host.pzKeep.textContent = ""; }
+    };
+    host.addEventListener("touchend", tend); host.addEventListener("touchcancel", tend);
+    host.addEventListener("gesturestart", function (e) { e.preventDefault(); });  // Safari: a pinch on the chart does not zoom the page
+  }
+})();
+</script><title>Diseases with a fix, 28 diseases · Data &amp; Graphs · How To Solve A Disease?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="28 diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. For 27 of them the burden per person is lower in 22…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Data &amp; Graphs">
+<meta property="og:title" content="Diseases with a fix, 28 diseases · Data &amp; Graphs">
+<meta property="og:description" content="by Siebe Rozendal">
+<meta property="og:image" content="https://data.howtosolveadisease.org/previews/fix-exists.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Main chart of the page: Diseases with a fix, 28 diseases · Data &amp; Graphs">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="canonical" href="https://data.howtosolveadisease.org/fix-exists.html">
+<meta property="og:url" content="https://data.howtosolveadisease.org/fix-exists.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Diseases with a fix, 28 diseases", "description": "28 diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. For 27 of them the burden per person is lower in 22 high-income countries than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).", "url": "https://data.howtosolveadisease.org/fix-exists.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-19", "distribution": [{"@type": "DataDownload", "name": "fix_adjusted_2021-2025.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fix_adjusted_2021-2025.json", "encodingFormat": "application/json"}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* Layout: one reading column. Header, topic chips, then one section per analysis:
+   key finding, chart grid, then the data files in a collapsed block. Colours match the charts themselves. */
+:root {
+  /* Forest glass (v21): deep green with soft light from the top left; cards and charts are see-through.
+     --ocean and --sunset keep their names but are now mint and peach. */
+  --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
+  --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --ocean: #9fd8b5; --sunset: #f2b880;
+  --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { background: #0b231c; }
+body { margin: 0; background: radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; color: var(--ink); font: 400 17px/1.55 var(--f-body);
+  -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg); }
+a { color: var(--ocean); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--sunset); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { padding-block: 2.75rem 0; }
+.top h1 { font: 700 clamp(3rem, 14vw, 5.2rem)/1 var(--f-display); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.top h1 span { color: var(--sunset); }
+.top .tagline { color: var(--muted); font-size: 1.15rem; margin: 0.7rem 0 0; max-width: 40ch; text-wrap: balance; }
+.top .tagline { font-size: 1.05rem; }
+.top .kicker { margin: 0.5rem 0 0; font: 600 clamp(1.3rem, 5vw, 1.7rem)/1.2 var(--f-display); color: var(--ocean); letter-spacing: -0.005em; }
+.top .kicker span, .top-sm .kicker-sm span { color: var(--sunset); }
+/* The Substack's name links to the blog; a small mint outline button next to it says so plainly (v45). */
+.top .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.85rem; }
+.top .kicker a { color: inherit; text-decoration: none; border-bottom: 2px solid rgba(159, 216, 181, 0.35); transition: border-color 0.15s; }
+.top .kicker a:hover { border-bottom-color: var(--ocean); }
+.top .kicker .blog-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem 0.47rem; border: 0;
+  border-radius: 999px; background: transparent; color: var(--ocean); font: 600 0.9rem/1 var(--f-body); letter-spacing: 0; text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px rgba(159, 216, 181, 0.7); transition: background 0.15s; }
+.top .kicker .blog-btn:hover { background: rgba(159, 216, 181, 0.12); text-decoration: none; }
+.blog-btn b { font-weight: inherit; }
+.blog-btn .bb-s { display: none; }
+/* Phones: "Blog →" so the button stays on the line of the blog's name */
+@media (max-width: 520px) { .blog-btn .bb-l { display: none; } .blog-btn .bb-s { display: inline; }
+  .top .kicker { gap: 0.5rem 0.7rem; } .top .kicker .blog-btn { padding: 0.4rem 0.75rem 0.42rem; font-size: 0.88rem; } }
+.blog-btn span, .top .kicker .blog-btn span { color: inherit; transition: transform 0.15s; }
+.blog-btn:hover span { transform: translateX(3px); }
+.top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.blog-link { font-size: 0.95rem; font-weight: 600; color: var(--ocean); text-decoration: none; }
+.top-sm .site a.kicker-sm { text-decoration: none; border-bottom: 1px solid rgba(167, 189, 178, 0.4); }
+.top-sm .site a.kicker-sm:hover { color: var(--ocean); border-bottom-color: var(--ocean); }
+.top-sm .site .kicker-sm { font: 500 0.95rem var(--f-body); color: var(--muted); margin-left: 0.3rem; white-space: nowrap; }
+.byline { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
+.byline a { color: var(--ocean); }
+.byline .upd { display: block; margin-top: 0.15rem; color: var(--faint); font-size: 0.88rem; }
+/* Contents: one slim bar under the header, sticky while scrolling and collapsed by default. It names the
+   section in view; tapping it opens the list of sections over the page. */
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-top: 1.25rem;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc .wrap { position: relative; }
+.toc-static { position: relative; top: auto; margin-top: 0.6rem; }
+/* Topic pages: one reading column, one chart at a time (also on desktop), at the user's request. */
+.topic .wrap { max-width: 52rem; }
+.topic .charts, .topic .bvr-grid, .topic .nfb-grid, .topic .fnd-grid2, .topic .pme-panels { grid-template-columns: minmax(0, 1fr) !important; }
+/* Portrait charts without a landscape copy: no taller than the screen on desktop. */
+@media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
+.topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
+.overview .dl:not(.dl-png) { display: none; }
+.overview [data-dl-keep] .dl:not(.dl-png) { display: block; }
+.dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
+/* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
+.dl:has(+ .stk.stuck) { z-index: 3; }
+.dl-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ocean); background: none;
+  border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.dl-btn:hover, .dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
+.dl .dl-btn svg { display: block; width: 18px !important; height: 18px !important; margin: 0 !important; }
+.dl-btn.busy { animation: dl-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes dl-pulse { to { opacity: 0.35; } }
+.dl-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
+  background: #10302a; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+.dl-menu[hidden] { display: none; }
+.dl-cover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 30, 24, 0.92);
+  color: var(--ink); font: 500 1rem var(--f-body); }
+.dl-hidden { display: none !important; }
+/* Downloads: titles, labels and the lines under them larger than on the page (readable for older eyes) */
+.dl-capturing .fnd-bars { --lab: 9.5rem !important; }
+.dl-capturing .fnd-lab { font-size: 1.05rem !important; }
+.dl-capturing .fnd-v { font-size: 1rem !important; }
+.dl-capturing h3 { font-size: 1.65rem !important; line-height: 1.2 !important; }
+.dl-capturing .bvr-sub, .dl-capturing .nfb-sub, .dl-capturing .py-sub, .dl-capturing .fnd-sub, .dl-capturing .pme-lede { font-size: 1.05rem !important; }
+.dl-capturing .bvr-legend, .dl-capturing .nfb-legend, .dl-capturing .fnd-legend, .dl-capturing .plabel { font-size: 1rem !important; }
+.topic .pme-poster.dl-sq .pme-panels { grid-template-columns: 1fr 1fr !important; gap: 18px; }
+.dl-capturing { padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+  backdrop-filter: none !important; }
+.dl-menu button { font: 500 0.92rem var(--f-body); color: var(--ink); background: none; border: 0; border-radius: 7px;
+  padding: 0.5rem 0.7rem; text-align: left; cursor: pointer; }
+.dl-menu button:hover { background: var(--raise); }
+/* PNG charts (v73, user's request): the same icon, over the image's top right corner, level with the title drawn in it */
+.chart { position: relative; }
+.dl.dl-png { position: absolute; right: 6px; top: 4px; float: none; margin: 0; }
+.dl.dl-png .dl-btn { width: 28px; height: 28px; border-radius: 8px; background: rgba(14, 42, 34, 0.55); }
+.dl.dl-png .dl-btn svg { width: 16px !important; height: 16px !important; }
+/* PNG charts with data-years: tap a year column in the plot for its amounts */
+.hs-band { position: absolute; z-index: 3; pointer-events: none; background: rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.22); border-right: 1px solid rgba(255, 255, 255, 0.22); }
+.hs-tip { position: absolute; z-index: 6; min-width: 11rem; max-width: 17rem; padding: 0.55rem 0.7rem;
+  background: rgba(11, 35, 28, 0.96); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); font: 0.86rem/1.35 var(--f-body); color: var(--ink); }
+.hs-tip b { display: block; font: 600 1rem/1.2 var(--f-display); margin-bottom: 0.25rem; }
+.hs-tip .r { display: flex; gap: 0.6rem; justify-content: space-between; }
+.hs-tip .r span:first-child { display: flex; align-items: center; gap: 0.4rem; }
+.hs-tip .r i { width: 0.6rem; height: 0.6rem; border-radius: 3px; flex: none; }
+.hs-tip .r span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs-tip small { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.78rem; }
+.toc-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--muted); font: 400 0.95rem/1.3 var(--f-body); cursor: pointer; text-align: left; }
+.toc-btn .lab { flex: none; color: var(--ink); }
+.toc-btn .cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-btn .cur:not(:empty)::before { content: "· "; }
+.toc-btn .chev { flex: none; width: 0.45rem; height: 0.45rem; margin: 0 0.3rem 0.2rem; border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.15s; }
+.toc-btn[aria-expanded="true"] .chev { transform: rotate(225deg); margin-bottom: -0.1rem; }
+.toc-drop { position: absolute; left: 0; right: 0; top: 100%; margin-top: 1px; padding: 0.2rem max(16px, env(safe-area-inset-left, 0px)) 0.5rem;
+  background: #10302a; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  max-height: calc(100vh - 60px); overflow-y: auto; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list a { display: block; padding: 0.5rem 0; color: var(--ink); font: 400 0.95rem/1.35 var(--f-body); }
+.toc-list li + li a { border-top: 1px solid var(--line); }
+.toc-list a:hover { color: var(--ocean); text-decoration: none; }
+.toc-list a[aria-current="true"] { color: var(--sunset); }
+.toc-list .tsub { font: 400 0.82rem/1.2 var(--f-body); }
+.overview { gap: 2.75rem; }
+.ov-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem;
+  border-top: 1px solid var(--line); padding-top: 1.5rem; }
+section.ov:first-child .ov-head { border-top: 0; padding-top: 0; }
+.ov-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.ov-head h2 a { color: var(--ink); }
+.ov-head .open { flex: none; font-size: 0.95rem; white-space: nowrap; }
+.tsub { font: 500 0.95rem/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
+/* Overview shows charts only: hide the explanation lines inside the interactive fragments. */
+.overview .bvr-sub, .overview .nfb-sub, .overview .hint, .overview .fnd-sub, .overview .fnd-note, .overview .py-sub, .overview .pme-lede { display: none !important; }
+footer .stats { font-variant-numeric: tabular-nums; }
+/* Long charts (taller than the screen): the chart's own title stays at the top while scrolling through it (user's
+   request, v58; v61 keeps it exactly as it looks, just sticky). Interactive charts: their heading gets class stk.
+   PNG charts: the title is drawn in the image, so a strip with the top of the same image (catalog "sticky_title":
+   the share of the image height that holds the title) appears in its place once it is pinned. Only while pinned
+   does a background, matching the card, cover what scrolls under it. --stick-top: under the overview's contents bar. */
+.stk { position: sticky; top: calc(var(--stick-top, 0px) + 0.5rem); z-index: 4; }
+/* the cover is the page's own glow (fixed to the screen, like the body's) plus the card's tint, so it matches exactly */
+.stk::before { content: ""; position: absolute; z-index: -1; pointer-events: none; visibility: hidden;
+  inset: -0.5rem var(--stk-r, -0.75rem) -0.45rem var(--stk-l, -0.75rem);
+  background: linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent); mask-image: linear-gradient(#000 calc(100% - 8px), transparent); }
+.stk.stuck::before { visibility: visible; }
+.stk-img { position: sticky; top: var(--stick-top, 0px); z-index: 4; visibility: hidden; pointer-events: none;
+  background: var(--img) center top / 100% auto no-repeat; }
+.stk-img.stuck { visibility: visible; background: var(--img) center top / 100% auto no-repeat,
+  linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.7rem; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { flex: none; font-size: 0.92rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+.nav a:hover { border-color: var(--ocean); text-decoration: none; }
+
+main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
+section { display: grid; gap: 1.25rem; min-width: 0; }
+.sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
+section:first-child .sec-head { border-top: 0; padding-top: 0; }
+.sec-head { position: relative; }
+.sec-head .open { justify-self: start; font-size: 0.92rem; padding: 0.3rem 0.8rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); margin-top: 0.3rem; }
+.sec-head .open:hover { border-color: var(--ocean); text-decoration: none; }
+.back { font-size: 0.95rem; color: var(--muted); }
+.top-sm { padding-block: 1.4rem 0.6rem; }
+.top-sm .site { font: 600 1.35rem/1.2 var(--f-display); color: var(--ink); margin: 0.3rem 0 0; }
+.top-sm .site span { color: var(--sunset); }
+.nav a[aria-current="page"] { border-color: var(--sunset); color: var(--ink); background: var(--raise); }
+.bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
+.subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+.anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
+  border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
+.anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
+.anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+
+.charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
+  display: flex; flex-direction: column; min-width: 0; }
+.chart-img { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.chart-img img { display: block; width: 100%; height: auto; max-width: 100%; }
+.chart figcaption { padding: 0.9rem 1rem 1rem; display: grid; gap: 0.35rem; border-top: 1px solid var(--line); flex: 1; align-content: start; }
+.chart h3 { margin: 0; font: 600 1.05rem/1.3 var(--f-body); }
+.chart p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; margin-top: 0.35rem; font-size: 0.92rem; }
+.links .path { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); overflow-wrap: anywhere; }
+.links .sep { flex: 1; }
+
+.datalist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.data { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; align-items: start;
+  padding: 0.9rem 1rem; background: var(--surface); }
+.data + .data { border-top: 1px solid var(--line); }
+.data-main { min-width: 0; display: grid; gap: 0.2rem; }
+.data-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+.fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
+a.fname:hover { color: var(--sunset); }
+.folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
+.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
+.actions a { font-size: 0.88rem; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); white-space: nowrap; }
+.actions a:hover { border-color: var(--ocean); text-decoration: none; }
+@media (max-width: 640px) {
+  .data { grid-template-columns: 1fr; }
+  .actions { justify-content: flex-start; max-width: none; }
+}
+
+.datablock { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.datablock > summary { cursor: pointer; padding: 0.8rem 1rem; font-weight: 500; list-style: none;
+  display: flex; align-items: center; gap: 0.6rem; }
+.datablock > summary::-webkit-details-marker { display: none; }
+.datablock > summary::before { content: ""; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s; flex: none; }
+.datablock[open] > summary::before { transform: rotate(45deg); }
+.datablock .count { font: 500 0.8rem var(--f-mono); color: var(--bg); background: var(--muted); border-radius: 999px; padding: 0.05rem 0.5rem; }
+.datablock .datalist { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+.toggle { display: flex; gap: 0; margin: 0.75rem 1rem 0; align-self: flex-start; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px; background: var(--bg); }
+.toggle button { font: 500 0.92rem var(--f-body); color: var(--muted); background: transparent; border: 0;
+  border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.chart[data-views] { background: var(--surface); }
+.switches { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 1rem 0; align-items: center; }
+.switches .toggle { margin: 0; }
+@media (max-width: 560px) {  /* compact switches on phones, so short ones share a row (v72, user's request) */
+  .switches { gap: 0.4rem; margin-top: 0.6rem; }
+  .switches .toggle { padding: 2px; }
+  .switches .toggle button { font-size: 0.86rem; padding: 0.28rem 0.68rem; }
+  .switches .pill { font-size: 0.86rem; padding: 0.3rem 0.7rem; }
+}
+.pill { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.92rem var(--f-body); color: var(--muted);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; }
+.pill i { width: 0.7rem; height: 0.7rem; border-radius: 2px; border: 1.5px solid var(--sunset); }
+.pill[aria-pressed="true"] { color: var(--ink); border-color: var(--sunset); background: rgba(242, 184, 128, 0.14); }
+.pill[aria-pressed="true"] i { background: var(--sunset); }
+dialog.lb .lb-solid { margin-left: auto; font-size: 0.92rem; white-space: nowrap; }
+.chart[data-views] figcaption { background: transparent; }
+.older { border: 1px dashed var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
+.older summary { cursor: pointer; color: var(--muted); font-size: 0.95rem; }
+.older[open] summary { margin-bottom: 1rem; }
+.older > * + * { margin-top: 1rem; }
+.charts.old .chart { opacity: 0.85; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.92rem;
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; }
+footer code { font: 400 0.85rem var(--f-mono); color: var(--ink); background: var(--surface); padding: 0.1rem 0.35rem; border-radius: 4px; }
+footer .ver { color: var(--faint); font: 400 0.78rem var(--f-mono); }
+footer .licence { flex-basis: 100%; max-width: 44rem; line-height: 1.55; scroll-margin-top: 4rem; }
+footer .licence p + p { margin-top: 0.6rem; }
+footer .licence b { color: var(--ink); font-weight: 600; }
+/* credit row under every interactive chart, as in the downloads */
+.credit-row { margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font: 500 0.8rem/1.4 var(--f-body); color: var(--muted); }
+.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
+.credit-row b { font-weight: 600; color: var(--ink); }
+.credit-row i { font-style: normal; }
+.credit-row .pub { color: var(--ocean); }
+.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.94em; }
+/* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
+.pfoot { margin-top: 0.6rem; container-type: inline-size; }
+.pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot-src a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.pfoot .credit-row { margin-top: 0.3rem; }
+/* narrow panels (phones): slightly smaller text, so the credit stays on one line */
+@container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
+@container (max-width: 312px) { .pfoot-src { font-size: 0.72rem; } .pfoot .credit-row { font-size: 0.72rem; } }
+.credit-row .lic:hover { color: var(--ink); }
+/* scatter plot zoom (plotZoom in the head script) */
+.pz-zoomed { cursor: grab; -webkit-user-select: none; user-select: none; }
+.pz-drag, .pz-drag * { cursor: grabbing !important; }
+.pz-reset { position: absolute; z-index: 4; font: 500 0.8rem var(--f-body); color: var(--ink); background: rgba(14, 42, 34, 0.88);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.7rem; cursor: pointer; }
+.pz-reset:hover { background: #1a3f33; }
+.pz-reset:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(8, 30, 24, 0.97); }
+dialog.lb img { background: var(--bg); display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 8px; }
+dialog.lb .lb-bar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.5rem 0.1rem; color: var(--ink); }
+dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); background: var(--raise); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.35rem 0.8rem; cursor: pointer; }
+
+/* Topics on the overview (v82): a question as the heading, the lead page's charts, then picture cards. */
+.tg { display: grid; gap: 1.1rem; min-width: 0; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
+.tg-h { font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.tg > section.ov .ov-head { border-top: 0; padding-top: 0; }
+.charts.one { grid-template-columns: minmax(0, 1fr); }   /* a topic's main chart: the full width */
+.tg > section.ov .ov-head h3 { font: 600 clamp(1.15rem, 3vw, 1.35rem)/1.25 var(--f-display); margin: 0; }
+.tg > section.ov .ov-head h3 a { color: var(--ink); }
+.tcards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
+.tcard { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0.5rem 0.75rem; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.tcard:hover { background: var(--raise); border-color: rgba(159, 216, 181, 0.4); text-decoration: none; }
+.tcard img, .tc-none { display: block; width: 100%; height: auto; aspect-ratio: 34 / 22; border-radius: 8px; background: #10302a; object-fit: cover; }
+.tc-t { font: 500 0.95rem/1.3 var(--f-body); padding: 0 0.25rem; }
+.tc-s { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+.toc-list .toc-t > a { font-weight: 600; }
+.toc-list .toc-t ol { list-style: none; margin: 0 0 0.3rem; padding: 0 0 0 0.9rem; }
+.toc-list .toc-t ol a { padding: 0.35rem 0; font-size: 0.9rem; border-top: 0 !important; }
+.toc-list .toc-t + .toc-t > a { border-top: 1px solid var(--line); }
+/* Country link on the overview and the country pages */
+.flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
+.cty-wrap { margin-top: 1.3rem; display: grid; gap: 0.4rem; justify-items: start; }
+/* Wider screens (v89, user's request): the header in two columns, the country link at the right, level with the byline;
+   the list of countries opens over the page so the header keeps its height. */
+@media (min-width: 820px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: 2.5rem; align-items: end; }
+  .hero h1 { font-size: min(5.2rem, 7vw); }               /* tablets: the title stays on one line beside the country link */
+  .hero .kicker { font-size: min(1.7rem, 2.7vw); }
+  .hero .cty-wrap { margin-top: 0; justify-items: stretch; }
+  .hero .cty { max-width: none; }
+  .hero .cty-more { position: relative; }
+  .hero .cty-more[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+}
+.cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
+  background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
+.cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
+.cty-f { font-size: 1.7rem; color: var(--ocean); display: grid; place-items: center; min-width: 1.9rem; }
+.cty-t { flex: 1; font: 600 1.2rem/1.2 var(--f-display); }
+.cty-a { color: var(--ocean); font-size: 1.2rem; }
+.cty-more summary, .cp-change summary { cursor: pointer; color: var(--ocean); font-size: 0.92rem; list-style: none; padding: 0.3rem 0.2rem; }
+.cty-more summary::-webkit-details-marker, .cp-change summary::-webkit-details-marker { display: none; }
+.cty-list { list-style: none; margin: 0.4rem 0 0; padding: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.1rem 0.5rem; background: #10302a; border: 1px solid var(--line); border-radius: 12px; max-width: 40rem; }
+.cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
+.mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
+.cty-list a:hover { background: var(--raise); text-decoration: none; }
+.cty-list a[aria-current="true"] { color: var(--sunset); }
+.cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
+.cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
+.cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
+.cp-change summary::after { content: " ▾"; color: var(--muted); }
+.cp-change[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.cp-head h1 { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(2.2rem, 9vw, 3.2rem)/1.05 var(--f-display); letter-spacing: -0.01em; }
+.cp-head h1 .flag { font-size: 0.85em; }
+.cp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-h { font: 600 1.2rem/1.25 var(--f-display); margin: 0 0 1rem; }
+.cp-h .cp-dl { display: none; }
+.cp-h small { display: block; font: 400 1rem var(--f-body); color: var(--muted); margin-top: 0.2rem; }
+.dl-capturing .cp-h .cp-on { display: none; }
+.dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
+.cp-grid { display: grid; gap: 1.6rem; }
+.cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.cp-l { font-size: 0.9rem; color: var(--muted); }
+.cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
+.cp-t { font-size: 0.95rem; }
+.cp-r { font-size: 0.86rem; color: var(--muted); }
+.cp-none { color: var(--muted); }
+.cp-gdp { margin-top: 0.35rem; }
+.cp-hc { position: relative; margin-top: 0.9rem; }
+.cp-bar { display: flex; gap: 1.5px; height: 28px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 239, 233, 0.2); }
+.cp-hc > svg { display: block; width: 100%; height: 22px; overflow: visible; }
+.cp-labs { position: relative; height: 4.6rem; }
+.cp-lab { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
+.cp-hc.tight .cp-lab { font-size: 0.7rem; }
+.cp-lab .nm { display: block; color: var(--muted); }
+.cp-lab .nm em { font-style: normal; opacity: 0.85; }
+.cp-lab b { display: block; font: 600 1.05rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); }
+.cp-lab .k { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 0.15rem; color: var(--muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.ki { width: 7px; height: 10.5px; fill: var(--muted); flex: none; display: inline-block; vertical-align: -1px; }
+.cp-k { font-size: 0.88rem; color: var(--muted); margin-top: 0.7rem; }
+.cp-k .ki { margin-right: 6px; }
+.cp-k b { color: var(--ink); font-weight: 600; }
+.cp-pbar { position: relative; height: 24px; border-radius: 6px; border: 1.5px dashed rgba(233, 239, 233, 0.45); margin-top: 0.7rem; overflow: hidden; }
+.cp-pbar i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(233, 239, 233, 0.85); border-radius: 4px 0 0 4px; }
+.cp-pl { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; margin-top: 0.3rem; }
+.cp-pl span:last-child { color: var(--muted); text-align: right; }
+.cp-hb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.6rem; align-items: center; margin-top: 0.6rem; font-size: 0.9rem; }
+.cp-hb .bar { height: 14px; border-radius: 4px; }
+.cp-hb .lab { grid-column: 1 / -1; color: var(--muted); font-size: 0.84rem; margin-bottom: -0.15rem; }
+.cp-hb .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cp-euler-sm { margin-top: 0.7rem; max-width: 15rem; }
+.dl-sq .cp-euler-sm { max-width: 13rem; }
+.cp-b .cp-leg { margin-top: 0.3rem; font-size: 0.92rem; }
+.dl-sq .cp-lab { font-size: 0.86rem; }
+.dl-sq .cp-hc.tight .cp-lab { font-size: 0.78rem; }
+.dl-sq .cp-k, .dl-sq .cp-pl, .dl-sq .cp-hb { font-size: 0.98rem; }
+/* The square image: two by two, larger type */
+.dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
+.dl-sq .cp-big { font-size: 3rem; }
+.dl-sq .cp-t { font-size: 1.05rem; }
+.dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
+.dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
+.cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
+.cp-eu-t { margin: 0 0 0.2rem; justify-self: start; }
+.cp-eu { display: grid; gap: 0.8rem; }
+.cp-eu[hidden] { display: none; }
+.cp-unit { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.cp-euler { width: 100%; max-width: 30rem; height: auto; justify-self: center; }
+.cp-euler text { font: 600 11px var(--f-body); }
+.cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
+.cp-leg i { width: 12px; height: 12px; border-radius: 3px; }
+.cp-leg b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.cp-note { margin-top: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 0.95rem; }
+.cp-note p { margin: 0; color: #c9d6cf; }
+.cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
+.cp-frag { display: block; min-width: 0; }
+.cp-frag .nfb-foot { display: none; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
+.cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+.cp-cav summary { cursor: pointer; font-weight: 600; }
+.cp-cav ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: #c9d6cf; display: grid; gap: 0.35rem; }
+</style>
+</head>
+<body>
+<div class="topic">
+<div class="wrap top top-sm">
+  <div class="top-row"><a class="back" href="index.html">← All topics</a><a class="blog-link" href="https://www.howtosolveadisease.org/">Blog <span aria-hidden="true">→</span></a></div>
+  <p class="site">Data &amp; Graphs <a class="kicker-sm" href="https://www.howtosolveadisease.org/">How To Solve A Disease<span>?</span></a></p>
+</div>
+<nav class="toc toc-static" id="toc" aria-label="Contents">
+  <div class="wrap">
+    <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
+      <span class="lab">Contents</span><span class="cur">Diseases with a fix</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html" aria-current="true">Diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+  </div>
+</nav>
+<main class="wrap">
+
+  <section id="fix-exists">
+    <header class="sec-head">
+      <h2>Diseases with a fix <span class="tsub">28 diseases</span></h2>
+      <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/README.md" target="_blank" rel="noopener">expanded/README.md</a></div>
+    </header>
+    <p class="finding">28 diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. For 27 of them the burden per person is lower in 22 high-income countries than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).</p>
+<!-- The "Diseases with a fix" page: the shared card (expanded/fix_card.html) plus how the adjustment works, the fixes
+     and caveats. Numbers from expanded/fix_adjust.py. Classes start with fxa-. -->
+<style>
+.fxa-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
+.fxa-text { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; line-height: 1.55; }
+.fxa-text h3 { font: 600 1.1rem/1.3 var(--f-display); margin: 0.2rem 0 0.4rem; }
+.fxa-text p, .fxa-text li { font-size: 0.95rem; color: var(--ink2, #a7bdb2); }
+.fxa-text ul { padding-left: 1.1rem; margin: 0.3rem 0 0.6rem; }
+.fxa-text li { margin-bottom: 0.35rem; }
+.fxa-tw { overflow: auto; margin-top: 0.4rem; max-height: max(260px, calc(100svh - 14rem)); }
+.fxa-text table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
+.fxa-text th, .fxa-text td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fxa-text td:nth-child(2) { white-space: normal; min-width: 12rem; }
+.fxa-text thead th, .fxa-text tr:first-child th { position: sticky; top: 0; background: #18332b; z-index: 2; }
+/* frozen first column: opaque and wrapping (see CLAUDE.md, tables on phones) */
+.fxa-text th:first-child, .fxa-text td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #18332b;
+  box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
+.fxa-text tr:first-child th:first-child { z-index: 3; }
+@media (min-width: 700px) { .fxa-text th:first-child, .fxa-text td:first-child { width: 14rem; } }
+</style>
+<div class="fxa-page">
+<!-- "Diseases with a fix" card: each disease with a cheap, proven fix (expanded/match_check.FIX), its shortfall as it is
+     and with its burden at the rate of high-income countries (expanded/fix_adjust.py). One file, put in two places by the
+     build's include: the 173-disease page (expanded/burden_interactive.html) and its own page (expanded/fix_page.html).
+     Its numbers come in through the JSON include below (tools/build_catalog.py, fill_credit). Classes and ids start
+     with fxa-. -->
+<style>
+.fxa-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; font-family: var(--f-body); }
+.fxa-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
+.fxa-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.6rem; }
+.fxa-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0.35rem 0.6rem; background: var(--bg); }
+.fxa-seg button { font: 500 0.88rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.25rem 0.85rem; cursor: pointer; }
+.fxa-seg button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.fxa-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0.35rem 0.5rem; font-size: 0.88rem; color: var(--muted); }
+.fxa-legend span { display: inline-flex; align-items: center; }
+.fxa-legend i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.fxa-legend i.ho { background: transparent; box-shadow: inset 0 0 0 2px #e9efe9; }
+.fxa-legend i.fi { background: #e9efe9; }
+.fxa-plot { position: relative; width: 100%; }
+.fxa-card svg { display: block; max-width: 100%; overflow: visible; }
+.fxa-card svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.fxa-tip { position: absolute; pointer-events: none; background: #0c2620; border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.55rem 0.7rem; font-size: 0.88rem; line-height: 1.4; color: var(--ink); max-width: 280px; z-index: 5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); display: none; }
+.fxa-tip b { display: block; font-size: 0.95rem; margin-bottom: 0.2rem; }
+.fxa-tip span { color: var(--muted); }
+.fxa-more { margin: 0.6rem 0.35rem 0.2rem; font-size: 0.92rem; }
+.fxa-more a { color: var(--accent, #9fd8b5); }
+.fxa-page .fxa-more { display: none; }
+.dl-capturing .fxa-sub { font-size: 1.05rem !important; }
+.dl-capturing .fxa-legend { font-size: 1rem !important; }
+</style>
+<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v1">
+  <h3>Diseases with a fix</h3>
+  <p class="fxa-sub" id="fxa-s"></p>
+  <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
+  <div class="fxa-legend"><span><i class="fi"></i>As it is</span><span><i class="ho"></i>At high-income rates</span><span><i style="background:#f0dc6e"></i>“A fix exists” (under 0.1)</span><span><i style="background:#9fd8b5"></i>0.1 to 0.9</span><span><i style="background:#7e978b"></i>Not adjusted</span></div>
+  <div class="fxa-plot" id="fxa-p"></div>
+  <p class="fxa-more"><a href="fix-exists.html">The fixes, and how the adjustment works →</a></p>
+</div>
+<script>
+(function(){
+const FX={"cut":0.9,"rows":[{"label":"Yellow fever","short":"Yellow fever","low":true,"fix":"vaccine","ratio":0.0,"adj":true,"tag":true,"d":310080,"d_adj":0.0,"papers":{"n":130.2,"t":265.6,"sf":2.04,"p5":1.3,"p95":3.245,"rank":56,"t_adj":0.0,"sf_adj":0.0,"rank_adj":174,"of":174},"trials":{"n":3.72,"t":3.9,"sf":1.053,"p5":0.521,"p95":2.243,"rank":92,"t_adj":0.0,"sf_adj":0.0,"rank_adj":173,"of":173}},{"label":"Schistosomiasis","short":"Schistosomiasis","low":true,"fix":"praziquantel","ratio":0.0,"adj":true,"tag":true,"d":2071442,"d_adj":0.0,"papers":{"n":584.96,"t":730.6,"sf":1.249,"p5":0.958,"p95":1.625,"rank":79,"t_adj":0.0,"sf_adj":0.0,"rank_adj":174,"of":174},"trials":{"n":2.69,"t":14.9,"sf":5.557,"p5":3.266,"p95":9.961,"rank":26,"t_adj":0.0,"sf_adj":0.0,"rank_adj":173,"of":173}},{"label":"Onchocerciasis","short":"Onchocerciasis","low":true,"fix":"ivermectin","ratio":0.0,"adj":true,"tag":true,"d":871957,"d_adj":0.0,"papers":{"n":94.24,"t":460.7,"sf":4.889,"p5":3.652,"p95":6.533,"rank":19,"t_adj":0.0,"sf_adj":0.0,"rank_adj":174,"of":174},"trials":{"n":2.24,"t":8.1,"sf":3.626,"p5":2.031,"p95":6.93,"rank":39,"t_adj":0.0,"sf_adj":0.0,"rank_adj":173,"of":173}},{"label":"Measles","short":"Measles","low":true,"fix":"vaccine (WHO immunisation programme)","ratio":0.0001,"adj":true,"tag":true,"d":12478559,"d_adj":637.3101195431258,"papers":{"n":363.2,"t":1901.8,"sf":5.236,"p5":3.625,"p95":7.382,"rank":16,"t_adj":9.83,"sf_adj":0.0271,"rank_adj":174,"of":174},"trials":null},{"label":"Typhoid & paratyphoid","short":"Typhoid & paratyphoid","low":true,"fix":"typhoid conjugate vaccine","ratio":0.0003,"adj":true,"tag":true,"d":6218662,"d_adj":1851.4660875034742,"papers":{"n":197.2,"t":1312.3,"sf":6.655,"p5":4.957,"p95":8.932,"rank":12,"t_adj":17.36,"sf_adj":0.088,"rank_adj":174,"of":174},"trials":{"n":3.1,"t":32.4,"sf":10.467,"p5":6.12,"p95":18.65,"rank":12,"t_adj":0.11,"sf_adj":0.0342,"rank_adj":173,"of":173}},{"label":"Trachoma","short":"Trachoma","low":true,"fix":"azithromycin (SAFE strategy)","ratio":0.0003,"adj":true,"tag":true,"d":145473,"d_adj":49.889305491579236,"papers":{"n":62.4,"t":177.5,"sf":2.844,"p5":2.023,"p95":4.081,"rank":43,"t_adj":2.53,"sf_adj":0.0406,"rank_adj":174,"of":174},"trials":{"n":1.1,"t":2.3,"sf":2.089,"p5":0.967,"p95":5.237,"rank":61,"t_adj":0.01,"sf_adj":0.0075,"rank_adj":173,"of":173}},{"label":"Hookworm","short":"Hookworm","low":true,"fix":"albendazole","ratio":0.0005,"adj":true,"tag":true,"d":455013,"d_adj":230.03023440223572,"papers":{"n":132.06,"t":325.8,"sf":2.467,"p5":1.825,"p95":3.376,"rank":47,"t_adj":5.71,"sf_adj":0.0433,"rank_adj":174,"of":174},"trials":{"n":1.65,"t":5.1,"sf":3.112,"p5":1.644,"p95":6.158,"rank":45,"t_adj":0.02,"sf_adj":0.0148,"rank_adj":173,"of":173}},{"label":"Ascariasis","short":"Ascariasis","low":true,"fix":"albendazole","ratio":0.0007,"adj":true,"tag":true,"d":803122,"d_adj":571.9948766303426,"papers":{"n":93.52,"t":441.0,"sf":4.716,"p5":3.74,"p95":6.024,"rank":22,"t_adj":9.28,"sf_adj":0.0993,"rank_adj":174,"of":174},"trials":{"n":0.91,"t":7.7,"sf":8.423,"p5":4.236,"p95":17.375,"rank":18,"t_adj":0.05,"sf_adj":0.0509,"rank_adj":173,"of":173}},{"label":"Vitamin A deficiency","short":"Vitamin A deficiency","low":true,"fix":"vitamin A supplements (WHO)","ratio":0.0018,"adj":true,"tag":true,"d":1079059,"d_adj":1949.7985204830793,"papers":{"n":70.0,"t":516.1,"sf":7.373,"p5":5.666,"p95":9.753,"rank":8,"t_adj":17.84,"sf_adj":0.2549,"rank_adj":165,"of":174},"trials":{"n":0.88,"t":9.4,"sf":10.727,"p5":5.032,"p95":27.256,"rank":11,"t_adj":0.11,"sf_adj":0.1249,"rank_adj":172,"of":173}},{"label":"Rabies","short":"Rabies","low":true,"fix":"post-exposure prophylaxis and dog vaccination","ratio":0.0039,"adj":true,"tag":true,"d":870910,"d_adj":3373.1052964218984,"papers":{"n":321.4,"t":460.4,"sf":1.433,"p5":1.002,"p95":2.096,"rank":75,"t_adj":23.89,"sf_adj":0.0743,"rank_adj":174,"of":174},"trials":{"n":4.4,"t":8.1,"sf":1.844,"p5":1.034,"p95":3.512,"rank":66,"t_adj":0.16,"sf_adj":0.0368,"rank_adj":173,"of":173}},{"label":"Pertussis","short":"Pertussis","low":true,"fix":"vaccine","ratio":0.0041,"adj":true,"tag":true,"d":10130882,"d_adj":41191.46119982589,"papers":{"n":256.8,"t":1702.0,"sf":6.628,"p5":4.972,"p95":8.723,"rank":13,"t_adj":90.63,"sf_adj":0.3529,"rank_adj":157,"of":174},"trials":{"n":4.7,"t":45.8,"sf":9.739,"p5":5.995,"p95":15.5,"rank":14,"t_adj":0.94,"sf_adj":0.2009,"rank_adj":167,"of":173}},{"label":"Tetanus","short":"Tetanus","low":true,"fix":"vaccine","ratio":0.0056,"adj":true,"tag":true,"d":1243074,"d_adj":7005.367577676176,"papers":{"n":115.0,"t":556.6,"sf":4.84,"p5":3.715,"p95":6.373,"rank":20,"t_adj":35.27,"sf_adj":0.3067,"rank_adj":164,"of":174},"trials":{"n":4.98,"t":10.4,"sf":2.094,"p5":1.317,"p95":3.464,"rank":59,"t_adj":0.27,"sf_adj":0.0544,"rank_adj":173,"of":173}},{"label":"Diphtheria","short":"Diphtheria","low":true,"fix":"vaccine","ratio":0.0067,"adj":true,"tag":true,"d":329862,"d_adj":2198.990135680698,"papers":{"n":115.6,"t":274.5,"sf":2.375,"p5":1.831,"p95":3.126,"rank":50,"t_adj":19.02,"sf_adj":0.1645,"rank_adj":173,"of":174},"trials":{"n":2.68,"t":4.1,"sf":1.527,"p5":0.895,"p95":2.81,"rank":79,"t_adj":0.12,"sf_adj":0.0447,"rank_adj":173,"of":173}},{"label":"Leprosy","short":"Leprosy","low":true,"fix":"multidrug therapy","ratio":0.0097,"adj":true,"tag":true,"d":18572,"d_adj":180.57540305153302,"papers":{"n":313.6,"t":59.3,"sf":0.189,"p5":0.122,"p95":0.307,"rank":173,"t_adj":5.02,"sf_adj":0.016,"rank_adj":174,"of":174},"trials":{"n":2.04,"t":0.5,"sf":0.264,"p5":0.122,"p95":0.645,"rank":159,"t_adj":0.02,"sf_adj":0.0101,"rank_adj":173,"of":173}},{"label":"Syphilis","short":"Syphilis","low":false,"fix":"benzathine penicillin","ratio":0.0115,"adj":true,"tag":true,"d":6832011,"d_adj":78388.7902386451,"papers":{"n":570.2,"t":1849.5,"sf":3.244,"p5":2.217,"p95":4.726,"rank":38,"t_adj":169.7,"sf_adj":0.2976,"rank_adj":164,"of":174},"trials":{"n":6.1,"t":52.4,"sf":8.595,"p5":4.916,"p95":14.981,"rank":15,"t_adj":2.79,"sf_adj":0.458,"rank_adj":140,"of":173}},{"label":"Meningitis","short":"Meningitis","low":true,"fix":"vaccines (meningococcal, pneumococcal, Hib)","ratio":0.0493,"adj":true,"tag":true,"d":17483150,"d_adj":862025.9247210703,"papers":{"n":1170.02,"t":2276.2,"sf":1.945,"p5":1.469,"p95":2.504,"rank":58,"t_adj":458.08,"sf_adj":0.3915,"rank_adj":154,"of":174},"trials":{"n":21.25,"t":67.2,"sf":3.165,"p5":2.305,"p95":4.168,"rank":44,"t_adj":8.06,"sf_adj":0.3792,"rank_adj":150,"of":173}},{"label":"Neonatal jaundice","short":"Neonatal jaundice","low":true,"fix":"phototherapy and anti-D immunoglobulin","ratio":0.06,"adj":true,"tag":true,"d":4673446,"d_adj":280301.9278724745,"papers":{"n":234.1,"t":1127.0,"sf":4.814,"p5":3.691,"p95":6.264,"rank":21,"t_adj":251.76,"sf_adj":1.0755,"rank_adj":85,"of":174},"trials":{"n":9.97,"t":26.5,"sf":2.661,"p5":1.904,"p95":3.741,"rank":49,"t_adj":3.65,"sf_adj":0.3661,"rank_adj":151,"of":173}},{"label":"Diarrheal diseases","short":"Diarrheal diseases","low":false,"fix":"oral rehydration salts, zinc and rotavirus vaccine","ratio":0.0876,"adj":true,"tag":true,"d":56473749,"d_adj":4947873.428054307,"papers":{"n":2930.83,"t":5720.1,"sf":1.952,"p5":1.498,"p95":2.471,"rank":57,"t_adj":1555.49,"sf_adj":0.5307,"rank_adj":134,"of":174},"trials":{"n":44.32,"t":209.7,"sf":4.731,"p5":3.317,"p95":6.448,"rank":33,"t_adj":42.43,"sf_adj":0.9573,"rank_adj":95,"of":173}},{"label":"Hepatitis A","short":"Hepatitis A","low":false,"fix":"vaccine","ratio":0.0929,"adj":true,"tag":true,"d":2333932,"d_adj":216913.34429284447,"papers":{"n":208.0,"t":1041.6,"sf":5.008,"p5":3.962,"p95":6.36,"rank":17,"t_adj":292.38,"sf_adj":1.4057,"rank_adj":76,"of":174},"trials":{"n":1.3,"t":25.9,"sf":19.929,"p5":10.11,"p95":42.603,"rank":4,"t_adj":5.45,"sf_adj":4.1914,"rank_adj":37,"of":173}},{"label":"Scabies","short":"Scabies","low":true,"fix":"ivermectin or permethrin","ratio":0.1783,"adj":true,"tag":false,"d":3198462,"d_adj":570171.8137025448,"papers":{"n":126.8,"t":920.8,"sf":7.262,"p5":5.503,"p95":9.542,"rank":9,"t_adj":367.54,"sf_adj":2.8985,"rank_adj":42,"of":174},"trials":{"n":3.07,"t":20.3,"sf":6.614,"p5":3.904,"p95":11.777,"rank":23,"t_adj":6.02,"sf_adj":1.9613,"rank_adj":64,"of":173}},{"label":"Presbyopia","short":"Presbyopia","low":false,"fix":"reading glasses (WHO World report on vision, 2019)","ratio":0.2144,"adj":true,"tag":false,"d":5635583,"d_adj":1208510.258798535,"papers":{"n":81.51,"t":1668.7,"sf":20.472,"p5":14.06,"p95":29.652,"rank":2,"t_adj":732.26,"sf_adj":8.9836,"rank_adj":5,"of":174},"trials":{"n":22.98,"t":46.2,"sf":2.011,"p5":1.208,"p95":3.42,"rank":63,"t_adj":16.82,"sf_adj":0.732,"rank_adj":111,"of":173}},{"label":"Iodine deficiency","short":"Iodine deficiency","low":true,"fix":"iodised salt (WHO/UNICEF)","ratio":0.246,"adj":true,"tag":false,"d":2244351,"d_adj":552043.2352451043,"papers":{"n":85.6,"t":762.5,"sf":8.907,"p5":6.448,"p95":12.259,"rank":6,"t_adj":361.26,"sf_adj":4.2204,"rank_adj":27,"of":174},"trials":{"n":1.13,"t":15.8,"sf":13.999,"p5":6.392,"p95":32.3,"rank":10,"t_adj":5.89,"sf_adj":5.2085,"rank_adj":28,"of":173}},{"label":"Iron deficiency","short":"Iron deficiency","low":true,"fix":"iron supplements and fortification (WHO)","ratio":0.2742,"adj":true,"tag":false,"d":39342391,"d_adj":10786379.360823553,"papers":{"n":705.11,"t":3506.5,"sf":4.973,"p5":3.515,"p95":6.764,"rank":18,"t_adj":1760.42,"sf_adj":2.4967,"rank_adj":46,"of":174},"trials":{"n":30.8,"t":119.1,"sf":3.868,"p5":2.528,"p95":5.641,"rank":38,"t_adj":47.85,"sf_adj":1.5536,"rank_adj":75,"of":173}},{"label":"Malnutrition (protein-energy)","short":"Malnutrition (protein-energy)","low":true,"fix":"ready-to-use therapeutic food","ratio":0.3579,"adj":true,"tag":false,"d":14067119,"d_adj":5035031.314953118,"papers":{"n":1122.9,"t":2027.2,"sf":1.805,"p5":1.449,"p95":2.185,"rank":62,"t_adj":1173.08,"sf_adj":1.0447,"rank_adj":88,"of":174},"trials":{"n":37.49,"t":57.7,"sf":1.539,"p5":1.152,"p95":1.985,"rank":77,"t_adj":27.96,"sf_adj":0.7459,"rank_adj":109,"of":173}},{"label":"Refractive error (myopia etc.)","short":"Refractive error (myopia etc.)","low":false,"fix":"glasses (WHO World report on vision, 2019)","ratio":0.6343,"adj":true,"tag":false,"d":5163797,"d_adj":3275641.230553116,"papers":{"n":1512.48,"t":1592.5,"sf":1.053,"p5":0.865,"p95":1.29,"rank":87,"t_adj":1247.75,"sf_adj":0.825,"rank_adj":105,"of":174},"trials":{"n":84.99,"t":43.6,"sf":0.513,"p5":0.4,"p95":0.664,"rank":131,"t_adj":32.37,"sf_adj":0.3808,"rank_adj":149,"of":173}},{"label":"Trichomoniasis","short":"Trichomoniasis","low":false,"fix":"metronidazole","ratio":0.6946,"adj":true,"tag":false,"d":238237,"d_adj":165481.47092819383,"papers":{"n":89.4,"t":307.6,"sf":3.44,"p5":2.187,"p95":5.551,"rank":33,"t_adj":253.0,"sf_adj":2.83,"rank_adj":43,"of":174},"trials":{"n":0.68,"t":5.8,"sf":8.521,"p5":3.29,"p95":27.311,"rank":16,"t_adj":4.56,"sf_adj":6.709,"rank_adj":22,"of":173}},{"label":"Chlamydia","short":"Chlamydia","low":false,"fix":"doxycycline or azithromycin","ratio":0.6975,"adj":true,"tag":false,"d":183960,"d_adj":128307.33994586424,"papers":{"n":277.68,"t":267.9,"sf":0.965,"p5":0.711,"p95":1.378,"rank":96,"t_adj":220.83,"sf_adj":0.7953,"rank_adj":107,"of":174},"trials":{"n":2.63,"t":4.9,"sf":1.859,"p5":1.005,"p95":3.882,"rank":65,"t_adj":3.86,"sf_adj":1.4679,"rank_adj":80,"of":173}},{"label":"Hepatitis C","short":"Hepatitis C","low":false,"fix":"direct-acting antivirals (8-12 weeks, generic)","ratio":1.0603,"adj":false,"tag":false,"d":11326662,"d_adj":11326662,"papers":{"n":2039.12,"t":2423.4,"sf":1.188,"p5":0.992,"p95":1.405,"rank":81,"t_adj":2423.4,"sf_adj":1.188,"rank_adj":81,"of":174},"trials":{"n":15.65,"t":73.1,"sf":4.668,"p5":3.576,"p95":6.045,"rank":34,"t_adj":73.1,"sf_adj":4.668,"rank_adj":34,"of":173}}],"note":"ratio: DALY rate of 22 high-income countries / world rate, GBD 2023, all ages; adjusted burden = world DALYs x ratio when the ratio is below the cut"};
+const card=document.getElementById('fxa-c');if(!card)return;
+const host=document.getElementById('fxa-p'),sub=document.getElementById('fxa-s');
+const C={fix:'#f0dc6e',mint:'#9fd8b5',grey:'#7e978b',ink:'#e9efe9',ink2:'#a7bdb2',muted:'#7e978b',grid:'#24463b',bg:'#133329',trend:'#dfe9e3'};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fX=v=>v===0?'0':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const fD=v=>v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1e3?(+(v/1e3).toPrecision(3))+'k':String(Math.round(v));
+const fN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
+const pct=r=>r===0?'0%':r<0.01?'under 1%':Math.round(r*100)+'%';
+const col=o=>!o.adj?C.grey:o.tag?C.fix:C.mint;
+function draw(){
+  const m=card.dataset.m,W=host.clientWidth;if(!W)return;host.innerHTML='';
+  const sq=!!card.closest('.dl-sq'),narrow=W<520,fs=sq?16:(narrow?14:14.5);
+  card.querySelectorAll('.fxa-seg button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  card.dataset.dl='fix-adjusted-'+m;
+  const rows=FX.rows.filter(o=>o[m]).sort((a,b)=>b[m].sf-a[m].sf);
+  if(sub)sub.textContent=`${m==='papers'?'Papers':'Trials'}. ${rows.length} diseases with a cheap, proven fix. Burden adjusted below a rate ratio of ${FX.cut.toFixed(2)}.`;
+  const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of ${rows.length} diseases with a fix, as it is and at high-income rates`},host);
+  const meas=el('text',{'font-size':fs},svg),tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
+  const colMax=Math.round(W*(narrow?0.32:0.3));
+  const lines=rows.map(o=>{const t=o.short;if(tw(t)<=colMax)return [t];const out=[];let cur='';
+    t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);return out;});
+  // values: "as is → adjusted" on one line; on a phone the two stacked (adjusted below, muted)
+  const stack=narrow&&!sq,valTxt=rows.map(o=>o.adj?`${fX(o[m].sf)} → ${fX(o[m].sf_adj)}`:fX(o[m].sf));
+  const nameW=Math.max(60,...lines.flat().map(tw));
+  const valW=(stack?Math.max(...rows.flatMap(o=>[tw(fX(o[m].sf)),tw('→ '+fX(o[m].sf_adj))])):Math.max(...valTxt.map(tw)))+6;meas.remove();
+  const zero=rows.some(o=>o.adj&&o[m].sf_adj===0),L=nameW+14,Z=zero?L+10:L,L2=zero?L+34:L,Rr=W-valW-12,top0=30;
+  const rh=lines.map((ls,i)=>(sq?28:30)+14*(Math.max(ls.length,stack&&rows[i].adj?2:1)-1)),ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});
+  const H=acc+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pos=rows.flatMap(o=>[o[m].sf,o[m].sf_adj]).filter(v=>v>0);
+  const d0=Math.floor(Math.log10(Math.min(1,...pos))*2)/2-0.05,d1=Math.log10(Math.max(1,...pos))+0.08;
+  const x=v=>v===0?Z:L2+(Math.log10(v)-d0)/(d1-d0)*(Rr-L2);
+  const ticks=[];for(let e=Math.ceil(d0);e<=Math.floor(d1);e++){const t=Math.pow(10,e);
+    if(t===1||ticks.every(u=>Math.abs(x(u)-x(t))>=34))ticks.push(t);}   // labels at least 34px apart; 1× always
+  for(let j=ticks.length-1;j>0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(1))<34)ticks.splice(j,1);
+  if(zero)for(let j=ticks.length-1;j>=0;j--)if(ticks[j]!==1&&x(ticks[j])-Z<26)ticks.splice(j,1);
+  if(zero){el('text',{x:Z,y:top0-12,'text-anchor':'middle','font-size':13,fill:C.muted},svg).textContent='0';
+    el('line',{x1:Z,x2:Z,y1:top0-4,y2:H-4,stroke:C.grid,'stroke-dasharray':'2 4'},svg);}
+  ticks.forEach(t=>{const one=t===1;el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:one?C.trend:C.grid,'stroke-width':one?1.5:1,opacity:one?.6:1},svg);
+    el('text',{x:x(t),y:top0-12,'text-anchor':'middle','font-size':13,fill:one?C.ink2:C.muted},svg).textContent=(+t.toPrecision(1))+'×';});
+  const tip=document.createElement('div');tip.className='fxa-tip';host.appendChild(tip);
+  rows.forEach((o,i)=>{
+    const p=o[m],cy=ys[i]+rh[i]/2,c=col(o),ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
+    ls.forEach((ln,k)=>{const t=el('text',{x:nameW+4,y:ty0+k*lh,'text-anchor':'end','font-size':fs},svg);t.textContent=ln;t.style.fill=C.ink2;});
+    if(o.adj)el('line',{x1:x(p.sf_adj),x2:x(p.sf),y1:cy,y2:cy,stroke:c,'stroke-width':3,opacity:.45,'stroke-linecap':'round'},svg);
+    if(o.adj)el('circle',{cx:x(p.sf_adj),cy,r:5,fill:C.bg,stroke:c,'stroke-width':2},svg);
+    el('circle',{cx:x(p.sf),cy,r:5.5,fill:c,stroke:C.bg,'stroke-width':1},svg);
+    if(stack&&o.adj){const v=el('text',{x:W-4,y:cy-lh/2+fs*.35,'text-anchor':'end','font-size':fs},svg);v.textContent=fX(p.sf);v.style.fill=C.ink2;
+      const v2=el('text',{x:W-4,y:cy+lh/2+fs*.35,'text-anchor':'end','font-size':fs},svg);v2.textContent='→ '+fX(p.sf_adj);v2.style.fill=C.muted;}
+    else{const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs},svg);v.textContent=valTxt[i];v.style.fill=C.ink2;}
+    const hr=el('rect',{x:0,y:ys[i],width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
+    hr.addEventListener('click',()=>{
+      const unit=m==='papers'?'Papers':'Trials';
+      tip.innerHTML=`<b>${esc(o.label)}</b><span>Fix:</span> ${esc(o.fix)}<br>`+
+        `<span>Rate in high-income countries:</span> ${pct(o.ratio)} of the world rate<br>`+
+        `<span>Burden:</span> ${fD(o.d)} DALYs`+(o.adj?` <span>→ at high-income rates</span> ${fD(o.d_adj)}`:'')+`<br>`+
+        `<span>${unit} a year:</span> ${fN(p.n)} <span>(trend ${fN(p.t)}`+(o.adj?` → ${fN(p.t_adj)}`:'')+`)</span><br>`+
+        `<span>Shortfall:</span> ${fX(p.sf)} <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`+(o.adj?` → ${fX(p.sf_adj)}`:' <span>(not adjusted: ratio 0.9 or more)</span>')+`<br>`+
+        `<span>Rank:</span> ${p.rank}`+(o.adj?` → ${p.rank_adj}`:'')+` <span>of ${p.of}</span>`+(o.tag?`<br><span>Tagged “A fix exists” on the 173-disease page</span>`:'');
+      tip.style.display='block';const tw2=tip.offsetWidth,th=tip.offsetHeight;let l=x(p.sf)-tw2/2;l=Math.max(2,Math.min(W-tw2-2,l));
+      let tp=cy-th-12;if(tp<0)tp=cy+16;tip.style.left=l+'px';tip.style.top=tp+'px';});
+    hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
+  });
+}
+function table(tb){
+  const r=FX.rows.slice().sort((a,b)=>a.ratio-b.ratio),f=v=>v==null?'–':fX(v);
+  tb.innerHTML='<tr><th>Disease</th><th>Fix</th><th>High-income rate ÷ world rate</th><th>Tagged</th><th>Papers: as is</th><th>adjusted</th><th>Trials: as is</th><th>adjusted</th></tr>'+
+    r.map(o=>`<tr><td>${esc(o.label)}</td><td style="text-align:left">${esc(o.fix)}</td><td>${o.ratio.toFixed(o.ratio<0.01?4:2)}</td><td>${o.tag?'yes':''}</td>`+
+      `<td>${f(o.papers&&o.papers.sf)}</td><td>${o.adj?f(o.papers&&o.papers.sf_adj):'–'}</td><td>${f(o.trials&&o.trials.sf)}</td><td>${o.adj&&o.trials?f(o.trials.sf_adj):'–'}</td></tr>`).join('');}
+card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{card.dataset.m=b.dataset.m;draw();}));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))card.querySelectorAll('.fxa-tip').forEach(t=>t.style.display='none');});
+let lw=0;window.addEventListener('resize',()=>{const w=host.clientWidth;if(w!==lw){lw=w;draw();}});
+draw();lw=host.clientWidth;
+// the table of fixes (own page only) sits below this script: fill it once the page has loaded
+const fill=()=>{const tb=document.getElementById('fxa-tbl');if(tb)table(tb);};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
+})();
+</script>
+
+<div class="fxa-text">
+  <h3>How the adjustment works</h3>
+  <p>Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug, or glasses. Where the fix
+  reaches people, the disease becomes rare. Most research is done in high-income countries, where these diseases now
+  cause little harm. So compared with their world burden, they can look short of research even when the main problem is
+  getting the fix to people.</p>
+  <p>For each disease, the rate ratio is the burden per person in 22 high-income countries divided by the burden per person in
+  the whole world (DALYs, GBD 2023). When it is below 0.90, the ring shows the shortfall with the world burden multiplied
+  by that ratio: the burden the world would have if every country had high-income rates. When it is 0.90 or more, the
+  disease is not adjusted (only hepatitis C, at 1.06). Diseases with a ratio under 0.1 carry the “A fix exists” tag on
+  the 173-disease page.</p>
+  <p>The two points mark the ends of a range, not a right and a wrong answer. Part of the remaining burden is a problem of
+  getting the fix to people; part may still need research, such as better vaccines, drugs that work against resistance,
+  or simpler tests. The ring shows how much research a disease would warrant if the fix reached everyone.</p>
+  <h3>What changes</h3>
+  <p>Papers: of the 27 adjusted diseases, 25 are below the trend as they are and 8 after the adjustment (presbyopia, iodine
+  deficiency, scabies, trichomoniasis, iron deficiency, hepatitis A, neonatal jaundice and protein-energy malnutrition).
+  Trials: of 26 (measles has no trial figure), 24 are below the trend as they are and 6 after (trichomoniasis, iodine
+  deficiency, hepatitis A, scabies, iron deficiency and chlamydia). Three diseases have no recorded burden in the 22
+  countries (yellow fever, schistosomiasis, onchocerciasis), so their adjusted shortfall is 0.</p>
+  <h3>The fixes</h3>
+  <p>The list was written down before any rate ratio was worked out (rule 8 in expanded/match_check.py). Notes on some
+  that are not much rarer in high-income countries:</p>
+  <ul>
+    <li>Hepatitis C: 8 to 12 weeks of direct-acting antivirals cure about 95%, but at the end of 2022 only 36% of people
+    with it worldwide had been diagnosed and 20% treated (<a href="https://www.who.int/publications/i/item/9789240091672">WHO Global hepatitis report 2024</a>).
+    A cure does not prevent new infections.</li>
+    <li>Chlamydia and trichomoniasis: one course of antibiotics cures them, but they often cause no symptoms
+    (<a href="https://www.who.int/news-room/fact-sheets/detail/chlamydia">WHO</a>,
+    <a href="https://www.who.int/news-room/fact-sheets/detail/trichomoniasis">WHO</a>), so many people are never tested or treated.</li>
+    <li>Presbyopia comes with age, and high-income countries have older populations. With rates for all ages (see the
+    caveats), its ratio is probably too high.</li>
+  </ul>
+  <div class="fxa-tw"><table id="fxa-tbl"></table></div>
+  <h3>Caveats</h3>
+  <ul>
+    <li>The rates are for all ages, not age-standardised (the GBD files used here have no age-standardised rates).
+    High-income countries have older populations, so the ratio is too high for diseases of old age (such as presbyopia)
+    and too low for diseases of children (such as pertussis or neonatal jaundice).</li>
+    <li>Not every difference between rich and poor countries comes from the fix. Climate, water and sanitation, genes,
+    behaviour and how often people are tested all play a part.</li>
+    <li>The trend is the same as on the 173-disease page and is not refitted. It still includes these diseases at their
+    world burden.</li>
+    <li>The adjusted shortfall is a single number, without a 90% range. The range of the shortfall as it is shows in the
+    pop-up.</li>
+    <li>Rank after adjustment: among the 173 diseases and All ME/CFS, with only that one disease adjusted.</li>
+  </ul>
+</div>
+</div>
+
+    <details class="datablock"><summary>Data behind these charts <span class="count">1</span></summary>
+    <ul class="datalist">
+        <li class="data">
+          <div class="data-main">
+            <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fix_adjusted_2021-2025.json" target="_blank" rel="noopener">fix_adjusted_2021-2025.json</a><span class="folder">expanded/</span></div>
+            <p>Per disease with a listed fix: the fix, the rate ratio (high-income ÷ world, all ages), burden as it is and adjusted, and papers and trials shortfall and rank as it is and adjusted.</p>
+            <div class="meta">28 rows · 12 KB · updated 19 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fix_adjust.py" target="_blank" rel="noopener">expanded/fix_adjust.py</a></div>
+          </div>
+          <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fix_adjusted_2021-2025.json" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fix_adjusted_2021-2025.json" target="_blank" rel="noopener">Download</a></div>
+        </li>
+    </ul></details>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="licence" id="licence">
+    <p><b>Using these charts.</b> Charts, text and tables here are <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. You can share,
+    copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
+    conditions: credit &ldquo;Siebe Rozendal · How To Solve A Disease?&rdquo; with a link to <a href="https://data.howtosolveadisease.org/" target="_blank" rel="noopener">this site</a>,
+    and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
+    the work as your own, is not allowed.</p>
+    <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
+    so commercial users should check <a href="https://www.healthdata.org/node/822" target="_blank" rel="noopener">IHME&rsquo;s</a> and
+    <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
+    terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
+  </div>
+  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
+  <span class="ver">v121 · built 2026-12-19</span>
+</footer>
+<dialog class="lb" id="lb" aria-label="Chart full size">
+  <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
+  <img alt="">
+</dialog>
+</div>
+<script>
+// Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
+// data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.
+var WIDE = window.matchMedia ? window.matchMedia("(min-width: 800px)") : { matches: false };
+document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(function (fig) {
+  var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+  var keys = d.keys ? d.keys.split("|") : ["0"], srcs = d.views ? sp("views") : [fig.querySelector(".chart-img img").getAttribute("src")],
+      paths = sp("paths"), raws = sp("raws"), solids = sp("solids"), wides = sp("wide"), wraws = sp("wraws"), wsolids = sp("wsolids");
+  var img = fig.querySelector(".chart-img img"), source = fig.querySelector("picture source"), open = fig.querySelector(".chart-img");
+  var path = fig.querySelector(".path"), full = fig.querySelector("a.full"), solid = fig.querySelector("a.solid");
+  if (!raws.length && full) raws = [full.href];
+  if (!solids.length && solid) solids = [solid.href];
+  var st = keys[0].split(",").map(Number), btns = fig.querySelectorAll("[data-sw]");
+  (WIDE.matches && wides.length ? wides : srcs).slice(1).forEach(function (u) { new Image().src = u; });
+  function show() {
+    var i = keys.indexOf(st.join(","));
+    if (i < 0) return;
+    var w = WIDE.matches && wides.length;
+    img.src = srcs[i]; if (source) source.srcset = wides[i];
+    open.dataset.full = w ? wides[i] : srcs[i];
+    fig.dataset.vi = i;   // the view on screen, for the download menu
+    var so = w && wsolids.length ? wsolids[i] : solids[i];
+    if (so) open.dataset.solid = so;
+    if (path && paths[i]) path.textContent = paths[i];
+    if (full && raws[i]) full.href = w && wraws.length ? wraws[i] : raws[i];
+    if (solid && so) solid.href = so;
+    btns.forEach(function (b) {
+      var k = +b.dataset.sw, on = b.hasAttribute("data-v") ? st[k] === +b.dataset.v : st[k] === 1;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = +b.dataset.sw;
+      st[k] = b.hasAttribute("data-v") ? +b.dataset.v : 1 - st[k];
+      show();
+    });
+  });
+  if (WIDE.addEventListener) WIDE.addEventListener("change", show);
+  show();
+});
+(function () {
+  // Contents bar: collapsed list of sections; names the section in view.
+  var bar = document.getElementById("toc");
+  if (!bar) return;
+  var btn = bar.querySelector(".toc-btn"), drop = bar.querySelector(".toc-drop"), cur = bar.querySelector(".cur");
+  var links = drop.querySelectorAll("[data-toc]");
+  function setOpen(o) { drop.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+  btn.addEventListener("click", function () { setOpen(drop.hidden); });
+  drop.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+  // Jump to a section and keep it under the bar while charts and images above it load and change height
+  // (they used to push it down, so the jump landed short). Stops as soon as the reader scrolls.
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var done = false, ro = null;
+    function align() {
+      if (done) return;
+      var off = (bar.classList.contains("toc-static") ? 0 : bar.getBoundingClientRect().height) + 12;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "auto" });
+    }
+    function stop() { done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); }
+    align();
+    if (window.ResizeObserver) { ro = new ResizeObserver(align); ro.observe(document.body); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    [200, 600, 1200].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(stop, 2500);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  drop.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    var h = a && a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
+  });
+  // links into the global burden model (#gme-...) are handled by its own script, which opens the step and clears its sticky header
+  if (location.hash.length > 1 && !/^#gme-/.test(location.hash)) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
+  document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
+  var secs = [].slice.call(document.querySelectorAll("main.overview > section"));
+  if (!secs.length) return;  // topic page: the bar already names the page
+  function spy() {
+    var y = bar.getBoundingClientRect().bottom + 48, id = "";
+    secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= y) id = sec.id; });
+    if (secs.length && id && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = secs[secs.length - 1].id;
+    var t = "";
+    links.forEach(function (a) {
+      var hit = a.dataset.toc === id;
+      a.setAttribute("aria-current", hit ? "true" : "false");
+      if (hit) t = a.firstChild.textContent.trim();
+    });
+    cur.textContent = t;
+  }
+  var raf = 0;
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true });
+  spy();
+})();
+// ---------- Download: one button per chart (elements with data-dl), with a small menu of formats.
+// The chart is rendered by the browser itself (html-to-image, loaded on first use), then placed on the page's
+// green glow with a footer. Charts with data-dl-custom call their own exporter in window.DL_CUSTOM instead.
+// The page's web fonts (latin subset) as @font-face rules with the font files inlined, so saved images
+// render in Inter instead of the device's fallback font. Loaded once, on the first download.
+window.dlFonts = function () {
+  if (window.dlFonts.p) return window.dlFonts.p;
+  var link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+  var asData = function (u) {
+    return fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+      return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.readAsDataURL(b); });
+    });
+  };
+  window.dlFonts.p = !link ? Promise.resolve("") : fetch(link.href).then(function (r) { return r.text(); }).then(function (css) {
+    var blocks = css.split("/* ").filter(function (b) { return b.indexOf("latin */") === 0; }).map(function (b) { return b.slice(9); });
+    var urls = {}; blocks.forEach(function (b) { (b.match(/url\((https:[^)]+)\)/g) || []).forEach(function (m) { urls[m.slice(4, -1)] = 1; }); });
+    return Promise.all(Object.keys(urls).map(function (u) { return asData(u).then(function (d) { urls[u] = d; }); })).then(function () {
+      return blocks.join(" ").replace(/url\((https:[^)]+)\)/g, function (m, u) { return "url(" + urls[u] + ")"; });
+    });
+  }).catch(function () { return ""; });
+  return window.dlFonts.p;
+};
+// Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
+window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
+// source call this too.
+window.MODEL_CITE = "Rozendal, 2026. ME/CFS burden model.";
+window.srcHTML = function (t) {
+  var esc = function (x) { return x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, i = t.indexOf(MODEL_CITE);
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<a class="cite" href=' + JSON.stringify("global-burden.html") + (false ? ' target="_blank" rel="noopener"' : "") + ">" +
+    esc(MODEL_CITE) + "</a>" + esc(t.slice(i + MODEL_CITE.length));
+};
+// Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
+// credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
+// download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
+(function () {
+  document.querySelectorAll("[data-dl], [data-foot]").forEach(function (root) {
+    if (root.querySelector(".credit-row")) return;
+    var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
+    f.className = "pfoot";
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.innerHTML = srcHTML("Data: " + src + (d.dlVer ? " · " + d.dlVer : "")); f.appendChild(s); }
+    f.insertAdjacentHTML("beforeend", "<div class=\"credit-row\"><span class=\"who\"><b>Siebe Rozendal</b><i>\u00b7</i><span class=\"pub\">How To Solve A Disease?</span></span><a class=\"lic\" href=\"#licence\">CC BY 4.0</a></div>");
+    root.appendChild(f);
+  });
+})();
+(function () {
+  var roots = document.querySelectorAll("[data-dl]");
+  if (!roots.length) return;
+  var LIB = "https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js", lib = null;
+  var FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
+  function load() {
+    if (!lib) lib = new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = LIB; sc.onload = function () { ok(window.htmlToImage); }; sc.onerror = no; document.head.appendChild(sc); });
+    return lib;
+  }
+  function glow(x, w, h) {  // CSS radial-gradient(120% 80% at 10% 0%, ...) of the page
+    x.fillStyle = "#0b231c"; x.fillRect(0, 0, w, h); x.save(); x.translate(0.1 * w, 0); x.scale(1.2 * w, 0.8 * h);
+    var g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    [[0, "#1f4d3e"], [0.38, "#12342a"], [0.62, "#0e2a22"], [1, "#0b231c"]].forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+  }
+  function txt(sel) { var n = sel && document.querySelector(sel); return n ? n.textContent.trim() : ""; }
+  function save(cv, name) {
+    cv.toBlob(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, "image/png");
+  }
+  function generic(root, fmt) {
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
+    var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
+      filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
+      var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
+      if (!src) return out;
+      var m = document.createElement("canvas").getContext("2d"); m.font = "400 12.5px " + FONT; var cur = "";
+      src.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (m.measureText(t).width > width && cur) { out.push(cur); cur = wd; } else cur = t; });
+      out.push(cur); return out;
+    }
+    var cover = document.createElement("div"); cover.className = "dl-cover"; cover.textContent = "Preparing image…";
+    return load().then(function (h2i) {
+      // Square: lay the chart out at a fixed width first (the charts redraw on resize), so it fills the square
+      // whatever the screen size. The card's own background and border would frame the chart: make them
+      // transparent while capturing. A cover hides the brief change.
+      var go = function () {
+        var css = root.getAttribute("style") || "";
+        document.body.appendChild(cover);
+        root.classList.add("dl-capturing");
+        // left-out parts are hidden on the page too, so the image is sized without them
+        var gone = Array.prototype.slice.call(root.querySelectorAll(skip));
+        gone.forEach(function (n) { n.classList.add("dl-hidden"); });
+        // "As on screen": a list that scrolls inside its panel keeps the panel's height and shows the rows in view
+        // (the image renders a copy at scroll 0, so the rows are moved up and cut under the pinned header)
+        var kept = [];
+        if (fmt !== "square") Array.prototype.slice.call(root.querySelectorAll("*")).forEach(function (el) {
+          var oy = getComputedStyle(el).overflowY; if ((oy !== "auto" && oy !== "scroll") || el.scrollHeight <= el.clientHeight + 1) return;
+          var s = el.scrollTop, kids = Array.prototype.slice.call(el.children), hh = 0;
+          kept.push([el, el.getAttribute("style"), s]); el.style.overflow = "hidden";
+          kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") hh = Math.max(hh, k.offsetHeight); });
+          if (s > 0) kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") return;
+            kept.push([k, k.getAttribute("style")]);
+            k.style.transform = "translateY(" + -s + "px)"; k.style.clipPath = "inset(" + (s + hh) + "px 0 0 0)"; });
+        });
+        var un = function (v) { root.classList.remove("dl-capturing", "dl-sq"); root.setAttribute("style", css); cover.remove();
+          gone.forEach(function (n) { n.classList.remove("dl-hidden"); });
+          kept.forEach(function (p) { if (p[1] == null) p[0].removeAttribute("style"); else p[0].setAttribute("style", p[1]); });
+          window.dispatchEvent(new Event("resize"));
+          // the lists redraw on resize: put each back where the reader had scrolled it
+          var back = function () { kept.forEach(function (p) { if (p[2]) p[0].scrollTop = p[2]; }); };
+          back(); setTimeout(back, 300); return v; };
+        var ready = wait(60);
+        if (fmt === "square") {  // data-dl-square-width: another layout width; class dl-sq lets CSS change the layout
+          var swn = +(d.dlSquareWidth || 560), sw = swn + "px"; root.classList.add("dl-sq");
+          root.style.width = sw; root.style.maxWidth = "none"; root.style.minWidth = sw; root.style.boxSizing = "content-box";
+          window.dispatchEvent(new Event("resize"));
+          // second pass: charts that read --dl-extra grow by the height left over in the square
+          ready = wait(450).then(function () {
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
+          });
+        }
+        return ready.then(function () { return h2i.toCanvas(root, opt); }).then(un, function (e) { un(); throw e; });
+      };
+      return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
+    }).then(function (shot) {
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
+      var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
+        mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
+        mc.font = "500 " + f + "px " + FONT; var b = mc.measureText("  ·  How To Solve A Disease?").width;
+        mc.font = "400 " + f + "px " + FONT; return [a, b, mc.measureText("  ·  CC BY 4.0").width]; };
+      var cws = cr(cf); while (cws[0] + cws[1] > cw && cf > 10) cws = cr(--cf);
+      var two = cws[0] + cws[1] + cws[2] > cw, ex = two ? 21 : 0, foot = 52 + ex + srcLines.length * 16;
+      var w = cw + 2 * pad, h = pad + head + chh + foot, ox = pad, oy = pad + head, S = 3;
+      if (fmt === "square") { var side = Math.max(w, h); ox += (side - w) / 2; oy += (side - h) / 2; w = h = side; S = 1600 / side; }
+      var cv = document.createElement("canvas"), x = cv.getContext("2d");
+      cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
+      var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
+      x.textBaseline = "alphabetic";
+      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
+      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      x.drawImage(shot, ox, oy, cw, chh);
+      var fy = (fmt === "square" ? oy + chh + foot : h);
+      x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";
+      srcLines.forEach(function (l, i) { x.fillText(l, tx, fy - 50 - ex - (srcLines.length - 1 - i) * 16); });
+      x.strokeStyle = "rgba(255,255,255,0.12)"; x.beginPath(); x.moveTo(tx, fy - 40 - ex); x.lineTo(tx + cw, fy - 40 - ex); x.stroke();
+      x.font = "600 " + cf + "px " + FONT; x.fillStyle = "#e9efe9"; x.fillText("Siebe Rozendal", tx, fy - 15 - ex);
+      x.font = "500 " + cf + "px " + FONT; x.fillStyle = "#9fd8b5"; x.fillText("  ·  How To Solve A Disease?", tx + cws[0], fy - 15 - ex);
+      x.font = "400 " + cf + "px " + FONT; x.fillStyle = "#a7bdb2";
+      if (two) x.fillText("CC BY 4.0", tx, fy - 15); else x.fillText("  ·  CC BY 4.0", tx + cws[0] + cws[1], fy - 15);
+      save(cv, d.dl + (fmt === "square" ? "-square" : ""));
+    });
+  }
+  roots.forEach(function (root) {
+    var box = document.createElement("div"); box.className = "dl";
+    // a small icon floated at the right of the panel's title (or its first row), so it takes no line of its own
+    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-fmt="square">Square image</button>' +
+      '<button type="button" role="menuitem" data-fmt="screen">As on screen</button></div>';
+    var head = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); }) || root.firstElementChild;
+    root.insertBefore(box, head);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function open(o) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); open(menu.hidden); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) open(false); });
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        open(false); var fmt = b.dataset.fmt, c = root.dataset.dlCustom;
+        btn.disabled = true; btn.classList.add("busy");
+        var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+        Promise.resolve(c && window.DL_CUSTOM && window.DL_CUSTOM[c] ? window.DL_CUSTOM[c](fmt) : generic(root, fmt))
+          .then(done, function (e) { done(); alert("Sorry, the image could not be made in this browser."); console.error(e); });
+      });
+    });
+  });
+})();
+// Download for PNG charts (topic pages and overview): the solid-background copy of the view on screen (it works on
+// white pages, e.g. Substack or X). Charts with a landscape or square copy get a menu: tall (phone), wide, square.
+(function () {
+  function fetchSave(url, name) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+  }
+  document.querySelectorAll("figure.chart").forEach(function (fig) {
+    var open = fig.querySelector(".chart-img[data-solid]");
+    if (!open) return;
+    var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+    var solids = sp("solids"), wsolids = sp("wsolids"), ssolids = sp("ssolids");
+    if (!solids.length) solids = [open.dataset.solid];
+    var shapes = [["tall", "Tall (phone)", solids, ""]];
+    if (wsolids.length) shapes.push(["wide", "Wide", wsolids, "-wide"]);
+    if (ssolids.length) shapes.push(["square", "Square", ssolids, "-square"]);
+    var box = document.createElement("div"); box.className = "dl dl-png";
+    box.innerHTML = '<button type="button" class="dl-btn" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      (shapes.length > 1 ? '<div class="dl-menu" role="menu" hidden>' + shapes.map(function (s) {
+        return '<button type="button" role="menuitem" data-shape="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' : "");
+    fig.insertBefore(box, fig.firstChild);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function place() { box.style.top = (open.offsetTop + 4) + "px"; }
+    place(); if (window.ResizeObserver) new ResizeObserver(place).observe(fig);
+    function get(shape) {
+      var s = shapes.filter(function (x) { return x[0] === shape; })[0], i = +(fig.dataset.vi || 0);
+      var url = s[2][i] || s[2][0];
+      var name = url.split("/").pop().replace(/\.png$/, "") + s[3] + ".png";
+      btn.disabled = true; btn.classList.add("busy");
+      var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+      fetchSave(url, name).then(done, function (e) { done(); window.open(url, "_blank"); console.error(e); });
+    }
+    function show(o) { if (menu) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); } }
+    if (menu) { btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); if (menu) show(menu.hidden); else get("tall"); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) show(false); });
+    if (menu) menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { show(false); get(b.dataset.shape); });
+    });
+  });
+})();
+// PNG charts with data-years (written by the chart script): tapping inside the plot shows that year's amounts in a
+// pop-up, with the year's column lit; a tap on the title or labels still opens the full-size view. Click/tap only.
+(function () {
+  document.querySelectorAll("figure.chart[data-years]").forEach(function (fig) {
+    var Y = JSON.parse(fig.dataset.years), btn = fig.querySelector(".chart-img"), img = btn.querySelector("img");
+    var band = document.createElement("div"), tip = document.createElement("div"), cur = -1;
+    band.className = "hs-band"; tip.className = "hs-tip"; band.hidden = tip.hidden = true;
+    tip.setAttribute("role", "status"); fig.appendChild(band); fig.appendChild(tip);
+    function data() {   // the image on screen (view and tall or wide)
+      var src = decodeURI(img.currentSrc || img.src);
+      for (var k in Y) if (src.slice(-k.length - 1) === "/" + k || src === k) return Y[k];
+      return null;
+    }
+    function hide() { band.hidden = tip.hidden = true; cur = -1; }
+    function at(ev) {
+      var d = data(); if (!d) return null;
+      var r = img.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+      // the plot plus the year labels under it
+      if (fy < d.top - 0.01 || fy > d.bottom + 0.05 || fx < d.x[0] || fx > d.x[d.x.length - 1]) return null;
+      for (var i = 0; i < d.x.length - 1; i++) if (fx < d.x[i + 1]) return { d: d, i: i, r: r, fy: fy };
+      return null;
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    btn.addEventListener("mousemove", function (ev) { btn.style.cursor = at(ev) ? "pointer" : ""; });
+    fig.addEventListener("click", function (ev) {
+      if (!btn.contains(ev.target)) return;
+      var h = at(ev); if (!h) { hide(); return; }
+      ev.stopPropagation(); ev.preventDefault();
+      if (h.i === cur) { hide(); return; }
+      cur = h.i;
+      var d = h.d, t = d.tips[h.i], fr = fig.getBoundingClientRect(), r = h.r;
+      var left = r.left - fr.left + d.x[h.i] * r.width, w = (d.x[h.i + 1] - d.x[h.i]) * r.width;
+      var top = r.top - fr.top + d.top * r.height, ht = (d.bottom - d.top) * r.height;
+      band.style.left = left + "px"; band.style.width = w + "px"; band.style.top = top + "px"; band.style.height = ht + "px";
+      tip.innerHTML = "<b>" + esc(t[0]) + "</b>" + t[1].map(function (x) {
+        return '<div class="r"><span><i style="background:' + esc(x[2]) + '"></i>' + esc(x[0]) + "</span><span>" + esc(x[1]) + "</span></div>";
+      }).join("") + (t[2] ? "<small>" + esc(t[2]) + "</small>" : "");
+      band.hidden = tip.hidden = false;
+      var tw = tip.offsetWidth, th = tip.offsetHeight, pad = 8;
+      // beside the column (right of it if there is room, else left), level with the tap, inside the card
+      var x = left + w + pad; if (x + tw > fr.width - pad) x = left - tw - pad; x = Math.max(pad, Math.min(x, fr.width - tw - pad));
+      var y = ev.clientY - fr.top - th / 2; y = Math.max(top, Math.min(y, top + ht - th)); y = Math.max(pad, Math.min(y, fr.height - th - pad));
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }, true);
+    document.addEventListener("click", function (ev) { if (!fig.contains(ev.target)) hide(); });
+    fig.querySelectorAll("[data-sw]").forEach(function (b) { b.addEventListener("click", hide); });
+    window.addEventListener("resize", hide);
+    if (window.matchMedia) { var mq = window.matchMedia("(min-width: 800px)"); if (mq.addEventListener) mq.addEventListener("change", hide); }
+  });
+})();
+// Long charts (taller than 90% of the screen): their own title stays at the top while scrolling (see .stk in the CSS).
+(function () {
+  var toc = document.querySelector(".toc:not(.toc-static)"), items = [], raf = 0;
+  document.querySelectorAll("[data-dl]").forEach(function (root) {
+    var h = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); });
+    if (h) items.push({ box: root, t: h, h: true });
+  });
+  document.querySelectorAll("figure.chart .stk-img").forEach(function (st) { items.push({ box: st.parentNode.querySelector(".chart-img"), fig: st.parentNode, t: st }); });
+  if (!items.length) return;
+  function layout() {
+    var top = toc ? toc.offsetHeight : 0, vh = window.innerHeight;
+    document.documentElement.style.setProperty("--stick-top", top + "px");
+    items.forEach(function (it) {
+      it.long = it.box.getBoundingClientRect().height > vh * 0.9;
+      if (it.h) {
+        it.t.classList.toggle("stk", it.long);
+        if (it.long) {  // the background reaches the card's edges
+          var b = it.box.getBoundingClientRect(), r = it.t.getBoundingClientRect(), cs = getComputedStyle(it.box);
+          it.t.style.setProperty("--stk-l", -(r.left - b.left - parseFloat(cs.borderLeftWidth)) + "px");
+          it.t.style.setProperty("--stk-r", -(b.right - r.right - parseFloat(cs.borderRightWidth)) + "px");
+        }
+      }
+    });
+    update();
+  }
+  function update() {
+    raf = 0;
+    var top = toc && toc.getBoundingClientRect().top <= 1 ? toc.offsetHeight : 0;
+    items.forEach(function (it) {
+      var on = false;
+      if (it.long) {
+        var b = (it.fig || it.box).getBoundingClientRect(), r = it.t.getBoundingClientRect();
+        on = b.top < top - 1 && r.top >= top - 1 && r.top <= top + 9 && b.bottom > r.bottom + 4;  // pinned, not pushed up
+      }
+      it.t.classList.toggle("stuck", on);
+    });
+  }
+  function later() { if (!raf) raf = requestAnimationFrame(update); }
+  var lt; function relayout() { clearTimeout(lt); lt = setTimeout(layout, 120); }
+  window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", relayout);
+  window.addEventListener("load", layout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(relayout); items.forEach(function (it) { ro.observe(it.box); }); }
+  layout();
+})();
+(function () {
+  var dlg = document.getElementById("lb");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  var img = dlg.querySelector("img"), title = dlg.querySelector(".lb-title"), sol = dlg.querySelector(".lb-solid");
+  document.querySelectorAll(".chart-img").forEach(function (b) {
+    b.addEventListener("click", function () {
+      img.src = b.dataset.full; img.alt = b.dataset.title; title.textContent = b.dataset.title;
+      sol.hidden = !b.dataset.solid; if (b.dataset.solid) sol.href = b.dataset.solid;
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
+})();
+</script>
+</body>
+</html>

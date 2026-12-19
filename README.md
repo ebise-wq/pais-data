@@ -149,6 +149,18 @@ Page: https://data.howtosolveadisease.org/sex.html
 
 Notes: [`sex/README.md`](sex/README.md)
 
+### Diseases with a fix, 28 diseases
+
+28 diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. For 27 of them the burden per person is lower in 22 high-income countries than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).
+
+Page: https://data.howtosolveadisease.org/fix-exists.html
+
+| File | What it is | Rows |
+|---|---|---|
+| [`expanded/fix_adjusted_2021-2025.json`](expanded/fix_adjusted_2021-2025.json) | Per disease with a listed fix: the fix, the rate ratio (high-income ÷ world, all ages), burden as it is and adjusted, and papers and trials shortfall and rank as it is and adjusted. | 28 |
+
+Notes: [`expanded/README.md`](expanded/README.md)
+
 ### Public biomedical R&D funding and output, 2024
 
 Government biomedical R&D budgets set against medical papers and citations, 19 countries. The US spends 32 bn PPS; China's budget is a guess (about 14 bn). Papers grow more slowly than budgets (log-log slope 0.76). Portugal publishes most per unit of budget, Japan and the US least. Seven budgets are estimates, so this is a rough signal, not an efficiency ranking.

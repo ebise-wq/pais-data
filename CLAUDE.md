@@ -217,6 +217,17 @@
   = trend − actual, a year). Linear axis with 0 at the trend. World ranges from `shortfalls.py` (`ref` [t, sf, p5, p95,
   g5, g95]); country ranges worked out on the page (`absRange()`, same method as `burden_countries/analyse.py` `ranges()`,
   seeded; storing them cost about 100 KB compressed). File names get "-absolute".
+  v121 (user's request): the same Ratio / Absolute switch on the ME/CFS-by-country list (`data-a` on `#bvr-c-ctry`; refs
+  [sf, p5, p95, rank, g5, g95, ab, rank_ab] from `burden_countries/analyse.py`) and on the NIH / Horizon Europe funding
+  list (`nfb-ab`; CSV columns `<view>_g5_<ref>`, `<view>_g95_<ref>` from `nih_funding/analyse.py`; with no funding the
+  absolute shortfall is the trend itself, so Horizon Europe's zero rows get rows of their own in that view).
+- Diseases with a fix (v121, user's request): `expanded/fix_adjust.py` → `fix_adjusted_2021-2025.json`; one card,
+  `expanded/fix_card.html` (classes `fxa-`), put by `<!-- include: -->` into the 173-disease fragment (after the
+  ME/CFS-by-country list, with a link) and into its own page `expanded/fix_page.html` (section `fix-exists`, topic
+  "How much research is there?"). The card carries its numbers through `__JSON(path)__` (filled in `fill_credit()`).
+  The 28 diseases of `match_check.FIX`; rate ratio high-income ÷ world (all ages); below 0.90 (user's cut) the burden is
+  world DALYs × ratio, same trend, not refitted; dot = as it is, ring = at high-income rates. After `shortfalls.py`,
+  re-run `fix_adjust.py`.
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
@@ -428,6 +439,11 @@
   analysis, ICTRP, commercial-sponsor comparison (25 comparators; own searches only). Order after a change: build_data.py
   --correct, shortfalls.py, burden_countries/analyse.py, nih_funding/analyse.py, horizon_europe/analyse.py,
   sex/analyse_sex.py, expanded/ictrp/analyse_ictrp.py, sponsor_class.py + sponsor_summary.py + sponsor_charts.py, rebuild.
+
+## User's to-do list
+- Download age-standardised DALY rates (GBD 2023, 2023, both sexes) for the 22 high-income countries and the world, for
+  the causes in `match_check.FIX`, so the "Diseases with a fix" ratios (and rule 8, test 2) don't depend on age
+  structure. Until then the page says the rates are for all ages (2026-12-19).
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in

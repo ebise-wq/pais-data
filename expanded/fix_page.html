@@ -1,0 +1,71 @@
+<!-- The "Diseases with a fix" page: the shared card (expanded/fix_card.html) plus how the adjustment works, the fixes
+     and caveats. Numbers from expanded/fix_adjust.py. Classes start with fxa-. -->
+<style>
+.fxa-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
+.fxa-text { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; line-height: 1.55; }
+.fxa-text h3 { font: 600 1.1rem/1.3 var(--f-display); margin: 0.2rem 0 0.4rem; }
+.fxa-text p, .fxa-text li { font-size: 0.95rem; color: var(--ink2, #a7bdb2); }
+.fxa-text ul { padding-left: 1.1rem; margin: 0.3rem 0 0.6rem; }
+.fxa-text li { margin-bottom: 0.35rem; }
+.fxa-tw { overflow: auto; margin-top: 0.4rem; max-height: max(260px, calc(100svh - 14rem)); }
+.fxa-text table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
+.fxa-text th, .fxa-text td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
+.fxa-text td:nth-child(2) { white-space: normal; min-width: 12rem; }
+.fxa-text thead th, .fxa-text tr:first-child th { position: sticky; top: 0; background: #18332b; z-index: 2; }
+/* frozen first column: opaque and wrapping (see CLAUDE.md, tables on phones) */
+.fxa-text th:first-child, .fxa-text td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #18332b;
+  box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
+.fxa-text tr:first-child th:first-child { z-index: 3; }
+@media (min-width: 700px) { .fxa-text th:first-child, .fxa-text td:first-child { width: 14rem; } }
+</style>
+<div class="fxa-page">
+<!-- include:expanded/fix_card.html -->
+<div class="fxa-text">
+  <h3>How the adjustment works</h3>
+  <p>Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug, or glasses. Where the fix
+  reaches people, the disease becomes rare. Most research is done in high-income countries, where these diseases now
+  cause little harm. So compared with their world burden, they can look short of research even when the main problem is
+  getting the fix to people.</p>
+  <p>For each disease, the rate ratio is the burden per person in 22 high-income countries divided by the burden per person in
+  the whole world (DALYs, GBD 2023). When it is below 0.90, the ring shows the shortfall with the world burden multiplied
+  by that ratio: the burden the world would have if every country had high-income rates. When it is 0.90 or more, the
+  disease is not adjusted (only hepatitis C, at 1.06). Diseases with a ratio under 0.1 carry the “A fix exists” tag on
+  the 173-disease page.</p>
+  <p>The two points mark the ends of a range, not a right and a wrong answer. Part of the remaining burden is a problem of
+  getting the fix to people; part may still need research, such as better vaccines, drugs that work against resistance,
+  or simpler tests. The ring shows how much research a disease would warrant if the fix reached everyone.</p>
+  <h3>What changes</h3>
+  <p>Papers: of the 27 adjusted diseases, 25 are below the trend as they are and 8 after the adjustment (presbyopia, iodine
+  deficiency, scabies, trichomoniasis, iron deficiency, hepatitis A, neonatal jaundice and protein-energy malnutrition).
+  Trials: of 26 (measles has no trial figure), 24 are below the trend as they are and 6 after (trichomoniasis, iodine
+  deficiency, hepatitis A, scabies, iron deficiency and chlamydia). Three diseases have no recorded burden in the 22
+  countries (yellow fever, schistosomiasis, onchocerciasis), so their adjusted shortfall is 0.</p>
+  <h3>The fixes</h3>
+  <p>The list was written down before any rate ratio was worked out (rule 8 in expanded/match_check.py). Notes on some
+  that are not much rarer in high-income countries:</p>
+  <ul>
+    <li>Hepatitis C: 8 to 12 weeks of direct-acting antivirals cure about 95%, but at the end of 2022 only 36% of people
+    with it worldwide had been diagnosed and 20% treated (<a href="https://www.who.int/publications/i/item/9789240091672">WHO Global hepatitis report 2024</a>).
+    A cure does not prevent new infections.</li>
+    <li>Chlamydia and trichomoniasis: one course of antibiotics cures them, but they often cause no symptoms
+    (<a href="https://www.who.int/news-room/fact-sheets/detail/chlamydia">WHO</a>,
+    <a href="https://www.who.int/news-room/fact-sheets/detail/trichomoniasis">WHO</a>), so many people are never tested or treated.</li>
+    <li>Presbyopia comes with age, and high-income countries have older populations. With rates for all ages (see the
+    caveats), its ratio is probably too high.</li>
+  </ul>
+  <div class="fxa-tw"><table id="fxa-tbl"></table></div>
+  <h3>Caveats</h3>
+  <ul>
+    <li>The rates are for all ages, not age-standardised (the GBD files used here have no age-standardised rates).
+    High-income countries have older populations, so the ratio is too high for diseases of old age (such as presbyopia)
+    and too low for diseases of children (such as pertussis or neonatal jaundice).</li>
+    <li>Not every difference between rich and poor countries comes from the fix. Climate, water and sanitation, genes,
+    behaviour and how often people are tested all play a part.</li>
+    <li>The trend is the same as on the 173-disease page and is not refitted. It still includes these diseases at their
+    world burden.</li>
+    <li>The adjusted shortfall is a single number, without a 90% range. The range of the shortfall as it is shows in the
+    pop-up.</li>
+    <li>Rank after adjustment: among the 173 diseases and All ME/CFS, with only that one disease adjusted.</li>
+  </ul>
+</div>
+</div>

@@ -194,8 +194,8 @@ def analyse(n, d, lo, hi, rng):
     """n: 5-year counts, d/lo/hi: burden per row. Returns the common fit and, per group (ME/CFS, long COVID):
     - groups[label] = [shortfall, p5, p95, rank] against the trend of the common worldwide diseases (the default on the
       page; rank among the comparators, common ones against the common trend and low-income ones against all 120);
-    - refs[label] = {"common"|"all"|"own": [shortfall, p5, p95, rank, g5, g95]} (g5-g95: 90% range of the absolute
-      shortfall, trend - actual, papers a year): against each trend the reader can select, with
+    - refs[label] = {"common"|"all"|"own": [shortfall, p5, p95, rank, g5, g95, ab, rank_ab]} (ab: absolute shortfall,
+      trend - actual, papers a year; g5-g95 its 90% range; rank_ab: rank by it): against each trend the reader can select, with
       every comparator measured against that same trend for the rank ("own" = the low-income diseases alone)."""
     n = np.array(n, float); d = np.array([np.nan if v is None else v for v in d], float)
     ok = COMP & np.isfinite(d) & (d > 0)
@@ -230,9 +230,11 @@ def analyse(n, d, lo, hi, rng):
             T = 10 ** (aa + bb * np.log10(dd))
             sd, gd = T / nn, T - nn
             rank = 1 + int((sfs[k][ok] > sfs[k][i]).sum())
+            ab = 10 ** (fits[k][0] + fits[k][1] * x) - n / 5   # absolute shortfall, papers a year
             refs[r["label"]][k] = [round(float(sfs[k][i]), 3), round(float(np.percentile(sd, 5)), 3),
                                    round(float(np.percentile(sd, 95)), 3), rank,
-                                   round(float(np.percentile(gd, 5)), 1), round(float(np.percentile(gd, 95)), 1)]
+                                   round(float(np.percentile(gd, 5)), 1), round(float(np.percentile(gd, 95)), 1),
+                                   round(float(ab[i]), 1), 1 + int((ab[ok] > ab[i]).sum())]
         c = refs[r["label"]]["common"]
         groups[r["label"]] = c[:3] + [1 + int((sf_mixed[ok] > sfs["common"][i]).sum())]
     a, b, r2 = fits["common"]

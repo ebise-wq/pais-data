@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 173 other diseases.",
-  "page_version": 120,
+  "page_version": 121,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -338,6 +338,25 @@
         "data": "sex/sex_interactive.json",
         "charts": 2,
         "more": "By sex group, results, data table and caveats"
+      }
+    },
+    {
+      "id": "fix-exists",
+      "title": "Diseases with a fix, 28 diseases",
+      "folder": "expanded/",
+      "readme": "expanded/README.md",
+      "finding": "28 diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. For 27 of them the burden per person is lower in 22 high-income countries than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).",
+      "charts": [],
+      "data": [
+        {
+          "file": "expanded/fix_adjusted_2021-2025.json",
+          "about": "Per disease with a listed fix: the fix, the rate ratio (high-income ÷ world, all ages), burden as it is and adjusted, and papers and trials shortfall and rank as it is and adjusted.",
+          "script": "expanded/fix_adjust.py"
+        }
+      ],
+      "interactive": {
+        "html": "expanded/fix_page.html",
+        "charts": 1
       }
     },
     {
@@ -835,6 +854,7 @@
         "burden-120",
         "sources",
         "sex",
+        "fix-exists",
         "mecfs-countries"
       ]
     },

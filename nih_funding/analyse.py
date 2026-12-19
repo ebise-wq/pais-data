@@ -201,6 +201,7 @@ def analyse(R, view, rng):
     ok = np.array([r[view][0] > 0 and r["funding"] > 0 for r in R])   # no funding (Horizon Europe): no shortfall
     kind = np.array([r["kind"] for r in R])
     d = np.array([max(r[view][0], 1e-9) for r in R]); f = np.array([max(r["funding"], 1e-9) for r in R])
+    f0 = np.array([r["funding"] for r in R], float)
     sig = np.array([math.log(r[view][2] / r[view][1]) / (2 * r[view][3]) if r[view][1] > 0 else 0 for r in R])
     x, y = np.log10(d), np.log10(f)
     xs = np.log10(d[None, :] * np.exp(rng.normal(0, 1, (DRAWS, len(R))) * sig[None, :]))
@@ -216,9 +217,16 @@ def analyse(R, view, rng):
         with np.errstate(invalid="ignore", over="ignore"):
             s = 10 ** (aa[:, None] + bb[:, None] * xs) / f
         s = np.where(np.isfinite(s), s, np.nan)   # a resample of the few low-income diseases can repeat one: no slope
+        # absolute shortfall (trend - actual, $M a year; added 2026-12-19 from the same draws, so nothing else moved):
+        # defined also with no funding (then it is the trend itself)
+        with np.errstate(invalid="ignore", over="ignore"):
+            g = 10 ** (aa[:, None] + bb[:, None] * xs) - f0
+        g = np.where(np.isfinite(g), g, np.nan)
         for i, r in enumerate(R):
             r[f"{view}_{ref}"] = ((float(10 ** (a + b * x[i]) / f[i]), float(np.nanpercentile(s[:, i], 5)),
                                    float(np.nanpercentile(s[:, i], 95))) if ok[i] else None)
+            r[f"{view}_{ref}_g"] = ((float(np.nanpercentile(g[:, i], 5)), float(np.nanpercentile(g[:, i], 95)))
+                                    if r[view][0] > 0 else None)
     sf = {id(r): r[f"{view}_{'all' if r['kind'] == 'g' else 'common'}"] for r in R}
     comp = [r for r in R if r["kind"] in "cg" and sf[id(r)]]
     pool = comp + [r for r in R if r["short"] == "All ME/CFS"]
@@ -237,7 +245,7 @@ def write(R):
     for v in VIEWS:
         cols += [f"{v}_dalys", f"{v}_dalys_lo", f"{v}_dalys_hi", f"{v}_rank"]
         for ref in REFS:
-            cols += [f"{v}_shortfall_{ref}", f"{v}_p5_{ref}", f"{v}_p95_{ref}"]
+            cols += [f"{v}_shortfall_{ref}", f"{v}_p5_{ref}", f"{v}_p95_{ref}", f"{v}_g5_{ref}", f"{v}_g95_{ref}"]
     cols += ["rcdc_categories", "gbd_causes", "match"]
     with open(OUT, "w", newline="") as fh:
         w = csv.writer(fh)
@@ -249,6 +257,7 @@ def write(R):
                 row += [g(r[v][0]), g(r[v][1]), g(r[v][2]), "" if r[f"{v}_rank"] is None else r[f"{v}_rank"]]
                 for ref in REFS:
                     row += [g(x) for x in (r[f"{v}_{ref}"] or (None, None, None))]
+                    row += [g(x) for x in (r[f"{v}_{ref}_g"] or (None, None))]
             w.writerow(row + [r["rcdc"], r["gbd"], r["match"]])
 
 

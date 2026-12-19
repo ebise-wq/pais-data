@@ -362,6 +362,25 @@ related terms, trend value, shortfall with 90% range, rank):
 - Acute glomerulonephritis still has one trial in five years that lists it among other conditions, so its trials
   shortfall stays huge and very uncertain.
 
+## Diseases with a fix (v121, 2026-12-19, user's request)
+
+`fix_adjust.py` writes `fix_adjusted_2021-2025.json`, shown by `fix_card.html` on the 173-disease page and on its own page
+(`fix_page.html`, section `fix-exists`). For the 28 diseases with a cheap, proven fix listed in `match_check.FIX` (rule 8,
+test 1; tagged or not), the rate ratio is the DALY rate of the 22 high-income countries pooled ÷ the world rate (GBD
+2023, all ages; `match_check.rule8(None)`). Below 0.90 (cut chosen by the user) the burden becomes world DALYs × ratio,
+and the shortfall is measured against the same trend as on the chart, not refitted. 0.90 or more: not adjusted (only
+hepatitis C, 1.06). Points only, no 90% range for the adjusted value. Rank after adjustment: with only that disease
+adjusted.
+
+Papers: 27 adjusted, 25 below the trend as they are, 8 after (presbyopia 20.5× → 9.0×, iodine deficiency 8.9× → 4.2×,
+scabies 7.3× → 2.9×, trichomoniasis 3.4× → 2.8×, iron deficiency 5.0× → 2.5×, hepatitis A 5.0× → 1.4×, neonatal jaundice
+4.8× → 1.1×, malnutrition 1.8× → 1.04×). Trials: 26 adjusted (measles has no trial figure), 24 below as they are, 6 after.
+Yellow fever, schistosomiasis and onchocerciasis have no recorded burden in the 22 countries (adjusted shortfall 0).
+
+Caveats: all-ages rates (the files in `gbd/` have no age-standardised rates; to do: download them), so ratios are too
+high for diseases of old age and too low for diseases of children; not every rich-poor difference comes from the fix;
+the trend is not refitted.
+
 ## The site's data: 176 diseases (2026-12-17)
 
 (Before the match check of 2026-12-18; the numbers below are of that version.)

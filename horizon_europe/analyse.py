@@ -75,7 +75,7 @@ def write(R):
     cols = ["disease", "short", "kind", "group", "eu_funding_meur", "eu_funding_split_meur", "projects", "hard_projects",
             "global_dalys", "global_dalys_lo", "global_dalys_hi", "global_rank"]
     for ref in nih.REFS:
-        cols += [f"global_shortfall_{ref}", f"global_p5_{ref}", f"global_p95_{ref}"]
+        cols += [f"global_shortfall_{ref}", f"global_p5_{ref}", f"global_p95_{ref}", f"global_g5_{ref}", f"global_g95_{ref}"]
     cols += ["largest_projects", "on_chart", "note"]
     with open(OUT, "w", newline="") as fh:
         w = csv.writer(fh)
@@ -85,6 +85,7 @@ def write(R):
                    g(r["global"][0]), g(r["global"][1]), g(r["global"][2]), "" if r["global_rank"] is None else r["global_rank"]]
             for ref in nih.REFS:
                 row += [g(x) for x in (r[f"global_{ref}"] or (None, None, None))]
+                row += [g(x) for x in (r[f"global_{ref}_g"] or (None, None))]   # absolute shortfall, 90% range
             lc = r["kind"] == "l"   # long COVID: kept for the record, not plotted (see the docstring)
             w.writerow(row + [r["largest"], 0 if lc else 1, NOTE if lc else ""])
 

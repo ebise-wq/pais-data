@@ -268,6 +268,10 @@ def model_link():
 def fill_credit(frag):
     # <!-- include:path --> puts a shared file in place (the global burden flowchart, on the model page and the overview)
     frag = re.sub(r"<!-- include:([\w./-]+) -->", lambda m: open(m.group(1)).read(), frag)
+    # __JSON(path)__ puts a small JSON file in place, for a shared card that carries its own numbers (the "Diseases with
+    # a fix" card, on the 173-disease page and on its own page)
+    frag = re.sub(r"__JSON\(([\w./-]+)\)__", lambda m: json.dumps(json.load(open(m.group(1))), separators=(",", ":"),
+                                                                 ensure_ascii=False).replace("</", "<\\/"), frag)
     return (frag.replace("__CREDIT__", CREDIT_HTML).replace("__MODEL__", model_link())
             .replace("__MODEL_URL__", page_href("global-burden")))
 

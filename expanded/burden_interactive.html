@@ -102,10 +102,11 @@
   <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v48">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
-    <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
+    <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div><div class="bvr-seg bvr-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk-ctry"></div>
     <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country for details.</p>
   </div>
+  <!-- include:expanded/fix_card.html -->
   <details class="bvr-det">
     <summary>Data table</summary>
     <div class="bvr-tw"><table id="bvr-tbl"></table></div>
@@ -154,6 +155,14 @@ const NS='http://www.w3.org/2000/svg';
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
 const fmtN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
+// absolute shortfall lists: a linear axis, 0 = on the trend; ticks at a round step, at least 40px apart
+function linAxis(vals,L,Rr){
+  const mn=Math.min(0,...vals),mx=Math.max(0,...vals),pd=(mx-mn)*0.04||1,u0=mn-pd,u1=mx+pd;
+  const x=v=>L+(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);
+  const raw=(u1-u0)/Math.max(1,Math.floor((Rr-L)/40)),e=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(k=>k*e).find(k=>k>=raw);
+  const tk=v=>{const a=Math.abs(v),t=a>=1000?(+(a/1000).toPrecision(3))+'k':String(+a.toPrecision(3));return (v<0?'−':'')+t;};
+  const ticks=[];for(let v=Math.ceil(u0/step)*step;v<=u1;v+=step){const w=Math.abs(v)<step/2?0:v;ticks.push([w,tk(w)]);}
+  return {x,ticks};}
 // absolute shortfall: whole numbers from 100, two significant digits below; a true minus sign
 const fmtAbs=v=>{const a=Math.abs(v),t=a>=1e4?(+(a/1000).toPrecision(3))+'k':a>=100?Math.round(a).toLocaleString('en-US'):a===0?'0':String(+a.toPrecision(2));return (v<0&&t!=='0'?'−':'')+t;};
 const fmtX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
@@ -243,6 +252,9 @@ if(rkCard)rkCard.querySelectorAll('.bvr-met button').forEach(b=>b.addEventListen
 // the list ranks by the ratio (trend ÷ actual) or by the absolute shortfall (trend − actual, papers or trials a year)
 if(rkCard)rkCard.querySelectorAll('.bvr-ab button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{ABS=b.dataset.a==='1';rkTitles();
   const h=$('bvr-rk');redrawAll();if(h)h.scrollTop=0;})));
+// the same switch on the ME/CFS-by-country list (its own setting: data-a on the card)
+{const cc=$('bvr-c-ctry');if(cc){cc.dataset.a='0';const sync=()=>cc.querySelectorAll('.bvr-ab button').forEach(b=>{const on=b.dataset.a===cc.dataset.a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  sync();cc.querySelectorAll('.bvr-ab button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{cc.dataset.a=b.dataset.a;sync();crank();const h=$('bvr-rk-ctry');if(h)h.scrollTop=0;})));}}
 rkTitles();
 // papers and trials share one card: a switch shows one scatter plot at a time. Trials have no country split, so the
 // country picker and burden switch hide in trials view.
@@ -609,12 +621,7 @@ function rank(id,m){
     x=v=>L+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L);
     ticks=logTicks(d0,d1,Rr-L,34).map(t=>[t,t+'×']);ref=1;
   }else{
-    // absolute: a linear axis, 0 = on the trend; ticks at a round step, at least 40px apart
-    const mn=Math.min(0,...vals),mx=Math.max(0,...vals),pd=(mx-mn)*0.04||1,u0=mn-pd,u1=mx+pd;
-    x=v=>L+(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);
-    const raw=(u1-u0)/Math.max(1,Math.floor((Rr-L)/40)),e=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(k=>k*e).find(k=>k>=raw);
-    const tk=v=>{const a=Math.abs(v),t=a>=1000?(+(a/1000).toPrecision(3))+'k':String(+a.toPrecision(3));return (v<0?'−':'')+t;};
-    ticks=[];for(let v=Math.ceil(u0/step)*step;v<=u1;v+=step)ticks.push([Math.abs(v)<step/2?0:v,tk(Math.abs(v)<step/2?0:v)]);ref=0;
+    ({x,ticks}=linAxis(vals,L,Rr));ref=0;
   }
   ticks.forEach(([v,t])=>{
     el('line',{x1:x(v),x2:x(v),y1:top0-4,y2:H-4,stroke:v===ref?C.trend:C.grid,'stroke-width':v===ref?1.5:1,opacity:v===ref?.6:1},svg);
@@ -654,34 +661,41 @@ function crank(){
   const v=VIEW==='national'&&HAS_NAT?'national':'global',RS=CT.res[v],k=refKey();
   const card=host.closest('.bvr-card'),above=!!card&&card.dataset.o==='above';
   const gOf=c=>RS[c]&&RS[c].refs&&RS[c].refs[MECFS]&&(RS[c].refs[MECFS][k]||RS[c].refs[MECFS].common);
-  const list=CT.countries.map(([c])=>c).filter(c=>c!=='WORLD'&&gOf(c)).map(c=>({c,g:gOf(c),n:CT.n[c][all.i]}));
+  // g: [value, 90% low, 90% high, rank], as a ratio (trend ÷ actual) or absolute (trend − actual, papers a year)
+  const AB=!!card&&card.dataset.a==='1';
+  const pick=r=>AB?[r[6],r[4],r[5],r[7]]:r.slice(0,4);
+  const list=CT.countries.map(([c])=>c).filter(c=>c!=='WORLD'&&gOf(c)).map(c=>({c,g:pick(gOf(c)),n:CT.n[c][all.i]}));
   const none=CT.countries.filter(([c])=>c!=='WORLD'&&!gOf(c)).map(([,n])=>n);
-  const s=$('bvr-s-ctry');if(s)s.textContent=`Trend ÷ actual papers. ${v==='national'?'National':'Global'} burden. Bars: 90% range.`;
-  {const X=ctx('papers',true),w=X.me,o=all.papers.ref[X.k];list.push({c:'WORLD',g:[w.sf,o[2],o[3],X.rankAll(w)],n:Math.round(all.papers.n*5)});}
+  const s=$('bvr-s-ctry');if(s)s.textContent=`${AB?'Trend − actual, papers a year':'Trend ÷ actual papers'}. ${v==='national'?'National':'Global'} burden. Bars: 90% range.`;
+  {const X=ctx('papers',true,AB),w=X.me,o=all.papers.ref[X.k];list.push({c:'WORLD',g:AB?[w.ab,o[4],o[5],X.rankAll(w)]:[w.sf,o[2],o[3],X.rankAll(w)],n:Math.round(all.papers.n*5)});}
   list.sort((a,b)=>above?a.g[0]-b.g[0]:b.g[0]-a.g[0]);
+  if(card)card.dataset.dl='mecfs-shortfall-by-country'+(AB?'-absolute':'');
   const [hd,hs]=hdr(host,W,28);sortBtn(host,hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':'ME/CFS shortfall by country'},host);
   const nameOf=c=>c==='WORLD'?'All countries':CNAME[c];
   const meas=el('text',{'font-size':fs,'font-weight':650},svg);
   const nameW=Math.max(...list.map(o=>{meas.textContent=nameOf(o.c);return meas.getComputedTextLength();}));meas.remove();
-  const valW=narrow?44:52,L=nameW+14,Rr=W-valW-12,top0=28,rh=sq?Math.max(26,Math.min(34,(dlx(host)+26*30)/list.length)):(narrow?27:29);
+  const valW=AB?(narrow?54:62):(narrow?44:52),L=nameW+14,Rr=W-valW-12,top0=28,rh=sq?Math.max(26,Math.min(34,(dlx(host)+26*30)/list.length)):(narrow?27:29);
   const H=top0+list.length*rh+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const lo=Math.min(1,...list.map(o=>o.g[1])),hi=Math.max(...list.map(o=>o.g[2]));
-  const d0=Math.log10(lo/1.15),d1=Math.log10(Math.min(hi*1.1,500));
-  const x=val=>L+(Math.log10(Math.max(val,Math.pow(10,d0)))-d0)/(d1-d0)*(Rr-L);
-  const ticks=logTicks(d0,d1,Rr-L,32);
-  ticks.forEach(t=>{el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:t===1?C.trend:C.grid,'stroke-width':t===1?1.5:1,opacity:t===1?.6:1},svg);
-    el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:t===1?C.ink2:C.muted},hs).textContent=t+'×';});
+  let x,ticks,ref,cap=Infinity;
+  if(!AB){const lo=Math.min(1,...list.map(o=>o.g[1])),hi=Math.max(...list.map(o=>o.g[2]));
+    const d0=Math.log10(lo/1.15),d1=Math.log10(Math.min(hi*1.1,500));cap=Math.pow(10,d1);
+    x=val=>L+(Math.log10(Math.max(val,Math.pow(10,d0)))-d0)/(d1-d0)*(Rr-L);
+    ticks=logTicks(d0,d1,Rr-L,32).map(t=>[t,t+'×']);ref=1;}
+  else{({x,ticks}=linAxis(list.flatMap(o=>[o.g[0],o.g[1],o.g[2]]),L,Rr));ref=0;}
+  const fv=v=>AB?fmtAbs(v):fmtX(v);
+  ticks.forEach(([t,lb])=>{el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:t===ref?C.trend:C.grid,'stroke-width':t===ref?1.5:1,opacity:t===ref?.6:1},svg);
+    el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:t===ref?C.ink2:C.muted},hs).textContent=lb;});
   const tip=mkTip(host);
   list.forEach((o,i)=>{
     const cy=top0+i*rh+rh/2,sel=o.c===CODE,wd=o.c==='WORLD',eu=o.c==='EU';
     if(sel)el('rect',{x:0,y:cy-rh/2+1,width:W,height:rh-2,rx:6,fill:'rgba(255,255,255,0.07)'},svg);
     const t=el('text',{x:nameW+4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd||eu?650:400},svg);t.textContent=nameOf(o.c);t.style.fill=sel||wd||eu?C.ink:C.ink2;
-    el('line',{x1:x(o.g[1]),x2:x(Math.min(o.g[2],Math.pow(10,d1))),y1:cy,y2:cy,stroke:wd?C.ink:C.coral,'stroke-width':6,opacity:.35,'stroke-linecap':'round'},svg);
+    el('line',{x1:x(o.g[1]),x2:x(Math.min(o.g[2],cap)),y1:cy,y2:cy,stroke:wd?C.ink:C.coral,'stroke-width':6,opacity:.35,'stroke-linecap':'round'},svg);
     el('circle',{cx:x(o.g[0]),cy,r:sel?6.5:5,fill:wd?C.ink:C.coral,stroke:C.bg,'stroke-width':1},svg);
-    const vt=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?700:400},svg);vt.textContent=fmtX(o.g[0]);vt.style.fill=sel||wd||eu?C.ink:C.ink2;
+    const vt=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd?700:400},svg);vt.textContent=fv(o.g[0]);vt.style.fill=sel||wd||eu?C.ink:C.ink2;
     const hr=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
-    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>Shortfall:</span> ${fmtX(o.g[0])} <span>(90% range ${+o.g[1].toPrecision(2)}–${+o.g[2].toPrecision(2)})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(inN(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
+    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>${AB?'Absolute shortfall':'Shortfall'}:</span> ${fv(o.g[0])}${AB?' a year':''} <span>(90% range ${AB?fmtAbs(o.g[1])+' to '+fmtAbs(o.g[2]):+o.g[1].toPrecision(2)+'–'+(+o.g[2].toPrecision(2))})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(inN(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
     hr.addEventListener('click',on);  // a tap shows the details; picking a country is done in the scatter plot
   });
 }
