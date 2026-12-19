@@ -369,8 +369,14 @@ related terms, trend value, shortfall with 90% range, rank):
 test 1; tagged or not), the rate ratio is the DALY rate of the 22 high-income countries pooled ÷ the world rate (GBD
 2023, all ages; `match_check.rule8(None)`). Below 0.90 (cut chosen by the user) the burden becomes world DALYs × ratio,
 and the shortfall is measured against the same trend as on the chart, not refitted. 0.90 or more: not adjusted (only
-hepatitis C, 1.06). Points only, no 90% range for the adjusted value. Rank after adjustment: with only that disease
-adjusted.
+hepatitis C, 1.06). The adjusted 90% range (v122) comes from `shortfalls.py`: in the same 4,000 draws, the trend at the
+drawn burden × ratio (row field `fx`, against each of the three trends; `fxr` = the ratio). No earlier number moved
+(checked: the JSON is identical without the new keys). It does not include uncertainty in the ratio itself. Rank after
+adjustment on the card: with only that disease adjusted.
+
+The shortfall list on the 173-disease page has an "As it is / Adjust for fixes" switch (v122, user's request): all 27
+adjusted diseases at once, with their `fx` numbers, drawn as rings; all countries only (a country's national burden
+already has its own rates). A shortfall of 0 gets a lane of its own left of the log axis.
 
 Papers: 27 adjusted, 25 below the trend as they are, 8 after (presbyopia 20.5× → 9.0×, iodine deficiency 8.9× → 4.2×,
 scabies 7.3× → 2.9×, trichomoniasis 3.4× → 2.8×, iron deficiency 5.0× → 2.5×, hepatitis A 5.0× → 1.4×, neonatal jaundice

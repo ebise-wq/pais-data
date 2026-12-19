@@ -7,16 +7,21 @@
 .fxa-text p, .fxa-text li { font-size: 0.95rem; color: var(--ink2, #a7bdb2); }
 .fxa-text ul { padding-left: 1.1rem; margin: 0.3rem 0 0.6rem; }
 .fxa-text li { margin-bottom: 0.35rem; }
-.fxa-tw { overflow: auto; margin-top: 0.4rem; max-height: max(260px, calc(100svh - 14rem)); }
-.fxa-text table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
-.fxa-text th, .fxa-text td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
-.fxa-text td:nth-child(2) { white-space: normal; min-width: 12rem; }
-.fxa-text thead th, .fxa-text tr:first-child th { position: sticky; top: 0; background: #18332b; z-index: 2; }
-/* frozen first column: opaque and wrapping (see CLAUDE.md, tables on phones) */
-.fxa-text th:first-child, .fxa-text td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; background: #18332b;
-  box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
-.fxa-text tr:first-child th:first-child { z-index: 3; }
-@media (min-width: 700px) { .fxa-text th:first-child, .fxa-text td:first-child { width: 14rem; } }
+.fxa-tw { overflow: auto; margin-top: 0.4rem; max-height: max(260px, min(34rem, calc(100svh - 14rem)));
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+.fxa-text table { border-collapse: collapse; font-size: 0.9rem; width: 100%; font-variant-numeric: tabular-nums; }
+.fxa-text th, .fxa-text td { padding: 0.4rem 0.3rem; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+.fxa-text th { font-weight: 600; color: var(--ink); white-space: normal; vertical-align: bottom; }
+.fxa-text small { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+.fxa-text thead th { position: sticky; top: 0; background: #18332b; z-index: 2; box-shadow: inset 0 -1px 0 var(--line); }
+/* first column: name, then the fix; wraps (the table fits a phone, so no sideways scroll) */
+.fxa-text th:first-child, .fxa-text td:first-child { text-align: left; white-space: normal; padding-left: 0; }
+.fxa-text td:first-child small { margin-top: 0.1rem; line-height: 1.35; }
+.fxa-text td:not(:first-child) { font-size: 0.86rem; }
+.fxa-text th:last-child, .fxa-text td:last-child { padding-right: 0.15rem; }
+.fxa-tg { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f0dc6e; vertical-align: 1px; margin-left: 2px; }
+.fxa-tnote { font-size: 0.85rem !important; margin: 0.35rem 0 0.8rem; }
+@media (min-width: 700px) { .fxa-text th, .fxa-text td { padding: 0.4rem 0.7rem; } }
 </style>
 <div class="fxa-page">
 <!-- include:expanded/fix_card.html -->
@@ -54,6 +59,8 @@
     caveats), its ratio is probably too high.</li>
   </ul>
   <div class="fxa-tw"><table id="fxa-tbl"></table></div>
+  <p class="fxa-tnote">Rate ratio: the DALY rate of 22 high-income countries ÷ the world rate. Shortfall adjusted below
+  0.90. <i class="fxa-tg"></i> Tagged “A fix exists” on the 173-disease page (ratio under 0.1).</p>
   <h3>Caveats</h3>
   <ul>
     <li>The rates are for all ages, not age-standardised (the GBD files used here have no age-standardised rates).
@@ -63,8 +70,8 @@
     behaviour and how often people are tested all play a part.</li>
     <li>The trend is the same as on the 173-disease page and is not refitted. It still includes these diseases at their
     world burden.</li>
-    <li>The adjusted shortfall is a single number, without a 90% range. The range of the shortfall as it is shows in the
-    pop-up.</li>
+    <li>The 90% range of the adjusted shortfall (in the pop-up) comes from the same draws as the range as it is, with the
+    burden at high-income rates. It does not include any uncertainty in the rate ratio itself.</li>
     <li>Rank after adjustment: among the 173 diseases and All ME/CFS, with only that one disease adjusted.</li>
   </ul>
 </div>

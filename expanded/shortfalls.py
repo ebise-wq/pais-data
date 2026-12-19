@@ -13,7 +13,9 @@ Which trend each row is measured against (log10 count on log10 DALYs, least squa
 These are the default fields (t, sf, p5, p95, rank). On the page every row is measured against the trend the reader
 selects, so `ref` holds [trend, shortfall, p5, p95, g5, g95] against each of the three fits for every row ("own" = the
 low-income diseases alone). g5-g95 is the 90% range of the absolute shortfall (trend - actual, papers or trials a year),
-from the same draws as the ratio's range (added 2026-12-19; no other number moved).
+from the same draws as the ratio's range (added 2026-12-19; no other number moved). For the diseases with a fix whose
+high-income rate is below 0.90 of the world rate, `fx` holds the same six numbers with the burden at high-income rates
+(row field `fxr` = the ratio), for the list's "Adjust for fixes" option.
 
 90% ranges: 4,000 draws, each with a bootstrap resample of the diseases behind the trend, every row's burden drawn
 from a lognormal fitted to its interval (GBD 95% UI; ME/CFS model 90% range), and its count drawn from
@@ -48,6 +50,13 @@ com = np.array([r["kind"] == "c" and not r["gh"] for r in R])
 d = np.array([r["d"] for r in R]); lo = np.array([r["lo"] for r in R]); hi = np.array([r["hi"] for r in R])
 sig = np.log(hi / lo) / (2 * np.where(grp, Z["90"], Z["95"]))
 SETS = {"common": com, "all": com | low, "own": low}
+# Diseases with a fix (expanded/fix_adjust.py, user's choice 2026-12-19): where the DALY rate of 22 high-income countries
+# is below 0.90 of the world rate, the page's shortfall list can show the shortfall at that burden (world DALYs x
+# ratio). Trend at the adjusted burden from the same fits and draws as above (no extra random numbers, so no earlier
+# number moves); the trend is not refitted.
+FIX_CUT = 0.90
+_r8 = MC.rule8(None)
+FXR = np.array([_r8[r["label"]][0] if r["label"] in _r8 and _r8[r["label"]][0] < FIX_CUT else np.nan for r in R])
 
 
 def fit(x, y):
@@ -91,10 +100,19 @@ def run(metric, noise=True, single=False):
         aa, bb = fit(np.take_along_axis(xs, B, 1), np.take_along_axis(ys, B, 1))
         T = 10 ** (aa[:, None] + bb[:, None] * xs)
         s, g = T / nn, T - nn   # ratio and absolute shortfall (trend - actual, a year) from the same draws
+        fx = {}
+        for i in np.where(~np.isnan(FXR))[0]:
+            if FXR[i] > 0:
+                ta = 10 ** (a + b * np.log10(d[i] * FXR[i]))
+                Ta = 10 ** (aa + bb * np.log10(dd[:, i] * FXR[i]))
+            else:   # no burden at high-income rates: trend 0
+                ta, Ta = 0.0, np.zeros(DRAWS)
+            sa, ga = Ta / nn[:, i], Ta - nn[:, i]
+            fx[i] = [float(ta), float(ta / n[i]), *np.percentile(sa, [5, 95]), *np.percentile(ga, [5, 95])]
         r2 = 1 - ((y[idx] - a - b * x[idx]) ** 2).sum() / ((y[idx] - y[idx].mean()) ** 2).sum()
         out[name] = {"a": float(a), "b": float(b), "r2": float(r2), "t": trend, "sf": trend / n,
                      "p5": np.percentile(s, 5, 0), "p95": np.percentile(s, 95, 0),
-                     "g5": np.percentile(g, 5, 0), "g95": np.percentile(g, 95, 0)}
+                     "g5": np.percentile(g, 5, 0), "g95": np.percentile(g, 95, 0), "fx": fx}
     return out
 
 
@@ -159,6 +177,14 @@ if __name__ == "__main__":
             r[metric]["ref"] = {k: [round(float(o["t"][i]), 1), round(float(o["sf"][i]), 3), round(float(o["p5"][i]), 3),
                                     round(float(o["p95"][i]), 3), round(float(o["g5"][i]), 1), round(float(o["g95"][i]), 1)]
                                 for k, o in res.items()}
+            # diseases with a fix, ratio below FIX_CUT: the same six numbers at the adjusted burden
+            if i in res["common"]["fx"]:
+                r[metric]["fx"] = {k: [round(float(v), 1) if j in (0, 4, 5) else round(float(v), 4)
+                                       for j, v in enumerate(o["fx"][i])] for k, o in res.items()}
+        for i, r in enumerate(R):
+            r.pop("fxr", None)
+            if not np.isnan(FXR[i]):
+                r["fxr"] = round(float(FXR[i]), 4)   # high-income rate / world rate (below FIX_CUT)
         g = r = R[me][metric]
         print(f"{metric}: All ME/CFS {g['sf']:.1f}x ({g['p5']:.1f}-{g['p95']:.1f}), rank {g['rank']} of {int(has[~grp].sum()) + 1}; "
               f"common fit slope {fits[metric]['common']['b']}, R2 {fits[metric]['common']['r2']}")

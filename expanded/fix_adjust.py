@@ -9,7 +9,8 @@ Ratio: the DALY rate of the 22 high-income countries pooled ÷ the world rate, G
 Adjustment (user's choice, 2026-12-19): for a ratio below 0.90, the burden becomes world DALYs × ratio, the burden the
 world would have at high-income rates; the shortfall is then measured against the same trend as on the chart (the
 common worldwide trend; for the mainly low-income diseases the trend of all diseases), which is not refitted. A ratio
-of 0.90 or more is left as it is. Points only: the adjusted value has no 90% range.
+of 0.90 or more is left as it is. The adjusted 90% range comes from shortfalls.py (`fx`: the same draws, trend at
+the adjusted burden), so run that first.
 Rank: among the diseases and All ME/CFS, as on the shortfall list, with only this disease adjusted.
 """
 import json
@@ -47,8 +48,12 @@ def main():
             t_adj = 10 ** (f["a"] + f["b"] * math.log10(o["d_adj"])) if o["d_adj"] > 0 else 0.0
             sf_adj = t_adj / p["n"] if adj else p["sf"]
             others = [q[m]["sf"] for q in pool if q is not r and q[m].get("n") is not None]
+            fx = p.get("fx", {}).get("all" if r.get("gh") else "common")   # same fit and draws (shortfalls.py)
+            if adj:
+                assert fx and abs(fx[1] - sf_adj) <= 1e-3 * max(1, sf_adj), (lab, m, fx, sf_adj)
             o[m] = {"n": p["n"], "t": p["t"], "sf": p["sf"], "p5": p["p5"], "p95": p["p95"], "rank": p["rank"],
                     "t_adj": round(t_adj, 2) if adj else p["t"], "sf_adj": round(sf_adj, 4),
+                    "p5_adj": fx[2] if adj else p["p5"], "p95_adj": fx[3] if adj else p["p95"],
                     "rank_adj": 1 + sum(v > sf_adj for v in others), "of": len(others) + 1}
         out.append(o)
     out.sort(key=lambda o: o["ratio"])

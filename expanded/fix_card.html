@@ -16,6 +16,13 @@
 .fxa-legend i.ho { background: transparent; box-shadow: inset 0 0 0 2px #e9efe9; }
 .fxa-legend i.fi { background: #e9efe9; }
 .fxa-plot { position: relative; width: 100%; }
+/* the list scrolls inside a panel no taller than the screen; the axis numbers stay pinned at its top */
+.fxa-scroll { max-height: max(260px, min(32rem, calc(100vh - 20rem))); max-height: max(260px, min(32rem, calc(100svh - 20rem)));
+  overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+.fxa-hdr { position: sticky; top: 0; z-index: 3; background: rgba(25, 52, 44, 0.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
+.fxa-hdr svg { display: block; }
+.dl-sq .fxa-scroll { max-height: none; overflow: visible; }
+.dl-capturing .fxa-hdr { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fxa-card svg { display: block; max-width: 100%; overflow: visible; }
 .fxa-card svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
 .fxa-tip { position: absolute; pointer-events: none; background: #0c2620; border: 1px solid var(--line); border-radius: 10px;
@@ -29,12 +36,12 @@
 .dl-capturing .fxa-sub { font-size: 1.05rem !important; }
 .dl-capturing .fxa-legend { font-size: 1rem !important; }
 </style>
-<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v1">
+<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v2">
   <h3>Diseases with a fix</h3>
   <p class="fxa-sub" id="fxa-s"></p>
   <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
   <div class="fxa-legend"><span><i class="fi"></i>As it is</span><span><i class="ho"></i>At high-income rates</span><span><i style="background:#f0dc6e"></i>“A fix exists” (under 0.1)</span><span><i style="background:#9fd8b5"></i>0.1 to 0.9</span><span><i style="background:#7e978b"></i>Not adjusted</span></div>
-  <div class="fxa-plot" id="fxa-p"></div>
+  <div class="fxa-plot fxa-scroll" id="fxa-p"></div>
   <p class="fxa-more"><a href="fix-exists.html">The fixes, and how the adjustment works →</a></p>
 </div>
 <script>
@@ -49,6 +56,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fX=v=>v===0?'0':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
 const fD=v=>v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1e3?(+(v/1e3).toPrecision(3))+'k':String(Math.round(v));
 const fN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
+const rg=(a,b)=>`90% range ${+(+a).toPrecision(2)}–${+(+b).toPrecision(2)}`;
 const pct=r=>r===0?'0%':r<0.01?'under 1%':Math.round(r*100)+'%';
 const col=o=>!o.adj?C.grey:o.tag?C.fix:C.mint;
 function draw(){
@@ -58,6 +66,8 @@ function draw(){
   card.dataset.dl='fix-adjusted-'+m;
   const rows=FX.rows.filter(o=>o[m]).sort((a,b)=>b[m].sf-a[m].sf);
   if(sub)sub.textContent=`${m==='papers'?'Papers':'Trials'}. ${rows.length} diseases with a cheap, proven fix. Burden adjusted below a rate ratio of ${FX.cut.toFixed(2)}.`;
+  const hd=document.createElement('div');hd.className='fxa-hdr';hd.style.height='28px';hd.style.marginBottom='-28px';host.appendChild(hd);
+  const hs=el('svg',{width:W,height:28,viewBox:`0 0 ${W} 28`,'aria-hidden':'true'},hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of ${rows.length} diseases with a fix, as it is and at high-income rates`},host);
   const meas=el('text',{'font-size':fs},svg),tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
   const colMax=Math.round(W*(narrow?0.32:0.3));
@@ -77,10 +87,10 @@ function draw(){
     if(t===1||ticks.every(u=>Math.abs(x(u)-x(t))>=34))ticks.push(t);}   // labels at least 34px apart; 1× always
   for(let j=ticks.length-1;j>0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(1))<34)ticks.splice(j,1);
   if(zero)for(let j=ticks.length-1;j>=0;j--)if(ticks[j]!==1&&x(ticks[j])-Z<26)ticks.splice(j,1);
-  if(zero){el('text',{x:Z,y:top0-12,'text-anchor':'middle','font-size':13,fill:C.muted},svg).textContent='0';
+  if(zero){el('text',{x:Z,y:top0-10,'text-anchor':'middle','font-size':13,fill:C.muted},hs).textContent='0';
     el('line',{x1:Z,x2:Z,y1:top0-4,y2:H-4,stroke:C.grid,'stroke-dasharray':'2 4'},svg);}
   ticks.forEach(t=>{const one=t===1;el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:one?C.trend:C.grid,'stroke-width':one?1.5:1,opacity:one?.6:1},svg);
-    el('text',{x:x(t),y:top0-12,'text-anchor':'middle','font-size':13,fill:one?C.ink2:C.muted},svg).textContent=(+t.toPrecision(1))+'×';});
+    el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:one?C.ink2:C.muted},hs).textContent=(+t.toPrecision(1))+'×';});
   const tip=document.createElement('div');tip.className='fxa-tip';host.appendChild(tip);
   rows.forEach((o,i)=>{
     const p=o[m],cy=ys[i]+rh[i]/2,c=col(o),ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
@@ -98,20 +108,29 @@ function draw(){
         `<span>Rate in high-income countries:</span> ${pct(o.ratio)} of the world rate<br>`+
         `<span>Burden:</span> ${fD(o.d)} DALYs`+(o.adj?` <span>→ at high-income rates</span> ${fD(o.d_adj)}`:'')+`<br>`+
         `<span>${unit} a year:</span> ${fN(p.n)} <span>(trend ${fN(p.t)}`+(o.adj?` → ${fN(p.t_adj)}`:'')+`)</span><br>`+
-        `<span>Shortfall:</span> ${fX(p.sf)} <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`+(o.adj?` → ${fX(p.sf_adj)}`:' <span>(not adjusted: ratio 0.9 or more)</span>')+`<br>`+
+        `<span>Shortfall:</span> ${fX(p.sf)} <span>(${rg(p.p5,p.p95)})</span>`+(o.adj?`<br><span>At high-income rates:</span> ${fX(p.sf_adj)}`+(p.sf_adj>0?` <span>(${rg(p.p5_adj,p.p95_adj)})</span>`:''):' <span>(not adjusted: ratio 0.9 or more)</span>')+`<br>`+
         `<span>Rank:</span> ${p.rank}`+(o.adj?` → ${p.rank_adj}`:'')+` <span>of ${p.of}</span>`+(o.tag?`<br><span>Tagged “A fix exists” on the 173-disease page</span>`:'');
       tip.style.display='block';const tw2=tip.offsetWidth,th=tip.offsetHeight;let l=x(p.sf)-tw2/2;l=Math.max(2,Math.min(W-tw2-2,l));
-      let tp=cy-th-12;if(tp<0)tp=cy+16;tip.style.left=l+'px';tip.style.top=tp+'px';});
+      let tp=cy-th-12;if(tp<host.scrollTop+30)tp=cy+16;tip.style.left=l+'px';tip.style.top=tp+'px';});
     hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
   });
 }
+// the yellow dot (tagged "A fix exists") stays on the line of the name's last word
+const nameTag=o=>{const t=esc(o.label);if(!o.tag)return t;const k=t.lastIndexOf(' ');
+  return `${t.slice(0,k+1)}<span style="white-space:nowrap">${t.slice(k+1)} <i class="fxa-tg" title="Tagged “A fix exists”"></i></span>`;};
 function table(tb){
-  const r=FX.rows.slice().sort((a,b)=>a.ratio-b.ratio),f=v=>v==null?'–':fX(v);
-  tb.innerHTML='<tr><th>Disease</th><th>Fix</th><th>High-income rate ÷ world rate</th><th>Tagged</th><th>Papers: as is</th><th>adjusted</th><th>Trials: as is</th><th>adjusted</th></tr>'+
-    r.map(o=>`<tr><td>${esc(o.label)}</td><td style="text-align:left">${esc(o.fix)}</td><td>${o.ratio.toFixed(o.ratio<0.01?4:2)}</td><td>${o.tag?'yes':''}</td>`+
-      `<td>${f(o.papers&&o.papers.sf)}</td><td>${o.adj?f(o.papers&&o.papers.sf_adj):'–'}</td><td>${f(o.trials&&o.trials.sf)}</td><td>${o.adj&&o.trials?f(o.trials.sf_adj):'–'}</td></tr>`).join('');}
+  // four columns, so it fits a phone without scrolling sideways: the fix sits under the name, the adjusted shortfall
+  // under the one as it is
+  const r=FX.rows.slice().sort((a,b)=>a.ratio-b.ratio);
+  const cell=(o,p)=>!p?'–':fX(p.sf)+(o.adj?`<small>→ ${fX(p.sf_adj)}</small>`:'');
+  tb.innerHTML='<thead><tr><th>Disease and fix</th><th>Rate ratio</th><th>Papers<small>→ adjusted</small></th><th>Trials<small>→ adjusted</small></th></tr></thead><tbody>'+
+    r.map(o=>`<tr><td>${nameTag(o)}<small>${esc(o.fix)}</small></td>`+
+      `<td>${o.ratio===0?'0':o.ratio<0.01?'<0.01':o.ratio.toFixed(2)}</td><td>${cell(o,o.papers)}</td><td>${cell(o,o.trials)}</td></tr>`).join('')+'</tbody>';}
 card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{card.dataset.m=b.dataset.m;draw();}));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))card.querySelectorAll('.fxa-tip').forEach(t=>t.style.display='none');});
+// pop-ups close when the list or the page scrolls
+const hideTip=()=>card.querySelectorAll('.fxa-tip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
+host.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('scroll',hideTip,{passive:true});
 let lw=0;window.addEventListener('resize',()=>{const w=host.clientWidth;if(w!==lw){lw=w;draw();}});
 draw();lw=host.clientWidth;
 // the table of fixes (own page only) sits below this script: fill it once the page has loaded
