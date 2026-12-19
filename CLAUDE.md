@@ -453,6 +453,11 @@
 - Download age-standardised DALY rates (GBD 2023, 2023, both sexes) for the 22 high-income countries and the world, for
   the causes in `match_check.FIX`, so the "Diseases with a fix" ratios (and rule 8, test 2) don't depend on age
   structure. Until then the page says the rates are for all ages (2026-12-19).
+- Download YLDs and YLLs (GBD 2023, global, 2023, both sexes, all ages, Number) for all causes of the 173 diseases, to
+  test properly whether diseases that cause mostly disability sit below the research trend as a group (2026-12-19).
+  A rough check with deaths per DALY (deaths are already in `gbd/`) found: papers, the 49 diseases with under 0.5
+  deaths per 1,000 DALYs have a median shortfall of 2.3× against 0.96× for the rest (Spearman −0.41); trials, no
+  difference in medians (1.17× both; Spearman −0.24).
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
