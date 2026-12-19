@@ -378,6 +378,11 @@ The shortfall list on the 173-disease page has an "As it is / Adjust for fixes" 
 adjusted diseases at once, with their `fx` numbers, drawn as rings; all countries only (a country's national burden
 already has its own rates). A shortfall of 0 gets a lane of its own left of the log axis.
 
+The fix page also lists the 10 diseases that failed test 1 (`match_check.NOT_FIX`, the reasons written down with rule 8;
+v124, user's request after asking about malaria), with the same rate ratio and their shortfall as it is, not adjusted
+(`considered` in the JSON). Malaria (ratio about 0), lymphatic filariasis and trichuriasis would pass test 2 easily;
+tuberculosis, HIV and gonorrhoea are above their papers trend already.
+
 Papers: 27 adjusted, 25 below the trend as they are, 8 after (presbyopia 20.5× → 9.0×, iodine deficiency 8.9× → 4.2×,
 scabies 7.3× → 2.9×, trichomoniasis 3.4× → 2.8×, iron deficiency 5.0× → 2.5×, hepatitis A 5.0× → 1.4×, neonatal jaundice
 4.8× → 1.1×, malnutrition 1.8× → 1.04×). Trials: 26 adjusted (measles has no trial figure), 24 below as they are, 6 after.

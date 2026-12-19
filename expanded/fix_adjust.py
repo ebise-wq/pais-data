@@ -12,6 +12,8 @@ common worldwide trend; for the mainly low-income diseases the trend of all dise
 of 0.90 or more is left as it is. The adjusted 90% range comes from shortfalls.py (`fx`: the same draws, trend at
 the adjusted burden), so run that first.
 Rank: among the diseases and All ME/CFS, as on the shortfall list, with only this disease adjusted.
+"considered": the diseases that failed test 1 (match_check.NOT_FIX), with the reason, the same rate ratio and their
+shortfall as it is; not adjusted (fix page, "Considered but not counted as a fix").
 """
 import json
 import math
@@ -37,7 +39,7 @@ def main():
     for lab, (ratio, measure) in r8.items():
         r = rows[lab]
         adj = ratio < CUT
-        o = {"label": lab, "short": r["short"], "low": bool(r.get("gh")), "fix": measure, "ratio": round(ratio, 4),
+        o = {"label": lab, "short": r["short"], "low": bool(r.get("gh")), "fix": measure, "ratio": float(f"{ratio:.3g}"),
              "adj": adj, "tag": bool(r.get("fix")), "d": r["d"], "d_adj": r["d"] * ratio if adj else r["d"]}
         for m in ("papers", "trials"):
             p = r[m]
@@ -57,7 +59,14 @@ def main():
                     "rank_adj": 1 + sum(v > sf_adj for v in others), "of": len(others) + 1}
         out.append(o)
     out.sort(key=lambda o: o["ratio"])
-    json.dump({"cut": CUT, "rows": out, "note": "ratio: DALY rate of 22 high-income countries / world rate, GBD 2023, "
+    cons = []
+    for lab, (ratio, why) in M.rule8(None, M.NOT_FIX).items():
+        r = rows[lab]
+        cons.append({"label": lab, "short": r["short"], "low": bool(r.get("gh")), "why": why, "ratio": float(f"{ratio:.3g}"),
+                     **{m: ({"sf": r[m]["sf"], "p5": r[m]["p5"], "p95": r[m]["p95"]} if r[m].get("n") is not None
+                            else None) for m in ("papers", "trials")}})
+    cons.sort(key=lambda o: o["ratio"])
+    json.dump({"cut": CUT, "rows": out, "considered": cons, "note": "ratio: DALY rate of 22 high-income countries / world rate, GBD 2023, "
                "all ages; adjusted burden = world DALYs x ratio when the ratio is below the cut"},
               open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     for o in out:

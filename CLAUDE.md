@@ -231,7 +231,8 @@
   draws (`fx` [t, sf, p5, p95, g5, g95], row `fxr`), so the card's pop-up has a 90% range; the shortfall list has an
   "As it is / Adjust for fixes" switch (`FXA`, `ctx(m, world, abs, fxa)`, all countries only; rings; a "0" lane on the
   log axis; file names get "-fix-adjusted"). The card's list scrolls in a panel with the axis pinned (`.fxa-scroll`,
-  `.fxa-hdr`); the page's table has four columns (fix under the name, adjusted under as is) so it fits a phone.
+  `.fxa-hdr`); the page's table has four columns (fix under the name, adjusted under as is) so it fits a phone. v124: a second
+  table, "Considered but not counted as a fix" (`match_check.NOT_FIX`, test-1 failures with reasons; `considered` in the JSON).
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.

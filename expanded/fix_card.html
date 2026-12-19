@@ -119,6 +119,7 @@ function draw(){
 // the yellow dot (tagged "A fix exists") stays on the line of the name's last word
 const nameTag=o=>{const t=esc(o.label);if(!o.tag)return t;const k=t.lastIndexOf(' ');
   return `${t.slice(0,k+1)}<span style="white-space:nowrap">${t.slice(k+1)} <i class="fxa-tg" title="Tagged “A fix exists”"></i></span>`;};
+const rr=v=>v===0?'0':v<0.01?'<0.01':v.toFixed(2);
 function table(tb){
   // four columns, so it fits a phone without scrolling sideways: the fix sits under the name, the adjusted shortfall
   // under the one as it is
@@ -126,7 +127,12 @@ function table(tb){
   const cell=(o,p)=>!p?'–':fX(p.sf)+(o.adj?`<small>→ ${fX(p.sf_adj)}</small>`:'');
   tb.innerHTML='<thead><tr><th>Disease and fix</th><th>Rate ratio</th><th>Papers<small>→ adjusted</small></th><th>Trials<small>→ adjusted</small></th></tr></thead><tbody>'+
     r.map(o=>`<tr><td>${nameTag(o)}<small>${esc(o.fix)}</small></td>`+
-      `<td>${o.ratio===0?'0':o.ratio<0.01?'<0.01':o.ratio.toFixed(2)}</td><td>${cell(o,o.papers)}</td><td>${cell(o,o.trials)}</td></tr>`).join('')+'</tbody>';}
+      `<td>${rr(o.ratio)}</td><td>${cell(o,o.papers)}</td><td>${cell(o,o.trials)}</td></tr>`).join('')+'</tbody>';}
+// the diseases that failed test 1: reason under the name, shortfall as it is (not adjusted)
+function table2(tb){
+  const f=p=>p?fX(p.sf):'–';
+  tb.innerHTML='<thead><tr><th>Disease and why not</th><th>Rate ratio</th><th>Papers</th><th>Trials</th></tr></thead><tbody>'+
+    FX.considered.map(o=>`<tr><td>${esc(o.label)}<small>${esc(o.why)}</small></td><td>${rr(o.ratio)}</td><td>${f(o.papers)}</td><td>${f(o.trials)}</td></tr>`).join('')+'</tbody>';}
 card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{card.dataset.m=b.dataset.m;draw();}));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))card.querySelectorAll('.fxa-tip').forEach(t=>t.style.display='none');});
 // pop-ups close when the list or the page scrolls
@@ -135,7 +141,7 @@ host.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('
 let lw=0;window.addEventListener('resize',()=>{const w=host.clientWidth;if(w!==lw){lw=w;draw();}});
 draw();lw=host.clientWidth;
 // the table of fixes (own page only) sits below this script: fill it once the page has loaded
-const fill=()=>{const tb=document.getElementById('fxa-tbl');if(tb)table(tb);};
+const fill=()=>{const tb=document.getElementById('fxa-tbl');if(tb)table(tb);const t2=document.getElementById('fxa-tbl2');if(t2)table2(t2);};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
 })();
 </script>

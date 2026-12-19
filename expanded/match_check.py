@@ -499,6 +499,20 @@ FIX = {
 # (drugs do not reverse lymphoedema, which is most of the burden), malaria and gonorrhoea (drug resistance is a WHO
 # priority), tuberculosis (six-month treatment, resistance), HIV (lifelong treatment), hepatitis B (vaccine does not
 # help people already infected), cataract (surgery), cervical cancer (vaccine does not help women already infected).
+# The same list with its reasons, for the fix page's table (added 2026-12-19, after the ratios of FIX were seen; the
+# reasons are the ones written above).
+NOT_FIX = {
+ "Rheumatic heart disease": "established disease needs surgery; penicillin prevents new cases only",
+ "Trichuriasis": "albendazole cures about a third",
+ "Lymphatic filariasis": "drugs do not reverse lymphoedema, which is most of the burden",
+ "Malaria": "drug resistance is a WHO priority",
+ "Gonorrhea": "drug resistance is a WHO priority",
+ "Tuberculosis": "six-month treatment; drug resistance",
+ "HIV/AIDS": "lifelong treatment",
+ "Hepatitis B": "the vaccine does not help people already infected",
+ "Cataract": "needs surgery",
+ "Cervical cancer": "the vaccine does not help women already infected",
+}
 
 
 # ================================================================ counting (run after the lists above were committed)
@@ -954,9 +968,10 @@ HIC_NAMES = ["Austria", "Australia", "Belgium", "Canada", "Switzerland", "German
              "Norway", "New Zealand", "Poland", "Sweden", "United States of America"]
 
 
-def rule8(digits=3):
+def rule8(digits=3, cands=None):
     """Rule 8(2) for the FIX candidates: DALY rate of the 22 pooled / world rate, GBD 2023 (populations from
-    Number / Rate). Returns {disease: (ratio, tag)}; digits=None: the ratio unrounded (expanded/fix_adjust.py)."""
+    Number / Rate). Returns {disease: (ratio, measure)}; digits=None: the ratio unrounded (expanded/fix_adjust.py);
+    cands: another {disease: text} than FIX (e.g. NOT_FIX)."""
     import glob
     import build_data as B
     ds = B.diseases()
@@ -974,7 +989,7 @@ def rule8(digits=3):
     P = sum(pop(h) for h in HIC_NAMES)
     PG = pop("Global")
     out = {}
-    for lab, measure in FIX.items():
+    for lab, measure in (FIX if cands is None else cands).items():
         cs = ds[lab]["gbd"]
         hic = sum(V[(h, c, "Number")] for h in HIC_NAMES for c in cs) / P
         glo = sum(V[("Global", c, "Number")] for c in cs) / PG
