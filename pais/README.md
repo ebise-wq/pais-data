@@ -44,6 +44,8 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
   of patients and of the burden for both ME and Long COVID, since they overlap: post-COVID ME is in both. In the
   24 countries: ME 43% of patients and 65% of the burden, Long COVID 74% and 65%, post-COVID ME 20% and 31%
   (medians of 2,000 simulations). The line under the list about the simulations was removed.
+- v131 (user's choice): under the burden diagram, "Long COVID also carries ~65%: the two overlap in post-COVID
+  ME." (Long COVID's share of the diagram's burden, rounded to 5%, so it follows the region and the assumptions.)
 - The dysautonomia and MCAS view (a second tab with a 4-set Euler diagram) was removed for now; it is in
   git history before v129.
 

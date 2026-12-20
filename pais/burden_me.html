@@ -29,6 +29,8 @@
 .pme-hl em { font-style: normal; font-weight: 600; color: var(--sunset); }
 .pme-t { font-size: 0.88rem; color: var(--muted); line-height: 1.35; font-variant-numeric: tabular-nums; }
 .pme-poster svg { display: block; width: 100%; height: auto; }
+.pme-lc { margin: 2px 0 0; font: 500 clamp(14px, 3.6vw, 16px)/1.35 var(--f-display); color: var(--ink); }
+.pme-lc em { font-style: normal; font-weight: 600; color: var(--ocean, #9fd8b5); }
 .pme svg text { font-family: var(--f-body); }
 .pme-tog { display: inline-flex; justify-self: start; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--muted); cursor: pointer; }
 .pme-tog input { width: 16px; height: 16px; accent-color: var(--sunset); }
@@ -137,21 +139,22 @@
     </div>
   </div>
 
-  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="" data-dl-ver="v18" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="" data-dl-ver="v19" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3 id="pme-ttl">ME is about half of PAIS patients, but most of the PAIS disease burden</h3>
     <p class="pme-lede">Post-Acute Infection Syndromes · <span class="pme-where">24 high-income countries</span></p>
     <div class="pme-panels">
       <div class="pme-pn"><div class="pme-hd"><span class="pme-hl"><em id="pme-kN">–</em> of PAIS patients have ME</span><span class="pme-t" id="pme-tN"></span></div>
         <svg id="pme-vN" viewBox="0 0 380 304" role="img" aria-label="Euler diagram of PAIS patients by trigger and ME"></svg></div>
       <div class="pme-pn"><div class="pme-hd"><span class="pme-hl"><em id="pme-kB">–</em> of the PAIS disease burden is ME</span><span class="pme-t" id="pme-tB"></span></div>
-        <svg id="pme-vB" viewBox="0 0 380 304" role="img" aria-label="Euler diagram of PAIS disease burden by trigger and ME"></svg></div>
+        <svg id="pme-vB" viewBox="0 0 380 304" role="img" aria-label="Euler diagram of PAIS disease burden by trigger and ME"></svg>
+        <p class="pme-lc">Long COVID also carries <em id="pme-kL">–</em>: the two overlap in post-COVID ME.</p></div>
     </div>
   </div>
 
   <label class="pme-tog"><input type="checkbox" id="pme-hide" checked> Hide numbers</label>
 
   <!-- more:start -->
-  <div class="pme-poster" id="pme-rg" data-dl="pais-ranges-hic" data-dl-source="" data-dl-ver="v18" data-dl-skip=".pme-seg" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <div class="pme-poster" id="pme-rg" data-dl="pais-ranges-hic" data-dl-source="" data-dl-ver="v19" data-dl-skip=".pme-seg" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3>How sure are these numbers?</h3>
     <p class="pme-lede">Median and 90% range · <span class="pme-where">24 high-income countries</span><span id="pme-unit-l"></span></p>
     <div id="pme-rg-head"></div>
@@ -507,7 +510,7 @@ function r5(v){return "~"+Math.round(v/5)*5+"%"}
 function render1(T){
   const a=euler("vN",T,"n"),b=euler("vB",T,"b");
   const pN=a.meTot/a.all*100,pB=b.meTot/b.all*100,half=Math.abs(pN-50)<=4;
-  $("kN").textContent=half?"~Half":r5(pN);$("kB").textContent=r5(pB);
+  $("kN").textContent=half?"~Half":r5(pN);$("kB").textContent=r5(pB);$("kL").textContent=r5((T.LC.bMe+T.LC.bNo)/b.all*100);
   $("tN").textContent=hide?"":`${K(a.meTot)} of ${K(a.all)} of the population`;$("tB").textContent=hide?"":`${(b.meTot).toFixed(2)} of ${(b.all).toFixed(2)} healthy life-years lost per 100 people, each year`;
   $("ttl").innerHTML=`ME is <em>${half?"~half":r5(pN)}</em> of PAIS patients, but <em>${r5(pB)}</em> of the PAIS disease burden`;
   if(tb){R.forEach(r=>{$("b-"+r.id).innerHTML=r.on?`${N(r.daly)}<small>${P(r.daly/b.all*100)}</small>`:`<span class="pme-na">${N(r.daly)}</span>`;$("r-"+r.id).classList.toggle("pme-off",!r.on)});
