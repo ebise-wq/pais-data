@@ -174,6 +174,10 @@
   The WHO ICTRP analysis is a subsection of the 120-disease section this way.
 - An interactive's `"data"` can be a map `{"name": path}`; the fragment then gets an object of those
   tables (used by `clinicaltrials/per_year_interactive.html`).
+- A data path with `*` means the newest matching file by name (`load_data()`): the PAIS page reads
+  `global_burden/pais_draws_*.json`, which `me_model.py` writes with the date of its `OUT`, so a model rerun and a
+  rebuild update it (v129). The PAIS page (`pais/burden_me.html`, `pme-`) defaults to 24 high-income countries;
+  its editable table is folded at the bottom under a sticky strip with the two shares and mini diagrams.
 - Data files show in a collapsed block under each section's charts on its topic page.
 - A data entry with `"hidden": true` is catalogued but not shown: use it for pipeline inputs whose
   contents already appear in another table (e.g. `sex/sex_labels.csv`, `expanded/cleaned_counts_*.csv`).

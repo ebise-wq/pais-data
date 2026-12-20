@@ -637,5 +637,5 @@ for reg, acc in PAIS.items():
     keys = ["A", "B", "Lno", "Ad", "Bd", "Lnod"]
     pais_out[reg] = {"pop": acc["pop"], "med": {k: float(f"{np.median(acc[k]):.4g}") for k in keys},
                      "d": {k: sig3(acc[k][::N // 2000][:2000]) for k in keys}}
-json.dump(pais_out, open(os.path.join(HERE, "pais_draws_2026-11-28.json"), "w"), separators=(",", ":"))
+json.dump(pais_out, open(OUT.replace("model_output_", "pais_draws_"), "w"), separators=(",", ":"))  # same date as OUT; the PAIS page reads the newest
 print("era", [round(v, 2) for v in out["shared"]["era"]], "reinf", [round(v, 2) for v in out["shared"]["reinf"]])

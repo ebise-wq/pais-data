@@ -224,7 +224,7 @@ Notes: [`funding_over_time/README.md`](funding_over_time/README.md)
 
 ### PAIS burden and ME
 
-An illustrative model of post-acute infection syndromes (PAIS) in the Netherlands. With the default assumptions, ME is about 40% of PAIS patients (90% range 26–61%) but about 65% of the PAIS disease burden (42–83%), because ME is more disabling than most PAIS without ME. A switch shows the same for 24 high-income countries (about 45% and 65%). A second view sketches how Long COVID, ME, dysautonomia and MCAS may overlap. Every input can be changed on the topic page. Note: Long COVID and ME come from Rozendal, 2026. ME/CFS burden model. Post-Lyme and post-sepsis are based on Dutch studies. The other numbers are my guesses based on reading the literature.
+An illustrative model of post-acute infection syndromes (PAIS) in 24 high-income countries, with a switch for the Netherlands. With the default assumptions, ME is about 45% of PAIS patients but about 65% of the PAIS disease burden, because ME is more disabling than most PAIS without ME. A panel shows the 90% range of each number and the steps behind it. Every input can be changed on the topic page. Note: Long COVID and ME come from Rozendal, 2026. ME/CFS burden model. Post-Lyme and post-sepsis are based on published studies. The other numbers are my guesses based on reading the literature.
 
 Page: https://data.howtosolveadisease.org/pais-burden.html
 

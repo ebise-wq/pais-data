@@ -9,14 +9,37 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
 ## Files
 
 - `burden_me.html`: the interactive model. Numbers in the diagrams are hidden by default ("Hide numbers").
-  `tools/build_catalog.py` inserts it into the overview and the topic page. On the overview the
-  assumption tables and the ranges panel are left out and the defaults are used.
-- `../global_burden/pais_draws_2026-11-28.json`: Long COVID and ME from the ME/CFS burden model, written
-  by `global_burden/me_model.py` (2026-12-20; uses no random numbers, so the model's own output stayed
-  byte-identical when rerun). For the Netherlands and summed over the model's 24 high-income countries:
+  `tools/build_catalog.py` inserts it into the topic page (the overview shows a picture card).
+- `../global_burden/pais_draws_<date>.json`: Long COVID and ME from the ME/CFS burden model, written
+  by `global_burden/me_model.py` with the same date as its `model_output_<date>.json` (2026-12-20; uses no
+  random numbers, so the model's own output stayed byte-identical when rerun). `catalog.json` names it
+  `global_burden/pais_draws_*.json` and the build reads the newest (by the date in the name), so a model
+  rerun followed by a rebuild updates every Long COVID and ME number on the page, the ranges included.
+  The finding text in `catalog.json` and the Results below are typed in: check them after a rerun. For the Netherlands and summed over the model's 24 high-income countries:
   population, medians (`med`) and 2,000 linked draws (`d`, every 150th of 300,000; CCC, 2026, both
   routes): classic ME `A`, post-COVID ME `B`, Long COVID without ME `Lno`, and their DALYs `Ad`, `Bd`,
   `Lnod`. The draws reach the topic page only (`page_only_keys`).
+
+## Page layout (v129, 2026-12-20, user's requests)
+
+- Order: Euler diagrams, "How sure are these numbers?", notes on the method, then "Try your own
+  assumptions" folded at the bottom. The author's own method comes first; the editable table is for readers
+  who want to test it. While the fold is open, a strip pinned to the top of the screen shows the two ME
+  shares and small copies of both diagrams, so a change shows without scrolling back up. "Reset to
+  defaults" restores the medians.
+- 24 high-income countries is the default; the Netherlands is the second button.
+- Colours: Long COVID mint, ME peach (house colours), post-vax blue, post-Lyme yellow, post-Q fever violet,
+  post-Legionella cyan, post-sepsis rose.
+- "ME, other trigger (incl. non-infectious)": the burden model's ME not after COVID includes ME that began
+  without an infection.
+- The post-COVID ME label sits inside the overlap: one line, two lines or three, scaled down until it
+  fits (`fitLens()`); the Long COVID label likewise in its crescent, else above the circles.
+- Ranges panel: a People / Per 100,000 switch (per 100,000 of the population, two significant figures;
+  the population steps are hidden then); white median dots; faint vertical gridlines (one per decade)
+  instead of row rules; an "of which post-COVID ME" row under Long COVID; "All PAIS" as a total row
+  below a rule.
+- The dysautonomia and MCAS view (a second tab with a 4-set Euler diagram) was removed for now; it is in
+  git history before v129.
 
 ## Region switch and ranges (2026-12-20, user's request)
 
@@ -84,11 +107,8 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
   includes people whose symptoms are attributed to Lyme without a confirmed infection; the sepsis
   figure probably includes ICU survivors and milder complaints.
 - Burden = prevalence × severity, in DALYs per person per year.
-- Second view: dysautonomia (OI/POTS) and MCAS are laid over the Long COVID and ME groups, with
-  assumed shares and extra severity, combined the GBD way: 1 − (1−a)(1−b)(1−c).
-- The diagrams are area-proportional Euler diagrams. The 4-set view is fitted numerically, so its
-  overlaps are approximate. Labels that don't fit in their zone sit above the circles and are pushed
-  apart sideways.
+- The diagrams are area-proportional Euler diagrams. Labels that don't fit in their zone sit above the
+  circles and are pushed apart sideways.
 
 ## Results (default assumptions)
 
@@ -120,8 +140,7 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
 - Other countries: the post-sepsis share carries over to other high-income countries; post-Lyme
   does not, since Lyme incidence varies widely (the US rate of diagnosed Lyme, about 476,000 a
   year, Kugeler 2021, is close to the Dutch one; many countries have much less).
-- MCAS shares are guesses: there are no criteria-based prevalence figures.
 - The headline ratio depends mostly on the burden model's Long COVID and ME figures and their
   severity. Another session is improving the model's Long COVID estimate; this page follows it after
-  the next model run and rebuild. The sources and reasoning for each input are listed under the
-  tables on the topic page.
+  the next model run and rebuild. The sources and reasoning for each input are in the steps of the
+  ranges panel and the notes on the topic page.

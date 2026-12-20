@@ -194,7 +194,7 @@ for s in (u for sec in sections for u in units(sec)):
         ov = s["interactive"].get("overview")
         for f in [s["interactive"]["html"], *data_paths(s["interactive"]),
                   *([ov["html"]] if isinstance(ov, dict) else [])]:
-            if not os.path.exists(f):
+            if not (glob.glob(f) if "*" in f else os.path.exists(f)):
                 sys.exit(f"Missing interactive file in catalog.json: {f}")
     for r in [s["readme"], *s.get("extra_readmes", [])]:
         if not os.path.exists(r):
@@ -448,7 +448,14 @@ def data_row(d):
 
 
 def load_data(path):
-    """JSON as is; CSV as a list of row objects, with numbers parsed and blanks as null."""
+    """JSON as is; CSV as a list of row objects, with numbers parsed and blanks as null.
+    A path with * means the newest file (by the date in its name), e.g. global_burden/pais_draws_*.json,
+    so a page follows a model rerun without editing catalog.json."""
+    if "*" in path:
+        found = sorted(glob.glob(path))
+        if not found:
+            sys.exit(f"No file matches {path}")
+        path = found[-1]
     if not path.endswith(".csv"):
         return json.load(open(path))
 
