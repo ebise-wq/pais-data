@@ -38,6 +38,12 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
   the population steps are hidden then); white median dots; faint vertical gridlines (one per decade)
   instead of row rules; an "of which post-COVID ME" row under Long COVID; "All PAIS" as a total row
   below a rule.
+- v130 (user's requests): the switch is People / Per 100,000 / Burden (healthy life-years lost a year, per group:
+  ME at the model's ME weight, the rest at their own); the list runs from largest to smallest in the chosen measure,
+  and the Euler diagrams place the other triggers from largest (top) to smallest. The top of the panel shows the share
+  of patients and of the burden for both ME and Long COVID, since they overlap: post-COVID ME is in both. In the
+  24 countries: ME 43% of patients and 65% of the burden, Long COVID 74% and 65%, post-COVID ME 20% and 31%
+  (medians of 2,000 simulations). The line under the list about the simulations was removed.
 - The dysautonomia and MCAS view (a second tab with a 4-set Euler diagram) was removed for now; it is in
   git history before v129.
 
