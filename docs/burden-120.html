@@ -734,14 +734,14 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </div>
   </div>
   <!-- more:start -->
-  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v50">
+  <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v51">
     <h3 id="bvr-t-rk">Diseases ranked by shortfall</h3>
     <p class="bvr-sub" id="bvr-s-rk">All diseases, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div><div class="bvr-pk" id="bvr-pk2"><button type="button" class="bvr-sel" id="bvr-pick2" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop2" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view2" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div><div class="bvr-seg bvr-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div><div class="bvr-seg bvr-fxs" id="bvr-fxs" role="group" aria-label="Diseases with a fix"><button type="button" data-f="0">As it is</button><button type="button" data-f="1">Adjust for fixes</button></div></div>
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
   </div>
-  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v48">
+  <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v49">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div><div class="bvr-seg bvr-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div></div>
@@ -786,7 +786,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-capturing .fxa-sub { font-size: 1.05rem !important; }
 .dl-capturing .fxa-legend { font-size: 1rem !important; }
 </style>
-<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v3">
+<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip,.fxa-more" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v4">
   <h3>Research shortfall of diseases with a fix</h3>
   <p class="fxa-sub" id="fxa-s"></p>
   <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
@@ -833,16 +833,22 @@ function draw(){
   const H=acc+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const pos=rows.flatMap(o=>[o[m].sf,o[m].sf_adj]).filter(v=>v>0);
   const d0=Math.floor(Math.log10(Math.min(1,...pos))*2)/2-0.05,d1=Math.log10(Math.max(1,...pos))+0.08;
-  const x=v=>v===0?Z:L2+(Math.log10(v)-d0)/(d1-d0)*(Rr-L2);
+  // read from the left: the largest shortfall at the left end, "0" (no burden at high-income rates) at the right
+  const x=v=>L+Rr-(v===0?Z:L2+(Math.log10(v)-d0)/(d1-d0)*(Rr-L2));
   const ticks=[];for(let e=Math.ceil(d0);e<=Math.floor(d1);e++){const t=Math.pow(10,e);
     if(t===1||ticks.every(u=>Math.abs(x(u)-x(t))>=34))ticks.push(t);}   // labels at least 34px apart; 1× always
   for(let j=ticks.length-1;j>0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(1))<34)ticks.splice(j,1);
-  if(zero)for(let j=ticks.length-1;j>=0;j--)if(ticks[j]!==1&&x(ticks[j])-Z<26)ticks.splice(j,1);
-  if(zero){el('text',{x:Z,y:top0-10,'text-anchor':'middle','font-size':13,fill:C.muted},hs).textContent='0';
-    el('line',{x1:Z,x2:Z,y1:top0-4,y2:H-4,stroke:C.grid,'stroke-dasharray':'2 4'},svg);}
+  if(zero)for(let j=ticks.length-1;j>=0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(0))<26)ticks.splice(j,1);
+  // a thin bar under the axis numbers: red on the shortfall side, neutral at the trend, green beyond it
+  {const f=Math.min(1,Math.max(0,(x(1)-L)/(Rr-L))),g=el('linearGradient',{id:'fxa-cue',x1:0,x2:1,y1:0,y2:0},el('defs',{},hs));
+    [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
+    el('rect',{x:L,y:25,width:Rr-L,height:3,rx:1.5,fill:'url(#fxa-cue)'},hs);}
+  if(zero){el('text',{x:x(0),y:top0-10,'text-anchor':'middle','font-size':13,fill:C.muted},hs).textContent='0';
+    el('line',{x1:x(0),x2:x(0),y1:top0-4,y2:H-4,stroke:C.grid,'stroke-dasharray':'2 4'},svg);}
   ticks.forEach(t=>{const one=t===1;el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:one?C.trend:C.grid,'stroke-width':one?1.5:1,opacity:one?.6:1},svg);
     el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:one?C.ink2:C.muted},hs).textContent=(+t.toPrecision(1))+'×';});
-  const tip=document.createElement('div');tip.className='fxa-tip';host.appendChild(tip);
+  card.querySelectorAll('.fxa-tip').forEach(t=>t.remove());
+  const tip=document.createElement('div');tip.className='fxa-tip';card.appendChild(tip);  // outside the scrolling panel, which would cut it off
   rows.forEach((o,i)=>{
     const p=o[m],cy=ys[i]+rh[i]/2,c=col(o),ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
     ls.forEach((ln,k)=>{const t=el('text',{x:nameW+4,y:ty0+k*lh,'text-anchor':'end','font-size':fs},svg);t.textContent=ln;t.style.fill=C.ink2;});
@@ -861,8 +867,10 @@ function draw(){
         `<span>${unit} a year:</span> ${fN(p.n)} <span>(trend ${fN(p.t)}`+(o.adj?` → ${fN(p.t_adj)}`:'')+`)</span><br>`+
         `<span>Shortfall:</span> ${fX(p.sf)} <span>(${rg(p.p5,p.p95)})</span>`+(o.adj?`<br><span>At high-income rates:</span> ${fX(p.sf_adj)}`+(p.sf_adj>0?` <span>(${rg(p.p5_adj,p.p95_adj)})</span>`:''):' <span>(not adjusted: ratio 0.9 or more)</span>')+`<br>`+
         `<span>Rank:</span> ${p.rank}`+(o.adj?` → ${p.rank_adj}`:'')+` <span>of ${p.of}</span>`+(o.tag?`<br><span>Tagged “A fix exists” on the 173-disease page</span>`:'');
-      tip.style.display='block';const tw2=tip.offsetWidth,th=tip.offsetHeight;let l=x(p.sf)-tw2/2;l=Math.max(2,Math.min(W-tw2-2,l));
-      let tp=cy-th-12;if(tp<host.scrollTop+30)tp=cy+16;tip.style.left=l+'px';tip.style.top=tp+'px';});
+      tip.style.display='block';const tw2=tip.offsetWidth,th=tip.offsetHeight,cr=card.getBoundingClientRect(),hr=host.getBoundingClientRect();
+      const px=hr.left-cr.left+x(p.sf),py=hr.top-cr.top+cy-host.scrollTop,CW=card.clientWidth;
+      const l=Math.max(2,Math.min(CW-tw2-2,px-tw2/2)),up=py-th-12,dn=py+16,roomUp=cr.top+up,roomDn=window.innerHeight-(cr.top+dn+th);
+      tip.style.left=l+'px';tip.style.top=(roomUp>=6||roomUp>=roomDn?up:dn)+'px';});
     hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
   });
 }
@@ -956,6 +964,13 @@ function linAxis(vals,L,Rr){
   const tk=v=>{const a=Math.abs(v),t=a>=1000?(+(a/1000).toPrecision(3))+'k':String(+a.toPrecision(3));return (v<0?'−':'')+t;};
   const ticks=[];for(let v=Math.ceil(u0/step)*step;v<=u1;v+=step){const w=Math.abs(v)<step/2?0:v;ticks.push([w,tk(w)]);}
   return {x,ticks};}
+// shortfall lists read from the left: the largest shortfall (worst) at the left end, more research than the trend at the right
+const mirror=(f,L,Rr)=>v=>L+Rr-f(v);
+// a thin bar under the axis numbers: red on the shortfall side, neutral at the trend, green on the side above it
+function axisCue(svg,id,L,Rr,xr,y){const f=Math.min(1,Math.max(0,(xr-L)/(Rr-L)));
+  const g=el('linearGradient',{id,x1:0,x2:1,y1:0,y2:0},el('defs',{},svg));
+  [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
+  el('rect',{x:L,y,width:Rr-L,height:3,rx:1.5,fill:`url(#${id})`},svg);}
 // absolute shortfall: whole numbers from 100, two significant digits below; a true minus sign
 const fmtAbs=v=>{const a=Math.abs(v),t=a>=1e4?(+(a/1000).toPrecision(3))+'k':a>=100?Math.round(a).toLocaleString('en-US'):a===0?'0':String(+a.toPrecision(2));return (v<0&&t!=='0'?'−':'')+t;};
 const fmtX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
@@ -1183,13 +1198,22 @@ function ctx(m,world,abs,fxa){
 const REFNAME={common:'common worldwide diseases',all:`all ${NCOMP} diseases`,own:'diseases mainly in low-income regions'};
 
 // ---------- tooltip
-function mkTip(host){const t=document.createElement('div');t.className='bvr-tip';host.appendChild(t);return t;}
+// a list's pop-up sits on its card, outside the scrolling panel (which would cut it off), above the row if it fits on
+// screen, else below it
+function mkTip(host){const t=document.createElement('div');t.className='bvr-tip';
+  if(host.classList.contains('bvr-scroll')&&host.parentElement){if(host._tip)host._tip.remove();host._tip=t;t.classList.add('bvr-ltip');host.parentElement.appendChild(t);}
+  else host.appendChild(t);return t;}
 function showTip(t,host,x,y,html){
   t.innerHTML=html;t.style.display='block';
-  const W=host.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+  const tw=t.offsetWidth,th=t.offsetHeight;
+  if(t.parentElement!==host){const b=t.parentElement,br=b.getBoundingClientRect(),hr=host.getBoundingClientRect();
+    const W=b.clientWidth,px=hr.left-br.left+x,py=hr.top-br.top+y-host.scrollTop,vh=window.innerHeight;
+    let l=px+14;if(l+tw>W-2)l=px-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,px-tw/2));
+    const up=py-th-12,dn=py+16,roomUp=br.top+up,roomDn=vh-(br.top+dn+th);
+    t.style.left=l+'px';t.style.top=(roomUp>=6||roomUp>=roomDn?up:dn)+'px';return;}
+  const W=host.clientWidth;
   let l=x+14;if(l+tw>W-2)l=x-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,x-tw/2));
-  const st=host.classList.contains('bvr-scroll')?host.scrollTop+30:0;
-  let tp=y-th-12;if(tp<st)tp=y+16;
+  let tp=y-th-12;if(tp<0)tp=y+16;
   t.style.left=l+'px';t.style.top=tp+'px';
 }
 function tipHtml(p,m,X){
@@ -1210,7 +1234,7 @@ function tipHtml(p,m,X){
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.bvr-tip').forEach(t=>t.style.display='none');});
 // pop-ups open on click only, and a list's pop-up closes when the list or the page scrolls
-const hideListTips=()=>ROOT.querySelectorAll('.bvr-scroll .bvr-tip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
+const hideListTips=()=>ROOT.querySelectorAll('.bvr-ltip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
 ROOT.querySelectorAll('.bvr-scroll').forEach(h=>h.addEventListener('scroll',hideListTips,{passive:true}));
 window.addEventListener('scroll',hideListTips,{passive:true});
 
@@ -1424,11 +1448,12 @@ function rank(id,m){
     // a shortfall of 0 (adjusted for fixes: no burden at high-income rates) gets a lane of its own left of the log axis
     const pos=vals.filter(v=>v>0),zero=pos.length<vals.length,L2=zero?L+34:L;
     const d0=Math.log10(Math.max(0.01,Math.min(1,...pos)/1.15)),d1=Math.log10(Math.min(100,Math.max(1,...pos)*1.1));
-    x=v=>v<=0?L+10:L2+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L2);
-    ticks=logTicks(d0,d1,Rr-L2,34).map(t=>[t,t+'×']);if(zero){ticks=ticks.filter(([t])=>t===1||x(t)-x(0)>=30);ticks.unshift([0,'0']);}ref=1;
+    x=mirror(v=>v<=0?L+10:L2+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L2),L,Rr);
+    ticks=logTicks(d0,d1,Rr-L2,34).map(t=>[t,t+'×']);if(zero){ticks=ticks.filter(([t])=>t===1||Math.abs(x(t)-x(0))>=30);ticks.unshift([0,'0']);}ref=1;
   }else{
-    ({x,ticks}=linAxis(vals,L,Rr));ref=0;
+    let xl;({x:xl,ticks}=linAxis(vals,L,Rr));x=mirror(xl,L,Rr);ref=0;
   }
+  axisCue(hs,'bvr-cue-'+id,L,Rr,x(ref),23);
   ticks.forEach(([v,t])=>{
     el('line',{x1:x(v),x2:x(v),y1:top0-4,y2:H-4,stroke:v===ref?C.trend:C.grid,'stroke-width':v===ref?1.5:1,opacity:v===ref?.6:1},svg);
     el('text',{x:x(v),y:top0-10,'text-anchor':'middle','font-size':13,fill:v===ref?C.ink2:C.muted},hs).textContent=t;});
@@ -1487,9 +1512,10 @@ function crank(){
   let x,ticks,ref,cap=Infinity;
   if(!AB){const lo=Math.min(1,...list.map(o=>o.g[1])),hi=Math.max(...list.map(o=>o.g[2]));
     const d0=Math.log10(lo/1.15),d1=Math.log10(Math.min(hi*1.1,500));cap=Math.pow(10,d1);
-    x=val=>L+(Math.log10(Math.max(val,Math.pow(10,d0)))-d0)/(d1-d0)*(Rr-L);
+    x=mirror(val=>L+(Math.log10(Math.max(val,Math.pow(10,d0)))-d0)/(d1-d0)*(Rr-L),L,Rr);
     ticks=logTicks(d0,d1,Rr-L,32).map(t=>[t,t+'×']);ref=1;}
-  else{({x,ticks}=linAxis(list.flatMap(o=>[o.g[0],o.g[1],o.g[2]]),L,Rr));ref=0;}
+  else{let xl;({x:xl,ticks}=linAxis(list.flatMap(o=>[o.g[0],o.g[1],o.g[2]]),L,Rr));x=mirror(xl,L,Rr);ref=0;}
+  axisCue(hs,'bvr-cue-ctry',L,Rr,x(ref),23);
   const fv=v=>AB?fmtAbs(v):fmtX(v);
   ticks.forEach(([t,lb])=>{el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:t===ref?C.trend:C.grid,'stroke-width':t===ref?1.5:1,opacity:t===ref?.6:1},svg);
     el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:t===ref?C.ink2:C.muted},hs).textContent=lb;});
@@ -1626,7 +1652,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/burden_vs_research_expanded_2021-2025.csv" target="_blank" rel="noopener">burden_vs_research_expanded_2021-2025.csv</a><span class="folder">expanded/</span></div>
             <p>One row per disease: DALYs, papers and trials per year (raw and cleaned), trend value and shortfall.</p>
-            <div class="meta">120 rows · 14 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
+            <div class="meta">120 rows · 14 KB · updated 29 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/burden_vs_research_expanded_2021-2025.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/burden_vs_research_expanded_2021-2025.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1634,7 +1660,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fits_2021-2025.csv" target="_blank" rel="noopener">fits_2021-2025.csv</a><span class="folder">expanded/</span></div>
             <p>Log-log trend fits for several disease subsets and for the cleaned counts, with the ME/CFS shortfall under each.</p>
-            <div class="meta">16 rows · 1 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
+            <div class="meta">16 rows · 1 KB · updated 29 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fits_2021-2025.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fits_2021-2025.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1642,7 +1668,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">queries_2026-11-11.csv</a><span class="folder">expanded/</span></div>
             <p>The exact PubMed and ClinicalTrials.gov search for each cause.</p>
-            <div class="meta">111 rows · 29 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
+            <div class="meta">111 rows · 29 KB · updated 29 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1744,7 +1770,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">counts_2026-11-11.csv</a><span class="folder">expanded/</span></div>
             <p>Raw papers and trials per year, 2021–2025, for the 111 fetched causes.</p>
-            <div class="meta">111 rows · 10 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
+            <div class="meta">111 rows · 10 KB · updated 29 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1792,7 +1818,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/term_test_2026-11-28.csv" target="_blank" rel="noopener">term_test_2026-11-28.csv</a><span class="folder">burden_countries/</span></div>
             <p>Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country.</p>
-            <div class="meta">25 rows · 1 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/test_terms.py" target="_blank" rel="noopener">burden_countries/test_terms.py</a></div>
+            <div class="meta">25 rows · 1 KB · updated 29 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/test_terms.py" target="_blank" rel="noopener">burden_countries/test_terms.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/term_test_2026-11-28.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/burden_countries/term_test_2026-11-28.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1827,7 +1853,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">mecfs_trial_criteria.csv</a><span class="folder">expanded/ictrp/</span></div>
             <p>Every ME/CFS trial started 2021–2025, classified by diagnostic criteria. Checked by hand.</p>
-            <div class="meta">114 rows · 21 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
+            <div class="meta">114 rows · 21 KB · updated 29 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1835,7 +1861,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">ms_ra_trial_sample.csv</a><span class="folder">expanded/ictrp/</span></div>
             <p>Random sample of 60 MS and 60 RA trials, classified by hand for comparison.</p>
-            <div class="meta">120 rows · 24 KB · updated 2 Dec 2026</div>
+            <div class="meta">120 rows · 24 KB · updated 29 Nov 2026</div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1843,7 +1869,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><span class="fname">export*.xml.gz</span><span class="folder">expanded/ictrp/raw/</span></div>
             <p>Raw ICTRP XML exports (5 files), downloaded by hand on 19 Nov 2026. WHO ICTRP terms: no commercial use.</p>
-            <div class="meta">19.0 MB · updated 2 Dec 2026</div>
+            <div class="meta">19.0 MB · updated 29 Nov 2026</div>
           </div>
           <div class="actions"><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export1.xml.gz" target="_blank" rel="noopener">export1.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export2.xml.gz" target="_blank" rel="noopener">export2.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export3.xml.gz" target="_blank" rel="noopener">export3.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export4.xml.gz" target="_blank" rel="noopener">export4.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export5.xml.gz" target="_blank" rel="noopener">export5.xml.gz</a></div>
         </li>
@@ -1865,7 +1891,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v135 · built 2026-12-20</span>
+  <span class="ver">v136 · built 2026-12-20</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

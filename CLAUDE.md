@@ -281,6 +281,11 @@
   22 countries; China, India and Brazil get none, at the user's request: no population-share estimates). After a new
   download or model run, update the path in `burden_countries/analyse.py` if needed, re-run it and rebuild.
 
+- Shortfall lists read from the left (v136, user's request): every shortfall list (diseases ranked by shortfall, ME/CFS by
+  country, the fix card, the NIH / Horizon Europe list) puts the largest shortfall at the left end of its axis (`mirror()`;
+  the fix-adjusted "0" lane sits at the right end). A thin bar under the axis numbers runs red (shortfall) → neutral at the
+  trend → mint (more than the trend) (`axisCue()`). List pop-ups sit on the card, outside the scrolling panel, above the
+  row if they fit on screen, else below (`mkTip()` / `showTip()`; class `bvr-ltip` / `nfb-ltip`).
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
   (ids and classes `nfb-`), copied from the 120-disease fragment (same trend bands, log/linear, groups, list, downloads)
   plus a US / global burden switch; data `nih_funding/funding_vs_burden_fy2025.csv` from `analyse.py`. FY2025 RCDC

@@ -89,7 +89,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v14">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v15">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
     <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div><div class="nfb-seg nfb-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div></div>
@@ -301,13 +301,22 @@ function ctx(abs){
 const REFNAME={common:'common worldwide diseases',get all(){return `all ${ncomp()} diseases`;},own:'diseases mainly in low-income regions'};
 
 // ---------- tooltip
-function mkTip(host){const t=document.createElement('div');t.className='nfb-tip';host.appendChild(t);return t;}
+// a list's pop-up sits on its card, outside the scrolling panel (which would cut it off), above the row if it fits on
+// screen, else below it
+function mkTip(host){const t=document.createElement('div');t.className='nfb-tip';
+  if(host.classList.contains('nfb-scroll')&&host.parentElement){if(host._tip)host._tip.remove();host._tip=t;t.classList.add('nfb-ltip');host.parentElement.appendChild(t);}
+  else host.appendChild(t);return t;}
 function showTip(t,host,x,y,html){
   t.innerHTML=html;t.style.display='block';
-  const W=host.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+  const tw=t.offsetWidth,th=t.offsetHeight;
+  if(t.parentElement!==host){const b=t.parentElement,br=b.getBoundingClientRect(),hr=host.getBoundingClientRect();
+    const W=b.clientWidth,px=hr.left-br.left+x,py=hr.top-br.top+y-host.scrollTop,vh=window.innerHeight;
+    let l=px+14;if(l+tw>W-2)l=px-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,px-tw/2));
+    const up=py-th-12,dn=py+16,roomUp=br.top+up,roomDn=vh-(br.top+dn+th);
+    t.style.left=l+'px';t.style.top=(roomUp>=6||roomUp>=roomDn?up:dn)+'px';return;}
+  const W=host.clientWidth;
   let l=x+14;if(l+tw>W-2)l=x-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,x-tw/2));
-  const st=host.classList.contains('nfb-scroll')?host.scrollTop+30:0;
-  let tp=y-th-12;if(tp<st)tp=y+16;
+  let tp=y-th-12;if(tp<0)tp=y+16;
   t.style.left=l+'px';t.style.top=tp+'px';
 }
 function tipHtml(p,X){
@@ -322,7 +331,7 @@ function tipHtml(p,X){
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span>`+(r.kind==='h'?'':`<br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}`)+note;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.nfb-tip').forEach(t=>t.style.display='none');});
-const hideListTips=()=>ROOT.querySelectorAll('.nfb-scroll .nfb-tip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
+const hideListTips=()=>ROOT.querySelectorAll('.nfb-ltip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
 ROOT.querySelectorAll('.nfb-scroll').forEach(h=>h.addEventListener('scroll',hideListTips,{passive:true}));
 window.addEventListener('scroll',hideListTips,{passive:true});
 
@@ -518,13 +527,17 @@ function rank(id){
   const vals=list.filter(o=>o.p&&(AB||o.p.n>0)).flatMap(o=>[Vl(o.p),lo(o.p)==null?Vl(o.p):lo(o.p),hi(o.p)==null?Vl(o.p):hi(o.p)]);
   let x,ticks,ref;
   if(!AB){const d0=Math.log10(Math.max(0.01,Math.min(1,...vals)/1.15)),d1=Math.log10(Math.min(100,Math.max(1,...vals)*1.1));
-    x=v=>L+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L);
+    x=v=>L+Rr-(L+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L));  // largest shortfall at the left
     ticks=logTicks(d0,d1,Rr-L,34).map(t=>[t,t+'×']);ref=1;}
   else{  // a linear axis, 0 = on the trend; ticks at a round step, at least 64px apart (money labels are wide)
     const mn=Math.min(0,...vals),mx=Math.max(0,...vals),pd=(mx-mn)*0.04||1,u0=mn-pd,u1=mx+pd;
-    x=v=>L+(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);
+    x=v=>Rr-(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);  // largest shortfall at the left
     const raw=(u1-u0)/Math.max(1,Math.floor((Rr-L)/64)),e=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(k=>k*e).find(k=>k>=raw);
     ticks=[];for(let v=Math.ceil(u0/step)*step;v<=u1;v+=step){const w=Math.abs(v)<step/2?0:v;ticks.push([w,w===0?'0':fmtA(w)]);}ref=0;}
+  // a thin bar under the axis numbers: red on the shortfall side, neutral at the trend, green beyond it
+  {const f=Math.min(1,Math.max(0,(x(ref)-L)/(Rr-L))),g=el('linearGradient',{id:'nfb-cue',x1:0,x2:1,y1:0,y2:0},el('defs',{},hs));
+    [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
+    el('rect',{x:L,y:23,width:Rr-L,height:3,rx:1.5,fill:'url(#nfb-cue)'},hs);}
   ticks.forEach(([v,t])=>{
     el('line',{x1:x(v),x2:x(v),y1:top0-4,y2:H-4,stroke:v===ref?C.trend:C.grid,'stroke-width':v===ref?1.5:1,opacity:v===ref?.6:1},svg);
     el('text',{x:x(v),y:top0-10,'text-anchor':'middle','font-size':13,fill:v===ref?C.ink2:C.muted},hs).textContent=t;});

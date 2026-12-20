@@ -817,6 +817,13 @@ function linAxis(vals,L,Rr){
   const tk=v=>{const a=Math.abs(v),t=a>=1000?(+(a/1000).toPrecision(3))+'k':String(+a.toPrecision(3));return (v<0?'−':'')+t;};
   const ticks=[];for(let v=Math.ceil(u0/step)*step;v<=u1;v+=step){const w=Math.abs(v)<step/2?0:v;ticks.push([w,tk(w)]);}
   return {x,ticks};}
+// shortfall lists read from the left: the largest shortfall (worst) at the left end, more research than the trend at the right
+const mirror=(f,L,Rr)=>v=>L+Rr-f(v);
+// a thin bar under the axis numbers: red on the shortfall side, neutral at the trend, green on the side above it
+function axisCue(svg,id,L,Rr,xr,y){const f=Math.min(1,Math.max(0,(xr-L)/(Rr-L)));
+  const g=el('linearGradient',{id,x1:0,x2:1,y1:0,y2:0},el('defs',{},svg));
+  [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
+  el('rect',{x:L,y,width:Rr-L,height:3,rx:1.5,fill:`url(#${id})`},svg);}
 // absolute shortfall: whole numbers from 100, two significant digits below; a true minus sign
 const fmtAbs=v=>{const a=Math.abs(v),t=a>=1e4?(+(a/1000).toPrecision(3))+'k':a>=100?Math.round(a).toLocaleString('en-US'):a===0?'0':String(+a.toPrecision(2));return (v<0&&t!=='0'?'−':'')+t;};
 const fmtX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
@@ -1044,13 +1051,22 @@ function ctx(m,world,abs,fxa){
 const REFNAME={common:'common worldwide diseases',all:`all ${NCOMP} diseases`,own:'diseases mainly in low-income regions'};
 
 // ---------- tooltip
-function mkTip(host){const t=document.createElement('div');t.className='bvr-tip';host.appendChild(t);return t;}
+// a list's pop-up sits on its card, outside the scrolling panel (which would cut it off), above the row if it fits on
+// screen, else below it
+function mkTip(host){const t=document.createElement('div');t.className='bvr-tip';
+  if(host.classList.contains('bvr-scroll')&&host.parentElement){if(host._tip)host._tip.remove();host._tip=t;t.classList.add('bvr-ltip');host.parentElement.appendChild(t);}
+  else host.appendChild(t);return t;}
 function showTip(t,host,x,y,html){
   t.innerHTML=html;t.style.display='block';
-  const W=host.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+  const tw=t.offsetWidth,th=t.offsetHeight;
+  if(t.parentElement!==host){const b=t.parentElement,br=b.getBoundingClientRect(),hr=host.getBoundingClientRect();
+    const W=b.clientWidth,px=hr.left-br.left+x,py=hr.top-br.top+y-host.scrollTop,vh=window.innerHeight;
+    let l=px+14;if(l+tw>W-2)l=px-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,px-tw/2));
+    const up=py-th-12,dn=py+16,roomUp=br.top+up,roomDn=vh-(br.top+dn+th);
+    t.style.left=l+'px';t.style.top=(roomUp>=6||roomUp>=roomDn?up:dn)+'px';return;}
+  const W=host.clientWidth;
   let l=x+14;if(l+tw>W-2)l=x-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,x-tw/2));
-  const st=host.classList.contains('bvr-scroll')?host.scrollTop+30:0;
-  let tp=y-th-12;if(tp<st)tp=y+16;
+  let tp=y-th-12;if(tp<0)tp=y+16;
   t.style.left=l+'px';t.style.top=tp+'px';
 }
 function tipHtml(p,m,X){
@@ -1071,7 +1087,7 @@ function tipHtml(p,m,X){
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.bvr-tip').forEach(t=>t.style.display='none');});
 // pop-ups open on click only, and a list's pop-up closes when the list or the page scrolls
-const hideListTips=()=>ROOT.querySelectorAll('.bvr-scroll .bvr-tip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
+const hideListTips=()=>ROOT.querySelectorAll('.bvr-ltip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
 ROOT.querySelectorAll('.bvr-scroll').forEach(h=>h.addEventListener('scroll',hideListTips,{passive:true}));
 window.addEventListener('scroll',hideListTips,{passive:true});
 
@@ -1285,11 +1301,12 @@ function rank(id,m){
     // a shortfall of 0 (adjusted for fixes: no burden at high-income rates) gets a lane of its own left of the log axis
     const pos=vals.filter(v=>v>0),zero=pos.length<vals.length,L2=zero?L+34:L;
     const d0=Math.log10(Math.max(0.01,Math.min(1,...pos)/1.15)),d1=Math.log10(Math.min(100,Math.max(1,...pos)*1.1));
-    x=v=>v<=0?L+10:L2+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L2);
-    ticks=logTicks(d0,d1,Rr-L2,34).map(t=>[t,t+'×']);if(zero){ticks=ticks.filter(([t])=>t===1||x(t)-x(0)>=30);ticks.unshift([0,'0']);}ref=1;
+    x=mirror(v=>v<=0?L+10:L2+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L2),L,Rr);
+    ticks=logTicks(d0,d1,Rr-L2,34).map(t=>[t,t+'×']);if(zero){ticks=ticks.filter(([t])=>t===1||Math.abs(x(t)-x(0))>=30);ticks.unshift([0,'0']);}ref=1;
   }else{
-    ({x,ticks}=linAxis(vals,L,Rr));ref=0;
+    let xl;({x:xl,ticks}=linAxis(vals,L,Rr));x=mirror(xl,L,Rr);ref=0;
   }
+  axisCue(hs,'bvr-cue-'+id,L,Rr,x(ref),23);
   ticks.forEach(([v,t])=>{
     el('line',{x1:x(v),x2:x(v),y1:top0-4,y2:H-4,stroke:v===ref?C.trend:C.grid,'stroke-width':v===ref?1.5:1,opacity:v===ref?.6:1},svg);
     el('text',{x:x(v),y:top0-10,'text-anchor':'middle','font-size':13,fill:v===ref?C.ink2:C.muted},hs).textContent=t;});
@@ -1348,9 +1365,10 @@ function crank(){
   let x,ticks,ref,cap=Infinity;
   if(!AB){const lo=Math.min(1,...list.map(o=>o.g[1])),hi=Math.max(...list.map(o=>o.g[2]));
     const d0=Math.log10(lo/1.15),d1=Math.log10(Math.min(hi*1.1,500));cap=Math.pow(10,d1);
-    x=val=>L+(Math.log10(Math.max(val,Math.pow(10,d0)))-d0)/(d1-d0)*(Rr-L);
+    x=mirror(val=>L+(Math.log10(Math.max(val,Math.pow(10,d0)))-d0)/(d1-d0)*(Rr-L),L,Rr);
     ticks=logTicks(d0,d1,Rr-L,32).map(t=>[t,t+'×']);ref=1;}
-  else{({x,ticks}=linAxis(list.flatMap(o=>[o.g[0],o.g[1],o.g[2]]),L,Rr));ref=0;}
+  else{let xl;({x:xl,ticks}=linAxis(list.flatMap(o=>[o.g[0],o.g[1],o.g[2]]),L,Rr));x=mirror(xl,L,Rr);ref=0;}
+  axisCue(hs,'bvr-cue-ctry',L,Rr,x(ref),23);
   const fv=v=>AB?fmtAbs(v):fmtX(v);
   ticks.forEach(([t,lb])=>{el('line',{x1:x(t),x2:x(t),y1:top0-4,y2:H-4,stroke:t===ref?C.trend:C.grid,'stroke-width':t===ref?1.5:1,opacity:t===ref?.6:1},svg);
     el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:t===ref?C.ink2:C.muted},hs).textContent=lb;});
@@ -1659,7 +1677,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   </div>
   <span class="stats">27 charts · 62 data files · <a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v135 · built 2026-12-20</span>
+  <span class="ver">v136 · built 2026-12-20</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
