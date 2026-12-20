@@ -72,8 +72,8 @@ const { chromium } = require('playwright');
     }
     await t.scrollIntoViewIfNeeded();
     // a see-through picture: no page glow and no card behind the chart (the Python side paints the glow);
-    // no download button or panel footer
-    await p.addStyleTag({ content: 'html,body,body::before,body::after{background:transparent!important} .dl,.dl-png,.pfoot{display:none!important}' });
+    // no download button or panel footer; pinned list headers lose their frosted background, as in downloads
+    await p.addStyleTag({ content: 'html,body,body::before,body::after{background:transparent!important} .dl,.dl-png,.pfoot{display:none!important} .fxa-hdr,.bvr-hdr{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' });
     await t.evaluate(n => { for (let a = n; a && a !== document.documentElement; a = a.parentElement) {
       a.style.setProperty('background', 'transparent', 'important'); a.style.setProperty('border-color', 'transparent', 'important');
       a.style.setProperty('box-shadow', 'none', 'important'); } });
