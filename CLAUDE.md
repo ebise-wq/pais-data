@@ -342,7 +342,10 @@
   then "Children under 15: N (1 in M)"; papers shortfall as one dashed bar (what its burden warrants) with the published
   part filled; and in the last corner money (bars ME/CFS vs long COVID, per patient, R&D % of GDP) where there is a
   money figure (US, NL), else "Disease burden, 2026": DALYs of both together (`both_daly`) with a small Euler diagram
-  in DALYs, its lines matching the papers block so the square lines up. v98 (user's choice from mockups): severity
+  in DALYs, its lines matching the papers block so the square lines up. v126 (user's request: readable from a distance and in the link
+  preview): the four block headers (`.cp-l`, "People with ME/CFS", "Research papers, 2021–2025", ...) are semibold ink
+  in the display font, 1.1rem on the page and 1.6rem in the square; the link preview leaves out "At a glance, 2026"
+  (`make_previews.py`), so the rest draws larger. v98 (user's choice from mockups): severity
   colours yellow, orange, red, dark red `#7a2030` (`SEV_COL`); long COVID mint, darker = more limited (`LIM_COL`);
   Euler diagrams ME/CFS orange, long COVID mint. Children: the model's first age band (`u15` in the model output,
   added 2026-12-08 without changing any other number); then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the

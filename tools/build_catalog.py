@@ -2072,7 +2072,7 @@ def country_panel(r):
     src.append(("People", MODEL_CITE))  # last: the citation ends in a full stop
     source = " · ".join(f"{k}: {v}" for k, v in src)
     short = ", ".join(v for k, v in src)
-    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v2">
+    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v3">
     <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
     {"".join(blocks)}
@@ -2299,7 +2299,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
 .cp-grid { display: grid; gap: 1.6rem; }
 .cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
-.cp-l { font-size: 0.9rem; color: var(--muted); }
+.cp-l { font: 600 1.1rem/1.2 var(--f-display); color: var(--ink); letter-spacing: -0.005em; }
 .cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
 .cp-t { font-size: 0.95rem; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
@@ -2337,7 +2337,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
 .dl-sq .cp-big { font-size: 3rem; }
 .dl-sq .cp-t { font-size: 1.05rem; }
-.dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
+.dl-sq .cp-r { font-size: 0.98rem; }
+.dl-sq .cp-l { font-size: 1.6rem; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
 .cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
