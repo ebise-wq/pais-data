@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 173 other diseases.",
-  "page_version": 132,
+  "page_version": 133,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -583,7 +583,7 @@
       "title": "PAIS burden and ME",
       "folder": "pais/",
       "readme": "pais/README.md",
-      "finding": "An illustrative model of post-acute infection syndromes (PAIS) in 24 high-income countries, with a switch for the Netherlands. With the default assumptions, ME is about 45% of PAIS patients but about 65% of the PAIS disease burden, because ME is more disabling than most PAIS without ME. A panel shows the 90% range of each number and the steps behind it. Every input can be changed on the topic page. Note: Long COVID and ME come from Rozendal, 2026. ME/CFS burden model. Post-Lyme and post-sepsis are based on published studies. The other numbers are my guesses based on reading the literature.",
+      "finding": "An illustrative model of post-acute infection syndromes (PAIS) in 24 high-income countries, with a switch for the Netherlands. With the default assumptions, ME is 43% of PAIS patients but 65% of the PAIS disease burden, because ME is more disabling than most PAIS without ME. Long COVID is also 65% of the burden: the two overlap in post-COVID ME. A panel shows the 90% range of each number and the steps behind it. Every input can be changed on the topic page. Note: Long COVID and ME come from Rozendal, 2026. ME/CFS burden model. Post-Lyme and post-sepsis are based on published studies. The other numbers are my guesses based on reading the literature.",
       "charts": [],
       "data": [
         {
