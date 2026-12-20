@@ -46,6 +46,12 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
   (medians of 2,000 simulations). The line under the list about the simulations was removed.
 - v131 (user's choice): under the burden diagram, "Long COVID also carries ~65%: the two overlap in post-COVID
   ME." (Long COVID's share of the diagram's burden, rounded to 5%, so it follows the region and the assumptions.)
+- v132 (user's choices): the 24-country view leaves out post-Q fever, post-sepsis and post-intensive care
+  syndrome, because their numbers are Dutch; ME after Q fever or sepsis stays in "ME, other trigger" there, and PAIS
+  in these countries is undercounted by whatever those groups would add (in the Netherlands they are about 3% of
+  PAIS patients). The 24-country view shows per 100,000 by default, and its Burden view is per 100,000 too, since a
+  total for 24 countries together means little; the Netherlands shows people and total DALYs. Shares in the
+  24 countries: ME 44% of patients (28–66%) and 66% of the burden (44–86%); Long COVID 76% and 66%.
 - The dysautonomia and MCAS view (a second tab with a 4-set Euler diagram) was removed for now; it is in
   git history before v129.
 
