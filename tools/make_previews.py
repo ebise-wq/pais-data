@@ -59,8 +59,9 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(1200);
     const el = j.dl ? await p.$(`[data-dl="${j.dl}"]`) : await p.$('[data-dl]');
     if (!el) { console.log('no panel', j.page); await p.close(); continue; }
-    if (j.sq) {  // lay the panel out as for the square download (country pages: two by two)
-      await el.evaluate((n, w) => { n.classList.add('dl-sq'); n.style.width = w + 'px'; window.dispatchEvent(new Event('resize')); }, j.sq);
+    if (j.sq) {  // lay the panel out as for the square download (country pages: two by two), without its
+      // "At a glance" heading: the card's title names the country, and the space goes to larger text
+      await el.evaluate((n, w) => { n.classList.add('dl-sq'); const h = n.querySelector('.cp-h'); if (h) h.style.display = 'none'; n.style.width = w + 'px'; window.dispatchEvent(new Event('resize')); }, j.sq);
       await p.waitForTimeout(600);
     }
     let t = el;
