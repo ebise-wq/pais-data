@@ -139,7 +139,7 @@
     </div>
   </div>
 
-  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="" data-dl-ver="v21" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="" data-dl-ver="v22" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3 id="pme-ttl">ME is about half of PAIS patients, but most of the PAIS disease burden</h3>
     <p class="pme-lede">Post-Acute Infection Syndromes · <span class="pme-where">24 high-income countries</span></p>
     <div class="pme-panels">
@@ -153,7 +153,7 @@
   <label class="pme-tog"><input type="checkbox" id="pme-hide" checked> Hide numbers</label>
 
   <!-- more:start -->
-  <div class="pme-poster" id="pme-rg" data-dl="pais-ranges-hic-per-100k" data-dl-source="" data-dl-ver="v21" data-dl-skip=".pme-seg" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <div class="pme-poster" id="pme-rg" data-dl="pais-ranges-hic-per-100k" data-dl-source="" data-dl-ver="v22" data-dl-skip=".pme-seg" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3>How sure are these numbers?</h3>
     <p class="pme-lede">Median and 90% range · <span class="pme-where">24 high-income countries</span><span id="pme-unit-l"></span></p>
     <div id="pme-rg-head"></div>
@@ -259,11 +259,14 @@ const SMALL_ALL=["ly","q","pl","s"],NAMES={ly:"Lyme",q:"Q fever",pl:"Legionella"
 let SMALL_ME=SMALL_ALL;
 const has=g=>!!REGS[REG].groups[g];
 const andList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+// Until a reader changes an input, every percentage on the page is the median of the simulations, so the title,
+// diagrams and ranges panel give one number; after a change the diagrams use the direct sum of the inputs.
+let edited=false;
 let REG="HIC",PR,POP,pct,W_ME,W_LC,LC_ME,R;
 function steps(reg,g){return REGS[reg].groups[g].steps.map(s=>s.kind==="pop"?{...s,lo:D[reg].pop,hi:D[reg].pop}:s)}
 function people(st,vals){let v=1;st.forEach((s,k)=>{const x=vals[k];v=s.kind==="r"?x/1e5:v*x});return v}
 function setup(reg){
-  REG=reg;SMALL_ME=SMALL_ALL.filter(has);PR=D[reg].med;POP=D[reg].pop;pct=v=>+(v/POP*100).toPrecision(3);
+  REG=reg;edited=false;SMALL_ME=SMALL_ALL.filter(has);PR=D[reg].med;POP=D[reg].pop;pct=v=>+(v/POP*100).toPrecision(3);
   W_ME=+((PR.Ad+PR.Bd)/(PR.A+PR.B)).toFixed(2);W_LC=+(PR.Lnod/PR.Lno).toFixed(2);LC_ME=+(PR.B/(PR.B+PR.Lno)*100).toFixed(1);
   const G=REGS[reg].groups,m=g=>{if(!G[g])return 0;const st=steps(reg,g);return people(st,st.map(medOf))};
   const sh=g=>G[g]?+(medOf(G[g].me)*100).toFixed(1):0,w=+medOf(W_X).toFixed(2);
@@ -326,6 +329,13 @@ function sim(reg,inc){
     out.b_lc.push(blc);out.b_pc.push(bpc);out.b_me.push(oth*kme);out.b_all.push(bt);
     ids.forEach(g=>out["b_"+g].push(n[g]*(me[g]*kme+(1-me[g])*w[g])));
     out.lcN.push((B+Lno)/all);out.lcB.push(blc/bt);out.pcN.push(B/all);out.pcB.push(bpc/bt);
+    // what the diagrams print: each zone's share of all PAIS, each other trigger's share and its % ME (by tag), and
+    // ME and PAIS as % of the population (people) or healthy life-years lost per 100 people (burden)
+    const z=(k,v)=>(out[k]||(out[k]=[])).push(v),tn={},tm={},tb={},tbm={};
+    ids.forEach(g=>{const t=TAG[g],bg=n[g]*(me[g]*kme+(1-me[g])*w[g]);tn[t]=(tn[t]||0)+n[g];tm[t]=(tm[t]||0)+n[g]*me[g];tb[t]=(tb[t]||0)+bg;tbm[t]=(tbm[t]||0)+n[g]*me[g]*kme});
+    z("zN_LCno",Lno/all);z("zN_PC",B/all);z("zN_ME",oth/all);z("zB_LCno",d.Lnod[i]/bt);z("zB_PC",bpc/bt);z("zB_ME",oth*kme/bt);
+    Object.keys(tn).forEach(t=>{z("zN_"+t,tn[t]/all);z("zM_"+t,tn[t]?tm[t]/tn[t]:0);z("zB_"+t,tb[t]/bt);z("zBM_"+t,tb[t]?tbm[t]/tb[t]:0)});
+    z("zMeP",meTot/POP*100);z("zAllP",all/POP*100);z("zMeD",bMe/POP*100);z("zAllD",bt/POP*100);
   }
   const q=a=>{const s=[...a].sort((x,y)=>x-y),at=p=>s[Math.min(s.length-1,Math.max(0,Math.round(p*(s.length-1))))];return[at(0.05),at(0.5),at(0.95)]};
   const res={};Object.keys(out).forEach(k=>{if(out[k].length)res[k]=q(out[k])});return res;
@@ -352,10 +362,13 @@ function stepH(s,v,run){
   return s.kind==="pop"?`<div class="pme-st ex"><summary style="cursor:default"><span class="l">${s.l}${tagH(s.tag)}</span><span class="x">${stepVal(s,v)}</span><span class="t">${run}</span></summary></div>`
     :`<details class="pme-st"><summary><span class="l">${s.l}${tagH(s.tag)}</span><span class="x">${stepVal(s,v)}</span><span class="t">${run}</span></summary><div class="body">${body}</div></details>`;
 }
-const openG=new Set(),simCache={};
+const openG=new Set(),simCache={},TAG={pv:"PV",ly:"LY",q:"Q",pl:"PL",s:"S",p:"S"};
+// the simulations for the region on screen (and whether post-intensive care is included); null without draws
+function getSim(){const pi=R.find(r=>r.pics),inc=pi?pi.inc:false,key=REG+inc;return simCache[key]||(simCache[key]=sim(REG,inc))}
+
 function renderRanges(){
   const box=$("rg-g");if(!box)return;
-  const pi=R.find(r=>r.pics),inc=pi?pi.inc:false,key=REG+inc,S=simCache[key]||(simCache[key]=sim(REG,inc));
+  const pi=R.find(r=>r.pics),inc=pi?pi.inc:false,S=getSim();
   if(!S){$("rg").hidden=true;return}
   $("rg").dataset.dl="pais-ranges"+REGS[REG].dl+({r:"-per-100k",b:"-burden"}[UNIT]||"")+(UNIT==="b"&&perK()?"-per-100k":"");
   $("unit-l").textContent=UNIT==="r"?" · per 100,000 people":UNIT==="b"?" · healthy life-years lost a year (DALYs)"+(perK()?" per 100,000 people":""):"";
@@ -438,7 +451,7 @@ function spread(items,top,bottom){
   let y=top;items.forEach(it=>{it.y=Math.max(it.want,y);y=it.y+it.h});
   const over=y-bottom;if(over>0){let yy=bottom;for(let i=items.length-1;i>=0;i--){items[i].y=Math.min(items[i].y,yy-items[i].h);yy=items[i].y}}
 }
-function euler(svgId,T,key){
+function euler(svgId,T,key,Zs){
   const me=key==="n"?"nMe":"bMe",no=key==="n"?"nNo":"bNo";
   const meTot=Object.values(T).reduce((a,g)=>a+g[me],0);
   const all=Object.values(T).reduce((a,g)=>a+g[me]+g[no],0)||1;
@@ -459,11 +472,12 @@ function euler(svgId,T,key){
   h+=`<circle cx="${X(0)}" cy="${Y(0)}" r="${rME*sc}" fill="${TR.ME.c}" fill-opacity=".55" stroke="${TR.ME.c}" stroke-width="1.5"/>`;
   h+=`<circle cx="${X(-dLC)}" cy="${Y(0)}" r="${rLC*sc}" fill="none" stroke="${TR.LC.c}" stroke-width="1.5" stroke-opacity=".9"/>`;
   small.forEach(s=>{const c=TR[s.t].c;h+=`<circle cx="${X(s.x)}" cy="${Y(s.y)}" r="${Math.max(2,s.r*sc)}" fill="${c}" fill-opacity=".6" stroke="${c}" stroke-width="1.3"/>`});
+  const zk=key==="n"?"zN_":"zB_",zp=(k,v)=>(Zs&&Zs[zk+k]?Zs[zk+k][1]:v)*100;
   const lcL=X(-dLC-rLC),meL=X(-rME),lcR=X(-dLC+rLC),meR=X(rME);
   const zones=[
-    {x:(lcL+meL)/2,w:meL-lcL,l:["Long COVID",hide?"no ME":"no ME · "+P(T.LC[no]/all*100)]},
-    {x:(meL+lcR)/2,w:lcR-meL,l:hide?["Post-COVID ME"]:["Post-COVID ME",P(T.LC[me]/all*100)],lens:1},
-    {x:lcR+(meR-lcR)*0.2,w:meR-lcR,l:["ME, other trigger","incl. non-infectious"].concat(hide?[]:[P(T.ME[me]/all*100)])}
+    {x:(lcL+meL)/2,w:meL-lcL,l:["Long COVID",hide?"no ME":"no ME · "+P(zp("LCno",T.LC[no]/all))]},
+    {x:(meL+lcR)/2,w:lcR-meL,l:hide?["Post-COVID ME"]:["Post-COVID ME",P(zp("PC",T.LC[me]/all))],lens:1},
+    {x:lcR+(meR-lcR)*0.2,w:meR-lcR,l:["ME, other trigger","incl. non-infectious"].concat(hide?[]:[P(zp("ME",T.ME[me]/all))])}
   ];
   // The post-COVID ME label goes inside the overlap: the largest of one-line or two-line layouts, scaled down
   // (to 55%) until every line fits the overlap's width at its height.
@@ -473,7 +487,7 @@ function euler(svgId,T,key){
   const fits=(L,nb,k,wf)=>{const lh=15*FS*k,top=-(L.length*lh)/2;
     return L.every((l,i)=>{const y0=top+i*lh,y1=y0+lh;return tw(l,i<nb)*k+10<=Math.min(wf(y0),wf(y1))})?top:null};
   // one line is preferred unless two lines can be clearly larger
-  const fitLens=()=>{const pct=hide?[]:[P(T.LC[me]/all*100)];let best=null;
+  const fitLens=()=>{const pct=hide?[]:[P(zp("PC",T.LC[me]/all))];let best=null;
     [[["Post-COVID ME",...pct],1,1],[["Post-COVID","ME",...pct],2,0.9],[["Post-","COVID","ME",...pct],3,0.8]].forEach(([L,nb,pref])=>{
       for(let k=1;k>=0.55;k-=0.025){const top=fits(L,nb,k,lensW);if(top!==null){if(!best||k*pref>best.s)best={L,nb,k,s:k*pref,y:Y(0)+top+11*FS*k};break}}});
     return best};
@@ -499,7 +513,7 @@ function euler(svgId,T,key){
   });
   const lx=Math.max(meR,...small.map(s=>X(s.x)+Math.max(2,s.r*sc)))+16*FS;
   const labs=small.map(s=>{const lines=[TR[s.t].n];if(TR[s.t].sub)lines.push(TR[s.t].sub);
-    if(!hide)lines.push(P(s.A/all*100)+" · "+Math.round(T[s.t][me]/(s.A||1)*100)+"% ME");
+    if(!hide)lines.push(P(zp(s.t,s.A/all))+" · "+Math.round(Zs&&Zs[(key==="n"?"zM_":"zBM_")+s.t]?Zs[(key==="n"?"zM_":"zBM_")+s.t][1]*100:T[s.t][me]/(s.A||1)*100)+"% ME");
     const cy=Y(s.y);return{s,lines,cy,want:cy-4*FS-(lines.length-1)*7*FS,h:(lines.length*15+5)*FS}});
   spread(labs,padT-6,H-2);
   labs.forEach(L=>{const s=L.s,cx=X(s.x),r=Math.max(2,s.r*sc),c=TR[s.t].c,ty=L.y+(L.lines.length-1)*7*FS;
@@ -510,11 +524,13 @@ function euler(svgId,T,key){
 }
 function r5(v){return Math.round(v)+"%"}
 function render1(T){
-  const a=euler("vN",T,"n"),b=euler("vB",T,"b");
-  const pN=a.meTot/a.all*100,pB=b.meTot/b.all*100,half=false;
-  $("kN").textContent=half?"~Half":r5(pN);$("kB").textContent=r5(pB);$("kL").textContent=r5((T.LC.bMe+T.LC.bNo)/b.all*100);
-  $("tN").textContent=hide?"":`${K(a.meTot)} of ${K(a.all)} of the population`;$("tB").textContent=hide?"":` ME: ${(b.meTot).toFixed(2)} of ${(b.all).toFixed(2)} healthy life-years lost per 100 people, each year.`;
-  $("ttl").innerHTML=`ME is <em>${half?"~half":r5(pN)}</em> of PAIS patients, but <em>${r5(pB)}</em> of the PAIS disease burden`;
+  const Sx=edited?null:getSim(),m=k=>Sx[k][1];
+  const a=euler("vN",T,"n",Sx),b=euler("vB",T,"b",Sx);
+  const pN=Sx?m("shN")*100:a.meTot/a.all*100,pB=Sx?m("shB")*100:b.meTot/b.all*100,pL=Sx?m("lcB")*100:(T.LC.bMe+T.LC.bNo)/b.all*100;
+  $("kN").textContent=r5(pN);$("kB").textContent=r5(pB);$("kL").textContent=r5(pL);
+  $("tN").textContent=hide?"":`${K(Sx?m("zMeP"):a.meTot)} of ${K(Sx?m("zAllP"):a.all)} of the population`;
+  $("tB").textContent=hide?"":` ME: ${(Sx?m("zMeD"):b.meTot).toFixed(2)} of ${(Sx?m("zAllD"):b.all).toFixed(2)} healthy life-years lost per 100 people, each year.`;
+  $("ttl").innerHTML=`ME is <em>${r5(pN)}</em> of PAIS patients, but <em>${r5(pB)}</em> of the PAIS disease burden`;
   if(tb){R.forEach(r=>{$("b-"+r.id).innerHTML=r.on?`${N(r.daly)}<small>${P(r.daly/b.all*100)}</small>`:`<span class="pme-na">${N(r.daly)}</span>`;$("r-"+r.id).classList.toggle("pme-off",!r.on)});
     $("totN").textContent=N(a.all);$("totMe").textContent=Math.round(pN)+"%";$("totB").textContent=N(b.all)}
   return{pN,pB};
@@ -536,7 +552,7 @@ root.querySelectorAll("#pme-unit button").forEach(b=>b.onclick=()=>{if(b.dataset
   root.querySelectorAll("#pme-unit button").forEach(x=>x.setAttribute("aria-pressed",x===b));UNIT=b.dataset.u;renderRanges()});
 if($("reset"))$("reset").onclick=()=>{setup(REG);table();render()};
 $("hide").addEventListener("change",e=>{hide=e.target.checked;render()});
-root.addEventListener("input",e=>{if(e.target.matches("input[type=number]"))render()});
+root.addEventListener("input",e=>{if(e.target.matches("input[type=number]")){edited=true;render()}});
 root.addEventListener("change",e=>{if(e.target.id==="pme-inc")render()});
 table();render();
 })();

@@ -54,8 +54,11 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
   24 countries: ME 44% of patients (28–66%) and 66% of the burden (44–86%); Long COVID 76% and 66%.
 - v133 (user's request): the diagrams' percentages are whole percentages, no longer rounded to 5 ("~65%"), and
   Long COVID's share of the burden sits in the burden diagram's heading: "65% of the PAIS disease burden is ME, 65% is
-  Long COVID", then "They overlap in post-COVID ME." The diagrams use each group's median, so their shares can differ
-  by a point from the ranges panel (24 countries: 43% and 65% against 44% and 66%). The finding in `catalog.json`
+  Long COVID", then "They overlap in post-COVID ME." v134 (user's request): until a reader changes an
+  input, every percentage (title, headings, labels in the diagrams, the strip) is the median of the 2,000
+  simulations, so it matches the ranges panel (24 countries: 44% and 66%; Long COVID 66%). Circle sizes still use
+  each group's median. After a change in "Try your own assumptions" the diagrams use the direct sum of the inputs;
+  "Reset to defaults" goes back. Medians of the zone shares need not add up to exactly 100%. The finding in `catalog.json`
   quotes them: check it after a model rerun.
 - The dysautonomia and MCAS view (a second tab with a 4-set Euler diagram) was removed for now; it is in
   git history before v129.
