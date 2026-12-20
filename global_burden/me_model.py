@@ -294,6 +294,9 @@ def lc_burden(L, B, k_me):
     left = np.stack([lv[0] - me_lot, lv[1] - me_lit, lv[2]])
     rest = (left * DW_LV).sum(0) * (1 + yllr)
     return (me_lot + me_lit) * k_me + rest, rest
+# PAIS burden page (pais/burden_me.html): linked draws of the Canadian Consensus Criteria figures for 2026 (both routes
+# averaged), for the Netherlands and summed over the 24 countries in NAT. Uses no random numbers, so nothing else moves.
+PAIS = {}
 for name, c in CRIT.items():
     rA = cl(logn(*c["rA"])) if c["rA"][0] != c["rA"][1] else np.ones(N)
     sev = logn(*c["sev"])
@@ -475,6 +478,18 @@ for name, c in CRIT.items():
             lcd = {r: lc_burden(LCy[y][r], b, k_me)[0] for r, b in Bs.items()}
             nat[nm][str(y)]["lc_daly"] = {r: rnd4(summ(v)) for r, v in lcd.items()}
             nat[nm][str(y)]["mix_daly"] = {r: rnd4(summ(A_[y] * k_me + v)) for r, v in lcd.items()}
+            if name == "CCC" and y == 2026:
+                Bb, Lb = Bs["both"], LCy[y]["both"]
+                part = {"A": A_[y], "B": Bb, "Lno": np.maximum(Lb - Bb, 0), "Ad": A_[y] * k_me, "Bd": Bb * k_me,
+                        "Lnod": lc_burden(Lb, Bb, k_me)[1]}
+                for reg in (["NL"] if nm == "Netherlands" else []) + ["HIC"]:
+                    acc = PAIS.setdefault(reg, {"pop": 0.0})
+                    for k, v in part.items():
+                        acc[k] = acc.get(k, 0) + v
+                acc_pop = float(bp26.sum())
+                PAIS["HIC"]["pop"] += acc_pop
+                if nm == "Netherlands":
+                    PAIS["NL"]["pop"] = acc_pop
     res["nat"] = nat
     KEEP_A[name] = ({y: keep[y][0] for y in (2026, 2040)}, dw)
     out["criteria"][name] = res
@@ -613,4 +628,14 @@ out["shared"] = {k: summ(v) for k, v in {
 out["shared"]["profA"] = [summ(profA[i]) for i in range(5)]
 out["shared"]["profB"] = [summ(profB[i]) for i in range(5)]
 json.dump(out, open(OUT, "w"))
+
+# PAIS burden page: medians of each part, and 2,000 linked draws (every 150th) rounded to 3 significant figures.
+def sig3(v):
+    return [float(f"{x:.3g}") for x in v]
+pais_out = {"model": os.path.basename(OUT), "criteria": "CCC", "route": "both", "year": 2026, "countries": NAT}
+for reg, acc in PAIS.items():
+    keys = ["A", "B", "Lno", "Ad", "Bd", "Lnod"]
+    pais_out[reg] = {"pop": acc["pop"], "med": {k: float(f"{np.median(acc[k]):.4g}") for k in keys},
+                     "d": {k: sig3(acc[k][::N // 2000][:2000]) for k in keys}}
+json.dump(pais_out, open(os.path.join(HERE, "pais_draws_2026-11-28.json"), "w"), separators=(",", ":"))
 print("era", [round(v, 2) for v in out["shared"]["era"]], "reinf", [round(v, 2) for v in out["shared"]["reinf"]])

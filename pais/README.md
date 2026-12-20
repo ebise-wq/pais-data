@@ -8,9 +8,35 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
 
 ## Files
 
-- `burden_me.html`: the interactive model. Numbers in the diagrams are hidden by default ("Hide numbers"). All inputs, defaults and sources are in this file (no
-  data file). `tools/build_catalog.py` inserts it into the overview and the topic page. On the
-  overview the assumption tables are left out and the defaults are used.
+- `burden_me.html`: the interactive model. Numbers in the diagrams are hidden by default ("Hide numbers").
+  `tools/build_catalog.py` inserts it into the overview and the topic page. On the overview the
+  assumption tables and the ranges panel are left out and the defaults are used.
+- `../global_burden/pais_draws_2026-11-28.json`: Long COVID and ME from the ME/CFS burden model, written
+  by `global_burden/me_model.py` (2026-12-20; uses no random numbers, so the model's own output stayed
+  byte-identical when rerun). For the Netherlands and summed over the model's 24 high-income countries:
+  population, medians (`med`) and 2,000 linked draws (`d`, every 150th of 300,000; CCC, 2026, both
+  routes): classic ME `A`, post-COVID ME `B`, Long COVID without ME `Lno`, and their DALYs `Ad`, `Bd`,
+  `Lnod`. The draws reach the topic page only (`page_only_keys`).
+
+## Region switch and ranges (2026-12-20, user's request)
+
+- A switch between the Netherlands and 24 high-income countries: the countries the burden model has
+  national figures for (US, Japan, Germany, UK, France, Italy, South Korea, Spain, Canada, Poland,
+  Australia, the Netherlands, Belgium, Sweden, Greece, Portugal, Israel, Austria, Switzerland, Denmark,
+  Norway, Finland, Ireland, New Zealand; 1.07 billion people). Chosen over "OECD" or "Western
+  countries" because the model covers exactly these; OECD adds countries the model has no figure for.
+- "How sure are these numbers?" (topic page): medians and 90% ranges from 2,000 simulations. Each
+  simulation takes one linked draw of the burden model and draws every other input from its range
+  (lognormal; shares logit-normal; ranges are 90% ranges). Per group, the steps that build the number,
+  each marked data / judgement / data + judgement / burden model, with its range and source, as on the
+  burden model's page. The simulations use the default inputs, not edits in the table.
+- Inputs per region are in `REGS` in the fragment. 24 countries: Lyme diagnoses about 950,000 a year
+  (700,000–1,300,000: US 476,000, Kugeler 2021; Germany over 300,000 by insurance claims; France
+  35,000–47,000, Santé publique France; the Netherlands 27,000); sepsis 200–580 per 100,000 a year (the
+  Netherlands about 340 from GBD; pooled hospital-treated 189, Fleischmann-Struzek 2020; US over 500),
+  58–80% on a ward; Q fever fatigue syndrome 1,000–6,000 people (a guess); post-Legionella, post-vax and
+  post-ICU are the Dutch figures per person. Attributable shares, years ill, ME shares and severity
+  without ME are the same as for the Netherlands.
 
 ## Method
 
@@ -66,13 +92,20 @@ moved into the catalog. Page: https://data.howtosolveadisease.org/pais-burden.ht
 
 ## Results (default assumptions)
 
-- PAIS: 1.4% of the population. ME: 0.54% of the population, about 40% of PAIS patients.
-- Burden: 0.35 DALYs per 100 people each year, of which 0.21 (about 60%) is ME.
+- Diagrams (group medians), the Netherlands: PAIS 1.3% of the population; ME 0.54%, about 40% of PAIS
+  patients. Burden 0.34 DALYs per 100 people a year, of which 0.21 (about 65%) is ME. 24 high-income
+  countries: PAIS 1.2%, ME 0.51% (about 45%); burden 0.31, of which 0.20 (about 65%).
+- Ranges (2026-12-20, 2,000 simulations), the Netherlands: ME 41% of PAIS patients (90% range 26–61%),
+  63% of the burden (42–83%), 260,000 people with PAIS (180,000–370,000). 24 high-income countries: 43%
+  (27–64%), 65% (44–85%), 14 million (9.4–19 million).
+- Since the switch to draws (2026-12-20), Long COVID without ME and its DALYs are medians of the per-draw
+  values (137,300 people, 21,710 DALYs in the Netherlands) instead of differences of medians (139,540 and
+  23,060 on the country page). That moved the burden share from about 60% to about 65%.
 - History: until 2026-12-19 Long COVID and ME were the Dutch PAIS Alliance's figures divided by 3,
   with house/bedbound splits and severity weights 0.55 / 0.22 for ME and 0.40 / 0.07 for Long COVID
   without ME. That gave ME as 49% of 1.06% and 80% of the burden. The burden model has more Long
   COVID without ME (139,540 people), a lower ME share within Long COVID (27%) and a higher weight for
-  Long COVID without ME (0.17), which together lower both shares. Changing post-Lyme, post-sepsis and
+  Long COVID without ME (0.16–0.17), which together lower both shares. Changing post-Lyme, post-sepsis and
   the severity without ME after those triggers (earlier the same day) moved them by under 2 points.
 
 ## Caveats
