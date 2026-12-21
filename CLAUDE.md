@@ -64,6 +64,12 @@
   README links, data files, earlier versions or subsection links; those are on the topic pages. PNG
   charts show without their caption card, and the explanation lines inside interactive fragments
   (`bvr-sub`, `fnd-sub`, `fnd-note`, `py-sub`, `pme-lede`, `hint`) are hidden by CSS under `.overview`.
+- Page text (v137, user's choice "B: Short" from mockups): `"finding"` is a list of 2–3 short paragraphs (first = plain
+  opening line; `*bold*` for key words), `"how"` a list of [label, text] folded under "How this was counted" with the README
+  links (`intro_html()`). About 40–80 words before the chart; ranges, R², weighting and definitions go in `"how"`. Plain
+  English for outsiders: say "trend line", "years of healthy life lost"; no rule numbers, file names or random seeds. Text is
+  soft grey-green (`--soft`, first line `--soft-2`, bold `--strong`), never near-white `--ink` (headings only). Caveats in
+  fragments are a `.qa` block: each caveat a question that opens.
 - Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
   user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
   accent colour.

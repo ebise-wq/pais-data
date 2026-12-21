@@ -43,8 +43,6 @@
   box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
 @media (min-width: 700px) { .bvr th:first-child, .bvr td:first-child { width: 14rem; } }
 .bvr th { color: var(--muted); font-weight: 500; }
-.bvr-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
-.bvr-notes li { margin-bottom: 0.3rem; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .bvr-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0.35rem 0.6rem; }
 .bvr-ctl .bvr-seg { margin: 0; }
@@ -111,30 +109,74 @@
     <summary>Data table</summary>
     <div class="bvr-tw"><table id="bvr-tbl"></table></div>
   </details>
-  <details class="bvr-det">
-    <summary>Caveats</summary>
-    <ul class="bvr-notes">
-      <li>How to read a shortfall: across diseases, the number of papers rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the papers the trend predicts for its burden. ME/CFS and long COVID are not part of the trend.</li>
-      <li>Adjust for fixes (the list's switch, all countries only): diseases with a cheap, proven fix are often rare in
-      high-income countries, where most research is done. Where their rate in 22 high-income countries is below 0.90 of the
-      world rate, the list measures them at the burden the world would have at those rates (a ring), against the same trend.
-      See “Diseases with a fix” below.</li>
-      <li>Absolute shortfall (the list's “Absolute” switch): the trend's number minus the actual number, in papers or trials a year. A minus sign means more than the trend. The ratio treats small and large diseases alike; the absolute shortfall shows how many papers or trials a year are missing, so diseases with a large burden come first more often. Its axis is linear, with 0 at the trend.</li>
-      <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval). GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__</li>
-      <li>Which trend: by default every disease is compared with the trend of the <span data-bvr-n="com">common</span> common worldwide diseases. You can pick the trend of all <span data-bvr-n="all"></span> in the legend instead. Diseases found mainly in low-income regions get few papers for their burden, because most of that burden falls where little research is done, so including them pulls the trend down and makes every shortfall smaller. Whichever trend you pick is used for every number on the page.</li>
-      <li>“Mainly low-income regions” (blue) means diseases much less common in high-income countries: all neglected tropical diseases, plus malaria, tuberculosis, typhoid, invasive non-typhoidal Salmonella, measles, rabies, dengue, yellow fever, meningitis, pertussis, diphtheria, tetanus, hepatitis B and E, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, neonatal jaundice, maternal haemorrhage, maternal sepsis, obstructed labour, sickle cell disease, thalassaemia, G6PD deficiency, protein-energy malnutrition, and iron, iodine and vitamin A deficiency.</li>
-      <li>The trend is rough. Burden explains a bit under half of the differences between diseases (R² 0.45 for papers, 0.43 for trials). A typical disease sits about 2.5 times (papers) or 3.3 times (trials) above or below the line; cancers mostly sit above it. The bars show the 90% range: they allow for uncertainty in the burden, in the line itself and in the counts (random seeds 2558632273 and 3208154413), and, where related topics were added (see below), in the samples behind them.</li>
-      <li>Papers are counted by searching titles in PubMed, 2021–2025. Papers titled only “long COVID” are not counted for ME/CFS, so the ME/CFS shortfall is slightly too large. Trials are interventional trials on ClinicalTrials.gov only; trials in other registries are covered further down this page.</li>
-      <li>Which diseases: every named disease in GBD 2023, without groups such as “other cardiovascular diseases”, injuries or risk factors. Low back pain and neck pain are left out as single symptoms. COVID-19 and pyoderma are left out because their searches found too many papers about something else. Each search was checked by reading a random sample of 25 titles (at least 80% had to be on topic), and wider searches were tried for the diseases furthest from the trend. Measles has papers but no trials figure: its trials are mostly combined vaccines (measles, mumps, rubella), so no trials search passed the check.</li>
-      <li>Research filed under other names: some research on a disease uses other words, for example valve surgery for valvular heart disease, or PTSD and OCD, which GBD counts as anxiety disorders. For 99 diseases and ME/CFS and long COVID, papers or trials on related topics like these were counted too. A random sample of each topic (40 titles, or 160 where the estimate was uncertain; 6,143 in all, read by one reader) was labelled by whether it was about the disease, and the topic adds its count times the share on topic. The pop-up shows how much this adds.</li>
-      <li>Left out because their burden is not comparable between countries: hypertensive heart disease, sudden infant death syndrome and pressure ulcers. Countries record them on death certificates so differently that rich countries differ up to 24-fold, and published studies trace this to coding.</li>
-      <li>“A fix exists”: for 19 diseases a cheap, proven fix exists (for example a vaccine or a cheap drug), and they are now rare in high-income countries (less than a tenth of the world rate). Their pop-up names the fix. Little research is not their main problem. Tap “A fix exists” in the legend to show them in yellow or to hide them.</li>
-      <li>Trials are counted with weights. A trial counts fully if its title names the disease; otherwise it counts the share of its listed conditions that match (a trial listing three conditions counts a third for each). This stops trials with many conditions from counting fully for each of them. For the 19 diseases checked (the 8 furthest below and 8 furthest above the trend, ME/CFS, tension-type headache and conduct disorder), a random 25 trials were read: at least 70% of the weighted count had to be on topic.</li>
-      <li>Countries: a paper counts for every country with at least one author there (from the author addresses in PubMed). Each country is compared with its own trend. When you pick a country, its own disease burden is used, and the low-income diseases are hidden at first. Its ME/CFS and long COVID burden (ringed dots) comes from __MODEL__ The model has no figure for China, India or Brazil, so they have no ME/CFS point and drop out of the country list when it uses national burden. GBD has no national data for Brazil yet, so Brazil always uses global burden. Diseases with no papers in a country sit on the “0” line and still count towards its trend. The shortfall list can show one country too (the same choice as the scatter plot); there every disease’s 90% range is worked out as for ME/CFS.</li>
-      <li>European Union: the 14 member states that have both national GBD data and a figure in the ME/CFS model (Austria, Belgium, Denmark, Finland, France, Germany, Greece, Ireland, Italy, the Netherlands, Poland, Portugal, Spain and Sweden; about 85% of the EU’s people). The other 13 are left out of both the papers and the burden. A paper counts once if any author is in one of the 14, so papers by teams from two member states are not counted twice. Their burden is the sum of the 14 countries’ burden.</li>
-      <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden stretch the axes and most dots crowd near zero; the 4× and 8× buttons zoom in on the bottom left.</li>
-    </ul>
-  </details>
+  <div class="qa">
+    <h3>Caveats</h3>
+    <details><summary>What does “10× fewer” mean?</summary>
+      <p>Diseases with a larger burden get more papers. The <b>trend line</b> shows how many papers diseases with that burden usually get. <b>10× fewer</b> means a tenth of that number. We call this the shortfall.</p>
+      <p>ME/CFS and long COVID are not part of the trend line.</p>
+    </details>
+    <details><summary>How sure are these numbers?</summary>
+      <p>The trend line is rough. Burden explains a bit under half of the differences between diseases (R² 0.45 for papers, 0.43 for trials). A typical disease sits about <b>2.5 times</b> (papers) or <b>3.3 times</b> (trials) above or below it. Cancers mostly sit above.</p>
+      <p>The bars show the <b>90% range</b>. It covers uncertainty in the burden, the trend line and the counts, and in the samples we read for research filed under other names.</p>
+    </details>
+    <details><summary>Where does the disease burden come from?</summary>
+      <p>Burden is counted in <b>DALYs</b>: years of healthy life lost to illness and early death. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval).</p>
+      <p>GBD has no figure for ME/CFS or long COVID. Theirs is for 2026, with a 90% range, and uses strict criteria for ME/CFS (the Canadian Consensus Criteria). It comes from __MODEL__</p>
+    </details>
+    <details><summary>How are papers counted?</summary>
+      <p>By searching titles in PubMed, 2021–2025. Each search was checked by reading a random sample of 25 titles. At least 80% had to be about the disease.</p>
+      <p>Papers titled only “long COVID” do not count for ME/CFS, so the ME/CFS shortfall is slightly too large.</p>
+    </details>
+    <details><summary>How are trials counted?</summary>
+      <ul>
+        <li><b>Source:</b> ClinicalTrials.gov, only trials that test a treatment or other intervention. Other registries are covered further down this page.</li>
+        <li><b>Several conditions:</b> a trial counts fully if its title names the disease. Otherwise it counts as a share: one of three listed conditions is a third.</li>
+        <li><b>Check:</b> for 19 diseases we read a random 25 trials each. These were the 8 furthest below and 8 furthest above the trend line, ME/CFS, tension-type headache and conduct disorder. At least 70% of the count had to be about the disease.</li>
+        <li><b>Measles</b> has no trials figure. Its trials mostly test combined vaccines (measles, mumps, rubella), so no search passed the check.</li>
+      </ul>
+    </details>
+    <details><summary>What about research filed under other names?</summary>
+      <p>Some research on a disease uses other words. Examples are valve surgery for valvular heart disease, and PTSD and OCD, which GBD counts as anxiety disorders. We added such topics for 99 diseases, ME/CFS and long COVID.</p>
+      <p>One reader labelled a random sample of each topic: 40 titles, or 160 where the estimate was uncertain (6,143 in all). Only the share about the disease is added. Tap a disease to see how much this adds.</p>
+    </details>
+    <details><summary>Which diseases are included?</summary>
+      <p>Every named disease in GBD 2023. Groups such as “other cardiovascular diseases”, injuries and risk factors are not included. These diseases are left out:</p>
+      <ul>
+        <li><b>Burden not comparable between countries:</b> hypertensive heart disease, sudden infant death syndrome and pressure ulcers. Countries record them so differently on death certificates that rich countries differ up to 24-fold. Published studies trace this to coding.</li>
+        <li><b>Searches found too much else:</b> COVID-19 and pyoderma.</li>
+        <li><b>Single symptoms:</b> low back pain and neck pain.</li>
+      </ul>
+    </details>
+    <details><summary>Which diseases are “mainly low-income regions”?</summary>
+      <p>The blue dots: diseases much less common in high-income countries. They are all neglected tropical diseases, plus malaria, tuberculosis, typhoid, invasive non-typhoidal Salmonella, measles, rabies, dengue, yellow fever, meningitis, pertussis, diphtheria, tetanus, hepatitis B and E, rheumatic heart disease, neonatal sepsis, neonatal encephalopathy, neonatal jaundice, maternal haemorrhage, maternal sepsis, obstructed labour, sickle cell disease, thalassaemia, G6PD deficiency, protein-energy malnutrition, and iron, iodine and vitamin A deficiency.</p>
+    </details>
+    <details><summary>Which trend line is used?</summary>
+      <p>At first, every disease is compared with the trend line of the <span data-bvr-n="com">common</span> common worldwide diseases. In the legend you can pick the trend line of all <span data-bvr-n="all"></span> instead. Your choice is used for every number on the page.</p>
+      <p>Diseases of low-income regions get few papers for their burden, because little research is done there. Including them lowers the trend line and makes every shortfall smaller.</p>
+    </details>
+    <details><summary>What does “A fix exists” mean?</summary>
+      <p>For 19 diseases there is a cheap, proven fix, such as a vaccine or a cheap drug, and they are now rare in high-income countries (less than a tenth of the world rate). Little research is not their main problem. Tap a disease to see its fix. Tap “A fix exists” in the legend to show these diseases in yellow or hide them.</p>
+      <p><b>“Adjust for fixes”</b> in the list shows a ring: the shortfall if the whole world had the rates of 22 high-income countries. It applies where that rate is below 0.90 of the world rate, against the same trend line, and only for all countries together. See “Diseases with a fix” above.</p>
+    </details>
+    <details><summary>What is the difference between “Ratio” and “Absolute”?</summary>
+      <p><b>Ratio</b> treats small and large diseases alike. <b>Absolute</b> shows how many papers or trials a year are missing: the trend line’s number minus the actual number. Diseases with a large burden then come first more often. A minus sign means more research than the trend line predicts.</p>
+    </details>
+    <details><summary>How does it work for one country?</summary>
+      <ul>
+        <li><b>Papers:</b> a paper counts for every country with at least one author there. Each country has its own trend line.</li>
+        <li><b>Burden:</b> picking a country switches to its own disease burden and hides the diseases of low-income regions at first. Brazil has no national data in GBD yet, so it always uses global burden.</li>
+        <li><b>ME/CFS and long COVID</b> (ringed dots): national burden comes from __MODEL__ It has no figure for China, India or Brazil, so they have no ME/CFS dot and are missing from the country list with national burden.</li>
+        <li><b>No papers:</b> diseases without papers in a country sit on the “0” line. They still count towards its trend line.</li>
+      </ul>
+    </details>
+    <details><summary>What does “European Union” cover?</summary>
+      <p>14 member states that have both national GBD data and a figure in the ME/CFS model: Austria, Belgium, Denmark, Finland, France, Germany, Greece, Ireland, Italy, the Netherlands, Poland, Portugal, Spain and Sweden. They hold about 85% of the EU’s people. The other 13 are left out of both papers and burden.</p>
+      <p>A paper counts once if any author is in one of the 14. Their burden is added up.</p>
+    </details>
+    <details><summary>Why is the line curved in the linear view?</summary>
+      <p>It is the same trend line on a different scale. A few diseases with a very large burden stretch the axes, so most dots crowd near zero. The 4× and 8× buttons zoom in there.</p>
+    </details>
+  </div>
   <!-- more:end -->
 </div>
 <script>

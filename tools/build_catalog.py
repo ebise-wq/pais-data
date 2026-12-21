@@ -296,9 +296,33 @@ def finding_html(t):
     return h.replace(e(MODEL_CITE), model_link())
 
 
-def plain(t):
-    """Finding without the *emphasis* marks, for meta descriptions and JSON-LD."""
-    return t.replace("*", "")
+def paras(s):
+    """A section's finding as a list of paragraphs (v137); a hidden section may still have one string."""
+    f = s["finding"]
+    return [f] if isinstance(f, str) else f
+
+
+def plain(s):
+    """A section's finding without the *emphasis* marks, for meta descriptions and JSON-LD."""
+    return " ".join(paras(s)).replace("*", "")
+
+
+def intro_html(s):
+    """The text above a page's charts (v137, user's choice "B: Short"): a few short paragraphs, then the method ("how":
+    [[label, text], ...]) and the README links folded under "How this was counted"."""
+    ps = "".join(f'<p{" class=\"lead\"" if i == 0 else ""}>{finding_html(t)}</p>' for i, t in enumerate(paras(s)))
+    how = "".join(f"<li><b>{e(a)}:</b> {finding_html(t)}</li>" for a, t in s.get("how", []))
+    how = f"<ul>{how}</ul>" if how else ""
+    return (f'<div class="finding">{ps}</div>\n    <div class="qa"><details><summary>How this was counted</summary>{how}'
+            f'<p class="full">Full method: {readme_links(s)}</p></details></div>')
+
+
+def intro_md(s):
+    md = lambda t: re.sub(r"\*([^*]+)\*", r"**\1**", t)
+    out = []
+    for t in paras(s):
+        out += [md(t), ""]
+    return out + [f"- {a}: {md(t)}" for a, t in s.get("how", [])] + ([""] if s.get("how") else [])
 
 
 def page_script():
@@ -549,9 +573,8 @@ def section_html(s, page=False):
   <section id="{e(s['id'])}">
     <header class="sec-head">
       {title_html_of(s['title'])}
-      <div class="sec-links"><span>Notes:</span>{readme_links(s)}</div>
     </header>
-    {author_note_html(s)}<p class="finding">{finding_html(s['finding'])}</p>"""]
+    {author_note_html(s)}{intro_html(s)}"""]
     fh = files_html(s)
     if s.get("interactive"):
         # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
@@ -562,9 +585,8 @@ def section_html(s, page=False):
         parts.append(f"""    <div class="subsec" id="{e(sub['id'])}">
     <header class="sec-head">
       {title_html_of(sub['title'], "h3")}
-      <div class="sec-links"><span>Notes:</span>{readme_links(sub)}</div>
     </header>
-    <p class="finding">{finding_html(sub['finding'])}</p>""")
+    {intro_html(sub)}""")
         parts += files_html(sub)
         parts.append("    </div>")
     parts.append("  </section>")
@@ -740,7 +762,7 @@ SITE_LD = {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], 
 def topic_ld(s):
     """A topic page with data files is a schema.org Dataset (Google Dataset Search reads these); without, a WebPage."""
     files = [f for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
-    base = {"name": s["title"], "description": plain(s["finding"]), "url": SITE + f"{s['id']}.html", "author": PERSON,
+    base = {"name": s["title"], "description": plain(s), "url": SITE + f"{s['id']}.html", "author": PERSON,
             "isPartOf": {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], "url": SITE}}
     if not files:
         return {"@type": "WebPage", **base}
@@ -956,6 +978,7 @@ STYLE = """<style>
      --ocean and --sunset keep their names but are now mint and peach. */
   --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
   --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --soft: #b3c6bc; --soft-2: #c2d1c9; --strong: #d8e3dc;  /* running text, first lines, bold in running text (v137) */
   --ocean: #9fd8b5; --sunset: #f2b880;
   --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -1137,7 +1160,29 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
-.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+/* Page text (v137, user's request): soft grey-green instead of near-white, short paragraphs, the method folded away.
+   .qa: a list of questions that open (the method, the caveats inside the fragments). */
+.finding { max-width: 66ch; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.finding p { margin: 0; }
+.finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
+.finding strong, .qa b { font-weight: 600; color: var(--strong); }
+.qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.finding + .qa { margin-top: -0.5rem; }
+.qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-child { border-bottom: 1px solid var(--line); }
+.qa summary { cursor: pointer; min-height: 44px; padding: 0.45rem 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ocean);
+  font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ""; flex: none; margin-left: 3px; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.qa details[open] > summary::before { transform: rotate(45deg); }
+.qa p { margin: 0 0 0.65rem; }
+.qa ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.qa li { margin-bottom: 0.4rem; }
+.qa li::marker { color: var(--ocean); }
+.qa .full { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.qa .full a + a { margin-left: 0.8rem; }
 .anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
@@ -1164,7 +1209,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
 a.fname:hover { color: var(--sunset); }
 .folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
-.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.data p { margin: 0; color: var(--soft); font-size: 0.95rem; }
 .meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
@@ -2371,7 +2416,7 @@ open("docs/index.html", "w").write(document(FULL_TITLE, body(), "", None, SITE_L
 pages = {"index.html"}
 for s in sections:
     open(f"docs/{s['id']}.html", "w").write(document(f"{s['title']} · {FULL_TITLE}", topic_body(s), f"{s['id']}.html",
-                                                    short_desc(plain(s["finding"])), topic_ld(s)))
+                                                    short_desc(plain(s)), topic_ld(s)))
     pages.add(f"{s['id']}.html")
     for sub in s.get("subsections", []):  # old topic pages of what is now a subsection
         target = f"{s['id']}.html#{sub['id']}"
@@ -2413,9 +2458,9 @@ if "--fragment" in sys.argv:
 # ---------- README section ----------
 def md_section(s, sub_of=None):
     if sub_of:
-        lines = [f"#### {s['title']}", "", s["finding"], "", f"Page: {SITE}{sub_of['id']}.html#{s['id']}", ""]
+        lines = [f"#### {s['title']}", "", *intro_md(s), f"Page: {SITE}{sub_of['id']}.html#{s['id']}", ""]
     else:
-        lines = [f"### {s['title']}", "", s["finding"], "", f"Page: {SITE}{s['id']}.html", ""]
+        lines = [f"### {s['title']}", "", *intro_md(s), f"Page: {SITE}{s['id']}.html", ""]
     charts = [c for c in s.get("charts", []) if not c.get("old")]
     if charts:
         lines.append(" ".join(f'<a href="{c["file"]}"><img src="{c["file"]}" width="260" alt="{c["title"]}"></a>'

@@ -43,8 +43,6 @@
   box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
 @media (min-width: 700px) { .nfb th:first-child, .nfb td:first-child { width: 14rem; } }
 .nfb th { color: var(--muted); font-weight: 500; }
-.nfb-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
-.nfb-notes li { margin-bottom: 0.3rem; }
 .nfb-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .nfb-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0.35rem 0.6rem; }
 .nfb-ctl .nfb-seg { margin: 0; }
@@ -100,34 +98,104 @@
     <summary>Data table</summary>
     <div class="nfb-tw"><table id="nfb-tbl"></table></div>
   </details>
-  <details class="nfb-det">
-    <summary>Caveats</summary>
-    <ul class="nfb-notes" data-f="nih">
-      <li>How to read a shortfall: across diseases, NIH funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS, long COVID and HIV/AIDS are not part of the trend.</li>
-      <li>Absolute shortfall (the list's “Absolute” switch): the trend's amount minus the actual amount. A minus sign means more than the trend. The ratio treats small and large diseases alike; the absolute shortfall shows how much money is missing, so diseases with a large burden come first more often. Its axis is linear, with 0 at the trend.</li>
-      <li>Funding is NIH's own estimate per research category (RCDC) for FY2025 (October 2024 to September 2025). NIH finds these categories by text-mining grant descriptions; one grant can count for several diseases. They are not budget lines. FY2025 is close to earlier years for most diseases (typically within about 15%); COVID-19 research halved.</li>
-      <li>ME/CFS and long COVID, as in the papers-vs-burden and trials-vs-burden scatterplots: classic ME/CFS and all ME/CFS (classic plus post-COVID) both use NIH's ME/CFS figure ($12M). Long COVID uses NIH's long COVID figure ($98M) plus an estimate for RECOVER, NIH's main long COVID programme, which NIH reports separately because it is paid from pandemic money. RECOVER started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for FY2025–2029, without a split by year; spread evenly, that is about $132M for FY2025, so long COVID gets about $230M (ringed: an estimate). Long COVID + classic ME/CFS adds the ME/CFS figure. The two ME/CFS figures overlap with the long COVID ones: post-COVID ME counts in both.</li>
-      <li>Diseases: the same 173 as the papers-vs-burden and trials-vs-burden scatterplots, kept only where NIH reports funding for that same condition under its own name. A broader category (for example “Kidney Disease” for chronic kidney disease), a narrower one (“Childhood Leukemia” for leukaemia) or a topic (“Alcoholism, Alcohol Use and Health” for alcohol use disorders) does not count. Type 1 and type 2 diabetes are shown together, as NIH reports them, and so are melanoma and other skin cancers. HIV/AIDS is left out because NIH reports its whole AIDS budget for it. That leaves 59 rows; the rest have no category of their own and are not counted as unfunded. The README lists every disease and why it is in or out.</li>
-      <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death, from GBD 2023 (with its 95% interval), in the US or worldwide. GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__</li>
-      <li>US or global burden: NIH is a US funder, but it pays for research that helps patients everywhere, and some of it (malaria, tuberculosis) is mainly for other countries. Malaria has no US burden in GBD, so it shows only with global burden.</li>
-      <li>HIV/AIDS (ringed): NIH reports its whole AIDS budget for it, overhead and buildings included, so it is not comparable and is left out of the trend.</li>
-      <li>Which trend: by default every disease is compared with the trend of the 56 common worldwide diseases. You can pick the trend of all the diseases in the legend instead. “Mainly low-income regions” (blue) uses the same list as the papers-vs-burden and trials-vs-burden scatterplots; of the 60 rows, malaria, tuberculosis, hepatitis B and sickle cell disease are on it, so their own trend rests on very few points.</li>
-      <li>The trend is rough. Burden explains a bit under half of the differences in NIH funding with US burden and about a third with global burden (R² 0.48 and 0.31). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1825514938).</li>
-      <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden or budget stretch the axes; the 4× and 8× buttons zoom in on the bottom left.</li>
-    </ul>
-    <ul class="nfb-notes" data-f="he" hidden>
-      <li>How to read a shortfall: across diseases, Horizon Europe funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS is not part of the trend.</li>
-      <li>Funding is the EU contribution to each Horizon Europe project signed from July 2021 to early December 2026 (CORDIS open data and search API, read 13 December 2026). It covers the whole life of a project, usually several years, so these are not yearly amounts. Projects that ended early count with their signed amount. Horizon Europe runs until 2027.</li>
-      <li>Which projects count: an AI model (Claude Haiku) read the title, keywords and summary of every project and gave it a disease only when that disease is a main target, following a rule written before the results were known. In a test of 108 projects it agreed 95–97% of the time with a slower reading by a larger model (Claude Opus). 2,134 of the 24,911 projects target one or more of these diseases. 851 projects were marked as unclear; they count as labelled. The 493 projects added to CORDIS after the first reading (November–December 2026) were read by the larger model. About 10,100 projects with no sign of health research (no medical field tag, not from a health call, no medical word) were not read; among the projects that were read, this check would have missed 1 in 578 with a disease.</li>
-      <li>A project that targets several diseases counts in full for each, as NIH counts its grants. The data file also has a column that splits such projects equally.</li>
-      <li>ME/CFS: 4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Classic ME/CFS and all ME/CFS both use the ME/CFS projects.</li>
-      <li>Long COVID is not shown for Horizon Europe. Most EU long COVID money is in COVID-19 projects (variants, cohorts, severe disease) that have long COVID as one aim among several. This chart counts a project in full for each disease it targets, which gives long COVID €72.8M from 14 projects. Giving such projects only a share of their money, one per listed aim, gives €40.5M from 12 Horizon Europe projects; that is the figure we prefer, and the one used in the funding-over-time charts. Giving one disease its own rule would make it incomparable with the others, so it is left out here.</li>
-      <li>Diseases: the first 120 of the papers-vs-burden and trials-vs-burden scatterplots, because each project was read for these. The 56 diseases added to those scatterplots in December 2026 were not labelled (reading every project again costs too much), so they are not in this view. 13 of the 120 have no project at all (the “0” row at the bottom of the log chart; one row in the list). A log scale has no zero, so they are not part of the trend; they rank below every disease with funding.</li>
-      <li>Disease burden is counted in DALYs (disability-adjusted life years) worldwide, from GBD 2023 (with its 95% interval). GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__ Horizon Europe pays for research meant to help patients everywhere, and some of it is mainly for other regions; the GBD data used here has no EU total.</li>
-      <li>Which trend: by default every disease is compared with the trend of the common worldwide diseases that have funding. You can pick the trend of all the diseases in the legend instead.</li>
-      <li>The trend is rough. Burden explains less than a third of the differences in Horizon Europe funding (R² 0.31). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1401327035).</li>
-    </ul>
-  </details>
+  <div class="qa nfb-notes" data-f="nih">
+    <h3>Caveats</h3>
+    <details><summary>What does “10× below” mean?</summary>
+      <p>Diseases with a larger burden get more NIH money. The <b>trend line</b> shows how much diseases with that burden usually get. <b>10× below</b> means a tenth of that amount. We call this the shortfall.</p>
+      <p>ME/CFS and long COVID are not part of the trend line.</p>
+    </details>
+    <details><summary>How sure are these numbers?</summary>
+      <p>The trend line is rough. With US burden, it explains a bit under half of the differences in NIH funding (R² 0.48). With global burden it is about a third (0.31). Ten times the burden goes with about 3–4 times the money.</p>
+      <p>The bars show the <b>90% range</b>. It covers uncertainty in the burden and in the trend line.</p>
+    </details>
+    <details><summary>Where does the funding figure come from?</summary>
+      <p>It is NIH’s own estimate per disease for fiscal year 2025 (October 2024 to September 2025). NIH finds the grants by scanning their descriptions, and one grant can count for several diseases. These are not budget lines.</p>
+      <p>For most diseases 2025 is close to earlier years, typically within about 15%. COVID-19 research halved.</p>
+    </details>
+    <details><summary>How is ME/CFS and long COVID funding counted?</summary>
+      <ul>
+        <li><b>ME/CFS:</b> NIH’s own figure, $12M. It is used both for classic ME/CFS and for all ME/CFS (classic plus after COVID-19).</li>
+        <li><b>Long COVID:</b> about $230M (ringed, because it is an estimate). That is NIH’s figure of $98M plus about $132M for RECOVER, its main long COVID programme. NIH reports RECOVER separately because it is paid from pandemic money.</li>
+        <li><b>RECOVER:</b> it started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for 2025–2029, without a split by year. We spread that evenly.</li>
+        <li><b>Long COVID + classic ME/CFS</b> adds the two figures.</li>
+        <li><b>Overlap:</b> ME/CFS after COVID-19 counts in both groups.</li>
+      </ul>
+    </details>
+    <details><summary>Which diseases are included?</summary>
+      <p>The 173 diseases of the papers-vs-burden and trials-vs-burden scatterplots, but only where NIH reports funding for exactly that condition. That leaves <b>59</b>. The rest have no category of their own, which does not mean they get no money.</p>
+      <ul>
+        <li><b>Too broad:</b> “Kidney Disease” does not count for chronic kidney disease.</li>
+        <li><b>Too narrow:</b> “Childhood Leukemia” does not count for leukaemia.</li>
+        <li><b>A topic:</b> “Alcoholism, Alcohol Use and Health” does not count for alcohol use disorders.</li>
+        <li><b>Shown together:</b> type 1 and type 2 diabetes, and melanoma and other skin cancers.</li>
+        <li><b>HIV/AIDS</b> is left out, because NIH reports its whole AIDS budget for it.</li>
+      </ul>
+      <p>The <a href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/README.md">full method</a> lists every disease and why it is in or out.</p>
+    </details>
+    <details><summary>Where does the disease burden come from?</summary>
+      <p>Burden is counted in <b>DALYs</b>: years of healthy life lost to illness and early death, in the US or worldwide. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval).</p>
+      <p>GBD has no figure for ME/CFS or long COVID. Theirs is for 2026, with a 90% range, and uses strict criteria for ME/CFS (the Canadian Consensus Criteria). It comes from __MODEL__</p>
+    </details>
+    <details><summary>US or global burden?</summary>
+      <p>NIH is a US funder, but it pays for research that helps patients everywhere. Some of it, such as malaria and tuberculosis, is mainly for other countries. Malaria has no US burden in GBD, so it shows only with global burden.</p>
+    </details>
+    <details><summary>Which trend line is used?</summary>
+      <p>At first, every disease is compared with the trend line of the 55 common worldwide diseases. In the legend you can pick the trend line of all diseases instead.</p>
+      <p>Only four of the 59 are “mainly low-income regions” (blue): malaria, tuberculosis, hepatitis B and sickle cell disease. Their own trend line rests on very few points.</p>
+    </details>
+    <details><summary>What is the difference between “Ratio” and “Absolute”?</summary>
+      <p><b>Ratio</b> treats small and large diseases alike. <b>Absolute</b> shows how much money is missing: the trend line’s amount minus the actual amount. Diseases with a large burden then come first more often. A minus sign means more money than the trend line predicts.</p>
+    </details>
+    <details><summary>Why is the line curved in the linear view?</summary>
+      <p>It is the same trend line on a different scale. A few diseases with a very large burden stretch the axes, so most dots crowd near zero. The 4× and 8× buttons zoom in there.</p>
+    </details>
+  </div>
+  <div class="qa nfb-notes" data-f="he" hidden>
+    <h3>Caveats</h3>
+    <details><summary>What does “10× below” mean?</summary>
+      <p>Diseases with a larger burden get more Horizon Europe money. The <b>trend line</b> shows how much diseases with that burden usually get. <b>10× below</b> means a tenth of that amount. We call this the shortfall.</p>
+      <p>ME/CFS is not part of the trend line.</p>
+    </details>
+    <details><summary>How sure are these numbers?</summary>
+      <p>The trend line is rough. Burden explains less than a third of the differences in funding (R² 0.31). Ten times the burden goes with about 3–4 times the money.</p>
+      <p>The bars show the <b>90% range</b>. It covers uncertainty in the burden and in the trend line.</p>
+    </details>
+    <details><summary>What does the funding figure cover?</summary>
+      <p>The EU’s contribution to each project signed from July 2021 to early December 2026 (from the EU’s project database CORDIS, read on 13 December 2026). It covers a project’s whole life, usually several years, so these are <b>not yearly amounts</b>. Projects that ended early count with their signed amount. Horizon Europe runs until 2027.</p>
+      <p>A project that targets several diseases counts in full for each, as NIH counts its grants. The data file also has a column that splits such projects equally.</p>
+    </details>
+    <details><summary>How were projects matched to diseases?</summary>
+      <p>An AI model (Claude Haiku) read the title, keywords and summary of each project. It gave a project a disease only when that disease is a main target, following a rule written before the results were known. <b>2,134 of the 24,911 projects</b> target one or more of these diseases.</p>
+      <ul>
+        <li><b>Check:</b> in a test of 108 projects it agreed 95–97% of the time with a larger model (Claude Opus).</li>
+        <li><b>Unclear:</b> 851 projects were marked as unclear. They count as labelled.</li>
+        <li><b>Late projects:</b> the larger model read the 493 projects added in November and December 2026.</li>
+        <li><b>Not read:</b> about 10,100 projects with no sign of health research. Judging from the projects that were read, this misses about 1 in 578 projects with a disease.</li>
+      </ul>
+    </details>
+    <details><summary>Which ME/CFS projects are counted?</summary>
+      <p>4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Classic ME/CFS and all ME/CFS both use these projects.</p>
+    </details>
+    <details><summary>Why is long COVID not shown?</summary>
+      <p>Most EU long COVID money is in COVID-19 projects that have long COVID as <b>one aim among several</b>. This chart counts a project in full for each disease, which gives long COVID €72.8M from 14 projects.</p>
+      <p>Counting only a share per listed aim gives €40.5M from 12 projects. We prefer that figure and use it in the funding-over-time charts. Giving one disease its own rule would make it incomparable with the others, so it is left out here.</p>
+    </details>
+    <details><summary>Which diseases are included?</summary>
+      <p>The first 120 of the papers-vs-burden and trials-vs-burden scatterplots. The 56 diseases added in December 2026 were not labelled, because reading every project again costs too much.</p>
+      <p>13 of the 120 have no project. They sit in the “0” row, are not part of the trend line, and rank below every disease with funding.</p>
+    </details>
+    <details><summary>Where does the disease burden come from?</summary>
+      <p>Burden is counted in <b>DALYs</b>: years of healthy life lost to illness and early death, worldwide. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval).</p>
+      <p>GBD has no figure for ME/CFS or long COVID. Theirs is for 2026, with a 90% range, and uses strict criteria for ME/CFS (the Canadian Consensus Criteria). It comes from __MODEL__</p>
+      <p>Horizon Europe pays for research meant to help patients everywhere, and some of it is mainly for other regions. The GBD data used here has no EU total.</p>
+    </details>
+    <details><summary>Which trend line is used?</summary>
+      <p>At first, every disease is compared with the trend line of the common worldwide diseases that have funding. In the legend you can pick the trend line of all diseases instead.</p>
+    </details>
+    <details><summary>What is the difference between “Ratio” and “Absolute”?</summary>
+      <p><b>Ratio</b> treats small and large diseases alike. <b>Absolute</b> shows how much money is missing: the trend line’s amount minus the actual amount. Diseases with a large burden then come first more often. A minus sign means more money than the trend line predicts.</p>
+    </details>
+  </div>
   <!-- more:end -->
   <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v8</span></div>
 </div>

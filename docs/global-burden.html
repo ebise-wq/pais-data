@@ -169,7 +169,7 @@
 })();
 </script><title>Global ME/CFS burden · Data &amp; Graphs · How To Solve A Disease?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A model of how many people worldwide have ME/CFS and how much disease burden it causes. With the Canadian Consensus Criteria, about 45 million people have…">
+<meta name="description" content="This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them…">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Data &amp; Graphs">
 <meta property="og:title" content="Global ME/CFS burden · Data &amp; Graphs">
@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/global-burden.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/global-burden.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "A model of how many people worldwide have ME/CFS and how much disease burden it causes. With the Canadian Consensus Criteria, about 45 million people have ME/CFS now (90% range 27–77 million), about half of them post-COVID. That is 17.5 million Disability-Adjusted Life Years lost per year (9.9–31.7 million). Because there are no reliable estimates measuring how many people develop ME/CFS post-COVID, I used two different routes to estimate this and averaged between them. Their estimate differs 2.4-fold.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-20", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-21", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -195,6 +195,7 @@
      --ocean and --sunset keep their names but are now mint and peach. */
   --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
   --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --soft: #b3c6bc; --soft-2: #c2d1c9; --strong: #d8e3dc;  /* running text, first lines, bold in running text (v137) */
   --ocean: #9fd8b5; --sunset: #f2b880;
   --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -376,7 +377,29 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
-.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+/* Page text (v137, user's request): soft grey-green instead of near-white, short paragraphs, the method folded away.
+   .qa: a list of questions that open (the method, the caveats inside the fragments). */
+.finding { max-width: 66ch; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.finding p { margin: 0; }
+.finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
+.finding strong, .qa b { font-weight: 600; color: var(--strong); }
+.qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.finding + .qa { margin-top: -0.5rem; }
+.qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-child { border-bottom: 1px solid var(--line); }
+.qa summary { cursor: pointer; min-height: 44px; padding: 0.45rem 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ocean);
+  font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ""; flex: none; margin-left: 3px; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.qa details[open] > summary::before { transform: rotate(45deg); }
+.qa p { margin: 0 0 0.65rem; }
+.qa ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.qa li { margin-bottom: 0.4rem; }
+.qa li::marker { color: var(--ocean); }
+.qa .full { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.qa .full a + a { margin-left: 0.8rem; }
 .anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
@@ -403,7 +426,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
 a.fname:hover { color: var(--sunset); }
 .folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
-.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.data p { margin: 0; color: var(--soft); font-size: 0.95rem; }
 .meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
@@ -637,10 +660,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   <section id="global-burden">
     <header class="sec-head">
       <h2>Global ME/CFS burden</h2>
-      <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/global_burden/README.md" target="_blank" rel="noopener">global_burden/README.md</a></div>
     </header>
     <aside class="anote" aria-label="Author's note"><div class="anote-h">Author's note</div><p>Figuring out how many people have a disease is remarkably hard. Despite the fact that there are hundreds of studies, none can be trusted as a single best estimate. Many lack (proper) control groups or have other methodological weaknesses. However, I needed an estimate of the burden of ME/CFS and Long Covid for many of my analyses, and didn&#x27;t like the lack of rigor in existing estimates.</p><p>Here, I&#x27;ve taken a few of the better studies as reference and attempted to compensate for their weaknesses through various adjustments using extensive back-and-forth with Claude. Any model like this is full of assumptions and judgement calls, all susceptible to bias. As a patient, I have a bias towards not low-balling the disease burden. But I also care about my reputation as someone who values truth and attempts to be accurate. The model is a living work. If I come across relevant evidence (through my own reading or criticism), I will update it.</p></aside>
-    <p class="finding">A model of how many people worldwide have ME/CFS and how much disease burden it causes. With the Canadian Consensus Criteria, <strong>about 45 million people have ME/CFS now</strong> (90% range 27–77 million), about half of them post-COVID. That is 17.5 million Disability-Adjusted Life Years lost per year (9.9–31.7 million). Because there are no reliable estimates measuring how many people develop ME/CFS post-COVID, I used two different routes to estimate this and averaged between them. Their estimate differs 2.4-fold.</p>
+    <div class="finding"><p class="lead">This model estimates how many people worldwide have ME/CFS, and how much health they lose.</p><p>About <strong>45 million people have ME/CFS now</strong>, about half of them after COVID-19. Together they lose <strong>17.5 million years of healthy life</strong> a year.</p><p>These numbers are uncertain. The 90% range for the number of people runs from <strong>27 to 77 million</strong>.</p></div>
+    <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Definition:</b> the Canadian Consensus Criteria.</li><li><b>Years of healthy life:</b> Disability-Adjusted Life Years (DALYs). The 90% range is 9.9–31.7 million.</li><li><b>ME/CFS after COVID-19:</b> there are no reliable estimates of how many people develop it. I used two different routes and took the average. Their estimates differ 2.4-fold.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/global_burden/README.md" target="_blank" rel="noopener">global_burden/README.md</a></p></details></div>
 <!-- Interactive "Global ME/CFS burden" model for the catalog topic page.
      Made as a stand-alone page in a separate session (v11.2) and moved into the catalog (v11.3: "How it's built" moved from a tab to the bottom;
      v11.6: Japan, South Korea and Israel added to the countries; v11.7: sticky Sections menu,
@@ -2226,7 +2249,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v136 · built 2026-12-20</span>
+  <span class="ver">v137 · built 2026-12-21</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

@@ -169,7 +169,7 @@
 })();
 </script><title>Public biomedical R&amp;D funding and output, 2024 · Data &amp; Graphs · How To Solve A Disease?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Government biomedical R&amp;D budgets set against medical papers and citations, 19 countries. The US spends 32 bn PPS; China&#x27;s budget is a guess (about 14…">
+<meta name="description" content="Countries with bigger biomedical research budgets publish more papers, but not in proportion. Portugal publishes the most for its budget. Japan and the US…">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Data &amp; Graphs">
 <meta property="og:title" content="Public biomedical R&amp;D funding and output, 2024 · Data &amp; Graphs">
@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/funding.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/funding.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Public biomedical R&D funding and output, 2024", "description": "Government biomedical R&D budgets set against medical papers and citations, 19 countries. The US spends 32 bn PPS; China's budget is a guess (about 14 bn). Papers grow more slowly than budgets (log-log slope 0.76). Portugal publishes most per unit of budget, Japan and the US least. Seven budgets are estimates, so this is a rough signal, not an efficiency ranking.", "url": "https://data.howtosolveadisease.org/funding.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-20", "distribution": [{"@type": "DataDownload", "name": "biomedical_rnd_2024.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding/biomedical_rnd_2024.csv", "encodingFormat": "text/csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Public biomedical R&D funding and output, 2024", "description": "Countries with bigger biomedical research budgets publish more papers, but not in proportion. Portugal publishes the most for its budget. Japan and the US publish the least. This is a rough signal, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.", "url": "https://data.howtosolveadisease.org/funding.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-21", "distribution": [{"@type": "DataDownload", "name": "biomedical_rnd_2024.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding/biomedical_rnd_2024.csv", "encodingFormat": "text/csv"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -195,6 +195,7 @@
      --ocean and --sunset keep their names but are now mint and peach. */
   --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
   --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --soft: #b3c6bc; --soft-2: #c2d1c9; --strong: #d8e3dc;  /* running text, first lines, bold in running text (v137) */
   --ocean: #9fd8b5; --sunset: #f2b880;
   --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -376,7 +377,29 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
-.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+/* Page text (v137, user's request): soft grey-green instead of near-white, short paragraphs, the method folded away.
+   .qa: a list of questions that open (the method, the caveats inside the fragments). */
+.finding { max-width: 66ch; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.finding p { margin: 0; }
+.finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
+.finding strong, .qa b { font-weight: 600; color: var(--strong); }
+.qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.finding + .qa { margin-top: -0.5rem; }
+.qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-child { border-bottom: 1px solid var(--line); }
+.qa summary { cursor: pointer; min-height: 44px; padding: 0.45rem 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ocean);
+  font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ""; flex: none; margin-left: 3px; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.qa details[open] > summary::before { transform: rotate(45deg); }
+.qa p { margin: 0 0 0.65rem; }
+.qa ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.qa li { margin-bottom: 0.4rem; }
+.qa li::marker { color: var(--ocean); }
+.qa .full { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.qa .full a + a { margin-left: 0.8rem; }
 .anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
@@ -403,7 +426,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
 a.fname:hover { color: var(--sunset); }
 .folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
-.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.data p { margin: 0; color: var(--soft); font-size: 0.95rem; }
 .meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
@@ -637,9 +660,9 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   <section id="funding">
     <header class="sec-head">
       <h2>Public biomedical R&amp;D funding and output <span class="tsub">2024</span></h2>
-      <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/funding/README.md" target="_blank" rel="noopener">funding/README.md</a></div>
     </header>
-    <p class="finding">Government biomedical R&amp;D budgets set against medical papers and citations, 19 countries. The US spends 32 bn PPS; China&#x27;s budget is a guess (about 14 bn). Papers grow more slowly than budgets (log-log slope 0.76). Portugal publishes most per unit of budget, Japan and the US least. Seven budgets are estimates, so this is a rough signal, not an efficiency ranking.</p>
+    <div class="finding"><p class="lead">Countries with bigger biomedical research budgets publish more papers, but not in proportion.</p><p><strong>Portugal</strong> publishes the most for its budget. <strong>Japan and the US</strong> publish the least.</p><p>This is a <strong>rough signal</strong>, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.</p></div>
+    <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Budgets:</b> government money for biomedical research in 2024, for 19 countries.</li><li><b>Unit:</b> PPS, a currency unit that buys the same in every country. The US spends 32 billion and China about 14 billion.</li><li><b>Output:</b> medical papers and citations.</li><li><b>Not in proportion:</b> the slope is 0.76 on log scales: twice the budget goes with about 1.7 times the papers.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/funding/README.md" target="_blank" rel="noopener">funding/README.md</a></p></details></div>
 <!-- Interactive "public biomedical R&D funding vs research output" chart for the catalog pages.
      tools/build_catalog.py inserts this into docs/index.html and docs/funding.html, replacing
      (data) with the rows of funding/biomedical_rnd_2024.csv (numbers parsed, blanks as null).
@@ -716,9 +739,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .fnd-note { font-size: 0.92rem; color: var(--muted); margin: 0.7rem 0 0; max-width: 72ch; }
 .fnd-det { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
 .fnd-det summary { cursor: pointer; font-weight: 500; }
-.fnd-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
-.fnd-notes li { margin-bottom: 0.35rem; }
-.fnd-notes b { color: var(--ink); font-weight: 600; }
 .fnd-tw { overflow-x: auto; margin-top: 0.6rem; }
 .fnd table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
 .fnd th, .fnd td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); }
@@ -755,20 +775,38 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </div>
   </div>
   <!-- more:start -->
-  <details class="fnd-det">
-    <summary>Notes and caveats</summary>
-    <ul class="fnd-notes">
-      <li><b>Budgets</b> are government budget allocations for R&amp;D (Eurostat GBARD, 2024), the sum of three objectives: directed health funding (NABS07), the medical share of university block funds (NABS123) and other medical R&amp;D (NABS133). PPS (purchasing power standards) convert currencies so one unit buys the same basket of goods everywhere.</li>
-      <li><b>Estimated</b> (hatched): Japan, UK, South Korea, Italy, Canada, Australia, Norway. Built from national budgets or scaled from partial reporting, so treat their exact position as indicative. Tap a bar or dot for how each was built.</li>
-      <li><b>China</b> publishes no comparable figure. The 14 bn PPS shown assumes health is 6–12% of government R&amp;D (range 9.4–18.7), so its ratios could be half or double. Its 66% self-citation rate is the highest here.</li>
-      <li><b>EU institutions</b> are a funder, not a country: about €2.5 bn a year from the EU budget, on top of the national figures, adding roughly 15%.</li>
-      <li><b>United States</b> reports only directed funding, but that is comprehensive: NIH grants include the overhead that Europe pays from university block funds. Same money, different column. Flag: provisional.</li>
-      <li><b>United Kingdom</b> left Eurostat after Brexit; built from NIHR, MRC and the medical share of Research England block grants. <b>Canada</b> is federal only.</li>
-      <li><b>Turkey</b> is reported, but about 95% is university block funds apportioned by Eurostat, first reported in 2024. Other flags: Netherlands series break; Japan and Austria defined differently.</li>
-      <li><b>Output</b> is documents and citations in the Medicine subject area of SCImago (Scopus), 2024. Citations exclude self-citations and had about a year to accrue. A co-authored paper counts once for each country. Ireland is left out of the output views.</li>
-      <li><b>Not an efficiency ranking.</b> The fit slope below 1 is partly artefact: error in the budget axis pulls it down, and rich systems pay more per unit of research than a whole-economy price index implies.</li>
-    </ul>
-  </details>
+  <div class="qa">
+    <h3>Caveats</h3>
+    <details><summary>What counts as the budget?</summary>
+      <p>Government money for research and development in 2024 (Eurostat). It adds up three parts: direct health funding, the medical share of the general funding universities get, and other medical research. In Eurostat’s codes these are NABS07, NABS123 and NABS133.</p>
+      <p>Amounts are in <b>PPS</b>, a currency unit that buys the same basket of goods everywhere.</p>
+    </details>
+    <details><summary>Which budgets are estimates?</summary>
+      <p>The hatched ones: Japan, the UK, South Korea, Italy, Canada, Australia and Norway. They are built from national budgets or scaled up from partial reports, so their exact position is uncertain. Tap a bar or dot to see how each was built.</p>
+      <ul>
+        <li><b>United Kingdom:</b> left Eurostat after Brexit. Built from NIHR, MRC and the medical share of Research England block grants.</li>
+        <li><b>Canada:</b> federal money only.</li>
+      </ul>
+    </details>
+    <details><summary>Why is China a guess?</summary>
+      <p>China publishes no comparable figure. The 14 billion PPS assumes that health is 6–12% of government research money (range 9.4–18.7 billion). So its ratios could be half or double. Its 66% self-citation rate is the highest here.</p>
+    </details>
+    <details><summary>What else differs between countries?</summary>
+      <ul>
+        <li><b>United States:</b> reports only direct funding, but that is complete. NIH grants include the overhead that Europe pays through general university funding. The figure is provisional.</li>
+        <li><b>EU institutions:</b> a funder, not a country. They add about €2.5 billion a year on top of the national figures, roughly 15%.</li>
+        <li><b>Turkey:</b> about 95% is general university funding, divided up by Eurostat and first reported in 2024.</li>
+        <li><b>Netherlands:</b> a break in the series.</li>
+        <li><b>Japan and Austria:</b> use a different definition.</li>
+      </ul>
+    </details>
+    <details><summary>How is output counted?</summary>
+      <p>Medical papers and citations in 2024 from SCImago (Scopus). Citations leave out self-citations and had about a year to build up. A paper with authors from several countries counts once for each. Ireland is left out of the output views.</p>
+    </details>
+    <details><summary>Why is this not a ranking of efficiency?</summary>
+      <p>Papers seem to grow more slowly than budgets, but part of that is an artefact. Errors in the budgets flatten the line. Rich countries also pay more for the same research than the price correction assumes.</p>
+    </details>
+  </div>
   <details class="fnd-det">
     <summary>Data table</summary>
     <div class="fnd-tw"><table id="fnd-table"></table></div>
@@ -1180,7 +1218,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v136 · built 2026-12-20</span>
+  <span class="ver">v137 · built 2026-12-21</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

@@ -74,9 +74,6 @@
 .fnd-note { font-size: 0.92rem; color: var(--muted); margin: 0.7rem 0 0; max-width: 72ch; }
 .fnd-det { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
 .fnd-det summary { cursor: pointer; font-weight: 500; }
-.fnd-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
-.fnd-notes li { margin-bottom: 0.35rem; }
-.fnd-notes b { color: var(--ink); font-weight: 600; }
 .fnd-tw { overflow-x: auto; margin-top: 0.6rem; }
 .fnd table { border-collapse: collapse; font-size: 0.88rem; white-space: nowrap; width: 100%; font-variant-numeric: tabular-nums; }
 .fnd th, .fnd td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--line); }
@@ -113,20 +110,38 @@
     </div>
   </div>
   <!-- more:start -->
-  <details class="fnd-det">
-    <summary>Notes and caveats</summary>
-    <ul class="fnd-notes">
-      <li><b>Budgets</b> are government budget allocations for R&amp;D (Eurostat GBARD, 2024), the sum of three objectives: directed health funding (NABS07), the medical share of university block funds (NABS123) and other medical R&amp;D (NABS133). PPS (purchasing power standards) convert currencies so one unit buys the same basket of goods everywhere.</li>
-      <li><b>Estimated</b> (hatched): Japan, UK, South Korea, Italy, Canada, Australia, Norway. Built from national budgets or scaled from partial reporting, so treat their exact position as indicative. Tap a bar or dot for how each was built.</li>
-      <li><b>China</b> publishes no comparable figure. The 14 bn PPS shown assumes health is 6–12% of government R&amp;D (range 9.4–18.7), so its ratios could be half or double. Its 66% self-citation rate is the highest here.</li>
-      <li><b>EU institutions</b> are a funder, not a country: about €2.5 bn a year from the EU budget, on top of the national figures, adding roughly 15%.</li>
-      <li><b>United States</b> reports only directed funding, but that is comprehensive: NIH grants include the overhead that Europe pays from university block funds. Same money, different column. Flag: provisional.</li>
-      <li><b>United Kingdom</b> left Eurostat after Brexit; built from NIHR, MRC and the medical share of Research England block grants. <b>Canada</b> is federal only.</li>
-      <li><b>Turkey</b> is reported, but about 95% is university block funds apportioned by Eurostat, first reported in 2024. Other flags: Netherlands series break; Japan and Austria defined differently.</li>
-      <li><b>Output</b> is documents and citations in the Medicine subject area of SCImago (Scopus), 2024. Citations exclude self-citations and had about a year to accrue. A co-authored paper counts once for each country. Ireland is left out of the output views.</li>
-      <li><b>Not an efficiency ranking.</b> The fit slope below 1 is partly artefact: error in the budget axis pulls it down, and rich systems pay more per unit of research than a whole-economy price index implies.</li>
-    </ul>
-  </details>
+  <div class="qa">
+    <h3>Caveats</h3>
+    <details><summary>What counts as the budget?</summary>
+      <p>Government money for research and development in 2024 (Eurostat). It adds up three parts: direct health funding, the medical share of the general funding universities get, and other medical research. In Eurostat’s codes these are NABS07, NABS123 and NABS133.</p>
+      <p>Amounts are in <b>PPS</b>, a currency unit that buys the same basket of goods everywhere.</p>
+    </details>
+    <details><summary>Which budgets are estimates?</summary>
+      <p>The hatched ones: Japan, the UK, South Korea, Italy, Canada, Australia and Norway. They are built from national budgets or scaled up from partial reports, so their exact position is uncertain. Tap a bar or dot to see how each was built.</p>
+      <ul>
+        <li><b>United Kingdom:</b> left Eurostat after Brexit. Built from NIHR, MRC and the medical share of Research England block grants.</li>
+        <li><b>Canada:</b> federal money only.</li>
+      </ul>
+    </details>
+    <details><summary>Why is China a guess?</summary>
+      <p>China publishes no comparable figure. The 14 billion PPS assumes that health is 6–12% of government research money (range 9.4–18.7 billion). So its ratios could be half or double. Its 66% self-citation rate is the highest here.</p>
+    </details>
+    <details><summary>What else differs between countries?</summary>
+      <ul>
+        <li><b>United States:</b> reports only direct funding, but that is complete. NIH grants include the overhead that Europe pays through general university funding. The figure is provisional.</li>
+        <li><b>EU institutions:</b> a funder, not a country. They add about €2.5 billion a year on top of the national figures, roughly 15%.</li>
+        <li><b>Turkey:</b> about 95% is general university funding, divided up by Eurostat and first reported in 2024.</li>
+        <li><b>Netherlands:</b> a break in the series.</li>
+        <li><b>Japan and Austria:</b> use a different definition.</li>
+      </ul>
+    </details>
+    <details><summary>How is output counted?</summary>
+      <p>Medical papers and citations in 2024 from SCImago (Scopus). Citations leave out self-citations and had about a year to build up. A paper with authors from several countries counts once for each. Ireland is left out of the output views.</p>
+    </details>
+    <details><summary>Why is this not a ranking of efficiency?</summary>
+      <p>Papers seem to grow more slowly than budgets, but part of that is an artefact. Errors in the budgets flatten the line. Rich countries also pay more for the same research than the price correction assumes.</p>
+    </details>
+  </div>
   <details class="fnd-det">
     <summary>Data table</summary>
     <div class="fnd-tw"><table id="fnd-table"></table></div>

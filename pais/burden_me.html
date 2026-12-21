@@ -172,14 +172,26 @@
     <div id="pme-rg-g"></div>
   </div>
 
-  <div class="pme-card" id="pme-notes">
+  <div class="qa" id="pme-notes">
     <h3>Notes</h3>
-    <ul class="pme-notes">
-      <li><b>Long Covid and ME</b> are the burden model's figures for <span class="pme-where">the Netherlands</span> (Canadian Consensus Criteria, both routes averaged, 2026, medians; __MODEL__) Long Covid: <span class="pme-v" data-k="lc"></span> people, of whom <span class="pme-v" data-k="pc"></span> have post-COVID ME. ME not after COVID: <span class="pme-v" data-k="cl"></span>. The model counts ME after <span class="pme-v" data-k="trg"></span> in that group, so those are taken out of "ME, other trigger (incl. non-infectious)": <span class="pme-v" data-k="oth"></span> remain.</li>
-      <li><b>Severity: ME <span class="pme-v" data-k="wme"></span>, Long Covid without ME <span class="pme-v" data-k="wlc"></span>.</b> The burden model's DALYs per person. For ME that is a mix of 28% mild, 54% moderate, 14% severe and 4% very severe. A small part of these DALYs comes from deaths; the other groups have none.</li>
-      <li><b>Severity without ME, after Lyme, Q fever, Legionella and sepsis: 0.15 (range used 0.08–0.28).</b> Between mild Long Covid (0.07) and the GBD weight for post-acute consequences of infection (0.219). Patients with persisting symptoms after Lyme who were enrolled by their doctor scored 0.36 in the <a href="https://www.tekenbeetziekten.nl/site/assets/files/1579/the-burden-of-lyme-borreliosis-expressed-in-disability-adjusted-life-years.pdf" target="_blank" rel="noopener">RIVM DALY study</a>, but that includes people with ME, everyday complaints that people without Lyme also have, and more long and severe cases than average. ME after these triggers gets the same ME severity. Post-intensive care syndrome: 0.20.</li>
-      <li>The <a href="https://paisalliantie.nl/over-pais-aandoeningen/" target="_blank" rel="noopener">Dutch PAIS Alliance</a>'s figures for post-Lyme and post-sepsis in the Netherlands (100,000 with chronic Lyme; 25,000 new post-sepsis cases a year) are much higher than the numbers here and give no source.</li>
-    </ul>
+  <details><summary>Where do the Long Covid and ME numbers come from?</summary>
+    <p>From the burden model’s figures for <span class="pme-where">the Netherlands</span> in 2026 (medians, Canadian Consensus Criteria, both routes averaged). __MODEL__</p>
+    <ul>
+        <li><b>Long Covid:</b> <span class="pme-v" data-k="lc"></span> people, of whom <span class="pme-v" data-k="pc"></span> have post-COVID ME.</li>
+        <li><b>ME not after COVID:</b> <span class="pme-v" data-k="cl"></span>. This includes ME after <span class="pme-v" data-k="trg"></span>, which the diagram shows separately. That leaves <span class="pme-v" data-k="oth"></span> in “ME, other trigger (incl. non-infectious)”.</li>
+      </ul>
+  </details>
+  <details><summary>How severe are ME and Long Covid?</summary>
+    <p>Severity runs from 0 (full health) to 1. It is <b><span class="pme-v" data-k="wme"></span> for ME</b> and <b><span class="pme-v" data-k="wlc"></span> for Long Covid without ME</b>: the burden model’s years of healthy life lost (DALYs) per person.</p>
+    <p>For ME that is a mix of 28% mild, 54% moderate, 14% severe and 4% very severe. A small part comes from deaths; the other groups have none.</p>
+  </details>
+  <details><summary>How severe are the other groups?</summary>
+    <p>For illness without ME after Lyme, Q fever, Legionella and sepsis, I use <b>0.15</b> (range 0.08–0.28). That lies between mild Long Covid (0.07) and the Global Burden of Disease weight for lasting illness after an infection (0.219). Post-intensive care syndrome is 0.20. ME after these infections gets the same severity as other ME.</p>
+    <p>Patients with lasting symptoms after Lyme who were enrolled by their doctor scored 0.36 in the <a href="https://www.tekenbeetziekten.nl/site/assets/files/1579/the-burden-of-lyme-borreliosis-expressed-in-disability-adjusted-life-years.pdf" target="_blank" rel="noopener">RIVM DALY study</a>. But that includes people with ME, everyday complaints that people without Lyme also have, and more long and severe cases than average.</p>
+  </details>
+  <details><summary>Why are some published Dutch numbers higher?</summary>
+    <p>The <a href="https://paisalliantie.nl/over-pais-aandoeningen/" target="_blank" rel="noopener">Dutch PAIS Alliance</a> gives 100,000 people with chronic Lyme and 25,000 new post-sepsis cases a year in the Netherlands. These figures are much higher than the numbers here and give no source.</p>
+  </details>
   </div>
 
   <details class="pme-fold" id="pme-a1">

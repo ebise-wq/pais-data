@@ -169,7 +169,7 @@
 })();
 </script><title>Research shortfall of diseases with a fix, 28 diseases · Data &amp; Graphs · How To Solve A Disease?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="How short of research are the 28 diseases with a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses? The shortfall is the…">
+<meta name="description" content="Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. Do they still lack research? Most research is done…">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Data &amp; Graphs">
 <meta property="og:title" content="Research shortfall of diseases with a fix, 28 diseases · Data &amp; Graphs">
@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/fix-exists.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/fix-exists.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Research shortfall of diseases with a fix, 28 diseases", "description": "How short of research are the 28 diseases with a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses? The shortfall is the number of papers (or trials) a year that a disease's burden predicts, divided by the number it gets: 2× means half. Most research is done in high-income countries, where 27 of these diseases are rarer than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).", "url": "https://data.howtosolveadisease.org/fix-exists.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-20", "distribution": [{"@type": "DataDownload", "name": "fix_adjusted_2021-2025.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fix_adjusted_2021-2025.json", "encodingFormat": "application/json"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Research shortfall of diseases with a fix, 28 diseases", "description": "Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. Do they still lack research? Most research is done in high-income countries, where 27 of these 28 diseases are rarer than in the world as a whole. Counted at the burden of high-income countries, 8 of the 27 have fewer papers than the trend line predicts, down from 25. For trials it is 6 of 26, down from 24.", "url": "https://data.howtosolveadisease.org/fix-exists.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-21", "distribution": [{"@type": "DataDownload", "name": "fix_adjusted_2021-2025.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fix_adjusted_2021-2025.json", "encodingFormat": "application/json"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -195,6 +195,7 @@
      --ocean and --sunset keep their names but are now mint and peach. */
   --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
   --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --soft: #b3c6bc; --soft-2: #c2d1c9; --strong: #d8e3dc;  /* running text, first lines, bold in running text (v137) */
   --ocean: #9fd8b5; --sunset: #f2b880;
   --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -376,7 +377,29 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
-.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+/* Page text (v137, user's request): soft grey-green instead of near-white, short paragraphs, the method folded away.
+   .qa: a list of questions that open (the method, the caveats inside the fragments). */
+.finding { max-width: 66ch; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.finding p { margin: 0; }
+.finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
+.finding strong, .qa b { font-weight: 600; color: var(--strong); }
+.qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.finding + .qa { margin-top: -0.5rem; }
+.qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-child { border-bottom: 1px solid var(--line); }
+.qa summary { cursor: pointer; min-height: 44px; padding: 0.45rem 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ocean);
+  font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ""; flex: none; margin-left: 3px; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.qa details[open] > summary::before { transform: rotate(45deg); }
+.qa p { margin: 0 0 0.65rem; }
+.qa ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.qa li { margin-bottom: 0.4rem; }
+.qa li::marker { color: var(--ocean); }
+.qa .full { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.qa .full a + a { margin-left: 0.8rem; }
 .anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
@@ -403,7 +426,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
 a.fname:hover { color: var(--sunset); }
 .folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
-.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.data p { margin: 0; color: var(--soft); font-size: 0.95rem; }
 .meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
@@ -637,16 +660,17 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   <section id="fix-exists">
     <header class="sec-head">
       <h2>Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></h2>
-      <div class="sec-links"><span>Notes:</span><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/README.md" target="_blank" rel="noopener">expanded/README.md</a></div>
     </header>
-    <p class="finding">How short of research are the 28 diseases with a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses? The shortfall is the number of papers (or trials) a year that a disease&#x27;s burden predicts, divided by the number it gets: 2× means half. Most research is done in high-income countries, where 27 of these diseases are rarer than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).</p>
+    <div class="finding"><p class="lead">Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. Do they still lack research?</p><p>Most research is done in high-income countries, where <strong>27 of these 28 diseases</strong> are rarer than in the world as a whole.</p><p>Counted at the burden of high-income countries, <strong>8 of the 27</strong> have fewer papers than the trend line predicts, down from 25. For trials it is <strong>6 of 26</strong>, down from 24.</p></div>
+    <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Shortfall:</b> the papers (or trials) a year that a disease’s burden predicts, divided by the number it gets. 2× means it gets half.</li><li><b>Trials:</b> cover 26 diseases, because measles has no trials figure.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/README.md" target="_blank" rel="noopener">expanded/README.md</a></p></details></div>
 <!-- The "Diseases with a fix" page: the shared card (expanded/fix_card.html) plus how the adjustment works, the fixes
      and caveats. Numbers from expanded/fix_adjust.py. Classes start with fxa-. -->
 <style>
 .fxa-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
 .fxa-text { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; line-height: 1.55; }
 .fxa-text h3 { font: 600 1.1rem/1.3 var(--f-display); margin: 0.2rem 0 0.4rem; }
-.fxa-text p, .fxa-text li { font-size: 0.95rem; color: var(--ink2, #a7bdb2); }
+.fxa-text p, .fxa-text li { font-size: 0.95rem; color: var(--soft); }
+.fxa-text b { font-weight: 600; color: var(--strong); }
 .fxa-text ul { padding-left: 1.1rem; margin: 0.3rem 0 0.6rem; }
 .fxa-text li { margin-bottom: 0.35rem; }
 .fxa-tw { overflow: auto; margin-top: 0.4rem; max-height: max(260px, min(34rem, calc(100svh - 14rem)));
@@ -814,74 +838,81 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+<div class="qa">
+  <details open><summary>What does the shortfall mean?</summary>
+    <p>Diseases with a larger burden get more papers and trials. The <b>trend line</b> through all these diseases shows how much a disease with that burden usually gets. The shortfall is that number divided by what the disease really gets a year (2021–2025).</p>
+    <ul>
+        <li><b>1×</b> is on the trend line.</li>
+        <li><b>2×</b> means half the papers (or trials) its burden predicts, and <b>10×</b> a tenth.</li>
+        <li><b>Below 1×</b> means more than the trend line predicts.</li>
+      </ul>
+    <p>It is the same measure as in the papers-vs-burden and trials-vs-burden scatterplots of 173 diseases.</p>
+  </details>
+  <details><summary>Why adjust for a fix?</summary>
+    <p>Where a fix reaches people, the disease becomes rare. Most research is done in high-income countries, where these diseases now cause little harm. So compared with their world burden they can look short of research, even when the main problem is <b>getting the fix to people</b>.</p>
+  </details>
+  <details><summary>How does the adjustment work?</summary>
+    <p>We divide the burden per person in 22 high-income countries by the burden per person in the whole world (DALYs, GBD 2023). This is the <b>rate ratio</b>.</p>
+    <ul>
+        <li><b>Below 0.90:</b> the ring shows the shortfall if every country had the rates of high-income countries.</li>
+        <li><b>0.90 or more:</b> not adjusted. This is only hepatitis C (1.06).</li>
+        <li><b>Under 0.1:</b> the disease also carries the “A fix exists” tag on the 173-disease page.</li>
+      </ul>
+  </details>
+  <details><summary>Which of the two points is right?</summary>
+    <p>Neither. They mark the ends of a range. Part of the remaining burden is a problem of getting the fix to people. Part may still need research, such as better vaccines, drugs that work against resistance, or simpler tests.</p>
+  </details>
+  <details><summary>Which diseases still fall short after the adjustment?</summary>
+    <ul>
+        <li><b>Papers (8 of 27, down from 25):</b> presbyopia, iodine deficiency, scabies, trichomoniasis, iron deficiency, hepatitis A, neonatal jaundice and protein-energy malnutrition.</li>
+        <li><b>Trials (6 of 26, down from 24):</b> trichomoniasis, iodine deficiency, hepatitis A, scabies, iron deficiency and chlamydia. Measles has no trials figure.</li>
+      </ul>
+    <p>Yellow fever, schistosomiasis and onchocerciasis have no recorded burden in the 22 countries, so their adjusted shortfall is 0.</p>
+  </details>
+</div>
 <div class="fxa-text">
-  <h3>What the shortfall means</h3>
-  <p>This page is about how much research these diseases get for the harm they do. Across all 173 diseases, those with
-  a larger disease burden (DALYs) get more papers and trials, and a trend line through them gives the number a disease
-  of that burden would usually get. The shortfall is that number divided by the number the disease actually gets each
-  year (2021–2025). 1× is on the trend. 2× means the disease gets half the papers (or trials) its burden predicts; 10×
-  means a tenth. Below 1× means more than the trend. It is the same measure as in the papers-vs-burden and
-  trials-vs-burden scatterplots.</p>
-  <p>The question here: is a disease with a fix short of research because research neglects it, or because the fix has
-  made it rare in the countries where most research is done?</p>
-  <h3>How the adjustment works</h3>
-  <p>Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug, or glasses. Where the fix
-  reaches people, the disease becomes rare. Most research is done in high-income countries, where these diseases now
-  cause little harm. So compared with their world burden, they can look short of research even when the main problem is
-  getting the fix to people.</p>
-  <p>For each disease, the rate ratio is the burden per person in 22 high-income countries divided by the burden per person in
-  the whole world (DALYs, GBD 2023). When it is below 0.90, the ring shows the shortfall with the world burden multiplied
-  by that ratio: the burden the world would have if every country had high-income rates. When it is 0.90 or more, the
-  disease is not adjusted (only hepatitis C, at 1.06). Diseases with a ratio under 0.1 carry the “A fix exists” tag on
-  the 173-disease page.</p>
-  <p>The two points mark the ends of a range, not a right and a wrong answer. Part of the remaining burden is a problem of
-  getting the fix to people; part may still need research, such as better vaccines, drugs that work against resistance,
-  or simpler tests. The ring shows how much research a disease would warrant if the fix reached everyone.</p>
-  <h3>What changes</h3>
-  <p>Papers: of the 27 adjusted diseases, 25 are below the trend as they are and 8 after the adjustment (presbyopia, iodine
-  deficiency, scabies, trichomoniasis, iron deficiency, hepatitis A, neonatal jaundice and protein-energy malnutrition).
-  Trials: of 26 (measles has no trial figure), 24 are below the trend as they are and 6 after (trichomoniasis, iodine
-  deficiency, hepatitis A, scabies, iron deficiency and chlamydia). Three diseases have no recorded burden in the 22
-  countries (yellow fever, schistosomiasis, onchocerciasis), so their adjusted shortfall is 0.</p>
   <h3>The fixes</h3>
-  <p>The list was written down before any rate ratio was worked out (rule 8 in expanded/match_check.py). Notes on some
-  that are not much rarer in high-income countries:</p>
+  <p>The list was fixed before any rate ratio was worked out. Some of these diseases are not much rarer in
+  high-income countries:</p>
   <ul>
-    <li>Hepatitis C: 8 to 12 weeks of direct-acting antivirals cure about 95%, but at the end of 2022 only 36% of people
-    with it worldwide had been diagnosed and 20% treated (<a href="https://www.who.int/publications/i/item/9789240091672">WHO Global hepatitis report 2024</a>).
+    <li><b>Hepatitis C:</b> 8 to 12 weeks of antiviral drugs cure about 95%. But at the end of 2022 only 36% of people with
+    it worldwide had been diagnosed and 20% treated (<a href="https://www.who.int/publications/i/item/9789240091672">WHO Global hepatitis report 2024</a>).
     A cure does not prevent new infections.</li>
-    <li>Chlamydia and trichomoniasis: one course of antibiotics cures them, but they often cause no symptoms
-    (<a href="https://www.who.int/news-room/fact-sheets/detail/chlamydia">WHO</a>,
-    <a href="https://www.who.int/news-room/fact-sheets/detail/trichomoniasis">WHO</a>), so many people are never tested or treated.</li>
-    <li>Presbyopia comes with age, and high-income countries have older populations. With rates for all ages (see the
-    caveats), its ratio is probably too high.</li>
+    <li><b>Chlamydia and trichomoniasis:</b> one course of antibiotics cures them. But they often cause no symptoms, so many
+    people are never tested or treated (<a href="https://www.who.int/news-room/fact-sheets/detail/chlamydia">WHO</a>,
+    <a href="https://www.who.int/news-room/fact-sheets/detail/trichomoniasis">WHO</a>).</li>
+    <li><b>Presbyopia:</b> it comes with age, and high-income countries have older populations. Its ratio is probably too high.</li>
   </ul>
   <div class="fxa-tw"><table id="fxa-tbl"></table></div>
   <p class="fxa-tnote">Rate ratio: the DALY rate of 22 high-income countries ÷ the world rate. Shortfall adjusted below
   0.90. <i class="fxa-tg"></i> Tagged “A fix exists” on the 173-disease page (ratio under 0.1).</p>
   <h3>Considered but not counted as a fix</h3>
-  <p>These diseases have a measure that helps a lot, but it does not prevent or cure most of the burden, or research is
-  still needed to keep it working because of drug resistance (test 1 of rule 8, decided before any ratio was worked out).
-  They are not tagged and not adjusted. The rate ratio is worked out the same way, for comparison.</p>
-  <p>Malaria, for example: the WHO now recommends two vaccines for young children (RTS,S since 2021, R21 since 2023), but
-  they need several doses and prevent only part of the cases, and partial resistance to artemisinin, the main drug, has
-  been confirmed in several African countries (<a href="https://www.who.int/news-room/fact-sheets/detail/malaria">WHO</a>).
-  Malaria hardly exists in the 22 high-income countries; the few cases there are caught abroad.</p>
+  <p>For these diseases there is a measure that helps a lot. But it does not prevent or cure most of the burden, or
+  research is still needed to keep it working because of drug resistance. They are not tagged and not adjusted.</p>
+  <p><b>Malaria</b> is an example. The WHO recommends two vaccines for young children (RTS,S since 2021, R21 since 2023).
+  They need several doses and prevent only part of the cases. Partial resistance to artemisinin, the main drug, is
+  confirmed in several African countries (<a href="https://www.who.int/news-room/fact-sheets/detail/malaria">WHO</a>). The
+  few malaria cases in the 22 high-income countries are caught abroad.</p>
   <div class="fxa-tw"><table id="fxa-tbl2"></table></div>
   <p class="fxa-tnote">Shortfall as it is: what the disease's burden predicts ÷ what it gets.</p>
+</div>
+<div class="qa">
   <h3>Caveats</h3>
-  <ul>
-    <li>The rates are for all ages, not age-standardised (the GBD files used here have no age-standardised rates).
-    High-income countries have older populations, so the ratio is too high for diseases of old age (such as presbyopia)
-    and too low for diseases of children (such as pertussis or neonatal jaundice).</li>
-    <li>Not every difference between rich and poor countries comes from the fix. Climate, water and sanitation, genes,
-    behaviour and how often people are tested all play a part.</li>
-    <li>The trend is the same as on the 173-disease page and is not refitted. It still includes these diseases at their
-    world burden.</li>
-    <li>The 90% range of the adjusted shortfall (in the pop-up) comes from the same draws as the range as it is, with the
-    burden at high-income rates. It does not include any uncertainty in the rate ratio itself.</li>
-    <li>Rank after adjustment: among the 173 diseases and All ME/CFS, with only that one disease adjusted.</li>
-  </ul>
+  <details><summary>Are the rates corrected for age?</summary>
+    <p>No, they are for all ages together, because the data we have are not corrected for age. High-income countries have older populations. So the ratio is <b>too high for diseases of old age</b>, such as presbyopia, and <b>too low for diseases of children</b>, such as pertussis or neonatal jaundice.</p>
+  </details>
+  <details><summary>Does the whole difference come from the fix?</summary>
+    <p>No. Climate, water and sanitation, genes, behaviour and how often people are tested all play a part.</p>
+  </details>
+  <details><summary>Does the trend line change?</summary>
+    <p>No. It is the same as on the 173-disease page and still includes these diseases at their world burden.</p>
+  </details>
+  <details><summary>What does the 90% range cover?</summary>
+    <p>The adjusted range covers the same uncertainty as the unadjusted one, but not any uncertainty in the rate ratio itself.</p>
+  </details>
+  <details><summary>How is the rank after adjustment worked out?</summary>
+    <p>Among the 173 diseases and ME/CFS, with only that one disease adjusted.</p>
+  </details>
 </div>
 </div>
 
@@ -912,7 +943,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v136 · built 2026-12-20</span>
+  <span class="ver">v137 · built 2026-12-21</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
