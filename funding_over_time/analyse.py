@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from chart_credit import add_credit
 
-VERSION = "v8"
+VERSION = "v9"
 YEARS = list(range(2018, 2031))
 DIS = ("mecfs", "long_covid")
 
@@ -86,14 +86,14 @@ def nih():
 
 def nl():
     """ZonMw PAIS budget per year, € million without ZonMw's 8% overhead. Columns of the source sheet: initial ad hoc,
-    long COVID programme, other, PCNN extension, one extra round (all long COVID); ME/CFS programme, Drost
-    amendment (ME/CFS). Before 2021, when this money began, the Dutch government had no dedicated research money
+    long COVID programme, other, PCNN extension, one extra round (long COVID); ME/CFS programme, Drost
+    amendment (ME/CFS); Bikker amendment (long COVID, 2027). Before 2021, when this money began, the Dutch government had no dedicated research money
     for either disease: 0."""
     out = {}
     for r in csv.reader(open(os.path.join(HERE, "nl_pais_budget.csv"), encoding="utf-8")):
         if r and len(r[0]) == 4 and r[0].isascii() and r[0].isdigit() and r[1]:
-            v = [float(x) if x else 0.0 for x in r[4:11]]
-            out[int(r[0])] = {"long_covid": sum(v[0:5]), "mecfs": v[5] + v[6]}
+            v = [float(x) if x else 0.0 for x in r[4:12]]
+            out[int(r[0])] = {"long_covid": sum(v[0:5]) + v[7], "mecfs": v[5] + v[6]}
     none = {"mecfs": 0.0, "long_covid": 0.0}
     return {y: out.get(y, none if y < min(out) else {"mecfs": None, "long_covid": None}) for y in YEARS}
 
