@@ -38,7 +38,7 @@ year,funder,disease,amount_m,currency,eur_m,eur_per_resident,grants_budget_m,pct
 2026,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,0,ZonMw budget
 2026,nl,long_covid,9.1,EUR,9.1,0.5072,611.65,1.4878,0,ZonMw budget
 2027,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,1,"ZonMw budget, later year"
-2027,nl,long_covid,4.6,EUR,4.6,0.2564,611.65,0.7521,1,"ZonMw budget, later year"
+2027,nl,long_covid,4.52,EUR,4.52,0.252,611.65,0.739,1,"ZonMw budget, later year"
 2028,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,1,"ZonMw budget, later year"
 2028,nl,long_covid,0.5,EUR,0.5,0.0279,611.65,0.0817,1,"ZonMw budget, later year"
 2029,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,1,"ZonMw budget, later year"
