@@ -383,12 +383,8 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .finding p { margin: 0; }
 .finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
 .finding strong, .qa b { font-weight: 600; color: var(--strong); }
-/* One or two plain sentences under every panel's title (v139, user's request): what it shows and how to read it. Not on
-   the overview (kept clean) and not in downloads and link previews. */
-.intro { margin: 0.15rem 0 0.5rem; max-width: 66ch; font: 400 0.95rem/1.5 var(--f-body); color: var(--soft); }
-.bvr-card > .intro, .nfb-card > .intro, .fxa-card > .intro, .sxi-card > .intro { margin-left: 0.35rem; margin-right: 0.35rem; }
-.chart > .intro { margin: 0.85rem 1rem 0.1rem; }
-.overview .intro, .dl-sq .intro { display: none; }
+/* A short text between two panels that introduces the next one (v140, user's request): on the page, never in a panel */
+.bridge { margin-top: 1.5rem; }
 .qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
 .finding + .qa { margin-top: -0.5rem; }
 .qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
@@ -671,7 +667,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Year:</b> the year a trial started.</li><li><b>Drug trials:</b> include biologics, such as antibodies.</li><li><b>Led by a company:</b> the lead sponsor is commercial. Shares are for 2021–2025.</li><li><b>Similar burden:</b> 25 diseases with 10–30 million DALYs (years of healthy life lost) a year. 27% is the median; the shares run from 0% to 83%.</li><li><b>Trials with several conditions:</b> count as a share for each condition in the company comparison.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/analysis/README.md" target="_blank" rel="noopener">analysis/README.md</a><a href="https://github.com/ebise-wq/pais-data/blob/main/analysis/sponsor_README.md" target="_blank" rel="noopener">analysis/sponsor_README.md</a></p></details></div>
     <div class="charts">
       <figure class="chart" id="c-drug_trials_per_year" data-keys="0,0|0,1|1,0|1,1" data-views="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_sponsor_per_year.png" data-paths="analysis/drug_trials_per_year.png|analysis/sponsor_per_year.png|analysis/all_trials_per_year.png|analysis/all_trials_sponsor_per_year.png" data-raws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/all_trials_sponsor_per_year.png" data-solids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/all_trials_sponsor_per_year.png" data-wide="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_sponsor_per_year.png" data-wraws="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/all_trials_sponsor_per_year.png" data-wsolids="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/drug_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/sponsor_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/all_trials_per_year.png|https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/solid/all_trials_sponsor_per_year.png">
-        <p class="intro">How many new trials started each year for long COVID and ME/CFS.</p>
         <div class="switches"><div class="toggle" role="group" aria-label="Chart view"><button type="button" data-sw="0" data-v="0" aria-pressed="true">Drug trials</button><button type="button" data-sw="0" data-v="1" aria-pressed="false">All trial types</button></div><button type="button" class="pill" data-sw="1" aria-pressed="false"><i></i>Commercial sponsor</button></div>
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/drug_trials_per_year.png" data-title="Long COVID and ME/CFS trials per year" aria-label="Open Long COVID and ME/CFS trials per year full size">
           <picture><source media="(min-width: 800px)" srcset="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/wide/drug_trials_per_year.png" width="3000" height="1850"><img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/drug_trials_per_year.png" width="1800" height="2270" alt="Long COVID and ME/CFS trials per year" loading="lazy" decoding="async"></picture>
@@ -687,7 +682,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
         </figcaption>
       </figure>
       <figure class="chart" id="c-sponsor_comparison">
-        <p class="intro">How often companies run the drug trials for long COVID and ME/CFS, compared with diseases of similar burden.</p>
         <div class="stk-img" aria-hidden="true" style="--img:url(&quot;https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_comparison.png&quot;);aspect-ratio:1800/216;margin-bottom:-12.000%"></div>
         <button class="chart-img" type="button" data-full="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_comparison.png" data-solid="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/solid/sponsor_comparison.png" data-title="Commercial drug trials vs similar-burden diseases" aria-label="Open Commercial drug trials vs similar-burden diseases full size">
           <img src="https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_comparison.png" width="1800" height="3118" alt="Commercial drug trials vs similar-burden diseases" loading="lazy" decoding="async">
@@ -777,7 +771,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v139 · built 2026-12-22</span>
+  <span class="ver">v140 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -950,7 +944,7 @@ window.srcHTML = function (t) {
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.intro,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };

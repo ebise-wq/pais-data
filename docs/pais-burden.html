@@ -383,12 +383,8 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .finding p { margin: 0; }
 .finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
 .finding strong, .qa b { font-weight: 600; color: var(--strong); }
-/* One or two plain sentences under every panel's title (v139, user's request): what it shows and how to read it. Not on
-   the overview (kept clean) and not in downloads and link previews. */
-.intro { margin: 0.15rem 0 0.5rem; max-width: 66ch; font: 400 0.95rem/1.5 var(--f-body); color: var(--soft); }
-.bvr-card > .intro, .nfb-card > .intro, .fxa-card > .intro, .sxi-card > .intro { margin-left: 0.35rem; margin-right: 0.35rem; }
-.chart > .intro { margin: 0.85rem 1rem 0.1rem; }
-.overview .intro, .dl-sq .intro { display: none; }
+/* A short text between two panels that introduces the next one (v140, user's request): on the page, never in a panel */
+.bridge { margin-top: 1.5rem; }
 .qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
 .finding + .qa { margin-top: -0.5rem; }
 .qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
@@ -814,7 +810,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 
   <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="" data-dl-ver="v23" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3 id="pme-ttl">ME is about half of PAIS patients, but most of the PAIS disease burden</h3>
-      <p class="intro">People who stay ill after an infection, grouped by the infection that started it. One diagram counts patients. The other counts the health they lose.</p>
     <p class="pme-lede">Post-Acute Infection Syndromes · <span class="pme-where">24 high-income countries</span></p>
     <div class="pme-panels">
       <div class="pme-pn"><div class="pme-hd"><span class="pme-hl"><em id="pme-kN">–</em> of PAIS patients have ME</span><span class="pme-t" id="pme-tN"></span></div>
@@ -829,7 +824,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   <!-- more:start -->
   <div class="pme-poster" id="pme-rg" data-dl="pais-ranges-hic-per-100k" data-dl-source="" data-dl-ver="v23" data-dl-skip=".pme-seg" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3>How sure are these numbers?</h3>
-      <p class="intro">Every number in this model is an estimate. The bars show how far off each one could be. Tap a group to see how it was worked out.</p>
     <p class="pme-lede">Median and 90% range · <span class="pme-where">24 high-income countries</span></p>
     <div id="pme-rg-head"></div>
     <div class="pme-sec">By trigger</div>
@@ -1299,7 +1293,7 @@ table();render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v139 · built 2026-12-22</span>
+  <span class="ver">v140 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1472,7 +1466,7 @@ window.srcHTML = function (t) {
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.intro,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };

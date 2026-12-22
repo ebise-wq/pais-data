@@ -80,7 +80,6 @@
   <div class="bvr-grid">
     <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v48">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
-      <p class="intro">Each dot is a disease. Dots further right cause more harm, and dots higher up get more research. Below the trend line means less research than usual for that burden.</p>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
       <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
@@ -91,21 +90,31 @@
     </div>
   </div>
   <!-- more:start -->
+  <div class="finding bridge">
+    <p>Some diseases sit far from the trend line. The next chart ranks them all. A shortfall of <strong>10×</strong> means a disease gets a tenth of the papers you would expect for its burden.</p>
+    <p>Invasive <em>Salmonella</em> infections (38×) and age-related farsightedness, or presbyopia (20×), fall furthest short. At the other end, Crohn’s disease, multiple sclerosis and breast cancer get <strong>more than four times</strong> the expected number.</p>
+  </div>
   <div class="bvr-card" id="bvr-c-rk" data-m="papers" data-dl="shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v50">
     <h3 id="bvr-t-rk">Diseases ranked by shortfall</h3>
-      <p class="intro">How far each disease is from the trend line. In the Ratio view, 2× means it gets half the papers or trials its burden predicts.</p>
     <p class="bvr-sub" id="bvr-s-rk">All diseases, all countries. Trend ÷ actual. Bars: 90% range.</p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-met" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div><div class="bvr-pk" id="bvr-pk2"><button type="button" class="bvr-sel" id="bvr-pick2" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop2" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view2" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div><div class="bvr-seg bvr-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div><div class="bvr-seg bvr-fxs" id="bvr-fxs" role="group" aria-label="Diseases with a fix"><button type="button" data-f="0">As it is</button><button type="button" data-f="1">Adjust for fixes</button></div></div>
     <div class="bvr-legend" id="bvr-lg3"></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk"></div>
   </div>
+  <div class="finding bridge">
+    <p>How does this differ between countries? The next chart shows the shortfall in papers on ME/CFS. Each country is measured against its own trend line and disease burden.</p>
+    <p>It runs from <strong>1.8× in Norway</strong> to <strong>25× in Italy</strong>.</p>
+  </div>
   <div class="bvr-card" id="bvr-c-ctry" data-dl="mecfs-shortfall-by-country" data-dl-square-width="800" data-dl-skip=".hint,.bvr-tip,.bvr-ctl,.bvr-sort" data-dl-source="PubMed (whole counting by author affiliation), GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v48">
     <h3 data-below="ME/CFS publications shortfall" data-above="ME/CFS publications shortfall, smallest first">ME/CFS publications shortfall</h3>
-      <p class="intro">The same measure for ME/CFS, country by country. In the Ratio view, 10× means a country publishes a tenth of the ME/CFS papers its trend line predicts.</p>
     <p class="bvr-sub" id="bvr-s-ctry"></p>
     <div class="bvr-ctl"><div class="bvr-seg bvr-vw" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div><div class="bvr-seg bvr-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div></div>
     <div class="bvr-plot bvr-scroll" id="bvr-rk-ctry"></div>
     <p class="bvr-sub hint" style="margin-top:0.4rem">Tap a country for details.</p>
+  </div>
+  <div class="finding bridge">
+    <p>A shortfall does not always mean that research neglects a disease. Some diseases already have a <strong>cheap, proven fix</strong>, such as a vaccine. Most of these are rarer in rich countries, where most research is done.</p>
+    <p>The next chart shows 28 of them, and how much of the shortfall would be left if the whole world had the rates of rich countries.</p>
   </div>
   <!-- include:expanded/fix_card.html -->
   <details class="bvr-det">
@@ -494,7 +503,7 @@ const dlx=e=>window.dlExtra?window.dlExtra(e):0;
 // ---------- scatter
 function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into another element (square download)
   const host=opt?opt.host:$(id);host.innerHTML='';
-  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(Math.min(W*0.62,Math.max(440,innerHeight-440))):Math.round(Math.max(420,Math.min(560,W*1.1))));  // landscape on desktop, low enough that the whole card fits on the screen
+  const W=opt?opt.W:host.clientWidth,H=opt?opt.H:(W>=700?Math.round(Math.min(W*0.62,Math.max(440,innerHeight-380))):Math.round(Math.max(420,Math.min(560,W*1.1))));  // landscape on desktop, low enough that the whole card fits on the screen
   const M={l:50,r:14,t:12,b:46},fs=opt?15:(W<520?13:14),narrow=W<520;  // a little larger in the square download
   const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${m} per year against disease burden`},host);
   const X=ctx(m);if(!opt)texts(m,X);

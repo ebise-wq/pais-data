@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 173 other diseases.",
-  "page_version": 139,
+  "page_version": 140,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -280,7 +280,6 @@
             "1,1": "analysis/all_trials_sponsor_per_year.png"
           },
           "title": "Long COVID and ME/CFS trials per year",
-          "intro": "How many new trials started each year for long COVID and ME/CFS.",
           "caption": "By start year, 2020–2026. Switch between drug and all trial types, and show commercial sponsors.",
           "script": "analysis/sponsor_charts.py",
           "solid": true,
@@ -290,7 +289,6 @@
           "file": "analysis/sponsor_comparison.png",
           "sticky_title": 0.0692,
           "title": "Commercial drug trials vs similar-burden diseases",
-          "intro": "How often companies run the drug trials for long COVID and ME/CFS, compared with diseases of similar burden.",
           "caption": "Commercial share and trials per year, 27 rows: 25 diseases with 10–30M DALYs, long COVID and ME/CFS.",
           "script": "analysis/sponsor_charts.py",
           "solid": true
@@ -563,7 +561,6 @@
             }
           ],
           "title": "ME/CFS + long COVID funding",
-          "intro": "How much money goes to research on ME/CFS and long COVID each year.",
           "caption": "€ million per year, long COVID stacked on ME/CFS, one funder at a time. Lighter: committed for later years. Tap a year for its amounts.",
           "script": "funding_over_time/analyse.py",
           "solid": true,
@@ -585,7 +582,6 @@
             }
           ],
           "title": "Share of the grants budget for health research",
-          "intro": "The same money as a share of each funder’s budget, so large and small funders can be compared.",
           "caption": "Funding as a % of each funder's grants budget for health research, 2018–2025 (Eurostat GBARD, NABS07; EU about €2bn a year to 2020, €2.5bn from 2021). Tap a year for its numbers.",
           "script": "funding_over_time/analyse.py",
           "solid": true,
@@ -835,7 +831,6 @@
         {
           "file": "framing/lines_mecfs.png",
           "title": "Psychosomatic/rehab share of ME/CFS research",
-          "intro": "How much ME/CFS research uses a psychosomatic explanation, or tests exercise, activity or rehabilitation.",
           "caption": "Share of registered trials, papers and citations that is psychosomatic/rehab, by period. Light band on papers: 95% range.",
           "script": "framing/plot_lines.py",
           "solid": true,
