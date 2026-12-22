@@ -503,6 +503,13 @@
   A rough check with deaths per DALY (deaths are already in `gbd/`) found: papers, the 49 diseases with under 0.5
   deaths per 1,000 DALYs have a median shortfall of 2.3× against 0.96× for the rest (Spearman −0.41); trials, no
   difference in medians (1.17× both; Spearman −0.24).
+- Ask Orji et al. (University of Tasmania; Qual Life Res 2023, doi 10.1007/s11136-023-03498-8) for their EQ-5D-5L
+  answers per person (198 people with ME/CFS in Australia), to score mild, moderate and severe ME/CFS on the UK
+  EQ-5D-3L scale (5L-to-3L mapping) and compare them with the 199 conditions in Falk Hvidberg & Hernández Alava 2023
+  (PharmacoEconomics 41:1287–1388; Danish registers + surveys, n = 55,616, UK and US 3L value sets; ME/CFS not in it).
+  Orji is the only ME/CFS EQ-5D study with a severity split (DSQ-SF disability: mild 0.69, n=40; moderate 0.44, n=137;
+  severe 0.02, n=19; Australian scoring algorithm), so its published means can't be put on the catalogue's scale.
+  Nothing in the repo yet (2026-12-22).
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
