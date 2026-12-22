@@ -87,7 +87,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v15">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v16">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
     <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div><div class="nfb-seg nfb-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div></div>
@@ -245,12 +245,15 @@ const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.set
 const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
 const fmtN=v=>{const c=FN().cur;return v===0?c+'0':v>=1000?c+(+(v/1000).toPrecision(3))+'B':c+(v>=100?Math.round(v):+v.toPrecision(v>=10?3:2))+'M';};
 const fmtA=v=>(v<0?'−':'')+fmtN(Math.abs(v));   // absolute shortfall, signed
-const fmtX=v=>v===Infinity?'∞':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
-// more money than the trend predicts reads the other way round, in mint: "2.0× more" instead of "0.50×"
-const isMore=v=>v>0&&v<1&&1/v>=1.05;
-const fmtS=v=>isMore(v)?fmtX(1/v)+' more':fmtX(v);
-const fmtAS=v=>v<0?fmtA(-v)+' more':fmtA(v);
-const rangeS=(a,b)=>a<1?`90% range ${fmtS(a)} to ${fmtS(b)}`:`90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)}`;
+// one scale everywhere: predicted ÷ actual. 1× and up is a shortfall (red), below 1× more than predicted (green)
+const RED='#f28e80',GREEN='#9fd8b5';
+const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
+const paint=(t,v,ink)=>`<em style="font-style:normal;font-weight:600;color:${sfCol(v,ink||'inherit')}">${t}</em>`;
+const fmtX=v=>v===Infinity?'∞':v===0?'0×':v<0.01?'<0.01×':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const rangeS=(a,b)=>`90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)}`;
+// absolute: what the trend predicts minus what there is; positive red, negative green
+const absCol=(v,ink)=>v===0?ink:v>0?RED:GREEN;
+const paintAbs=v=>`<em style="font-style:normal;font-weight:600;color:${absCol(v,'inherit')}">${fmtA(v)}</em>`;
 const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -399,8 +402,8 @@ function tipHtml(p,X){
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
   <span>${V()==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
   <span>${FN().fund}:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span><br>
-  ${p.n===0?'<span>Shortfall:</span> no funding, so no shortfall can be computed (not in the trend)':isMore(p.sf)?`<span>Gets</span> ${fmtX(1/p.sf)} <span>what its burden predicts</span>`:`<span>Shortfall:</span> ${fmtX(p.sf)}`}`+(p.p5!=null?` <span>(${rangeS(p.p5,p.p95)})</span>`:'')+
-  (X.abs?`<br><span>Absolute shortfall:</span> ${fmtAS(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtAS(p.g5)} to ${fmtAS(p.g95)})</span>`:''):'')+
+  ${p.n===0?'<span>Shortfall:</span> no funding, so no shortfall can be computed (not in the trend)':`<span>Shortfall:</span> ${paint(fmtX(p.sf),p.sf)}`}`+(p.p5!=null?` <span>(${rangeS(p.p5,p.p95)})</span>`:'')+
+  (X.abs?`<br><span>Absolute shortfall:</span> ${paintAbs(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtA(p.g5)} to ${fmtA(p.g95)})</span>`:''):'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span>`+(r.kind==='h'?'':`<br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}`)+note;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.nfb-tip').forEach(t=>t.style.display='none');});
@@ -493,7 +496,7 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   const compact=showAll&&(hy-hty)<(2*fs+30);
   if(showAll&&!compact){
   const at=el('text',{'font-size':fs+7,'font-weight':700,class:'halo'},svg);at.style.fill=C.ink;
-  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);
+  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);t1.style.fill=sfCol(me.sf,C.ink);
   const t2=el('tspan',{'font-size':fs+1,'font-weight':600},at);t2.textContent='shortfall';
   {const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()),l1=fs+7,l2=fs+3,h=l1+l2+4;let best=null;
    for(const side of ['start','end'])for(const f of [.5,.6,.4,.7,.3,.8,.2]){
@@ -528,7 +531,8 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
       sp.forEach((e,i)=>{e.setAttribute('x',tx);if(i)e.setAttribute('dy',lh);});
       boxes.push({x:side==='start'?tx-4:tx-w-4,y:y1-fs-4,w:w+8,h:(L.length-1)*lh+fs+8});return;}
     const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(big)t.setAttribute('class','halo');
-    t.textContent=(isMe&&compact)?`All ME/CFS: ${fmtX(me.sf)} shortfall`:(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=big?C.ink:C.ink2;
+    t.textContent=(isMe&&compact)?'All ME/CFS: ':(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=big?C.ink:C.ink2;
+    if(isMe&&compact){const n=el('tspan',{},t);n.textContent=fmtX(me.sf);n.style.fill=sfCol(me.sf,C.ink);el('tspan',{},t).textContent=' shortfall';}
     const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
     const ring=[[g0,h*.32,'start'],[-g0,h*.32,'end'],[0,-g0-2,'middle'],[0,g0+h*.8,'middle'],
       [g0-2,-g0+3,'start'],[g0-2,g0+h*.55,'start'],[-g0+2,-g0+3,'end'],[-g0+2,g0+h*.55,'end']];
@@ -563,11 +567,8 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
 }
 
 // ---------- ranking: every comparator + ME/CFS, then the rows not in the trend
-// a list value at the right edge; on phones "more" goes on a small second line, so the column stays narrow
-const valShort=(t,narrow)=>narrow?t.replace(/ more$/,''):t;
-function valOut(svg,W,cy,fs,text,weight,ink,narrow){const more=/ more$/.test(text),two=narrow&&more;
-  const v=el('text',{x:W-4,y:cy+fs*.35-(two?6:0),'text-anchor':'end','font-size':fs,'font-weight':weight},svg);v.textContent=two?text.slice(0,-5):text;v.style.fill=more?C.blue:ink;
-  if(two){const u=el('text',{x:W-4,y:cy+fs*.35+7,'text-anchor':'end','font-size':11},svg);u.textContent='more';u.style.fill=C.blue;}}
+// a list value at the right edge, in the colour of its side of the trend line
+function valOut(svg,W,cy,fs,text,weight,ink){const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':weight},svg);v.textContent=text;v.style.fill=ink;}
 function rank(id){
   const host=$(id);host.innerHTML='';
   const W=host.clientWidth,narrow=W<520,fs=host.closest('.dl-sq')?16.5:(narrow?14:14.5);
@@ -597,8 +598,8 @@ function rank(id){
     const out=[];let cur='';t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);
     return out;});
   const nameW=Math.max(60,...lines.filter((l,i)=>!list[i].sep).flat().map(tw));meas.remove();
-  const vtext=p=>AB?fmtAS(p.ab):fmtS(p.sf);
-  const vm=el('text',{'font-size':fs,'font-weight':700},svg);const valW=Math.ceil(Math.max(narrow?40:48,...list.filter(o=>o.p).map(o=>{vm.textContent=valShort(vtext(o.p),narrow);return vm.getComputedTextLength();})))+4,gap=12;vm.remove();
+  const vtext=p=>AB?fmtA(p.ab):fmtX(p.sf),vcol=(p,ink)=>AB?absCol(p.ab,ink):sfCol(p.sf,ink);
+  const vm=el('text',{'font-size':fs,'font-weight':700},svg);const valW=Math.ceil(Math.max(narrow?40:48,...list.filter(o=>o.p).map(o=>{vm.textContent=vtext(o.p);return vm.getComputedTextLength();})))+4,gap=12;vm.remove();
   const L=rkW+nameW+gap+6,Rr=W-valW-gap,top0=28;
   const rh=list.map((o,i)=>o.sep?34:30+14*(lines[i].length-1));
   const ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});const H=acc+6;
@@ -642,7 +643,7 @@ function rank(id){
     else{if(lo(p)!=null)el('line',{x1:x(lo(p)),x2:x(hi(p)),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
     if(p.est)el('circle',{cx:x(Vl(p)),cy:cy,r:grp?5.5:4.5,fill:C.bg,stroke:c,'stroke-width':2},svg);
     else el('circle',{cx:x(Vl(p)),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);}
-    valOut(svg,W,cy,fs,vtext(p),grp?700:400,grp?C.ink:C.ink2,narrow);
+    valOut(svg,W,cy,fs,vtext(p),grp?700:500,vcol(p,C.ink2));
     const hr=el('rect',{x:0,y:y0,width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     const on=()=>showTip(tip,host,x(AB||p.n>0?Vl(p):0),cy,o.zero?`<b>No ${esc(FN().name)} project</b><span>Not in the trend (a log scale has no zero); joint rank 1.</span><br>${o.zero.map(q=>esc(q.r.label)).join(', ')}`:tipHtml(p,X));
     hr.addEventListener('click',on);
@@ -654,7 +655,7 @@ function rank(id){
 function table(){const t=$('nfb-tbl');if(!t)return;
   const X=ctx();
   t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>${V()==='us'?'US':'Global'} burden (DALYs)</th><th>${FN().fund}</th><th>Trend</th><th>Shortfall</th><th>Rank</th><th>${FN().rcHead}</th></tr>`+
-  X.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r;return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(p.d)}</td><td>${fmtN(p.n)}</td><td>${fmtN(p.t)}</td><td>${fmtX(p.sf)}</td><td>${r.kind==='h'?'–':X.rankAll(p)}</td><td style="text-align:left">${esc(r.rc)}</td></tr>`;}).join('')+
+  X.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r;return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(p.d)}</td><td>${fmtN(p.n)}</td><td>${fmtN(p.t)}</td><td>${paint(fmtX(p.sf),p.sf)}</td><td>${r.kind==='h'?'–':X.rankAll(p)}</td><td style="text-align:left">${esc(r.rc)}</td></tr>`;}).join('')+
   `<tr><td colspan="8" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[X.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.

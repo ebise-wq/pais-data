@@ -197,13 +197,14 @@ Notes: [`sex/README.md`](sex/README.md)
 
 ### Research shortfall of diseases with a fix, 28 diseases
 
-Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. Do they still lack research?
+The question behind this site is: **which diseases are neglected in research and development (R&D), and by how much?**
 
-Most research is done in high-income countries, where **27 of these 28 diseases** are rarer than in the world as a whole.
+For some, the neglect is in research. But where a cheap, proven fix exists, such as a vaccine or glasses, much of the neglect is in **delivery**: getting it to people.
 
-If the fix reached everyone, **8 of the 27** would have fewer papers than the trend line predicts, down from 25. For trials it is **7 of 26**, down from 24.
+If the fix reached everyone, **8 of 27** such diseases would still get fewer papers than their burden predicts, down from 25. For trials it is **7 of 26**, down from 24.
 
 - Shortfall: the papers (or trials) a year that a disease’s burden predicts, divided by the number it gets. 2× means it gets half.
+- Which diseases: 28 have a fix. 27 of them are clearly rarer in high-income countries than in the world, and only those are adjusted.
 - Trials: cover 26 diseases, because measles has no trials figure.
 
 Page: https://data.howtosolveadisease.org/fix-exists.html

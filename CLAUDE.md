@@ -238,12 +238,17 @@
   [sf, p5, p95, rank, g5, g95, ab, rank_ab] from `burden_countries/analyse.py`) and on the NIH / Horizon Europe funding
   list (`nfb-ab`; CSV columns `<view>_g5_<ref>`, `<view>_g95_<ref>` from `nih_funding/analyse.py`; with no funding the
   absolute shortfall is the trend itself, so Horizon Europe's zero rows get rows of their own in that view).
+- The question the site answers (user, v145, stated at the top of the fix page): which diseases are neglected in R&D,
+  and by how much? For some the neglect is in research; where a fix exists, much of it is in delivery (getting it to
+  people). E.g. measles is not neglected in R&D, though research on delivery may still be worthwhile. Don't write
+  "the list was fixed beforehand" (it reads as the other "fix"); say "chosen before looking at any rates".
 - Diseases with a fix (v121; moved to its own page in v144, user's request: "everything fix-related" on the separate
   page, because a beta tester didn't understand it): `expanded/fix_adjust.py` → `fix_adjusted_2021-2025.json`; page
   `expanded/fix_page.html` (section `fix-exists`, topic "How much research is there?"): a measles example (filled from the
   data by the card script), the scatterplot `fix_scatter.html` (fix diseases yellow, others muted, ME/CFS peach; Papers /
   Trials and "Today / If the fix reached everyone", which slides the adjusted dots to their burden with a line back;
-  burden 0 sits in a "0" lane; plotZoom), the list `fix_card.html` (one colour, an arrow from today to if fixed; on
+  burden 0 sits in a "0" lane; plotZoom; the x axis starts at the smallest burden shown and widens as the dots move,
+  v145; ME/CFS is always named), the list `fix_card.html` (one colour, an arrow from today to if fixed; on
   phones the name sits above its arrow) and tables showing the "rich-country rate" as % of the world rate. The research
   vs burden page has only a sentence and `__CARD(fix-exists)__` (a picture card). Plain words: "Today", "If the fix
   reached everyone", "rich-country rate"; no "A fix exists" tag on screen, no ratio like 0.1.
@@ -297,8 +302,10 @@
 
 - Shortfall lists read from the left (v136, user's request): every shortfall list (diseases ranked by shortfall, ME/CFS by
   country, the fix card, the NIH / Horizon Europe list) puts the largest shortfall at the left end of its axis (`mirror()`;
-  the fix card's "0" lane sits at the right end). Below 1× values read "2.0× more" in mint (v144, user's request;
-  `fmtS()`, on phones "more" on a small second line, `valOut()`); pop-ups say "Gets 2.0× what its burden predicts". A thin bar under the axis numbers runs red (shortfall) → neutral at the
+  the fix card's "0" lane sits at the right end). One scale everywhere (v145, user's request: "2× more" next to
+  "2× shortfall" was very confusing): the number is always predicted ÷ actual, red (`#f28e80`) from 1× up, green below
+  1× (`sfCol()` / `paint()` in the three fragments; in lists, plot labels, pop-ups and tables). Absolute views: positive
+  red, negative green. Never write "× more" for a value below 1. A thin bar under the axis numbers runs red (shortfall) → neutral at the
   trend → mint (more than the trend) (`axisCue()`). List pop-ups sit on the card, outside the scrolling panel, above the
   row if they fit on screen, else below (`mkTip()` / `showTip()`; class `bvr-ltip` / `nfb-ltip`).
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`

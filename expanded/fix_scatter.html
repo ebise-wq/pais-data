@@ -7,7 +7,7 @@
 .fxa-sc .fxa-plot { overflow: visible; }
 .fxa-sc svg text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 </style>
-<div class="fxa-card fxa-sc" id="fxa-sc" data-m="papers" data-v="0" data-dl="fix-scatter-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v1">
+<div class="fxa-card fxa-sc" id="fxa-sc" data-m="papers" data-v="0" data-dl="fix-scatter-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v2">
   <h3>Diseases with a fix, among all diseases</h3>
   <p class="fxa-sub" id="fxa-scs"></p>
   <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
@@ -28,8 +28,11 @@ const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.set
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fD=v=>v>=1e9?(+(v/1e9).toPrecision(3))+'B':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1e3?(+(v/1e3).toPrecision(3))+'k':String(+v.toPrecision(2));
 const fN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
-const fX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
-const isMore=v=>v>0&&v<1&&1/v>=1.05;
+const fX=v=>v===0?'0×':v<0.01?'<0.01×':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+// one scale everywhere: predicted ÷ actual. 1× and up is a shortfall (red), below 1× more than predicted (green)
+const RED='#f28e80',GREEN='#9fd8b5';
+const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
+const paint=(t,v,ink)=>`<em style="font-style:normal;font-weight:600;color:${sfCol(v,ink||'inherit')}">${t}</em>`;
 const BY=new Map(FX.rows.map(o=>[o.label,o]));
 // common worldwide diseases and the diseases of low-income regions; of the ME/CFS and long COVID groups only All ME/CFS
 const all=ROWS.map(r=>({label:r[0],short:r[1],kind:r[2],gh:r[3],d:r[4],n:{papers:r[5],trials:r[6]},fx:BY.get(r[0])}))
@@ -53,9 +56,12 @@ function draw(){
   const dFix=r=>r.fx&&r.fx.adj?r.fx.d_adj:r.d;
   const nz=P.map(r=>dFix(r)).filter(d=>d>0),ds=P.map(r=>r.d).concat(nz);
   const none=P.some(r=>r.fx&&r.fx.adj&&r.fx.d_adj===0);
+  // the x axis starts at the smallest burden shown: it widens to the left as the dots move there
   const x0=Math.floor(Math.log10(Math.min(...ds))*2)/2,x1=Math.log10(3e8),xNone=x0-0.45;
+  const xToday=Math.floor((Math.log10(Math.min(...P.map(r=>r.d)))-0.1)*2)/2;
+  const lo=xToday+((none?xNone-0.15:x0)-xToday)*pos;
   const ns=P.map(r=>r.n[m]),y0=Math.log10(Math.min(...ns))-0.12,y1=Math.log10(Math.max(...ns))+0.12;
-  const PZ=window.plotZoom,zv=PZ.view(host,[m].join('|'),[none?xNone-0.15:x0,x1,y0,y1]),ZM=PZ.zoomed(host);
+  const PZ=window.plotZoom,zv=PZ.view(host,[m,v].join('|'),[lo,x1,y0,y1]),ZM=PZ.zoomed(host);
   const M={l:40,r:10,t:10,b:44};
   const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${unit} a year against disease burden, diseases with a fix highlighted`},host);
   const yt=ZM?PZ.logTicks(zv[2],zv[3]):[];if(!ZM)for(let e=Math.ceil(y0);e<=y1;e++)yt.push(Math.pow(10,e));
@@ -66,7 +72,7 @@ function draw(){
   yt.forEach(t=>{const y=Y(Math.log10(t));el('line',{x1:M.l,x2:W-M.r,y1:y,y2:y,stroke:C.grid},svg);
     el('text',{x:0,y:y+4.5,'font-size':fs},svg).textContent=yl(t);});
   const xt=ZM?PZ.logTicks(zv[0],zv[1]):[];if(!ZM)for(let e=Math.ceil(x0);e<=x1;e++)xt.push(Math.pow(10,e));
-  let last=-99;xt.forEach(t=>{const lv=Math.log10(t),x=X(lv);if(lv<x0-1e-9&&!ZM)return;el('line',{x1:x,x2:x,y1:M.t,y2:H-M.b,stroke:C.grid},svg);
+  let last=-99;xt.forEach(t=>{const lv=Math.log10(t),x=X(lv);if(!ZM&&(lv<x0-1e-9||lv<zv[0]-1e-9))return;el('line',{x1:x,x2:x,y1:M.t,y2:H-M.b,stroke:C.grid},svg);
     if(x-last<38)return;last=x;el('text',{x,y:H-M.b+18,'text-anchor':'middle','font-size':fs},svg).textContent=fD(t);});
   if(none&&X(xNone)>=M.l){const x=X(xNone);el('line',{x1:x,x2:x,y1:M.t,y2:H-M.b,stroke:C.grid,'stroke-dasharray':'2 4'},svg);
     el('text',{x,y:H-M.b+18,'text-anchor':'middle','font-size':fs},svg).textContent='0';}
@@ -98,6 +104,13 @@ function draw(){
       const tx=p.x+dx,ty=p.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2,b={x:bx-2,y:ty-h*.8,w:w+4,h};
       if(b.x<M.l+1||b.x+b.w>W-1||b.y<M.t-4||b.y+b.h>H-M.b-1||boxes.some(o=>hit(b,o)))continue;
       t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);boxes.push(b);if(!p.r.me)placed++;return;}
+    // ME/CFS is always named: where no spot is free, take the one covering the fewest dots and names
+    if(p.r.me){let best=null;
+      for(const [dx,dy,an] of [[9,h*.32,'start'],[-9,h*.32,'end'],[0,h+4,'middle'],[0,-10,'middle'],[9,h+2,'start'],[-9,h+2,'end'],[0,h*2+2,'middle'],[0,-h-8,'middle']]){
+        const tx=p.x+dx,ty=p.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2,b={x:bx-2,y:ty-h*.8,w:w+4,h};
+        if(b.x<M.l+1||b.x+b.w>W-1||b.y<M.t-4||b.y+b.h>H-M.b-1)continue;
+        const n=boxes.filter(o=>hit(b,o)).length;if(!best||n<best.n)best={n,tx,ty,an,b};}
+      if(best){t.setAttribute('x',best.tx);t.setAttribute('y',best.ty);t.setAttribute('text-anchor',best.an);boxes.push(best.b);return;}}
     t.remove();});
   card.querySelectorAll('.fxa-tip').forEach(t=>t.remove());
   const tip=document.createElement('div');tip.className='fxa-tip';card.appendChild(tip);
@@ -109,7 +122,7 @@ function draw(){
 }
 function show(tip,p,m,trend){
   const r=p.r,o=r.fx,unit=m==='papers'?'Papers':'Trials',v=+card.dataset.v;
-  const say=(sf)=>isMore(sf)?`<span>Gets</span> ${fX(1/sf)} <span>what its burden predicts</span>`:`<span>Shortfall:</span> ${fX(sf)}`;
+  const say=sf=>`<span>Shortfall:</span> ${paint(fX(sf),sf)}`;
   let h=`<b>${esc(r.label)}</b>`+(o?`<span>Fix:</span> ${esc(o.fix)}<br>`:'')+
     `<span>Burden:</span> ${fD(r.d)} DALYs<br><span>${unit} a year:</span> ${fN(r.n[m])} <span>(trend ${fN(trend(r.d))})</span><br>${say(trend(r.d)/r.n[m])}`;
   if(o&&o.adj)h+=`<br><span>If the fix reached everyone:</span> ${o.d_adj>0?fD(o.d_adj)+' DALYs':'no burden left'}`+

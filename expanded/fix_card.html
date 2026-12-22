@@ -13,7 +13,7 @@
 .fxa-legend span { display: inline-flex; align-items: center; }
 .fxa-legend i { flex: none; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
 .fxa-plot { position: relative; width: 100%; }
-.fxa-legend i.ar { width: 0; height: 0; border-radius: 0; border-style: solid; border-width: 6px 10px 6px 0; border-color: transparent #f0dc6e transparent transparent; }
+.fxa-legend i.ar { width: 0; height: 0; border-radius: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #f0dc6e; }
 /* the list scrolls inside a panel no taller than the screen; the axis numbers stay pinned at its top */
 .fxa-scroll { max-height: max(260px, min(32rem, calc(100vh - 20rem))); max-height: max(260px, min(32rem, calc(100svh - 20rem)));
   overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
@@ -31,7 +31,7 @@
 .dl-capturing .fxa-sub { font-size: 1.05rem !important; }
 .dl-capturing .fxa-legend { font-size: 1rem !important; }
 </style>
-<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v5">
+<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v6">
   <h3>Research shortfall of diseases with a fix</h3>
   <p class="fxa-sub" id="fxa-s"></p>
   <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
@@ -47,16 +47,17 @@ const C={fix:'#f0dc6e',mint:'#9fd8b5',grey:'#7e978b',ink:'#e9efe9',ink2:'#a7bdb2
 const NS='http://www.w3.org/2000/svg';
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fX=v=>v===0?'0':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const fX=v=>v===0?'0×':v<0.01?'<0.01×':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
 const fD=v=>v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1e3?(+(v/1e3).toPrecision(3))+'k':String(Math.round(v));
 const fN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
 const rg=(a,b)=>`90% range ${+(+a).toPrecision(2)}–${+(+b).toPrecision(2)}`;
 const pct=r=>r===0?'0%':r<0.01?'under 1%':Math.round(r*100)+'%';
 const col=o=>o.adj?C.fix:C.grey;
-const isMore=v=>v>0&&v<1&&1/v>=1.05;
-const fS=v=>v===0?'none left':isMore(v)?fX(1/v)+' more':fX(v);
-const say=(v,a,b)=>(isMore(v)?`<span>Gets</span> ${fX(1/v)} <span>what its burden predicts</span>`:`<span>Shortfall:</span> ${v===0?'none left':fX(v)}`)+
-  (v>0&&a!=null?` <span>(90% range ${a<1?fS(a)+' to '+fS(b):(+a.toPrecision(2))+'–'+(+b.toPrecision(2))})</span>`:'');
+// one scale everywhere: predicted ÷ actual. 1× and up is a shortfall (red), below 1× more than predicted (green)
+const RED='#f28e80',GREEN='#9fd8b5';
+const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
+const paint=(t,v,ink)=>`<em style="font-style:normal;font-weight:600;color:${sfCol(v,ink||'inherit')}">${t}</em>`;
+const say=(v,a,b)=>`<span>Shortfall:</span> ${paint(fX(v),v)}`+(v>0&&a!=null?` <span>(90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)})</span>`:'');
 function draw(){
   const m=card.dataset.m,W=host.clientWidth;if(!W)return;host.innerHTML='';
   const sq=!!card.closest('.dl-sq'),narrow=W<520,fs=sq?16:(narrow?14:14.5);
@@ -64,7 +65,7 @@ function draw(){
   card.dataset.dl='fix-adjusted-'+m;
   const rows=FX.rows.filter(o=>o[m]).sort((a,b)=>b[m].sf-a[m].sf);
   const u=m==='papers'?'papers':'trials';
-  if(sub)sub.textContent=`Shortfall in ${u} a year: what its burden predicts ÷ what it gets (2× = half). ${rows.length} diseases.`;
+  if(sub)sub.textContent=`Shortfall in ${u} a year: predicted ÷ actual. 2× = half as many as predicted. ${rows.length} diseases.`;
   const hd=document.createElement('div');hd.className='fxa-hdr';hd.style.height='28px';hd.style.marginBottom='-28px';host.appendChild(hd);
   const hs=el('svg',{width:W,height:28,viewBox:`0 0 ${W} 28`,'aria-hidden':'true'},hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of ${rows.length} diseases with a fix, today and if the fix reached everyone`},host);
@@ -74,9 +75,9 @@ function draw(){
   const lines=rows.map(o=>{const t=o.short;if(tw(t)<=colMax)return [t];const out=[];let cur='';
     t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);return out;});
   // values: "as is → adjusted" on one line; on a phone the two stacked (adjusted below, muted)
-  const valTxt=rows.map(o=>o.adj?`${fS(o[m].sf)} → ${fS(o[m].sf_adj)}`:fS(o[m].sf));
+  const valTxt=rows.map(o=>o.adj?`${fX(o[m].sf)} → ${fX(o[m].sf_adj)}`:fX(o[m].sf));
   const nameW=Math.max(60,...lines.flat().map(tw));
-  const valW=(stack?Math.max(...rows.flatMap(o=>[tw(fS(o[m].sf)),tw('→ '+fS(o[m].sf_adj))])):Math.max(...valTxt.map(tw)))+6;meas.remove();
+  const valW=(stack?Math.max(...rows.flatMap(o=>[tw(fX(o[m].sf)),tw('→ '+fX(o[m].sf_adj))])):Math.max(...valTxt.map(tw)))+6;meas.remove();
   const zero=rows.some(o=>o.adj&&o[m].sf_adj===0),L=stack?10:nameW+14,Z=zero?L+10:L,L2=zero?L+34:L,Rr=W-valW-12,top0=30;
   const rh=lines.map(ls=>(stack?48:sq?28:30)+(fs+3)*(ls.length-1)),ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});
   const H=acc+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -106,9 +107,12 @@ function draw(){
       el('line',{x1:a,x2:b-dir*Math.min(7,len),y1:cy,y2:cy,stroke:c,'stroke-width':2.5,opacity:.6},svg);
       el('path',{d:`M${b},${cy}l${-dir*9},${-5.5}v11z`,fill:c},svg);}
     el('circle',{cx:x(p.sf),cy,r:5.5,fill:c,stroke:C.bg,'stroke-width':1},svg);
-    if(stack&&o.adj){const v=el('text',{x:W-4,y:ty0,'text-anchor':'end','font-size':fs},svg);v.textContent=fS(p.sf);v.style.fill=C.ink2;
-      const v2=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs},svg);v2.textContent='→ '+fS(p.sf_adj);v2.style.fill=isMore(p.sf_adj)?C.mint:C.muted;}
-    else{const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs},svg);v.textContent=valTxt[i];v.style.fill=C.ink2;}
+    // values in red or green; the arrow between them muted
+    const val=(y,parts)=>{const v=el('text',{x:W-4,y,'text-anchor':'end','font-size':fs,'font-weight':500},svg);
+      parts.forEach(([txt,f])=>{const t=el('tspan',{},v);t.textContent=txt;t.style.fill=f;});};
+    const now=[fX(p.sf),sfCol(p.sf,C.ink2)],then=o.adj&&[fX(p.sf_adj),sfCol(p.sf_adj,C.ink2)];
+    if(stack&&o.adj){val(ty0,[now]);val(cy+fs*.35,[['→ ',C.muted],then]);}
+    else val(cy+fs*.35,o.adj?[now,[' → ',C.muted],then]:[now]);
     const hr=el('rect',{x:0,y:ys[i],width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     hr.addEventListener('click',()=>{
       const unit=m==='papers'?'Papers':'Trials';
@@ -129,13 +133,13 @@ function table(tb){
   // four columns, so it fits a phone without scrolling sideways: the fix sits under the name, the adjusted shortfall
   // under the one as it is
   const r=FX.rows.slice().sort((a,b)=>a.ratio-b.ratio);
-  const cell=(o,p)=>!p?'–':fS(p.sf)+(o.adj?`<small>→ ${fS(p.sf_adj)}</small>`:'');
+  const cell=(o,p)=>!p?'–':paint(fX(p.sf),p.sf)+(o.adj?`<small>→ ${paint(fX(p.sf_adj),p.sf_adj)}</small>`:'');
   tb.innerHTML='<thead><tr><th>Disease and fix</th><th>Rich-country rate</th><th>Papers<small>→ if fixed</small></th><th>Trials<small>→ if fixed</small></th></tr></thead><tbody>'+
     r.map(o=>`<tr><td>${esc(o.label)}<small>${esc(o.fix)}</small></td>`+
       `<td>${pct(o.ratio).replace('under ','<').replace('<1','&lt;1')}</td><td>${cell(o,o.papers)}</td><td>${cell(o,o.trials)}</td></tr>`).join('')+'</tbody>';}
 // the diseases that failed test 1: reason under the name, shortfall as it is (not adjusted)
 function table2(tb){
-  const f=p=>p?fS(p.sf):'–';
+  const f=p=>p?paint(fX(p.sf),p.sf):'–';
   tb.innerHTML='<thead><tr><th>Disease and why not</th><th>Rich-country rate</th><th>Papers</th><th>Trials</th></tr></thead><tbody>'+
     FX.considered.map(o=>`<tr><td>${esc(o.label)}<small>${esc(o.why)}</small></td><td>${pct(o.ratio)}</td><td>${f(o.papers)}</td><td>${f(o.trials)}</td></tr>`).join('')+'</tbody>';}
 card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{card.dataset.m=b.dataset.m;draw();}));
@@ -147,7 +151,7 @@ let lw=0;window.addEventListener('resize',()=>{const w=host.clientWidth;if(w!==l
 draw();lw=host.clientWidth;
 // the worked example at the top of the page (measles), written from the same numbers
 {const ex=document.getElementById('fxa-ex'),o=FX.rows.find(r=>r.label==='Measles'),p=o&&o.papers,two=v=>(+v.toPrecision(2)).toLocaleString('en-US');
-  if(ex&&p)ex.innerHTML=`<strong>An example.</strong> Measles costs ${fD(o.d)} healthy years of life worldwide each year. Its burden predicts about ${two(p.t)} papers a year. It gets ${fN(p.n)}, a <strong>${fX(p.sf)} shortfall</strong>. If the vaccine reached everyone, about ${two(o.d_adj)} healthy years would be lost. That would call for about ${two(p.t_adj)} papers a year, so measles would get <strong>${fS(p.sf_adj)}</strong> than its burden predicts.`;}
+  if(ex&&p)ex.innerHTML=`<strong>An example.</strong> Measles costs ${fD(o.d)} healthy years of life worldwide each year. Its burden predicts about ${two(p.t)} papers a year. It gets ${fN(p.n)}, a shortfall of ${paint(fX(p.sf),p.sf)}. If the vaccine reached everyone, about ${two(o.d_adj)} healthy years would be lost. That would call for about ${two(p.t_adj)} papers a year, and the shortfall would be ${paint(fX(p.sf_adj),p.sf_adj)}. So measles is <strong>not neglected in R&amp;D</strong>. The neglect is in getting the vaccine to people, though research on how to do that may still be worthwhile.`;}
 // the table of fixes (own page only) sits below this script: fill it once the page has loaded
 const fill=()=>{const tb=document.getElementById('fxa-tbl');if(tb)table(tb);const t2=document.getElementById('fxa-tbl2');if(t2)table2(t2);};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();

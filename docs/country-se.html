@@ -852,7 +852,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 </style>
 <div class="bvr">
   <div class="bvr-grid">
-    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v49">
+    <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v50">
       <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
@@ -906,13 +906,16 @@ function axisCue(svg,id,L,Rr,xr,y){const f=Math.min(1,Math.max(0,(xr-L)/(Rr-L)))
   el('rect',{x:L,y,width:Rr-L,height:3,rx:1.5,fill:`url(#${id})`},svg);}
 // absolute shortfall: whole numbers from 100, two significant digits below; a true minus sign
 const fmtAbs=v=>{const a=Math.abs(v),t=a>=1e4?(+(a/1000).toPrecision(3))+'k':a>=100?Math.round(a).toLocaleString('en-US'):a===0?'0':String(+a.toPrecision(2));return (v<0&&t!=='0'?'−':'')+t;};
-const fmtX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
-// more research than the trend predicts reads the other way round, in mint: "2.0× more" instead of "0.50×"
-const isMore=v=>v>0&&v<1&&1/v>=1.05;
-const fmtS=v=>isMore(v)?fmtX(1/v)+' more':fmtX(v);
-const fmtAbsS=v=>v<0&&fmtAbs(v)!=='0'?fmtAbs(-v)+' more':fmtAbs(v);
-const rangeS=(a,b)=>a<1?`90% range ${fmtS(a)} to ${fmtS(b)}`:`90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)}`;
-const sfHtml=(v,a,b)=>(isMore(v)?`<span>Gets</span> ${fmtX(1/v)} <span>what its burden predicts</span>`:`<span>Shortfall:</span> ${fmtX(v)}`)+(a!=null?` <span>(${rangeS(a,b)})</span>`:'');
+// one scale everywhere: predicted ÷ actual. 1× and up is a shortfall (red), below 1× more than predicted (green)
+const RED='#f28e80',GREEN='#9fd8b5';
+const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
+const paint=(t,v,ink)=>`<em style="font-style:normal;font-weight:600;color:${sfCol(v,ink||'inherit')}">${t}</em>`;
+const fmtX=v=>v===0?'0×':v<0.01?'<0.01×':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const rangeS=(a,b)=>`90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)}`;
+const sfHtml=(v,a,b)=>`<span>Shortfall:</span> ${paint(fmtX(v),v)}`+(a!=null?` <span>(${rangeS(a,b)})</span>`:'');
+// absolute: what the trend predicts minus what there is; positive red, negative green
+const absCol=(v,ink)=>fmtAbs(v)==='0'?ink:v>0?RED:GREEN;
+const paintAbs=v=>`<em style="font-style:normal;font-weight:600;color:${absCol(v,'inherit')}">${fmtAbs(v)}</em>`;
 const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const MECFS='All ME/CFS (classic + post-COVID)';
@@ -1145,7 +1148,7 @@ function tipHtml(p,m,X){
   <span>${X.v==='national'?'Disease burden in '+esc(inN(CODE)):'Disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
   ${cnt}<br>
   ${sfHtml(p.sf,p.p5,p.p95)}`+
-  (X.abs?`<br><span>Absolute shortfall:</span> ${fmtAbsS(p.ab)} a year`+(p.g5!=null?` <span>(90% range ${fmtAbsS(p.g5)} to ${fmtAbsS(p.g95)})</span>`:''):'')+
+  (X.abs?`<br><span>Absolute shortfall:</span> ${paintAbs(p.ab)} a year`+(p.g5!=null?` <span>(90% range ${fmtAbs(p.g5)} to ${fmtAbs(p.g95)})</span>`:''):'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span><br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}${X.ctry?' in '+esc(inN(CODE)):''}`;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.bvr-tip').forEach(t=>t.style.display='none');});
@@ -1266,7 +1269,7 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   const compact=showAll&&(hy-hty)<(2*fs+30);
   if(showAll&&!compact){
   const at=el('text',{'font-size':fs+7,'font-weight':700,class:'halo'},svg);at.style.fill=C.ink;
-  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);
+  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);t1.style.fill=sfCol(me.sf,C.ink);
   const t2=el('tspan',{'font-size':fs+1,'font-weight':600},at);t2.textContent='shortfall';
   {const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()),l1=fs+7,l2=fs+3,h=l1+l2+4;let best=null;
    for(const side of ['start','end'])for(const f of [.5,.6,.4,.7,.3,.8,.2]){
@@ -1289,7 +1292,8 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   order.forEach(q=>{
     const isMe=q.p===me;if(!isMe&&placed>=cap)return;
     const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(isMe)t.setAttribute('class','halo');
-    t.textContent=(isMe&&compact)?`All ME/CFS: ${fmtX(me.sf)} shortfall`:(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=isMe?C.ink:C.ink2;
+    t.textContent=(isMe&&compact)?'All ME/CFS: ':(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=isMe?C.ink:C.ink2;
+    if(isMe&&compact){const n=el('tspan',{},t);n.textContent=fmtX(me.sf);n.style.fill=sfCol(me.sf,C.ink);el('tspan',{},t).textContent=' shortfall';}
     const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
     const ring=[[g0,h*.32,'start'],[-g0,h*.32,'end'],[0,-g0-2,'middle'],[0,g0+h*.8,'middle'],
       [g0-2,-g0+3,'start'],[g0-2,g0+h*.55,'start'],[-g0+2,-g0+3,'end'],[-g0+2,g0+h*.55,'end']];
@@ -1324,11 +1328,8 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   if(!opt)PZ.on(host,{l:M.l,t:M.t,r:W-M.r,b:H-M.b},()=>scatter(id,m));
 }
 
-// a list value at the right edge; on phones "more" goes on a small second line, so the column stays narrow
-const valShort=(t,narrow)=>narrow?t.replace(/ more$/,''):t;
-function valOut(svg,W,cy,fs,text,weight,ink,narrow){const more=/ more$/.test(text),two=narrow&&more;
-  const v=el('text',{x:W-4,y:cy+fs*.35-(two?6:0),'text-anchor':'end','font-size':fs,'font-weight':weight},svg);v.textContent=two?text.slice(0,-5):text;v.style.fill=more?C.blue:ink;
-  if(two){const u=el('text',{x:W-4,y:cy+fs*.35+7,'text-anchor':'end','font-size':11},svg);u.textContent='more';u.style.fill=C.blue;}}
+// a list value at the right edge, in the colour of its side of the trend line
+function valOut(svg,W,cy,fs,text,weight,ink){const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':weight},svg);v.textContent=text;v.style.fill=ink;}
 
 // ---------- ranking: top 20 of comparators + All ME/CFS, then the other groups (all countries)
 function rank(id,m){
@@ -1360,8 +1361,8 @@ function rank(id,m){
     return out;});
   const nameW=Math.max(60,...lines.flat().map(tw)); /* wrapped lines can exceed colMax: size to the longest */
   meas.remove();
-  const valT=el('text',{'font-size':fs,'font-weight':700},svg);const vtext=p=>ABS?fmtAbsS(p.ab):fmtS(p.sf);
-  const valW=Math.ceil(Math.max(narrow?40:48,...list.filter(o=>o.p).map(o=>{valT.textContent=valShort(vtext(o.p),narrow);return valT.getComputedTextLength();})))+4,gap=12;valT.remove();
+  const valT=el('text',{'font-size':fs,'font-weight':700},svg);const vtext=p=>ABS?fmtAbs(p.ab):fmtX(p.sf),vcol=(p,ink)=>ABS?absCol(p.ab,ink):sfCol(p.sf,ink);
+  const valW=Math.ceil(Math.max(narrow?40:48,...list.filter(o=>o.p).map(o=>{valT.textContent=vtext(o.p);return valT.getComputedTextLength();})))+4,gap=12;valT.remove();
   const L=rkW+nameW+gap+6,Rr=W-valW-gap,top0=28;
   const rh=list.map((o,i)=>o.sep?34:30+14*(lines[i].length-1));
   const ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});const H=acc+6;
@@ -1399,7 +1400,7 @@ function rank(id,m){
       t.textContent=ln;t.style.fill=grp?C.ink:C.ink2;});
     if(lo(p)!=null)el('line',{x1:x(lo(p)),x2:x(hi(p)),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
     el('circle',{cx:x(V(p)),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);
-    valOut(svg,W,cy,fs,vtext(p),grp?700:400,grp?C.ink:C.ink2,narrow);
+    valOut(svg,W,cy,fs,vtext(p),grp?700:500,vcol(p,C.ink2));
     const hr=el('rect',{x:0,y:y0,width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     const on=()=>showTip(tip,host,x(V(p)),cy,tipHtml(p,m,X));
     hr.addEventListener('click',on);
@@ -1428,8 +1429,8 @@ function crank(){
   const nameOf=c=>c==='WORLD'?'All countries':CNAME[c];
   const meas=el('text',{'font-size':fs,'font-weight':650},svg);
   const nameW=Math.max(...list.map(o=>{meas.textContent=nameOf(o.c);return meas.getComputedTextLength();}));meas.remove();
-  const fv=v=>AB?fmtAbsS(v):fmtS(v);
-  const vm=el('text',{'font-size':fs,'font-weight':700},svg);const valW=Math.ceil(Math.max(narrow?40:48,...list.map(o=>{vm.textContent=valShort(fv(o.g[0]),narrow);return vm.getComputedTextLength();})))+4;vm.remove();
+  const fv=v=>AB?fmtAbs(v):fmtX(v),vc=(v,ink)=>AB?absCol(v,ink):sfCol(v,ink);
+  const vm=el('text',{'font-size':fs,'font-weight':700},svg);const valW=Math.ceil(Math.max(narrow?40:48,...list.map(o=>{vm.textContent=fv(o.g[0]);return vm.getComputedTextLength();})))+4;vm.remove();
   const L=nameW+14,Rr=W-valW-12,top0=28,rh=sq?Math.max(26,Math.min(34,(dlx(host)+26*30)/list.length)):(narrow?27:29);
   const H=top0+list.length*rh+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   let x,ticks,ref,cap=Infinity;
@@ -1448,9 +1449,9 @@ function crank(){
     const t=el('text',{x:nameW+4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':sel||wd||eu?650:400},svg);t.textContent=nameOf(o.c);t.style.fill=sel||wd||eu?C.ink:C.ink2;
     el('line',{x1:x(o.g[1]),x2:x(Math.min(o.g[2],cap)),y1:cy,y2:cy,stroke:wd?C.ink:C.coral,'stroke-width':6,opacity:.35,'stroke-linecap':'round'},svg);
     el('circle',{cx:x(o.g[0]),cy,r:sel?6.5:5,fill:wd?C.ink:C.coral,stroke:C.bg,'stroke-width':1},svg);
-    valOut(svg,W,cy,fs,fv(o.g[0]),sel||wd?700:400,sel||wd||eu?C.ink:C.ink2,narrow);
+    valOut(svg,W,cy,fs,fv(o.g[0]),sel||wd?700:500,vc(o.g[0],C.ink2));
     const hr=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
-    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>${AB?'Absolute shortfall':'Shortfall'}:</span> ${fv(o.g[0])}${AB?' a year':''} <span>(${AB?`90% range ${fmtAbsS(o.g[1])} to ${fmtAbsS(o.g[2])}`:rangeS(o.g[1],o.g[2])})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(inN(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
+    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>${AB?'Absolute shortfall':'Shortfall'}:</span> ${AB?paintAbs(o.g[0])+' a year':paint(fv(o.g[0]),o.g[0])} <span>(${AB?`90% range ${fmtAbs(o.g[1])} to ${fmtAbs(o.g[2])}`:rangeS(o.g[1],o.g[2])})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(inN(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
     hr.addEventListener('click',on);  // a tap shows the details; picking a country is done in the scatter plot
   });
 }
@@ -1461,7 +1462,7 @@ function crank(){
 function table(){const t=$('bvr-tbl');if(!t)return;
   const XP=ctx('papers',true),XT=ctx('trials',true),pt=new Map(XT.P.map(p=>[p.r,p]));
   t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>Disease burden (DALYs)</th><th>Papers/yr</th><th>Shortfall</th><th>Rank</th><th>Trials/yr</th><th>Shortfall</th><th>Rank</th></tr>`+
-  XP.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r,q=pt.get(r);return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(r.dalys)}</td><td>${fmtN(p.n)}</td><td>${fmtX(p.sf)}</td><td>${XP.rankAll(p)}</td>${q?`<td>${fmtN(q.n)}</td><td>${fmtX(q.sf)}</td><td>${XT.rankAll(q)}</td>`:'<td>–</td><td>–</td><td>–</td>'}</tr>`;}).join('')+
+  XP.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r,q=pt.get(r);return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(r.dalys)}</td><td>${fmtN(p.n)}</td><td>${paint(fmtX(p.sf),p.sf)}</td><td>${XP.rankAll(p)}</td>${q?`<td>${fmtN(q.n)}</td><td>${paint(fmtX(q.sf),q.sf)}</td><td>${XT.rankAll(q)}</td>`:'<td>–</td><td>–</td><td>–</td>'}</tr>`;}).join('')+
   `<tr><td colspan="9" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[XP.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
@@ -2294,7 +2295,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v144 · built 2026-12-22</span>
+  <span class="ver">v145 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
