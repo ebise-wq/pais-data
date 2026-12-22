@@ -900,7 +900,8 @@ const NS='http://www.w3.org/2000/svg';
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
 const fmtN=v=>{const c=FN().cur;return v===0?c+'0':v>=1000?c+(+(v/1000).toPrecision(3))+'B':c+(v>=100?Math.round(v):+v.toPrecision(v>=10?3:2))+'M';};
-const fmtA=v=>(v<0?'−':'')+fmtN(Math.abs(v));   // absolute shortfall, signed
+// absolute gap, shown as actual − trend: a shortfall has a minus sign, a surplus a plus (v is trend − actual, as in the data)
+const fmtA=v=>(v===0?'':v>0?'−':'+')+fmtN(Math.abs(v));
 // one scale everywhere: predicted ÷ actual. 1× and up is a shortfall (red), below 1× more than predicted (green)
 const RED='#f28e80',GREEN='#9fd8b5';
 const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
@@ -1059,7 +1060,7 @@ function tipHtml(p,X){
   <span>${V()==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
   <span>${FN().fund}:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span><br>
   ${p.n===0?'<span>Shortfall:</span> no funding, so no shortfall can be computed (not in the trend)':`<span>Shortfall:</span> ${paint(fmtX(p.sf),p.sf)}`}`+(p.p5!=null?` <span>(${rangeS(p.p5,p.p95)})</span>`:'')+
-  (X.abs?`<br><span>Absolute shortfall:</span> ${paintAbs(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtA(p.g5)} to ${fmtA(p.g95)})</span>`:''):'')+
+  (X.abs?`<br><span>Gap to trend line:</span> ${paintAbs(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtA(p.g95)} to ${fmtA(p.g5)})</span>`:''):'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span>`+(r.kind==='h'?'':`<br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}`)+note;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.nfb-tip').forEach(t=>t.style.display='none');});
@@ -1238,7 +1239,7 @@ function rank(id){
   const zr=AB?[]:srt.filter(p=>p.n===0);let ent=srt.filter(p=>AB||p.n>0).map(p=>({p}));  // absolute: rows of their own
   if(zr.length){const z={zero:zr,p:zr[0]};if(above)ent.push(z);else ent.unshift(z);}
   ent=ent.slice(0,nTop);const top=ent.flatMap(o=>o.zero||[o.p]);
-  const sub=$('nfb-s-rk');if(sub)sub.textContent=`${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}. ${AB?`Trend − actual, ${FN().cur}M${FUND==='nih'?' a year':', '+FN().when}`:'Trend ÷ actual'}. Bars: 90% range.`;
+  const sub=$('nfb-s-rk');if(sub)sub.textContent=`${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}. ${AB?`Actual − trend, ${FN().cur}M${FUND==='nih'?' a year':', '+FN().when}`:'Trend ÷ actual'}. Bars: 90% range.`;
   const list=ent.concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
   if(!list.length){host.innerHTML='<p class="nfb-sub">All categories are hidden.</p>';return;}
   const [hd,hs]=hdr(host,W,28);sortBtn(host,hd);
@@ -1269,7 +1270,9 @@ function rank(id){
     const mn=Math.min(0,...vals),mx=Math.max(0,...vals),pd=(mx-mn)*0.04||1,u0=mn-pd,u1=mx+pd;
     x=v=>Rr-(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);  // largest shortfall at the left
     const raw=(u1-u0)/Math.max(1,Math.floor((Rr-L)/64)),e=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(k=>k*e).find(k=>k>=raw);
-    ticks=[];for(let v=Math.ceil(u0/step)*step;v<=u1;v+=step){const w=Math.abs(v)<step/2?0:v;ticks.push([w,w===0?'0':fmtA(w)]);}ref=0;}
+    // on a phone the track can be so short that only 0 fits the step: halve it until there are two numbers
+    const at=st=>{const t=[];for(let v=Math.ceil(u0/st)*st;v<=u1;v+=st){const w=Math.abs(v)<st/2?0:v;t.push([w,w===0?'0':fmtA(w)]);}return t;};
+    ticks=at(step);for(let st=step;ticks.length<2;){st/=2;ticks=at(st);}ref=0;}
   // a thin bar under the axis numbers: red on the shortfall side, neutral at the trend, green beyond it
   {const f=Math.min(1,Math.max(0,(x(ref)-L)/(Rr-L))),g=el('linearGradient',{id:'nfb-cue',x1:0,x2:1,y1:0,y2:0},el('defs',{},hs));
     [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
@@ -2137,7 +2140,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v145 · built 2026-12-22</span>
+  <span class="ver">v146 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

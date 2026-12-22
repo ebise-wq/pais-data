@@ -304,8 +304,9 @@
   country, the fix card, the NIH / Horizon Europe list) puts the largest shortfall at the left end of its axis (`mirror()`;
   the fix card's "0" lane sits at the right end). One scale everywhere (v145, user's request: "2× more" next to
   "2× shortfall" was very confusing): the number is always predicted ÷ actual, red (`#f28e80`) from 1× up, green below
-  1× (`sfCol()` / `paint()` in the three fragments; in lists, plot labels, pop-ups and tables). Absolute views: positive
-  red, negative green. Never write "× more" for a value below 1. A thin bar under the axis numbers runs red (shortfall) → neutral at the
+  1× (`sfCol()` / `paint()` in the three fragments; in lists, plot labels, pop-ups and tables). Absolute views show actual −
+  trend (v146, user's request): shortfall "−" in red, surplus "+" in green (the data stays trend − actual; `fmtAbs()` /
+  `fmtA()` flip the sign). Ratios get no sign: "−10×" was considered and rejected. Never write "× more" for a value below 1. A thin bar under the axis numbers runs red (shortfall) → neutral at the
   trend → mint (more than the trend) (`axisCue()`). List pop-ups sit on the card, outside the scrolling panel, above the
   row if they fit on screen, else below (`mkTip()` / `showTip()`; class `bvr-ltip` / `nfb-ltip`).
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`

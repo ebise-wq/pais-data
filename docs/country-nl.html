@@ -884,7 +884,7 @@ function linAxis(vals,L,Rr){
   const mn=Math.min(0,...vals),mx=Math.max(0,...vals),pd=(mx-mn)*0.04||1,u0=mn-pd,u1=mx+pd;
   const x=v=>L+(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);
   const raw=(u1-u0)/Math.max(1,Math.floor((Rr-L)/40)),e=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(k=>k*e).find(k=>k>=raw);
-  const tk=v=>{const a=Math.abs(v),t=a>=1000?(+(a/1000).toPrecision(3))+'k':String(+a.toPrecision(3));return (v<0?'−':'')+t;};
+  const tk=v=>{const a=Math.abs(v),t=a>=1000?(+(a/1000).toPrecision(3))+'k':String(+a.toPrecision(3));return (a===0?'':v>0?'−':'+')+t;};
   // on a phone the track can be so short that only 0 fits the step: halve it until there are two numbers
   const at=st=>{const t=[];for(let v=Math.ceil(u0/st)*st;v<=u1;v+=st){const w=Math.abs(v)<st/2?0:v;t.push([w,tk(w)]);}return t;};
   let ticks=at(step);for(let st=step;ticks.length<2;){st/=2;ticks=at(st);}
@@ -896,8 +896,9 @@ function axisCue(svg,id,L,Rr,xr,y){const f=Math.min(1,Math.max(0,(xr-L)/(Rr-L)))
   const g=el('linearGradient',{id,x1:0,x2:1,y1:0,y2:0},el('defs',{},svg));
   [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
   el('rect',{x:L,y,width:Rr-L,height:3,rx:1.5,fill:`url(#${id})`},svg);}
-// absolute shortfall: whole numbers from 100, two significant digits below; a true minus sign
-const fmtAbs=v=>{const a=Math.abs(v),t=a>=1e4?(+(a/1000).toPrecision(3))+'k':a>=100?Math.round(a).toLocaleString('en-US'):a===0?'0':String(+a.toPrecision(2));return (v<0&&t!=='0'?'−':'')+t;};
+// absolute gap, shown as actual − trend: a shortfall has a minus sign, a surplus a plus. v is trend − actual (shortfall
+// positive), as in the data; whole numbers from 100, two significant digits below; a true minus sign
+const fmtAbs=v=>{const a=Math.abs(v),t=a>=1e4?(+(a/1000).toPrecision(3))+'k':a>=100?Math.round(a).toLocaleString('en-US'):a===0?'0':String(+a.toPrecision(2));return (t==='0'?'':v>0?'−':'+')+t;};
 // one scale everywhere: predicted ÷ actual. 1× and up is a shortfall (red), below 1× more than predicted (green)
 const RED='#f28e80',GREEN='#9fd8b5';
 const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
@@ -1140,7 +1141,7 @@ function tipHtml(p,m,X){
   <span>${X.v==='national'?'Disease burden in '+esc(inN(CODE)):'Disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span>${est}<br>
   ${cnt}<br>
   ${sfHtml(p.sf,p.p5,p.p95)}`+
-  (X.abs?`<br><span>Absolute shortfall:</span> ${paintAbs(p.ab)} a year`+(p.g5!=null?` <span>(90% range ${fmtAbs(p.g5)} to ${fmtAbs(p.g95)})</span>`:''):'')+
+  (X.abs?`<br><span>Gap to trend line:</span> ${paintAbs(p.ab)} a year`+(p.g5!=null?` <span>(90% range ${fmtAbs(p.g95)} to ${fmtAbs(p.g5)})</span>`:''):'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span><br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}${X.ctry?' in '+esc(inN(CODE)):''}`;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.bvr-tip').forEach(t=>t.style.display='none');});
@@ -1335,7 +1336,7 @@ function rank(id,m){
   // the square download (class dl-sq on the card) keeps it to 15 rows in all
   const card=card0,sq=!!(card&&card.classList.contains('dl-sq')),nTop=sq?Math.max(5,15-others.length):Infinity;
   const pool=X.comps.concat([me]),top=pool.filter(p=>shown(p.r)).sort(ord).slice(0,nTop);
-  const sub=$('bvr-s-rk');if(sub)sub.textContent=`${m==='papers'?'Papers':'Trials'}${above?', smallest shortfall first':''}. ${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}, ${where}. ${ABS?(m==='papers'?'Trend − actual, papers a year.':'Trend − actual, trials a year.'):'Trend ÷ actual.'} Bars: 90% range.`;
+  const sub=$('bvr-s-rk');if(sub)sub.textContent=`${m==='papers'?'Papers':'Trials'}${above?', smallest shortfall first':''}. ${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}, ${where}. ${ABS?(m==='papers'?'Actual − trend, papers a year.':'Actual − trend, trials a year.'):'Trend ÷ actual.'} Bars: 90% range.`;
   const list=top.map(p=>({p})).concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
   if(!list.length){host.innerHTML='<p class="bvr-sub">All categories are hidden.</p>';return;}
   const [hd,hs]=hdr(host,W,28);sortBtn(host,hd);
@@ -1412,7 +1413,7 @@ function crank(){
   const pick=r=>AB?[r[6],r[4],r[5],r[7]]:r.slice(0,4);
   const list=CT.countries.map(([c])=>c).filter(c=>c!=='WORLD'&&gOf(c)).map(c=>({c,g:pick(gOf(c)),n:CT.n[c][all.i]}));
   const none=CT.countries.filter(([c])=>c!=='WORLD'&&!gOf(c)).map(([,n])=>n);
-  const s=$('bvr-s-ctry');if(s)s.textContent=`${AB?'Trend − actual, papers a year':'Trend ÷ actual papers'}. ${v==='national'?'National':'Global'} burden. Bars: 90% range.`;
+  const s=$('bvr-s-ctry');if(s)s.textContent=`${AB?'Actual − trend, papers a year':'Trend ÷ actual papers'}. ${v==='national'?'National':'Global'} burden. Bars: 90% range.`;
   {const X=ctx('papers',true,AB),w=X.me,o=all.papers.ref[X.k];list.push({c:'WORLD',g:AB?[w.ab,o[4],o[5],X.rankAll(w)]:[w.sf,o[2],o[3],X.rankAll(w)],n:Math.round(all.papers.n*5)});}
   list.sort((a,b)=>above?a.g[0]-b.g[0]:b.g[0]-a.g[0]);
   if(card)card.dataset.dl='mecfs-shortfall-by-country'+(AB?'-absolute':'');
@@ -1443,7 +1444,7 @@ function crank(){
     el('circle',{cx:x(o.g[0]),cy,r:sel?6.5:5,fill:wd?C.ink:C.coral,stroke:C.bg,'stroke-width':1},svg);
     valOut(svg,W,cy,fs,fv(o.g[0]),sel||wd?700:500,vc(o.g[0],C.ink2));
     const hr=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
-    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>${AB?'Absolute shortfall':'Shortfall'}:</span> ${AB?paintAbs(o.g[0])+' a year':paint(fv(o.g[0]),o.g[0])} <span>(${AB?`90% range ${fmtAbs(o.g[1])} to ${fmtAbs(o.g[2])}`:rangeS(o.g[1],o.g[2])})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(inN(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
+    const on=()=>showTip(tip,host,x(o.g[0]),cy,`<b>${esc(nameOf(o.c))}</b><span>ME/CFS papers 2021–2025:</span> ${o.n.toLocaleString('en-US')}<br><span>${AB?'Gap to trend line':'Shortfall'}:</span> ${AB?paintAbs(o.g[0])+' a year':paint(fv(o.g[0]),o.g[0])} <span>(${AB?`90% range ${fmtAbs(o.g[2])} to ${fmtAbs(o.g[1])}`:rangeS(o.g[1],o.g[2])})</span><br><span>Rank:</span> ${ord(o.g[3])} of ${wd?D.ncomp+1:RS[o.c].fit.ncomp+1}${wd?'':' in '+esc(inN(o.c))}<br><span>${wd||v==='global'?'Global burden':'National burden'}</span>`);
     hr.addEventListener('click',on);  // a tap shows the details; picking a country is done in the scatter plot
   });
 }
@@ -2294,7 +2295,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v145 · built 2026-12-22</span>
+  <span class="ver">v146 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
