@@ -72,9 +72,10 @@
   fragments are a `.qa` block: each caveat a question that opens.
 - Texts between panels (v140, user's request): a panel that the page's opening text doesn't introduce gets a short text
   section before it (`<div class="finding bridge">`, 1-2 short paragraphs: why the next chart, how to read it, what stands
-  out). Never put introductions inside a panel: tried in v139, the user called it clutter. So far only on `burden-120`
-  (in `expanded/burden_interactive.html`); the other pages follow once the user approves this one. The numbers in them are
-  typed in: check them against the lists after a data change.
+  out). Never put introductions inside a panel: tried in v139, the user called it clutter. On `burden-120`
+  (three, in `expanded/burden_interactive.html`) and `framing` (one, before the paper types; v141). Be conservative (user):
+  add none where the page already has text or the context isn't needed; if in doubt, ask first. The numbers in them are
+  typed in: check them against the charts after a data change.
 - Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
   user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
   accent colour.
