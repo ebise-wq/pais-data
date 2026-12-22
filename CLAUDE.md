@@ -73,9 +73,11 @@
 - Texts between panels (v140, user's request): a panel that the page's opening text doesn't introduce gets a short text
   section before it (`<div class="finding bridge">`, 1-2 short paragraphs: why the next chart, how to read it, what stands
   out). Never put introductions inside a panel: tried in v139, the user called it clutter. On `burden-120`
-  (three, in `expanded/burden_interactive.html`) and `framing` (one, before the paper types; v141). Be conservative (user):
-  add none where the page already has text or the context isn't needed; if in doubt, ask first. The numbers in them are
-  typed in: check them against the charts after a data change.
+  (three, in `expanded/burden_interactive.html`), `framing` (one, before the paper types; v141) and `sex` (one, before the groups; v142). Be conservative (user):
+  add none where the page already has text or the context isn't needed; if in doubt, ask first.
+- Don't retell the chart in the text (v142, user's request; opening texts and texts between panels): no lists of values or
+  peaks the reader can see in the graph. Say why it matters, how to read it and the main point, with one or two key numbers
+  at most, for the same period as the chart's labels. Typed numbers need a check after a data change.
 - Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
   user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
   accent colour.

@@ -99,7 +99,7 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 Pick a country in the scatterplot above to see its own papers. Each country has its own trend line.
 
-ME/CFS has fewer papers than the trend line predicts in every country. **Norway** comes closest (1.8× fewer), then **New Zealand** (2.5×). The UK is at 5.4×, the US at 11× and India at 49×, the furthest below.
+ME/CFS has fewer papers than the trend line predicts in every country. **Norway** comes closest and **India** is furthest below.
 
 - Papers: from 2021–2025. A paper counts for every country with an author there.
 - Research under other names: is added for each country, as in the worldwide chart.
@@ -144,9 +144,7 @@ Notes: [`expanded/ictrp/README.md`](expanded/ictrp/README.md)
 
 ### Long COVID and ME/CFS trials
 
-New long COVID trials **peaked at 155 in 2023** and fell to 70 in 2025. ME/CFS stayed at 8–12 a year.
-
-There are fewer **drug trials**. Long COVID went from 47 in 2023 to 23 in 2025. ME/CFS had 1–6 a year.
+New long COVID trials **peaked in 2023** and have fallen since. ME/CFS has had few new trials every year.
 
 Companies led **23%** of the long COVID drug trials and **10%** of the ME/CFS ones (one trial). For diseases with a similar burden, a typical share is **27%**.
 
@@ -241,7 +239,7 @@ Notes: [`funding/README.md`](funding/README.md)
 
 Diseases with a bigger burden get more NIH money, but not in proportion. Ten times the burden brings about 3–4 times the money.
 
-For its burden, **hepatitis A** gets the least ($1M, 16× below the trend line). **Infertility** and **Alzheimer’s and other dementias** are among those that get the most.
+For its burden, **hepatitis A** gets the least. **Infertility** and **Alzheimer’s and other dementias** are among those that get the most.
 
 ME/CFS gets **$12M**, where the trend line predicts **$166M**. Long COVID is about on the line.
 
@@ -290,9 +288,9 @@ Notes: [`horizon_europe/README.md`](horizon_europe/README.md)
 
 Money set aside for ME/CFS and long COVID is a small part of each funder’s budget for health research.
 
-In 2025 it was **1.5%** in the Netherlands, **0.50%** at NIH in the US and **0.31%** in the EU. For ME/CFS alone it was 0.40%, 0.025% and 0.016%.
+In 2025 it was **1.5%** in the Netherlands, **0.50%** at NIH in the US and **0.31%** in the EU. ME/CFS alone gets a small part of that.
 
-In money, NIH peaked at **€400M** (2023), the Netherlands at **€15M** (2023) and the EU at **€9.4M** (2024). Dutch long COVID money ends in 2028.
+Dutch long COVID money ends in 2028.
 
 - Budget: government money for health research that is given out as grants.
 - Netherlands: 1.4–2.1% a year since 2021.
@@ -362,11 +360,11 @@ Notes: [`global_burden/README.md`](global_burden/README.md)
 
 ### ME/CFS papers by country, 1996–2025
 
-The US and the UK wrote **53%** of ME/CFS papers in 1996–2005 and **38%** in 2016–2025.
+The US and the UK used to write about **half of all ME/CFS papers**. Their share has fallen since.
 
 The UK’s share fell the most. Germany, Spain and Australia grew.
 
-International papers rose from **3% to 7%**, partly because older records often lack the last author’s address.
+International papers rose too, but partly because older records often lack the last author’s address.
 
 - Country: the country of the first and last author. If those differ, the paper counts as International.
 - Left out: 154 papers on traditional Chinese medicine and 55 studies in rats or mice. Most define the illness by fatigue alone or study animals. 154 of them are from China.
@@ -381,11 +379,11 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
 
+How researchers see an illness shapes what they study: a psychosomatic view tends to lead to talking therapy and exercise, a biomedical view to a search for physical causes and drugs.
+
 Most papers on ME/CFS and long COVID do not treat them as psychosomatic. About half of both literatures is biomedical.
 
-**12% of ME/CFS papers** and **6% of long COVID papers** are psychosomatic or about rehabilitation. For ME/CFS this rose from 4% in 1986–1990 to 18% in 2011–2015, then fell to 10% in 2021–2025.
-
-Among **ME/CFS trials** it fell from 36–46% before 2010 to 13–21% since. For long COVID trials it is 18–29% a year, almost all of it rehabilitation and exercise.
+In 2021–2025, about **10% of ME/CFS papers** and **6% of long COVID papers** were psychosomatic or about rehabilitation.
 
 - Psychosomatic/rehab: a psychosomatic explanation, or exercise, activity or rehabilitation as the treatment.
 - Papers: every paper with psychosomatic or rehab keywords was counted. The rest was estimated from a random sample.
