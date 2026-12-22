@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 173 other diseases.",
-  "page_version": 143,
+  "page_version": 144,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -401,7 +401,7 @@
       "finding": [
         "Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. Do they still lack research?",
         "Most research is done in high-income countries, where *27 of these 28 diseases* are rarer than in the world as a whole.",
-        "Counted at the burden of high-income countries, *8 of the 27* have fewer papers than the trend line predicts, down from 25. For trials it is *6 of 26*, down from 24."
+        "If the fix reached everyone, *8 of the 27* would have fewer papers than the trend line predicts, down from 25. For trials it is *7 of 26*, down from 24."
       ],
       "how": [
         ["Shortfall", "the papers (or trials) a year that a disease’s burden predicts, divided by the number it gets. 2× means it gets half."],

@@ -1,0 +1,134 @@
+<!-- The scatterplot on the "Diseases with a fix" page: every disease's papers or trials a year against its global
+     burden, the 28 diseases with a fix highlighted. "If the fix reached everyone" moves those below the cut to the
+     burden they would have at rich-country rates (expanded/fix_adjust.py), with a line from where they are today.
+     Classes and ids start with fxa- (the card styles are in fix_card.html, on the same page). -->
+<style>
+.fxa-sc .fxa-seg { margin-right: 0.3rem; }
+.fxa-sc .fxa-plot { overflow: visible; }
+.fxa-sc svg text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+</style>
+<div class="fxa-card fxa-sc" id="fxa-sc" data-m="papers" data-v="0" data-dl="fix-scatter-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v1">
+  <h3>Diseases with a fix, among all diseases</h3>
+  <p class="fxa-sub" id="fxa-scs"></p>
+  <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
+  <div class="fxa-seg" role="group" aria-label="Burden"><button type="button" data-v="0">Today</button><button type="button" data-v="1">If the fix reached everyone</button></div>
+  <div class="fxa-legend"><span><i style="background:#f0dc6e"></i>Has a fix</span><span><i style="background:#7e978b"></i>Other diseases</span><span><i style="background:#f2b880"></i>ME/CFS</span><span><i style="height:2px;border-radius:0;background:#dfe9e3;width:16px"></i>Trend line</span></div>
+  <div class="fxa-plot" id="fxa-scp"></div>
+</div>
+<script>
+(function(){
+// [label, short name, kind, mainly low-income, burden (DALYs), papers a year, trials a year]
+const ROWS=__ROWS(expanded/burden_interactive_2021-2025.json|label,short,kind,gh,d,papers.n,trials.n)__;
+const FX=__JSON(expanded/fix_adjusted_2021-2025.json)__;
+const card=document.getElementById('fxa-sc');if(!card)return;
+const host=document.getElementById('fxa-scp'),sub=document.getElementById('fxa-scs');
+const C={fix:'#f0dc6e',me:'#f2b880',other:'#7e978b',ink:'#e9efe9',ink2:'#a7bdb2',muted:'#7e978b',grid:'#24463b',bg:'#133329',trend:'#dfe9e3'};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fD=v=>v>=1e9?(+(v/1e9).toPrecision(3))+'B':v>=1e6?(+(v/1e6).toPrecision(3))+'M':v>=1e3?(+(v/1e3).toPrecision(3))+'k':String(+v.toPrecision(2));
+const fN=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
+const fX=v=>(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const isMore=v=>v>0&&v<1&&1/v>=1.05;
+const BY=new Map(FX.rows.map(o=>[o.label,o]));
+// common worldwide diseases and the diseases of low-income regions; of the ME/CFS and long COVID groups only All ME/CFS
+const all=ROWS.map(r=>({label:r[0],short:r[1],kind:r[2],gh:r[3],d:r[4],n:{papers:r[5],trials:r[6]},fx:BY.get(r[0])}))
+  .filter(r=>r.kind==='c'||r.short==='All ME/CFS').map(r=>(r.me=r.kind!=='c',r));
+// the trend: the same log-log line through the common worldwide diseases as on the research vs burden page
+function fit(m){const P=all.filter(r=>!r.me&&!r.gh&&r.n[m]>0),X=P.map(p=>Math.log10(p.d)),Y=P.map(p=>Math.log10(p.n[m]));
+  const mx=X.reduce((a,b)=>a+b)/P.length,my=Y.reduce((a,b)=>a+b)/P.length;
+  const b=X.reduce((a,v,i)=>a+(v-mx)*(Y[i]-my),0)/X.reduce((a,v)=>a+(v-mx)*(v-mx),0);return d=>Math.pow(10,my+b*(Math.log10(d)-mx));}
+let pos=0,anim=0;   // 0 = today, 1 = if the fix reached everyone; pos runs between them while the dots move
+function draw(){
+  const m=card.dataset.m,v=+card.dataset.v,W=host.clientWidth;if(!W)return;host.innerHTML='';
+  card.querySelectorAll('.fxa-seg button').forEach(b=>{const on=b.dataset.m?b.dataset.m===m:+b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  card.dataset.dl='fix-scatter-'+m+(v?'-if-fixed':'');
+  const unit=m==='papers'?'Papers':'Trials';
+  if(sub)sub.textContent=`${unit} a year vs disease burden, ${v?'if the fix reached everyone':'today'}. Log scales.`;
+  const sq=!!card.closest('.dl-sq'),narrow=W<520,fs=sq?15:(narrow?13:14);
+  const extra=window.dlExtra?window.dlExtra(host):0;
+  const H=Math.round(sq?W*0.74+extra:W>=700?Math.min(W*0.62,Math.max(440,innerHeight-360)):Math.max(420,Math.min(560,W*1.15)));
+  const P=all.filter(r=>r.n[m]>0),trend=fit(m);
+  // burden if the fix reached everyone (only where the rich-country rate is below the cut); 0 = none left
+  const dFix=r=>r.fx&&r.fx.adj?r.fx.d_adj:r.d;
+  const nz=P.map(r=>dFix(r)).filter(d=>d>0),ds=P.map(r=>r.d).concat(nz);
+  const none=P.some(r=>r.fx&&r.fx.adj&&r.fx.d_adj===0);
+  const x0=Math.floor(Math.log10(Math.min(...ds))*2)/2,x1=Math.log10(3e8),xNone=x0-0.45;
+  const ns=P.map(r=>r.n[m]),y0=Math.log10(Math.min(...ns))-0.12,y1=Math.log10(Math.max(...ns))+0.12;
+  const PZ=window.plotZoom,zv=PZ.view(host,[m].join('|'),[none?xNone-0.15:x0,x1,y0,y1]),ZM=PZ.zoomed(host);
+  const M={l:40,r:10,t:10,b:44};
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${unit} a year against disease burden, diseases with a fix highlighted`},host);
+  const yt=ZM?PZ.logTicks(zv[2],zv[3]):[];if(!ZM)for(let e=Math.ceil(y0);e<=y1;e++)yt.push(Math.pow(10,e));
+  const yl=t=>t>=1000?(t/1000)+'k':String(+t.toPrecision(2));
+  {const meas=el('text',{'font-size':fs},svg);M.l=Math.ceil(Math.max(...yt.map(t=>{meas.textContent=yl(t);return meas.getComputedTextLength();})))+10;meas.remove();}
+  const X=lv=>M.l+(lv-zv[0])/(zv[1]-zv[0])*(W-M.l-M.r),Y=lv=>H-M.b-(lv-zv[2])/(zv[3]-zv[2])*(H-M.t-M.b);
+  const clip=el('clipPath',{id:'fxa-clip'},el('defs',{},svg));el('rect',{x:M.l-6,y:M.t-6,width:W-M.l-M.r+12,height:H-M.t-M.b+12},clip);
+  yt.forEach(t=>{const y=Y(Math.log10(t));el('line',{x1:M.l,x2:W-M.r,y1:y,y2:y,stroke:C.grid},svg);
+    el('text',{x:0,y:y+4.5,'font-size':fs},svg).textContent=yl(t);});
+  const xt=ZM?PZ.logTicks(zv[0],zv[1]):[];if(!ZM)for(let e=Math.ceil(x0);e<=x1;e++)xt.push(Math.pow(10,e));
+  let last=-99;xt.forEach(t=>{const lv=Math.log10(t),x=X(lv);if(lv<x0-1e-9&&!ZM)return;el('line',{x1:x,x2:x,y1:M.t,y2:H-M.b,stroke:C.grid},svg);
+    if(x-last<38)return;last=x;el('text',{x,y:H-M.b+18,'text-anchor':'middle','font-size':fs},svg).textContent=fD(t);});
+  if(none&&X(xNone)>=M.l){const x=X(xNone);el('line',{x1:x,x2:x,y1:M.t,y2:H-M.b,stroke:C.grid,'stroke-dasharray':'2 4'},svg);
+    el('text',{x,y:H-M.b+18,'text-anchor':'middle','font-size':fs},svg).textContent='0';}
+  {const xl=el('text',{x:(M.l+W-M.r)/2,y:H-6,'text-anchor':'middle','font-size':fs},svg);xl.style.fill=C.ink2;
+    for(const o of ['Disease burden (healthy years lost a year)','Disease burden (DALYs a year)','Disease burden']){xl.textContent=o;if(xl.getComputedTextLength()<=W-8)break;}}
+  const g=el('g',{'clip-path':'url(#fxa-clip)'},svg);
+  const tl=Math.max(zv[0],x0),th=zv[1];
+  el('line',{x1:X(tl),y1:Y(Math.log10(trend(Math.pow(10,tl)))),x2:X(th),y2:Y(Math.log10(trend(Math.pow(10,th)))),stroke:C.trend,'stroke-width':2,'stroke-linecap':'round'},g);
+  // points: others first, then the diseases with a fix, then ME/CFS on top
+  const pts=P.map(r=>{const ly=Math.log10(r.n[m]),a=Math.log10(r.d),moved=r.fx&&r.fx.adj;
+    const b=moved?(r.fx.d_adj>0?Math.log10(r.fx.d_adj):xNone):a;
+    return {r,x:X(a+(b-a)*pos),x0:X(a),y:Y(ly),moved};}).sort((p,q)=>(p.r.me?2:p.r.fx?1:0)-(q.r.me?2:q.r.fx?1:0));
+  pts.forEach(p=>{const c=p.r.me?C.me:p.r.fx?C.fix:C.other;
+    if(p.moved&&pos>0){el('line',{x1:p.x0,x2:p.x,y1:p.y,y2:p.y,stroke:c,'stroke-width':1.5,opacity:.4},g);
+      el('circle',{cx:p.x0,cy:p.y,r:2.5,fill:c,opacity:.45},g);}
+    el('circle',{cx:p.x,cy:p.y,r:p.r.me?6:p.r.fx?5:3.5,fill:c,'fill-opacity':p.r.fx||p.r.me?1:.5,stroke:C.bg,'stroke-width':1},g);});
+  // names: ME/CFS, then the diseases with a fix furthest from the trend line, where there is room
+  const inBox=p=>p.x>=M.l-1&&p.x<=W-M.r+1&&p.y>=M.t-1&&p.y<=H-M.b+1;
+  const boxes=pts.filter(p=>p.r.fx||p.r.me).map(p=>({x:p.x-6,y:p.y-6,w:12,h:12}));
+  if(ZM)boxes.push({x:M.l,y:M.t-4,w:116,h:38});
+  const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  const off=p=>Math.abs(Math.log(trend(pos>0.5?Math.max(1,dFix(p.r)):p.r.d)/p.r.n[m]));
+  const order=pts.filter(p=>p.r.me&&inBox(p)).concat(pts.filter(p=>p.r.fx&&inBox(p)).sort((a,b)=>off(b)-off(a)));
+  let placed=0;const cap=ZM?60:narrow?7:16;
+  if(pos===0||pos===1)order.forEach(p=>{if(!p.r.me&&placed>=cap)return;
+    const t=el('text',{'font-size':fs,'font-weight':p.r.me?650:400,class:'halo'},svg);t.textContent=p.r.me?'ME/CFS':p.r.short;t.style.fill=p.r.me?C.ink:C.ink2;
+    const w=t.getComputedTextLength(),h=fs+2;
+    for(const [dx,dy,an] of [[9,h*.32,'start'],[-9,h*.32,'end'],[0,-10,'middle'],[0,h+4,'middle'],[7,-6,'start'],[-7,-6,'end'],[7,h,'start'],[-7,h,'end']]){
+      const tx=p.x+dx,ty=p.y+dy,bx=an==='start'?tx:an==='end'?tx-w:tx-w/2,b={x:bx-2,y:ty-h*.8,w:w+4,h};
+      if(b.x<M.l+1||b.x+b.w>W-1||b.y<M.t-4||b.y+b.h>H-M.b-1||boxes.some(o=>hit(b,o)))continue;
+      t.setAttribute('x',tx);t.setAttribute('y',ty);t.setAttribute('text-anchor',an);boxes.push(b);if(!p.r.me)placed++;return;}
+    t.remove();});
+  card.querySelectorAll('.fxa-tip').forEach(t=>t.remove());
+  const tip=document.createElement('div');tip.className='fxa-tip';card.appendChild(tip);
+  pts.filter(inBox).forEach(p=>{const c=el('circle',{cx:p.x,cy:p.y,r:p.r.fx||p.r.me?12:8,fill:'transparent','data-hit':1,tabindex:0,'aria-label':p.r.label},svg);
+    c.style.cursor='pointer';
+    const on=()=>show(tip,p,m,trend);c.addEventListener('click',on);c.addEventListener('focus',on);
+    c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});});
+  PZ.on(host,{l:M.l,t:M.t,r:W-M.r,b:H-M.b},draw);
+}
+function show(tip,p,m,trend){
+  const r=p.r,o=r.fx,unit=m==='papers'?'Papers':'Trials',v=+card.dataset.v;
+  const say=(sf)=>isMore(sf)?`<span>Gets</span> ${fX(1/sf)} <span>what its burden predicts</span>`:`<span>Shortfall:</span> ${fX(sf)}`;
+  let h=`<b>${esc(r.label)}</b>`+(o?`<span>Fix:</span> ${esc(o.fix)}<br>`:'')+
+    `<span>Burden:</span> ${fD(r.d)} DALYs<br><span>${unit} a year:</span> ${fN(r.n[m])} <span>(trend ${fN(trend(r.d))})</span><br>${say(trend(r.d)/r.n[m])}`;
+  if(o&&o.adj)h+=`<br><span>If the fix reached everyone:</span> ${o.d_adj>0?fD(o.d_adj)+' DALYs':'no burden left'}`+
+    (o.d_adj>0&&o[m]?`<br>${say(o[m].sf_adj)}`:'');
+  else if(o)h+='<br><span>Not adjusted: about as common in rich countries.</span>';
+  tip.innerHTML=h;tip.style.display='block';
+  const cr=card.getBoundingClientRect(),hr=host.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  const px=hr.left-cr.left+p.x,py=hr.top-cr.top+p.y,l=Math.max(2,Math.min(card.clientWidth-tw-2,px-tw/2)),up=py-th-12,dn=py+14;
+  tip.style.left=l+'px';tip.style.top=(cr.top+up>=6||cr.top+up>=window.innerHeight-(cr.top+dn+th)?up:dn)+'px';
+}
+// the dots slide between today and "if the fix reached everyone"
+function go(to){card.dataset.v=to;cancelAnimationFrame(anim);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){pos=to;draw();return;}
+  const from=pos,t0=performance.now();
+  const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/700));pos=k===1?to:from+(to-from)*(k*k*(3-2*k));draw();if(k<1)anim=requestAnimationFrame(step);};
+  anim=requestAnimationFrame(step);}
+card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.m){card.dataset.m=b.dataset.m;draw();}else go(+b.dataset.v);}));
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))card.querySelectorAll('.fxa-tip').forEach(t=>t.style.display='none');});
+let lw=0,lh=0;window.addEventListener('resize',()=>{const w=host.clientWidth,h=window.dlExtra?window.dlExtra(host):0;if(w!==lw||h!==lh){lw=w;lh=h;draw();}});
+draw();lw=host.clientWidth;
+})();
+</script>

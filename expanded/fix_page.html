@@ -1,5 +1,6 @@
-<!-- The "Diseases with a fix" page: the shared card (expanded/fix_card.html) plus how the adjustment works, the fixes
-     and caveats. Numbers from expanded/fix_adjust.py. Classes start with fxa-. -->
+<!-- The "Diseases with a fix" page: a worked example, the scatterplot (expanded/fix_scatter.html), the list
+     (expanded/fix_card.html), how the adjustment works, the fixes and caveats. Everything about fixes lives here.
+     Numbers from expanded/fix_adjust.py. Classes start with fxa-. -->
 <style>
 .fxa-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
 .fxa-text { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; line-height: 1.55; }
@@ -20,11 +21,19 @@
 .fxa-text td:first-child small { margin-top: 0.1rem; line-height: 1.35; }
 .fxa-text td:not(:first-child) { font-size: 0.86rem; }
 .fxa-text th:last-child, .fxa-text td:last-child { padding-right: 0.15rem; }
-.fxa-tg { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f0dc6e; vertical-align: 1px; margin-left: 2px; }
+.fxa-ex { margin: 0; }
 .fxa-tnote { font-size: 0.85rem !important; margin: 0.35rem 0 0.8rem; }
+@media (max-width: 480px) {
+  .fxa-text table { font-size: 0.84rem; }
+  .fxa-text th, .fxa-text td { padding: 0.4rem 0.2rem; }
+  .fxa-text td:not(:first-child), .fxa-text small { font-size: 0.76rem; }
+  .fxa-text th:not(:first-child) { width: 1%; }
+}
 @media (min-width: 700px) { .fxa-text th, .fxa-text td { padding: 0.4rem 0.7rem; } }
 </style>
 <div class="fxa-page">
+<div class="finding fxa-ex"><p id="fxa-ex"></p></div>
+<!-- include:expanded/fix_scatter.html -->
 <!-- include:expanded/fix_card.html -->
 <div class="qa">
   <details open><summary>What does the shortfall mean?</summary>
@@ -34,7 +43,7 @@
         <li><b>2×</b> means half the papers (or trials) its burden predicts, and <b>10×</b> a tenth.</li>
         <li><b>Below 1×</b> means more than the trend line predicts.</li>
       </ul>
-    <p>It is the same measure as in the papers-vs-burden and trials-vs-burden scatterplots of 173 diseases.</p>
+    <p>It is the same measure as in the papers-vs-burden and trials-vs-burden scatterplots on the <a href="burden-120.html">research vs burden page</a>.</p>
   </details>
   <details><summary>Why adjust for a fix?</summary>
     <p>Where a fix reaches people, the disease becomes rare. Most research is done in high-income countries, where these diseases now cause little harm. So compared with their world burden they can look short of research, even when the main problem is <b>getting the fix to people</b>.</p>
@@ -42,25 +51,24 @@
   <details><summary>How does the adjustment work?</summary>
     <p>We divide the burden per person in 22 high-income countries by the burden per person in the whole world (DALYs, GBD 2023). This is the <b>rate ratio</b>.</p>
     <ul>
-        <li><b>Below 0.90:</b> the ring shows the shortfall if every country had the rates of high-income countries.</li>
-        <li><b>0.90 or more:</b> not adjusted. This is only hepatitis C (1.06).</li>
-        <li><b>Under 0.1:</b> the disease also carries the “A fix exists” tag on the 173-disease page.</li>
+        <li><b>Below 90% of the world rate:</b> we work out the shortfall as if every country had the rates of high-income countries. The charts call this “if the fix reached everyone”.</li>
+        <li><b>90% or more:</b> not adjusted. This is only hepatitis C (106%).</li>
       </ul>
   </details>
-  <details><summary>Which of the two points is right?</summary>
+  <details><summary>Which of the two numbers is right?</summary>
     <p>Neither. They mark the ends of a range. Part of the remaining burden is a problem of getting the fix to people. Part may still need research, such as better vaccines, drugs that work against resistance, or simpler tests.</p>
   </details>
   <details><summary>Which diseases still fall short after the adjustment?</summary>
     <ul>
-        <li><b>Papers (8 of 27, down from 25):</b> presbyopia, iodine deficiency, scabies, trichomoniasis, iron deficiency, hepatitis A, neonatal jaundice and protein-energy malnutrition.</li>
-        <li><b>Trials (6 of 26, down from 24):</b> trichomoniasis, iodine deficiency, hepatitis A, scabies, iron deficiency and chlamydia. Measles has no trials figure.</li>
+        <li><b>Papers (8 of 27, down from 25):</b> presbyopia, iodine deficiency, scabies, iron deficiency, trichomoniasis, neonatal jaundice, hepatitis A and protein-energy malnutrition.</li>
+        <li><b>Trials (7 of 26, down from 24):</b> iodine deficiency, trichomoniasis, hepatitis A, scabies, iron deficiency, chlamydia and protein-energy malnutrition. Measles has no trials figure.</li>
       </ul>
     <p>Yellow fever, schistosomiasis and onchocerciasis have no recorded burden in the 22 countries, so their adjusted shortfall is 0.</p>
   </details>
 </div>
 <div class="fxa-text">
   <h3>The fixes</h3>
-  <p>The list was fixed before any rate ratio was worked out. Some of these diseases are not much rarer in
+  <p>The list was fixed before any rates were compared. Some of these diseases are not much rarer in
   high-income countries:</p>
   <ul>
     <li><b>Hepatitis C:</b> 8 to 12 weeks of antiviral drugs cure about 95%. But at the end of 2022 only 36% of people with
@@ -69,14 +77,14 @@
     <li><b>Chlamydia and trichomoniasis:</b> one course of antibiotics cures them. But they often cause no symptoms, so many
     people are never tested or treated (<a href="https://www.who.int/news-room/fact-sheets/detail/chlamydia">WHO</a>,
     <a href="https://www.who.int/news-room/fact-sheets/detail/trichomoniasis">WHO</a>).</li>
-    <li><b>Presbyopia:</b> it comes with age, and high-income countries have older populations. Its ratio is probably too high.</li>
+    <li><b>Presbyopia:</b> it comes with age, and high-income countries have older populations. So its rich-country rate probably looks higher than it should.</li>
   </ul>
   <div class="fxa-tw"><table id="fxa-tbl"></table></div>
-  <p class="fxa-tnote">Rate ratio: the DALY rate of 22 high-income countries ÷ the world rate. Shortfall adjusted below
-  0.90. <i class="fxa-tg"></i> Tagged “A fix exists” on the 173-disease page (ratio under 0.1).</p>
+  <p class="fxa-tnote">Rich-country rate: healthy years lost per person in 22 high-income countries, as a share of the
+  world rate. Shortfall adjusted below 90%.</p>
   <h3>Considered but not counted as a fix</h3>
   <p>For these diseases there is a measure that helps a lot. But it does not prevent or cure most of the burden, or
-  research is still needed to keep it working because of drug resistance. They are not tagged and not adjusted.</p>
+  research is still needed to keep it working because of drug resistance. They are not adjusted and not highlighted.</p>
   <p><b>Malaria</b> is an example. The WHO recommends two vaccines for young children (RTS,S since 2021, R21 since 2023).
   They need several doses and prevent only part of the cases. Partial resistance to artemisinin, the main drug, is
   confirmed in several African countries (<a href="https://www.who.int/news-room/fact-sheets/detail/malaria">WHO</a>). The
@@ -87,16 +95,16 @@
 <div class="qa">
   <h3>Caveats</h3>
   <details><summary>Are the rates corrected for age?</summary>
-    <p>No, they are for all ages together, because the data we have are not corrected for age. High-income countries have older populations. So the ratio is <b>too high for diseases of old age</b>, such as presbyopia, and <b>too low for diseases of children</b>, such as pertussis or neonatal jaundice.</p>
+    <p>No, they are for all ages together, because the data we have are not corrected for age. High-income countries have older populations. So the rich-country rate is <b>too high for diseases of old age</b>, such as presbyopia, and <b>too low for diseases of children</b>, such as pertussis or neonatal jaundice.</p>
   </details>
   <details><summary>Does the whole difference come from the fix?</summary>
     <p>No. Climate, water and sanitation, genes, behaviour and how often people are tested all play a part.</p>
   </details>
   <details><summary>Does the trend line change?</summary>
-    <p>No. It is the same as on the 173-disease page and still includes these diseases at their world burden.</p>
+    <p>No. It is the same as on the research vs burden page and still includes these diseases at their world burden.</p>
   </details>
   <details><summary>What does the 90% range cover?</summary>
-    <p>The adjusted range covers the same uncertainty as the unadjusted one, but not any uncertainty in the rate ratio itself.</p>
+    <p>The adjusted range covers the same uncertainty as today’s, but not any uncertainty in the rich-country rate itself.</p>
   </details>
   <details><summary>How is the rank after adjustment worked out?</summary>
     <p>Among the 173 diseases and ME/CFS, with only that one disease adjusted.</p>

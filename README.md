@@ -201,7 +201,7 @@ Some diseases have a cheap, proven fix, such as a vaccine, a short course of a c
 
 Most research is done in high-income countries, where **27 of these 28 diseases** are rarer than in the world as a whole.
 
-Counted at the burden of high-income countries, **8 of the 27** have fewer papers than the trend line predicts, down from 25. For trials it is **6 of 26**, down from 24.
+If the fix reached everyone, **8 of the 27** would have fewer papers than the trend line predicts, down from 25. For trials it is **7 of 26**, down from 24.
 
 - Shortfall: the papers (or trials) a year that a disease’s burden predicts, divided by the number it gets. 2× means it gets half.
 - Trials: cover 26 diseases, because measles has no trials figure.

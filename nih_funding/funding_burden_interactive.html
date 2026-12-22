@@ -246,6 +246,11 @@ const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(
 const fmtN=v=>{const c=FN().cur;return v===0?c+'0':v>=1000?c+(+(v/1000).toPrecision(3))+'B':c+(v>=100?Math.round(v):+v.toPrecision(v>=10?3:2))+'M';};
 const fmtA=v=>(v<0?'−':'')+fmtN(Math.abs(v));   // absolute shortfall, signed
 const fmtX=v=>v===Infinity?'∞':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+// more money than the trend predicts reads the other way round, in mint: "2.0× more" instead of "0.50×"
+const isMore=v=>v>0&&v<1&&1/v>=1.05;
+const fmtS=v=>isMore(v)?fmtX(1/v)+' more':fmtX(v);
+const fmtAS=v=>v<0?fmtA(-v)+' more':fmtA(v);
+const rangeS=(a,b)=>a<1?`90% range ${fmtS(a)} to ${fmtS(b)}`:`90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)}`;
 const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -394,8 +399,8 @@ function tipHtml(p,X){
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
   <span>${V()==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
   <span>${FN().fund}:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span><br>
-  <span>Shortfall:</span> ${p.n===0?'no funding, so no shortfall can be computed (not in the trend)':fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
-  (X.abs?`<br><span>Absolute shortfall:</span> ${fmtA(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtA(p.g5)} to ${fmtA(p.g95)})</span>`:''):'')+
+  ${p.n===0?'<span>Shortfall:</span> no funding, so no shortfall can be computed (not in the trend)':isMore(p.sf)?`<span>Gets</span> ${fmtX(1/p.sf)} <span>what its burden predicts</span>`:`<span>Shortfall:</span> ${fmtX(p.sf)}`}`+(p.p5!=null?` <span>(${rangeS(p.p5,p.p95)})</span>`:'')+
+  (X.abs?`<br><span>Absolute shortfall:</span> ${fmtAS(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtAS(p.g5)} to ${fmtAS(p.g95)})</span>`:''):'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span>`+(r.kind==='h'?'':`<br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}`)+note;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.nfb-tip').forEach(t=>t.style.display='none');});
@@ -558,6 +563,11 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
 }
 
 // ---------- ranking: every comparator + ME/CFS, then the rows not in the trend
+// a list value at the right edge; on phones "more" goes on a small second line, so the column stays narrow
+const valShort=(t,narrow)=>narrow?t.replace(/ more$/,''):t;
+function valOut(svg,W,cy,fs,text,weight,ink,narrow){const more=/ more$/.test(text),two=narrow&&more;
+  const v=el('text',{x:W-4,y:cy+fs*.35-(two?6:0),'text-anchor':'end','font-size':fs,'font-weight':weight},svg);v.textContent=two?text.slice(0,-5):text;v.style.fill=more?C.blue:ink;
+  if(two){const u=el('text',{x:W-4,y:cy+fs*.35+7,'text-anchor':'end','font-size':11},svg);u.textContent='more';u.style.fill=C.blue;}}
 function rank(id){
   const host=$(id);host.innerHTML='';
   const W=host.clientWidth,narrow=W<520,fs=host.closest('.dl-sq')?16.5:(narrow?14:14.5);
@@ -587,7 +597,8 @@ function rank(id){
     const out=[];let cur='';t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);
     return out;});
   const nameW=Math.max(60,...lines.filter((l,i)=>!list[i].sep).flat().map(tw));meas.remove();
-  const valW=AB?(narrow?58:66):(narrow?44:52),gap=12;
+  const vtext=p=>AB?fmtAS(p.ab):fmtS(p.sf);
+  const vm=el('text',{'font-size':fs,'font-weight':700},svg);const valW=Math.ceil(Math.max(narrow?40:48,...list.filter(o=>o.p).map(o=>{vm.textContent=valShort(vtext(o.p),narrow);return vm.getComputedTextLength();})))+4,gap=12;vm.remove();
   const L=rkW+nameW+gap+6,Rr=W-valW-gap,top0=28;
   const rh=list.map((o,i)=>o.sep?34:30+14*(lines[i].length-1));
   const ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});const H=acc+6;
@@ -631,8 +642,7 @@ function rank(id){
     else{if(lo(p)!=null)el('line',{x1:x(lo(p)),x2:x(hi(p)),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
     if(p.est)el('circle',{cx:x(Vl(p)),cy:cy,r:grp?5.5:4.5,fill:C.bg,stroke:c,'stroke-width':2},svg);
     else el('circle',{cx:x(Vl(p)),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);}
-    const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':grp?700:400},svg);
-    v.textContent=AB?fmtA(p.ab):fmtX(p.sf);v.style.fill=grp?C.ink:C.ink2;
+    valOut(svg,W,cy,fs,vtext(p),grp?700:400,grp?C.ink:C.ink2,narrow);
     const hr=el('rect',{x:0,y:y0,width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     const on=()=>showTip(tip,host,x(AB||p.n>0?Vl(p):0),cy,o.zero?`<b>No ${esc(FN().name)} project</b><span>Not in the trend (a log scale has no zero); joint rank 1.</span><br>${o.zero.map(q=>esc(q.r.label)).join(', ')}`:tipHtml(p,X));
     hr.addEventListener('click',on);

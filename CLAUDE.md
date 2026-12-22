@@ -229,8 +229,7 @@
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
   v118 (user's request): the comparator-set card ("Does the choice of diseases matter?") is off the page (data kept in
   `sens`); the shortfall list is titled "Diseases ranked by shortfall" (subtitle names papers or trials and the order)
-  and sits above the ME/CFS-by-country list; the legends of the scatter plots and the list have an "A fix exists"
-  button (`FIX`: own colour by default, legend dot green -> yellow `#f0dc6e` -> hidden; hiding leaves the trends as they are).
+  and sits above the ME/CFS-by-country list. (The "A fix exists" legend button of v118 went with v144, see below.)
   v120 (user's request): the list has a Ratio / Absolute switch (`ABS`, list only; `ctx(m, world, abs)` ranks by `p.ab`
   = trend − actual, a year). Linear axis with 0 at the trend. World ranges from `shortfalls.py` (`ref` [t, sf, p5, p95,
   g5, g95]); country ranges worked out on the page (`absRange()`, same method as `burden_countries/analyse.py` `ranges()`,
@@ -239,22 +238,23 @@
   [sf, p5, p95, rank, g5, g95, ab, rank_ab] from `burden_countries/analyse.py`) and on the NIH / Horizon Europe funding
   list (`nfb-ab`; CSV columns `<view>_g5_<ref>`, `<view>_g95_<ref>` from `nih_funding/analyse.py`; with no funding the
   absolute shortfall is the trend itself, so Horizon Europe's zero rows get rows of their own in that view).
-- Diseases with a fix (v121, user's request): `expanded/fix_adjust.py` → `fix_adjusted_2021-2025.json`; one card,
-  `expanded/fix_card.html` (classes `fxa-`), put by `<!-- include: -->` into the 173-disease fragment (after the
-  ME/CFS-by-country list, with a link) and into its own page `expanded/fix_page.html` (section `fix-exists`, topic
-  "How much research is there?"). The card carries its numbers through `__JSON(path)__` (filled in `fill_credit()`).
+- Diseases with a fix (v121; moved to its own page in v144, user's request: "everything fix-related" on the separate
+  page, because a beta tester didn't understand it): `expanded/fix_adjust.py` → `fix_adjusted_2021-2025.json`; page
+  `expanded/fix_page.html` (section `fix-exists`, topic "How much research is there?"): a measles example (filled from the
+  data by the card script), the scatterplot `fix_scatter.html` (fix diseases yellow, others muted, ME/CFS peach; Papers /
+  Trials and "Today / If the fix reached everyone", which slides the adjusted dots to their burden with a line back;
+  burden 0 sits in a "0" lane; plotZoom), the list `fix_card.html` (one colour, an arrow from today to if fixed; on
+  phones the name sits above its arrow) and tables showing the "rich-country rate" as % of the world rate. The research
+  vs burden page has only a sentence and `__CARD(fix-exists)__` (a picture card). Plain words: "Today", "If the fix
+  reached everyone", "rich-country rate"; no "A fix exists" tag on screen, no ratio like 0.1.
   The 28 diseases of `match_check.FIX`; rate ratio high-income ÷ world (all ages); below 0.90 (user's cut) the burden is
-  world DALYs × ratio, same trend, not refitted; dot = as it is, ring = at high-income rates. After `shortfalls.py`,
-  re-run `fix_adjust.py`. v122 (user's requests): `shortfalls.py` stores the adjusted numbers per trend from the same
-  draws (`fx` [t, sf, p5, p95, g5, g95], row `fxr`), so the card's pop-up has a 90% range; the shortfall list has an
-  "As it is / Adjust for fixes" switch (`FXA`, `ctx(m, world, abs, fxa)`, all countries only; rings; a "0" lane on the
-  log axis; file names get "-fix-adjusted"). The card's list scrolls in a panel with the axis pinned (`.fxa-scroll`,
-  `.fxa-hdr`); the page's table has four columns (fix under the name, adjusted under as is) so it fits a phone. v124: a second
-  table, "Considered but not counted as a fix" (`match_check.NOT_FIX`, test-1 failures with reasons; `considered` in the JSON).
-  v125: the pop-ups name the fix for all 28 (`fxm` from `shortfalls.py`; "A fix exists:" for the 19 tagged, "Fix:"
-  for the others) and no longer show the "found under related terms" line (user's request). Trial filters accept
-  plural condition names (Filariases, Cholelithiases, Fibroses). `build_data.py` and `fetch_per_year.py` take their
-  date from PULL_DATE (default today, which refetches everything): run them with PULL_DATE=2026-12-17.
+  world DALYs × ratio, same trend, not refitted. Since v144 every disease there is measured against the common worldwide
+  trend, as on the research vs burden page by default. After `shortfalls.py`, re-run `fix_adjust.py` (`fx` in
+  `shortfalls.py` gives the 90% range from the same draws). The second table, "Considered but not counted as a fix"
+  (`match_check.NOT_FIX`), is `considered` in the JSON. The builder fills `__ROWS(path|fields)__` (picked fields of a
+  JSON's rows) for the scatterplot. Trial filters accept plural condition names (Filariases, Cholelithiases, Fibroses;
+  v125). `build_data.py` and `fetch_per_year.py` take their date from PULL_DATE (default today, which refetches
+  everything): run them with PULL_DATE=2026-12-17.
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
@@ -297,7 +297,8 @@
 
 - Shortfall lists read from the left (v136, user's request): every shortfall list (diseases ranked by shortfall, ME/CFS by
   country, the fix card, the NIH / Horizon Europe list) puts the largest shortfall at the left end of its axis (`mirror()`;
-  the fix-adjusted "0" lane sits at the right end). A thin bar under the axis numbers runs red (shortfall) → neutral at the
+  the fix card's "0" lane sits at the right end). Below 1× values read "2.0× more" in mint (v144, user's request;
+  `fmtS()`, on phones "more" on a small second line, `valOut()`); pop-ups say "Gets 2.0× what its burden predicts". A thin bar under the axis numbers runs red (shortfall) → neutral at the
   trend → mint (more than the trend) (`axisCue()`). List pop-ups sit on the card, outside the scrolling panel, above the
   row if they fit on screen, else below (`mkTip()` / `showTip()`; class `bvr-ltip` / `nfb-ltip`).
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
@@ -467,8 +468,8 @@
   (`match_check.py --draw-unread`, column `round`), so the correction works in both directions. Group rows: an All ME/CFS
   topic counts in full for All ME/CFS; for classic and for long COVID + classic its COVID-19 titles count 0.
 - Rule 7: hypertensive heart disease, SIDS and pressure ulcers left out everywhere (`exclude` in the corrections JSON;
-  NIH, sponsor, sex, per-year and country scripts all read it). Rule 8: "A fix exists" tag on 19 diseases (`fix` in a
-  row; the pop-up names the fix); they stay in the trends.
+  NIH, sponsor, sex, per-year and country scripts all read it). Rule 8: "A fix exists" (`fix` in a row, 19 diseases;
+  no longer shown as a tag since v144); they stay in the trends.
 - Dependent parts: countries (`burden_countries/fetch.py --fields`, point estimates per country), per-year chart (topics
   counted per year, weighted by the 2021–2025 share; columns `papers_related`, `trials_related`), NIH (59 rows), sex
   analysis, ICTRP, commercial-sponsor comparison (25 comparators; own searches only). Order after a change: build_data.py

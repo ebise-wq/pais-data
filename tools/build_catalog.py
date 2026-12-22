@@ -283,6 +283,21 @@ def fill_credit(frag):
     # a fix" card, on the 173-disease page and on its own page)
     frag = re.sub(r"__JSON\(([\w./-]+)\)__", lambda m: json.dumps(json.load(open(m.group(1))), separators=(",", ":"),
                                                                  ensure_ascii=False).replace("</", "<\\/"), frag)
+    # __ROWS(path|a,b.c)__ puts picked fields of a JSON file's "rows" in place, as lists (a light copy for one chart)
+    def picked(m):
+        out = []
+        for r in json.load(open(m.group(1)))["rows"]:
+            vals = []
+            for key in m.group(2).split(","):
+                v = r
+                for part in key.split("."):
+                    v = v.get(part) if isinstance(v, dict) else None
+                vals.append(v)
+            out.append(vals)
+        return json.dumps(out, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    frag = re.sub(r"__ROWS\(([\w./-]+)\|([\w.,]+)\)__", picked, frag)
+    # __CARD(id)__ puts that page's picture card in place, so a fragment can point to another page
+    frag = re.sub(r"__CARD\(([\w-]+)\)__", lambda m: thumb_card(SEC[m.group(1)]), frag)
     # __PROFILE(NL)__ puts a country's row of country/country_profiles.csv in place (numbers as numbers), so a fragment
     # takes the burden model's national figures (the PAIS burden diagram uses the Netherlands)
     frag = re.sub(r"__PROFILE\((\w\w)\)__", lambda m: json.dumps(profile_row(m.group(1)), separators=(",", ":")), frag)
