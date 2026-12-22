@@ -249,7 +249,10 @@
   Trials and "Today / If the fix reached everyone", which slides the adjusted dots to their burden with a line back;
   burden 0 sits in a "0" lane; plotZoom; the x axis starts at the smallest burden shown and widens as the dots move,
   v145; ME/CFS is always named), the list `fix_card.html` (one colour, an arrow from today to if fixed; on
-  phones the name sits above its arrow) and tables showing the "rich-country rate" as % of the world rate. The research
+  phones the name and "20× → 9.0×" share one line, the arrow below at full width, v147), the list `fix_rest.html` (v147,
+  user's request: the other 145 diseases and ME/CFS ranked with the 28 left out; same trend line, so one shortfall per
+  disease across the site; the 28 stay in the main scatterplot, because redrawing the trend without them moves the others
+  only 6–8% for papers, 5–14% for trials: typed in a caveat, recheck after a data change) and tables showing the "rich-country rate" as % of the world rate. The research
   vs burden page has only a sentence and `__CARD(fix-exists)__` (a picture card). Plain words: "Today", "If the fix
   reached everyone", "rich-country rate"; no "A fix exists" tag on screen, no ratio like 0.1.
   The 28 diseases of `match_check.FIX`; rate ratio high-income ÷ world (all ages); below 0.90 (user's cut) the burden is

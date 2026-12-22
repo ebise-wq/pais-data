@@ -380,6 +380,10 @@ and the tables. The research vs burden page only points to it with a sentence an
 for fixes" switch, the "A fix exists" legend button and tag, and the fix line in pop-ups are gone from that page. The
 fix page shows each rich-country rate as a percentage of the world rate, not as a ratio.
 
+The other 145 diseases and ME/CFS are ranked on the same page with the 28 left out of the list (`fix_rest.html`, v147), against the
+same trend line. Fitting the common worldwide trend without the 8 of the 28 in it (130 → 122 diseases) raises the other
+diseases' shortfalls by 6–8% for papers and 5–14% for trials, so the 28 stay in the trend and in the scatterplot.
+
 The fix page also lists the 10 diseases that failed test 1 (`match_check.NOT_FIX`, the reasons written down with rule 8;
 v124, user's request after asking about malaria), with the same rate ratio and their shortfall as it is, not adjusted
 (`considered` in the JSON). Malaria (ratio about 0), lymphatic filariasis and trichuriasis would pass test 2 easily;

@@ -31,7 +31,7 @@
 .dl-capturing .fxa-sub { font-size: 1.05rem !important; }
 .dl-capturing .fxa-legend { font-size: 1rem !important; }
 </style>
-<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v6">
+<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v7">
   <h3>Research shortfall of diseases with a fix</h3>
   <p class="fxa-sub" id="fxa-s"></p>
   <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
@@ -70,15 +70,14 @@ function draw(){
   const hs=el('svg',{width:W,height:28,viewBox:`0 0 ${W} 28`,'aria-hidden':'true'},hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of ${rows.length} diseases with a fix, today and if the fix reached everyone`},host);
   const meas=el('text',{'font-size':fs},svg),tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
-  const stack=narrow&&!sq;  // phones: the name on its own line, the arrow below it
-  const colMax=stack?W*0.66:Math.round(W*0.3);
+  const stack=narrow&&!sq;  // phones: name and values ("as is → adjusted") on one line, the arrow below them at full width
+  const valTxt=rows.map(o=>o.adj?`${fX(o[m].sf)} → ${fX(o[m].sf_adj)}`:fX(o[m].sf)),valW=Math.max(...valTxt.map(tw))+10;
+  const colMax=stack?W-valW-14:Math.round(W*0.3);
   const lines=rows.map(o=>{const t=o.short;if(tw(t)<=colMax)return [t];const out=[];let cur='';
     t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);return out;});
-  // values: "as is → adjusted" on one line; on a phone the two stacked (adjusted below, muted)
-  const valTxt=rows.map(o=>o.adj?`${fX(o[m].sf)} → ${fX(o[m].sf_adj)}`:fX(o[m].sf));
   const nameW=Math.max(60,...lines.flat().map(tw));
-  const valW=(stack?Math.max(...rows.flatMap(o=>[tw(fX(o[m].sf)),tw('→ '+fX(o[m].sf_adj))])):Math.max(...valTxt.map(tw)))+6;meas.remove();
-  const zero=rows.some(o=>o.adj&&o[m].sf_adj===0),L=stack?10:nameW+14,Z=zero?L+10:L,L2=zero?L+34:L,Rr=W-valW-12,top0=30;
+  meas.remove();
+  const zero=rows.some(o=>o.adj&&o[m].sf_adj===0),L=stack?10:nameW+14,Z=zero?L+10:L,L2=zero?L+34:L,Rr=stack?W-8:W-valW-12,top0=30;
   const rh=lines.map(ls=>(stack?48:sq?28:30)+(fs+3)*(ls.length-1)),ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});
   const H=acc+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const pos=rows.flatMap(o=>[o[m].sf,o[m].sf_adj]).filter(v=>v>0);
@@ -111,8 +110,7 @@ function draw(){
     const val=(y,parts)=>{const v=el('text',{x:W-4,y,'text-anchor':'end','font-size':fs,'font-weight':500},svg);
       parts.forEach(([txt,f])=>{const t=el('tspan',{},v);t.textContent=txt;t.style.fill=f;});};
     const now=[fX(p.sf),sfCol(p.sf,C.ink2)],then=o.adj&&[fX(p.sf_adj),sfCol(p.sf_adj,C.ink2)];
-    if(stack&&o.adj){val(ty0,[now]);val(cy+fs*.35,[['→ ',C.muted],then]);}
-    else val(cy+fs*.35,o.adj?[now,[' → ',C.muted],then]:[now]);
+    val(stack?ty0:cy+fs*.35,o.adj?[now,[' → ',C.muted],then]:[now]);
     const hr=el('rect',{x:0,y:ys[i],width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     hr.addEventListener('click',()=>{
       const unit=m==='papers'?'Papers':'Trials';

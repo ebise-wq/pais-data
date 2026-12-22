@@ -29,12 +29,17 @@
   .fxa-text td:not(:first-child), .fxa-text small { font-size: 0.76rem; }
   .fxa-text th:not(:first-child) { width: 1%; }
 }
-@media (min-width: 700px) { .fxa-text th, .fxa-text td { padding: 0.4rem 0.7rem; } }
+@media (min-width: 700px) { .fxa-text th, .fxa-text td { padding: 0.4rem 0.7rem; }
+  .fxa-text td:not(:first-child) small { display: inline; font-size: inherit; margin-left: 0.3em; } }
 </style>
 <div class="fxa-page">
 <div class="finding fxa-ex"><p id="fxa-ex"></p></div>
 <!-- include:expanded/fix_scatter.html -->
 <!-- include:expanded/fix_card.html -->
+<div class="finding bridge">
+  <p>Which diseases are short of research and have no such fix? The next chart ranks them. Here, a shortfall points more directly to <strong>neglect in research</strong>.</p>
+</div>
+<!-- include:expanded/fix_rest.html -->
 <div class="qa">
   <details open><summary>What does the shortfall mean?</summary>
     <p>Diseases with a larger burden get more papers and trials. The <b>trend line</b> through all these diseases shows how much a disease with that burden usually gets. The shortfall is that number divided by what the disease really gets a year (2021–2025).</p>
@@ -102,7 +107,8 @@
     <p>No. Climate, water and sanitation, genes, behaviour and how often people are tested all play a part.</p>
   </details>
   <details><summary>Does the trend line change?</summary>
-    <p>No. It is the same as on the research vs burden page and still includes these diseases at their world burden.</p>
+    <p>No. It is the same as on the research vs burden page and still includes these diseases at their world burden, so every disease has one shortfall across the site.</p>
+    <p>Leaving the 28 diseases with a fix out of the trend line would change little: the shortfalls of the other diseases would be 6–8% larger for papers and 5–14% larger for trials.</p>
   </details>
   <details><summary>What does the 90% range cover?</summary>
     <p>The adjusted range covers the same uncertainty as today’s, but not any uncertainty in the rich-country rate itself.</p>
