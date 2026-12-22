@@ -364,6 +364,9 @@ related terms, trend value, shortfall with 90% range, rank):
 
 ## Diseases with a fix (v121, 2026-12-19, user's request)
 
+Both shortfall lists on that page can show the ratio (predicted ÷ actual) or the absolute gap (actual − predicted, a year),
+in either order (v149).
+
 `fix_adjust.py` writes `fix_adjusted_2021-2025.json`, shown on its own page (`fix_page.html`, section `fix-exists`:
 `fix_card.html` and `fix_scatter.html`). For the 28 diseases with a cheap, proven fix listed in `match_check.FIX` (rule 8,
 test 1; tagged or not), the rate ratio is the DALY rate of the 22 high-income countries pooled ÷ the world rate (GBD

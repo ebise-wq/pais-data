@@ -242,6 +242,9 @@
   and by how much? For some the neglect is in research; where a fix exists, much of it is in delivery (getting it to
   people). E.g. measles is not neglected in R&D, though research on delivery may still be worthwhile. Don't write
   "the list was fixed beforehand" (it reads as the other "fix"); say "chosen before looking at any rates".
+- The fix page's two shortfall lists have the Ratio / Absolute switch and the order arrow too (v149, user's request);
+  shared code `window.fxaList` in `fix_page.html` (absolute = actual − predicted, 90% ranges `g5`, `g95` and ranks `rank_ab`
+  from `fix_adjust.py`).
 - Interactive legends (user, v148: "nearly every panel should have" one): tap an entry to hide it; ME/CFS cycles
   highlighted → blended in (the common colour, normal size, no bold, also in lists: `grp` needs `hl()`) → hidden. The fix
   page's three charts share `window.fxaLegend()` (in `fix_page.html`).

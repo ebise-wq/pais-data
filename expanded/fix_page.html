@@ -48,6 +48,31 @@ window.fxaLegend=(id,items,redraw,hint)=>{
     sync();});
   if(hint){const s=document.createElement('span');s.className='tapnote';s.textContent='Tap to change what is shown';h.appendChild(s);}
   return st;};
+// Shared by the two shortfall lists: the Ratio / Absolute switch (data-a on the card), the arrow that turns the order round
+// (data-o) and the linear axis of the absolute view. Stored as predicted − actual; shown as actual − predicted, so a
+// shortfall reads "−" in red and a surplus "+" in green, as on the research vs burden page.
+window.fxaList=(()=>{
+  const num=a=>a>=1e4?(+(a/1000).toPrecision(3))+'k':a>=100?Math.round(a).toLocaleString('en-US'):a===0?'0':String(+a.toPrecision(2));
+  const fmt=v=>{const t=num(Math.abs(v));return (t==='0'?'':v>0?'−':'+')+t;};
+  const col=(v,ink)=>fmt(v)==='0'?ink:v>0?'#f28e80':'#9fd8b5';
+  // x (largest shortfall at the left) and ticks for values v, between L and R
+  const axis=(vals,L,R)=>{const mn=Math.min(0,...vals),mx=Math.max(0,...vals),pd=(mx-mn)*.04||1,u0=mn-pd,u1=mx+pd;
+    const x=v=>R-(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(R-L);
+    const raw=(u1-u0)/Math.max(1,Math.floor((R-L)/44)),e=Math.pow(10,Math.floor(Math.log10(raw)));let st=[1,2,5,10].map(k=>k*e).find(k=>k>=raw);
+    const tk=v=>{const a=Math.abs(v),t=a>=1000?(+(a/1000).toPrecision(3))+'k':String(+a.toPrecision(3));return (a===0?'':v>0?'−':'+')+t;};
+    const at=()=>{const t=[];for(let v=Math.ceil(u0/st)*st;v<=u1;v+=st){const w=Math.abs(v)<st/2?0:v;t.push([w,tk(w)]);}return t;};
+    let ticks=at();while(ticks.length<2){st/=2;ticks=at();}
+    return {x,ticks};};
+  // switches: `draw` runs after a change; the list goes back to its top
+  const wire=(card,host,draw)=>card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.m)card.dataset.m=b.dataset.m;else card.dataset.a=b.dataset.a;draw();host.scrollTop=0;}));
+  const sync=card=>card.querySelectorAll('.fxa-seg button').forEach(b=>{const on=b.dataset.m?b.dataset.m===card.dataset.m:b.dataset.a===card.dataset.a;
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  const sortBtn=(card,host,hd,draw)=>{const up=card.dataset.o==='up',b=document.createElement('button');b.type='button';b.className='fxa-sort';b.textContent=up?'↑':'↓';
+    b.title=up?'Smallest first. Tap for largest first.':'Largest first. Tap for smallest first.';b.setAttribute('aria-label',b.title);
+    b.addEventListener('click',()=>{card.dataset.o=up?'down':'up';draw();host.scrollTop=0;const n=host.querySelector('.fxa-sort');if(n)n.focus({preventScroll:true});});
+    hd.appendChild(b);};
+  return {fmt,col,axis,wire,sync,sortBtn};})();
 </script>
 <div class="fxa-page">
 <div class="finding fxa-ex"><p id="fxa-ex"></p></div>

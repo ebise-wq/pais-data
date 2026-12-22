@@ -50,6 +50,8 @@ def main():
             t, sf, p5, p95 = p["ref"]["common"][:4]
             t_adj = 10 ** (f["a"] + f["b"] * math.log10(o["d_adj"])) if o["d_adj"] > 0 else 0.0
             sf_adj = t_adj / p["n"] if adj else sf
+            g5, g95 = p["ref"]["common"][4:6]    # absolute shortfall (trend - actual, a year): 90% range, and ranks by it
+            gaps = [q[m]["ref"]["common"][0] - q[m]["n"] for q in pool if q is not r and q[m].get("n") is not None]
             others = [q[m]["ref"]["common"][1] for q in pool if q is not r and q[m].get("n") is not None]
             fx = p.get("fx", {}).get("common")   # same fit and draws (shortfalls.py)
             if adj:
@@ -57,7 +59,10 @@ def main():
             o[m] = {"n": p["n"], "t": t, "sf": sf, "p5": p5, "p95": p95, "rank": 1 + sum(v > sf for v in others),
                     "t_adj": round(t_adj, 2) if adj else t, "sf_adj": round(sf_adj, 4),
                     "p5_adj": fx[2] if adj else p5, "p95_adj": fx[3] if adj else p95,
-                    "rank_adj": 1 + sum(v > sf_adj for v in others), "of": len(others) + 1}
+                    "rank_adj": 1 + sum(v > sf_adj for v in others), "of": len(others) + 1,
+                    "g5": g5, "g95": g95, "g5_adj": fx[4] if adj else g5, "g95_adj": fx[5] if adj else g95,
+                    "rank_ab": 1 + sum(v > t - p["n"] for v in gaps),
+                    "rank_ab_adj": 1 + sum(v > (t_adj if adj else t) - p["n"] for v in gaps)}
         out.append(o)
     out.sort(key=lambda o: o["ratio"])
     cons = []

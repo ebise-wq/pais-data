@@ -9,6 +9,11 @@
 .fxa-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0.35rem 0.6rem; background: var(--bg); }
 .fxa-seg button { font: 500 0.88rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.25rem 0.85rem; cursor: pointer; }
 .fxa-seg button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.fxa-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0.35rem 0.6rem; }
+.fxa-ctl .fxa-seg { margin: 0; }
+.fxa-sort { position: absolute; top: 0; right: 0; z-index: 2; width: 26px; height: 24px; display: grid; place-items: center; padding: 0;
+  font: 600 0.95rem/1 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
+.fxa-sort:hover { background: var(--raise); }
 .fxa-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0.35rem 0.5rem; font-size: 0.88rem; color: var(--muted); }
 .fxa-legend span { display: inline-flex; align-items: center; }
 .fxa-legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: 0.15rem 0.1rem; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
@@ -37,10 +42,10 @@
 .dl-capturing .fxa-sub { font-size: 1.05rem !important; }
 .dl-capturing .fxa-legend { font-size: 1rem !important; }
 </style>
-<div class="fxa-card" id="fxa-c" data-m="papers" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v8">
+<div class="fxa-card" id="fxa-c" data-m="papers" data-a="0" data-o="down" data-dl="fix-adjusted-papers" data-dl-square-width="700" data-dl-skip=".fxa-ctl,.fxa-tip,.fxa-sort" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v9">
   <h3>Research shortfall of diseases with a fix</h3>
   <p class="fxa-sub" id="fxa-s"></p>
-  <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
+  <div class="fxa-ctl"><div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div><div class="fxa-seg" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div></div>
   <div class="fxa-legend" id="fxa-cl"></div>
   <div class="fxa-plot fxa-scroll" id="fxa-p"></div>
 </div>
@@ -65,39 +70,44 @@ const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
 const paint=(t,v,ink)=>`<em style="font-style:normal;font-weight:600;color:${sfCol(v,ink||'inherit')}">${t}</em>`;
 const say=(v,a,b)=>`<span>Shortfall:</span> ${paint(fX(v),v)}`+(v>0&&a!=null?` <span>(90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)})</span>`:'');
 const LG=window.fxaLegend('fxa-cl',[{k:'now',c:C.fix,t:'Today',fixed:true},{k:'adj',c:C.fix,t:'If the fix reached everyone',cls:'ar'},{k:'not',c:C.grey,t:'Not adjusted'}],()=>draw());
+const LS=window.fxaList;
+const gap=(v,a,b)=>`<span>Gap to trend line:</span> <em style="font-style:normal;font-weight:600;color:${LS.col(v,'inherit')}">${LS.fmt(v)}</em> a year <span>(90% range ${LS.fmt(b)} to ${LS.fmt(a)})</span>`;
 const ADJ=o=>o.adj&&LG.adj==='on';   // arrow shown
 function draw(){
   const m=card.dataset.m,W=host.clientWidth;if(!W)return;host.innerHTML='';
   const sq=!!card.closest('.dl-sq'),narrow=W<520,fs=sq?16:(narrow?14:14.5);
-  card.querySelectorAll('.fxa-seg button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
-  card.dataset.dl='fix-adjusted-'+m;
-  const rows=FX.rows.filter(o=>o[m]&&(o.adj||LG.not==='on')).sort((a,b)=>b[m].sf-a[m].sf);
+  // ratio (predicted ÷ actual) or absolute (predicted − actual, a year; shown with the sign turned round)
+  const AB=card.dataset.a==='1',rev=card.dataset.o==='up',V=o=>AB?o[m].t-o[m].n:o[m].sf,VA=o=>AB?o[m].t_adj-o[m].n:o[m].sf_adj;
+  const fv=AB?LS.fmt:fX,vc=AB?LS.col:sfCol,ref=AB?0:1;
+  LS.sync(card);card.dataset.dl='fix-adjusted-'+m+(AB?'-absolute':'')+(rev?'-smallest-first':'');
+  const rows=FX.rows.filter(o=>o[m]&&(o.adj||LG.not==='on')).sort((a,b)=>(V(b)-V(a))*(rev?-1:1));
   const u=m==='papers'?'papers':'trials';
-  if(sub)sub.textContent=`Shortfall in ${u} a year: predicted ÷ actual. 2× = half as many as predicted. ${rows.length} diseases.`;
-  const hd=document.createElement('div');hd.className='fxa-hdr';hd.style.height='28px';hd.style.marginBottom='-28px';host.appendChild(hd);
+  if(sub)sub.textContent=(AB?`${u==='papers'?'Papers':'Trials'} a year: actual − predicted. Below 0 = shortfall.`:`Shortfall in ${u} a year: predicted ÷ actual. 2× = half as many as predicted.`)+` ${rows.length} diseases${rev?', smallest shortfall first':''}.`;
+  const hd=document.createElement('div');hd.className='fxa-hdr';hd.style.height='28px';hd.style.marginBottom='-28px';host.appendChild(hd);LS.sortBtn(card,host,hd,draw);
   const hs=el('svg',{width:W,height:28,viewBox:`0 0 ${W} 28`,'aria-hidden':'true'},hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of ${rows.length} diseases with a fix, today and if the fix reached everyone`},host);
   const meas=el('text',{'font-size':fs},svg),tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
   const stack=narrow&&!sq;  // phones: name and values ("as is → adjusted") on one line, the arrow below them at full width
-  const valTxt=rows.map(o=>ADJ(o)?`${fX(o[m].sf)} → ${fX(o[m].sf_adj)}`:fX(o[m].sf)),valW=Math.max(...valTxt.map(tw))+10;
+  const valTxt=rows.map(o=>ADJ(o)?`${fv(V(o))} → ${fv(VA(o))}`:fv(V(o))),valW=Math.max(...valTxt.map(tw))+10;
   const colMax=stack?W-valW-22:Math.round(W*0.3);
   const lines=rows.map(o=>{const t=o.short;if(tw(t)<=colMax)return [t];const out=[];let cur='';
     t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);return out;});
   const nameW=Math.max(60,...lines.flat().map(tw));
   meas.remove();
-  const zero=rows.some(o=>ADJ(o)&&o[m].sf_adj===0),L=stack?16:nameW+14,Z=zero?L+10:L,L2=zero?L+34:L,Rr=stack?W-14:W-valW-12,top0=30;
+  const zero=!AB&&rows.some(o=>ADJ(o)&&o[m].sf_adj===0),L=stack?16:nameW+14,Z=zero?L+10:L,L2=zero?L+34:L,Rr=stack?W-40:W-valW-12,top0=30;
   const rh=lines.map(ls=>(stack?56:sq?28:30)+(fs+3)*(ls.length-1)),ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});
   const H=acc+6;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const pos=rows.flatMap(o=>ADJ(o)?[o[m].sf,o[m].sf_adj]:[o[m].sf]).filter(v=>v>0);
   const d0=Math.floor(Math.log10(Math.min(1,...pos))*2)/2-0.05,d1=Math.log10(Math.max(1,...pos))+0.08;
   // read from the left: the largest shortfall at the left end, "0" (no burden at high-income rates) at the right
-  const x=v=>L+Rr-(v===0?Z:L2+(Math.log10(v)-d0)/(d1-d0)*(Rr-L2));
-  const ticks=[];for(let e=Math.ceil(d0);e<=Math.floor(d1);e++){const t=Math.pow(10,e);
+  const lin=AB&&LS.axis(rows.flatMap(o=>ADJ(o)?[V(o),VA(o)]:[V(o)]),L,Rr);
+  const x=AB?lin.x:v=>L+Rr-(v===0?Z:L2+(Math.log10(v)-d0)/(d1-d0)*(Rr-L2));
+  const ticks=[];if(AB)ticks.push(...lin.ticks.map(t=>t[0]));else for(let e=Math.ceil(d0);e<=Math.floor(d1);e++){const t=Math.pow(10,e);
     if(t===1||ticks.every(u=>Math.abs(x(u)-x(t))>=34))ticks.push(t);}   // labels at least 34px apart; 1× always
-  for(let j=ticks.length-1;j>0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(1))<34)ticks.splice(j,1);
+  if(!AB)for(let j=ticks.length-1;j>0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(1))<34)ticks.splice(j,1);
   if(zero)for(let j=ticks.length-1;j>=0;j--)if(ticks[j]!==1&&Math.abs(x(ticks[j])-x(0))<26)ticks.splice(j,1);
   // a thin bar under the axis numbers: red on the shortfall side, neutral at the trend, green beyond it
-  {const f=Math.min(1,Math.max(0,(x(1)-L)/(Rr-L))),g=el('linearGradient',{id:'fxa-cue',x1:0,x2:1,y1:0,y2:0},el('defs',{},hs));
+  {const f=Math.min(1,Math.max(0,(x(ref)-L)/(Rr-L))),g=el('linearGradient',{id:'fxa-cue',x1:0,x2:1,y1:0,y2:0},el('defs',{},hs));
     [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
     el('rect',{x:L,y:25,width:Rr-L,height:3,rx:1.5,fill:'url(#fxa-cue)'},hs);}
   // phones: a tile per disease holds its name, numbers and arrow; the grid lines run only behind the arrow, not through names
@@ -105,22 +115,23 @@ function draw(){
   const vline=(X,a)=>stack?rows.forEach((o,i)=>el('line',{x1:X,x2:X,y1:ys[i]+rh[i]-27,y2:ys[i]+rh[i]-5,...a},svg)):el('line',{x1:X,x2:X,y1:top0-4,y2:H-4,...a},svg);
   if(zero){el('text',{x:x(0),y:top0-10,'text-anchor':'middle','font-size':13,fill:C.muted},hs).textContent='0';
     vline(x(0),{stroke:C.grid,'stroke-dasharray':'2 4'});}
-  ticks.forEach(t=>{const one=t===1;vline(x(t),{stroke:one?C.trend:C.grid,'stroke-width':one?1.5:1,opacity:one?.6:1});
-    el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:one?C.ink2:C.muted},hs).textContent=(+t.toPrecision(1))+'×';});
+  ticks.forEach((t,j)=>{const one=t===ref;vline(x(t),{stroke:one?C.trend:C.grid,'stroke-width':one?1.5:1,opacity:one?.6:1});
+    el('text',{x:x(t),y:top0-10,'text-anchor':'middle','font-size':13,fill:one?C.ink2:C.muted},hs).textContent=AB?lin.ticks[j][1]:(+t.toPrecision(1))+'×';});
   card.querySelectorAll('.fxa-tip').forEach(t=>t.remove());
   const tip=document.createElement('div');tip.className='fxa-tip';card.appendChild(tip);  // outside the scrolling panel, which would cut it off
   rows.forEach((o,i)=>{
     const p=o[m],c=col(o),ls=lines[i],lh=fs+3,cy=stack?ys[i]+rh[i]-16:ys[i]+rh[i]/2,ty0=stack?ys[i]+21:cy-(ls.length-1)*lh/2+fs*.35;
     ls.forEach((ln,k)=>{const t=el('text',{x:stack?9:nameW+4,y:ty0+k*lh,'text-anchor':stack?'start':'end','font-size':fs},svg);t.textContent=ln;t.style.fill=stack?C.ink:C.ink2;});
     // an arrow from today to "if the fix reached everyone"; the dot is today
-    if(ADJ(o)){const a=x(p.sf),b=x(p.sf_adj),dir=b>=a?1:-1,len=Math.abs(b-a);
+    if(ADJ(o)){const a=x(V(o)),b=x(VA(o)),dir=b>=a?1:-1,len=Math.abs(b-a);
       el('line',{x1:a,x2:b-dir*Math.min(7,len),y1:cy,y2:cy,stroke:c,'stroke-width':2.5,opacity:.6},svg);
-      el('path',{d:`M${b},${cy}l${-dir*9},${-5.5}v11z`,fill:c},svg);}
-    el('circle',{cx:x(p.sf),cy,r:5.5,fill:c,stroke:C.bg,'stroke-width':1},svg);
+      // the head shrinks when the change is small, so it never sticks out behind the dot; under 10px only the dot shows
+      const h=Math.min(9,len-5);if(h>=5)el('path',{d:`M${b},${cy}l${-dir*h},${-5.5*h/9}v${11*h/9}z`,fill:c},svg);}
+    el('circle',{cx:x(V(o)),cy,r:5.5,fill:c,stroke:C.bg,'stroke-width':1},svg);
     // values in red or green; the arrow between them muted
     const val=(y,parts)=>{const v=el('text',{x:stack?W-9:W-4,y,'text-anchor':'end','font-size':fs,'font-weight':500},svg);
       parts.forEach(([txt,f])=>{const t=el('tspan',{},v);t.textContent=txt;t.style.fill=f;});};
-    const now=[fX(p.sf),sfCol(p.sf,C.ink2)],then=ADJ(o)&&[fX(p.sf_adj),sfCol(p.sf_adj,C.ink2)];
+    const now=[fv(V(o)),vc(V(o),C.ink2)],then=ADJ(o)&&[fv(VA(o)),vc(VA(o),C.ink2)];
     val(stack?ty0:cy+fs*.35,ADJ(o)?[now,[' → ',C.muted],then]:[now]);
     const hr=el('rect',{x:0,y:ys[i],width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     hr.addEventListener('click',()=>{
@@ -129,10 +140,10 @@ function draw(){
         `<span>In rich countries:</span> ${pct(o.ratio)} of the world rate<br>`+
         `<span>Burden:</span> ${fD(o.d)} DALYs`+(o.adj?` <span>→ if the fix reached everyone</span> ${fD(o.d_adj)}`:'')+`<br>`+
         `<span>${unit} a year:</span> ${fN(p.n)} <span>(trend ${fN(p.t)}`+(o.adj?` → ${fN(p.t_adj)}`:'')+`)</span><br>`+
-        `<span>Today.</span> ${say(p.sf,p.p5,p.p95)}`+(o.adj?`<br><span>If the fix reached everyone.</span> ${say(p.sf_adj,p.p5_adj,p.p95_adj)}`:'<br><span>Not adjusted: about as common in rich countries.</span>')+`<br>`+
-        `<span>Rank:</span> ${p.rank}`+(o.adj?` → ${p.rank_adj}`:'')+` <span>of ${p.of}</span>`;
+        `<span>Today.</span> ${AB?gap(V(o),p.g5,p.g95):say(p.sf,p.p5,p.p95)}`+(o.adj?`<br><span>If the fix reached everyone.</span> ${AB?gap(VA(o),p.g5_adj,p.g95_adj):say(p.sf_adj,p.p5_adj,p.p95_adj)}`:'<br><span>Not adjusted: about as common in rich countries.</span>')+`<br>`+
+        `<span>Rank:</span> ${AB?p.rank_ab:p.rank}`+(o.adj?` → ${AB?p.rank_ab_adj:p.rank_adj}`:'')+` <span>of ${p.of}</span>`;
       tip.style.display='block';const tw2=tip.offsetWidth,th=tip.offsetHeight,cr=card.getBoundingClientRect(),hr=host.getBoundingClientRect();
-      const px=hr.left-cr.left+x(p.sf),py=hr.top-cr.top+cy-host.scrollTop,CW=card.clientWidth;
+      const px=hr.left-cr.left+x(V(o)),py=hr.top-cr.top+cy-host.scrollTop,CW=card.clientWidth;
       const l=Math.max(2,Math.min(CW-tw2-2,px-tw2/2)),up=py-th-12,dn=py+16,roomUp=cr.top+up,roomDn=window.innerHeight-(cr.top+dn+th);
       tip.style.left=l+'px';tip.style.top=(roomUp>=6||roomUp>=roomDn?up:dn)+'px';});
     hr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')tip.style.display='none';});
@@ -151,7 +162,7 @@ function table2(tb){
   const f=p=>p?paint(fX(p.sf),p.sf):'–';
   tb.innerHTML='<thead><tr><th>Disease and why not</th><th>Rich-country rate</th><th>Papers</th><th>Trials</th></tr></thead><tbody>'+
     FX.considered.map(o=>`<tr><td>${esc(o.label)}<small>${esc(o.why)}</small></td><td>${pct(o.ratio)}</td><td>${f(o.papers)}</td><td>${f(o.trials)}</td></tr>`).join('')+'</tbody>';}
-card.querySelectorAll('.fxa-seg button').forEach(b=>b.addEventListener('click',()=>{card.dataset.m=b.dataset.m;draw();}));
+LS.wire(card,host,draw);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))card.querySelectorAll('.fxa-tip').forEach(t=>t.style.display='none');});
 // pop-ups close when the list or the page scrolls
 const hideTip=()=>card.querySelectorAll('.fxa-tip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
