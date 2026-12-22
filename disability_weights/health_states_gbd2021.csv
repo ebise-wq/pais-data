@@ -1,0 +1,197 @@
+id,health_state,weight,low,high,description
+1,"Distance vision, mild impairment",0.003,0.001,0.007,"has some difficulty with distance vision, for example reading signs, but no other problems with eyesight."
+2,"Anaemia, mild",0.004,0.001,0.008,"feels slightly tired and weak at times, but this does not interfere with normal daily activities."
+3,"Infertility, secondary",0.005,0.002,0.011,"has at least one child, and wants to have more children. The person has a fertile partner, but the couple cannot conceive."
+4,"Infectious disease, acute episode, mild",0.006,0.002,0.012,"has a low fever and mild discomfort, but no difficulty with daily activities."
+5,Periodontitis,0.007,0.003,0.014,"has minor bleeding of the gums from time to time, with mild discomfort."
+6,"Hearing loss, unilateral",0.008,0.004,0.015,"can hear well with one ear but has hearing loss in the other ear, resulting in some trouble following a conversation in a noisy environment"
+7,"Infertility, primary",0.008,0.003,0.015,"wants to have a child and has a fertile partner, but the couple cannot conceive."
+8,"Dental caries, symptomatic",0.01,0.005,0.019,"has a toothache, which causes some difficulty in eating."
+9,"Hearing loss, mild",0.01,0.004,0.019,"has great difficulty hearing and understanding another person talking in a noisy place (for example, on an urban street)."
+10,"Motor impairment, mild",0.01,0.005,0.019,has some difficulty in moving around but is able to walk without help.
+11,"Parkinson’s disease, mild",0.01,0.005,0.019,"has mild tremors and moves a little slowly, but is able to walk and do daily activities without assistance."
+12,"Abdominopelvic problem, mild",0.011,0.005,0.021,has some pain in the belly that causes nausea but does not interfere with daily activities.
+13,Borderline intellectual functioning,0.011,0.005,0.02,"is slow in learning at school. As an adult, the person has some difficulty doing complex or unfamiliar tasks but otherwise functions independently."
+14,"Disfigurement, level 1",0.011,0.005,0.021,"has a slight, visible physical deformity that others notice, which causes some worry and discomfort."
+15,Presbyopia,0.011,0.005,0.02,"has difficulty seeing things that are nearer than 3 feet, but has no difficulty with seeing things at a distance."
+16,Worry about the diagnosis,0.012,0.006,0.023,has a disease diagnosis that causes some worry but minimal interference with daily activities.
+17,Ear pain,0.013,0.007,0.024,has an ear-ache that causes some difficulty with daily activities.
+18,Claudication,0.014,0.007,0.025,has cramping pains in the legs after walking a medium distance. The pain goes away after a short rest.
+19,"Asthma, controlled",0.015,0.007,0.026,"has wheezing and cough once a month, which does not cause difficulty with daily activities."
+20,"Fetal alcohol syndrome, mild",0.016,0.008,0.03,"is a little slow in developing physically and mentally, which causes some difficulty in learning but no other difficulties in daily activities."
+21,"Distance vision, monocular",0.017,0.009,0.029,is blind in one eye and has difficulty judging distances
+22,Impotence,0.017,0.009,0.03,has difficulty in obtaining or maintaining an erection.
+23,"COPD and other chronic respiratory problems, mild",0.019,0.011,0.033,"has cough and shortness of breath after heavy physical activity, but is able to walk long distances and climb stairs."
+24,"Stroke, long-term consequences, mild",0.019,0.01,0.032,"has some difficulty in moving around and some weakness in one hand, but is able to walk without help."
+25,Stress incontinence,0.02,0.011,0.035,"loses small amounts of urine without meaning to when coughing, sneezing, laughing or during physical exercise."
+26,"Hearing loss, mild, with ringing",0.021,0.012,0.036,"has great difficulty hearing and understanding another person talking in a noisy place (for example, on an urban street), and sometimes has annoying ringing in the ears."
+27,"Musculoskeletal problems, lower limbs, mild",0.023,0.013,0.037,"has pain in the leg, which causes some difficulty running, walking long distances, and getting up and down."
+28,"End-stage renal disease, with kidney transplant",0.024,0.014,0.039,"sometimes feels tired and down, and has some difficulty with daily activities."
+29,"Severe reflux (GERD), symptomatic",0.026,0.015,0.042,Often has a burning sensation in the back of the chest after eating
+30,"Disfigurement, level 1 with itch/pain",0.027,0.015,0.042,"has a slight, visible physical deformity that is sometimes sore or itchy. Others notice the deformity, which causes some worry and discomfort."
+31,"Hearing loss, moderate",0.027,0.015,0.042,"is unable to hear and understand another person talking in a noisy place (for example, on an urban street), and has difficulty hearing another person talking even in a quiet place or on the phone."
+32,"Intestinal nematode infections, symptomatic",0.027,0.015,0.043,has cramping pain and a bloated feeling in the belly.
+33,"Anxiety disorders, mild",0.03,0.018,0.046,"feels mildly anxious and worried, which makes it slightly difficult to concentrate, remember things, and sleep. The person tires easily but is able to perform daily activities."
+34,"Distance vision, moderate impairment",0.031,0.019,0.049,has vision problems that make it difficult to recognize faces or objects across a room.
+35,"Motor plus cognitive impairments, mild",0.031,0.018,0.05,"has some difficulty in moving around but is able to walk without help. The person is slow in learning at school. As an adult, the person has some difficulty doing complex or unfamiliar tasks but otherwise functions independently."
+36,"Bipolar disorder, residual state",0.032,0.018,0.051,"has mild mood swings, irritability and some difficulty with daily activities."
+37,"Angina pectoris, mild",0.033,0.02,0.052,"has chest pain that occurs with strenuous physical activity, such as running or lifting heavy objects. After a brief rest, the pain goes away."
+38,"Asthma, partially controlled",0.036,0.022,0.055,"has wheezing and cough once a week, which causes some difficulty with daily activities."
+39,Mastectomy,0.036,0.02,0.057,had one of her breasts removed and sometimes has pain or swelling in the arms.
+40,"Headache, tension-type",0.037,0.022,0.057,"has a moderate headache that also affects the neck, which causes difficulty in daily activities."
+41,"Cannabis dependence, mild",0.039,0.024,0.06,"uses marijuana at least once a week and has some difficulty controlling the habit. When not using, the person functions normally."
+42,"Heart failure, mild",0.041,0.026,0.062,"is short of breath and easily tires with moderate physical activity, such as walking uphill or more than a quarter-mile on level ground. The person feels comfortable at rest or during activities requiring less effort."
+43,"Intellectual disability, mild",0.043,0.026,0.064,"has low intelligence and is slow in learning at school. As an adult, the person can live independently, but often needs help to raise children and can only work at simple supervised jobs."
+44,Attention deficit hyperactivity disorder,0.045,0.028,0.066,"is hyperactive and has difficulty concentrating, remembering things, and completing tasks."
+45,Worry and daily medication,0.049,0.031,0.072,has a chronic disease that requires medication every day and causes some worry but minimal interference with daily activities.
+46,"Infectious disease, acute episode, moderate",0.051,0.032,0.074,"has a fever and aches, and feels weak, which causes some difficulty with daily activities."
+47,Kwashiorkor,0.051,0.031,0.079,is very tired and irritable and has diarrhea.
+48,Speech problems,0.051,0.032,0.078,"has difficulty speaking, and others find it difficult to understand."
+49,"Anaemia, moderate",0.052,0.034,0.076,"feels moderate fatigue, weakness, and shortness of breath after exercise, making daily activities more difficult."
+50,"Fetal alcohol syndrome, moderate",0.056,0.035,0.083,"is slow in developing physically and mentally, which causes some difficulty in daily activities."
+51,Herpes zoster,0.058,0.035,0.09,"has a blistering skin rash that causes pain, with some burning and itching."
+52,Congenital heart disease,0.061,0.024,0.107,
+53,"Motor impairment, moderate",0.061,0.04,0.089,"has some difficulty in moving around, and difficulty in lifting and holding objects, dressing and sitting upright, but is able to walk without help."
+54,"Benign prostatic hypertrophy, symptomatic cases",0.067,0.043,0.097,"feels the urge to urinate frequently, but when passing urine it comes out slowly and sometimes is painful."
+55,"Disfigurement, level 2",0.067,0.044,0.096,"has a visible physical deformity that causes others to stare and comment. As a result, the person is worried and has trouble sleeping and concentrating."
+56,Severe tooth loss,0.067,0.045,0.095,"has lost more than 20 teeth including front and back, and has great difficulty in eating meat, fruits, and vegetables."
+57,"Tension-type headaches, mild motor plus cognitive impairment",0.067,0.041,0.103,
+58,"Dementia, mild",0.069,0.046,0.099,"has some trouble remembering recent events, and finds it hard to concentrate and make decisions and plans."
+59,"Stroke, long-term consequences, moderate",0.07,0.046,0.099,"has some difficulty in moving around, and in using the hands for lifting and holding things, dressing and grooming."
+60,"Heart failure, moderate",0.072,0.047,0.103,"is short of breath and easily tires with minimal physical activity, such as walking only a short distance. The person feels comfortable at rest but avoids moderate activity."
+61,"Acute myocardial infarction, days 3-28",0.074,0.049,0.105,"gets short of breath after heavy physical activity, and tires easily, but has no problems when at rest. The person has to take medication every day and has some anxiety."
+62,"Diarrhoea, mild",0.074,0.049,0.104,has diarrhea three or more times a day with occasional discomfort in the belly.
+63,"Hearing loss, moderate, with ringing",0.074,0.049,0.107,"is unable to hear and understand another person talking in a noisy place (for example, on an urban street), and has difficulty hearing another person talking even in a quiet place or on the phone, and has annoying ringing in the ears for more than 5 minutes at a time, almost everyday."
+64,"HIV/AIDS, receiving antiretroviral treatment",0.078,0.052,0.111,has occasional fevers and infections. The person takes daily medication that sometimes causes diarrhea.
+65,"Amphetamine dependence, mild",0.079,0.051,0.114,"uses stimulants (drugs) at least once a week and has some difficulty controlling the habit. When not using, the person functions normally."
+66,"Musculoskeletal problems, lower limbs, moderate",0.079,0.054,0.11,"has moderate pain in the leg, which makes the person limp, and causes some difficulty walking, standing, lifting and carrying heavy things, getting up and down and sleeping."
+67,"Angina pectoris, moderate",0.08,0.052,0.113,"has chest pain that occurs with moderate physical activity, such as walking uphill or more than half a kilometer (around a quarter- mile) on level ground. After a brief rest, the pain goes away."
+68,"Hearing loss, moderately severe",0.092,0.064,0.129,
+69,Stoma,0.095,0.063,0.131,has a pouch attached to an opening in the belly to collect and empty stools.
+70,"Intellectual disability, moderate",0.1,0.066,0.142,"has low intelligence, and is slow in learning to speak and to do even simple tasks. As an adult, the person requires a lot of support to live independently and raise children. The person can only work at the simplest supervised jobs."
+71,Chronic kidney disease (stage IV),0.104,0.07,0.147,"tires easily, has nausea, reduced appetite and difficulty sleeping."
+72,Mild anaemia with Stage IV CKD,0.108,0.072,0.151,
+73,"Lymphatic filariasis, symptomatic",0.109,0.073,0.154,"has swollen legs with hard and thick skin, which causes difficulty in moving around."
+74,"Abdominopelvic problem, moderate",0.114,0.078,0.159,has pain in the belly and feels nauseous. The person has difficulties with daily activities.
+75,Speech problems with disfigurement level 2,0.115,0.076,0.164,
+76,"Cocaine dependence, mild",0.116,0.074,0.165,"uses cocaine at least once a week and has some difficulty controlling the habit. When not using, the person functions normally."
+77,"Musculoskeletal problems, upper limbs, moderate",0.117,0.08,0.163,"has moderate pain and stiffness in the arms and hands, which causes difficulty lifting, carrying, and holding things, and trouble sleeping because of the pain."
+78,Vertigo with mild hearing loss,0.122,0.079,0.17,
+79,"Alcohol use disorder, very mild",0.123,0.082,0.177,"drinks alcohol daily and has difficulty controlling the urge to drink. When sober, the person functions normally."
+80,Epididymo-orchitis,0.128,0.086,0.18,has swelling and tenderness in the testicles and pain during urination.
+81,Severe wasting,0.128,0.082,0.183,is extremely skinny and has no energy.
+82,Vertigo with mild hearing loss and ringing,0.132,0.086,0.184,
+83,"Anxiety disorders, moderate",0.133,0.091,0.186,"feels anxious and worried, which makes it difficult to concentrate, remember things, and sleep. The person tires easily and finds it difficult to perform daily activities."
+84,"Asthma, uncontrolled",0.133,0.086,0.192,"has wheezing, cough and shortness of breath more than twice a week, which causes difficulty with daily activities and sometimes wakes the person at night."
+85,Diabetic neuropathy,0.133,0.089,0.187,"has pain, tingling and numbness in the arms, legs, hands and feet. The person sometimes gets cramps and muscle weakness."
+86,"Infectious disease, acute episode, severe",0.133,0.088,0.19,"has a high fever and pain, and feels very weak, which causes great difficulty with daily activities."
+87,Vertigo with moderate hearing loss,0.137,0.089,0.189,
+88,Urinary incontinence,0.139,0.094,0.198,cannot control urinating.
+89,"Major depressive disorder, mild episode",0.145,0.099,0.209,"feels persistent sadness and has lost interest in usual activities. The person sometimes sleeps badly, feels tired, or has trouble concentrating but still manages to function in daily life with extra effort."
+90,"Anaemia, severe",0.149,0.101,0.209,"feels very weak, tired and short of breath, and has problems with activities that require physical effort or deep concentration."
+91,Diabetic neuropathy with diabetic foot,0.15,0.103,0.208,
+92,Moderate anaemia with Stage IV CKD,0.15,0.103,0.207,
+93,"Hearing loss, severe",0.158,0.105,0.227,"is unable to hear and understand another person talking, even in a quiet place, and unable to take part in a phone conversation. Difficulties with communicating and relating to others cause emotional impact at times (for example worry or depression)."
+94,"Intellectual disability, severe",0.16,0.107,0.226,"has very low intelligence and cannot speak more than a few words, needs constant supervision and help with most daily activities, and can do only the simplest tasks."
+95,"Musculoskeletal problems, lower limbs, severe",0.165,0.112,0.232,"has severe pain in the leg, which makes the person limp and causes a lot of difficulty walking, standing, lifting and carrying heavy things, getting up and down, and sleeping."
+96,"Angina pectoris, severe",0.167,0.11,0.24,"has chest pain that occurs with minimal physical activity, such as walking only a short distance. After a brief rest, the pain goes away. The person avoids most physical activities because of the pain."
+97,Diabetic neuropathy with treated amputation,0.167,0.114,0.229,
+98,"Hearing loss, moderately severe, with ringing",0.167,0.115,0.231,
+99,Autism spectrum disorder without intellectual disability,0.169,0.114,0.236,
+100,Kwashiorkor and severe wasting,0.172,0.115,0.238,
+101,"Moderate abdominal pain, tension-type headaches, mild motor plus cognitive impairment",0.174,0.12,0.239,
+102,Autism spectrum disorder with borderline intellectual disability,0.178,0.123,0.244,
+103,Decompensated cirrhosis of the liver,0.178,0.123,0.25,"has a swollen belly and swollen legs. The person feels weakness, fatigue and loss of appetite."
+104,"Fetal alcohol syndrome, severe",0.179,0.119,0.257,"is very slow in developing physically and mentally, which causes great difficulty in daily activities."
+105,"Heart failure, severe",0.179,0.122,0.251,"is short of breath and feels tired when at rest. The person avoids any physical activity, for fear of worsening the breathing problems."
+106,Vertigo with moderate hearing loss and ringing,0.179,0.12,0.247,
+107,"Multiple sclerosis, mild",0.183,0.124,0.253,"has mild loss of feeling in one hand, is a little unsteady while walking, has slight loss of vision in one eye, and often needs to urinate urgently."
+108,"Distance vision, severe impairment",0.184,0.125,0.258,"has severe vision loss, which causes difficulty in daily activities, some emotional impact (for example worry), and some difficulty going outside the home without assistance."
+109,Distance vision blindness,0.187,0.124,0.26,"is completely blind, which causes great difficulty in some daily activities, worry and anxiety, and great difficulty going outside the home without assistance."
+110,"Diarrhoea, moderate",0.188,0.125,0.264,"has diarrhea three or more times a day, with painful cramps in the belly and feeling thirsty"
+111,"Disfigurement, level 2, with itch/pain",0.188,0.125,0.267,"has a visible physical deformity that is sore and itchy. Other people stare and comment, which causes the person to worry. The person has trouble sleeping and concentrating."
+112,"Intellectual disability, profound",0.2,0.133,0.283,"has very low intelligence, has almost no language, and does not understand even the most basic requests or instructions. The person requires constant supervision and help for all activities."
+113,"Motor plus cognitive impairments, moderate",0.203,0.134,0.29,"has some difficulty in moving around, holding objects, dressing and sitting upright, but can walk without help. The person has low intelligence and is slow in learning to speak and to do simple tasks."
+114,"Hearing loss, profound",0.204,0.134,0.288,"is unable to hear and understand another person talking, even in a quiet place, is unable to take part in a phone conversation, and has great difficulty hearing anything in any other situation. Difficulties with communicating and relating to othersoften cause worry, depression, and loneliness."
+115,Autism spectrum disorder with mild intellectual disability,0.205,0.149,0.273,
+116,"Hearing loss, complete",0.215,0.144,0.307,"cannot hear at all in any situation, including even the loudest sounds, and cannot communicate verbally or use a phone. Difficulties with communicating and relating to others often cause worry, depression or loneliness."
+117,"Infectious disease, post-acute consequences (fatigue, emotional lability, insomnia)",0.219,0.148,0.308,is always tired and easily upset. The person feels pain all over the body and is depressed.
+118,"ME/CFS, mild (this site’s model)",0.22,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+119,Bulimia nervosa,0.223,0.149,0.311,"has uncontrolled overeating followed by guilt, starving, and vomiting to lose weight."
+120,"Headache, medication overuse",0.223,0.146,0.313,"has daily headaches, felt as dull pain and often lasting all day, with poor sleep, nausea and fatigue. The person takes medicine for the headaches, which provides little relief but is needed to avoid having worse symptoms."
+121,Anorexia nervosa,0.224,0.15,0.312,"feels an overwhelming need to starve and exercises excessively to lose weight. The person is very thin, weak and anxious."
+122,Cardiac conduction disorders and cardiac dysrhythmias,0.224,0.151,0.312,has periods of rapid and irregular heartbeats and occasional fainting.
+123,"COPD and other chronic respiratory problems, moderate",0.225,0.153,0.31,"has cough, wheezing and shortness of breath, even after light physical activity. The person feels tired and can walk only short distances or climb only a few stairs."
+124,Crohn’s disease or ulcerative colitis,0.231,0.156,0.32,"has cramping abdominal pain, has diarrhea several times a day, and feels very tired for two months every year. When the person does not have symptoms, there is anxiety about them returning."
+125,"Alcohol use disorder, mild",0.235,0.16,0.327,"drinks a lot of alcohol and sometimes has difficulty controlling the urge to drink. While intoxicated, the person has difficulty performing daily activities."
+126,Severe anaemia with Stage IV CKD,0.237,0.165,0.324,
+127,Conduct disorder,0.241,0.159,0.341,"has frequent behavior problems, which are sometimes violent. The person often has difficulty interacting with other people and feels irritable."
+128,"Diarrhoea, severe",0.247,0.164,0.348,has diarrhea three or more times a day with severe belly cramps. The person is very thirsty and feels nauseous and tired.
+129,Autism spectrum disorder with moderate intellectual disability,0.252,0.192,0.318,
+130,"Hearing loss, severe, with ringing",0.261,0.175,0.36,"is unable to hear and understand another person talking, even in a quiet place, and unable to take part in a phone conversation, and has annoying ringing in the ears for more than 5 minutes at a time, almost everyday. Difficulties with communicating and relating to others cause emotional impact at times (for example worry or depression)."
+131,"Epilepsy, seizures 1-11 per year",0.263,0.173,0.367,"has sudden seizures two to five times a year, with violent muscle contractions and stiffness, loss of consciousness, and loss of urine or bowel control."
+132,Cannabis dependence,0.266,0.178,0.364,"uses marijuana daily and has difficulty controlling the habit. The person sometimes has mood swings, anxiety and hallucinations, and has some difficulty in daily activities."
+133,"Parkinson’s disease, moderate",0.267,0.181,0.372,"has moderate tremors and moves slowly, which causes some difficulty in walking and daily activities. The person has some trouble swallowing, talking, sleeping, and remembering things."
+134,"HIV, symptomatic, pre-AIDS",0.274,0.184,0.377,"has weight loss, fatigue, and frequent infections."
+135,"Hearing loss, profound, with ringing",0.277,0.182,0.387,"is unable to hear and understand another person talking, even in a quiet place, is unable to take part in a phone conversation, has great difficulty hearing anything in any other situation, and has annoying ringing in the ears for more than 5 minutes at a time, several times a day. Difficulties with communicating and relating to others often cause worry, depression, or loneliness."
+136,Diabetic neuropathy with untreated amputation,0.282,0.198,0.379,
+137,"Cancer, diagnosis and primary therapy",0.288,0.193,0.399,"has pain, nausea, fatigue, weight loss and high anxiety."
+138,"Gout, acute",0.295,0.196,0.409,"has severe pain and swelling in the leg, making it very difficult to get up and down, stand, walk, lift, and carry heavy things. The person has trouble sleeping because of the pain."
+139,Spinal cord lesion below neck level (treated),0.296,0.198,0.414,"is paralyzed from the waist down, cannot feel or move the legs and has difficulties with urine and bowel control. The person uses a wheelchair to move around."
+140,Autism spectrum disorder with severe intellectual disability,0.302,0.236,0.373,
+141,"Hearing loss, complete, with ringing",0.316,0.212,0.435,"cannot hear at all in any situation, including even the loudest sounds, and cannot communicate verbally or use a phone, and has very annoying ringing in the ears for more than half of the day. Difficulties with communicating and relating to others often cause worry, depression or loneliness."
+142,"Stroke, long-term consequences, moderate plus cognition problems",0.316,0.206,0.437,"has some difficulty in moving around, in using the hands for lifting and holding things, dressing and grooming, and in speaking. The person is often forgetful and confused."
+143,"Musculoskeletal problems, generalized, moderate",0.317,0.216,0.44,"has pain and deformity in most joints, causing difficulty moving around, getting up and down, and using the hands for lifting and carrying. The person often feels fatigue."
+144,"Abdominopelvic problem, severe",0.324,0.22,0.442,has severe pain in the belly and feels nauseous. The person is anxious and unable to carry out daily activities.
+145,Gastric bleeding,0.325,0.209,0.462,vomits blood and feels nauseous.
+146,Worry about the diagnosis; long-term consequences due to stroke,0.325,0.219,0.443,
+147,"Intellectual disability, severe and Iodine-deficiency goiter",0.326,0.233,0.438,
+148,"Tuberculosis, not HIV infected",0.333,0.224,0.454,"has a persistent cough and fever, is short of breath, feels weak, and has lost a lot of weight."
+149,Worry about the diagnosis and severe abdominopelvic problem,0.333,0.231,0.448,
+150,"Heroin and other opioid dependence, mild",0.335,0.221,0.473,"uses heroin (or methadone) daily and has difficulty controlling the habit. When not using, the person functions normally."
+151,Autism spectrum disorder with profound intellectual disability,0.336,0.261,0.418,
+152,Vesicovaginal fistula,0.342,0.227,0.478,"has an abnormal opening between the bladder and the vagina, which makes her unable to control urinating. The woman is anxious and depressed."
+153,"ME/CFS, moderate (this site’s model)",0.35,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+154,"Intellectual disability, profound and Iodine-deficiency goiter",0.358,0.252,0.475,
+155,"Alcohol use disorder, moderate",0.373,0.248,0.508,"drinks a lot, gets drunk almost every week and has great difficulty controlling the urge to drink. Drinking and recovering cause great difficulty in daily activities, sleep loss, and fatigue."
+156,"Dementia, moderate",0.377,0.252,0.508,"has memory problems and confusion, feels disoriented, at times hears voices that are not real, and needs help with some daily activities."
+157,"Major depressive disorder, moderate episode",0.396,0.267,0.531,"has constant sadness and has lost interest in usual activities. The person has some difficulty in daily life, sleeps badly, has trouble concentrating, and sometimes thinks about harming himself (or herself)."
+158,"Motor impairment, severe",0.402,0.268,0.545,"is unable to move around without help, and is not able to lift or hold objects, get dressed or sit upright."
+159,"Disfigurement, level 3",0.405,0.275,0.546,"has an obvious physical deformity that makes others uncomfortable, which causes the person to avoid social contact, feel worried, sleep poorly, and think about suicide."
+160,"COPD and other chronic respiratory problems, severe",0.408,0.273,0.556,"has cough, wheezing and shortness of breath all the time. The person has great difficulty walking even short distances or climbing any stairs, feels tired when at rest, and is anxious."
+161,"Tuberculosis, HIV infected",0.408,0.274,0.549,"has a persistent cough and fever, shortness of breath, night sweats, weakness and fatigue and severe weight loss."
+162,"Infectious disease, acute episode, severe and abdominopelvic problem, severe",0.413,0.296,0.541,
+163,"Acute myocardial infarction, days 1-2",0.432,0.288,0.579,"has severe chest pain that becomes worse with any physical activity,. The person feels nauseous, short of breath, and very anxious."
+164,"Severe COPD and other chronic respiratory, with mild heart failure",0.432,0.3,0.577,
+165,"Headache, migraine",0.441,0.294,0.588,"has severe, throbbing head pain and nausea that cause great difficulty in daily activities and sometimes confine the person to bed. Moving around, light, and noise make it worse."
+166,"Dementia, severe",0.449,0.304,0.595,has complete memory loss; no longer recognizes close family members; and requires help with all daily activities.
+167,"Severe COPD and other chronic respiratory, with moderate heart failure",0.45,0.315,0.597,
+168,"Cancer, metastatic",0.451,0.307,0.6,"has severe pain, extreme fatigue, weight loss and high anxiety."
+169,"Multiple sclerosis, moderate",0.463,0.313,0.613,"needs help walking, has difficulty with writing and arm coordination, has loss of vision in one eye and cannot control urinating."
+170,Cocaine dependence,0.479,0.324,0.634,"uses cocaine and has difficulty controlling the habit. The person sometimes has mood swings, anxiety, paranoia, hallucinations and sleep problems, and has some difficulty in daily activities."
+171,Amphetamine dependence,0.486,0.329,0.637,"uses stimulants (drugs) and has difficulty controlling the habit. The person sometimes has depression, hallucinations and mood swings, and has difficulty in daily activities."
+172,"Bipolar disorder, manic episode",0.492,0.341,0.646,"is hyperactive, hears and believes things that are not real, and engages in impulsive and aggressive behavior that endanger the person and others."
+173,Rectovaginal fistula,0.501,0.339,0.657,"has an abnormal opening between her vagina and rectum causing flatulence and feces to escape through the vagina. The person gets infections in her vagina, and has pain when urinating."
+174,"Severe COPD and other chronic respiratory, with severe heart failure",0.512,0.365,0.666,
+175,"Anxiety disorders, severe",0.523,0.362,0.677,"constantly feels very anxious and worried, which makes it difficult to concentrate, remember things and sleep. The person has lost pleasure in life and thinks about suicide."
+176,"Terminal phase, with medication (for cancers, end-stage kidney/liver disease)",0.54,0.377,0.687,"has lost a lot of weight and regularly uses strong medication to avoid constant pain. The person has no appetite, feels nauseous, and needs to spend most of the day in bed."
+177,Worry about the diagnosis; long-term consequences due to stroke; severe abdominopelvic problem,0.541,0.39,0.685,
+178,"Motor plus cognitive impairments, severe",0.542,0.374,0.702,"cannot move around without help, and cannot lift or hold objects, get dressed or sit upright. The person also has very low intelligence, speaks few words, and needs constant supervision and help with all daily activities."
+179,"ME/CFS, severe (this site’s model)",0.55,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+180,"Epilepsy, seizures >= once a month",0.552,0.375,0.71,"has sudden seizures one or more times each month, with violent muscle contractions and stiffness, loss of consciousness, and loss of urine or bowel control. Between seizures the person has memory loss and difficulty concentrating."
+181,"Stroke, long-term consequences, severe",0.552,0.377,0.707,"is confined to bed or a wheelchair, has difficulty speaking and depends on others for feeding, toileting and dressing."
+182,"Terminal phase, without medication (for cancers, end-stage kidney/liver disease)",0.569,0.389,0.727,"has lost a lot of weight and has constant pain. The person has no appetite, feels nauseous, and needs to spend most of the day in bed."
+183,"Alcohol use disorder, severe",0.57,0.396,0.732,"gets drunk almost every day and is unable to control the urge to drink. Drinking and recovering replace most daily activities. The person has difficulty thinking, remembering and communicating, and feels constant pain and fatigue."
+184,"End-stage renal disease, on dialysis",0.571,0.398,0.725,"is tired and has itching, cramps, headache, joint pains and shortness of breath. The person needs intensive medical care every other day lasting about half a day."
+185,"Parkinson’s disease, severe",0.575,0.396,0.73,"has severe tremors and moves very slowly, which causes great difficulty in walking and daily activities. The person falls easily and has a lot of difficulty talking, swallowing, sleeping, and remembering things."
+186,"Disfigurement, level 3, with itch/pain",0.576,0.401,0.731,"has an obvious physical deformity that is very painful and itchy. The physical deformity makes others uncomfortable, which causes the person to avoid social contact, feel worried, sleep poorly, and think about suicide."
+187,"Musculoskeletal problems, generalized, severe",0.581,0.403,0.739,"has severe, constant pain and deformity in most joints, causing difficulty moving around, getting up and down, eating, dressing, lifting, carrying and using the hands. The person often feels sadness, anxiety and extreme fatigue."
+188,"AIDS, not receiving antiretroviral treatment",0.582,0.406,0.743,"has severe weight loss, weakness, fatigue, cough and fever, and frequent infections, skin rashes and diarrhea."
+189,"Schizophrenia, residual state",0.588,0.411,0.754,"hears and sees things that are not real and has trouble communicating. The person can be forgetful, has difficulty with daily activities, and thinks about hurting himself (or herself)."
+190,"Stroke, long-term consequences, severe plus cognition problems",0.588,0.411,0.744,"is confined to bed or a wheelchair, depends on others for feeding, toileting and dressing, and has difficulty speaking, thinking clearly and remembering things."
+191,Moderate abdominal pain and severe epilepsy,0.602,0.427,0.753,
+192,"Major depressive disorder, severe episode",0.658,0.477,0.807,"has overwhelming, constant sadness and cannot function in daily life. The person sometimes loses touch with reality and wants to harm or kill himself (or herself)."
+193,Heroin and other opioid dependence,0.697,0.51,0.843,"uses heroin daily and has difficulty controlling the habit. When the effects wear off, the person feels severe nausea, agitation, vomiting and fever. The person has a lot of difficulty in daily activities."
+194,"ME/CFS, very severe (this site’s model)",0.71,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+195,"Multiple sclerosis, severe",0.719,0.534,0.858,"has slurred speech and difficulty swallowing. The person has weak arms and hands, very limited and stiff leg movement, has loss of vision in both eyes and cannot control urinating."
+196,"Schizophrenia, acute state",0.778,0.606,0.9,"hears and sees things that are not real and is afraid, confused, and sometimes violent. The person has great difficulty with communication and daily activities, and sometimes wants to harm or kill himself (or herself)."

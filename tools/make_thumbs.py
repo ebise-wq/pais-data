@@ -3,7 +3,7 @@
 The cards are landscape, so the pictures use the charts' landscape shape (v92, user's request).
 Interactive pages: the largest chart (svg or canvas) inside the page's first downloadable panel ([data-dl]), as the
 browser draws it on a desktop-wide window (charts draw landscape there); catalog "thumb": {"dl": "<data-dl name>"}
-picks another panel and "whole": true takes the whole panel. PNG pages: the first chart (its landscape copy in
+picks another panel and "whole": true takes the whole panel; "clip": [selector, width, height] takes the top of a long list in it. PNG pages: the first chart (its landscape copy in
 <folder>/wide/ if the chart has one), without its title and credit rows. Run after a chart changes, then rebuild:
 
     python3 -I tools/build_catalog.py && python3 -I tools/make_thumbs.py && python3 -I tools/build_catalog.py
@@ -82,7 +82,10 @@ const { chromium } = require('playwright');
     const el = j.dl ? await p.$(`[data-dl="${j.dl}"]`) : await p.$('[data-dl]');
     if (!el) { console.log('no panel', j.id); continue; }
     let t = el;
-    if (!j.whole) {
+    if (j.clip) {  // [selector, width, height]: the top of a long HTML list
+      t = await el.$(j.clip[0]);
+      await t.evaluate((n, c) => { n.style.cssText += `;width:${c[1]}px;height:${c[2]}px;max-height:none;overflow:hidden`; }, j.clip);
+    } else if (!j.whole) {
       let best = null, area = 0;
       for (const c of await el.$$('svg, canvas')) { const bb = await c.boundingBox(); if (bb && bb.width * bb.height > area) { area = bb.width * bb.height; best = c; } }
       if (best) t = best;
@@ -105,7 +108,7 @@ def main():
         if th.get("file"):
             from_png(th["file"]).save(f"{OUT}/{s['id']}.png", optimize=True)
         elif s.get("interactive"):
-            jobs.append({"id": s["id"], "out": s["id"], "dl": th.get("dl"), "whole": bool(th.get("whole"))})
+            jobs.append({"id": s["id"], "out": s["id"], "dl": th.get("dl"), "whole": bool(th.get("whole")), "clip": th.get("clip")})
         else:
             charts = [c for c in s.get("charts", []) if not c.get("old")]
             if charts:

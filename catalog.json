@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 173 other diseases.",
-  "page_version": 149,
+  "page_version": 150,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -718,6 +718,60 @@
       }
     },
     {
+      "id": "disability-weights",
+      "title": "How disabling is each disease? GBD disability weights",
+      "folder": "disability_weights/",
+      "readme": "disability_weights/README.md",
+      "finding": [
+        "A *disability weight* says how much health a person loses while living with a disease. It runs from 0 (full health) to 1 (as bad as death).",
+        "Disease burden is built on these weights: a year lived with a weight of 0.2 counts as *0.2 years of healthy life lost*. Years lost to early death are added to that.",
+        "Most diseases have several weights, from their lightest to their heaviest state. The dot shows the *average patient*."
+      ],
+      "how": [
+        [
+          "Health states",
+          "the Global Burden of Disease study (GBD) splits each disease into states, such as mild, moderate and severe. Each state has its own weight."
+        ],
+        [
+          "Average patient",
+          "all healthy years lost to living with the disease, divided by the number of people who have it (whole world, 2021). People without symptoms count too."
+        ],
+        [
+          "Which diseases",
+          "the 173 diseases on the research vs burden page, plus ME/CFS and long COVID. Aortic aneurysm has no weight, because GBD only counts deaths from it."
+        ],
+        [
+          "ME/CFS and long COVID",
+          "GBD has no weight for ME/CFS. Those numbers, and the long COVID average, come from Rozendal, 2026. ME/CFS burden model."
+        ]
+      ],
+      "charts": [],
+      "data": [
+        {
+          "file": "disability_weights/disability_weights_gbd2021.csv",
+          "about": "One row per disease: average weight per patient, people living with it and years lived with disability (world, 2021), lowest and highest weight of its health states, and the ids of those states.",
+          "script": "disability_weights/build.py"
+        },
+        {
+          "file": "disability_weights/health_states_gbd2021.csv",
+          "about": "One row per health state: name, disability weight with its 95% range, and the description used in the GBD surveys.",
+          "script": "disability_weights/build.py"
+        }
+      ],
+      "interactive": {
+        "html": "disability_weights/weights_interactive.html",
+        "data": {
+          "rows": "disability_weights/disability_weights_gbd2021.csv",
+          "states": "disability_weights/health_states_gbd2021.csv"
+        },
+        "charts": 1
+      },
+      "thumb": {
+        "dl": "disability-weights",
+        "clip": [".dwt-scroll", 560, 345]
+      }
+    },
+    {
       "id": "global-burden",
       "title": "Global ME/CFS burden",
       "folder": "global_burden/",
@@ -1025,7 +1079,7 @@
       "lead": "global-burden",
       "sections": [
         "global-burden",
-        "pais-burden"
+        "pais-burden", "disability-weights"
       ]
     },
     {
