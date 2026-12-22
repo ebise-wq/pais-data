@@ -388,10 +388,12 @@ def chart_id(c):
     return "c-" + os.path.splitext(os.path.basename(c["file"]))[0]
 
 
-def chart_card(c, bare=False, wide_ok=False):
+def chart_card(c, bare=False, wide_ok=False, intro=False):
     """A chart with its title, caption and links; bare=True (overview) shows the image and switches only.
-    wide_ok: the overview's main chart, which also uses its landscape copy on desktop."""
+    wide_ok: the overview's main chart, which also uses its landscape copy on desktop.
+    intro: show the chart's "intro" also when bare (country pages)."""
     f = c["file"]
+    lead = f'\n        <p class="intro">{e(c["intro"])}</p>' if c.get("intro") and (intro or not bare) else ""
     script = link(BLOB + c["script"], "Script") if c.get("script") else ""
     solid = c.get("solid")
     wide = c.get("wide") and (not bare or wide_ok)   # landscape copies on desktop topic pages
@@ -429,7 +431,7 @@ def chart_card(c, bare=False, wide_ok=False):
         yrs = {k: yrs[k] for _, x, _ in v for k in (x, wide_of(x)) if k in yrs}
         wide_attrs += f' data-years="{e(json.dumps(yrs, ensure_ascii=False, separators=(",", ":")))}"'
     return f"""
-      <figure class="chart" id="{e(chart_id(c))}"{views}{wide_attrs}>{toggle}{sticky_strip(c)}
+      <figure class="chart" id="{e(chart_id(c))}"{views}{wide_attrs}>{lead}{toggle}{sticky_strip(c)}
         <button class="chart-img" type="button" data-full="{e(IMG_BASE + f)}"{solid_attr} data-title="{e(c['title'])}" aria-label="Open {e(c['title'])} full size">
           {f'<picture><source media="{WIDE_MQ}" srcset="{e(IMG_BASE + wide_of(f))}"{dims(wide_of(f))}>' if wide else ""}<img src="{e(IMG_BASE + f)}"{dims(f)} alt="{e(c['title'])}" loading="lazy" decoding="async">{"</picture>" if wide else ""}
         </button>{"" if bare else f"""
@@ -1166,6 +1168,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .finding p { margin: 0; }
 .finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
 .finding strong, .qa b { font-weight: 600; color: var(--strong); }
+/* One or two plain sentences under every panel's title (v139, user's request): what it shows and how to read it. Not on
+   the overview (kept clean) and not in downloads and link previews. */
+.intro { margin: 0.15rem 0 0.5rem; max-width: 66ch; font: 400 0.95rem/1.5 var(--f-body); color: var(--soft); }
+.bvr-card > .intro, .nfb-card > .intro, .fxa-card > .intro, .sxi-card > .intro { margin-left: 0.35rem; margin-right: 0.35rem; }
+.chart > .intro { margin: 0.85rem 1rem 0.1rem; }
+.overview .intro, .dl-sq .intro { display: none; }
 .qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
 .finding + .qa { margin-top: -0.5rem; }
 .qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
@@ -1462,7 +1470,7 @@ window.srcHTML = function (t) {
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.intro,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
@@ -2119,6 +2127,7 @@ def country_panel(r):
     short = ", ".join(v for k, v in src)
     return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v3">
     <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
+    <p class="intro">How many people are ill, and how much research there is on their illness. Patient numbers are estimates from a model.</p>
     <div class="cp-grid">
     {"".join(blocks)}
     </div>
@@ -2176,6 +2185,7 @@ def country_body(r):
   {country_panel(r)}
   <section class="cp-sec" data-foot data-foot-source="{e(MODEL_CITE)}">
     <h2>How the two overlap</h2>
+    <p class="intro">Some people with long COVID also meet the criteria for ME/CFS. They are where the circles overlap.</p>
     <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
     <div class="cp-eu" data-eu="p">
     {euler_svg(me, post, lc)}
@@ -2212,7 +2222,7 @@ def country_body(r):
     if os.path.exists(amounts) and "funding-time" in SEC:
         c0 = next(c for c in SEC["funding-time"]["charts"] if c["file"].startswith("funding_over_time/amounts_"))
         c = dict(c0, file=amounts, toggle=[], title=f"ME/CFS + long COVID funding, {r['country']}")
-        parts.append(f'  <section class="cp-frag cp-png">{chart_card(c, bare=True, wide_ok=True)}\n  <p class="cp-more">{page_link("funding-time", "Funding over time, US, Netherlands and EU →")}</p></section>')
+        parts.append(f'  <section class="cp-frag cp-png">{chart_card(c, bare=True, wide_ok=True, intro=True)}\n  <p class="cp-more">{page_link("funding-time", "Funding over time, US, Netherlands and EU →")}</p></section>')
     parts.append(f"""  <details class="cp-cav"><summary>Caveats</summary><ul>
     <li>Patient numbers are estimates from a model, not counts. The ranges show how uncertain they are.</li>
     <li>The severity split is the same in every country (UK and European patient surveys); long COVID's comes from the UK's ONS survey.</li>

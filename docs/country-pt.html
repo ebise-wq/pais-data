@@ -383,6 +383,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .finding p { margin: 0; }
 .finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
 .finding strong, .qa b { font-weight: 600; color: var(--strong); }
+/* One or two plain sentences under every panel's title (v139, user's request): what it shows and how to read it. Not on
+   the overview (kept clean) and not in downloads and link previews. */
+.intro { margin: 0.15rem 0 0.5rem; max-width: 66ch; font: 400 0.95rem/1.5 var(--f-body); color: var(--soft); }
+.bvr-card > .intro, .nfb-card > .intro, .fxa-card > .intro, .sxi-card > .intro { margin-left: 0.35rem; margin-right: 0.35rem; }
+.chart > .intro { margin: 0.85rem 1rem 0.1rem; }
+.overview .intro, .dl-sq .intro { display: none; }
 .qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
 .finding + .qa { margin-top: -0.5rem; }
 .qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
@@ -664,6 +670,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   </header>
   <div class="cp-panel" data-dl="mecfs-pt" data-dl-square-width="800" data-dl-source="People: Rozendal, 2026. ME/CFS burden model." data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v3">
     <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">🇵🇹</span> ME/CFS in Portugal <small>and long COVID · 2026</small></span></h2>
+    <p class="intro">How many people are ill, and how much research there is on their illness. Patient numbers are estimates from a model.</p>
     <div class="cp-grid">
     <div class="cp-b">
       <div class="cp-l">People with ME/CFS</div>
@@ -722,6 +729,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 })();</script>
   <section class="cp-sec" data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h2>How the two overlap</h2>
+    <p class="intro">Some people with long COVID also meet the criteria for ME/CFS. They are where the circles overlap.</p>
     <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
     <div class="cp-eu" data-eu="p">
     <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of people: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
@@ -811,6 +819,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       </div>
     </div>
     <h3 id="mcc-title">ME/CFS papers by country</h3>
+      <p class="intro">Which countries publish the research on ME/CFS, and how that has changed over time.</p>
     
     <div class="mcc-plot" id="mcc-plot"></div>
     <div class="mcc-leg" id="mcc-leg"></div>
@@ -1088,6 +1097,7 @@ render();
         <button type="button" data-v="budget">Budget</button><button type="button" data-v="ratio">Output per budget</button>
       </div>
       <h3 class="fnd-title"></h3>
+      <p class="intro">How much governments spend on biomedical research, and which countries get the most papers and citations for that money.</p>
       <p class="fnd-sub"></p>
       <div class="fnd-bar-row fnd-opts"></div>
       <div class="fnd-legend"></div>
@@ -1096,6 +1106,7 @@ render();
     </div>
     <div class="fnd-card" data-card="scat" data-dl="funding-output-vs-budget" data-dl-skip=".fnd-opts,.fnd-tip" data-dl-source="budgets: Eurostat GBARD and national sources; papers and citations: SCImago (Scopus)" data-foot-source="Eurostat, national budgets, SCImago" data-dl-ver="v10">
       <h3 class="fnd-title"></h3>
+      <p class="intro">Each flag is a country. Above the line means more output than usual for that budget, and below the line means less.</p>
       <p class="fnd-sub"></p>
       <div class="fnd-bar-row fnd-opts"></div>
       <div class="fnd-legend"></div>
@@ -1505,7 +1516,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v137 · built 2026-12-21</span>
+  <span class="ver">v139 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1678,7 +1689,7 @@ window.srcHTML = function (t) {
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.intro,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };

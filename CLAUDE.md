@@ -70,6 +70,11 @@
   English for outsiders: say "trend line", "years of healthy life lost"; no rule numbers, file names or random seeds. Text is
   soft grey-green (`--soft`, first line `--soft-2`, bold `--strong`), never near-white `--ink` (headings only). Caveats in
   fragments are a `.qa` block: each caveat a question that opens.
+- Panel introductions (v139, user's request): every panel has `<p class="intro">` right under its title: one or two plain
+  sentences on what it shows and how to read it, true for every switch setting. PNG charts take it from `"intro"` in
+  `catalog.json`, above the switches. A new panel needs one too. Hidden on the overview (kept clean), in downloads and in
+  link previews. The `*-sub` line after it stays the short technical line (units, period). The global model page uses its
+  own `.lede` lines for sections.
 - Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
   user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
   accent colour.

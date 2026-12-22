@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/funding.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/funding.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Public biomedical R&D funding and output, 2024", "description": "Countries with bigger biomedical research budgets publish more papers, but not in proportion. Portugal publishes the most for its budget. Japan and the US publish the least. This is a rough signal, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.", "url": "https://data.howtosolveadisease.org/funding.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-21", "distribution": [{"@type": "DataDownload", "name": "biomedical_rnd_2024.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding/biomedical_rnd_2024.csv", "encodingFormat": "text/csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Public biomedical R&D funding and output, 2024", "description": "Countries with bigger biomedical research budgets publish more papers, but not in proportion. Portugal publishes the most for its budget. Japan and the US publish the least. This is a rough signal, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.", "url": "https://data.howtosolveadisease.org/funding.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-22", "distribution": [{"@type": "DataDownload", "name": "biomedical_rnd_2024.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding/biomedical_rnd_2024.csv", "encodingFormat": "text/csv"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -383,6 +383,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .finding p { margin: 0; }
 .finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
 .finding strong, .qa b { font-weight: 600; color: var(--strong); }
+/* One or two plain sentences under every panel's title (v139, user's request): what it shows and how to read it. Not on
+   the overview (kept clean) and not in downloads and link previews. */
+.intro { margin: 0.15rem 0 0.5rem; max-width: 66ch; font: 400 0.95rem/1.5 var(--f-body); color: var(--soft); }
+.bvr-card > .intro, .nfb-card > .intro, .fxa-card > .intro, .sxi-card > .intro { margin-left: 0.35rem; margin-right: 0.35rem; }
+.chart > .intro { margin: 0.85rem 1rem 0.1rem; }
+.overview .intro, .dl-sq .intro { display: none; }
 .qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
 .finding + .qa { margin-top: -0.5rem; }
 .qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
@@ -759,6 +765,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
         <button type="button" data-v="budget">Budget</button><button type="button" data-v="ratio">Output per budget</button>
       </div>
       <h3 class="fnd-title"></h3>
+      <p class="intro">How much governments spend on biomedical research, and which countries get the most papers and citations for that money.</p>
       <p class="fnd-sub"></p>
       <div class="fnd-bar-row fnd-opts"></div>
       <div class="fnd-legend"></div>
@@ -767,6 +774,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     </div>
     <div class="fnd-card" data-card="scat" data-dl="funding-output-vs-budget" data-dl-skip=".fnd-opts,.fnd-tip" data-dl-source="budgets: Eurostat GBARD and national sources; papers and citations: SCImago (Scopus)" data-foot-source="Eurostat, national budgets, SCImago" data-dl-ver="v10">
       <h3 class="fnd-title"></h3>
+      <p class="intro">Each flag is a country. Above the line means more output than usual for that budget, and below the line means less.</p>
       <p class="fnd-sub"></p>
       <div class="fnd-bar-row fnd-opts"></div>
       <div class="fnd-legend"></div>
@@ -1218,7 +1226,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v137 · built 2026-12-21</span>
+  <span class="ver">v139 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1391,7 +1399,7 @@ window.srcHTML = function (t) {
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.intro,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };

@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/global-burden.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/global-burden.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-21", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-22", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -383,6 +383,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .finding p { margin: 0; }
 .finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
 .finding strong, .qa b { font-weight: 600; color: var(--strong); }
+/* One or two plain sentences under every panel's title (v139, user's request): what it shows and how to read it. Not on
+   the overview (kept clean) and not in downloads and link previews. */
+.intro { margin: 0.15rem 0 0.5rem; max-width: 66ch; font: 400 0.95rem/1.5 var(--f-body); color: var(--soft); }
+.bvr-card > .intro, .nfb-card > .intro, .fxa-card > .intro, .sxi-card > .intro { margin-left: 0.35rem; margin-right: 0.35rem; }
+.chart > .intro { margin: 0.85rem 1rem 0.1rem; }
+.overview .intro, .dl-sq .intro { display: none; }
 .qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
 .finding + .qa { margin-top: -0.5rem; }
 .qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
@@ -1209,6 +1215,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   <div class="dists">
     <div class="panel" data-dl="global-mecfs-people" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-casesLabel">People living with it</div>
+      <p class="intro">How many people are ill. This is an estimate, so the range matters as much as the number.</p>
       <div class="big"><span class="n" id="gme-casesN"></span><span class="u" id="gme-casesU"></span></div>
       <div class="range" id="gme-casesR"></div>
       <svg class="gme-chart" id="gme-hCases" role="img" aria-label="Distribution of people living with ME/CFS"></svg>
@@ -1217,6 +1224,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
     </div>
     <div class="panel" data-dl="global-mecfs-dalys" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-dalyLabel">Disease burden per year</div>
+      <p class="intro">How many years of healthy life they lose each year, to illness and early death.</p>
       <div class="big"><span class="n" id="gme-dalyN"></span><span class="u" id="gme-dalyU"></span></div>
       <div class="range" id="gme-dalyR"></div>
       <svg class="gme-chart" id="gme-hDaly" role="img" aria-label="Distribution of disability-adjusted life years"></svg>
@@ -1228,6 +1236,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   <div id="gme-results" class="stack">
   <section id="gme-splitSec" data-dl="global-mecfs-where-cases-come-from" data-dl-title="" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.8" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h2 id="gme-splitTitle">Where the cases come from</h2>
+    <p class="intro">Which groups of patients make up the total, and how large each one is.</p>
     <div class="split" id="gme-split"></div>
     <div class="legend" id="gme-legend"></div>
     <p class="lede" id="gme-splitLede"></p>
@@ -1245,6 +1254,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   </div>
 
   <section id="gme-countries" hidden data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8">
+    <p class="intro">The same estimate for 24 rich countries, one by one.</p>
     <p class="lede" id="gme-ctryLede"></p>
     <div class="ctab" id="gme-ctryTable"></div>
     <div class="note" id="gme-ctryNote"></div>
@@ -1255,7 +1265,8 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
       <h2>How the estimate is built</h2>
       <p class="lede">Nobody has counted people with ME/CFS worldwide. So the model starts from the best studies in a few countries and corrects them step by step. Each correction is a range, not a single number. The computer draws from all the ranges 300,000 times, which gives the spread you see in the charts.</p>
       <p class="lede">Each step is marked <span class="tag d">data</span>, <span class="tag j">judgement</span> or <span class="tag dj">data + judgement</span>.</p>
-      <div class="panel gfl-panel" data-dl="mecfs-model-flowchart" data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8"><h3 class="gfl-h">The model at a glance</h3><p class="gfl-sub" id="gme-flowSub"></p><div class="gfl" id="gme-flow" role="figure" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></div></div>
+      <div class="panel gfl-panel" data-dl="mecfs-model-flowchart" data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.8"><h3 class="gfl-h">The model at a glance</h3>
+      <p class="intro">How the model gets from everyone alive to the number of people who are ill.</p><p class="gfl-sub" id="gme-flowSub"></p><div class="gfl" id="gme-flow" role="figure" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></div></div>
       <p class="flow-cap" id="gme-flowCap"></p>
     </section>
 
@@ -1290,6 +1301,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
 
     <section id="gme-routes" class="anchor">
       <h2>Averaging the two post-COVID ME routes</h2>
+      <p class="lede">The two routes start from different studies and give different answers. This shows how far apart they are.</p>
       <div id="gme-routeCmp"></div>
       <div class="callout" id="gme-routeNote"></div>
       <div class="callout" id="gme-overviewNote"></div>
@@ -1344,6 +1356,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
 
     <section id="gme-checksec" class="anchor">
       <h2>Checks against other evidence</h2>
+      <p class="lede">How the model’s results compare with other studies.</p>
       <div id="gme-checks"></div>
     </section>
 
@@ -2249,7 +2262,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v137 · built 2026-12-21</span>
+  <span class="ver">v139 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -2422,7 +2435,7 @@ window.srcHTML = function (t) {
     }, "image/png");
   }
   function generic(root, fmt) {
-    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var d = root.dataset, skip = ".dl,.intro,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
     var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
