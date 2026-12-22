@@ -1,11 +1,11 @@
 <!-- Second list on the "Diseases with a fix" page: the other diseases, ranked by shortfall, with the 28 that have a fix
      left out of the list. Same trend line and numbers as the research vs burden page (common worldwide trend), so a
      disease has one shortfall across the site. Styles are in fix_card.html, on the same page; ids start with fxa-r. -->
-<div class="fxa-card" id="fxa-r" data-m="papers" data-dl="shortfalls-without-fix-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v1">
+<div class="fxa-card" id="fxa-r" data-m="papers" data-dl="shortfalls-without-fix-papers" data-dl-square-width="700" data-dl-skip=".fxa-seg,.fxa-tip" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023." data-dl-ver="v2">
   <h3>Research shortfall of the other diseases</h3>
   <p class="fxa-sub" id="fxa-rs"></p>
   <div class="fxa-seg" role="group" aria-label="Papers or trials"><button type="button" data-m="papers">Papers</button><button type="button" data-m="trials">Trials</button></div>
-  <div class="fxa-legend"><span><i style="background:#9fd8b5"></i>Common worldwide</span><span><i style="background:#7fb2f0"></i>Mainly low-income regions</span><span><i style="background:#f2b880"></i>ME/CFS</span></div>
+  <div class="fxa-legend" id="fxa-rl"></div>
   <div class="fxa-plot fxa-scroll" id="fxa-rp"></div>
 </div>
 <script>
@@ -25,15 +25,18 @@ const sfCol=v=>v>=1.05?'#f28e80':v<0.95?'#9fd8b5':C.ink2;
 // the diseases without a fix, and of the ME/CFS and long COVID groups only All ME/CFS
 const ALL=ROWS.filter(r=>!r[5]&&(r[2]==='c'||r[1]==='All ME/CFS')).map(r=>({label:r[0],short:r[2]==='c'?r[1]:'ME/CFS',me:r[2]!=='c',low:r[3],d:r[4],
   papers:r[7]&&{n:r[6],t:r[7][0],sf:r[7][1],p5:r[7][2],p95:r[7][3]},trials:r[9]&&{n:r[8],t:r[9][0],sf:r[9][1],p5:r[9][2],p95:r[9][3]}}));
+const LG=window.fxaLegend('fxa-rl',[{k:'com',c:C.com,t:'Common worldwide'},{k:'low',c:C.low,t:'Mainly low-income regions'},{k:'me',c:C.me,t:'ME/CFS',blend:C.com}],()=>draw());
+const cat=o=>o.me?'me':o.low?'low':'com';
 const hide=()=>card.querySelectorAll('.fxa-tip').forEach(t=>{t.style.display='none';});
 function draw(){
   const m=card.dataset.m,W=host.clientWidth;if(!W)return;const sc=host.scrollTop;host.innerHTML='';
   const sq=!!card.closest('.dl-sq'),narrow=W<520,fs=sq?16.5:(narrow?14:14.5);
   card.querySelectorAll('.fxa-seg button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   card.dataset.dl='shortfalls-without-fix-'+m;
-  const full=ALL.filter(o=>o[m]).sort((a,b)=>b[m].sf-a[m].sf);full.forEach((o,i)=>{o.rk=i+1;});
+  const N=ALL.filter(o=>o[m]).length,full=ALL.filter(o=>o[m]&&LG[cat(o)]!=='off').sort((a,b)=>b[m].sf-a[m].sf);full.forEach((o,i)=>{o.rk=i+1;});
   const rows=sq?full.slice(0,15):full;
-  if(sub)sub.textContent=`Without the 28 that have a fix. ${m==='papers'?'Papers':'Trials'} a year: predicted ÷ actual. ${sq?'Top 15 of '+full.length:'All '+full.length}. Bars: 90% range.`;
+  if(sub)sub.textContent=`Without the 28 that have a fix. ${m==='papers'?'Papers':'Trials'} a year: predicted ÷ actual. ${rows.length===N?'All '+N:(sq&&full.length>15?'Top 15 of '+full.length:full.length+' of '+N)}. Bars: 90% range.`;
+  if(!rows.length)return;
   const hd=document.createElement('div');hd.className='fxa-hdr';hd.style.height='28px';hd.style.marginBottom='-28px';host.appendChild(hd);
   const hs=el('svg',{width:W,height:28,viewBox:`0 0 ${W} 28`,'aria-hidden':'true'},hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall of the ${full.length} diseases without a fix`},host);
@@ -55,18 +58,18 @@ function draw(){
   hide();card.querySelectorAll('.fxa-tip').forEach(t=>t.remove());
   const tip=document.createElement('div');tip.className='fxa-tip';card.appendChild(tip);
   rows.forEach((o,i)=>{
-    const p=o[m],c=o.me?C.me:o.low?C.low:C.com,cy=ys[i]+rh[i]/2,ls=lines[i],lh=fs+2,ty0=cy-(ls.length-1)*lh/2+fs*.35;
+    const p=o[m],hi=o.me&&LG.me==='on',c=hi?C.me:o.low?C.low:C.com,cy=ys[i]+rh[i]/2,ls=lines[i],lh=fs+2,ty0=cy-(ls.length-1)*lh/2+fs*.35;
     const rk=el('text',{x:rkW-4,y:cy+fs*.35,'text-anchor':'end','font-size':13},svg);rk.textContent=o.rk;
-    ls.forEach((ln,k)=>{const t=el('text',{x:rkW+nameW+6,y:ty0+k*lh,'text-anchor':'end','font-size':fs,'font-weight':o.me?600:400},svg);t.textContent=ln;t.style.fill=o.me?C.ink:C.ink2;});
+    ls.forEach((ln,k)=>{const t=el('text',{x:rkW+nameW+6,y:ty0+k*lh,'text-anchor':'end','font-size':fs,'font-weight':hi?600:400},svg);t.textContent=ln;t.style.fill=hi?C.ink:C.ink2;});
     el('line',{x1:x(p.p95),x2:x(p.p5),y1:cy,y2:cy,stroke:c,'stroke-width':6,opacity:.38,'stroke-linecap':'round'},svg);
     el('circle',{cx:x(p.sf),cy,r:5,fill:c,stroke:C.bg,'stroke-width':1},svg);
-    const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':o.me?700:500},svg);v.textContent=fX(p.sf);v.style.fill=sfCol(p.sf);
+    const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':hi?700:500},svg);v.textContent=fX(p.sf);v.style.fill=sfCol(p.sf);
     const hr=el('rect',{x:0,y:ys[i],width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     hr.addEventListener('click',()=>{
       const unit=m==='papers'?'Papers':'Trials';
       tip.innerHTML=`<b>${esc(o.label)}</b><span>Burden:</span> ${fD(o.d)} DALYs<br><span>${unit} a year:</span> ${fN(p.n)} <span>(trend ${fN(p.t)})</span><br>`+
         `<span>Shortfall:</span> <em style="font-style:normal;font-weight:600;color:${sfCol(p.sf)}">${fX(p.sf)}</em> <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span><br>`+
-        `<span>Rank:</span> ${o.rk} <span>of ${full.length} without a fix</span>`;
+        `<span>Rank:</span> ${o.rk} <span>of ${full.length}${full.length<N?' shown':' without a fix'}</span>`;
       tip.style.display='block';const cr=card.getBoundingClientRect(),hb=host.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
       const py=hb.top-cr.top+cy-host.scrollTop,up=py-h-12,dn=py+16;
       tip.style.left=Math.max(2,Math.min(card.clientWidth-w-2,hb.left-cr.left+x(p.sf)-w/2))+'px';

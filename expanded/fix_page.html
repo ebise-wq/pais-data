@@ -32,6 +32,23 @@
 @media (min-width: 700px) { .fxa-text th, .fxa-text td { padding: 0.4rem 0.7rem; }
   .fxa-text td:not(:first-child) small { display: inline; font-size: inherit; margin-left: 0.3em; } }
 </style>
+<script>
+// Legends of the three charts on this page: tap an entry to hide or show it. "cycle" (ME/CFS) goes highlighted -> blended in
+// (the colour in `blend`, no bold) -> hidden, as on the research vs burden page. Returns the state per key: 'on', 'bl' or 'off'.
+window.fxaLegend=(id,items,redraw,hint)=>{
+  const h=document.getElementById(id),st={};
+  items.forEach(o=>{st[o.k]='on';const b=document.createElement(o.fixed?'span':'button');if(!o.fixed)b.type='button';
+    b.innerHTML=`<i class="${o.cls||''}" style="background:${o.cls==='ar'?'none':o.c}"></i>`;b.append(o.t);h.appendChild(b);
+    if(o.fixed)return;
+    const i=b.querySelector('i'),sync=()=>{const s=st[o.k];b.classList.toggle('off',s==='off');b.setAttribute('aria-pressed',String(s!=='off'));
+      if(o.blend){i.style.background=s==='bl'?o.blend:o.c;i.style.boxShadow=s==='bl'?`inset 0 0 0 2px ${o.c}`:'none';
+        b.title=({on:'highlighted',bl:'blended in',off:'hidden'})[s]+' (tap to change)';}};
+    b.addEventListener('click',()=>{const s=st[o.k];st[o.k]=o.blend?(s==='on'?'bl':s==='bl'?'off':'on'):s==='on'?'off':'on';
+      const y=h.getBoundingClientRect().top;sync();redraw();const dy=h.getBoundingClientRect().top-y;if(Math.abs(dy)>.5)window.scrollBy(0,dy);});
+    sync();});
+  if(hint){const s=document.createElement('span');s.className='tapnote';s.textContent='Tap to change what is shown';h.appendChild(s);}
+  return st;};
+</script>
 <div class="fxa-page">
 <div class="finding fxa-ex"><p id="fxa-ex"></p></div>
 <!-- include:expanded/fix_scatter.html -->

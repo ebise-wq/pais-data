@@ -1289,7 +1289,7 @@ function rank(id){
     const y0=ys[i],cy=y0+rh[i]/2;
     if(o.sep){el('line',{x1:0,x2:W,y1:y0+4,y2:y0+4,stroke:C.grid},svg);
       const t=el('text',{x:4,y:cy+8,'font-size':13,fill:C.muted},svg);t.textContent=filtered?'Other groups (rank among shown diseases + itself)':`Other groups (rank among the ${ncomp()} + itself)`;return;}
-    const p=o.p,r=p.r,c=col(r.kind),grp=r.kind==='m'||r.kind==='l';
+    const p=o.p,r=p.r,c=col(r.kind),grp=(r.kind==='m'||r.kind==='l')&&hl(r.kind);  // blended in: drawn like any other row
     const ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
     if(r.kind!=='h'){
       if(filtered){
@@ -2140,7 +2140,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v147 · built 2026-12-22</span>
+  <span class="ver">v148 · built 2026-12-22</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

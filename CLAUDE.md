@@ -242,6 +242,9 @@
   and by how much? For some the neglect is in research; where a fix exists, much of it is in delivery (getting it to
   people). E.g. measles is not neglected in R&D, though research on delivery may still be worthwhile. Don't write
   "the list was fixed beforehand" (it reads as the other "fix"); say "chosen before looking at any rates".
+- Interactive legends (user, v148: "nearly every panel should have" one): tap an entry to hide it; ME/CFS cycles
+  highlighted → blended in (the common colour, normal size, no bold, also in lists: `grp` needs `hl()`) → hidden. The fix
+  page's three charts share `window.fxaLegend()` (in `fix_page.html`).
 - Diseases with a fix (v121; moved to its own page in v144, user's request: "everything fix-related" on the separate
   page, because a beta tester didn't understand it): `expanded/fix_adjust.py` → `fix_adjusted_2021-2025.json`; page
   `expanded/fix_page.html` (section `fix-exists`, topic "How much research is there?"): a measles example (filled from the
@@ -249,7 +252,8 @@
   Trials and "Today / If the fix reached everyone", which slides the adjusted dots to their burden with a line back;
   burden 0 sits in a "0" lane; plotZoom; the x axis starts at the smallest burden shown and widens as the dots move,
   v145; ME/CFS is always named), the list `fix_card.html` (one colour, an arrow from today to if fixed; on
-  phones the name and "20× → 9.0×" share one line, the arrow below at full width, v147), the list `fix_rest.html` (v147,
+  phones each disease is a tile: name and "20× → 9.0×" on one line, its arrow close below, grid lines only behind the
+  arrow, v148), the list `fix_rest.html` (v147,
   user's request: the other 145 diseases and ME/CFS ranked with the 28 left out; same trend line, so one shortfall per
   disease across the site; the 28 stay in the main scatterplot, because redrawing the trend without them moves the others
   only 6–8% for papers, 5–14% for trials: typed in a caveat, recheck after a data change) and tables showing the "rich-country rate" as % of the world rate. The research
