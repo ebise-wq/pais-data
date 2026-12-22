@@ -1,11 +1,11 @@
 <!-- Interactive "PAIS disease burden and ME" model for the catalog pages.
-     tools/build_catalog.py inserts this into docs/index.html and docs/pais-burden.html. Long COVID and ME
+     tools/build_catalog.py inserts this into docs/index.html and docs/pais-burden.html. Long Covid and ME
      come from the ME/CFS burden model: __DATA__ is global_burden/pais_draws_<date>.json (medians and 2,000 linked
      draws for the Netherlands and the 24 high-income countries; the draws, key "d", reach the topic page only). The
      other groups' inputs, with their ranges, are in REGS below. The ranges panel is a small Monte Carlo over both. The ranges panel, the notes and the folded
      "Try your own assumptions" section between more:start and more:end show on the topic page only; without them the
      script uses the default values. The draws file is the newest global_burden/pais_draws_*.json (the build picks it),
-     so a rerun of the burden model updates Long COVID and ME here. Classes and ids start
+     so a rerun of the burden model updates Long Covid and ME here. Classes and ids start
      with pme- so they don't clash with the page or the other fragment. Fonts and colours come from the
      page's tokens. -->
 <style>
@@ -77,11 +77,11 @@
 .pme-ax span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pme-ax span:first-child { transform: none; } .pme-ax span:last-child { transform: translateX(-100%); }
 .pme-gd { }
-.pme-gd > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 7px 0 5px; align-items: baseline; }
-.pme-gd > summary .l2 { font-size: 0.85rem; color: var(--muted); padding-left: 32px; margin-top: 4px; }
+.pme-gd > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 8.2rem; gap: 0 12px; padding: 7px 0 5px; align-items: baseline; }
+.pme-gd > summary .l2 { font-size: 0.85rem; color: var(--muted); padding-left: 24px; margin-top: 4px; }
 .pme-gd > summary .v2 { font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; margin-top: 4px; }
 .pme-gd > summary .v2 small { color: var(--muted); font-size: 0.78rem; margin-left: 5px; }
-.pme-gd > summary .pme-trk.sub { margin-left: 32px; }
+.pme-gd > summary .pme-trk.sub { margin-left: 24px; }
 .pme-gd > summary::-webkit-details-marker, .pme-st > summary::-webkit-details-marker { display: none; }
 .pme-gd > summary .l::before, .pme-st > summary .l::before { content: "›"; display: inline-block; width: 14px; color: var(--muted); transition: transform 0.15s; }
 .pme-gd[open] > summary .l::before, .pme-st[open] > summary .l::before { transform: rotate(90deg); }
@@ -106,10 +106,12 @@
   .pme-st .x { text-align: left; padding-left: 14px; }
   .pme-steps { padding-left: 6px; }
 }
-.pme-tot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin-top: 10px; padding: 10px 0 4px; border-top: 1px solid rgba(233,239,233,0.45); align-items: baseline; }
+.pme-tot { display: grid; grid-template-columns: minmax(0, 1fr) 8.2rem; gap: 2px 12px; margin-top: 10px; padding: 10px 0 4px; border-top: 1px solid rgba(233,239,233,0.45); align-items: baseline; }
 .pme-tot .l { font: 600 1rem var(--f-display); padding-left: 14px; }
 .pme-tot .v { font: 600 1.05rem var(--f-display); text-align: right; font-variant-numeric: tabular-nums; }
 .pme-tot .v small { font: 400 0.82rem var(--f-body); color: var(--muted); margin-left: 6px; }
+.pme-sec { font: 600 1.1rem/1.3 var(--f-display); margin: 34px 0 0; }
+.pme-unit { margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pme-rg-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; margin: 10px 0 4px; }
 .pme-seg.sm button { font-size: 0.84rem; padding: 0.25rem 0.7rem; }
 .pme-fold { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
@@ -139,13 +141,13 @@
     </div>
   </div>
 
-  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="" data-dl-ver="v22" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <div class="pme-poster" id="pme-p1" data-dl="pais-burden" data-dl-square-width="860" data-dl-source="" data-dl-ver="v23" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3 id="pme-ttl">ME is about half of PAIS patients, but most of the PAIS disease burden</h3>
     <p class="pme-lede">Post-Acute Infection Syndromes · <span class="pme-where">24 high-income countries</span></p>
     <div class="pme-panels">
       <div class="pme-pn"><div class="pme-hd"><span class="pme-hl"><em id="pme-kN">–</em> of PAIS patients have ME</span><span class="pme-t" id="pme-tN"></span></div>
         <svg id="pme-vN" viewBox="0 0 380 304" role="img" aria-label="Euler diagram of PAIS patients by trigger and ME"></svg></div>
-      <div class="pme-pn"><div class="pme-hd"><span class="pme-hl"><em id="pme-kB">–</em> of the PAIS disease burden is ME, <span class="pme-nw"><em class="lc" id="pme-kL">–</em> is Long COVID</span></span><span class="pme-t">They overlap in post-COVID ME.<span id="pme-tB"></span></span></div>
+      <div class="pme-pn"><div class="pme-hd"><span class="pme-hl"><em id="pme-kB">–</em> of the PAIS disease burden is ME, <span class="pme-nw"><em class="lc" id="pme-kL">–</em> is Long Covid</span></span><span class="pme-t">They overlap in post-COVID ME.<span id="pme-tB"></span></span></div>
         <svg id="pme-vB" viewBox="0 0 380 304" role="img" aria-label="Euler diagram of PAIS disease burden by trigger and ME"></svg></div>
     </div>
   </div>
@@ -153,10 +155,12 @@
   <label class="pme-tog"><input type="checkbox" id="pme-hide" checked> Hide numbers</label>
 
   <!-- more:start -->
-  <div class="pme-poster" id="pme-rg" data-dl="pais-ranges-hic-per-100k" data-dl-source="" data-dl-ver="v22" data-dl-skip=".pme-seg" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <div class="pme-poster" id="pme-rg" data-dl="pais-ranges-hic-per-100k" data-dl-source="" data-dl-ver="v23" data-dl-skip=".pme-seg" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h3>How sure are these numbers?</h3>
-    <p class="pme-lede">Median and 90% range · <span class="pme-where">24 high-income countries</span><span id="pme-unit-l"></span></p>
+    <p class="pme-lede">Median and 90% range · <span class="pme-where">24 high-income countries</span></p>
     <div id="pme-rg-head"></div>
+    <div class="pme-sec">By trigger</div>
+    <p class="pme-t pme-unit" id="pme-unit-l"></p>
     <div class="pme-rg-top">
       <div class="pme-seg sm" role="group" aria-label="Unit" id="pme-unit">
         <button type="button" data-u="n" aria-pressed="false">People</button>
@@ -168,14 +172,26 @@
     <div id="pme-rg-g"></div>
   </div>
 
-  <div class="pme-card" id="pme-notes">
+  <div class="qa" id="pme-notes">
     <h3>Notes</h3>
-    <ul class="pme-notes">
-      <li><b>Long COVID and ME</b> are the burden model's figures for <span class="pme-where">the Netherlands</span> (Canadian Consensus Criteria, both routes averaged, 2026, medians; __MODEL__) Long COVID: <span class="pme-v" data-k="lc"></span> people, of whom <span class="pme-v" data-k="pc"></span> have post-COVID ME. ME not after COVID: <span class="pme-v" data-k="cl"></span>. The model counts ME after <span class="pme-v" data-k="trg"></span> in that group, so those are taken out of "ME, other trigger (incl. non-infectious)": <span class="pme-v" data-k="oth"></span> remain.</li>
-      <li><b>Severity: ME <span class="pme-v" data-k="wme"></span>, Long COVID without ME <span class="pme-v" data-k="wlc"></span>.</b> The burden model's DALYs per person. For ME that is a mix of 28% mild, 54% moderate, 14% severe and 4% very severe. A small part of these DALYs comes from deaths; the other groups have none.</li>
-      <li><b>Severity without ME, after Lyme, Q fever, Legionella and sepsis: 0.15 (range used 0.08–0.28).</b> Between mild Long COVID (0.07) and the GBD weight for post-acute consequences of infection (0.219). Patients with persisting symptoms after Lyme who were enrolled by their doctor scored 0.36 in the <a href="https://www.tekenbeetziekten.nl/site/assets/files/1579/the-burden-of-lyme-borreliosis-expressed-in-disability-adjusted-life-years.pdf" target="_blank" rel="noopener">RIVM DALY study</a>, but that includes people with ME, everyday complaints that people without Lyme also have, and more long and severe cases than average. ME after these triggers gets the same ME severity. Post-intensive care syndrome: 0.20.</li>
-      <li>The <a href="https://paisalliantie.nl/over-pais-aandoeningen/" target="_blank" rel="noopener">Dutch PAIS Alliance</a>'s figures for post-Lyme and post-sepsis in the Netherlands (100,000 with chronic Lyme; 25,000 new post-sepsis cases a year) are much higher than the numbers here and give no source.</li>
-    </ul>
+  <details><summary>Where do the Long Covid and ME numbers come from?</summary>
+    <p>From the burden model’s figures for <span class="pme-where">the Netherlands</span> in 2026 (medians, Canadian Consensus Criteria, both routes averaged). __MODEL__</p>
+    <ul>
+        <li><b>Long Covid:</b> <span class="pme-v" data-k="lc"></span> people, of whom <span class="pme-v" data-k="pc"></span> have post-COVID ME.</li>
+        <li><b>ME not after COVID:</b> <span class="pme-v" data-k="cl"></span>. This includes ME after <span class="pme-v" data-k="trg"></span>, which the diagram shows separately. That leaves <span class="pme-v" data-k="oth"></span> in “ME, other trigger (incl. non-infectious)”.</li>
+      </ul>
+  </details>
+  <details><summary>How severe are ME and Long Covid?</summary>
+    <p>Severity runs from 0 (full health) to 1. It is <b><span class="pme-v" data-k="wme"></span> for ME</b> and <b><span class="pme-v" data-k="wlc"></span> for Long Covid without ME</b>: the burden model’s years of healthy life lost (DALYs) per person.</p>
+    <p>For ME that is a mix of 28% mild, 54% moderate, 14% severe and 4% very severe. A small part comes from deaths; the other groups have none.</p>
+  </details>
+  <details><summary>How severe are the other groups?</summary>
+    <p>For illness without ME after Lyme, Q fever, Legionella and sepsis, I use <b>0.15</b> (range 0.08–0.28). That lies between mild Long Covid (0.07) and the Global Burden of Disease weight for lasting illness after an infection (0.219). Post-intensive care syndrome is 0.20. ME after these infections gets the same severity as other ME.</p>
+    <p>Patients with lasting symptoms after Lyme who were enrolled by their doctor scored 0.36 in the <a href="https://www.tekenbeetziekten.nl/site/assets/files/1579/the-burden-of-lyme-borreliosis-expressed-in-disability-adjusted-life-years.pdf" target="_blank" rel="noopener">RIVM DALY study</a>. But that includes people with ME, everyday complaints that people without Lyme also have, and more long and severe cases than average.</p>
+  </details>
+  <details><summary>Why are some published Dutch numbers higher?</summary>
+    <p>The <a href="https://paisalliantie.nl/over-pais-aandoeningen/" target="_blank" rel="noopener">Dutch PAIS Alliance</a> gives 100,000 people with chronic Lyme and 25,000 new post-sepsis cases a year in the Netherlands. These figures are much higher than the numbers here and give no source.</p>
+  </details>
   </div>
 
   <details class="pme-fold" id="pme-a1">
@@ -208,13 +224,13 @@
 const root=document.getElementById("pme");
 if(!root)return;
 const $=id=>document.getElementById("pme-"+id);
-// One soft colour per group: mint Long COVID, peach ME (the house colours), and a distinct hue for each other trigger.
+// One soft colour per group: mint Long Covid, peach ME (the house colours), and a distinct hue for each other trigger.
 const INK="#e9efe9",MUTED="#a7bdb2",HALO="#133329";
-const TR={LC:{n:"Long COVID",c:"#9fd8b5"},ME:{n:"ME",c:"#f2b880"},PV:{n:"Post-vax",c:"#7fb2f0"},LY:{n:"Post-Lyme",c:"#f0dc6e"},
+const TR={LC:{n:"Long Covid",c:"#9fd8b5"},ME:{n:"ME",c:"#f2b880"},PV:{n:"Post-vax",c:"#7fb2f0"},LY:{n:"Post-Lyme",c:"#f0dc6e"},
   Q:{n:"Post-Q fever",c:"#b48cf0"},PL:{n:"Post-Legionella",c:"#6fd3d6"},S:{n:"Post-sepsis",sub:"(excl. post-ICU)",c:"#ee8f9f"}};
 const ME_OTHER="ME, other trigger (incl. non-infectious)";
 const SMALL=["PV","LY","Q","PL","S"];
-// Long COVID and ME: the burden model's medians (D[reg].med) and, on the topic page, 2,000 linked draws (D[reg].d).
+// Long Covid and ME: the burden model's medians (D[reg].med) and, on the topic page, 2,000 linked draws (D[reg].d).
 const D=__DATA__;
 const lgt=x=>Math.log(x/(1-x)),ilg=x=>1/(1+Math.exp(-x)),Z=1.6448536;
 // One input: [label, tag, lo, hi, kind, explanation]. Kinds: "n" a count, "r" a count per 100,000 people, "pop" the
@@ -271,7 +287,7 @@ function setup(reg){
   const G=REGS[reg].groups,m=g=>{if(!G[g])return 0;const st=steps(reg,g);return people(st,st.map(medOf))};
   const sh=g=>G[g]?+(medOf(G[g].me)*100).toFixed(1):0,w=+medOf(W_X).toFixed(2);
   R=[
-    {id:"lc",t:"LC",l:"Long COVID",n:pct(PR.B+PR.Lno),me:LC_ME,w:W_LC},
+    {id:"lc",t:"LC",l:"Long Covid",n:pct(PR.B+PR.Lno),me:LC_ME,w:W_LC},
     {id:"me",t:"ME",l:ME_OTHER,n:0,me:100,w:null,lockMe:1},
     {id:"pv",t:"PV",l:"Post-vax",n:pct(m("pv")),me:LC_ME,w:W_LC},
     {id:"ly",t:"LY",l:"Post-Lyme (PTLDS)",n:pct(m("ly")),me:sh("ly"),w},
@@ -338,7 +354,8 @@ function sim(reg,inc){
     z("zMeP",meTot/POP*100);z("zAllP",all/POP*100);z("zMeD",bMe/POP*100);z("zAllD",bt/POP*100);
   }
   const q=a=>{const s=[...a].sort((x,y)=>x-y),at=p=>s[Math.min(s.length-1,Math.max(0,Math.round(p*(s.length-1))))];return[at(0.05),at(0.5),at(0.95)]};
-  const res={};Object.keys(out).forEach(k=>{if(out[k].length)res[k]=q(out[k])});return res;
+  const res={};Object.keys(out).forEach(k=>{if(out[k].length)res[k]=q(out[k])});
+  return res;
 }
 const fmtN=v=>v>=1e9?(v/1e9).toFixed(2)+" billion":v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+" million":(+v.toPrecision(2)).toLocaleString("en-US");
 // a range, "9.4–19 million" rather than "9.4 million–19 million"
@@ -350,6 +367,10 @@ const perK=()=>UNIT==="r"||(UNIT==="b"&&REGS[REG].perK);
 const U=v=>perK()?v/POP*1e5:v;
 const fmtU=v=>perK()?fmtP(U(v)):fmtN(v);
 const fmtRU=r=>perK()?fmtP(U(r[0]))+"–"+fmtP(U(r[2])):fmtR(r);
+// compact numbers for the list rows: 2.7M, 270k, 8.2k, 340, 0.23
+const fmtC=v=>{const f=(x,s)=>(+x.toPrecision(2)).toString()+s;return v>=1e9?f(v/1e9,"bn"):v>=1e6?f(v/1e6,"M"):v>=1e3?f(v/1e3,"k"):f(v,"")};
+const fmtL=v=>fmtC(U(v));
+const fmtRL=r=>{const a=fmtC(U(r[0])),b=fmtC(U(r[2])),u=x=>x.replace(/^[\d.]+/,"");return u(a)===u(b)?a.slice(0,a.length-u(a).length)+"–"+b:a+"–"+b};
 const TAGW={d:"data",j:"judgement",dj:"data + judgement",m:"burden model"};
 const tagH=t=>t?`<span class="pme-tag ${t}">${TAGW[t]}</span>`:"";
 const pc1=v=>(v*100>=10?Math.round(v*100):+(v*100).toFixed(1))+"%";
@@ -371,10 +392,10 @@ function renderRanges(){
   const pi=R.find(r=>r.pics),inc=pi?pi.inc:false,S=getSim();
   if(!S){$("rg").hidden=true;return}
   $("rg").dataset.dl="pais-ranges"+REGS[REG].dl+({r:"-per-100k",b:"-burden"}[UNIT]||"")+(UNIT==="b"&&perK()?"-per-100k":"");
-  $("unit-l").textContent=UNIT==="r"?" · per 100,000 people":UNIT==="b"?" · healthy life-years lost a year (DALYs)"+(perK()?" per 100,000 people":""):"";
+  $("unit-l").textContent=UNIT==="n"?"People":UNIT==="r"?"People, per 100,000":perK()?"Healthy life-years lost a year, per 100,000":"Healthy life-years lost a year (DALYs)";
   // the list's numbers: people (UNIT "n" and "r") or disease burden (UNIT "b"), largest first
   const V=k=>UNIT==="b"?S["b_"+k]:S[k];
-  const all=V("all"),ids=[["lc","LC","Long COVID"],["me","ME",ME_OTHER],["pv","PV","Post-vax"],["ly","LY","Post-Lyme"],["q","Q","Post-Q fever"],["pl","PL","Post-Legionella"],["s","S","Post-sepsis, excl. post-ICU"]];
+  const all=V("all"),ids=[["lc","LC","Long Covid"],["me","ME",ME_OTHER],["pv","PV","Post-vax"],["ly","LY","Post-Lyme"],["q","Q","Post-Q fever"],["pl","PL","Post-Legionella"],["s","S","Post-sepsis, excl. post-ICU"]];
   if(inc)ids.push(["p","S","Post-intensive care syndrome"]);
   for(let k=ids.length-1;k>=0;k--)if(!S[ids[k][0]])ids.splice(k,1);
   ids.sort((a,b)=>V(b[0])[1]-V(a[0])[1]);
@@ -382,11 +403,11 @@ function renderRanges(){
   const bar=(r,lo,hi,col,log,cls)=>{const f=v=>log?(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*100:(v-lo)/(hi-lo)*100;
     const n=log?Math.round(Math.log10(hi/lo)):4,a=Math.max(0,f(r[0])),b=Math.min(100,f(r[2]));
     return`<div class="pme-trk${cls?" "+cls:""}" style="--n:${n}"><i style="left:${a}%;width:${Math.max(0.6,b-a)}%;background:${col}"></i><b style="left:${f(r[1])}%"></b></div>`};
-  // shares: ME and Long COVID overlap (post-COVID ME is in both), so both are shown, with the overlap named
+  // shares: ME and Long Covid overlap (post-COVID ME is in both), so both are shown, with the overlap named
   const sh=(l,r,c)=>`<div class="pme-hrow"><span class="l"><i class="pme-sw" style="background:${c}"></i>${l}</span><span class="v" style="color:${c}">${pc1(r[1])}<small>${pc1(r[0])}–${pc1(r[2])}</small></span>${bar(r,0,1,c)}</div>`;
   $("rg-head").innerHTML=
-    `<div class="pme-hh">Share of PAIS patients</div>`+sh("ME",S.shN,TR.ME.c)+sh("Long COVID",S.lcN,TR.LC.c)+
-    `<div class="pme-hh">Share of the PAIS disease burden</div>`+sh("ME",S.shB,TR.ME.c)+sh("Long COVID",S.lcB,TR.LC.c)+
+    `<div class="pme-hh">Share of PAIS patients</div>`+sh("ME",S.shN,TR.ME.c)+sh("Long Covid",S.lcN,TR.LC.c)+
+    `<div class="pme-hh">Share of the PAIS disease burden</div>`+sh("ME",S.shB,TR.ME.c)+sh("Long Covid",S.lcB,TR.LC.c)+
     `<p class="pme-t pme-ov">Post-COVID ME is in both: ${pc1(S.pcN[1])} of patients, ${pc1(S.pcB[1])} of the burden.</p>`;
   const keys=ids.map(g=>g[0]).concat(["all","pc"]);
   const lo=Math.pow(10,Math.floor(Math.log10(Math.min(...keys.map(k=>U(V(k)[0])))))),hi=Math.pow(10,Math.ceil(Math.log10(Math.max(...keys.map(k=>U(V(k)[2]))))));
@@ -401,22 +422,22 @@ function renderRanges(){
     if(g==="lc"||g==="me"){
       const why=g==="lc"?`Canadian Consensus Criteria, 2026, both routes for post-COVID ME averaged. Includes ${fmtU(PR.B)} with post-COVID ME (${pc1(PR.B/(PR.B+PR.Lno))}). Severity: the model's own, by how limited people are.`
         :`ME not after COVID, Canadian Consensus Criteria, 2026. This includes ME that started without an infection. The model counts ME after ${andList(SMALL_ME.map(g=>NAMES[g]))} in this group, so it is taken out here.${has("s")?"":" ME after Q fever or sepsis stays in it: those groups are left out of the 24-country view, because their numbers are Dutch."}`;
-      inner=`<details class="pme-st"><summary><span class="l">${g==="lc"?"Long COVID":"ME not after COVID"} in the burden model${tagH("m")}</span><span class="x"></span><span class="t">${fmtU(g==="lc"?PR.B+PR.Lno:PR.A)}</span></summary><div class="body">${why} Its own steps and ranges are on the <a href="__MODEL_URL__">burden model's page</a>.</div></details>`;
+      inner=`<details class="pme-st"><summary><span class="l">${g==="lc"?"Long Covid":"ME not after COVID"} in the burden model${tagH("m")}</span><span class="x"></span><span class="t">${fmtU(g==="lc"?PR.B+PR.Lno:PR.A)}</span></summary><div class="body">${why} Its own steps and ranges are on the <a href="__MODEL_URL__">burden model's page</a>.</div></details>`;
       if(g==="me"){const sm=R.filter(r=>SMALL_ME.includes(r.id)).reduce((a,r)=>a+r.n*r.me/100,0)/100*POP;
         inner+=`<div class="pme-st ex"><summary style="cursor:default"><span class="l">Minus ME after ${andList(SMALL_ME.map(g=>NAMES[g]))}</span><span class="x">− ${fmtU(sm)}</span><span class="t">${fmtU(R[1].n/100*POP)}</span></summary></div>`}
-      if(g==="lc")extra=`<span class="l2">of which post-COVID ME</span><span class="v2">${fmtU(V("pc")[1])}<small>${fmtRU(V("pc"))}</small></span>${bar(Ur(V("pc")),lo,hi,TR.ME.c,true,"sub")}`;
+      if(g==="lc")extra=`<span class="l2">of which post-COVID ME</span><span class="v2">${fmtL(V("pc")[1])}<small>${fmtRL(V("pc"))}</small></span>${bar(Ur(V("pc")),lo,hi,TR.ME.c,true,"sub")}`;
     }else{
       const st=steps(REG,g),m=st.map(medOf);let v=1;
       inner=st.map((s,k)=>{v=s.kind==="r"?m[k]/1e5:v*m[k];const run=s.kind==="r"?(perK()?fmtP(m[k]):""):fmtU(v);return stepH(s,m[k],run)}).join("");
       if(G[g].me)inner+=stepH(G[g].me,medOf(G[g].me),fmtU(v*medOf(G[g].me))+" ME");
-      else if(g==="pv")inner+=`<div class="pme-st ex"><summary style="cursor:default"><span class="l">Has ME, severity without ME: as Long COVID</span><span class="x"></span><span class="t"></span></summary></div>`;
+      else if(g==="pv")inner+=`<div class="pme-st ex"><summary style="cursor:default"><span class="l">Has ME, severity without ME: as Long Covid</span><span class="x"></span><span class="t"></span></summary></div>`;
       if(G[g].w)inner+=stepH(G[g].w,medOf(G[g].w),"");
     }
     if(UNIT==="b")inner+=`<div class="pme-st fin"><span class="l">Healthy life-years lost a year</span><span class="x"></span><span class="t">${fmtU(V(g)[1])}</span></div>`;
     const r=V(g);
-    return `<details class="pme-gd" data-g="${g}"${openG.has(g)?" open":""}><summary><span class="l"><i class="pme-sw" style="background:${TR[t].c}"></i>${name}</span><span class="v">${fmtU(r[1])}<small>${fmtRU(r)}</small></span>${bar(Ur(r),lo,hi,TR[t].c,true)}${extra}</summary><div class="pme-steps">${inner}</div></details>`;
+    return `<details class="pme-gd" data-g="${g}"${openG.has(g)?" open":""}><summary><span class="l"><i class="pme-sw" style="background:${TR[t].c}"></i>${name}</span><span class="v">${fmtL(r[1])}<small>${fmtRL(r)}</small></span>${bar(Ur(r),lo,hi,TR[t].c,true)}${extra}</summary><div class="pme-steps">${inner}</div></details>`;
   }).join("")+
-  `<div class="pme-tot"><span class="l">All PAIS</span><span class="v">${fmtU(all[1])}<small>${fmtRU(all)}</small></span>${bar(Ur(all),lo,hi,"#c9d6ce",true)}</div>`;
+  `<div class="pme-tot"><span class="l">All PAIS</span><span class="v">${fmtL(all[1])}<small>${fmtRL(all)}</small></span>${bar(Ur(all),lo,hi,"#c9d6ce",true)}</div>`;
   box.querySelectorAll(".pme-gd").forEach(e=>e.addEventListener("toggle",()=>{e.open?openG.add(e.dataset.g):openG.delete(e.dataset.g)}));
 }
 
@@ -430,6 +451,9 @@ function model(){
   R.forEach(r=>{r.on=!r.pics||r.inc;const mw=wM;
     const nMe=r.n*r.me/100,nNo=r.n-nMe;r.daly=nMe*mw+nNo*(r.w||0);
     if(!r.on)return;const g=T[r.t];g.nMe+=nMe;g.nNo+=nNo;g.bMe+=nMe*mw;g.bNo+=nNo*(r.w||0)});
+  // the table's own totals (not enumerable, so the diagrams' loops over the groups skip them)
+  const V=Object.values(T);Object.defineProperty(T,"all",{value:V.reduce((a,g)=>a+g.bMe+g.bNo,0)});
+  Object.defineProperty(T,"allN",{value:V.reduce((a,g)=>a+g.nMe+g.nNo,0)});
   return T;
 }
 function lens(r1,r2,d){
@@ -459,7 +483,10 @@ function euler(svgId,T,key,Zs){
   const angs=[-34,-12,10,32,54];
   // the other triggers from the largest (top) to the smallest, the order of the ranges list
   const small=SMALL.map(t=>{const A=T[t][me]+T[t][no];const r=rad(A);return{t,A,r,d:A>0?dist(rME,r,T[t][me]):0}}).filter(s=>s.A>0)
-    .sort((a,b)=>b.A-a.A).map((s,i)=>({...s,ang:angs[i]*Math.PI/180}));
+    .sort((a,b)=>b.A-a.A);
+  {const deg=Math.PI/180;let a=angs[0]*deg;small.forEach((s,i)=>{if(i){const p=small[i-1];
+      a+=Math.max(22*deg,2*Math.asin(Math.min(1,(p.r+s.r+0.06*rME)/Math.max(p.d+s.d,1e-9))))}s.ang=a});
+    const off=10*deg-(angs[0]*deg+a)/2;small.forEach(s=>s.ang+=off)}
   small.forEach(s=>{s.x=s.d*Math.cos(s.ang);s.y=s.d*Math.sin(s.ang)});
   const minX=Math.min(-dLC-rLC,-rME),maxX=Math.max(rME,...small.map(s=>s.x+s.r));
   const minY=Math.min(-rLC,-rME,...small.map(s=>s.y-s.r)),maxY=Math.max(rLC,rME,...small.map(s=>s.y+s.r));
@@ -475,7 +502,7 @@ function euler(svgId,T,key,Zs){
   const zk=key==="n"?"zN_":"zB_",zp=(k,v)=>(Zs&&Zs[zk+k]?Zs[zk+k][1]:v)*100;
   const lcL=X(-dLC-rLC),meL=X(-rME),lcR=X(-dLC+rLC),meR=X(rME);
   const zones=[
-    {x:(lcL+meL)/2,w:meL-lcL,l:["Long COVID",hide?"no ME":"no ME · "+P(zp("LCno",T.LC[no]/all))]},
+    {x:(lcL+meL)/2,w:meL-lcL,l:["Long Covid",hide?"no ME":"no ME · "+P(zp("LCno",T.LC[no]/all))]},
     {x:(meL+lcR)/2,w:lcR-meL,l:hide?["Post-COVID ME"]:["Post-COVID ME",P(zp("PC",T.LC[me]/all))],lens:1},
     {x:lcR+(meR-lcR)*0.2,w:meR-lcR,l:["ME, other trigger","incl. non-infectious"].concat(hide?[]:[P(zp("ME",T.ME[me]/all))])}
   ];
@@ -491,11 +518,11 @@ function euler(svgId,T,key,Zs){
     [[["Post-COVID ME",...pct],1,1],[["Post-COVID","ME",...pct],2,0.9],[["Post-","COVID","ME",...pct],3,0.8]].forEach(([L,nb,pref])=>{
       for(let k=1;k>=0.55;k-=0.025){const top=fits(L,nb,k,lensW);if(top!==null){if(!best||k*pref>best.s)best={L,nb,k,s:k*pref,y:Y(0)+top+11*FS*k};break}}});
     return best};
-  // the Long COVID crescent: between the Long COVID circle's left edge and the ME circle's left edge
+  // the Long Covid crescent: between the Long Covid circle's left edge and the ME circle's left edge
   const cresW=dy=>{const a=RL*RL-dy*dy;if(a<=0)return 0;const b=RM*RM-dy*dy,r=b>0?cM-Math.sqrt(b):cL+Math.sqrt(a);return r-(cL-Math.sqrt(a))};
   const topAt=(x,cx,r)=>Y(0)-Math.sqrt(Math.max(0,(r*sc)**2-(x-cx)**2));
   // Zones too narrow for their label get it above the circles, with a leader line; those labels are pushed apart
-  // sideways so they never overlap (a narrow Long COVID-ME overlap put two of them at the same spot).
+  // sideways so they never overlap (a narrow Long Covid-ME overlap put two of them at the same spot).
   const out=[];
   zones.forEach((z,i)=>{
     if(z.lens){const f=fitLens();if(f){h+=texts(lensX(0),f.y,f.L,"middle",INK,f.k,f.nb);return}}
@@ -523,16 +550,30 @@ function euler(svgId,T,key,Zs){
   return{meTot,all};
 }
 function r5(v){return Math.round(v)+"%"}
+// The diagrams print many shares that must add up, and medians of parts don't add up to the median of the whole.
+// So each part starts at its median and the parts are then scaled (raking, a few rounds) until ME and Long Covid
+// equal their own medians and everything adds up to 100% (v136).
+function rakeT(S){const m=k=>S[k]?S[k][1]:0,T={};Object.keys(TR).forEach(t=>T[t]={nMe:0,nNo:0,bMe:0,bNo:0});
+  [["N","n","shN","lcN","zM_"],["B","b","shB","lcB","zBM_"]].forEach(([K,x,kM,kL,kF])=>{
+    // cells: [tag, ME?, Long Covid?, value]
+    const c=[["LC",1,1,m("z"+K+"_PC")],["LC",0,1,m("z"+K+"_LCno")],["ME",1,0,m("z"+K+"_ME")]];
+    SMALL.forEach(t=>{if(!S["z"+K+"_"+t])return;const v=m("z"+K+"_"+t),f=m(kF+t);c.push([t,1,0,v*f],[t,0,0,v*(1-f)])});
+    const M=m(kM),L=m(kL),fit=(sel,tg)=>{const a=c.filter(sel),sum=a.reduce((u,q)=>u+q[3],0);if(sum>0)a.forEach(q=>q[3]*=tg/sum)};
+    for(let it=0;it<60;it++){fit(q=>q[1],M);fit(q=>!q[1],1-M);fit(q=>q[2],L);fit(q=>!q[2],1-L)}
+    c.forEach(([t,me,,v])=>{T[t][x+(me?"Me":"No")]+=v})});
+  return T}
 function render1(T){
-  const Sx=edited?null:getSim(),m=k=>Sx[k][1];
-  const a=euler("vN",T,"n",Sx),b=euler("vB",T,"b",Sx);
-  const pN=Sx?m("shN")*100:a.meTot/a.all*100,pB=Sx?m("shB")*100:b.meTot/b.all*100,pL=Sx?m("lcB")*100:(T.LC.bMe+T.LC.bNo)/b.all*100;
+  const Sx=edited?null:getSim(),m=k=>Sx[k][1],Td=Sx?rakeT(Sx):T;
+  const a=euler("vN",Td,"n"),b=euler("vB",Td,"b");
+  const pN=a.meTot/a.all*100,pB=b.meTot/b.all*100,pL=(Td.LC.bMe+Td.LC.bNo)/b.all*100;
   $("kN").textContent=r5(pN);$("kB").textContent=r5(pB);$("kL").textContent=r5(pL);
-  $("tN").textContent=hide?"":`${K(Sx?m("zMeP"):a.meTot)} of ${K(Sx?m("zAllP"):a.all)} of the population`;
-  $("tB").textContent=hide?"":` ME: ${(Sx?m("zMeD"):b.meTot).toFixed(2)} of ${(Sx?m("zAllD"):b.all).toFixed(2)} healthy life-years lost per 100 people, each year.`;
+  // totals: the simulations' medians; ME's part of them follows the share above, so the two agree
+  const allN=Sx?m("zAllP"):a.all,allB=Sx?m("zAllD"):b.all;
+  $("tN").textContent=hide?"":`${K(allN*pN/100)} of ${K(allN)} of the population`;
+  $("tB").textContent=hide?"":` ME: ${(allB*pB/100).toFixed(2)} of ${allB.toFixed(2)} healthy life-years lost per 100 people, each year.`;
   $("ttl").innerHTML=`ME is <em>${r5(pN)}</em> of PAIS patients, but <em>${r5(pB)}</em> of the PAIS disease burden`;
-  if(tb){R.forEach(r=>{$("b-"+r.id).innerHTML=r.on?`${N(r.daly)}<small>${P(r.daly/b.all*100)}</small>`:`<span class="pme-na">${N(r.daly)}</span>`;$("r-"+r.id).classList.toggle("pme-off",!r.on)});
-    $("totN").textContent=N(a.all);$("totMe").textContent=Math.round(pN)+"%";$("totB").textContent=N(b.all)}
+  if(tb){R.forEach(r=>{$("b-"+r.id).innerHTML=r.on?`${N(r.daly)}<small>${P(r.daly/T.all*100)}</small>`:`<span class="pme-na">${N(r.daly)}</span>`;$("r-"+r.id).classList.toggle("pme-off",!r.on)});
+    $("totN").textContent=N(T.allN);$("totMe").textContent=Math.round(pN)+"%";$("totB").textContent=N(T.all)}
   return{pN,pB};
 }
 // The strip at the top of "Try your own assumptions": the two shares and small copies of the diagrams' circles,

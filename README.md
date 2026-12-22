@@ -60,7 +60,20 @@ Code is GPL-3.0 (see [`LICENSE`](LICENSE)).
 
 ### Research vs disease burden, 173 diseases
 
-Papers and trials per year (2021–2025) set against global DALYs (GBD 2023) for 173 diseases: every named disease in GBD whose burden can be compared between countries. ME/CFS, long COVID and the 130 common worldwide diseases are measured against the trend of the common worldwide diseases; the 43 found mainly in low-income regions against the trend of all 173. Trials are weighted: a trial listing several conditions counts a share for each. For 99 diseases, research filed under other names is added (for example valve surgery for valvular heart disease), weighted by the share of a labelled sample that is about the disease. All ME/CFS has 13.6× fewer papers than the trend predicts for its burden (90% range 9.5–19.2) and 7.9× fewer trials (4.8–12.6). Pick a country to see its own papers, against global or national burden. The trends are loose (R² 0.45 for papers, 0.43 for trials).
+This chart compares how much research a disease gets with how much health it costs people worldwide.
+
+The trend line shows the **usual amount of research** for a given burden. It is a rough guide: burden explains **a bit under half** of the differences between diseases.
+
+ME/CFS has **13.6× fewer papers** and **7.9× fewer trials** than the trend line predicts.
+
+- Research: papers and clinical trials per year, 2021–2025.
+- Burden: years of healthy life lost to illness and early death, called DALYs (Global Burden of Disease study, GBD 2023).
+- Diseases: every named disease in GBD whose burden can be compared between countries.
+- Trend line: goes through the 130 diseases common worldwide. The other 43 are found mainly in low-income regions. In the legend you can pick the line through all 173.
+- Trials with several conditions: count as a share for each condition.
+- Research under other names: is added for 99 diseases. Valve surgery, for example, counts towards valvular heart disease. A sample was read to see what share is about the disease, and only that share is added.
+- ME/CFS: includes ME/CFS after COVID-19. The 90% range is 9.5–19.2× for papers and 4.8–12.6× for trials.
+- Fit of the trend line: R² is 0.45 for papers and 0.43 for trials.
 
 Page: https://data.howtosolveadisease.org/burden-120.html
 
@@ -84,7 +97,15 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 #### By country (25 countries and the EU)
 
-Papers 2021–2025 by country (whole counting: a paper counts for every country with an author there), shown in the papers-vs-burden scatterplot above. Each country is measured against its own trend of common worldwide diseases; research filed under other names is added for each country as on the global chart. All ME/CFS sits below the trend in every country; Norway is closest (1.8×, 90% range 1.1–3.0), then New Zealand (2.5×). The UK is at 5.4×, the US at 11×, India furthest below at 49×. National burden gives almost the same: Norway 1.8×, UK 4.9×, US 10.5×. National ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil). The European Union as one (14 member states, about 85% of its people; a paper counts once if any author is in one of them): 8.7× (6.4–12.3) on EU burden.
+Pick a country in the scatterplot above to see its own papers. Each country has its own trend line.
+
+ME/CFS has fewer papers than the trend line predicts in every country. **Norway** comes closest and **India** is furthest below.
+
+- Papers: from 2021–2025. A paper counts for every country with an author there.
+- Research under other names: is added for each country, as in the worldwide chart.
+- National burden: gives almost the same result: Norway 1.8×, UK 4.9×, US 10.5×. The national ME/CFS burden comes from Rozendal, 2026. ME/CFS burden model. It covers 22 of the 25 countries (not China, India or Brazil).
+- European Union: 14 member states with about 85% of its people, counted as one. ME/CFS has 8.7× fewer papers there (90% range 6.4–12.3), on EU burden.
+- Norway: the 90% range is 1.1–3.0×.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 
@@ -99,7 +120,16 @@ Notes: [`burden_countries/README.md`](burden_countries/README.md)
 
 #### Trials in all registries (WHO ICTRP)
 
-ClinicalTrials.gov misses trials registered elsewhere. For 18 diseases with enough trials, all registries hold a median of 1.9× as many; common worldwide and low-income diseases gain about equally. ME/CFS gains 2.5× (1.8× without the two Chinese registries). Adjusted for this, the ME/CFS trial shortfall on the 173-disease chart is 6.0–7.8× instead of 7.9×. No new registry data: 30 of the 173 diseases are covered.
+ClinicalTrials.gov misses trials that are registered elsewhere.
+
+Counting **all registries** gives a typical disease **1.9× as many trials**. ME/CFS gains 2.5×.
+
+With that correction, ME/CFS has **6.0–7.8× fewer trials** than the trend line predicts, instead of 7.9×.
+
+- Typical disease: the median of 18 diseases with enough trials to compare.
+- Coverage: we have data from all registries for 30 of the 173 diseases.
+- Chinese registries: without the two Chinese registries, ME/CFS gains 1.8×.
+- Groups: common worldwide diseases and those of low-income regions gain about equally.
 
 Page: https://data.howtosolveadisease.org/burden-120.html#ictrp
 
@@ -114,7 +144,15 @@ Notes: [`expanded/ictrp/README.md`](expanded/ictrp/README.md)
 
 ### Long COVID and ME/CFS trials
 
-Long COVID trial starts peaked at 155 in 2023 and fell to 70 in 2025. ME/CFS stayed at 8–12 a year. Drug or biologic trials only: long COVID went from 47 in 2023 to 23 in 2025, and ME/CFS had 1–6 a year. Among 25 diseases with 10–30M DALYs, a median of 27% of drug trials in 2021–2025 had a commercial lead sponsor (weighted as on the 173-disease page; from 0% to 83%). Long COVID: 23%; ME/CFS: 10% (1 commercial trial).
+New long COVID trials **peaked in 2023** and have fallen since. ME/CFS has had few new trials every year.
+
+Companies led **23%** of the long COVID drug trials and **10%** of the ME/CFS ones (one trial). For diseases with a similar burden, a typical share is **27%**.
+
+- Year: the year a trial started.
+- Drug trials: include biologics, such as antibodies.
+- Led by a company: the lead sponsor is commercial. Shares are for 2021–2025.
+- Similar burden: 25 diseases with 10–30 million DALYs (years of healthy life lost) a year. 27% is the median; the shares run from 0% to 83%.
+- Trials with several conditions: count as a share for each condition in the company comparison.
 
 Page: https://data.howtosolveadisease.org/trials.html
 
@@ -138,7 +176,15 @@ Notes: [`analysis/README.md`](analysis/README.md), [`analysis/sponsor_README.md`
 
 ### Research by which sex a disease mostly affects, 173 diseases
 
-After adjusting for burden, the share of patients who are women shows no clear link with research volume across 173 diseases: 1.01× papers per 10 percentage points more women (95% CI 0.89–1.15) and 1.02× trials (0.86–1.22). Adjusting also for disease group, diseases with more women get somewhat more trials (1.19×, 1.01–1.40) and papers (1.13×, 1.00–1.27). The female shares are hand-coded best guesses.
+Diseases that mostly affect women do not get clearly more or less research than others with the same burden.
+
+For every 10 percentage points more women, a disease gets **1.01× the papers** and **1.02× the trials**. That is almost no difference.
+
+Within disease groups, such as cancer or infections, diseases with more women get **somewhat more** of both. The share of women per disease is a **best guess**.
+
+- All diseases: the 95% interval is 0.89–1.15 for papers and 0.86–1.22 for trials.
+- Within disease groups: 1.13× the papers (1.00–1.27) and 1.19× the trials (1.01–1.40). The groups are cancer, infectious, neglected tropical, maternal and newborn, nutritional, and other non-communicable diseases.
+- Share of women: entered by hand for each of the 173 diseases.
 
 Page: https://data.howtosolveadisease.org/sex.html
 
@@ -151,7 +197,14 @@ Notes: [`sex/README.md`](sex/README.md)
 
 ### Research shortfall of diseases with a fix, 28 diseases
 
-How short of research are the 28 diseases with a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses? The shortfall is the number of papers (or trials) a year that a disease's burden predicts, divided by the number it gets: 2× means half. Most research is done in high-income countries, where 27 of these diseases are rarer than in the world. With the burden at high-income rates, 8 of the 27 adjusted diseases stay below the papers trend (25 before) and 6 of 26 below the trials trend (24 before).
+Some diseases have a cheap, proven fix, such as a vaccine, a short course of a cheap drug or glasses. Do they still lack research?
+
+Most research is done in high-income countries, where **27 of these 28 diseases** are rarer than in the world as a whole.
+
+Counted at the burden of high-income countries, **8 of the 27** have fewer papers than the trend line predicts, down from 25. For trials it is **6 of 26**, down from 24.
+
+- Shortfall: the papers (or trials) a year that a disease’s burden predicts, divided by the number it gets. 2× means it gets half.
+- Trials: cover 26 diseases, because measles has no trials figure.
 
 Page: https://data.howtosolveadisease.org/fix-exists.html
 
@@ -163,7 +216,16 @@ Notes: [`expanded/README.md`](expanded/README.md)
 
 ### Public biomedical R&D funding and output, 2024
 
-Government biomedical R&D budgets set against medical papers and citations, 19 countries. The US spends 32 bn PPS; China's budget is a guess (about 14 bn). Papers grow more slowly than budgets (log-log slope 0.76). Portugal publishes most per unit of budget, Japan and the US least. Seven budgets are estimates, so this is a rough signal, not an efficiency ranking.
+Countries with bigger biomedical research budgets publish more papers, but not in proportion.
+
+**Portugal** publishes the most for its budget. **Japan and the US** publish the least.
+
+This is a **rough signal**, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.
+
+- Budgets: government money for biomedical research in 2024, for 19 countries.
+- Unit: PPS, a currency unit that buys the same in every country. The US spends 32 billion and China about 14 billion.
+- Output: medical papers and citations.
+- Not in proportion: the slope is 0.76 on log scales: twice the budget goes with about 1.7 times the papers.
 
 Page: https://data.howtosolveadisease.org/funding.html
 
@@ -175,7 +237,21 @@ Notes: [`funding/README.md`](funding/README.md)
 
 ### Funding vs disease burden, NIH and Horizon Europe
 
-NIH funding in FY2025 against disease burden (GBD 2023, US or global) for the 59 diseases (of the 173 in the papers-vs-burden scatterplot) that NIH reports by name. Funding rises with burden, but slowly (10× the burden, about 3–4× the money; R² 0.48 with US burden). Furthest below the trend with US burden: hepatitis A ($1M, 16×), peptic ulcer disease, gallstones, migraine and polycystic ovary syndrome; furthest above: infertility, Alzheimer's & other dementias, neuroblastoma and macular degeneration. All ME/CFS gets $12M where the trend of common worldwide diseases predicts $166M: 13.8× below (90% range 9.5–20.0). Long COVID, with an estimate for RECOVER, sits about on the trend. Horizon Europe (EU projects signed 2021–2026, global burden; projects labelled for the first 120 diseases): All ME/CFS gets €17.4M from 4 projects, 2.5× below the trend (90% range 1.7–3.8). Long COVID is left off the Horizon Europe view (see its notes). Pick the funder in the chart.
+Diseases with a bigger burden get more NIH money, but not in proportion. Ten times the burden brings about 3–4 times the money.
+
+For its burden, **hepatitis A** gets the least. **Infertility** and **Alzheimer’s and other dementias** are among those that get the most.
+
+ME/CFS gets **$12M**, where the trend line predicts **$166M**. Long COVID is about on the line.
+
+- NIH money: fiscal year 2025, from the US National Institutes of Health.
+- Burden: years of healthy life lost (DALYs, GBD 2023). The numbers above use US burden.
+- Diseases: 59 of the 173 diseases in the papers-vs-burden scatterplot, because NIH reports only these by name.
+- Also far below the line: peptic ulcer disease, gallstones, migraine and polycystic ovary syndrome.
+- Also far above the line: neuroblastoma and macular degeneration.
+- ME/CFS: 13.8× below the line (90% range 9.5–20.0).
+- Long COVID: includes an estimate for RECOVER, NIH’s main long COVID programme.
+- Horizon Europe: pick it in the chart. It covers EU projects signed 2021–2026, against global burden, for the first 120 diseases. ME/CFS gets €17.4M from 4 projects, 2.5× below the line (90% range 1.7–3.8). Long COVID is not shown there; the caveats explain why.
+- Fit of the trend line: R² is 0.48 with US burden.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html
 
@@ -188,7 +264,16 @@ Notes: [`nih_funding/README.md`](nih_funding/README.md)
 
 #### Horizon Europe, 2021–2026
 
-Every Horizon Europe project (24,911, signed July 2021 to early December 2026) labelled with the diseases it mainly targets, by an AI model following a fixed rule. 2,134 projects (€5.1 billion of €67.6 billion) target at least one of the first 120 diseases of the papers-vs-burden scatterplot, ME/CFS or long COVID (the 56 diseases added in December 2026 were not labelled). ME/CFS: 4 projects, €17.4M, half of it from DISCOVER-ME, the only project about ME/CFS alone. The 2026 call on post-infection long-term conditions funded four projects; one is about long COVID (REALIGN, €7.9M) and none about ME/CFS. 13 of those 120 diseases have no project. Shown with the funder picker in the chart above.
+Horizon Europe is the EU’s research programme. **2,134 of its 24,911 projects** target at least one of the diseases we looked for. They get €5.1 billion of the €67.6 billion.
+
+ME/CFS has **4 projects** (€17.4M). The largest, DISCOVER-ME (€7.6M), is the only one about ME/CFS alone.
+
+The 2026 call on long-term conditions after infection funded four projects. **One is about long COVID** (REALIGN, €7.9M) and **none about ME/CFS**.
+
+- Projects: signed from July 2021 to early December 2026.
+- Labels: an AI model labelled the main target diseases of each project, following a fixed rule. About 10,100 projects with no sign of health research were not read.
+- Diseases: the first 120 of the papers-vs-burden scatterplot, ME/CFS and long COVID. The 56 diseases added in December 2026 were not labelled.
+- No project: 13 of the 120 diseases have none.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html#horizon-europe
 
@@ -201,7 +286,15 @@ Notes: [`horizon_europe/README.md`](horizon_europe/README.md)
 
 ### ME/CFS + long COVID funding over time, US, Netherlands and EU
 
-Dedicated research money for ME/CFS and long COVID as a share of each funder's grants budget for health research, 2025: the Netherlands 1.5% (1.4–2.1% a year since 2021), NIH 0.50% (up to 0.86% in 2023, mostly RECOVER), the EU 0.31%. For ME/CFS alone: the Netherlands 0.40%, NIH 0.025%, the EU 0.016%. In money, NIH peaked at €400M a year (2023), the Netherlands at €15M and the EU at €9.4M (2024). Dutch long COVID money ends in 2028.
+Money set aside for ME/CFS and long COVID is a small part of each funder’s budget for health research.
+
+In 2025 it was **1.5%** in the Netherlands, **0.50%** at NIH in the US and **0.31%** in the EU. ME/CFS alone gets a small part of that.
+
+Dutch long COVID money ends in 2028.
+
+- Budget: government money for health research that is given out as grants.
+- Netherlands: 1.4–2.1% a year since 2021.
+- NIH: up to 0.86% in 2023, mostly from its long COVID programme RECOVER.
 
 Page: https://data.howtosolveadisease.org/funding-time.html
 
@@ -224,19 +317,37 @@ Notes: [`funding_over_time/README.md`](funding_over_time/README.md)
 
 ### PAIS burden and ME
 
-An illustrative model of post-acute infection syndromes (PAIS) in 24 high-income countries, with a switch for the Netherlands. With the default assumptions, ME is 44% of PAIS patients but 66% of the PAIS disease burden, because ME is more disabling than most PAIS without ME. Long COVID is also 66% of the burden: the two overlap in post-COVID ME. A panel shows the 90% range of each number and the steps behind it. Every input can be changed on the topic page. Note: Long COVID and ME come from Rozendal, 2026. ME/CFS burden model. Post-Lyme and post-sepsis are based on published studies. The other numbers are my guesses based on reading the literature.
+This model shows how much disease burden long-term illness after infections (PAIS) causes in 24 high-income countries. You can switch to the Netherlands.
+
+With the starting numbers, ME is **44% of patients** but **66% of the disease burden**, because it is more disabling than most other PAIS. Long Covid is also 66% of the burden: the two overlap in post-COVID ME.
+
+It is an **illustration**. Some inputs are my own guesses, and you can change every one of them.
+
+- PAIS: post-acute infection syndromes.
+- Long Covid and ME: come from Rozendal, 2026. ME/CFS burden model.
+- Post-Lyme and post-sepsis: are based on published studies.
+- The other numbers: are my guesses, based on reading the literature.
+- Uncertainty: a panel below shows the 90% range of each number and the steps behind it.
 
 Page: https://data.howtosolveadisease.org/pais-burden.html
 
 | File | What it is | Rows |
 |---|---|---|
-| [`global_burden/pais_draws_2026-11-28.json`](global_burden/pais_draws_2026-11-28.json) | Long COVID and ME from the ME/CFS burden model for the PAIS page: medians and 2,000 linked draws (CCC, 2026, both routes) for the Netherlands and summed over 24 high-income countries. | 7 |
+| [`global_burden/pais_draws_2026-11-28.json`](global_burden/pais_draws_2026-11-28.json) | Long Covid and ME from the ME/CFS burden model for the PAIS page: medians and 2,000 linked draws (CCC, 2026, both routes) for the Netherlands and summed over 24 high-income countries. | 7 |
 
 Notes: [`pais/README.md`](pais/README.md)
 
 ### Global ME/CFS burden
 
-A model of how many people worldwide have ME/CFS and how much disease burden it causes. With the Canadian Consensus Criteria, *about 45 million people have ME/CFS now* (90% range 27–77 million), about half of them post-COVID. That is 17.5 million Disability-Adjusted Life Years lost per year (9.9–31.7 million). Because there are no reliable estimates measuring how many people develop ME/CFS post-COVID, I used two different routes to estimate this and averaged between them. Their estimate differs 2.4-fold.
+This model estimates how many people worldwide have ME/CFS, and how much health they lose.
+
+About **45 million people have ME/CFS now**, about half of them after COVID-19. Together they lose **17.5 million years of healthy life** a year.
+
+These numbers are uncertain. The 90% range for the number of people runs from **27 to 77 million**.
+
+- Definition: the Canadian Consensus Criteria.
+- Years of healthy life: Disability-Adjusted Life Years (DALYs). The 90% range is 9.9–31.7 million.
+- ME/CFS after COVID-19: there are no reliable estimates of how many people develop it. I used two different routes and took the average. Their estimates differ 2.4-fold.
 
 Page: https://data.howtosolveadisease.org/global-burden.html
 
@@ -249,7 +360,14 @@ Notes: [`global_burden/README.md`](global_burden/README.md)
 
 ### ME/CFS papers by country, 1996–2025
 
-Each ME/CFS paper is labelled by the country of its first and last author, or International when those two are in different countries. Traditional Chinese medicine papers (154) and rat or mouse studies (55) are left out: most diagnose by fatigue alone or study animals; 154 of them are from China. The US and the UK wrote 53% of the remaining papers in 1996–2005 and 38% in 2016–2025. The UK fell most; Germany, Spain and Australia grew. International papers rose from 3% to 7%, partly because older records often lack the last author's affiliation.
+The US and the UK used to write about **half of all ME/CFS papers**. Their share has fallen since.
+
+The UK’s share fell the most. Germany, Spain and Australia grew.
+
+International papers rose too, but partly because older records often lack the last author’s address.
+
+- Country: the country of the first and last author. If those differ, the paper counts as International.
+- Left out: 154 papers on traditional Chinese medicine and 55 studies in rats or mice. Most define the illness by fatigue alone or study animals. 154 of them are from China.
 
 Page: https://data.howtosolveadisease.org/mecfs-countries.html
 
@@ -261,7 +379,16 @@ Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
 ### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
 
-Counting every paper with psychosomatic or rehab keywords and estimating the rest from a random sample, 12% of ME/CFS papers and 6% of long COVID papers are psychosomatic/rehab: a psychosomatic frame, or exercise, activity or rehabilitation as the treatment. The ME/CFS share rose from 4% in 1986–1990 to 18% in 2011–2015 and fell to 10% in 2021–2025; long COVID stays at 3–8% per year. About half of both literatures is biomedical. Registered ME/CFS trials (ClinicalTrials.gov and ISRCTN) fell from 36–46% psychosomatic/rehab before 2010 to 13–21% since; long COVID trials are 18–29% per year, almost all rehabilitation and exercise trials.
+How researchers see an illness shapes what they study: a psychosomatic view tends to lead to talking therapy and exercise, a biomedical view to a search for physical causes and drugs.
+
+Most papers on ME/CFS and long COVID do not treat them as psychosomatic. About half of both literatures is biomedical.
+
+In 2021–2025, about **10% of ME/CFS papers** and **6% of long COVID papers** were psychosomatic or about rehabilitation.
+
+- Psychosomatic/rehab: a psychosomatic explanation, or exercise, activity or rehabilitation as the treatment.
+- Papers: every paper with psychosomatic or rehab keywords was counted. The rest was estimated from a random sample.
+- Trials: registered on ClinicalTrials.gov or ISRCTN.
+- Long COVID papers: 3–8% psychosomatic/rehab in each year.
 
 Page: https://data.howtosolveadisease.org/framing.html
 
@@ -278,7 +405,14 @@ Notes: [`framing/README.md`](framing/README.md)
 
 ### Papers and trials per year, 184 diseases
 
-ClinicalTrials.gov trials and PubMed papers per year, 1996–2025, for the 173 diseases of the burden comparison, plus ME/CFS, long COVID and nine conditions without a GBD burden estimate (such as fibromyalgia, POTS and lupus). Trials are weighted as in the burden comparison: a trial listing several conditions counts a share for each. Research filed under related terms is added as in the burden comparison, using each topic's 2021–2025 share on topic for every year. Search and add diseases to compare. By default ME/CFS is shown with three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.
+See how many papers and trials each disease got per year, from 1996 to 2025. **Search and add diseases** to compare them.
+
+The chart starts with ME/CFS and three long-term conditions of similar burden: **schizophrenia, epilepsy and osteoarthritis**.
+
+- Sources: papers from PubMed and trials from ClinicalTrials.gov.
+- Diseases: the 173 of the burden comparison, ME/CFS, long COVID, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.
+- Trials with several conditions: count as a share for each condition.
+- Research under other names: is added as in the burden comparison. The share found for 2021–2025 is used for every year.
 
 Page: https://data.howtosolveadisease.org/sources.html
 

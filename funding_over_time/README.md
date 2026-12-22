@@ -45,9 +45,11 @@ then `python3 -I tools/build_catalog.py`.
   obligated unevenly ($558M in FY2021, $35M in FY2022, $98M in FY2023, $142M in FY2024); spreading the money over
   the years it paid for is closer to how the Dutch and EU money is shown.
 - **Netherlands.** The budget per calendar year of the government's PAIS money handled by ZonMw, without ZonMw's 8%
-  overhead (NIH and EU figures don't include the funder's own running costs either). Long COVID: the initial ad hoc
-  money (€16.8M), the long COVID programme including PCNN (€29.5M), other (€5.7M), the PCNN extension (€2.3M) and one
-  extra round (€2.8M). ME/CFS: the ME/CFS programme (€28.9M) and the Drost amendment (€4.4M). This money began in 2021.
+  overhead (NIH and EU figures don't include the funder's own running costs either). The yearly amounts in the sheet are
+  each programme's headline amount less about 8%. Long COVID: the initial ad hoc
+  money (€16.8M), the long COVID programme including PCNN (€29.5M), other (€5.7M), the PCNN extension (€2.3M), one
+  extra round (€2.8M) and the Bikker amendment (€1M for post-COVID research in 2027, €0.92M without the overhead; amendment 37020-XVI-138 by Bikker
+  and Bushoff to the 2027 health budget, adopted by the Tweede Kamer). ME/CFS: the ME/CFS programme (€28.9M) and the Drost amendment (€4.4M). This money began in 2021.
   Before that the Dutch government had no dedicated research money for ME/CFS or long COVID, so 2018–2020 show 0
   (`basis` "no dedicated money before 2021"). Small projects inside general research rounds are not counted, in any
   year.
