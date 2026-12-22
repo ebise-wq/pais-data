@@ -195,12 +195,12 @@ def main():
     tiers = [float(x) for x in re.search(r"TIER_AN = np\.array\(\[([^\]]+)\]", open(os.path.join(ROOT, "global_burden/me_model.py")).read()).group(1).split(",")]
     ids = []
     for n, w in zip(("mild", "moderate", "severe", "very severe"), tiers):
-        k = (f"ME/CFS, {n} (this site’s model)", w); states[k] = [k[0], w, None, None, "Borrowed from GBD 2010 weights for states with a similar loss of function."]; ids.append(k)
+        k = (f"ME/CFS, {n} (assumed)", w); states[k] = [k[0], w, None, None, "Borrowed from GBD 2010 weights for states with a similar loss of function."]; ids.append(k)
     rows.append(["ME/CFS", out["criteria"]["CCC"]["dw"][1], None, None, ids, 0, "Rozendal, 2026. ME/CFS burden model.",
-                 "GBD has no weight for ME/CFS. These are estimates from this site’s model (90% range of the average: {:.2f}–{:.2f}).".format(*out["criteria"]["CCC"]["dw"][::2])])
+                 "GBD has no weight for ME/CFS. These weights are assumed in this site’s model (90% range of the average: {:.2f}–{:.2f}).".format(*out["criteria"]["CCC"]["dw"][::2])])
     lc = [r for r in seq if re.match("Post-acute", r[0]) and not r[6] and r[3] > 0 and " and " not in r[0]]
     rows.append(["Long COVID", out["lc"]["dw"][1], None, None, add(lc), 0, "Rozendal, 2026. ME/CFS burden model.",
-                 "The states and their weights are GBD’s, which borrows them from similar conditions. The average is an estimate from this site’s model (90% range: {:.2f}–{:.2f}).".format(*out["lc"]["dw"][::2])])
+                 "The states and their weights are GBD’s, which borrows them from similar conditions. The average is assumed in this site’s model (90% range: {:.2f}–{:.2f}).".format(*out["lc"]["dw"][::2])])
     order = {k: i + 1 for i, k in enumerate(sorted(states, key=lambda k: (k[1], k[0])))}
     with open(os.path.join(HERE, "health_states_gbd2021.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["id", "health_state", "weight", "low", "high", "description"])

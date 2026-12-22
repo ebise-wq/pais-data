@@ -172,5 +172,5 @@ Acute glomerulonephritis,0.0507,35500.0,1800.0,0.051,0.051,46,0,GBD 2021,
 Trichuriasis,0.000727,267000000.0,194000.0,0.011,0.128,12 32 81,1,GBD 2021,
 Trichomoniasis,0.00165,166000000.0,274000.0,0.006,0.006,4,1,GBD 2021,
 Chlamydia,0.000803,152000000.0,122000.0,0.005,0.324,3 4 7 74 80 144,1,GBD 2021,
-ME/CFS,0.356,,,0.22,0.71,118 153 179 194,0,"Rozendal, 2026. ME/CFS burden model.",GBD has no weight for ME/CFS. These are estimates from this site’s model (90% range of the average: 0.28–0.45).
-Long COVID,0.192,,,0.019,0.408,23 58 117 123 156 160,0,"Rozendal, 2026. ME/CFS burden model.","The states and their weights are GBD’s, which borrows them from similar conditions. The average is an estimate from this site’s model (90% range: 0.16–0.23)."
+ME/CFS,0.356,,,0.22,0.71,118 153 179 194,0,"Rozendal, 2026. ME/CFS burden model.",GBD has no weight for ME/CFS. These weights are assumed in this site’s model (90% range of the average: 0.28–0.45).
+Long COVID,0.192,,,0.019,0.408,23 58 117 123 156 160,0,"Rozendal, 2026. ME/CFS burden model.","The states and their weights are GBD’s, which borrows them from similar conditions. The average is assumed in this site’s model (90% range: 0.16–0.23)."

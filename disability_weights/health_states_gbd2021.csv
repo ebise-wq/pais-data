@@ -116,7 +116,7 @@ id,health_state,weight,low,high,description
 115,Autism spectrum disorder with mild intellectual disability,0.205,0.149,0.273,
 116,"Hearing loss, complete",0.215,0.144,0.307,"cannot hear at all in any situation, including even the loudest sounds, and cannot communicate verbally or use a phone. Difficulties with communicating and relating to others often cause worry, depression or loneliness."
 117,"Infectious disease, post-acute consequences (fatigue, emotional lability, insomnia)",0.219,0.148,0.308,is always tired and easily upset. The person feels pain all over the body and is depressed.
-118,"ME/CFS, mild (this site’s model)",0.22,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+118,"ME/CFS, mild (assumed)",0.22,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
 119,Bulimia nervosa,0.223,0.149,0.311,"has uncontrolled overeating followed by guilt, starving, and vomiting to lose weight."
 120,"Headache, medication overuse",0.223,0.146,0.313,"has daily headaches, felt as dull pain and often lasting all day, with poor sleep, nausea and fatigue. The person takes medicine for the headaches, which provides little relief but is needed to avoid having worse symptoms."
 121,Anorexia nervosa,0.224,0.15,0.312,"feels an overwhelming need to starve and exercises excessively to lose weight. The person is very thin, weak and anxious."
@@ -151,7 +151,7 @@ id,health_state,weight,low,high,description
 150,"Heroin and other opioid dependence, mild",0.335,0.221,0.473,"uses heroin (or methadone) daily and has difficulty controlling the habit. When not using, the person functions normally."
 151,Autism spectrum disorder with profound intellectual disability,0.336,0.261,0.418,
 152,Vesicovaginal fistula,0.342,0.227,0.478,"has an abnormal opening between the bladder and the vagina, which makes her unable to control urinating. The woman is anxious and depressed."
-153,"ME/CFS, moderate (this site’s model)",0.35,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+153,"ME/CFS, moderate (assumed)",0.35,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
 154,"Intellectual disability, profound and Iodine-deficiency goiter",0.358,0.252,0.475,
 155,"Alcohol use disorder, moderate",0.373,0.248,0.508,"drinks a lot, gets drunk almost every week and has great difficulty controlling the urge to drink. Drinking and recovering cause great difficulty in daily activities, sleep loss, and fatigue."
 156,"Dementia, moderate",0.377,0.252,0.508,"has memory problems and confusion, feels disoriented, at times hears voices that are not real, and needs help with some daily activities."
@@ -177,7 +177,7 @@ id,health_state,weight,low,high,description
 176,"Terminal phase, with medication (for cancers, end-stage kidney/liver disease)",0.54,0.377,0.687,"has lost a lot of weight and regularly uses strong medication to avoid constant pain. The person has no appetite, feels nauseous, and needs to spend most of the day in bed."
 177,Worry about the diagnosis; long-term consequences due to stroke; severe abdominopelvic problem,0.541,0.39,0.685,
 178,"Motor plus cognitive impairments, severe",0.542,0.374,0.702,"cannot move around without help, and cannot lift or hold objects, get dressed or sit upright. The person also has very low intelligence, speaks few words, and needs constant supervision and help with all daily activities."
-179,"ME/CFS, severe (this site’s model)",0.55,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+179,"ME/CFS, severe (assumed)",0.55,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
 180,"Epilepsy, seizures >= once a month",0.552,0.375,0.71,"has sudden seizures one or more times each month, with violent muscle contractions and stiffness, loss of consciousness, and loss of urine or bowel control. Between seizures the person has memory loss and difficulty concentrating."
 181,"Stroke, long-term consequences, severe",0.552,0.377,0.707,"is confined to bed or a wheelchair, has difficulty speaking and depends on others for feeding, toileting and dressing."
 182,"Terminal phase, without medication (for cancers, end-stage kidney/liver disease)",0.569,0.389,0.727,"has lost a lot of weight and has constant pain. The person has no appetite, feels nauseous, and needs to spend most of the day in bed."
@@ -192,6 +192,6 @@ id,health_state,weight,low,high,description
 191,Moderate abdominal pain and severe epilepsy,0.602,0.427,0.753,
 192,"Major depressive disorder, severe episode",0.658,0.477,0.807,"has overwhelming, constant sadness and cannot function in daily life. The person sometimes loses touch with reality and wants to harm or kill himself (or herself)."
 193,Heroin and other opioid dependence,0.697,0.51,0.843,"uses heroin daily and has difficulty controlling the habit. When the effects wear off, the person feels severe nausea, agitation, vomiting and fever. The person has a lot of difficulty in daily activities."
-194,"ME/CFS, very severe (this site’s model)",0.71,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
+194,"ME/CFS, very severe (assumed)",0.71,,,Borrowed from GBD 2010 weights for states with a similar loss of function.
 195,"Multiple sclerosis, severe",0.719,0.534,0.858,"has slurred speech and difficulty swallowing. The person has weak arms and hands, very limited and stiff leg movement, has loss of vision in both eyes and cannot control urinating."
 196,"Schizophrenia, acute state",0.778,0.606,0.9,"hears and sees things that are not real and is afraid, confused, and sometimes violent. The person has great difficulty with communication and daily activities, and sometimes wants to harm or kill himself (or herself)."

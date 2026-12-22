@@ -29,7 +29,7 @@ Tables 4 and 26 (people living with each cause and YLDs, world, all ages, both s
 - **Exceptions.** Tuberculosis: active disease only (GBD's total includes latent infection). Ulcerative colitis and Crohn's
   disease share one average (GBD 2021 has one cause). Cysticercosis is counted as epilepsy and gets those weights. Aortic
   aneurysm has no weight.
-- **ME/CFS and long COVID.** GBD has no weight for ME/CFS. The four levels and the average (CCC criteria) come from Rozendal,
+- **ME/CFS and long COVID are assumed, not measured** (marked so on the page). GBD has no weight for ME/CFS. The four levels and the average (CCC criteria) come from Rozendal,
   2026. ME/CFS burden model (https://data.howtosolveadisease.org/global-burden.html); `build.py` reads the newest model output.
   The long COVID average is from the same model; its states are GBD's.
 

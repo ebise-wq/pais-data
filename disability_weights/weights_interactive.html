@@ -15,7 +15,7 @@
 .dwt-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .dwt-legend i { width: 10px; height: 10px; border-radius: 50%; background: #9fd8b5; }
 .dwt-legend i.ln { width: 22px; height: 5px; border-radius: 3px; opacity: 0.4; }
-.dwt-legend i.me { background: #f2b880; } .dwt-legend i.lc { background: #b48cf0; }
+.dwt-legend i.me, .dwt-legend i.lc { box-sizing: border-box; background: #133329; border: 2px solid #f2b880; } .dwt-legend i.lc { border-color: #b48cf0; }
 .dwt-scroll { max-height: max(320px, calc(100svh - 12rem)); overflow-y: auto; overscroll-behavior-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
 .dl-sq .dwt-scroll { max-height: none; overflow: visible; }
 .dwt-row, .dwt-hdr { display: grid; grid-template-columns: var(--nm) minmax(0, 1fr) var(--vl); align-items: center; width: 100%; box-sizing: border-box; padding: 0 0.35rem; }
@@ -32,6 +32,13 @@
 .dwt-tr i { position: absolute; top: 50%; background: var(--c); }
 .dwt-tr .ln { height: 6px; margin: -3px -3px 0; border-radius: 3px; opacity: 0.35; }
 .dwt-tr .av { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; box-shadow: 0 0 0 1px #133329; }
+/* assumed values (ME/CFS, long COVID): an open dot, a dashed line, a tag */
+.dwt-row.as .av { box-sizing: border-box; background: #133329; border: 2.5px solid var(--c); }
+.dwt-row.as.asl .ln { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); opacity: 0.6; border-radius: 0; }
+.dwt-row .nm small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--c); }
+.dwt-row .nm { position: relative; padding-left: 0.8rem; } .dl-sq .dwt-row .nm, .dl-capturing .dwt-row .nm { padding-left: 0; }
+.dwt-row .nm::before { content: "›"; position: absolute; left: 0; color: var(--faint); transition: transform 0.15s; transform-origin: 0.2rem 55%; }
+.dwt-row[aria-expanded=true] .nm::before { transform: rotate(90deg); } .dl-sq .dwt-row .nm::before, .dl-capturing .dwt-row .nm::before { display: none; }
 .dwt-det { padding: 0.35rem 0.6rem 0.8rem 0.6rem; background: rgba(255, 255, 255, 0.05); font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
 .dwt-det dl { margin: 0.35rem 0 0; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.4rem 0.4rem; }
 .dwt-det dt { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; } .dwt-det dd { margin: 0; } .dwt-det dd b { color: var(--strong); font-weight: 600; }
@@ -40,12 +47,12 @@
 @media (min-width: 700px) { .dwt-card { --nm: 17rem; --vl: 4.2rem; } .dwt-card:not(.dl-sq) .dwt-row { font-size: 0.98rem; } }
 </style>
 <div class="dwt-page">
-<div class="dwt-card" id="dwt" data-dl="disability-weights" data-dl-square-width="700" data-dl-skip=".dwt-ctl,.dwt-det" data-dl-source="GBD 2021 (Lancet 2024; 403: 2133–61), Rozendal, 2026. ME/CFS burden model." data-foot-source="GBD 2021." data-dl-ver="v1">
+<div class="dwt-card" id="dwt" data-dl="disability-weights" data-dl-square-width="700" data-dl-skip=".dwt-ctl,.dwt-det" data-dl-source="GBD 2021 (Lancet 2024; 403: 2133–61), Rozendal, 2026. ME/CFS burden model." data-foot-source="GBD 2021." data-dl-ver="v2">
   <h3>Disability weight of each disease</h3>
   <p class="dwt-sub" id="dwt-s"></p>
   <div class="dwt-ctl"><div class="dwt-seg" role="group" aria-label="Order"><button type="button" data-o="avg">Average</button><button type="button" data-o="hi">Heaviest</button><button type="button" data-o="az">A–Z</button></div>
     <input type="search" id="dwt-q" placeholder="Find a disease" aria-label="Find a disease"></div>
-  <div class="dwt-legend"><span><i></i>Average patient</span><span><i class="ln"></i>Lightest to heaviest state</span><span><i class="me"></i>ME/CFS (model, not GBD)</span><span><i class="lc"></i>Long COVID (average from model)</span></div>
+  <div class="dwt-legend"><span><i></i>Average patient</span><span><i class="ln"></i>Lightest to heaviest state</span><span><i class="me"></i>ME/CFS: assumed, not from GBD</span><span><i class="lc"></i>Long COVID: average assumed</span></div>
   <div class="dwt-scroll" id="dwt-l"></div>
 </div>
 <div class="qa">
@@ -56,8 +63,10 @@
     <p>No. The weight only covers living with the disease. It leaves out early death and how long the illness lasts. Rabies has a weight of 0.133 but almost always kills.</p></details>
   <details><summary>Who decided the weights?</summary>
     <p>The public. In surveys, people read two short descriptions and chose which person was healthier. So a weight depends on what the description says, and many diseases share the same one. The weights measure lost health, not lost income or happiness.</p></details>
-  <details><summary>Where do the ME/CFS and long COVID numbers come from?</summary>
-    <p>GBD has no weight for ME/CFS. The ME/CFS numbers and the long COVID average are estimates from this site’s model (__MODEL__), so they are <b>less certain</b> and not fully comparable with the rest. The long COVID states are from GBD.</p></details>
+  <details><summary>Why are ME/CFS and long COVID marked as assumed?</summary>
+    <p>They are not measured weights. GBD has no weight for ME/CFS. For this site’s model (__MODEL__) we <b>assumed</b> weights, borrowed from GBD states with a similar loss of function, and averaged them over mild to very severe patients (shares from surveys, adjusted by us). The long COVID average is assumed in the same model; its states are from GBD. So their place in the list is uncertain.</p></details>
+  <details><summary>Is there a weight for locked-in syndrome?</summary>
+    <p>No. The nearest is “Intensive care unit admission”, used for critical COVID-19, with a weight of <b>0.743</b>: “is very ill and often asleep or unconscious; when awake cannot move in bed, cannot speak, is completely dependent on others and is anxious”. Unlike locked-in syndrome, that is a short-term state.</p></details>
   <details><summary>Are combinations of problems included?</summary>
     <p>Mostly not in the list of states. GBD also has weights for combinations, such as a stroke together with heart failure, and those can be heavier than the heaviest state shown. The average does include them. GBD lowers it a little for people who have several diseases at once.</p></details>
   <details><summary>Why GBD 2021 and not GBD 2023?</summary>
@@ -85,11 +94,11 @@ function draw(){
   card.querySelectorAll('.dwt-seg button').forEach(b=>{const on=b.dataset.o===ord;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   const all=ROWS.filter(r=>!t||r.disease.toLowerCase().includes(t)).sort((a,b)=>ord==='az'?a.disease.localeCompare(b.disease,'en'):(b[k]??-1)-(a[k]??-1)||(b.average_weight??-1)-(a.average_weight??-1));
   const rows=sq?all.slice(0,15):all;
-  sub.textContent='0 is full health, 1 is as bad as death.'+(rows.length<all.length?` First 15 of ${all.length}.`:t?'':` ${all.length} diseases.`)+(sq?'':' Tap one for its health states.');
+  sub.textContent='0 is full health, 1 is as bad as death.'+(rows.length<all.length?` First 15 of ${all.length}.`:t?'':` ${all.length} diseases.`)+(sq?'':' Tap a disease to read what its states are like.');
   list.innerHTML='<div class="dwt-hdr"><span></span><span class="ax">'+[0,.2,.4,.6,.8].map(v=>`<b style="left:${pc(v)}">${v}</b>`).join('')+`</span><span class="rt">${ord==='hi'?'Heaviest':'Average'}</span></div>`+(rows.length?'':'<p class="dwt-none">No disease found.</p>');
   rows.forEach(r=>{const c=COL[r.disease],b=document.createElement('button'),lo=r.lowest_weight,hi=r.highest_weight,av=r.average_weight;
-    b.type='button';b.className='dwt-row'+(c?' hl':'');b.style.setProperty('--c',c||'#9fd8b5');
-    b.innerHTML=`<span class="nm">${esc(r.disease)}</span><span class="dwt-tr">${hi==null?'':`<i class="ln" style="left:${pc(lo)};width:calc(${pc(hi-lo)} + 6px)"></i>`}${av==null?'':`<i class="av" style="left:${pc(av)}"></i>`}</span><span class="vl">${f(r[k])}</span>`;
+    b.type='button';b.className='dwt-row'+(c?' hl as':'')+(r.disease==='ME/CFS'?' asl':'');b.style.setProperty('--c',c||'#9fd8b5');
+    b.innerHTML=`<span class="nm">${esc(r.disease)}${c?`<small>${r.disease==='ME/CFS'?'assumed':'average assumed'}</small>`:''}</span><span class="dwt-tr">${hi==null?'':`<i class="ln" style="left:${pc(lo)};width:calc(${pc(hi-lo)} + 6px)"></i>`}${av==null?'':`<i class="av" style="left:${pc(av)}"></i>`}</span><span class="vl">${f(r[k])}</span>`;
     list.appendChild(b);
     const show=on=>{b.setAttribute('aria-expanded',String(on));const n=b.nextElementSibling;if(n&&n.classList.contains('dwt-det'))n.remove();
       if(on){const d=document.createElement('div');d.className='dwt-det';d.innerHTML=det(r);b.after(d);}};

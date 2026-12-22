@@ -429,7 +429,8 @@
   lightest to heaviest health state as a line and the average patient (YLDs ÷ people living with it) as a dot; tap a row for
   its states and GBD's descriptions. GBD 2021 (Lancet appendix, CC BY, from the open PMC copy): IHME's site blocks downloads,
   and WHO's copy of the weights has errors (README). ME/CFS and the long COVID average come from the newest model output, so
-  re-run `build.py` after a model run. A new disease on the page needs a line in `SEQ`.
+  re-run `build.py` after a model run. The user asked to make clear that these are assumed (v151): open dots, a dashed line
+  for ME/CFS, an "assumed" tag in the row, legend and caveat. A new disease on the page needs a line in `SEQ`.
 
 ## Reporting results (user's request, 2026-12-17)
 - The user wants accuracy, not a narrative that ME/CFS is the most neglected disease. Don't lead summaries, findings or

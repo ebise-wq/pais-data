@@ -349,7 +349,7 @@ Most diseases have several weights, from their lightest to their heaviest state.
 - Health states: the Global Burden of Disease study (GBD) splits each disease into states, such as mild, moderate and severe. Each state has its own weight.
 - Average patient: all healthy years lost to living with the disease, divided by the number of people who have it (whole world, 2021). People without symptoms count too.
 - Which diseases: the 173 diseases on the research vs burden page, plus ME/CFS and long COVID. Aortic aneurysm has no weight, because GBD only counts deaths from it.
-- ME/CFS and long COVID: GBD has no weight for ME/CFS. Those numbers, and the long COVID average, come from Rozendal, 2026. ME/CFS burden model.
+- ME/CFS and long COVID: these are **assumed**, not measured. GBD has no weight for ME/CFS. The ME/CFS numbers and the long COVID average come from Rozendal, 2026. ME/CFS burden model.
 
 Page: https://data.howtosolveadisease.org/disability-weights.html
 

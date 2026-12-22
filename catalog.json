@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 173 other diseases.",
-  "page_version": 150,
+  "page_version": 151,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -742,7 +742,7 @@
         ],
         [
           "ME/CFS and long COVID",
-          "GBD has no weight for ME/CFS. Those numbers, and the long COVID average, come from Rozendal, 2026. ME/CFS burden model."
+          "these are *assumed*, not measured. GBD has no weight for ME/CFS. The ME/CFS numbers and the long COVID average come from Rozendal, 2026. ME/CFS burden model."
         ]
       ],
       "charts": [],
