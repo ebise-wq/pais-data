@@ -183,7 +183,7 @@ def comparison(version):
     fig.text(M + 0.42, fy(9.6 * 0.125), "● Other sponsor", fontsize=12.5, color=OCEAN, va="baseline")
     fig.text(M, fb(9.6 * 0.03), "DALYs: GBD 2023; ME/CFS, long COVID: Rozendal, 2026. ME/CFS burden model.",
              fontsize=9.5, color=MUTED, va="baseline")
-    fig.text(M, fb(9.6 * 0.012), "ClinicalTrials.gov, Dec 2026. Trials weighted as on the 176-disease page.", fontsize=9.5,
+    fig.text(M, fb(9.6 * 0.012), "ClinicalTrials.gov, Dec 2026. Trials weighted as in Research vs disease burden.", fontsize=9.5,
              color=MUTED, va="baseline")
     add_credit(fig, version)
     save(fig, "analysis/sponsor_comparison.png")

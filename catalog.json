@@ -2,8 +2,8 @@
   "title": "Data & Graphs",
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
-  "tagline": "Papers, trials and disease burden for ME/CFS, long COVID and 173 other diseases.",
-  "page_version": 152,
+  "tagline": "How much research and funding ME/CFS and Long Covid get, compared with 173 other diseases.",
+  "page_version": 153,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -1063,7 +1063,7 @@
   "topics": [
     {
       "id": "t-research",
-      "title": "How much research is there?",
+      "title": "Which diseases are neglected in research, and by how much?",
       "lead": "burden-120",
       "sections": [
         "burden-120",

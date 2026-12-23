@@ -1825,8 +1825,14 @@ ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]
              '<script defer src="/_vercel/insights/script.js"></script>')
 
 
+def spell(t):
+    """The user's spelling, "Long Covid" (2026-12-23), in everything published. The data files and scripts keep the label
+    "Long COVID", which several of them use as a key; code and data on a page change together, so they still match."""
+    return re.sub(r"\b[Ll]ong COVID\b", "Long Covid", re.sub(r"\b[Ll]ong-COVID\b", "Long-Covid", t))
+
+
 def document(title, inner, path="", desc=None, ld=None):
-    return f"""<!doctype html>
+    return spell(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1839,7 +1845,7 @@ def document(title, inner, path="", desc=None, ld=None):
 {inner}
 </body>
 </html>
-"""
+""")
 
 
 # ---------- Topics on the overview, picture cards, and the "ME/CFS in <country>" pages (v82) ----------
@@ -2484,7 +2490,7 @@ open("docs/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sit
 if "--fragment" in sys.argv:
     IMG_BASE, PAGE_BASE = "", SITE
     out = sys.argv[sys.argv.index("--fragment") + 1]
-    open(out, "w").write(f"{HEAD}\n{STYLE}\n{body()}\n")
+    open(out, "w").write(spell(f"{HEAD}\n{STYLE}\n{body()}\n"))
 
 
 # ---------- README section ----------
@@ -2523,6 +2529,6 @@ if START not in readme or END not in readme:
 gen = (f"{START}\n<!-- Made by tools/build_catalog.py from catalog.json. Do not edit by hand. -->\n\n"
        + "\n".join(md_section(s) for s in sections) + END)
 head, rest = readme.split(START, 1)
-open("README.md", "w").write(head + gen + rest.split(END, 1)[1])
+open("README.md", "w").write(spell(head + gen + rest.split(END, 1)[1]))
 
 print(f"Wrote docs/index.html, {len(sections)} topic pages and README.md: {n_charts} charts, {n_data} data files, page v{version}.")

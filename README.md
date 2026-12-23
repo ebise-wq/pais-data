@@ -1,6 +1,6 @@
 # pais-data
 
-How much research do ME/CFS and long COVID get, compared with other diseases of similar burden?
+How much research do ME/CFS and Long Covid get, compared with other diseases of similar burden?
 This repo holds the data pulls, scripts and charts: papers (PubMed), trials (ClinicalTrials.gov and
 WHO ICTRP), trial sponsors, and disease burden (GBD 2023 DALYs) for 173 comparison diseases.
 
@@ -15,7 +15,7 @@ the `docs/` folder on `main`.
 | [`expanded/`](expanded/) | Main analysis: research vs burden for 173 diseases, with search checks |
 | [`expanded/ictrp/`](expanded/ictrp/) | Trials in all registries (WHO ICTRP) vs ClinicalTrials.gov; ME/CFS trial criteria |
 | [`sex/`](sex/) | Does research differ by which sex a disease mostly affects? |
-| [`analysis/`](analysis/) | First 13-disease comparison, trial sponsor types, long COVID trials over time |
+| [`analysis/`](analysis/) | First 13-disease comparison, trial sponsor types, Long Covid trials over time |
 | [`clinicaltrials/`](clinicaltrials/) | ClinicalTrials.gov pulls for 24 diseases, and the sponsor pull |
 | [`pubmed/`](pubmed/) | PubMed papers per year for 24 diseases |
 | [`gbd/`](gbd/) | GBD 2023 burden files (IHME) |
@@ -112,7 +112,7 @@ Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
 |---|---|---|
 | [`burden_countries/papers_by_country_2026-12-17.csv`](burden_countries/papers_by_country_2026-12-17.csv) | PubMed papers 2021–2025 for each of the 180 diseases and groups (176 + 4) in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one, and worldwide, with and without animal-only studies; all pulled 2026-12-17. | 4,860 |
 | [`burden_countries/field_papers_by_country_2026-12-18.csv`](burden_countries/field_papers_by_country_2026-12-18.csv) | Match check by country: papers 2021–2025 on each related topic that the chart adds to a disease, in each country, the 14 EU members as one and worldwide; pulled 2026-12-18. | 3,321 |
-| [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks. | 177 |
+| [`burden_countries/countries_interactive_2021-2025.json`](burden_countries/countries_interactive_2021-2025.json) | Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and Long Covid shortfalls with 90% ranges and ranks. | 177 |
 | [`burden_countries/term_test_2026-11-28.csv`](burden_countries/term_test_2026-11-28.csv) | Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country. | 25 |
 
 Notes: [`burden_countries/README.md`](burden_countries/README.md)
@@ -141,11 +141,11 @@ Page: https://data.howtosolveadisease.org/burden-120.html#ictrp
 
 Notes: [`expanded/ictrp/README.md`](expanded/ictrp/README.md)
 
-### Long COVID and ME/CFS trials
+### Long Covid and ME/CFS trials
 
-New long COVID trials **peaked in 2023** and have fallen since. ME/CFS has had few new trials every year.
+New Long Covid trials **peaked in 2023** and have fallen since. ME/CFS has had few new trials every year.
 
-Companies led **23%** of the long COVID drug trials and **10%** of the ME/CFS ones (one trial). For diseases with a similar burden, a typical share is **27%**.
+Companies led **23%** of the Long Covid drug trials and **10%** of the ME/CFS ones (one trial). For diseases with a similar burden, a typical share is **27%**.
 
 - Year: the year a trial started.
 - Drug trials: include biologics, such as antibodies.
@@ -155,21 +155,21 @@ Companies led **23%** of the long COVID drug trials and **10%** of the ME/CFS on
 
 Page: https://data.howtosolveadisease.org/trials.html
 
-<a href="analysis/drug_trials_per_year.png"><img src="analysis/drug_trials_per_year.png" width="260" alt="Long COVID and ME/CFS trials per year"></a> <a href="analysis/sponsor_comparison.png"><img src="analysis/sponsor_comparison.png" width="260" alt="Commercial drug trials vs similar-burden diseases"></a>
+<a href="analysis/drug_trials_per_year.png"><img src="analysis/drug_trials_per_year.png" width="260" alt="Long Covid and ME/CFS trials per year"></a> <a href="analysis/sponsor_comparison.png"><img src="analysis/sponsor_comparison.png" width="260" alt="Commercial drug trials vs similar-burden diseases"></a>
 
-Long COVID and ME/CFS trials per year, drug trials, commercial sponsor: [`analysis/sponsor_per_year.png`](analysis/sponsor_per_year.png)
+Long Covid and ME/CFS trials per year, drug trials, commercial sponsor: [`analysis/sponsor_per_year.png`](analysis/sponsor_per_year.png)
 
-Long COVID and ME/CFS trials per year, all trial types: [`analysis/all_trials_per_year.png`](analysis/all_trials_per_year.png)
+Long Covid and ME/CFS trials per year, all trial types: [`analysis/all_trials_per_year.png`](analysis/all_trials_per_year.png)
 
-Long COVID and ME/CFS trials per year, all trial types, commercial sponsor: [`analysis/all_trials_sponsor_per_year.png`](analysis/all_trials_sponsor_per_year.png)
+Long Covid and ME/CFS trials per year, all trial types, commercial sponsor: [`analysis/all_trials_sponsor_per_year.png`](analysis/all_trials_sponsor_per_year.png)
 
 | File | What it is | Rows |
 |---|---|---|
-| [`analysis/sponsor_by_disease_2021-2025.csv`](analysis/sponsor_by_disease_2021-2025.csv) | Per disease (25 with 10–30M DALYs, long COVID, ME/CFS): drug trials, commercial count and share, large-pharma-led trials; weighted, with unweighted counts. | 27 |
-| [`analysis/sponsor_by_year_2020-2026.csv`](analysis/sponsor_by_year_2020-2026.csv) | Drug trials and commercial trials per disease per start year, from the pull of 25 Nov 2026 (the per-year charts show long COVID and ME/CFS). | 182 |
+| [`analysis/sponsor_by_disease_2021-2025.csv`](analysis/sponsor_by_disease_2021-2025.csv) | Per disease (25 with 10–30M DALYs, Long Covid, ME/CFS): drug trials, commercial count and share, large-pharma-led trials; weighted, with unweighted counts. | 27 |
+| [`analysis/sponsor_by_year_2020-2026.csv`](analysis/sponsor_by_year_2020-2026.csv) | Drug trials and commercial trials per disease per start year, from the pull of 25 Nov 2026 (the per-year charts show Long Covid and ME/CFS). | 182 |
 | [`clinicaltrials/sponsor_trials_2026-12-18.csv`](clinicaltrials/sponsor_trials_2026-12-18.csv) | One row per drug trial per disease for the comparison chart: the 173-disease page's trials from each disease's own search, with their weights, lead sponsor, sponsor class, phase, title. | 10,091 |
 | [`clinicaltrials/sponsor_trials_2026-11-25.csv`](clinicaltrials/sponsor_trials_2026-11-25.csv) | Pull of 25 Nov 2026: one row per drug trial per disease (lead sponsor, sponsor class, phase, title). Input of the per-year charts. | 13,865 |
-| [`clinicaltrials/sponsor_all_types_2026-11-26.csv`](clinicaltrials/sponsor_all_types_2026-11-26.csv) | Every interventional long COVID and ME/CFS trial started 2020–2026, any type, with its lead sponsor class. | 662 |
+| [`clinicaltrials/sponsor_all_types_2026-11-26.csv`](clinicaltrials/sponsor_all_types_2026-11-26.csv) | Every interventional Long Covid and ME/CFS trial started 2020–2026, any type, with its lead sponsor class. | 662 |
 
 Notes: [`analysis/README.md`](analysis/README.md), [`analysis/sponsor_README.md`](analysis/sponsor_README.md)
 
@@ -241,7 +241,7 @@ Diseases with a bigger burden get more NIH money, but not in proportion. Ten tim
 
 For its burden, **hepatitis A** gets the least. **Infertility** and **Alzheimer’s and other dementias** are among those that get the most.
 
-ME/CFS gets **$12M**, where the trend line predicts **$166M**. Long COVID is about on the line.
+ME/CFS gets **$12M**, where the trend line predicts **$166M**. Long Covid is about on the line.
 
 - NIH money: fiscal year 2025, from the US National Institutes of Health.
 - Burden: years of healthy life lost (DALYs, GBD 2023). The numbers above use US burden.
@@ -249,8 +249,8 @@ ME/CFS gets **$12M**, where the trend line predicts **$166M**. Long COVID is abo
 - Also far below the line: peptic ulcer disease, gallstones, migraine and polycystic ovary syndrome.
 - Also far above the line: neuroblastoma and macular degeneration.
 - ME/CFS: 13.8× below the line (90% range 9.5–20.0).
-- Long COVID: includes an estimate for RECOVER, NIH’s main long COVID programme.
-- Horizon Europe: pick it in the chart. It covers EU projects signed 2021–2026, against global burden, for the first 120 diseases. ME/CFS gets €17.4M from 4 projects, 2.5× below the line (90% range 1.7–3.8). Long COVID is not shown there; the caveats explain why.
+- Long Covid: includes an estimate for RECOVER, NIH’s main Long Covid programme.
+- Horizon Europe: pick it in the chart. It covers EU projects signed 2021–2026, against global burden, for the first 120 diseases. ME/CFS gets €17.4M from 4 projects, 2.5× below the line (90% range 1.7–3.8). Long Covid is not shown there; the caveats explain why.
 - Fit of the trend line: R² is 0.48 with US burden.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html
@@ -268,11 +268,11 @@ Horizon Europe is the EU’s research programme. **2,134 of its 24,911 projects*
 
 ME/CFS has **4 projects** (€17.4M). The largest, DISCOVER-ME (€7.6M), is the only one about ME/CFS alone.
 
-The 2026 call on long-term conditions after infection funded four projects. **One is about long COVID** (REALIGN, €7.9M) and **none about ME/CFS**.
+The 2026 call on long-term conditions after infection funded four projects. **One is about Long Covid** (REALIGN, €7.9M) and **none about ME/CFS**.
 
 - Projects: signed from July 2021 to early December 2026.
 - Labels: an AI model labelled the main target diseases of each project, following a fixed rule. About 10,100 projects with no sign of health research were not read.
-- Diseases: the first 120 of the papers-vs-burden scatterplot, ME/CFS and long COVID. The 56 diseases added in December 2026 were not labelled.
+- Diseases: the first 120 of the papers-vs-burden scatterplot, ME/CFS and Long Covid. The 56 diseases added in December 2026 were not labelled.
 - No project: 13 of the 120 diseases have none.
 
 Page: https://data.howtosolveadisease.org/nih-funding.html#horizon-europe
@@ -284,25 +284,25 @@ Page: https://data.howtosolveadisease.org/nih-funding.html#horizon-europe
 
 Notes: [`horizon_europe/README.md`](horizon_europe/README.md)
 
-### ME/CFS + long COVID funding over time, US, Netherlands and EU
+### ME/CFS + Long Covid funding over time, US, Netherlands and EU
 
-Money set aside for ME/CFS and long COVID is a small part of each funder’s budget for health research.
+Money set aside for ME/CFS and Long Covid is a small part of each funder’s budget for health research.
 
 In 2025 it was **1.5%** in the Netherlands, **0.50%** at NIH in the US and **0.31%** in the EU. ME/CFS alone gets a small part of that.
 
-Dutch long COVID money ends in 2028.
+Dutch Long Covid money ends in 2028.
 
 - Budget: government money for health research that is given out as grants.
 - Netherlands: 1.4–2.1% a year since 2021.
-- NIH: up to 0.86% in 2023, mostly from its long COVID programme RECOVER.
+- NIH: up to 0.86% in 2023, mostly from its Long Covid programme RECOVER.
 
 Page: https://data.howtosolveadisease.org/funding-time.html
 
-<a href="funding_over_time/amounts_us.png"><img src="funding_over_time/amounts_us.png" width="260" alt="ME/CFS + long COVID funding"></a> <a href="funding_over_time/grants_share_both.png"><img src="funding_over_time/grants_share_both.png" width="260" alt="Share of the grants budget for health research"></a>
+<a href="funding_over_time/amounts_us.png"><img src="funding_over_time/amounts_us.png" width="260" alt="ME/CFS + Long Covid funding"></a> <a href="funding_over_time/grants_share_both.png"><img src="funding_over_time/grants_share_both.png" width="260" alt="Share of the grants budget for health research"></a>
 
-ME/CFS + long COVID funding, netherlands: [`funding_over_time/amounts_nl.png`](funding_over_time/amounts_nl.png)
+ME/CFS + Long Covid funding, netherlands: [`funding_over_time/amounts_nl.png`](funding_over_time/amounts_nl.png)
 
-ME/CFS + long COVID funding, eu: [`funding_over_time/amounts_eu.png`](funding_over_time/amounts_eu.png)
+ME/CFS + Long Covid funding, eu: [`funding_over_time/amounts_eu.png`](funding_over_time/amounts_eu.png)
 
 Share of the grants budget for health research, me/cfs: [`funding_over_time/grants_share_mecfs.png`](funding_over_time/grants_share_mecfs.png)
 
@@ -311,7 +311,7 @@ Share of the grants budget for health research, long covid: [`funding_over_time/
 | File | What it is | Rows |
 |---|---|---|
 | [`funding_over_time/funding_by_year_2018-2030.csv`](funding_over_time/funding_by_year_2018-2030.csv) | Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money. | 72 |
-| [`funding_over_time/eu_projects_2026-12-13.csv`](funding_over_time/eu_projects_2026-12-13.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and long COVID, and why. | 16 |
+| [`funding_over_time/eu_projects_2026-12-13.csv`](funding_over_time/eu_projects_2026-12-13.csv) | EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and Long Covid, and why. | 16 |
 
 Notes: [`funding_over_time/README.md`](funding_over_time/README.md)
 
@@ -347,8 +347,8 @@ Most diseases have several weights, from their lightest to their heaviest state.
 
 - Health states: the Global Burden of Disease study (GBD) splits each disease into states, such as mild, moderate and severe. Each state has its own weight.
 - Average patient: all healthy years lost to living with the disease, divided by the number of people who have it (whole world, 2021). People without symptoms count too.
-- Which diseases: the 173 diseases on the research vs burden page, plus ME/CFS and long COVID. Aortic aneurysm has no weight, because GBD only counts deaths from it.
-- ME/CFS and long COVID: these are **assumed**, not measured. GBD has no weight for ME/CFS. The ME/CFS numbers and the long COVID average come from Rozendal, 2026. ME/CFS burden model.
+- Which diseases: the 173 diseases on the research vs burden page, plus ME/CFS and Long Covid. Aortic aneurysm has no weight, because GBD only counts deaths from it.
+- ME/CFS and Long Covid: these are **assumed**, not measured. GBD has no weight for ME/CFS. The ME/CFS numbers and the Long Covid average come from Rozendal, 2026. ME/CFS burden model.
 
 Page: https://data.howtosolveadisease.org/disability-weights.html
 
@@ -399,18 +399,18 @@ Page: https://data.howtosolveadisease.org/mecfs-countries.html
 
 Notes: [`mecfs_countries/README.md`](mecfs_countries/README.md)
 
-### Biomedical or psychosomatic? ME/CFS and long COVID research, 1986–2026
+### Biomedical or psychosomatic? ME/CFS and Long Covid research, 1986–2026
 
 How researchers see an illness shapes what they study: a psychosomatic view tends to lead to talking therapy and exercise, a biomedical view to a search for physical causes and drugs.
 
-Most papers on ME/CFS and long COVID do not treat them as psychosomatic. About half of both literatures is biomedical.
+Most papers on ME/CFS and Long Covid do not treat them as psychosomatic. About half of both literatures is biomedical.
 
-In 2021–2025, about **10% of ME/CFS papers** and **6% of long COVID papers** were psychosomatic or about rehabilitation.
+In 2021–2025, about **10% of ME/CFS papers** and **6% of Long Covid papers** were psychosomatic or about rehabilitation.
 
 - Psychosomatic/rehab: a psychosomatic explanation, or exercise, activity or rehabilitation as the treatment.
 - Papers: every paper with psychosomatic or rehab keywords was counted. The rest was estimated from a random sample.
 - Trials: registered on ClinicalTrials.gov or ISRCTN.
-- Long COVID papers: 3–8% psychosomatic/rehab in each year.
+- Long Covid papers: 3–8% psychosomatic/rehab in each year.
 
 Page: https://data.howtosolveadisease.org/framing.html
 
@@ -419,7 +419,7 @@ Page: https://data.howtosolveadisease.org/framing.html
 | File | What it is | Rows |
 |---|---|---|
 | [`framing/frames_2026-11-29.csv`](framing/frames_2026-11-29.csv) | One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check). | 1,300 |
-| [`framing/trials_frames_2026-11-29.csv`](framing/trials_frames_2026-11-29.csv) | One row per registered ME/CFS or long COVID trial per disease (796 rows): registry (ClinicalTrials.gov or ISRCTN), start year, design from the registry (randomised or not, arms, masking, phase), frame, a hand `override` where set, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`. | 798 |
+| [`framing/trials_frames_2026-11-29.csv`](framing/trials_frames_2026-11-29.csv) | One row per registered ME/CFS or Long Covid trial per disease (796 rows): registry (ClinicalTrials.gov or ISRCTN), start year, design from the registry (randomised or not, arms, masking, phase), frame, a hand `override` where set, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`. | 798 |
 | [`framing/census_frames_2026-12-02.csv`](framing/census_frames_2026-12-02.csv) | Every paper matching the psychosomatic or rehab keywords (3,146 rows, one per paper per disease): PMID, disease, period, title, frame (activity rule applied), activity_treatment, where the label came from (random sample, Haiku or Opus) and Haiku's reason. | 3,146 |
 | [`framing/census_estimates_2026-12-02.csv`](framing/census_estimates_2026-12-02.csv) | Per period and frame: papers, keyword papers, the estimated share with its 95% range, total citations and citation-weighted share. The frame charts are drawn from this table. | 65 |
 
@@ -432,7 +432,7 @@ See how many papers and trials each disease got per year, from 1996 to 2025. **S
 The chart starts with ME/CFS and three long-term conditions of similar burden: **schizophrenia, epilepsy and osteoarthritis**.
 
 - Sources: papers from PubMed and trials from ClinicalTrials.gov.
-- Diseases: the 173 of the burden comparison, ME/CFS, long COVID, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.
+- Diseases: the 173 of the burden comparison, ME/CFS, Long Covid, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added as in the burden comparison. The share found for 2021–2025 is used for every year.
 
@@ -442,7 +442,7 @@ Page: https://data.howtosolveadisease.org/sources.html
 |---|---|---|
 | [`clinicaltrials/counts_2026-11-08.csv`](clinicaltrials/counts_2026-11-08.csv) | Study counts for 24 diseases: all studies, trials, randomised, drug, phase and industry-led. | 24 |
 | [`clinicaltrials/trials_per_year_2026-11-08.csv`](clinicaltrials/trials_per_year_2026-11-08.csv) | Interventional trials per start year, 1996–2026, for 24 diseases. | 24 |
-| [`expanded/per_year_2026-12-17.csv`](expanded/per_year_2026-12-17.csv) | Papers and trials per year, 1996–2025, for every disease of the burden comparison (173), ME/CFS, long COVID and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts, plus the research found under related terms (papers_related, trials_related) since 2026-12-18. | 5,520 |
+| [`expanded/per_year_2026-12-17.csv`](expanded/per_year_2026-12-17.csv) | Papers and trials per year, 1996–2025, for every disease of the burden comparison (173), ME/CFS, Long Covid and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts, plus the research found under related terms (papers_related, trials_related) since 2026-12-18. | 5,520 |
 | [`clinicaltrials/nct_ids_2026-11-08.json`](clinicaltrials/nct_ids_2026-11-08.json) | The trial IDs (NCT numbers) selected for each of the 24 diseases. | 24 |
 | [`pubmed/pubs_per_year_long_2026-11-08.csv`](pubmed/pubs_per_year_long_2026-11-08.csv) | Papers per year with the disease in the title, 1996–2026, for 24 diseases, plus publication-date and MeSH counts. | 744 |
 | [`pubmed/queries_2026-11-08.csv`](pubmed/queries_2026-11-08.csv) | The exact PubMed search string for each disease. | 24 |

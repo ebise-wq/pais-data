@@ -217,6 +217,10 @@
   Dataset Search), others a WebPage. The build writes `docs/sitemap.xml` and `docs/robots.txt`; robots.txt only
   counts at a domain's root, so it starts to matter on the user's own domain.
 - `docs/404.html` (v152) is generated too; Vercel shows it for unknown addresses. Topic page titles are `<h1>`.
+- Spelling (v153, user's preference): "Long Covid" everywhere readers see it. `spell()` in the builder and `add_credit()` for
+  chart PNGs apply it; data files and script keys keep "Long COVID". "Post-COVID ME" and "COVID-19" stay.
+- The first topic's title is the question "Which diseases are neglected in research, and by how much?" (v153, user). It is
+  not the question of the whole site: most of the site is about ME/CFS and Long Covid, and the tagline says so.
 - Bump `page_version` in `catalog.json` whenever the page changes, so the user can tell which
   version is showing.
 - The page is also published as a private claude.ai artifact:
