@@ -216,6 +216,11 @@
   the blog, X and LinkedIn), topic pages with data files a Dataset with each CSV as a DataDownload (for Google
   Dataset Search), others a WebPage. The build writes `docs/sitemap.xml` and `docs/robots.txt`; robots.txt only
   counts at a domain's root, so it starts to matter on the user's own domain.
+- `docs/404.html` (v152) is generated too; Vercel shows it for unknown addresses. Topic page titles are `<h1>`.
+- Spelling (v153, user's preference): "Long Covid" everywhere readers see it. `spell()` in the builder and `add_credit()` for
+  chart PNGs apply it; data files and script keys keep "Long COVID". "Post-COVID ME" and "COVID-19" stay.
+- The first topic's title is the question "Which diseases are neglected in research, and by how much?" (v153, user). It is
+  not the question of the whole site: most of the site is about ME/CFS and Long Covid, and the tagline says so.
 - Bump `page_version` in `catalog.json` whenever the page changes, so the user can tell which
   version is showing.
 - The page is also published as a private claude.ai artifact:
@@ -501,6 +506,16 @@
   analysis, ICTRP, commercial-sponsor comparison (25 comparators; own searches only). Order after a change: build_data.py
   --correct, shortfalls.py, burden_countries/analyse.py, nih_funding/analyse.py, horizon_europe/analyse.py,
   sex/analyse_sex.py, expanded/ictrp/analyse_ictrp.py, sponsor_class.py + sponsor_summary.py + sponsor_charts.py, rebuild.
+
+## Video explainers (parked, user 2026-12-23)
+- Two planned: ME/CFS neglect for people who know nothing about it (first), then the most neglected diseases in R&D. Vertical
+  (TikTok, Reels). Not a priority: the website launch comes first. A first draft (2026-12-22) was not kept.
+- Next time: send the script for review first, before any voice or graphics. User's feedback on the draft: script not great;
+  disliked all the synthetic voices (sounded American although described as Irish and Northern English); start the
+  papers-vs-burden scatterplot on the log scale, then switch to linear and zoom in (not the reverse); show research over
+  time for a few diseases including ME/CFS (data: the papers and trials per year page); name Long Covid, with some
+  context, where the script says "after COVID"; stronger ending than "tell someone"; better graphics (Blender?).
+- Only the site's own numbers and wording: no outside studies, and no new sums from the severity mix ("72% housebound").
 
 ## User's to-do list
 - Download age-standardised DALY rates (GBD 2023, 2023, both sexes) for the 22 high-income countries and the world, for

@@ -37,7 +37,7 @@ CAT = json.load(open("catalog.json"))
 REPO, BRANCH = CAT["repo"], CAT["branch"]
 BLOB = f"https://github.com/{REPO}/blob/{BRANCH}/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/"
-TREE = f"https://github.com/{REPO}/tree/{BRANCH}/"
+TREE = f"https://github.com/{REPO}"   # not .../tree/main/: GitHub answers that with an error (400)
 SITE = CAT["site"]
 # File types that count as outputs. Anything with these extensions must be in the catalog.
 OUTPUT_EXT = (".png", ".svg", ".csv", ".json", ".gz", ".txt")
@@ -403,11 +403,17 @@ def chart_id(c):
     return "c-" + os.path.splitext(os.path.basename(c["file"]))[0]
 
 
+def script_links(scripts, label=None):
+    """One link per script: "script" in catalog.json can name several, separated by commas."""
+    names = [x.strip() for x in scripts.split(",")]
+    return ", ".join(link(BLOB + n, e(label or n) if len(names) == 1 or not label else e(os.path.basename(n))) for n in names)
+
+
 def chart_card(c, bare=False, wide_ok=False):
     """A chart with its title, caption and links; bare=True (overview) shows the image and switches only.
     wide_ok: the overview's main chart, which also uses its landscape copy on desktop."""
     f = c["file"]
-    script = link(BLOB + c["script"], "Script") if c.get("script") else ""
+    script = script_links(c["script"], "Script") if c.get("script") else ""
     solid = c.get("solid")
     wide = c.get("wide") and (not bare or wide_ok)   # landscape copies on desktop topic pages
     solid_link = link(RAW + solid_of(f), "Solid background", "solid") if solid else ""
@@ -474,7 +480,7 @@ def data_row(d):
         name = f'<span class="fname">{e(os.path.basename(d["file"]))}</span>'
         actions = "".join(link(RAW + f, e(os.path.basename(f))) for f in files)
     folder = os.path.dirname(files[0]) + "/"
-    script = f' · made by {link(BLOB + d["script"], e(d["script"]))}' if d.get("script") else ""
+    script = f' · made by {script_links(d["script"])}' if d.get("script") else ""
     return f"""
         <li class="data">
           <div class="data-main">
@@ -587,7 +593,7 @@ def section_html(s, page=False):
     parts = [f"""
   <section id="{e(s['id'])}">
     <header class="sec-head">
-      {title_html_of(s['title'])}
+      {title_html_of(s['title'], "h1")}
     </header>
     {author_note_html(s)}{intro_html(s)}"""]
     fh = files_html(s)
@@ -1160,7 +1166,7 @@ footer .stats { font-variant-numeric: tabular-nums; }
 main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
 section { display: grid; gap: 1.25rem; min-width: 0; }
 .sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-head h1, .sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
 section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .sec-head { position: relative; }
@@ -1819,8 +1825,14 @@ ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]
              '<script defer src="/_vercel/insights/script.js"></script>')
 
 
+def spell(t):
+    """The user's spelling, "Long Covid" (2026-12-23), in everything published. The data files and scripts keep the label
+    "Long COVID", which several of them use as a key; code and data on a page change together, so they still match."""
+    return re.sub(r"\b[Ll]ong COVID\b", "Long Covid", re.sub(r"\b[Ll]ong-COVID\b", "Long-Covid", t))
+
+
 def document(title, inner, path="", desc=None, ld=None):
-    return f"""<!doctype html>
+    return spell(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1833,7 +1845,7 @@ def document(title, inner, path="", desc=None, ld=None):
 {inner}
 </body>
 </html>
-"""
+""")
 
 
 # ---------- Topics on the overview, picture cards, and the "ME/CFS in <country>" pages (v82) ----------
@@ -2455,6 +2467,15 @@ if COUNTRIES:
     open("docs/mycountry.html", "w").write(document(f"ME/CFS in your country · {FULL_TITLE}", mycountry_body(), "mycountry",
                                                     "ME/CFS and long COVID in your country: how many people have it, how much research there is, and how much money goes to it."))
     pages.add("mycountry.html")
+# Shown by Vercel for an address that doesn't exist; links are absolute because it can show at any depth.
+open("docs/404.html", "w").write(
+    re.sub(r'\n<link rel="canonical"[^>]*>\n<meta property="og:url"[^>]*>', '\n<meta name="robots" content="noindex">',
+           document(f"Page not found · {FULL_TITLE}", mycountry_body()
+                    .replace('href="index.html"', 'href="/"')
+                    .replace("<h1>ME/CFS in your country</h1>", "<h1>Page not found</h1>")
+                    .split('<p class="mc-msg"')[0]
+                    + '<p>This page doesn\'t exist, or has moved. <a href="/">See all topics →</a></p>\n</main>\n', "404.html")))
+pages.add("404.html")
 for old in glob.glob("docs/*.html"):  # pages of removed or hidden sections
     if os.path.basename(old) not in pages:
         os.remove(old)
@@ -2469,7 +2490,7 @@ open("docs/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sit
 if "--fragment" in sys.argv:
     IMG_BASE, PAGE_BASE = "", SITE
     out = sys.argv[sys.argv.index("--fragment") + 1]
-    open(out, "w").write(f"{HEAD}\n{STYLE}\n{body()}\n")
+    open(out, "w").write(spell(f"{HEAD}\n{STYLE}\n{body()}\n"))
 
 
 # ---------- README section ----------
@@ -2508,6 +2529,6 @@ if START not in readme or END not in readme:
 gen = (f"{START}\n<!-- Made by tools/build_catalog.py from catalog.json. Do not edit by hand. -->\n\n"
        + "\n".join(md_section(s) for s in sections) + END)
 head, rest = readme.split(START, 1)
-open("README.md", "w").write(head + gen + rest.split(END, 1)[1])
+open("README.md", "w").write(spell(head + gen + rest.split(END, 1)[1]))
 
 print(f"Wrote docs/index.html, {len(sections)} topic pages and README.md: {n_charts} charts, {n_data} data files, page v{version}.")
