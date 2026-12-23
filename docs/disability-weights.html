@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(location.hostname==="ebise-wq.github.io")location.replace("https://data.howtosolveadisease.org/"+location.pathname.replace(/^\/pais-data\/?/,"")+location.search+location.hash);</script>
+<script>
+(function () {
+  var MAXZ = 50, lastScroll = 0, lastWheel = 0;
+  addEventListener("scroll", function () { lastScroll = Date.now(); }, { passive: true, capture: true });
+  function shift(a, w, lo, hi) { a = Math.max(lo, Math.min(hi - w, a)); return [a, a + w]; }
+  var Z = window.plotZoom = {
+    // d = the full window [x0, x1, y0, y1]; key = the reader's choices that make a new chart (zoom resets when it changes)
+    view: function (host, key, d) {
+      if (host.pzKey !== key) { host.pzKey = key; host.pz = null; }
+      host.pzD = d.slice();
+      var z = host.pz;
+      if (z) {
+        var x = shift(z[0], Math.min(z[1] - z[0], d[1] - d[0]), d[0], d[1]), y = shift(z[2], Math.min(z[3] - z[2], d[3] - d[2]), d[2], d[3]);
+        host.pz = [x[0], x[1], y[0], y[1]];
+        if (!Z.zoomed(host)) host.pz = null;
+      }
+      return (host.pz || d).slice();
+    },
+    zoomed: function (host) {
+      var z = host.pz, d = host.pzD;
+      return !!(z && d) && (z[1] - z[0] < (d[1] - d[0]) * 0.999 || z[3] - z[2] < (d[3] - d[2]) * 0.999);
+    },
+    // box = the plot area {l, t, r, b} in svg pixels; redraw draws the chart again on the same host
+    on: function (host, box, redraw) {
+      host.pzBox = box; host.pzRedraw = redraw;
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      host.style.touchAction = "pan-x pan-y";  // the browser leaves pinches on the plot to us
+      if (!host.pzOn) { host.pzOn = 1; listen(host); }
+      var zm = Z.zoomed(host), svg = plotSvg(host);
+      host.classList.toggle("pz-zoomed", zm);
+      if (zm && svg) {
+        var b = document.createElement("button"), sr = svg.getBoundingClientRect(), hr = host.getBoundingClientRect(), k = sr.width / svg.viewBox.baseVal.width;
+        b.type = "button"; b.className = "pz-reset"; b.textContent = "Reset zoom";
+        b.style.left = (sr.left - hr.left + box.l * k + 6) + "px"; b.style.top = (sr.top - hr.top + box.t * k + 6) + "px";
+        b.addEventListener("click", function (e) { e.stopPropagation(); host.pz = null; schedule(host); });
+        host.appendChild(b);
+      }
+      // a pinch's first touch targets stay in the page (hidden) while the chart redraws, so their touch events still arrive
+      if (host.pzHold) {
+        host.pzHold.forEach(function (n) { if (!n.isConnected) host.pzKeep.appendChild(n); });
+        host.appendChild(host.pzKeep);
+      }
+    },
+    // ticks for a zoomed log axis from 10^lo to 10^hi: powers of ten, or finer as the window narrows
+    logTicks: function (lo, hi) {
+      var sets = [[1], [1, 3], [1, 2, 5], [1, 2, 3, 5], [1, 1.5, 2, 3, 5, 7], [1, 2, 3, 4, 5, 6, 7, 8, 9]];
+      for (var s = 0; s < sets.length; s++) {
+        var out = [];
+        for (var e = Math.floor(lo); e <= Math.ceil(hi); e++) sets[s].forEach(function (m) {
+          var v = +(m * Math.pow(10, e)).toPrecision(3), l = Math.log10(v);
+          if (l >= lo - 1e-9 && l <= hi + 1e-9) out.push(v); });
+        if (out.length >= 3) return out;
+      }
+      return Z.linTicks(Math.pow(10, lo), Math.pow(10, hi));
+    },
+    linTicks: function (lo, hi) {
+      var raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / p, st = (r < 1.5 ? 1 : r < 3.5 ? 2 : 5) * p, out = [];
+      for (var v = Math.ceil(lo / st - 1e-9) * st; v <= hi + st * 1e-6; v += st) out.push(+v.toPrecision(12));
+      return out;
+    }
+  };
+  function plotSvg(host) { return host.querySelector(":scope > svg"); }
+  function schedule(host) {
+    if (host.pzRaf) return;
+    host.pzRaf = requestAnimationFrame(function () { host.pzRaf = 0; if (host.pzRedraw) host.pzRedraw(); });
+  }
+  function cur(host) { return (host.pz || host.pzD).slice(); }
+  function set(host, z) {
+    var d = host.pzD, x = shift(z[0], z[1] - z[0], d[0], d[1]), y = shift(z[2], z[3] - z[2], d[2], d[3]);
+    host.pz = [x[0], x[1], y[0], y[1]];
+    if (!Z.zoomed(host)) host.pz = null;
+    schedule(host);
+  }
+  // a point on screen as a share of the plot's width (u, from the left) and height (v, from the bottom)
+  function at(host, cx, cy) {
+    var svg = plotSvg(host), b = host.pzBox;
+    if (!svg || !b) return null;
+    var r = svg.getBoundingClientRect(), k = r.width / svg.viewBox.baseVal.width, x = (cx - r.left) / k, y = (cy - r.top) / k;
+    return { u: (x - b.l) / (b.r - b.l), v: (b.b - y) / (b.b - b.t), pw: (b.r - b.l) * k, ph: (b.b - b.t) * k,
+             inside: x >= b.l && x <= b.r && y >= b.t && y <= b.b };
+  }
+  // window z zoomed in f times around the point (u0, v0), that point then moved to (u1, v1)
+  function zoomed(z, d, f, u0, v0, u1, v1) {
+    var out = [];
+    [[0, u0, u1], [2, v0, v1]].forEach(function (a) {
+      var i = a[0], full = d[i + 1] - d[i], w0 = z[i + 1] - z[i], p = z[i] + a[1] * w0, w = Math.min(full, Math.max(full / MAXZ, w0 / f));
+      out[i] = p - a[2] * w; out[i + 1] = out[i] + w;
+    });
+    return out;
+  }
+  function listen(host) {
+    host.addEventListener("wheel", function (e) {
+      if (!host.pzD || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var p = at(host, e.clientX, e.clientY);
+      if (!p || !p.inside) return;
+      var now = Date.now(), going = now - lastWheel < 300;
+      if (!e.ctrlKey && !going && now - lastScroll < 400) return;  // the page is scrolling: let it go on
+      var dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1), f = Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0025));
+      if (f < 1 && !Z.zoomed(host) && !going && !e.ctrlKey) return;  // fully zoomed out: the wheel scrolls the page
+      e.preventDefault(); lastWheel = now;
+      set(host, zoomed(cur(host), host.pzD, f, p.u, p.v, p.u, p.v));
+    }, { passive: false });
+    // mouse: drag to pan once zoomed in; a drag is not a click on a dot
+    var drag = null;
+    host.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !Z.zoomed(host) || e.target.closest(".pz-reset")) return;
+      var p = at(host, e.clientX, e.clientY);
+      if (p && p.inside) drag = { x: e.clientX, y: e.clientY, z: cur(host), pw: p.pw, ph: p.ph, id: e.pointerId, moved: false };
+    });
+    host.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y, z = drag.z;
+      if (!drag.moved) {
+        if (dx * dx + dy * dy < 16) return;
+        drag.moved = true; host.classList.add("pz-drag");
+        try { host.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      var sx = (z[1] - z[0]) * dx / drag.pw, sy = (z[3] - z[2]) * dy / drag.ph;
+      set(host, [z[0] - sx, z[1] - sx, z[2] + sy, z[3] + sy]);
+    });
+    var end = function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) { host.pzNoClick = Date.now(); host.classList.remove("pz-drag"); }
+      drag = null;
+    };
+    host.addEventListener("pointerup", end); host.addEventListener("pointercancel", end);
+    host.addEventListener("click", function (e) {
+      if (host.pzNoClick && Date.now() - host.pzNoClick < 400 && !e.target.closest(".pz-reset")) { e.stopPropagation(); e.preventDefault(); }
+      host.pzNoClick = 0;
+    }, true);
+    host.addEventListener("dblclick", function (e) {
+      var p = at(host, e.clientX, e.clientY);
+      if (Z.zoomed(host) && p && p.inside) { host.pz = null; schedule(host); }
+    });
+    // touch: two fingers zoom and pan; one finger is left to the page
+    var pinch = null;
+    var two = function (e) { return [].filter.call(e.touches, function (t) { return host.contains(t.target) || (host.pzKeep && host.pzKeep.contains(t.target)); }); };
+    var mid = function (t) { return { x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 }; };
+    var dist = function (t) { return Math.max(10, Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY)); };
+    host.addEventListener("touchstart", function (e) {
+      var t = two(e);
+      if (t.length !== 2 || !host.pzD) { pinch = null; return; }
+      var m = mid(t), p = at(host, m.x, m.y);
+      if (!p) return;
+      pinch = { z: cur(host), u: p.u, v: p.v, dist: dist(t) };
+      if (!host.pzKeep) { host.pzKeep = document.createElement("div"); host.pzKeep.hidden = true; }
+      host.pzHold = [];
+      t.forEach(function (x) { var n = x.target; while (n && n.parentNode !== host) n = n.parentNode; if (n && host.pzHold.indexOf(n) < 0) host.pzHold.push(n); });
+    }, { passive: true });
+    host.addEventListener("touchmove", function (e) {
+      if (!pinch || e.touches.length !== 2 || !e.cancelable) return;
+      e.preventDefault();
+      var t = e.touches, m = mid(t), p = at(host, m.x, m.y);
+      if (p) set(host, zoomed(pinch.z, host.pzD, dist(t) / pinch.dist, pinch.u, pinch.v, p.u, p.v));
+    }, { passive: false });
+    var tend = function (e) {
+      if (e.touches.length < 2) pinch = null;
+      if (!e.touches.length && host.pzHold) { host.pzHold = null; host.pzKeep.remove(); host.pzKeep.textContent = ""; }
+    };
+    host.addEventListener("touchend", tend); host.addEventListener("touchcancel", tend);
+    host.addEventListener("gesturestart", function (e) { e.preventDefault(); });  // Safari: a pinch on the chart does not zoom the page
+  }
+})();
+</script><title>How disabling is each disease? GBD disability weights · Data &amp; Graphs · How To Solve A Disease?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A disability weight says how much health a person loses while living with a disease. It runs from 0 (full health) to 1 (as bad as death). Disease burden…">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Data &amp; Graphs">
+<meta property="og:title" content="How disabling is each disease? GBD disability weights · Data &amp; Graphs">
+<meta property="og:description" content="by Siebe Rozendal">
+<meta property="og:image" content="https://data.howtosolveadisease.org/previews/disability-weights.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Main chart of the page: How disabling is each disease? GBD disability weights · Data &amp; Graphs">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="canonical" href="https://data.howtosolveadisease.org/disability-weights.html">
+<meta property="og:url" content="https://data.howtosolveadisease.org/disability-weights.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "How disabling is each disease? GBD disability weights", "description": "A disability weight says how much health a person loses while living with a disease. It runs from 0 (full health) to 1 (as bad as death). Disease burden is built on these weights: a year lived with a weight of 0.2 counts as 0.2 years of healthy life lost. Years lost to early death are added to that. Most diseases have several weights, from their lightest to their heaviest state. The dot shows the average patient.", "url": "https://data.howtosolveadisease.org/disability-weights.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-22", "distribution": [{"@type": "DataDownload", "name": "disability_weights_gbd2021.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/disability_weights/disability_weights_gbd2021.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "health_states_gbd2021.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/disability_weights/health_states_gbd2021.csv", "encodingFormat": "text/csv"}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* Layout: one reading column. Header, topic chips, then one section per analysis:
+   key finding, chart grid, then the data files in a collapsed block. Colours match the charts themselves. */
+:root {
+  /* Forest glass (v21): deep green with soft light from the top left; cards and charts are see-through.
+     --ocean and --sunset keep their names but are now mint and peach. */
+  --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
+  --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --soft: #b3c6bc; --soft-2: #c2d1c9; --strong: #d8e3dc;  /* running text, first lines, bold in running text (v137) */
+  --ocean: #9fd8b5; --sunset: #f2b880;
+  --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { background: #0b231c; }
+body { margin: 0; background: radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; color: var(--ink); font: 400 17px/1.55 var(--f-body);
+  -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg); }
+a { color: var(--ocean); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--sunset); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.top { padding-block: 2.75rem 0; }
+.top h1 { font: 700 clamp(3rem, 14vw, 5.2rem)/1 var(--f-display); margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.top h1 span { color: var(--sunset); }
+.top .tagline { color: var(--muted); font-size: 1.15rem; margin: 0.7rem 0 0; max-width: 40ch; text-wrap: balance; }
+.top .tagline { font-size: 1.05rem; }
+.top .kicker { margin: 0.5rem 0 0; font: 600 clamp(1.3rem, 5vw, 1.7rem)/1.2 var(--f-display); color: var(--ocean); letter-spacing: -0.005em; }
+.top .kicker span, .top-sm .kicker-sm span { color: var(--sunset); }
+/* The Substack's name links to the blog; a small mint outline button next to it says so plainly (v45). */
+.top .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-top: 0.85rem; }
+.top .kicker a { color: inherit; text-decoration: none; border-bottom: 2px solid rgba(159, 216, 181, 0.35); transition: border-color 0.15s; }
+.top .kicker a:hover { border-bottom-color: var(--ocean); }
+.top .kicker .blog-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem 0.47rem; border: 0;
+  border-radius: 999px; background: transparent; color: var(--ocean); font: 600 0.9rem/1 var(--f-body); letter-spacing: 0; text-decoration: none;
+  box-shadow: inset 0 0 0 1.5px rgba(159, 216, 181, 0.7); transition: background 0.15s; }
+.top .kicker .blog-btn:hover { background: rgba(159, 216, 181, 0.12); text-decoration: none; }
+.blog-btn b { font-weight: inherit; }
+.blog-btn .bb-s { display: none; }
+/* Phones: "Blog →" so the button stays on the line of the blog's name */
+@media (max-width: 520px) { .blog-btn .bb-l { display: none; } .blog-btn .bb-s { display: inline; }
+  .top .kicker { gap: 0.5rem 0.7rem; } .top .kicker .blog-btn { padding: 0.4rem 0.75rem 0.42rem; font-size: 0.88rem; } }
+.blog-btn span, .top .kicker .blog-btn span { color: inherit; transition: transform 0.15s; }
+.blog-btn:hover span { transform: translateX(3px); }
+.top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.blog-link { font-size: 0.95rem; font-weight: 600; color: var(--ocean); text-decoration: none; }
+.top-sm .site a.kicker-sm { text-decoration: none; border-bottom: 1px solid rgba(167, 189, 178, 0.4); }
+.top-sm .site a.kicker-sm:hover { color: var(--ocean); border-bottom-color: var(--ocean); }
+.top-sm .site .kicker-sm { font: 500 0.95rem var(--f-body); color: var(--muted); margin-left: 0.3rem; white-space: nowrap; }
+.byline { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
+.byline a { color: var(--ocean); }
+.byline .upd { display: block; margin-top: 0.15rem; color: var(--faint); font-size: 0.88rem; }
+/* Contents: one slim bar under the header, sticky while scrolling and collapsed by default. It names the
+   section in view; tapping it opens the list of sections over the page. */
+.toc { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-top: 1.25rem;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc .wrap { position: relative; }
+.toc-static { position: relative; top: auto; margin-top: 0.6rem; }
+/* Topic pages: one reading column, one chart at a time (also on desktop), at the user's request. */
+.topic .wrap { max-width: 52rem; }
+.topic .charts, .topic .bvr-grid, .topic .nfb-grid, .topic .fnd-grid2, .topic .pme-panels { grid-template-columns: minmax(0, 1fr) !important; }
+/* Portrait charts without a landscape copy: no taller than the screen on desktop. */
+@media (min-width: 800px) { .topic .chart:not([data-wide]) .chart-img img { width: auto; max-width: 100%; max-height: 82vh; margin: 0 auto; } }
+.topic .gme .dists, .topic .gme .eulers { display: flex !important; flex-direction: column; }
+.overview .dl:not(.dl-png) { display: none; }
+.overview [data-dl-keep] .dl:not(.dl-png) { display: block; }
+.dl { position: relative; z-index: 5; float: right; margin: 0 0 0.3rem 0.6rem; }
+/* above its title (whose box runs behind it), but under it while the title is pinned, so it scrolls away beneath */
+.dl:has(+ .stk.stuck) { z-index: 3; }
+.dl-btn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--ocean); background: none;
+  border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+.dl-btn:hover, .dl-btn[aria-expanded="true"] { border-color: var(--ocean); }
+.dl .dl-btn svg { display: block; width: 18px !important; height: 18px !important; margin: 0 !important; }
+.dl-btn.busy { animation: dl-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes dl-pulse { to { opacity: 0.35; } }
+.dl-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; display: grid; min-width: 11rem;
+  background: #10302a; border: 1px solid var(--line); border-radius: 10px; padding: 4px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+.dl-menu[hidden] { display: none; }
+.dl-cover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(8, 30, 24, 0.92);
+  color: var(--ink); font: 500 1rem var(--f-body); }
+.dl-hidden { display: none !important; }
+/* Downloads: titles, labels and the lines under them larger than on the page (readable for older eyes) */
+.dl-capturing .fnd-bars { --lab: 9.5rem !important; }
+.dl-capturing .fnd-lab { font-size: 1.05rem !important; }
+.dl-capturing .fnd-v { font-size: 1rem !important; }
+.dl-capturing h3 { font-size: 1.65rem !important; line-height: 1.2 !important; }
+.dl-capturing .bvr-sub, .dl-capturing .nfb-sub, .dl-capturing .py-sub, .dl-capturing .fnd-sub, .dl-capturing .pme-lede { font-size: 1.05rem !important; }
+.dl-capturing .bvr-legend, .dl-capturing .nfb-legend, .dl-capturing .fnd-legend, .dl-capturing .plabel { font-size: 1rem !important; }
+.topic .pme-poster.dl-sq .pme-panels { grid-template-columns: 1fr 1fr !important; gap: 18px; }
+.dl-capturing { padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+  backdrop-filter: none !important; }
+.dl-menu button { font: 500 0.92rem var(--f-body); color: var(--ink); background: none; border: 0; border-radius: 7px;
+  padding: 0.5rem 0.7rem; text-align: left; cursor: pointer; }
+.dl-menu button:hover { background: var(--raise); }
+/* PNG charts (v73, user's request): the same icon, over the image's top right corner, level with the title drawn in it */
+.chart { position: relative; }
+.dl.dl-png { position: absolute; right: 6px; top: 4px; float: none; margin: 0; }
+.dl.dl-png .dl-btn { width: 28px; height: 28px; border-radius: 8px; background: rgba(14, 42, 34, 0.55); }
+.dl.dl-png .dl-btn svg { width: 16px !important; height: 16px !important; }
+/* PNG charts with data-years: tap a year column in the plot for its amounts */
+.hs-band { position: absolute; z-index: 3; pointer-events: none; background: rgba(255, 255, 255, 0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.22); border-right: 1px solid rgba(255, 255, 255, 0.22); }
+.hs-tip { position: absolute; z-index: 6; min-width: 11rem; max-width: 17rem; padding: 0.55rem 0.7rem;
+  background: rgba(11, 35, 28, 0.96); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35); font: 0.86rem/1.35 var(--f-body); color: var(--ink); }
+.hs-tip b { display: block; font: 600 1rem/1.2 var(--f-display); margin-bottom: 0.25rem; }
+.hs-tip .r { display: flex; gap: 0.6rem; justify-content: space-between; }
+.hs-tip .r span:first-child { display: flex; align-items: center; gap: 0.4rem; }
+.hs-tip .r i { width: 0.6rem; height: 0.6rem; border-radius: 3px; flex: none; }
+.hs-tip .r span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs-tip small { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.78rem; }
+.toc-btn { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--muted); font: 400 0.95rem/1.3 var(--f-body); cursor: pointer; text-align: left; }
+.toc-btn .lab { flex: none; color: var(--ink); }
+.toc-btn .cur { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toc-btn .cur:not(:empty)::before { content: "· "; }
+.toc-btn .chev { flex: none; width: 0.45rem; height: 0.45rem; margin: 0 0.3rem 0.2rem; border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.15s; }
+.toc-btn[aria-expanded="true"] .chev { transform: rotate(225deg); margin-bottom: -0.1rem; }
+.toc-drop { position: absolute; left: 0; right: 0; top: 100%; margin-top: 1px; padding: 0.2rem max(16px, env(safe-area-inset-left, 0px)) 0.5rem;
+  background: #10302a; border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  max-height: calc(100vh - 60px); overflow-y: auto; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list a { display: block; padding: 0.5rem 0; color: var(--ink); font: 400 0.95rem/1.35 var(--f-body); }
+.toc-list li + li a { border-top: 1px solid var(--line); }
+.toc-list a:hover { color: var(--ocean); text-decoration: none; }
+.toc-list a[aria-current="true"] { color: var(--sunset); }
+.toc-list .tsub { font: 400 0.82rem/1.2 var(--f-body); }
+.overview { gap: 2.75rem; }
+.ov-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem;
+  border-top: 1px solid var(--line); padding-top: 1.5rem; }
+section.ov:first-child .ov-head { border-top: 0; padding-top: 0; }
+.ov-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.ov-head h2 a { color: var(--ink); }
+.ov-head .open { flex: none; font-size: 0.95rem; white-space: nowrap; }
+.tsub { font: 500 0.95rem/1.2 var(--f-body); color: var(--muted); white-space: nowrap; }
+/* Overview shows charts only: hide the explanation lines inside the interactive fragments. */
+.overview .bvr-sub, .overview .nfb-sub, .overview .hint, .overview .fnd-sub, .overview .fnd-note, .overview .py-sub, .overview .pme-lede { display: none !important; }
+footer .stats { font-variant-numeric: tabular-nums; }
+/* Long charts (taller than the screen): the chart's own title stays at the top while scrolling through it (user's
+   request, v58; v61 keeps it exactly as it looks, just sticky). Interactive charts: their heading gets class stk.
+   PNG charts: the title is drawn in the image, so a strip with the top of the same image (catalog "sticky_title":
+   the share of the image height that holds the title) appears in its place once it is pinned. Only while pinned
+   does a background, matching the card, cover what scrolls under it. --stick-top: under the overview's contents bar. */
+.stk { position: sticky; top: calc(var(--stick-top, 0px) + 0.5rem); z-index: 4; }
+/* the cover is the page's own glow (fixed to the screen, like the body's) plus the card's tint, so it matches exactly */
+.stk::before { content: ""; position: absolute; z-index: -1; pointer-events: none; visibility: hidden;
+  inset: -0.5rem var(--stk-r, -0.75rem) -0.45rem var(--stk-l, -0.75rem);
+  background: linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 8px), transparent); mask-image: linear-gradient(#000 calc(100% - 8px), transparent); }
+.stk.stuck::before { visibility: visible; }
+.stk-img { position: sticky; top: var(--stick-top, 0px); z-index: 4; visibility: hidden; pointer-events: none;
+  background: var(--img) center top / 100% auto no-repeat; }
+.stk-img.stuck { visibility: visible; background: var(--img) center top / 100% auto no-repeat,
+  linear-gradient(var(--surface), var(--surface)), radial-gradient(120% 80% at 10% 0%, #1f4d3e 0%, #12342a 38%, #0e2a22 62%, #0b231c 100%) fixed; }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.7rem; scrollbar-width: none; }
+.nav .wrap::-webkit-scrollbar { display: none; }
+.nav a { flex: none; font-size: 0.92rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  padding: 0.35rem 0.8rem; border-radius: 999px; white-space: nowrap; }
+.nav a:hover { border-color: var(--ocean); text-decoration: none; }
+
+main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
+section { display: grid; gap: 1.25rem; min-width: 0; }
+.sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
+section:first-child .sec-head { border-top: 0; padding-top: 0; }
+.sec-head { position: relative; }
+.sec-head .open { justify-self: start; font-size: 0.92rem; padding: 0.3rem 0.8rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--surface); margin-top: 0.3rem; }
+.sec-head .open:hover { border-color: var(--ocean); text-decoration: none; }
+.back { font-size: 0.95rem; color: var(--muted); }
+.top-sm { padding-block: 1.4rem 0.6rem; }
+.top-sm .site { font: 600 1.35rem/1.2 var(--f-display); color: var(--ink); margin: 0.3rem 0 0; }
+.top-sm .site span { color: var(--sunset); }
+.nav a[aria-current="page"] { border-color: var(--sunset); color: var(--ink); background: var(--raise); }
+.bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
+.subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
+.subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+/* Page text (v137, user's request): soft grey-green instead of near-white, short paragraphs, the method folded away.
+   .qa: a list of questions that open (the method, the caveats inside the fragments). */
+.finding { max-width: 66ch; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.finding p { margin: 0; }
+.finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
+.finding strong, .qa b { font-weight: 600; color: var(--strong); }
+/* A short text between two panels that introduces the next one (v140, user's request): on the page, never in a panel */
+.bridge { margin-top: 1.5rem; }
+.qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.finding + .qa { margin-top: -0.5rem; }
+.qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-child { border-bottom: 1px solid var(--line); }
+.qa summary { cursor: pointer; min-height: 44px; padding: 0.45rem 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ocean);
+  font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ""; flex: none; margin-left: 3px; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.qa details[open] > summary::before { transform: rotate(45deg); }
+.qa p { margin: 0 0 0.65rem; }
+.qa ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.qa li { margin-bottom: 0.4rem; }
+.qa li::marker { color: var(--ocean); }
+.qa .full { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.qa .full a + a { margin-left: 0.8rem; }
+.anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
+  border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
+.anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
+.anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+
+.charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
+  display: flex; flex-direction: column; min-width: 0; }
+.chart-img { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.chart-img img { display: block; width: 100%; height: auto; max-width: 100%; }
+.chart figcaption { padding: 0.9rem 1rem 1rem; display: grid; gap: 0.35rem; border-top: 1px solid var(--line); flex: 1; align-content: start; }
+.chart h3 { margin: 0; font: 600 1.05rem/1.3 var(--f-body); }
+.chart p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; margin-top: 0.35rem; font-size: 0.92rem; }
+.links .path { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); overflow-wrap: anywhere; }
+.links .sep { flex: 1; }
+
+.datalist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.data { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; align-items: start;
+  padding: 0.9rem 1rem; background: var(--surface); }
+.data + .data { border-top: 1px solid var(--line); }
+.data-main { min-width: 0; display: grid; gap: 0.2rem; }
+.data-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
+.fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
+a.fname:hover { color: var(--sunset); }
+.folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
+.data p { margin: 0; color: var(--soft); font-size: 0.95rem; }
+.meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
+.actions a { font-size: 0.88rem; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); white-space: nowrap; }
+.actions a:hover { border-color: var(--ocean); text-decoration: none; }
+@media (max-width: 640px) {
+  .data { grid-template-columns: 1fr; }
+  .actions { justify-content: flex-start; max-width: none; }
+}
+
+.datablock { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.datablock > summary { cursor: pointer; padding: 0.8rem 1rem; font-weight: 500; list-style: none;
+  display: flex; align-items: center; gap: 0.6rem; }
+.datablock > summary::-webkit-details-marker { display: none; }
+.datablock > summary::before { content: ""; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s; flex: none; }
+.datablock[open] > summary::before { transform: rotate(45deg); }
+.datablock .count { font: 500 0.8rem var(--f-mono); color: var(--bg); background: var(--muted); border-radius: 999px; padding: 0.05rem 0.5rem; }
+.datablock .datalist { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+.toggle { display: flex; gap: 0; margin: 0.75rem 1rem 0; align-self: flex-start; border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px; background: var(--bg); }
+.toggle button { font: 500 0.92rem var(--f-body); color: var(--muted); background: transparent; border: 0;
+  border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.chart[data-views] { background: var(--surface); }
+.switches { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 1rem 0; align-items: center; }
+.switches .toggle { margin: 0; }
+@media (max-width: 560px) {  /* compact switches on phones, so short ones share a row (v72, user's request) */
+  .switches { gap: 0.4rem; margin-top: 0.6rem; }
+  .switches .toggle { padding: 2px; }
+  .switches .toggle button { font-size: 0.86rem; padding: 0.28rem 0.68rem; }
+  .switches .pill { font-size: 0.86rem; padding: 0.3rem 0.7rem; }
+}
+.pill { display: inline-flex; align-items: center; gap: 0.45rem; font: 500 0.92rem var(--f-body); color: var(--muted);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.85rem; cursor: pointer; }
+.pill i { width: 0.7rem; height: 0.7rem; border-radius: 2px; border: 1.5px solid var(--sunset); }
+.pill[aria-pressed="true"] { color: var(--ink); border-color: var(--sunset); background: rgba(242, 184, 128, 0.14); }
+.pill[aria-pressed="true"] i { background: var(--sunset); }
+dialog.lb .lb-solid { margin-left: auto; font-size: 0.92rem; white-space: nowrap; }
+.chart[data-views] figcaption { background: transparent; }
+.older { border: 1px dashed var(--line); border-radius: 12px; padding: 0.8rem 1rem; }
+.older summary { cursor: pointer; color: var(--muted); font-size: 0.95rem; }
+.older[open] summary { margin-bottom: 1rem; }
+.older > * + * { margin-top: 1rem; }
+.charts.old .chart { opacity: 0.85; }
+
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.92rem;
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; }
+footer code { font: 400 0.85rem var(--f-mono); color: var(--ink); background: var(--surface); padding: 0.1rem 0.35rem; border-radius: 4px; }
+footer .ver { color: var(--faint); font: 400 0.78rem var(--f-mono); }
+footer .licence { flex-basis: 100%; max-width: 44rem; line-height: 1.55; scroll-margin-top: 4rem; }
+footer .licence p + p { margin-top: 0.6rem; }
+footer .licence b { color: var(--ink); font-weight: 600; }
+/* credit row under every interactive chart, as in the downloads */
+.credit-row { margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font: 500 0.8rem/1.4 var(--f-body); color: var(--muted); }
+.credit-row .who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.3rem; }
+.credit-row b { font-weight: 600; color: var(--ink); }
+.credit-row i { font-style: normal; }
+.credit-row .pub { color: var(--ocean); }
+.credit-row .lic { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.94em; }
+/* footer on each chart panel (added by the page script): source line, then the credit row; one line each on a phone */
+.pfoot { margin-top: 0.6rem; container-type: inline-size; }
+.pfoot-src { font: 400 0.78rem/1.35 var(--f-body); color: var(--faint); }
+.pfoot-src a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.pfoot .credit-row { margin-top: 0.3rem; }
+/* narrow panels (phones): slightly smaller text, so the credit stays on one line */
+@container (max-width: 335px) { .pfoot-src { font-size: 0.75rem; } .pfoot .credit-row { font-size: 0.76rem; } }
+@container (max-width: 312px) { .pfoot-src { font-size: 0.72rem; } .pfoot .credit-row { font-size: 0.72rem; } }
+.credit-row .lic:hover { color: var(--ink); }
+/* scatter plot zoom (plotZoom in the head script) */
+.pz-zoomed { cursor: grab; -webkit-user-select: none; user-select: none; }
+.pz-drag, .pz-drag * { cursor: grabbing !important; }
+.pz-reset { position: absolute; z-index: 4; font: 500 0.8rem var(--f-body); color: var(--ink); background: rgba(14, 42, 34, 0.88);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.7rem; cursor: pointer; }
+.pz-reset:hover { background: #1a3f33; }
+.pz-reset:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
+
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(8, 30, 24, 0.97); }
+dialog.lb img { background: var(--bg); display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; border-radius: 8px; }
+dialog.lb .lb-bar { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.5rem 0.1rem; color: var(--ink); }
+dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); background: var(--raise); border: 1px solid var(--line);
+  border-radius: 8px; padding: 0.35rem 0.8rem; cursor: pointer; }
+
+/* Topics on the overview (v82): a question as the heading, the lead page's charts, then picture cards. */
+.tg { display: grid; gap: 1.1rem; min-width: 0; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
+.tg-h { font: 700 clamp(1.8rem, 6vw, 2.4rem)/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.tg > section.ov .ov-head { border-top: 0; padding-top: 0; }
+.charts.one { grid-template-columns: minmax(0, 1fr); }   /* a topic's main chart: the full width */
+.tg > section.ov .ov-head h3 { font: 600 clamp(1.15rem, 3vw, 1.35rem)/1.25 var(--f-display); margin: 0; }
+.tg > section.ov .ov-head h3 a { color: var(--ink); }
+.tcards { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
+.tcard { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0.5rem 0.75rem; border-radius: 14px; background: var(--surface);
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.tcard:hover { background: var(--raise); border-color: rgba(159, 216, 181, 0.4); text-decoration: none; }
+.tcard img, .tc-none { display: block; width: 100%; height: auto; aspect-ratio: 34 / 22; border-radius: 8px; background: #10302a; object-fit: cover; }
+.tc-t { font: 500 0.95rem/1.3 var(--f-body); padding: 0 0.25rem; }
+.tc-s { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+.toc-list .toc-t > a { font-weight: 600; }
+.toc-list .toc-t ol { list-style: none; margin: 0 0 0.3rem; padding: 0 0 0 0.9rem; }
+.toc-list .toc-t ol a { padding: 0.35rem 0; font-size: 0.9rem; border-top: 0 !important; }
+.toc-list .toc-t + .toc-t > a { border-top: 1px solid var(--line); }
+/* Country link on the overview and the country pages */
+.flag { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-style: normal; line-height: 1; }
+.cty-wrap { margin-top: 1.3rem; display: grid; gap: 0.4rem; justify-items: start; }
+/* Wider screens (v89, user's request): the header in two columns, the country link at the right, level with the byline;
+   the list of countries opens over the page so the header keeps its height. */
+@media (min-width: 820px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); column-gap: 2.5rem; align-items: end; }
+  .hero h1 { font-size: min(5.2rem, 7vw); }               /* tablets: the title stays on one line beside the country link */
+  .hero .kicker { font-size: min(1.7rem, 2.7vw); }
+  .hero .cty-wrap { margin-top: 0; justify-items: stretch; }
+  .hero .cty { max-width: none; }
+  .hero .cty-more { position: relative; }
+  .hero .cty-more[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+}
+.cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
+  background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
+.cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
+.cty-f { font-size: 1.7rem; color: var(--ocean); display: grid; place-items: center; min-width: 1.9rem; }
+.cty-t { flex: 1; font: 600 1.2rem/1.2 var(--f-display); }
+.cty-a { color: var(--ocean); font-size: 1.2rem; }
+.cty-more summary, .cp-change summary { cursor: pointer; color: var(--ocean); font-size: 0.92rem; list-style: none; padding: 0.3rem 0.2rem; }
+.cty-more summary::-webkit-details-marker, .cp-change summary::-webkit-details-marker { display: none; }
+.cty-list { list-style: none; margin: 0.4rem 0 0; padding: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.1rem 0.5rem; background: #10302a; border: 1px solid var(--line); border-radius: 12px; max-width: 40rem; }
+.cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
+.mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
+.cty-list a:hover { background: var(--raise); text-decoration: none; }
+.cty-list a[aria-current="true"] { color: var(--sunset); }
+.cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
+.cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
+.cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
+.cp-change summary::after { content: " ▾"; color: var(--muted); }
+.cp-change[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.cp-head h1 { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(2.2rem, 9vw, 3.2rem)/1.05 var(--f-display); letter-spacing: -0.01em; }
+.cp-head h1 .flag { font-size: 0.85em; }
+.cp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-h { font: 600 1.2rem/1.25 var(--f-display); margin: 0 0 1rem; }
+.cp-h .cp-dl { display: none; }
+.cp-h small { display: block; font: 400 1rem var(--f-body); color: var(--muted); margin-top: 0.2rem; }
+.dl-capturing .cp-h .cp-on { display: none; }
+.dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
+.cp-grid { display: grid; gap: 1.6rem; }
+.cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.cp-l { font: 600 1.1rem/1.2 var(--f-display); color: var(--ink); letter-spacing: -0.005em; }
+.cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
+.cp-t { font-size: 0.95rem; }
+.cp-r { font-size: 0.86rem; color: var(--muted); }
+.cp-none { color: var(--muted); }
+.cp-gdp { margin-top: 0.35rem; }
+.cp-hc { position: relative; margin-top: 0.9rem; }
+.cp-bar { display: flex; gap: 1.5px; height: 28px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 239, 233, 0.2); }
+.cp-hc > svg { display: block; width: 100%; height: 22px; overflow: visible; }
+.cp-labs { position: relative; height: 4.6rem; }
+.cp-lab { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
+.cp-hc.tight .cp-lab { font-size: 0.7rem; }
+.cp-lab .nm { display: block; color: var(--muted); }
+.cp-lab .nm em { font-style: normal; opacity: 0.85; }
+.cp-lab b { display: block; font: 600 1.05rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); }
+.cp-lab .k { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 0.15rem; color: var(--muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.ki { width: 7px; height: 10.5px; fill: var(--muted); flex: none; display: inline-block; vertical-align: -1px; }
+.cp-k { font-size: 0.88rem; color: var(--muted); margin-top: 0.7rem; }
+.cp-k .ki { margin-right: 6px; }
+.cp-k b { color: var(--ink); font-weight: 600; }
+.cp-pbar { position: relative; height: 24px; border-radius: 6px; border: 1.5px dashed rgba(233, 239, 233, 0.45); margin-top: 0.7rem; overflow: hidden; }
+.cp-pbar i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(233, 239, 233, 0.85); border-radius: 4px 0 0 4px; }
+.cp-pl { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; margin-top: 0.3rem; }
+.cp-pl span:last-child { color: var(--muted); text-align: right; }
+.cp-hb { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem 0.6rem; align-items: center; margin-top: 0.6rem; font-size: 0.9rem; }
+.cp-hb .bar { height: 14px; border-radius: 4px; }
+.cp-hb .lab { grid-column: 1 / -1; color: var(--muted); font-size: 0.84rem; margin-bottom: -0.15rem; }
+.cp-hb .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cp-euler-sm { margin-top: 0.7rem; max-width: 15rem; }
+.dl-sq .cp-euler-sm { max-width: 13rem; }
+.cp-b .cp-leg { margin-top: 0.3rem; font-size: 0.92rem; }
+.dl-sq .cp-lab { font-size: 0.86rem; }
+.dl-sq .cp-hc.tight .cp-lab { font-size: 0.78rem; }
+.dl-sq .cp-k, .dl-sq .cp-pl, .dl-sq .cp-hb { font-size: 0.98rem; }
+/* The square image: two by two, larger type */
+.dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
+.dl-sq .cp-big { font-size: 3rem; }
+.dl-sq .cp-t { font-size: 1.05rem; }
+.dl-sq .cp-r { font-size: 0.98rem; }
+.dl-sq .cp-l { font-size: 1.6rem; }
+.dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
+.cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
+.cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
+.cp-eu-t { margin: 0 0 0.2rem; justify-self: start; }
+.cp-eu { display: grid; gap: 0.8rem; }
+.cp-eu[hidden] { display: none; }
+.cp-unit { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.cp-euler { width: 100%; max-width: 30rem; height: auto; justify-self: center; }
+.cp-euler text { font: 600 11px var(--f-body); }
+.cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
+.cp-leg i { width: 12px; height: 12px; border-radius: 3px; }
+.cp-leg b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.cp-note { margin-top: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 0.95rem; }
+.cp-note p { margin: 0; color: #c9d6cf; }
+.cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
+.cp-frag { display: block; min-width: 0; }
+.cp-frag .nfb-foot { display: none; }
+.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
+.cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+.cp-cav summary { cursor: pointer; font-weight: 600; }
+.cp-cav ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: #c9d6cf; display: grid; gap: 0.35rem; }
+</style>
+</head>
+<body>
+<div class="topic">
+<div class="wrap top top-sm">
+  <div class="top-row"><a class="back" href="index.html">← All topics</a><a class="blog-link" href="https://www.howtosolveadisease.org/">Blog <span aria-hidden="true">→</span></a></div>
+  <p class="site">Data &amp; Graphs <a class="kicker-sm" href="https://www.howtosolveadisease.org/">How To Solve A Disease<span>?</span></a></p>
+</div>
+<nav class="toc toc-static" id="toc" aria-label="Contents">
+  <div class="wrap">
+    <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
+      <span class="lab">Contents</span><span class="cur">How disabling is each disease? GBD disability weights</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html">Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li><li><a href="disability-weights.html" aria-current="true">How disabling is each disease? GBD disability weights</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+  </div>
+</nav>
+<main class="wrap">
+
+  <section id="disability-weights">
+    <header class="sec-head">
+      <h2>How disabling is each disease? GBD disability weights</h2>
+    </header>
+    <div class="finding"><p class="lead">A <strong>disability weight</strong> says how much health a person loses while living with a disease. It runs from 0 (full health) to 1 (as bad as death).</p><p>Disease burden is built on these weights: a year lived with a weight of 0.2 counts as <strong>0.2 years of healthy life lost</strong>. Years lost to early death are added to that.</p><p>Most diseases have several weights, from their lightest to their heaviest state. The dot shows the <strong>average patient</strong>.</p></div>
+    <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Health states:</b> the Global Burden of Disease study (GBD) splits each disease into states, such as mild, moderate and severe. Each state has its own weight.</li><li><b>Average patient:</b> all healthy years lost to living with the disease, divided by the number of people who have it (whole world, 2021). People without symptoms count too.</li><li><b>Which diseases:</b> the 173 diseases on the research vs burden page, plus ME/CFS and long COVID. Aortic aneurysm has no weight, because GBD only counts deaths from it.</li><li><b>ME/CFS and long COVID:</b> these are <strong>assumed</strong>, not measured. GBD has no weight for ME/CFS. The ME/CFS numbers and the long COVID average come from <a class="cite" href="global-burden.html">Rozendal, 2026. ME/CFS burden model.</a></li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/disability_weights/README.md" target="_blank" rel="noopener">disability_weights/README.md</a></p></details></div>
+<!-- Disability weights: one row per disease, with the lightest to heaviest health state as a line and the average patient as a
+     dot; tap a row for its health states. Data from disability_weights/build.py. Classes and ids start with dwt-. -->
+<style>
+.dwt-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
+.dwt-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; min-width: 0; --nm: 9.4rem; --vl: 3.6rem; }
+.dwt-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
+.dwt-sub { color: var(--muted); font-size: 0.9rem; margin: 0 0.35rem 0.7rem; }
+.dwt-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0.35rem 0.6rem; }
+.dwt-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); }
+.dwt-seg button { font: 500 0.88rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.25rem 0.8rem; cursor: pointer; }
+.dwt-seg button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.dwt-ctl input { flex: 1 1 9rem; min-width: 0; max-width: 18rem; font: 400 1rem var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; }
+.dwt-ctl input::placeholder { color: var(--faint); }
+.dwt-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0 0.35rem 0.5rem; font-size: 0.85rem; color: var(--muted); }
+.dwt-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.dwt-legend i { width: 10px; height: 10px; border-radius: 50%; background: #9fd8b5; }
+.dwt-legend i.ln { width: 22px; height: 5px; border-radius: 3px; opacity: 0.4; }
+.dwt-legend i.me, .dwt-legend i.lc { box-sizing: border-box; background: #133329; border: 2px solid #f2b880; } .dwt-legend i.lc { border-color: #b48cf0; }
+.dwt-scroll { max-height: max(320px, calc(100svh - 12rem)); overflow-y: auto; overscroll-behavior-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; }
+.dl-sq .dwt-scroll { max-height: none; overflow: visible; }
+.dwt-row, .dwt-hdr { display: grid; grid-template-columns: var(--nm) minmax(0, 1fr) var(--vl); align-items: center; width: 100%; box-sizing: border-box; padding: 0 0.35rem; }
+.dwt-hdr { position: sticky; top: 0; z-index: 3; height: 30px; background: #18332b; color: var(--muted); font-size: 0.8rem; border-bottom: 1px solid var(--line); }
+.dwt-hdr .ax { position: relative; height: 100%; margin: 0 10px; } .dwt-hdr .ax b { position: absolute; top: 0; line-height: 30px; transform: translateX(-50%); font-weight: 400; }
+@media (max-width: 520px) { .dwt-card:not(.dl-sq) .dwt-hdr .ax b:nth-child(even) { display: none; } }
+.dwt-hdr .rt { text-align: right; }
+.dwt-row { font: 400 0.92rem/1.25 var(--f-body); color: var(--soft); background: none; border: 0; min-height: 34px; text-align: left; cursor: pointer; }
+.dwt-row:hover, .dwt-row[aria-expanded=true] { background: rgba(255, 255, 255, 0.05); }
+.dwt-row .nm { overflow-wrap: break-word; padding: 0.3rem 0.4rem 0.3rem 0; }
+.dwt-row .vl { text-align: right; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dwt-row.hl .nm { font-weight: 600; color: var(--ink); }
+.dwt-tr { position: relative; align-self: stretch; margin: 0 10px; min-height: 30px; background: repeating-linear-gradient(90deg, #24463b 0 1px, transparent 1px 25%); border-right: 1px solid #24463b; }
+.dwt-tr i { position: absolute; top: 50%; background: var(--c); }
+.dwt-tr .ln { height: 6px; margin: -3px -3px 0; border-radius: 3px; opacity: 0.35; }
+.dwt-tr .av { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; box-shadow: 0 0 0 1px #133329; }
+/* assumed values (ME/CFS, long COVID): an open dot, a dashed line, a tag */
+.dwt-row.as .av { box-sizing: border-box; background: #133329; border: 2.5px solid var(--c); }
+.dwt-row.as.asl .ln { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); opacity: 0.6; border-radius: 0; }
+.dwt-row .nm small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--c); }
+.dwt-row .nm { position: relative; padding-left: 0.8rem; } .dl-sq .dwt-row .nm, .dl-capturing .dwt-row .nm { padding-left: 0; }
+.dwt-row .nm::before { content: "›"; position: absolute; left: 0; color: var(--faint); transition: transform 0.15s; transform-origin: 0.2rem 55%; }
+.dwt-row[aria-expanded=true] .nm::before { transform: rotate(90deg); } .dl-sq .dwt-row .nm::before, .dl-capturing .dwt-row .nm::before { display: none; }
+.dwt-det { padding: 0.35rem 0.6rem 0.8rem 0.6rem; background: rgba(255, 255, 255, 0.05); font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.dwt-det dl { margin: 0.35rem 0 0; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.4rem 0.4rem; }
+.dwt-det dt { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; } .dwt-det dd { margin: 0; } .dwt-det dd b { color: var(--strong); font-weight: 600; }
+.dwt-none { padding: 1rem 0.35rem; color: var(--muted); }
+.dl-sq .dwt-row { font-size: 1.02rem; min-height: calc(36px + var(--dl-extra, 0px) / 15); } .dl-sq .dwt-det { display: none; } .dl-sq .dwt-card, .dwt-card.dl-sq { --nm: 15rem; --vl: 4.2rem; }
+@media (min-width: 700px) { .dwt-card { --nm: 17rem; --vl: 4.2rem; } .dwt-card:not(.dl-sq) .dwt-row { font-size: 0.98rem; } }
+</style>
+<div class="dwt-page">
+<div class="dwt-card" id="dwt" data-dl="disability-weights" data-dl-square-width="700" data-dl-skip=".dwt-ctl,.dwt-det" data-dl-source="GBD 2021 (Lancet 2024; 403: 2133–61), Rozendal, 2026. ME/CFS burden model." data-foot-source="GBD 2021." data-dl-ver="v2">
+  <h3>Disability weight of each disease</h3>
+  <p class="dwt-sub" id="dwt-s"></p>
+  <div class="dwt-ctl"><div class="dwt-seg" role="group" aria-label="Order"><button type="button" data-o="avg">Average</button><button type="button" data-o="hi">Heaviest</button><button type="button" data-o="az">A–Z</button></div>
+    <input type="search" id="dwt-q" placeholder="Find a disease" aria-label="Find a disease"></div>
+  <div class="dwt-legend"><span><i></i>Average patient</span><span><i class="ln"></i>Lightest to heaviest state</span><span><i class="me"></i>ME/CFS: assumed, not from GBD</span><span><i class="lc"></i>Long COVID: average assumed</span></div>
+  <div class="dwt-scroll" id="dwt-l"></div>
+</div>
+<div class="qa">
+  <h3>Caveats</h3>
+  <details><summary>Why is the average often lower than the lightest state?</summary>
+    <p>GBD also counts people who have the disease but no symptoms, and their weight is 0. Migraine is an example: an attack weighs 0.441, but most of the time there is no attack.</p></details>
+  <details><summary>Does a low weight mean a disease is not serious?</summary>
+    <p>No. The weight only covers living with the disease. It leaves out early death and how long the illness lasts. Rabies has a weight of 0.133 but almost always kills.</p></details>
+  <details><summary>Who decided the weights?</summary>
+    <p>The public. In surveys, people read two short descriptions and chose which person was healthier. So a weight depends on what the description says, and many diseases share the same one. The weights measure lost health, not lost income or happiness.</p></details>
+  <details><summary>Why are ME/CFS and long COVID marked as assumed?</summary>
+    <p>They are not measured weights. GBD has no weight for ME/CFS. For this site’s model (<a class="cite" href="global-burden.html">Rozendal, 2026. ME/CFS burden model.</a>) we <b>assumed</b> weights, borrowed from GBD states with a similar loss of function, and averaged them over mild to very severe patients (shares from surveys, adjusted by us). The long COVID average is assumed in the same model; its states are from GBD. So their place in the list is uncertain.</p></details>
+  <details><summary>Is there a weight for locked-in syndrome?</summary>
+    <p>No. The nearest is “Intensive care unit admission”, used for critical COVID-19, with a weight of <b>0.743</b>: “is very ill and often asleep or unconscious; when awake cannot move in bed, cannot speak, is completely dependent on others and is anxious”. Unlike locked-in syndrome, that is a short-term state.</p></details>
+  <details><summary>Are combinations of problems included?</summary>
+    <p>Mostly not in the list of states. GBD also has weights for combinations, such as a stroke together with heart failure, and those can be heavier than the heaviest state shown. The average does include them. GBD lowers it a little for people who have several diseases at once.</p></details>
+  <details><summary>Why GBD 2021 and not GBD 2023?</summary>
+    <p>The burden numbers on this site are from GBD 2023. For the weights we use GBD 2021, the latest version for which we could get the full table of diseases and states.</p></details>
+</div>
+</div>
+<script>
+(function(){
+const D={"rows":[{"disease":"Neonatal encephalopathy","average_weight":0.226,"people_2021":18900000.0,"ylds_2021":4280000.0,"lowest_weight":0.01,"highest_weight":0.402,"state_ids":"10 35 53 158","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Rheumatic heart disease","average_weight":0.0487,"people_2021":54800000.0,"ylds_2021":2670000.0,"lowest_weight":0.041,"highest_weight":0.179,"state_ids":"42 45 60 105","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Neonatal sepsis","average_weight":0.262,"people_2021":9660000.0,"ylds_2021":2530000.0,"lowest_weight":0.01,"highest_weight":0.402,"state_ids":"10 35 53 158","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Ascariasis","average_weight":0.00123,"people_2021":294000000.0,"ylds_2021":363000.0,"lowest_weight":0.011,"highest_weight":0.128,"state_ids":"12 32 81","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Scabies","average_weight":0.0257,"people_2021":207000000.0,"ylds_2021":5320000.0,"lowest_weight":0.027,"highest_weight":0.027,"state_ids":30,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Lymphatic filariasis","average_weight":0.023,"people_2021":56900000.0,"ylds_2021":1310000.0,"lowest_weight":0.051,"highest_weight":0.128,"state_ids":"46 73 80","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Onchocerciasis","average_weight":0.0643,"people_2021":19600000.0,"ylds_2021":1260000.0,"lowest_weight":0.011,"highest_weight":0.405,"state_ids":"14 30 34 108 109 111 159","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Typhoid & paratyphoid","average_weight":0.138,"people_2021":547000.0,"ylds_2021":75600.0,"lowest_weight":0.006,"highest_weight":0.325,"state_ids":"4 46 74 86 144 145","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Pertussis","average_weight":0.0497,"people_2021":990000.0,"ylds_2021":49200.0,"lowest_weight":0.051,"highest_weight":0.051,"state_ids":46,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Measles","average_weight":0.0902,"people_2021":132000.0,"ylds_2021":11900.0,"lowest_weight":0.051,"highest_weight":0.133,"state_ids":"46 86","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Peptic ulcer disease","average_weight":0.051,"people_2021":6570000.0,"ylds_2021":335000.0,"lowest_weight":0.004,"highest_weight":0.325,"state_ids":"2 12 49 74 90 144 145","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Hookworm","average_weight":0.00478,"people_2021":113000000.0,"ylds_2021":540000.0,"lowest_weight":0.004,"highest_weight":0.149,"state_ids":"2 12 32 49 81 90","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Anxiety disorders","average_weight":0.118,"people_2021":359000000.0,"ylds_2021":42500000.0,"lowest_weight":0.03,"highest_weight":0.523,"state_ids":"33 83 175","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Trachoma","average_weight":0.0872,"people_2021":1410000.0,"ylds_2021":123000.0,"lowest_weight":0.031,"highest_weight":0.187,"state_ids":"34 108 109","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Cysticercosis","average_weight":0.264,"people_2021":4360000.0,"ylds_2021":1150000.0,"lowest_weight":0.049,"highest_weight":0.552,"state_ids":"45 131 180","symptom_free":0,"source":"GBD 2021","note":"GBD counts its harm as epilepsy, so these are the weights for epilepsy."},{"disease":"Neural tube defects","average_weight":0.295,"people_2021":1130000.0,"ylds_2021":333000.0,"lowest_weight":0.01,"highest_weight":0.542,"state_ids":"10 13 35 43 53 70 88 94 112 113 158 178","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Genital herpes","average_weight":0.000261,"people_2021":995000000.0,"ylds_2021":260000.0,"lowest_weight":0.006,"highest_weight":0.051,"state_ids":"4 46","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Urticaria","average_weight":0.0598,"people_2021":66500000.0,"ylds_2021":3980000.0,"lowest_weight":0.027,"highest_weight":0.188,"state_ids":"30 111","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Otitis media","average_weight":0.0202,"people_2021":121000000.0,"ylds_2021":2450000.0,"lowest_weight":0.01,"highest_weight":0.179,"state_ids":"9 17 26 31 63 78 82 86 87 106","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"GERD","average_weight":0.00768,"people_2021":826000000.0,"ylds_2021":6340000.0,"lowest_weight":0.011,"highest_weight":0.026,"state_ids":"12 29","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Alcohol use disorders","average_weight":0.0991,"people_2021":111000000.0,"ylds_2021":11000000.0,"lowest_weight":0.016,"highest_weight":0.57,"state_ids":"20 50 79 104 125 155 183","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Food-borne trematodiases","average_weight":0.0224,"people_2021":44500000.0,"ylds_2021":998000.0,"lowest_weight":0.019,"highest_weight":0.408,"state_ids":"23 74 123 160","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Yellow fever","average_weight":0.0329,"people_2021":2370.0,"ylds_2021":78.0,"lowest_weight":0.051,"highest_weight":0.133,"state_ids":"46 86","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Meningitis","average_weight":0.0829,"people_2021":7270000.0,"ylds_2021":603000.0,"lowest_weight":0.01,"highest_weight":0.542,"state_ids":"9 10 13 21 26 31 34 35 43 44 53 63 68 86 93 98 108 109 113 114 116 130 135 141 158 178","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Maternal hemorrhage","average_weight":0.0479,"people_2021":2820000.0,"ylds_2021":135000.0,"lowest_weight":0.004,"highest_weight":0.324,"state_ids":"2 49 74 90 144","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Syphilis","average_weight":0.00153,"people_2021":70500000.0,"ylds_2021":108000.0,"lowest_weight":0.003,"highest_weight":0.405,"state_ids":"1 4 6 14 46 113 159","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Hearing loss","average_weight":0.0286,"people_2021":1550000000.0,"ylds_2021":44400000.0,"lowest_weight":0.01,"highest_weight":0.316,"state_ids":"9 26 31 63 68 93 98 114 116 130 135 141","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Migraine","average_weight":0.0374,"people_2021":1160000000.0,"ylds_2021":43400000.0,"lowest_weight":0.223,"highest_weight":0.441,"state_ids":"120 165","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Gallstones & biliary disease","average_weight":0.0209,"people_2021":252000000.0,"ylds_2021":5270000.0,"lowest_weight":0.011,"highest_weight":0.324,"state_ids":"12 74 144","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Benign prostatic hyperplasia","average_weight":0.0198,"people_2021":113000000.0,"ylds_2021":2240000.0,"lowest_weight":0.067,"highest_weight":0.067,"state_ids":54,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Opioid use disorders","average_weight":0.41,"people_2021":16200000.0,"ylds_2021":6640000.0,"lowest_weight":0.335,"highest_weight":0.697,"state_ids":"150 193","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Rabies","average_weight":0.133,"people_2021":391.0,"ylds_2021":52.0,"lowest_weight":0.133,"highest_weight":0.133,"state_ids":86,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"African trypanosomiasis","average_weight":0.268,"people_2021":2370.0,"ylds_2021":636.0,"lowest_weight":0.027,"highest_weight":0.542,"state_ids":"30 178","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Encephalitis","average_weight":0.107,"people_2021":4640000.0,"ylds_2021":497000.0,"lowest_weight":0.01,"highest_weight":0.542,"state_ids":"10 13 21 34 35 43 44 53 86 108 109 113 158 178","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Testicular cancer","average_weight":0.0652,"people_2021":679000.0,"ylds_2021":44300.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Lower respiratory infections","average_weight":0.0592,"people_2021":7570000.0,"ylds_2021":448000.0,"lowest_weight":0.051,"highest_weight":0.296,"state_ids":"46 86 139","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Diarrheal diseases","average_weight":0.112,"people_2021":69700000.0,"ylds_2021":7830000.0,"lowest_weight":0.074,"highest_weight":0.296,"state_ids":"62 110 128 139","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Schistosomiasis","average_weight":0.00828,"people_2021":151000000.0,"ylds_2021":1250000.0,"lowest_weight":0.004,"highest_weight":0.325,"state_ids":"2 4 12 49 62 74 90 145","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Gout","average_weight":0.031,"people_2021":56500000.0,"ylds_2021":1750000.0,"lowest_weight":0.295,"highest_weight":0.581,"state_ids":"138 187","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"COPD","average_weight":0.07,"people_2021":213000000.0,"ylds_2021":14900000.0,"lowest_weight":0.019,"highest_weight":0.512,"state_ids":"23 123 160 164 167 174","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Down syndrome","average_weight":0.109,"people_2021":1570000.0,"ylds_2021":171000.0,"lowest_weight":0.011,"highest_weight":0.449,"state_ids":"13 43 52 58 70 94 112 156 166","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Cataract","average_weight":0.0649,"people_2021":101000000.0,"ylds_2021":6550000.0,"lowest_weight":0.031,"highest_weight":0.187,"state_ids":"34 108 109","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Preterm birth complications","average_weight":0.112,"people_2021":123000000.0,"ylds_2021":13800000.0,"lowest_weight":0.003,"highest_weight":0.402,"state_ids":"1 10 35 34 53 108 109 158","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Malaria","average_weight":0.0136,"people_2021":174000000.0,"ylds_2021":2360000.0,"lowest_weight":0.004,"highest_weight":0.402,"state_ids":"2 4 46 49 53 86 90 158","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Bipolar disorder","average_weight":0.214,"people_2021":37500000.0,"ylds_2021":8010000.0,"lowest_weight":0.032,"highest_weight":0.492,"state_ids":"36 157 172","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Congenital heart disease","average_weight":0.0658,"people_2021":15800000.0,"ylds_2021":1040000.0,"lowest_weight":0.061,"highest_weight":0.061,"state_ids":52,"symptom_free":1,"source":"GBD 2021","note":"Many patients also have heart failure or an intellectual disability; GBD gives those combinations higher weights."},{"disease":"Hepatitis C","average_weight":0.000946,"people_2021":140000000.0,"ylds_2021":132000.0,"lowest_weight":0.051,"highest_weight":0.178,"state_ids":"46 86 103","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Acne","average_weight":0.0214,"people_2021":240000000.0,"ylds_2021":5130000.0,"lowest_weight":0.011,"highest_weight":0.405,"state_ids":"14 55 159","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Abdominal hernia","average_weight":0.0677,"people_2021":16400000.0,"ylds_2021":1110000.0,"lowest_weight":0.011,"highest_weight":0.324,"state_ids":"12 74 144","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Appendicitis","average_weight":0.314,"people_2021":647000.0,"ylds_2021":203000.0,"lowest_weight":0.324,"highest_weight":0.324,"state_ids":144,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Atopic dermatitis","average_weight":0.0436,"people_2021":129000000.0,"ylds_2021":5620000.0,"lowest_weight":0.027,"highest_weight":0.576,"state_ids":"30 111 186","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Sickle cell disease","average_weight":0.0751,"people_2021":7780000.0,"ylds_2021":584000.0,"lowest_weight":0.012,"highest_weight":0.541,"state_ids":"16 146 149 177","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Mesothelioma","average_weight":0.211,"people_2021":51600.0,"ylds_2021":10900.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Ischemic heart disease","average_weight":0.0159,"people_2021":254000000.0,"ylds_2021":4050000.0,"lowest_weight":0.033,"highest_weight":0.432,"state_ids":"37 42 45 60 61 67 96 105 163","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Thalassemia","average_weight":0.0322,"people_2021":1310000.0,"ylds_2021":42200.0,"lowest_weight":0.004,"highest_weight":0.179,"state_ids":"2 16 42 45 49 60 90 105","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Peripheral arterial disease","average_weight":0.00444,"people_2021":114000000.0,"ylds_2021":506000.0,"lowest_weight":0.014,"highest_weight":0.014,"state_ids":18,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Esophageal cancer","average_weight":0.159,"people_2021":1000000.0,"ylds_2021":159000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Endocarditis","average_weight":0.0825,"people_2021":422000.0,"ylds_2021":34800.0,"lowest_weight":0.041,"highest_weight":0.179,"state_ids":"42 45 46 60 86 105","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Hepatitis B","average_weight":0.000968,"people_2021":291000000.0,"ylds_2021":282000.0,"lowest_weight":0.051,"highest_weight":0.178,"state_ids":"46 86 103","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Uterine fibroids","average_weight":0.000548,"people_2021":120000000.0,"ylds_2021":65700.0,"lowest_weight":0.011,"highest_weight":0.011,"state_ids":12,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Dengue","average_weight":0.161,"people_2021":3520000.0,"ylds_2021":568000.0,"lowest_weight":0.051,"highest_weight":0.219,"state_ids":"46 86 117","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Varicella & herpes zoster","average_weight":0.0426,"people_2021":5280000.0,"ylds_2021":225000.0,"lowest_weight":0.006,"highest_weight":0.058,"state_ids":"4 51","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Eating disorders","average_weight":0.212,"people_2021":16000000.0,"ylds_2021":3390000.0,"lowest_weight":0.223,"highest_weight":0.224,"state_ids":"119 121","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Pulmonary arterial hypertension","average_weight":0.0927,"people_2021":192000.0,"ylds_2021":17800.0,"lowest_weight":0.012,"highest_weight":0.179,"state_ids":"16 42 45 60 105","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Kidney stones","average_weight":0.0729,"people_2021":4020000.0,"ylds_2021":293000.0,"lowest_weight":0.011,"highest_weight":0.324,"state_ids":"12 74 144","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Schizophrenia","average_weight":0.638,"people_2021":23200000.0,"ylds_2021":14800000.0,"lowest_weight":0.588,"highest_weight":0.778,"state_ids":"189 196","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Alopecia areata","average_weight":0.0327,"people_2021":17500000.0,"ylds_2021":572000.0,"lowest_weight":0.011,"highest_weight":0.067,"state_ids":"14 55","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Cervical cancer","average_weight":0.0834,"people_2021":3380000.0,"ylds_2021":282000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Asthma","average_weight":0.0392,"people_2021":260000000.0,"ylds_2021":10200000.0,"lowest_weight":0.015,"highest_weight":0.133,"state_ids":"19 38 84","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Pancreatitis","average_weight":0.0622,"people_2021":5900000.0,"ylds_2021":367000.0,"lowest_weight":0.011,"highest_weight":0.413,"state_ids":"12 74 144 162","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Pre-eclampsia & hypertensive disorders of pregnancy","average_weight":0.0494,"people_2021":3520000.0,"ylds_2021":174000.0,"lowest_weight":0.049,"highest_weight":0.602,"state_ids":"45 57 101 191","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Osteoarthritis","average_weight":0.0351,"people_2021":607000000.0,"ylds_2021":21300000.0,"lowest_weight":0.023,"highest_weight":0.165,"state_ids":"27 66 95","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"ADHD","average_weight":0.0121,"people_2021":84800000.0,"ylds_2021":1030000.0,"lowest_weight":0.045,"highest_weight":0.045,"state_ids":44,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Chagas disease","average_weight":0.00924,"people_2021":6300000.0,"ylds_2021":58200.0,"lowest_weight":0.011,"highest_weight":0.224,"state_ids":"12 42 45 46 60 74 105 122","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Type 2 diabetes","average_weight":0.0787,"people_2021":506000000.0,"ylds_2021":39800000.0,"lowest_weight":0.031,"highest_weight":0.282,"state_ids":"34 45 85 91 97 108 109 136","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Endometriosis","average_weight":0.0919,"people_2021":22300000.0,"ylds_2021":2050000.0,"lowest_weight":0.005,"highest_weight":0.324,"state_ids":"3 7 12 74 144","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Stomach cancer","average_weight":0.136,"people_2021":2390000.0,"ylds_2021":326000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Tuberculosis","average_weight":0.303,"people_2021":14500000.0,"ylds_2021":4390000.0,"lowest_weight":0.333,"highest_weight":0.333,"state_ids":148,"symptom_free":0,"source":"GBD 2021","note":"Average for active tuberculosis; people with a latent infection are not counted."},{"disease":"Leishmaniasis","average_weight":0.0634,"people_2021":6210000.0,"ylds_2021":394000.0,"lowest_weight":0.051,"highest_weight":0.133,"state_ids":"46 55 86","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Gonorrhea","average_weight":0.00142,"people_2021":39500000.0,"ylds_2021":56000.0,"lowest_weight":0.005,"highest_weight":0.324,"state_ids":"3 4 7 74 80 144","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Aortic aneurysm","average_weight":null,"people_2021":null,"ylds_2021":null,"lowest_weight":null,"highest_weight":null,"state_ids":null,"symptom_free":0,"source":"GBD 2021","note":"GBD only counts early deaths for this disease, so it has no weight."},{"disease":"Cardiomyopathy & myocarditis","average_weight":0.0844,"people_2021":5260000.0,"ylds_2021":444000.0,"lowest_weight":0.041,"highest_weight":0.179,"state_ids":"42 45 46 60 105","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Stroke","average_weight":0.162,"people_2021":93800000.0,"ylds_2021":15200000.0,"lowest_weight":0.019,"highest_weight":0.588,"state_ids":"24 59 142 181 190","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Pancreatic cancer","average_weight":0.237,"people_2021":439000.0,"ylds_2021":104000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Cystic echinococcosis","average_weight":0.0719,"people_2021":633000.0,"ylds_2021":45500.0,"lowest_weight":0.019,"highest_weight":0.114,"state_ids":"23 74","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"ALS / motor neuron disease","average_weight":0.212,"people_2021":273000.0,"ylds_2021":57900.0,"lowest_weight":0.01,"highest_weight":0.408,"state_ids":"10 16 23 48 53 123 158 160","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Ovarian cancer","average_weight":0.128,"people_2021":1220000.0,"ylds_2021":156000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Chronic kidney disease","average_weight":0.0131,"people_2021":674000000.0,"ylds_2021":8820000.0,"lowest_weight":0.004,"highest_weight":0.571,"state_ids":"2 28 49 71 72 90 92 126 182 184","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Kidney cancer","average_weight":0.0806,"people_2021":1960000.0,"ylds_2021":158000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Type 1 diabetes","average_weight":0.0694,"people_2021":19600000.0,"ylds_2021":1360000.0,"lowest_weight":0.031,"highest_weight":0.282,"state_ids":"34 45 85 91 97 108 109 136","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Interstitial lung disease & sarcoidosis","average_weight":0.101,"people_2021":4310000.0,"ylds_2021":437000.0,"lowest_weight":0.019,"highest_weight":0.512,"state_ids":"23 123 160 164 167 174","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Macular degeneration","average_weight":0.0717,"people_2021":8060000.0,"ylds_2021":578000.0,"lowest_weight":0.031,"highest_weight":0.187,"state_ids":"34 108 109","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Multiple myeloma","average_weight":0.212,"people_2021":394000.0,"ylds_2021":83400.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Ulcerative colitis","average_weight":0.151,"people_2021":3830000.0,"ylds_2021":579000.0,"lowest_weight":0.231,"highest_weight":0.231,"state_ids":124,"symptom_free":1,"source":"GBD 2021","note":"The average is for ulcerative colitis and Crohn's disease together; GBD 2021 does not split them."},{"disease":"Autism","average_weight":0.186,"people_2021":61800000.0,"ylds_2021":11500000.0,"lowest_weight":0.169,"highest_weight":0.336,"state_ids":"99 102 115 129 140 151","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Bladder cancer","average_weight":0.0927,"people_2021":3030000.0,"ylds_2021":281000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 88 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Atrial fibrillation","average_weight":0.0755,"people_2021":52600000.0,"ylds_2021":3970000.0,"lowest_weight":0.041,"highest_weight":0.224,"state_ids":"42 45 60 105 122","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"HIV/AIDS","average_weight":0.105,"people_2021":40000000.0,"ylds_2021":4200000.0,"lowest_weight":0.012,"highest_weight":0.582,"state_ids":"16 64 134 161 188","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Polycystic ovary syndrome","average_weight":0.00875,"people_2021":69500000.0,"ylds_2021":608000.0,"lowest_weight":0.005,"highest_weight":0.011,"state_ids":"3 7 14","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Epilepsy","average_weight":0.3,"people_2021":24200000.0,"ylds_2021":7270000.0,"lowest_weight":0.049,"highest_weight":0.552,"state_ids":"45 131 180","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Rheumatoid arthritis","average_weight":0.131,"people_2021":17900000.0,"ylds_2021":2350000.0,"lowest_weight":0.117,"highest_weight":0.581,"state_ids":"77 143 187","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Psoriasis","average_weight":0.0858,"people_2021":43000000.0,"ylds_2021":3690000.0,"lowest_weight":0.027,"highest_weight":0.576,"state_ids":"30 111 186","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Leukemia","average_weight":0.133,"people_2021":1720000.0,"ylds_2021":229000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Depressive disorders","average_weight":0.17,"people_2021":332000000.0,"ylds_2021":56300000.0,"lowest_weight":0.145,"highest_weight":0.658,"state_ids":"89 157 192","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Thyroid cancer","average_weight":0.0618,"people_2021":1990000.0,"ylds_2021":123000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Leprosy","average_weight":0.0523,"people_2021":409000.0,"ylds_2021":21400.0,"lowest_weight":0.011,"highest_weight":0.067,"state_ids":"14 55","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Non-Hodgkin lymphoma","average_weight":0.119,"people_2021":2920000.0,"ylds_2021":347000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Crohn's disease","average_weight":0.151,"people_2021":3830000.0,"ylds_2021":579000.0,"lowest_weight":0.231,"highest_weight":0.231,"state_ids":124,"symptom_free":1,"source":"GBD 2021","note":"The average is for Crohn's disease and ulcerative colitis together; GBD 2021 does not split them."},{"disease":"Alzheimer's & other dementias","average_weight":0.204,"people_2021":56900000.0,"ylds_2021":11600000.0,"lowest_weight":0.069,"highest_weight":0.449,"state_ids":"58 156 166","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Parkinson's disease","average_weight":0.142,"people_2021":11800000.0,"ylds_2021":1670000.0,"lowest_weight":0.01,"highest_weight":0.575,"state_ids":"11 133 185","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Lung cancer","average_weight":0.169,"people_2021":3250000.0,"ylds_2021":548000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Prostate cancer","average_weight":0.0815,"people_2021":10400000.0,"ylds_2021":848000.0,"lowest_weight":0.017,"highest_weight":0.54,"state_ids":"22 45 88 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Glaucoma","average_weight":0.1,"people_2021":7590000.0,"ylds_2021":760000.0,"lowest_weight":0.031,"highest_weight":0.187,"state_ids":"34 108 109","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Colorectal cancer","average_weight":0.0923,"people_2021":11700000.0,"ylds_2021":1080000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 69 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Liver cancer","average_weight":0.172,"people_2021":739000.0,"ylds_2021":127000.0,"lowest_weight":0.049,"highest_weight":0.569,"state_ids":"45 137 168 176 182","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Brain & CNS cancer","average_weight":0.129,"people_2021":975000.0,"ylds_2021":126000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Melanoma","average_weight":0.0619,"people_2021":2180000.0,"ylds_2021":135000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Fatty liver disease (NAFLD/MASLD)","average_weight":2.68e-05,"people_2021":1270000000.0,"ylds_2021":34000.0,"lowest_weight":0.178,"highest_weight":0.178,"state_ids":103,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Multiple sclerosis","average_weight":0.256,"people_2021":1890000.0,"ylds_2021":484000.0,"lowest_weight":0.183,"highest_weight":0.719,"state_ids":"107 169 195","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Breast cancer","average_weight":0.0718,"people_2021":20600000.0,"ylds_2021":1480000.0,"lowest_weight":0.036,"highest_weight":0.54,"state_ids":"39 45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Iron deficiency","average_weight":0.0254,"people_2021":1270000000.0,"ylds_2021":32300000.0,"lowest_weight":0.004,"highest_weight":0.149,"state_ids":"2 49 90","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Malnutrition (protein-energy)","average_weight":0.0198,"people_2021":127000000.0,"ylds_2021":2520000.0,"lowest_weight":0.051,"highest_weight":0.172,"state_ids":"47 81 100","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Edentulism (tooth loss)","average_weight":0.0272,"people_2021":353000000.0,"ylds_2021":9590000.0,"lowest_weight":0.067,"highest_weight":0.067,"state_ids":56,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Alcohol-related liver disease","average_weight":0.0354,"people_2021":3020000.0,"ylds_2021":107000.0,"lowest_weight":0.178,"highest_weight":0.178,"state_ids":103,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Premenstrual syndrome","average_weight":0.00835,"people_2021":971000000.0,"ylds_2021":8110000.0,"lowest_weight":0.011,"highest_weight":0.145,"state_ids":"12 89","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Intestinal obstruction & ileus","average_weight":0.301,"people_2021":605000.0,"ylds_2021":182000.0,"lowest_weight":0.324,"highest_weight":0.324,"state_ids":144,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Periodontal disease","average_weight":0.00645,"people_2021":1070000000.0,"ylds_2021":6900000.0,"lowest_weight":0.007,"highest_weight":0.007,"state_ids":5,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Lip & oral cavity cancer","average_weight":0.105,"people_2021":1540000.0,"ylds_2021":161000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Urinary tract infections","average_weight":0.0327,"people_2021":8560000.0,"ylds_2021":280000.0,"lowest_weight":0.006,"highest_weight":0.051,"state_ids":"4 46","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Invasive non-typhoidal Salmonella","average_weight":0.134,"people_2021":11800.0,"ylds_2021":1580.0,"lowest_weight":0.133,"highest_weight":0.133,"state_ids":86,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Presbyopia","average_weight":0.0101,"people_2021":1160000000.0,"ylds_2021":11700000.0,"lowest_weight":0.011,"highest_weight":0.011,"state_ids":15,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Refractive error (myopia etc.)","average_weight":0.0414,"people_2021":160000000.0,"ylds_2021":6620000.0,"lowest_weight":0.031,"highest_weight":0.187,"state_ids":"34 108 109","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Conduct disorder","average_weight":0.122,"people_2021":41000000.0,"ylds_2021":5000000.0,"lowest_weight":0.241,"highest_weight":0.241,"state_ids":127,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Neonatal jaundice","average_weight":0.364,"people_2021":2000000.0,"ylds_2021":729000.0,"lowest_weight":0.061,"highest_weight":0.402,"state_ids":"53 144 158","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Tension-type headache","average_weight":0.00229,"people_2021":2010000000.0,"ylds_2021":4600000.0,"lowest_weight":0.037,"highest_weight":0.223,"state_ids":"40 120","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Gallbladder & biliary tract cancer","average_weight":0.172,"people_2021":314000.0,"ylds_2021":54100.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Contact dermatitis","average_weight":0.0246,"people_2021":92300000.0,"ylds_2021":2270000.0,"lowest_weight":0.027,"highest_weight":0.188,"state_ids":"30 111","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Laryngeal cancer","average_weight":0.1,"people_2021":1100000.0,"ylds_2021":110000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 48 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Valvular heart disease (non-rheumatic)","average_weight":0.0134,"people_2021":28400000.0,"ylds_2021":380000.0,"lowest_weight":0.041,"highest_weight":0.179,"state_ids":"42 45 60 105","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Bone cancer","average_weight":0.111,"people_2021":599000.0,"ylds_2021":66200.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Gastritis & duodenitis","average_weight":0.0446,"people_2021":38300000.0,"ylds_2021":1710000.0,"lowest_weight":0.004,"highest_weight":0.325,"state_ids":"2 12 49 74 90 144 145","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Uterine cancer","average_weight":0.0687,"people_2021":3450000.0,"ylds_2021":237000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Nasopharyngeal cancer","average_weight":0.109,"people_2021":525000.0,"ylds_2021":57000.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Dental caries","average_weight":0.000868,"people_2021":2760000000.0,"ylds_2021":2400000.0,"lowest_weight":0.01,"highest_weight":0.01,"state_ids":8,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Hepatitis A","average_weight":0.0188,"people_2021":12000000.0,"ylds_2021":226000.0,"lowest_weight":0.051,"highest_weight":0.133,"state_ids":"46 86","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Iodine deficiency","average_weight":0.0124,"people_2021":181000000.0,"ylds_2021":2250000.0,"lowest_weight":0.011,"highest_weight":0.358,"state_ids":"14 147 154","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Soft tissue sarcoma","average_weight":0.107,"people_2021":480000.0,"ylds_2021":51400.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Amphetamine use disorders","average_weight":0.132,"people_2021":9170000.0,"ylds_2021":1210000.0,"lowest_weight":0.079,"highest_weight":0.486,"state_ids":"65 171","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Maternal sepsis","average_weight":0.0334,"people_2021":2380000.0,"ylds_2021":79600.0,"lowest_weight":0.005,"highest_weight":0.133,"state_ids":"3 46 86","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Cocaine use disorders","average_weight":0.137,"people_2021":4070000.0,"ylds_2021":556000.0,"lowest_weight":0.116,"highest_weight":0.479,"state_ids":"76 170","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Non-melanoma skin cancer","average_weight":0.0342,"people_2021":2760000.0,"ylds_2021":94500.0,"lowest_weight":0.011,"highest_weight":0.576,"state_ids":"14 55 186","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Miscarriage & abortion complications","average_weight":0.109,"people_2021":318000.0,"ylds_2021":34700.0,"lowest_weight":0.114,"highest_weight":0.114,"state_ids":74,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Tetanus","average_weight":0.0798,"people_2021":37700.0,"ylds_2021":3010.0,"lowest_weight":0.01,"highest_weight":0.402,"state_ids":"10 35 53 86 158","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Hodgkin lymphoma","average_weight":0.0878,"people_2021":362000.0,"ylds_2021":31800.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Cellulitis","average_weight":0.0557,"people_2021":2550000.0,"ylds_2021":142000.0,"lowest_weight":0.006,"highest_weight":0.133,"state_ids":"4 46 86","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Obstructed labour & uterine rupture","average_weight":0.317,"people_2021":1210000.0,"ylds_2021":384000.0,"lowest_weight":0.324,"highest_weight":0.501,"state_ids":"144 152 173","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Vitamin A deficiency","average_weight":0.00235,"people_2021":469000000.0,"ylds_2021":1100000.0,"lowest_weight":0.004,"highest_weight":0.187,"state_ids":"2 34 49 90 108 109","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Infertility","average_weight":0.00557,"people_2021":165000000.0,"ylds_2021":919000.0,"lowest_weight":0.005,"highest_weight":0.008,"state_ids":"3 7","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Ectopic pregnancy","average_weight":0.113,"people_2021":68900.0,"ylds_2021":7790.0,"lowest_weight":0.114,"highest_weight":0.114,"state_ids":74,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Cannabis use disorders","average_weight":0.0289,"people_2021":22600000.0,"ylds_2021":654000.0,"lowest_weight":0.039,"highest_weight":0.266,"state_ids":"41 132","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Cleft lip & palate","average_weight":0.0619,"people_2021":4120000.0,"ylds_2021":255000.0,"lowest_weight":0.011,"highest_weight":0.115,"state_ids":"14 55 75","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"G6PD deficiency","average_weight":7.58e-05,"people_2021":443000000.0,"ylds_2021":33600.0,"lowest_weight":0.004,"highest_weight":0.179,"state_ids":"2 42 45 49 60 90 105","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Pneumoconiosis","average_weight":0.151,"people_2021":397000.0,"ylds_2021":59900.0,"lowest_weight":0.019,"highest_weight":0.512,"state_ids":"23 123 160 164 167 174","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Eye cancer","average_weight":0.0741,"people_2021":278000.0,"ylds_2021":20600.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Pelvic organ prolapse","average_weight":0.00307,"people_2021":124000000.0,"ylds_2021":381000.0,"lowest_weight":0.011,"highest_weight":0.02,"state_ids":"12 25","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Seborrhoeic dermatitis","average_weight":0.0134,"people_2021":21100000.0,"ylds_2021":283000.0,"lowest_weight":0.027,"highest_weight":0.027,"state_ids":30,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Hepatitis E","average_weight":0.0206,"people_2021":1490000.0,"ylds_2021":30700.0,"lowest_weight":0.051,"highest_weight":0.133,"state_ids":"46 86","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Neuroblastoma","average_weight":0.0991,"people_2021":56300.0,"ylds_2021":5580.0,"lowest_weight":0.049,"highest_weight":0.54,"state_ids":"45 137 168 176","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Diphtheria","average_weight":0.076,"people_2021":960.0,"ylds_2021":73.0,"lowest_weight":0.051,"highest_weight":0.133,"state_ids":"46 86","symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Acute glomerulonephritis","average_weight":0.0507,"people_2021":35500.0,"ylds_2021":1800.0,"lowest_weight":0.051,"highest_weight":0.051,"state_ids":46,"symptom_free":0,"source":"GBD 2021","note":null},{"disease":"Trichuriasis","average_weight":0.000727,"people_2021":267000000.0,"ylds_2021":194000.0,"lowest_weight":0.011,"highest_weight":0.128,"state_ids":"12 32 81","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Trichomoniasis","average_weight":0.00165,"people_2021":166000000.0,"ylds_2021":274000.0,"lowest_weight":0.006,"highest_weight":0.006,"state_ids":4,"symptom_free":1,"source":"GBD 2021","note":null},{"disease":"Chlamydia","average_weight":0.000803,"people_2021":152000000.0,"ylds_2021":122000.0,"lowest_weight":0.005,"highest_weight":0.324,"state_ids":"3 4 7 74 80 144","symptom_free":1,"source":"GBD 2021","note":null},{"disease":"ME/CFS","average_weight":0.356,"people_2021":null,"ylds_2021":null,"lowest_weight":0.22,"highest_weight":0.71,"state_ids":"118 153 179 194","symptom_free":0,"source":"Rozendal, 2026. ME/CFS burden model.","note":"GBD has no weight for ME/CFS. These weights are assumed in this site’s model (90% range of the average: 0.28–0.45)."},{"disease":"Long COVID","average_weight":0.192,"people_2021":null,"ylds_2021":null,"lowest_weight":0.019,"highest_weight":0.408,"state_ids":"23 58 117 123 156 160","symptom_free":0,"source":"Rozendal, 2026. ME/CFS burden model.","note":"The states and their weights are GBD’s, which borrows them from similar conditions. The average is assumed in this site’s model (90% range: 0.16–0.23)."}],"states":[{"id":1,"health_state":"Distance vision, mild impairment","weight":0.003,"low":0.001,"high":0.007,"description":"has some difficulty with distance vision, for example reading signs, but no other problems with eyesight."},{"id":2,"health_state":"Anaemia, mild","weight":0.004,"low":0.001,"high":0.008,"description":"feels slightly tired and weak at times, but this does not interfere with normal daily activities."},{"id":3,"health_state":"Infertility, secondary","weight":0.005,"low":0.002,"high":0.011,"description":"has at least one child, and wants to have more children. The person has a fertile partner, but the couple cannot conceive."},{"id":4,"health_state":"Infectious disease, acute episode, mild","weight":0.006,"low":0.002,"high":0.012,"description":"has a low fever and mild discomfort, but no difficulty with daily activities."},{"id":5,"health_state":"Periodontitis","weight":0.007,"low":0.003,"high":0.014,"description":"has minor bleeding of the gums from time to time, with mild discomfort."},{"id":6,"health_state":"Hearing loss, unilateral","weight":0.008,"low":0.004,"high":0.015,"description":"can hear well with one ear but has hearing loss in the other ear, resulting in some trouble following a conversation in a noisy environment"},{"id":7,"health_state":"Infertility, primary","weight":0.008,"low":0.003,"high":0.015,"description":"wants to have a child and has a fertile partner, but the couple cannot conceive."},{"id":8,"health_state":"Dental caries, symptomatic","weight":0.01,"low":0.005,"high":0.019,"description":"has a toothache, which causes some difficulty in eating."},{"id":9,"health_state":"Hearing loss, mild","weight":0.01,"low":0.004,"high":0.019,"description":"has great difficulty hearing and understanding another person talking in a noisy place (for example, on an urban street)."},{"id":10,"health_state":"Motor impairment, mild","weight":0.01,"low":0.005,"high":0.019,"description":"has some difficulty in moving around but is able to walk without help."},{"id":11,"health_state":"Parkinson’s disease, mild","weight":0.01,"low":0.005,"high":0.019,"description":"has mild tremors and moves a little slowly, but is able to walk and do daily activities without assistance."},{"id":12,"health_state":"Abdominopelvic problem, mild","weight":0.011,"low":0.005,"high":0.021,"description":"has some pain in the belly that causes nausea but does not interfere with daily activities."},{"id":13,"health_state":"Borderline intellectual functioning","weight":0.011,"low":0.005,"high":0.02,"description":"is slow in learning at school. As an adult, the person has some difficulty doing complex or unfamiliar tasks but otherwise functions independently."},{"id":14,"health_state":"Disfigurement, level 1","weight":0.011,"low":0.005,"high":0.021,"description":"has a slight, visible physical deformity that others notice, which causes some worry and discomfort."},{"id":15,"health_state":"Presbyopia","weight":0.011,"low":0.005,"high":0.02,"description":"has difficulty seeing things that are nearer than 3 feet, but has no difficulty with seeing things at a distance."},{"id":16,"health_state":"Worry about the diagnosis","weight":0.012,"low":0.006,"high":0.023,"description":"has a disease diagnosis that causes some worry but minimal interference with daily activities."},{"id":17,"health_state":"Ear pain","weight":0.013,"low":0.007,"high":0.024,"description":"has an ear-ache that causes some difficulty with daily activities."},{"id":18,"health_state":"Claudication","weight":0.014,"low":0.007,"high":0.025,"description":"has cramping pains in the legs after walking a medium distance. The pain goes away after a short rest."},{"id":19,"health_state":"Asthma, controlled","weight":0.015,"low":0.007,"high":0.026,"description":"has wheezing and cough once a month, which does not cause difficulty with daily activities."},{"id":20,"health_state":"Fetal alcohol syndrome, mild","weight":0.016,"low":0.008,"high":0.03,"description":"is a little slow in developing physically and mentally, which causes some difficulty in learning but no other difficulties in daily activities."},{"id":21,"health_state":"Distance vision, monocular","weight":0.017,"low":0.009,"high":0.029,"description":"is blind in one eye and has difficulty judging distances"},{"id":22,"health_state":"Impotence","weight":0.017,"low":0.009,"high":0.03,"description":"has difficulty in obtaining or maintaining an erection."},{"id":23,"health_state":"COPD and other chronic respiratory problems, mild","weight":0.019,"low":0.011,"high":0.033,"description":"has cough and shortness of breath after heavy physical activity, but is able to walk long distances and climb stairs."},{"id":24,"health_state":"Stroke, long-term consequences, mild","weight":0.019,"low":0.01,"high":0.032,"description":"has some difficulty in moving around and some weakness in one hand, but is able to walk without help."},{"id":25,"health_state":"Stress incontinence","weight":0.02,"low":0.011,"high":0.035,"description":"loses small amounts of urine without meaning to when coughing, sneezing, laughing or during physical exercise."},{"id":26,"health_state":"Hearing loss, mild, with ringing","weight":0.021,"low":0.012,"high":0.036,"description":"has great difficulty hearing and understanding another person talking in a noisy place (for example, on an urban street), and sometimes has annoying ringing in the ears."},{"id":27,"health_state":"Musculoskeletal problems, lower limbs, mild","weight":0.023,"low":0.013,"high":0.037,"description":"has pain in the leg, which causes some difficulty running, walking long distances, and getting up and down."},{"id":28,"health_state":"End-stage renal disease, with kidney transplant","weight":0.024,"low":0.014,"high":0.039,"description":"sometimes feels tired and down, and has some difficulty with daily activities."},{"id":29,"health_state":"Severe reflux (GERD), symptomatic","weight":0.026,"low":0.015,"high":0.042,"description":"Often has a burning sensation in the back of the chest after eating"},{"id":30,"health_state":"Disfigurement, level 1 with itch/pain","weight":0.027,"low":0.015,"high":0.042,"description":"has a slight, visible physical deformity that is sometimes sore or itchy. Others notice the deformity, which causes some worry and discomfort."},{"id":31,"health_state":"Hearing loss, moderate","weight":0.027,"low":0.015,"high":0.042,"description":"is unable to hear and understand another person talking in a noisy place (for example, on an urban street), and has difficulty hearing another person talking even in a quiet place or on the phone."},{"id":32,"health_state":"Intestinal nematode infections, symptomatic","weight":0.027,"low":0.015,"high":0.043,"description":"has cramping pain and a bloated feeling in the belly."},{"id":33,"health_state":"Anxiety disorders, mild","weight":0.03,"low":0.018,"high":0.046,"description":"feels mildly anxious and worried, which makes it slightly difficult to concentrate, remember things, and sleep. The person tires easily but is able to perform daily activities."},{"id":34,"health_state":"Distance vision, moderate impairment","weight":0.031,"low":0.019,"high":0.049,"description":"has vision problems that make it difficult to recognize faces or objects across a room."},{"id":35,"health_state":"Motor plus cognitive impairments, mild","weight":0.031,"low":0.018,"high":0.05,"description":"has some difficulty in moving around but is able to walk without help. The person is slow in learning at school. As an adult, the person has some difficulty doing complex or unfamiliar tasks but otherwise functions independently."},{"id":36,"health_state":"Bipolar disorder, residual state","weight":0.032,"low":0.018,"high":0.051,"description":"has mild mood swings, irritability and some difficulty with daily activities."},{"id":37,"health_state":"Angina pectoris, mild","weight":0.033,"low":0.02,"high":0.052,"description":"has chest pain that occurs with strenuous physical activity, such as running or lifting heavy objects. After a brief rest, the pain goes away."},{"id":38,"health_state":"Asthma, partially controlled","weight":0.036,"low":0.022,"high":0.055,"description":"has wheezing and cough once a week, which causes some difficulty with daily activities."},{"id":39,"health_state":"Mastectomy","weight":0.036,"low":0.02,"high":0.057,"description":"had one of her breasts removed and sometimes has pain or swelling in the arms."},{"id":40,"health_state":"Headache, tension-type","weight":0.037,"low":0.022,"high":0.057,"description":"has a moderate headache that also affects the neck, which causes difficulty in daily activities."},{"id":41,"health_state":"Cannabis dependence, mild","weight":0.039,"low":0.024,"high":0.06,"description":"uses marijuana at least once a week and has some difficulty controlling the habit. When not using, the person functions normally."},{"id":42,"health_state":"Heart failure, mild","weight":0.041,"low":0.026,"high":0.062,"description":"is short of breath and easily tires with moderate physical activity, such as walking uphill or more than a quarter-mile on level ground. The person feels comfortable at rest or during activities requiring less effort."},{"id":43,"health_state":"Intellectual disability, mild","weight":0.043,"low":0.026,"high":0.064,"description":"has low intelligence and is slow in learning at school. As an adult, the person can live independently, but often needs help to raise children and can only work at simple supervised jobs."},{"id":44,"health_state":"Attention deficit hyperactivity disorder","weight":0.045,"low":0.028,"high":0.066,"description":"is hyperactive and has difficulty concentrating, remembering things, and completing tasks."},{"id":45,"health_state":"Worry and daily medication","weight":0.049,"low":0.031,"high":0.072,"description":"has a chronic disease that requires medication every day and causes some worry but minimal interference with daily activities."},{"id":46,"health_state":"Infectious disease, acute episode, moderate","weight":0.051,"low":0.032,"high":0.074,"description":"has a fever and aches, and feels weak, which causes some difficulty with daily activities."},{"id":47,"health_state":"Kwashiorkor","weight":0.051,"low":0.031,"high":0.079,"description":"is very tired and irritable and has diarrhea."},{"id":48,"health_state":"Speech problems","weight":0.051,"low":0.032,"high":0.078,"description":"has difficulty speaking, and others find it difficult to understand."},{"id":49,"health_state":"Anaemia, moderate","weight":0.052,"low":0.034,"high":0.076,"description":"feels moderate fatigue, weakness, and shortness of breath after exercise, making daily activities more difficult."},{"id":50,"health_state":"Fetal alcohol syndrome, moderate","weight":0.056,"low":0.035,"high":0.083,"description":"is slow in developing physically and mentally, which causes some difficulty in daily activities."},{"id":51,"health_state":"Herpes zoster","weight":0.058,"low":0.035,"high":0.09,"description":"has a blistering skin rash that causes pain, with some burning and itching."},{"id":52,"health_state":"Congenital heart disease","weight":0.061,"low":0.024,"high":0.107,"description":null},{"id":53,"health_state":"Motor impairment, moderate","weight":0.061,"low":0.04,"high":0.089,"description":"has some difficulty in moving around, and difficulty in lifting and holding objects, dressing and sitting upright, but is able to walk without help."},{"id":54,"health_state":"Benign prostatic hypertrophy, symptomatic cases","weight":0.067,"low":0.043,"high":0.097,"description":"feels the urge to urinate frequently, but when passing urine it comes out slowly and sometimes is painful."},{"id":55,"health_state":"Disfigurement, level 2","weight":0.067,"low":0.044,"high":0.096,"description":"has a visible physical deformity that causes others to stare and comment. As a result, the person is worried and has trouble sleeping and concentrating."},{"id":56,"health_state":"Severe tooth loss","weight":0.067,"low":0.045,"high":0.095,"description":"has lost more than 20 teeth including front and back, and has great difficulty in eating meat, fruits, and vegetables."},{"id":57,"health_state":"Tension-type headaches, mild motor plus cognitive impairment","weight":0.067,"low":0.041,"high":0.103,"description":null},{"id":58,"health_state":"Dementia, mild","weight":0.069,"low":0.046,"high":0.099,"description":"has some trouble remembering recent events, and finds it hard to concentrate and make decisions and plans."},{"id":59,"health_state":"Stroke, long-term consequences, moderate","weight":0.07,"low":0.046,"high":0.099,"description":"has some difficulty in moving around, and in using the hands for lifting and holding things, dressing and grooming."},{"id":60,"health_state":"Heart failure, moderate","weight":0.072,"low":0.047,"high":0.103,"description":"is short of breath and easily tires with minimal physical activity, such as walking only a short distance. The person feels comfortable at rest but avoids moderate activity."},{"id":61,"health_state":"Acute myocardial infarction, days 3-28","weight":0.074,"low":0.049,"high":0.105,"description":"gets short of breath after heavy physical activity, and tires easily, but has no problems when at rest. The person has to take medication every day and has some anxiety."},{"id":62,"health_state":"Diarrhoea, mild","weight":0.074,"low":0.049,"high":0.104,"description":"has diarrhea three or more times a day with occasional discomfort in the belly."},{"id":63,"health_state":"Hearing loss, moderate, with ringing","weight":0.074,"low":0.049,"high":0.107,"description":"is unable to hear and understand another person talking in a noisy place (for example, on an urban street), and has difficulty hearing another person talking even in a quiet place or on the phone, and has annoying ringing in the ears for more than 5 minutes at a time, almost everyday."},{"id":64,"health_state":"HIV/AIDS, receiving antiretroviral treatment","weight":0.078,"low":0.052,"high":0.111,"description":"has occasional fevers and infections. The person takes daily medication that sometimes causes diarrhea."},{"id":65,"health_state":"Amphetamine dependence, mild","weight":0.079,"low":0.051,"high":0.114,"description":"uses stimulants (drugs) at least once a week and has some difficulty controlling the habit. When not using, the person functions normally."},{"id":66,"health_state":"Musculoskeletal problems, lower limbs, moderate","weight":0.079,"low":0.054,"high":0.11,"description":"has moderate pain in the leg, which makes the person limp, and causes some difficulty walking, standing, lifting and carrying heavy things, getting up and down and sleeping."},{"id":67,"health_state":"Angina pectoris, moderate","weight":0.08,"low":0.052,"high":0.113,"description":"has chest pain that occurs with moderate physical activity, such as walking uphill or more than half a kilometer (around a quarter- mile) on level ground. After a brief rest, the pain goes away."},{"id":68,"health_state":"Hearing loss, moderately severe","weight":0.092,"low":0.064,"high":0.129,"description":null},{"id":69,"health_state":"Stoma","weight":0.095,"low":0.063,"high":0.131,"description":"has a pouch attached to an opening in the belly to collect and empty stools."},{"id":70,"health_state":"Intellectual disability, moderate","weight":0.1,"low":0.066,"high":0.142,"description":"has low intelligence, and is slow in learning to speak and to do even simple tasks. As an adult, the person requires a lot of support to live independently and raise children. The person can only work at the simplest supervised jobs."},{"id":71,"health_state":"Chronic kidney disease (stage IV)","weight":0.104,"low":0.07,"high":0.147,"description":"tires easily, has nausea, reduced appetite and difficulty sleeping."},{"id":72,"health_state":"Mild anaemia with Stage IV CKD","weight":0.108,"low":0.072,"high":0.151,"description":null},{"id":73,"health_state":"Lymphatic filariasis, symptomatic","weight":0.109,"low":0.073,"high":0.154,"description":"has swollen legs with hard and thick skin, which causes difficulty in moving around."},{"id":74,"health_state":"Abdominopelvic problem, moderate","weight":0.114,"low":0.078,"high":0.159,"description":"has pain in the belly and feels nauseous. The person has difficulties with daily activities."},{"id":75,"health_state":"Speech problems with disfigurement level 2","weight":0.115,"low":0.076,"high":0.164,"description":null},{"id":76,"health_state":"Cocaine dependence, mild","weight":0.116,"low":0.074,"high":0.165,"description":"uses cocaine at least once a week and has some difficulty controlling the habit. When not using, the person functions normally."},{"id":77,"health_state":"Musculoskeletal problems, upper limbs, moderate","weight":0.117,"low":0.08,"high":0.163,"description":"has moderate pain and stiffness in the arms and hands, which causes difficulty lifting, carrying, and holding things, and trouble sleeping because of the pain."},{"id":78,"health_state":"Vertigo with mild hearing loss","weight":0.122,"low":0.079,"high":0.17,"description":null},{"id":79,"health_state":"Alcohol use disorder, very mild","weight":0.123,"low":0.082,"high":0.177,"description":"drinks alcohol daily and has difficulty controlling the urge to drink. When sober, the person functions normally."},{"id":80,"health_state":"Epididymo-orchitis","weight":0.128,"low":0.086,"high":0.18,"description":"has swelling and tenderness in the testicles and pain during urination."},{"id":81,"health_state":"Severe wasting","weight":0.128,"low":0.082,"high":0.183,"description":"is extremely skinny and has no energy."},{"id":82,"health_state":"Vertigo with mild hearing loss and ringing","weight":0.132,"low":0.086,"high":0.184,"description":null},{"id":83,"health_state":"Anxiety disorders, moderate","weight":0.133,"low":0.091,"high":0.186,"description":"feels anxious and worried, which makes it difficult to concentrate, remember things, and sleep. The person tires easily and finds it difficult to perform daily activities."},{"id":84,"health_state":"Asthma, uncontrolled","weight":0.133,"low":0.086,"high":0.192,"description":"has wheezing, cough and shortness of breath more than twice a week, which causes difficulty with daily activities and sometimes wakes the person at night."},{"id":85,"health_state":"Diabetic neuropathy","weight":0.133,"low":0.089,"high":0.187,"description":"has pain, tingling and numbness in the arms, legs, hands and feet. The person sometimes gets cramps and muscle weakness."},{"id":86,"health_state":"Infectious disease, acute episode, severe","weight":0.133,"low":0.088,"high":0.19,"description":"has a high fever and pain, and feels very weak, which causes great difficulty with daily activities."},{"id":87,"health_state":"Vertigo with moderate hearing loss","weight":0.137,"low":0.089,"high":0.189,"description":null},{"id":88,"health_state":"Urinary incontinence","weight":0.139,"low":0.094,"high":0.198,"description":"cannot control urinating."},{"id":89,"health_state":"Major depressive disorder, mild episode","weight":0.145,"low":0.099,"high":0.209,"description":"feels persistent sadness and has lost interest in usual activities. The person sometimes sleeps badly, feels tired, or has trouble concentrating but still manages to function in daily life with extra effort."},{"id":90,"health_state":"Anaemia, severe","weight":0.149,"low":0.101,"high":0.209,"description":"feels very weak, tired and short of breath, and has problems with activities that require physical effort or deep concentration."},{"id":91,"health_state":"Diabetic neuropathy with diabetic foot","weight":0.15,"low":0.103,"high":0.208,"description":null},{"id":92,"health_state":"Moderate anaemia with Stage IV CKD","weight":0.15,"low":0.103,"high":0.207,"description":null},{"id":93,"health_state":"Hearing loss, severe","weight":0.158,"low":0.105,"high":0.227,"description":"is unable to hear and understand another person talking, even in a quiet place, and unable to take part in a phone conversation. Difficulties with communicating and relating to others cause emotional impact at times (for example worry or depression)."},{"id":94,"health_state":"Intellectual disability, severe","weight":0.16,"low":0.107,"high":0.226,"description":"has very low intelligence and cannot speak more than a few words, needs constant supervision and help with most daily activities, and can do only the simplest tasks."},{"id":95,"health_state":"Musculoskeletal problems, lower limbs, severe","weight":0.165,"low":0.112,"high":0.232,"description":"has severe pain in the leg, which makes the person limp and causes a lot of difficulty walking, standing, lifting and carrying heavy things, getting up and down, and sleeping."},{"id":96,"health_state":"Angina pectoris, severe","weight":0.167,"low":0.11,"high":0.24,"description":"has chest pain that occurs with minimal physical activity, such as walking only a short distance. After a brief rest, the pain goes away. The person avoids most physical activities because of the pain."},{"id":97,"health_state":"Diabetic neuropathy with treated amputation","weight":0.167,"low":0.114,"high":0.229,"description":null},{"id":98,"health_state":"Hearing loss, moderately severe, with ringing","weight":0.167,"low":0.115,"high":0.231,"description":null},{"id":99,"health_state":"Autism spectrum disorder without intellectual disability","weight":0.169,"low":0.114,"high":0.236,"description":null},{"id":100,"health_state":"Kwashiorkor and severe wasting","weight":0.172,"low":0.115,"high":0.238,"description":null},{"id":101,"health_state":"Moderate abdominal pain, tension-type headaches, mild motor plus cognitive impairment","weight":0.174,"low":0.12,"high":0.239,"description":null},{"id":102,"health_state":"Autism spectrum disorder with borderline intellectual disability","weight":0.178,"low":0.123,"high":0.244,"description":null},{"id":103,"health_state":"Decompensated cirrhosis of the liver","weight":0.178,"low":0.123,"high":0.25,"description":"has a swollen belly and swollen legs. The person feels weakness, fatigue and loss of appetite."},{"id":104,"health_state":"Fetal alcohol syndrome, severe","weight":0.179,"low":0.119,"high":0.257,"description":"is very slow in developing physically and mentally, which causes great difficulty in daily activities."},{"id":105,"health_state":"Heart failure, severe","weight":0.179,"low":0.122,"high":0.251,"description":"is short of breath and feels tired when at rest. The person avoids any physical activity, for fear of worsening the breathing problems."},{"id":106,"health_state":"Vertigo with moderate hearing loss and ringing","weight":0.179,"low":0.12,"high":0.247,"description":null},{"id":107,"health_state":"Multiple sclerosis, mild","weight":0.183,"low":0.124,"high":0.253,"description":"has mild loss of feeling in one hand, is a little unsteady while walking, has slight loss of vision in one eye, and often needs to urinate urgently."},{"id":108,"health_state":"Distance vision, severe impairment","weight":0.184,"low":0.125,"high":0.258,"description":"has severe vision loss, which causes difficulty in daily activities, some emotional impact (for example worry), and some difficulty going outside the home without assistance."},{"id":109,"health_state":"Distance vision blindness","weight":0.187,"low":0.124,"high":0.26,"description":"is completely blind, which causes great difficulty in some daily activities, worry and anxiety, and great difficulty going outside the home without assistance."},{"id":110,"health_state":"Diarrhoea, moderate","weight":0.188,"low":0.125,"high":0.264,"description":"has diarrhea three or more times a day, with painful cramps in the belly and feeling thirsty"},{"id":111,"health_state":"Disfigurement, level 2, with itch/pain","weight":0.188,"low":0.125,"high":0.267,"description":"has a visible physical deformity that is sore and itchy. Other people stare and comment, which causes the person to worry. The person has trouble sleeping and concentrating."},{"id":112,"health_state":"Intellectual disability, profound","weight":0.2,"low":0.133,"high":0.283,"description":"has very low intelligence, has almost no language, and does not understand even the most basic requests or instructions. The person requires constant supervision and help for all activities."},{"id":113,"health_state":"Motor plus cognitive impairments, moderate","weight":0.203,"low":0.134,"high":0.29,"description":"has some difficulty in moving around, holding objects, dressing and sitting upright, but can walk without help. The person has low intelligence and is slow in learning to speak and to do simple tasks."},{"id":114,"health_state":"Hearing loss, profound","weight":0.204,"low":0.134,"high":0.288,"description":"is unable to hear and understand another person talking, even in a quiet place, is unable to take part in a phone conversation, and has great difficulty hearing anything in any other situation. Difficulties with communicating and relating to othersoften cause worry, depression, and loneliness."},{"id":115,"health_state":"Autism spectrum disorder with mild intellectual disability","weight":0.205,"low":0.149,"high":0.273,"description":null},{"id":116,"health_state":"Hearing loss, complete","weight":0.215,"low":0.144,"high":0.307,"description":"cannot hear at all in any situation, including even the loudest sounds, and cannot communicate verbally or use a phone. Difficulties with communicating and relating to others often cause worry, depression or loneliness."},{"id":117,"health_state":"Infectious disease, post-acute consequences (fatigue, emotional lability, insomnia)","weight":0.219,"low":0.148,"high":0.308,"description":"is always tired and easily upset. The person feels pain all over the body and is depressed."},{"id":118,"health_state":"ME/CFS, mild (assumed)","weight":0.22,"low":null,"high":null,"description":"Borrowed from GBD 2010 weights for states with a similar loss of function."},{"id":119,"health_state":"Bulimia nervosa","weight":0.223,"low":0.149,"high":0.311,"description":"has uncontrolled overeating followed by guilt, starving, and vomiting to lose weight."},{"id":120,"health_state":"Headache, medication overuse","weight":0.223,"low":0.146,"high":0.313,"description":"has daily headaches, felt as dull pain and often lasting all day, with poor sleep, nausea and fatigue. The person takes medicine for the headaches, which provides little relief but is needed to avoid having worse symptoms."},{"id":121,"health_state":"Anorexia nervosa","weight":0.224,"low":0.15,"high":0.312,"description":"feels an overwhelming need to starve and exercises excessively to lose weight. The person is very thin, weak and anxious."},{"id":122,"health_state":"Cardiac conduction disorders and cardiac dysrhythmias","weight":0.224,"low":0.151,"high":0.312,"description":"has periods of rapid and irregular heartbeats and occasional fainting."},{"id":123,"health_state":"COPD and other chronic respiratory problems, moderate","weight":0.225,"low":0.153,"high":0.31,"description":"has cough, wheezing and shortness of breath, even after light physical activity. The person feels tired and can walk only short distances or climb only a few stairs."},{"id":124,"health_state":"Crohn’s disease or ulcerative colitis","weight":0.231,"low":0.156,"high":0.32,"description":"has cramping abdominal pain, has diarrhea several times a day, and feels very tired for two months every year. When the person does not have symptoms, there is anxiety about them returning."},{"id":125,"health_state":"Alcohol use disorder, mild","weight":0.235,"low":0.16,"high":0.327,"description":"drinks a lot of alcohol and sometimes has difficulty controlling the urge to drink. While intoxicated, the person has difficulty performing daily activities."},{"id":126,"health_state":"Severe anaemia with Stage IV CKD","weight":0.237,"low":0.165,"high":0.324,"description":null},{"id":127,"health_state":"Conduct disorder","weight":0.241,"low":0.159,"high":0.341,"description":"has frequent behavior problems, which are sometimes violent. The person often has difficulty interacting with other people and feels irritable."},{"id":128,"health_state":"Diarrhoea, severe","weight":0.247,"low":0.164,"high":0.348,"description":"has diarrhea three or more times a day with severe belly cramps. The person is very thirsty and feels nauseous and tired."},{"id":129,"health_state":"Autism spectrum disorder with moderate intellectual disability","weight":0.252,"low":0.192,"high":0.318,"description":null},{"id":130,"health_state":"Hearing loss, severe, with ringing","weight":0.261,"low":0.175,"high":0.36,"description":"is unable to hear and understand another person talking, even in a quiet place, and unable to take part in a phone conversation, and has annoying ringing in the ears for more than 5 minutes at a time, almost everyday. Difficulties with communicating and relating to others cause emotional impact at times (for example worry or depression)."},{"id":131,"health_state":"Epilepsy, seizures 1-11 per year","weight":0.263,"low":0.173,"high":0.367,"description":"has sudden seizures two to five times a year, with violent muscle contractions and stiffness, loss of consciousness, and loss of urine or bowel control."},{"id":132,"health_state":"Cannabis dependence","weight":0.266,"low":0.178,"high":0.364,"description":"uses marijuana daily and has difficulty controlling the habit. The person sometimes has mood swings, anxiety and hallucinations, and has some difficulty in daily activities."},{"id":133,"health_state":"Parkinson’s disease, moderate","weight":0.267,"low":0.181,"high":0.372,"description":"has moderate tremors and moves slowly, which causes some difficulty in walking and daily activities. The person has some trouble swallowing, talking, sleeping, and remembering things."},{"id":134,"health_state":"HIV, symptomatic, pre-AIDS","weight":0.274,"low":0.184,"high":0.377,"description":"has weight loss, fatigue, and frequent infections."},{"id":135,"health_state":"Hearing loss, profound, with ringing","weight":0.277,"low":0.182,"high":0.387,"description":"is unable to hear and understand another person talking, even in a quiet place, is unable to take part in a phone conversation, has great difficulty hearing anything in any other situation, and has annoying ringing in the ears for more than 5 minutes at a time, several times a day. Difficulties with communicating and relating to others often cause worry, depression, or loneliness."},{"id":136,"health_state":"Diabetic neuropathy with untreated amputation","weight":0.282,"low":0.198,"high":0.379,"description":null},{"id":137,"health_state":"Cancer, diagnosis and primary therapy","weight":0.288,"low":0.193,"high":0.399,"description":"has pain, nausea, fatigue, weight loss and high anxiety."},{"id":138,"health_state":"Gout, acute","weight":0.295,"low":0.196,"high":0.409,"description":"has severe pain and swelling in the leg, making it very difficult to get up and down, stand, walk, lift, and carry heavy things. The person has trouble sleeping because of the pain."},{"id":139,"health_state":"Spinal cord lesion below neck level (treated)","weight":0.296,"low":0.198,"high":0.414,"description":"is paralyzed from the waist down, cannot feel or move the legs and has difficulties with urine and bowel control. The person uses a wheelchair to move around."},{"id":140,"health_state":"Autism spectrum disorder with severe intellectual disability","weight":0.302,"low":0.236,"high":0.373,"description":null},{"id":141,"health_state":"Hearing loss, complete, with ringing","weight":0.316,"low":0.212,"high":0.435,"description":"cannot hear at all in any situation, including even the loudest sounds, and cannot communicate verbally or use a phone, and has very annoying ringing in the ears for more than half of the day. Difficulties with communicating and relating to others often cause worry, depression or loneliness."},{"id":142,"health_state":"Stroke, long-term consequences, moderate plus cognition problems","weight":0.316,"low":0.206,"high":0.437,"description":"has some difficulty in moving around, in using the hands for lifting and holding things, dressing and grooming, and in speaking. The person is often forgetful and confused."},{"id":143,"health_state":"Musculoskeletal problems, generalized, moderate","weight":0.317,"low":0.216,"high":0.44,"description":"has pain and deformity in most joints, causing difficulty moving around, getting up and down, and using the hands for lifting and carrying. The person often feels fatigue."},{"id":144,"health_state":"Abdominopelvic problem, severe","weight":0.324,"low":0.22,"high":0.442,"description":"has severe pain in the belly and feels nauseous. The person is anxious and unable to carry out daily activities."},{"id":145,"health_state":"Gastric bleeding","weight":0.325,"low":0.209,"high":0.462,"description":"vomits blood and feels nauseous."},{"id":146,"health_state":"Worry about the diagnosis; long-term consequences due to stroke","weight":0.325,"low":0.219,"high":0.443,"description":null},{"id":147,"health_state":"Intellectual disability, severe and Iodine-deficiency goiter","weight":0.326,"low":0.233,"high":0.438,"description":null},{"id":148,"health_state":"Tuberculosis, not HIV infected","weight":0.333,"low":0.224,"high":0.454,"description":"has a persistent cough and fever, is short of breath, feels weak, and has lost a lot of weight."},{"id":149,"health_state":"Worry about the diagnosis and severe abdominopelvic problem","weight":0.333,"low":0.231,"high":0.448,"description":null},{"id":150,"health_state":"Heroin and other opioid dependence, mild","weight":0.335,"low":0.221,"high":0.473,"description":"uses heroin (or methadone) daily and has difficulty controlling the habit. When not using, the person functions normally."},{"id":151,"health_state":"Autism spectrum disorder with profound intellectual disability","weight":0.336,"low":0.261,"high":0.418,"description":null},{"id":152,"health_state":"Vesicovaginal fistula","weight":0.342,"low":0.227,"high":0.478,"description":"has an abnormal opening between the bladder and the vagina, which makes her unable to control urinating. The woman is anxious and depressed."},{"id":153,"health_state":"ME/CFS, moderate (assumed)","weight":0.35,"low":null,"high":null,"description":"Borrowed from GBD 2010 weights for states with a similar loss of function."},{"id":154,"health_state":"Intellectual disability, profound and Iodine-deficiency goiter","weight":0.358,"low":0.252,"high":0.475,"description":null},{"id":155,"health_state":"Alcohol use disorder, moderate","weight":0.373,"low":0.248,"high":0.508,"description":"drinks a lot, gets drunk almost every week and has great difficulty controlling the urge to drink. Drinking and recovering cause great difficulty in daily activities, sleep loss, and fatigue."},{"id":156,"health_state":"Dementia, moderate","weight":0.377,"low":0.252,"high":0.508,"description":"has memory problems and confusion, feels disoriented, at times hears voices that are not real, and needs help with some daily activities."},{"id":157,"health_state":"Major depressive disorder, moderate episode","weight":0.396,"low":0.267,"high":0.531,"description":"has constant sadness and has lost interest in usual activities. The person has some difficulty in daily life, sleeps badly, has trouble concentrating, and sometimes thinks about harming himself (or herself)."},{"id":158,"health_state":"Motor impairment, severe","weight":0.402,"low":0.268,"high":0.545,"description":"is unable to move around without help, and is not able to lift or hold objects, get dressed or sit upright."},{"id":159,"health_state":"Disfigurement, level 3","weight":0.405,"low":0.275,"high":0.546,"description":"has an obvious physical deformity that makes others uncomfortable, which causes the person to avoid social contact, feel worried, sleep poorly, and think about suicide."},{"id":160,"health_state":"COPD and other chronic respiratory problems, severe","weight":0.408,"low":0.273,"high":0.556,"description":"has cough, wheezing and shortness of breath all the time. The person has great difficulty walking even short distances or climbing any stairs, feels tired when at rest, and is anxious."},{"id":161,"health_state":"Tuberculosis, HIV infected","weight":0.408,"low":0.274,"high":0.549,"description":"has a persistent cough and fever, shortness of breath, night sweats, weakness and fatigue and severe weight loss."},{"id":162,"health_state":"Infectious disease, acute episode, severe and abdominopelvic problem, severe","weight":0.413,"low":0.296,"high":0.541,"description":null},{"id":163,"health_state":"Acute myocardial infarction, days 1-2","weight":0.432,"low":0.288,"high":0.579,"description":"has severe chest pain that becomes worse with any physical activity,. The person feels nauseous, short of breath, and very anxious."},{"id":164,"health_state":"Severe COPD and other chronic respiratory, with mild heart failure","weight":0.432,"low":0.3,"high":0.577,"description":null},{"id":165,"health_state":"Headache, migraine","weight":0.441,"low":0.294,"high":0.588,"description":"has severe, throbbing head pain and nausea that cause great difficulty in daily activities and sometimes confine the person to bed. Moving around, light, and noise make it worse."},{"id":166,"health_state":"Dementia, severe","weight":0.449,"low":0.304,"high":0.595,"description":"has complete memory loss; no longer recognizes close family members; and requires help with all daily activities."},{"id":167,"health_state":"Severe COPD and other chronic respiratory, with moderate heart failure","weight":0.45,"low":0.315,"high":0.597,"description":null},{"id":168,"health_state":"Cancer, metastatic","weight":0.451,"low":0.307,"high":0.6,"description":"has severe pain, extreme fatigue, weight loss and high anxiety."},{"id":169,"health_state":"Multiple sclerosis, moderate","weight":0.463,"low":0.313,"high":0.613,"description":"needs help walking, has difficulty with writing and arm coordination, has loss of vision in one eye and cannot control urinating."},{"id":170,"health_state":"Cocaine dependence","weight":0.479,"low":0.324,"high":0.634,"description":"uses cocaine and has difficulty controlling the habit. The person sometimes has mood swings, anxiety, paranoia, hallucinations and sleep problems, and has some difficulty in daily activities."},{"id":171,"health_state":"Amphetamine dependence","weight":0.486,"low":0.329,"high":0.637,"description":"uses stimulants (drugs) and has difficulty controlling the habit. The person sometimes has depression, hallucinations and mood swings, and has difficulty in daily activities."},{"id":172,"health_state":"Bipolar disorder, manic episode","weight":0.492,"low":0.341,"high":0.646,"description":"is hyperactive, hears and believes things that are not real, and engages in impulsive and aggressive behavior that endanger the person and others."},{"id":173,"health_state":"Rectovaginal fistula","weight":0.501,"low":0.339,"high":0.657,"description":"has an abnormal opening between her vagina and rectum causing flatulence and feces to escape through the vagina. The person gets infections in her vagina, and has pain when urinating."},{"id":174,"health_state":"Severe COPD and other chronic respiratory, with severe heart failure","weight":0.512,"low":0.365,"high":0.666,"description":null},{"id":175,"health_state":"Anxiety disorders, severe","weight":0.523,"low":0.362,"high":0.677,"description":"constantly feels very anxious and worried, which makes it difficult to concentrate, remember things and sleep. The person has lost pleasure in life and thinks about suicide."},{"id":176,"health_state":"Terminal phase, with medication (for cancers, end-stage kidney/liver disease)","weight":0.54,"low":0.377,"high":0.687,"description":"has lost a lot of weight and regularly uses strong medication to avoid constant pain. The person has no appetite, feels nauseous, and needs to spend most of the day in bed."},{"id":177,"health_state":"Worry about the diagnosis; long-term consequences due to stroke; severe abdominopelvic problem","weight":0.541,"low":0.39,"high":0.685,"description":null},{"id":178,"health_state":"Motor plus cognitive impairments, severe","weight":0.542,"low":0.374,"high":0.702,"description":"cannot move around without help, and cannot lift or hold objects, get dressed or sit upright. The person also has very low intelligence, speaks few words, and needs constant supervision and help with all daily activities."},{"id":179,"health_state":"ME/CFS, severe (assumed)","weight":0.55,"low":null,"high":null,"description":"Borrowed from GBD 2010 weights for states with a similar loss of function."},{"id":180,"health_state":"Epilepsy, seizures >= once a month","weight":0.552,"low":0.375,"high":0.71,"description":"has sudden seizures one or more times each month, with violent muscle contractions and stiffness, loss of consciousness, and loss of urine or bowel control. Between seizures the person has memory loss and difficulty concentrating."},{"id":181,"health_state":"Stroke, long-term consequences, severe","weight":0.552,"low":0.377,"high":0.707,"description":"is confined to bed or a wheelchair, has difficulty speaking and depends on others for feeding, toileting and dressing."},{"id":182,"health_state":"Terminal phase, without medication (for cancers, end-stage kidney/liver disease)","weight":0.569,"low":0.389,"high":0.727,"description":"has lost a lot of weight and has constant pain. The person has no appetite, feels nauseous, and needs to spend most of the day in bed."},{"id":183,"health_state":"Alcohol use disorder, severe","weight":0.57,"low":0.396,"high":0.732,"description":"gets drunk almost every day and is unable to control the urge to drink. Drinking and recovering replace most daily activities. The person has difficulty thinking, remembering and communicating, and feels constant pain and fatigue."},{"id":184,"health_state":"End-stage renal disease, on dialysis","weight":0.571,"low":0.398,"high":0.725,"description":"is tired and has itching, cramps, headache, joint pains and shortness of breath. The person needs intensive medical care every other day lasting about half a day."},{"id":185,"health_state":"Parkinson’s disease, severe","weight":0.575,"low":0.396,"high":0.73,"description":"has severe tremors and moves very slowly, which causes great difficulty in walking and daily activities. The person falls easily and has a lot of difficulty talking, swallowing, sleeping, and remembering things."},{"id":186,"health_state":"Disfigurement, level 3, with itch/pain","weight":0.576,"low":0.401,"high":0.731,"description":"has an obvious physical deformity that is very painful and itchy. The physical deformity makes others uncomfortable, which causes the person to avoid social contact, feel worried, sleep poorly, and think about suicide."},{"id":187,"health_state":"Musculoskeletal problems, generalized, severe","weight":0.581,"low":0.403,"high":0.739,"description":"has severe, constant pain and deformity in most joints, causing difficulty moving around, getting up and down, eating, dressing, lifting, carrying and using the hands. The person often feels sadness, anxiety and extreme fatigue."},{"id":188,"health_state":"AIDS, not receiving antiretroviral treatment","weight":0.582,"low":0.406,"high":0.743,"description":"has severe weight loss, weakness, fatigue, cough and fever, and frequent infections, skin rashes and diarrhea."},{"id":189,"health_state":"Schizophrenia, residual state","weight":0.588,"low":0.411,"high":0.754,"description":"hears and sees things that are not real and has trouble communicating. The person can be forgetful, has difficulty with daily activities, and thinks about hurting himself (or herself)."},{"id":190,"health_state":"Stroke, long-term consequences, severe plus cognition problems","weight":0.588,"low":0.411,"high":0.744,"description":"is confined to bed or a wheelchair, depends on others for feeding, toileting and dressing, and has difficulty speaking, thinking clearly and remembering things."},{"id":191,"health_state":"Moderate abdominal pain and severe epilepsy","weight":0.602,"low":0.427,"high":0.753,"description":null},{"id":192,"health_state":"Major depressive disorder, severe episode","weight":0.658,"low":0.477,"high":0.807,"description":"has overwhelming, constant sadness and cannot function in daily life. The person sometimes loses touch with reality and wants to harm or kill himself (or herself)."},{"id":193,"health_state":"Heroin and other opioid dependence","weight":0.697,"low":0.51,"high":0.843,"description":"uses heroin daily and has difficulty controlling the habit. When the effects wear off, the person feels severe nausea, agitation, vomiting and fever. The person has a lot of difficulty in daily activities."},{"id":194,"health_state":"ME/CFS, very severe (assumed)","weight":0.71,"low":null,"high":null,"description":"Borrowed from GBD 2010 weights for states with a similar loss of function."},{"id":195,"health_state":"Multiple sclerosis, severe","weight":0.719,"low":0.534,"high":0.858,"description":"has slurred speech and difficulty swallowing. The person has weak arms and hands, very limited and stiff leg movement, has loss of vision in both eyes and cannot control urinating."},{"id":196,"health_state":"Schizophrenia, acute state","weight":0.778,"low":0.606,"high":0.9,"description":"hears and sees things that are not real and is afraid, confused, and sometimes violent. The person has great difficulty with communication and daily activities, and sometimes wants to harm or kill himself (or herself)."}]};
+const card=document.getElementById('dwt');if(!card)return;
+const list=document.getElementById('dwt-l'),sub=document.getElementById('dwt-s'),q=document.getElementById('dwt-q');
+const S={};D.states.forEach(s=>{S[s.id]=s;});
+const MAX=.8,COL={'ME/CFS':'#f2b880','Long COVID':'#b48cf0'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=v=>v==null?'–':v<.001?'<0.001':v<.0095?v.toFixed(3):v.toFixed(2),pc=v=>(Math.min(v,MAX)/MAX*100).toFixed(2)+'%';
+const big=n=>n>=1e9?(+(n/1e9).toPrecision(3))+' billion':n>=1e6?(+(n/1e6).toPrecision(3))+' million':Math.round(n).toLocaleString('en-US');
+const ROWS=D.rows;let ord='avg',open=null;
+const det=r=>{const ids=String(r.state_ids??'').split(' ').filter(Boolean).reverse();let h='';
+  if(r.note)h+=`<div>${esc(r.note)}</div>`;
+  if(r.people_2021)h+=`<div>${big(r.people_2021)} people had it at any one time in 2021${r.symptom_free?', including people without symptoms':''}.</div>`;
+  if(ids.length)h+='<dl>'+ids.map(i=>{const s=S[i];return `<dt>${s.weight}</dt><dd><b>${esc(s.health_state)}</b>${s.description?'<br>'+esc(s.description[0].toUpperCase()+s.description.slice(1)):''}</dd>`;}).join('')+'</dl>';
+  return h;};
+function draw(){
+  const sq=!!card.closest('.dl-sq'),t=q.value.trim().toLowerCase(),k=ord==='hi'?'highest_weight':'average_weight';
+  card.querySelectorAll('.dwt-seg button').forEach(b=>{const on=b.dataset.o===ord;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  const all=ROWS.filter(r=>!t||r.disease.toLowerCase().includes(t)).sort((a,b)=>ord==='az'?a.disease.localeCompare(b.disease,'en'):(b[k]??-1)-(a[k]??-1)||(b.average_weight??-1)-(a.average_weight??-1));
+  const rows=sq?all.slice(0,15):all;
+  sub.textContent='0 is full health, 1 is as bad as death.'+(rows.length<all.length?` First 15 of ${all.length}.`:t?'':` ${all.length} diseases.`)+(sq?'':' Tap a disease to read what its states are like.');
+  list.innerHTML='<div class="dwt-hdr"><span></span><span class="ax">'+[0,.2,.4,.6,.8].map(v=>`<b style="left:${pc(v)}">${v}</b>`).join('')+`</span><span class="rt">${ord==='hi'?'Heaviest':'Average'}</span></div>`+(rows.length?'':'<p class="dwt-none">No disease found.</p>');
+  rows.forEach(r=>{const c=COL[r.disease],b=document.createElement('button'),lo=r.lowest_weight,hi=r.highest_weight,av=r.average_weight;
+    b.type='button';b.className='dwt-row'+(c?' hl as':'')+(r.disease==='ME/CFS'?' asl':'');b.style.setProperty('--c',c||'#9fd8b5');
+    b.innerHTML=`<span class="nm">${esc(r.disease)}${c?`<small>${r.disease==='ME/CFS'?'assumed':'average assumed'}</small>`:''}</span><span class="dwt-tr">${hi==null?'':`<i class="ln" style="left:${pc(lo)};width:calc(${pc(hi-lo)} + 6px)"></i>`}${av==null?'':`<i class="av" style="left:${pc(av)}"></i>`}</span><span class="vl">${f(r[k])}</span>`;
+    list.appendChild(b);
+    const show=on=>{b.setAttribute('aria-expanded',String(on));const n=b.nextElementSibling;if(n&&n.classList.contains('dwt-det'))n.remove();
+      if(on){const d=document.createElement('div');d.className='dwt-det';d.innerHTML=det(r);b.after(d);}};
+    show(open===r.disease&&!sq);
+    b.addEventListener('click',()=>{const on=b.getAttribute('aria-expanded')!=='true';open=on?r.disease:null;show(on);});});
+}
+card.querySelectorAll('.dwt-seg button').forEach(b=>b.addEventListener('click',()=>{ord=b.dataset.o;draw();list.scrollTop=0;}));
+q.addEventListener('input',()=>{draw();list.scrollTop=0;});
+let was=false;window.addEventListener('resize',()=>{const sq=!!card.closest('.dl-sq');if(sq!==was){was=sq;draw();}});
+draw();
+})();
+</script>
+
+    <details class="datablock"><summary>Data behind these charts <span class="count">2</span></summary>
+    <ul class="datalist">
+        <li class="data">
+          <div class="data-main">
+            <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/disability_weights/disability_weights_gbd2021.csv" target="_blank" rel="noopener">disability_weights_gbd2021.csv</a><span class="folder">disability_weights/</span></div>
+            <p>One row per disease: average weight per patient, people living with it and years lived with disability (world, 2021), lowest and highest weight of its health states, and the ids of those states.</p>
+            <div class="meta">175 rows · 15 KB · updated 22 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/disability_weights/build.py" target="_blank" rel="noopener">disability_weights/build.py</a></div>
+          </div>
+          <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/disability_weights/disability_weights_gbd2021.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/disability_weights/disability_weights_gbd2021.csv" target="_blank" rel="noopener">Download</a></div>
+        </li>
+        <li class="data">
+          <div class="data-main">
+            <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/disability_weights/health_states_gbd2021.csv" target="_blank" rel="noopener">health_states_gbd2021.csv</a><span class="folder">disability_weights/</span></div>
+            <p>One row per health state: name, disability weight with its 95% range, and the description used in the GBD surveys.</p>
+            <div class="meta">196 rows · 33 KB · updated 22 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/disability_weights/build.py" target="_blank" rel="noopener">disability_weights/build.py</a></div>
+          </div>
+          <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/disability_weights/health_states_gbd2021.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/disability_weights/health_states_gbd2021.csv" target="_blank" rel="noopener">Download</a></div>
+        </li>
+    </ul></details>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="licence" id="licence">
+    <p><b>Using these charts.</b> Charts, text and tables here are <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. You can share,
+    copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
+    conditions: credit &ldquo;Siebe Rozendal · How To Solve A Disease?&rdquo; with a link to <a href="https://data.howtosolveadisease.org/" target="_blank" rel="noopener">this site</a>,
+    and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
+    the work as your own, is not allowed.</p>
+    <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
+    so commercial users should check <a href="https://www.healthdata.org/node/822" target="_blank" rel="noopener">IHME&rsquo;s</a> and
+    <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
+    terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
+  </div>
+  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
+  <span class="ver">v151 · built 2026-12-22</span>
+</footer>
+<dialog class="lb" id="lb" aria-label="Chart full size">
+  <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
+  <img alt="">
+</dialog>
+</div>
+<script>
+// Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
+// data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.
+var WIDE = window.matchMedia ? window.matchMedia("(min-width: 800px)") : { matches: false };
+document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(function (fig) {
+  var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+  var keys = d.keys ? d.keys.split("|") : ["0"], srcs = d.views ? sp("views") : [fig.querySelector(".chart-img img").getAttribute("src")],
+      paths = sp("paths"), raws = sp("raws"), solids = sp("solids"), wides = sp("wide"), wraws = sp("wraws"), wsolids = sp("wsolids");
+  var img = fig.querySelector(".chart-img img"), source = fig.querySelector("picture source"), open = fig.querySelector(".chart-img");
+  var path = fig.querySelector(".path"), full = fig.querySelector("a.full"), solid = fig.querySelector("a.solid");
+  if (!raws.length && full) raws = [full.href];
+  if (!solids.length && solid) solids = [solid.href];
+  var st = keys[0].split(",").map(Number), btns = fig.querySelectorAll("[data-sw]");
+  (WIDE.matches && wides.length ? wides : srcs).slice(1).forEach(function (u) { new Image().src = u; });
+  function show() {
+    var i = keys.indexOf(st.join(","));
+    if (i < 0) return;
+    var w = WIDE.matches && wides.length;
+    img.src = srcs[i]; if (source) source.srcset = wides[i];
+    open.dataset.full = w ? wides[i] : srcs[i];
+    fig.dataset.vi = i;   // the view on screen, for the download menu
+    var so = w && wsolids.length ? wsolids[i] : solids[i];
+    if (so) open.dataset.solid = so;
+    if (path && paths[i]) path.textContent = paths[i];
+    if (full && raws[i]) full.href = w && wraws.length ? wraws[i] : raws[i];
+    if (solid && so) solid.href = so;
+    btns.forEach(function (b) {
+      var k = +b.dataset.sw, on = b.hasAttribute("data-v") ? st[k] === +b.dataset.v : st[k] === 1;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = +b.dataset.sw;
+      st[k] = b.hasAttribute("data-v") ? +b.dataset.v : 1 - st[k];
+      show();
+    });
+  });
+  if (WIDE.addEventListener) WIDE.addEventListener("change", show);
+  show();
+});
+(function () {
+  // Contents bar: collapsed list of sections; names the section in view.
+  var bar = document.getElementById("toc");
+  if (!bar) return;
+  var btn = bar.querySelector(".toc-btn"), drop = bar.querySelector(".toc-drop"), cur = bar.querySelector(".cur");
+  var links = drop.querySelectorAll("[data-toc]");
+  function setOpen(o) { drop.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+  btn.addEventListener("click", function () { setOpen(drop.hidden); });
+  drop.addEventListener("click", function (ev) { if (ev.target.closest("a")) setOpen(false); });
+  // Jump to a section and keep it under the bar while charts and images above it load and change height
+  // (they used to push it down, so the jump landed short). Stops as soon as the reader scrolls.
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    var done = false, ro = null;
+    function align() {
+      if (done) return;
+      var off = (bar.classList.contains("toc-static") ? 0 : bar.getBoundingClientRect().height) + 12;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "auto" });
+    }
+    function stop() { done = true; if (ro) ro.disconnect(); ["wheel", "touchstart", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); }
+    align();
+    if (window.ResizeObserver) { ro = new ResizeObserver(align); ro.observe(document.body); }
+    ["wheel", "touchstart", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    [200, 600, 1200].forEach(function (ms) { setTimeout(align, ms); });
+    setTimeout(stop, 2500);
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    return true;
+  }
+  drop.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a");
+    var h = a && a.getAttribute("href") || "";
+    if (h.charAt(0) === "#" && go(h.slice(1))) ev.preventDefault();
+  });
+  // links into the global burden model (#gme-...) are handled by its own script, which opens the step and clears its sticky header
+  if (location.hash.length > 1 && !/^#gme-/.test(location.hash)) window.addEventListener("load", function () { go(decodeURIComponent(location.hash.slice(1))); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") setOpen(false); });
+  document.addEventListener("click", function (ev) { if (!bar.contains(ev.target)) setOpen(false); });
+  var secs = [].slice.call(document.querySelectorAll("main.overview > section"));
+  if (!secs.length) return;  // topic page: the bar already names the page
+  function spy() {
+    var y = bar.getBoundingClientRect().bottom + 48, id = "";
+    secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= y) id = sec.id; });
+    if (secs.length && id && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) id = secs[secs.length - 1].id;
+    var t = "";
+    links.forEach(function (a) {
+      var hit = a.dataset.toc === id;
+      a.setAttribute("aria-current", hit ? "true" : "false");
+      if (hit) t = a.firstChild.textContent.trim();
+    });
+    cur.textContent = t;
+  }
+  var raf = 0;
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true });
+  spy();
+})();
+// ---------- Download: one button per chart (elements with data-dl), with a small menu of formats.
+// The chart is rendered by the browser itself (html-to-image, loaded on first use), then placed on the page's
+// green glow with a footer. Charts with data-dl-custom call their own exporter in window.DL_CUSTOM instead.
+// The page's web fonts (latin subset) as @font-face rules with the font files inlined, so saved images
+// render in Inter instead of the device's fallback font. Loaded once, on the first download.
+window.dlFonts = function () {
+  if (window.dlFonts.p) return window.dlFonts.p;
+  var link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+  var asData = function (u) {
+    return fetch(u).then(function (r) { return r.blob(); }).then(function (b) {
+      return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.readAsDataURL(b); });
+    });
+  };
+  window.dlFonts.p = !link ? Promise.resolve("") : fetch(link.href).then(function (r) { return r.text(); }).then(function (css) {
+    var blocks = css.split("/* ").filter(function (b) { return b.indexOf("latin */") === 0; }).map(function (b) { return b.slice(9); });
+    var urls = {}; blocks.forEach(function (b) { (b.match(/url\((https:[^)]+)\)/g) || []).forEach(function (m) { urls[m.slice(4, -1)] = 1; }); });
+    return Promise.all(Object.keys(urls).map(function (u) { return asData(u).then(function (d) { urls[u] = d; }); })).then(function () {
+      return blocks.join(" ").replace(/url\((https:[^)]+)\)/g, function (m, u) { return "url(" + urls[u] + ")"; });
+    });
+  }).catch(function () { return ""; });
+  return window.dlFonts.p;
+};
+// Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
+window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
+// A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
+// source call this too.
+window.MODEL_CITE = "Rozendal, 2026. ME/CFS burden model.";
+window.srcHTML = function (t) {
+  var esc = function (x) { return x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }, i = t.indexOf(MODEL_CITE);
+  if (i < 0) return esc(t);
+  return esc(t.slice(0, i)) + '<a class="cite" href=' + JSON.stringify("global-burden.html") + (false ? ' target="_blank" rel="noopener"' : "") + ">" +
+    esc(MODEL_CITE) + "</a>" + esc(t.slice(i + MODEL_CITE.length));
+};
+// Footer on every chart panel, as in the downloads, so a screenshot of one panel still carries the source and
+// credit: "Data: <source> · <version>", then the credit row. Panels are [data-dl] elements plus [data-foot] (no
+// download); data-foot-source gives a shorter source for the page. Panels that write their own credit row keep it.
+(function () {
+  document.querySelectorAll("[data-dl], [data-foot]").forEach(function (root) {
+    if (root.querySelector(".credit-row")) return;
+    var d = root.dataset, src = d.footSource || d.dlSource, f = document.createElement("div");
+    f.className = "pfoot";
+    if (src) { var s = document.createElement("div"); s.className = "pfoot-src"; s.innerHTML = srcHTML("Data: " + src + (d.dlVer ? " · " + d.dlVer : "")); f.appendChild(s); }
+    f.insertAdjacentHTML("beforeend", "<div class=\"credit-row\"><span class=\"who\"><b>Siebe Rozendal</b><i>\u00b7</i><span class=\"pub\">How To Solve A Disease?</span></span><a class=\"lic\" href=\"#licence\">CC BY 4.0</a></div>");
+    root.appendChild(f);
+  });
+})();
+(function () {
+  var roots = document.querySelectorAll("[data-dl]");
+  if (!roots.length) return;
+  var LIB = "https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js", lib = null;
+  var FONT = 'Inter, "Helvetica Neue", Arial, sans-serif';
+  function load() {
+    if (!lib) lib = new Promise(function (ok, no) { var sc = document.createElement("script"); sc.src = LIB; sc.onload = function () { ok(window.htmlToImage); }; sc.onerror = no; document.head.appendChild(sc); });
+    return lib;
+  }
+  function glow(x, w, h) {  // CSS radial-gradient(120% 80% at 10% 0%, ...) of the page
+    x.fillStyle = "#0b231c"; x.fillRect(0, 0, w, h); x.save(); x.translate(0.1 * w, 0); x.scale(1.2 * w, 0.8 * h);
+    var g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    [[0, "#1f4d3e"], [0.38, "#12342a"], [0.62, "#0e2a22"], [1, "#0b231c"]].forEach(function (s) { g.addColorStop(s[0], s[1]); });
+    x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+  }
+  function txt(sel) { var n = sel && document.querySelector(sel); return n ? n.textContent.trim() : ""; }
+  function save(cv, name) {
+    cv.toBlob(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png";
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }, "image/png");
+  }
+  function generic(root, fmt) {
+    var d = root.dataset, skip = ".dl,.pfoot,.credit-row,.pz-reset" + (d.dlSkip ? "," + d.dlSkip : "");
+    var title = d.dlTitle || txt(d.dlTitleFrom), sub = txt(d.dlSubFrom);
+    var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
+      filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
+      var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
+      if (!src) return out;
+      var m = document.createElement("canvas").getContext("2d"); m.font = "400 12.5px " + FONT; var cur = "";
+      src.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (m.measureText(t).width > width && cur) { out.push(cur); cur = wd; } else cur = t; });
+      out.push(cur); return out;
+    }
+    var cover = document.createElement("div"); cover.className = "dl-cover"; cover.textContent = "Preparing image…";
+    return load().then(function (h2i) {
+      // Square: lay the chart out at a fixed width first (the charts redraw on resize), so it fills the square
+      // whatever the screen size. The card's own background and border would frame the chart: make them
+      // transparent while capturing. A cover hides the brief change.
+      var go = function () {
+        var css = root.getAttribute("style") || "";
+        document.body.appendChild(cover);
+        root.classList.add("dl-capturing");
+        // left-out parts are hidden on the page too, so the image is sized without them
+        var gone = Array.prototype.slice.call(root.querySelectorAll(skip));
+        gone.forEach(function (n) { n.classList.add("dl-hidden"); });
+        // "As on screen": a list that scrolls inside its panel keeps the panel's height and shows the rows in view
+        // (the image renders a copy at scroll 0, so the rows are moved up and cut under the pinned header)
+        var kept = [];
+        if (fmt !== "square") Array.prototype.slice.call(root.querySelectorAll("*")).forEach(function (el) {
+          var oy = getComputedStyle(el).overflowY; if ((oy !== "auto" && oy !== "scroll") || el.scrollHeight <= el.clientHeight + 1) return;
+          var s = el.scrollTop, kids = Array.prototype.slice.call(el.children), hh = 0;
+          kept.push([el, el.getAttribute("style"), s]); el.style.overflow = "hidden";
+          kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") hh = Math.max(hh, k.offsetHeight); });
+          if (s > 0) kids.forEach(function (k) { if (getComputedStyle(k).position === "sticky") return;
+            kept.push([k, k.getAttribute("style")]);
+            k.style.transform = "translateY(" + -s + "px)"; k.style.clipPath = "inset(" + (s + hh) + "px 0 0 0)"; });
+        });
+        var un = function (v) { root.classList.remove("dl-capturing", "dl-sq"); root.setAttribute("style", css); cover.remove();
+          gone.forEach(function (n) { n.classList.remove("dl-hidden"); });
+          kept.forEach(function (p) { if (p[1] == null) p[0].removeAttribute("style"); else p[0].setAttribute("style", p[1]); });
+          window.dispatchEvent(new Event("resize"));
+          // the lists redraw on resize: put each back where the reader had scrolled it
+          var back = function () { kept.forEach(function (p) { if (p[2]) p[0].scrollTop = p[2]; }); };
+          back(); setTimeout(back, 300); return v; };
+        var ready = wait(60);
+        if (fmt === "square") {  // data-dl-square-width: another layout width; class dl-sq lets CSS change the layout
+          var swn = +(d.dlSquareWidth || 560), sw = swn + "px"; root.classList.add("dl-sq");
+          root.style.width = sw; root.style.maxWidth = "none"; root.style.minWidth = sw; root.style.boxSizing = "content-box";
+          window.dispatchEvent(new Event("resize"));
+          // second pass: charts that read --dl-extra grow by the height left over in the square
+          ready = wait(450).then(function () {
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
+          });
+        }
+        return ready.then(function () { return h2i.toCanvas(root, opt); }).then(un, function (e) { un(); throw e; });
+      };
+      return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
+    }).then(function (shot) {
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
+      var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
+        mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
+        mc.font = "500 " + f + "px " + FONT; var b = mc.measureText("  ·  How To Solve A Disease?").width;
+        mc.font = "400 " + f + "px " + FONT; return [a, b, mc.measureText("  ·  CC BY 4.0").width]; };
+      var cws = cr(cf); while (cws[0] + cws[1] > cw && cf > 10) cws = cr(--cf);
+      var two = cws[0] + cws[1] + cws[2] > cw, ex = two ? 21 : 0, foot = 52 + ex + srcLines.length * 16;
+      var w = cw + 2 * pad, h = pad + head + chh + foot, ox = pad, oy = pad + head, S = 3;
+      if (fmt === "square") { var side = Math.max(w, h); ox += (side - w) / 2; oy += (side - h) / 2; w = h = side; S = 1600 / side; }
+      var cv = document.createElement("canvas"), x = cv.getContext("2d");
+      cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
+      var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
+      x.textBaseline = "alphabetic";
+      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
+      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      x.drawImage(shot, ox, oy, cw, chh);
+      var fy = (fmt === "square" ? oy + chh + foot : h);
+      x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";
+      srcLines.forEach(function (l, i) { x.fillText(l, tx, fy - 50 - ex - (srcLines.length - 1 - i) * 16); });
+      x.strokeStyle = "rgba(255,255,255,0.12)"; x.beginPath(); x.moveTo(tx, fy - 40 - ex); x.lineTo(tx + cw, fy - 40 - ex); x.stroke();
+      x.font = "600 " + cf + "px " + FONT; x.fillStyle = "#e9efe9"; x.fillText("Siebe Rozendal", tx, fy - 15 - ex);
+      x.font = "500 " + cf + "px " + FONT; x.fillStyle = "#9fd8b5"; x.fillText("  ·  How To Solve A Disease?", tx + cws[0], fy - 15 - ex);
+      x.font = "400 " + cf + "px " + FONT; x.fillStyle = "#a7bdb2";
+      if (two) x.fillText("CC BY 4.0", tx, fy - 15); else x.fillText("  ·  CC BY 4.0", tx + cws[0] + cws[1], fy - 15);
+      save(cv, d.dl + (fmt === "square" ? "-square" : ""));
+    });
+  }
+  roots.forEach(function (root) {
+    var box = document.createElement("div"); box.className = "dl";
+    // a small icon floated at the right of the panel's title (or its first row), so it takes no line of its own
+    box.innerHTML = '<button type="button" class="dl-btn" aria-expanded="false" aria-haspopup="true" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      '<div class="dl-menu" role="menu" hidden><button type="button" role="menuitem" data-fmt="square">Square image</button>' +
+      '<button type="button" role="menuitem" data-fmt="screen">As on screen</button></div>';
+    var head = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); }) || root.firstElementChild;
+    root.insertBefore(box, head);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function open(o) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); open(menu.hidden); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) open(false); });
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        open(false); var fmt = b.dataset.fmt, c = root.dataset.dlCustom;
+        btn.disabled = true; btn.classList.add("busy");
+        var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+        Promise.resolve(c && window.DL_CUSTOM && window.DL_CUSTOM[c] ? window.DL_CUSTOM[c](fmt) : generic(root, fmt))
+          .then(done, function (e) { done(); alert("Sorry, the image could not be made in this browser."); console.error(e); });
+      });
+    });
+  });
+})();
+// Download for PNG charts (topic pages and overview): the solid-background copy of the view on screen (it works on
+// white pages, e.g. Substack or X). Charts with a landscape or square copy get a menu: tall (phone), wide, square.
+(function () {
+  function fetchSave(url, name) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+      var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    });
+  }
+  document.querySelectorAll("figure.chart").forEach(function (fig) {
+    var open = fig.querySelector(".chart-img[data-solid]");
+    if (!open) return;
+    var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
+    var solids = sp("solids"), wsolids = sp("wsolids"), ssolids = sp("ssolids");
+    if (!solids.length) solids = [open.dataset.solid];
+    var shapes = [["tall", "Tall (phone)", solids, ""]];
+    if (wsolids.length) shapes.push(["wide", "Wide", wsolids, "-wide"]);
+    if (ssolids.length) shapes.push(["square", "Square", ssolids, "-square"]);
+    var box = document.createElement("div"); box.className = "dl dl-png";
+    box.innerHTML = '<button type="button" class="dl-btn" aria-label="Download" title="Download">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>' +
+      (shapes.length > 1 ? '<div class="dl-menu" role="menu" hidden>' + shapes.map(function (s) {
+        return '<button type="button" role="menuitem" data-shape="' + s[0] + '">' + s[1] + '</button>'; }).join("") + '</div>' : "");
+    fig.insertBefore(box, fig.firstChild);
+    var btn = box.querySelector(".dl-btn"), menu = box.querySelector(".dl-menu");
+    function place() { box.style.top = (open.offsetTop + 4) + "px"; }
+    place(); if (window.ResizeObserver) new ResizeObserver(place).observe(fig);
+    function get(shape) {
+      var s = shapes.filter(function (x) { return x[0] === shape; })[0], i = +(fig.dataset.vi || 0);
+      var url = s[2][i] || s[2][0];
+      var name = url.split("/").pop().replace(/\.png$/, "") + s[3] + ".png";
+      btn.disabled = true; btn.classList.add("busy");
+      var done = function () { btn.disabled = false; btn.classList.remove("busy"); };
+      fetchSave(url, name).then(done, function (e) { done(); window.open(url, "_blank"); console.error(e); });
+    }
+    function show(o) { if (menu) { menu.hidden = !o; btn.setAttribute("aria-expanded", o ? "true" : "false"); } }
+    if (menu) { btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (ev) { ev.stopPropagation(); if (menu) show(menu.hidden); else get("tall"); });
+    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) show(false); });
+    if (menu) menu.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { show(false); get(b.dataset.shape); });
+    });
+  });
+})();
+// PNG charts with data-years (written by the chart script): tapping inside the plot shows that year's amounts in a
+// pop-up, with the year's column lit; a tap on the title or labels still opens the full-size view. Click/tap only.
+(function () {
+  document.querySelectorAll("figure.chart[data-years]").forEach(function (fig) {
+    var Y = JSON.parse(fig.dataset.years), btn = fig.querySelector(".chart-img"), img = btn.querySelector("img");
+    var band = document.createElement("div"), tip = document.createElement("div"), cur = -1;
+    band.className = "hs-band"; tip.className = "hs-tip"; band.hidden = tip.hidden = true;
+    tip.setAttribute("role", "status"); fig.appendChild(band); fig.appendChild(tip);
+    function data() {   // the image on screen (view and tall or wide)
+      var src = decodeURI(img.currentSrc || img.src);
+      for (var k in Y) if (src.slice(-k.length - 1) === "/" + k || src === k) return Y[k];
+      return null;
+    }
+    function hide() { band.hidden = tip.hidden = true; cur = -1; }
+    function at(ev) {
+      var d = data(); if (!d) return null;
+      var r = img.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height;
+      // the plot plus the year labels under it
+      if (fy < d.top - 0.01 || fy > d.bottom + 0.05 || fx < d.x[0] || fx > d.x[d.x.length - 1]) return null;
+      for (var i = 0; i < d.x.length - 1; i++) if (fx < d.x[i + 1]) return { d: d, i: i, r: r, fy: fy };
+      return null;
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    btn.addEventListener("mousemove", function (ev) { btn.style.cursor = at(ev) ? "pointer" : ""; });
+    fig.addEventListener("click", function (ev) {
+      if (!btn.contains(ev.target)) return;
+      var h = at(ev); if (!h) { hide(); return; }
+      ev.stopPropagation(); ev.preventDefault();
+      if (h.i === cur) { hide(); return; }
+      cur = h.i;
+      var d = h.d, t = d.tips[h.i], fr = fig.getBoundingClientRect(), r = h.r;
+      var left = r.left - fr.left + d.x[h.i] * r.width, w = (d.x[h.i + 1] - d.x[h.i]) * r.width;
+      var top = r.top - fr.top + d.top * r.height, ht = (d.bottom - d.top) * r.height;
+      band.style.left = left + "px"; band.style.width = w + "px"; band.style.top = top + "px"; band.style.height = ht + "px";
+      tip.innerHTML = "<b>" + esc(t[0]) + "</b>" + t[1].map(function (x) {
+        return '<div class="r"><span><i style="background:' + esc(x[2]) + '"></i>' + esc(x[0]) + "</span><span>" + esc(x[1]) + "</span></div>";
+      }).join("") + (t[2] ? "<small>" + esc(t[2]) + "</small>" : "");
+      band.hidden = tip.hidden = false;
+      var tw = tip.offsetWidth, th = tip.offsetHeight, pad = 8;
+      // beside the column (right of it if there is room, else left), level with the tap, inside the card
+      var x = left + w + pad; if (x + tw > fr.width - pad) x = left - tw - pad; x = Math.max(pad, Math.min(x, fr.width - tw - pad));
+      var y = ev.clientY - fr.top - th / 2; y = Math.max(top, Math.min(y, top + ht - th)); y = Math.max(pad, Math.min(y, fr.height - th - pad));
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }, true);
+    document.addEventListener("click", function (ev) { if (!fig.contains(ev.target)) hide(); });
+    fig.querySelectorAll("[data-sw]").forEach(function (b) { b.addEventListener("click", hide); });
+    window.addEventListener("resize", hide);
+    if (window.matchMedia) { var mq = window.matchMedia("(min-width: 800px)"); if (mq.addEventListener) mq.addEventListener("change", hide); }
+  });
+})();
+// Long charts (taller than 90% of the screen): their own title stays at the top while scrolling (see .stk in the CSS).
+(function () {
+  var toc = document.querySelector(".toc:not(.toc-static)"), items = [], raf = 0;
+  document.querySelectorAll("[data-dl]").forEach(function (root) {
+    var h = Array.prototype.find.call(root.children, function (c) { return /^H[234]$/.test(c.tagName); });
+    if (h) items.push({ box: root, t: h, h: true });
+  });
+  document.querySelectorAll("figure.chart .stk-img").forEach(function (st) { items.push({ box: st.parentNode.querySelector(".chart-img"), fig: st.parentNode, t: st }); });
+  if (!items.length) return;
+  function layout() {
+    var top = toc ? toc.offsetHeight : 0, vh = window.innerHeight;
+    document.documentElement.style.setProperty("--stick-top", top + "px");
+    items.forEach(function (it) {
+      it.long = it.box.getBoundingClientRect().height > vh * 0.9;
+      if (it.h) {
+        it.t.classList.toggle("stk", it.long);
+        if (it.long) {  // the background reaches the card's edges
+          var b = it.box.getBoundingClientRect(), r = it.t.getBoundingClientRect(), cs = getComputedStyle(it.box);
+          it.t.style.setProperty("--stk-l", -(r.left - b.left - parseFloat(cs.borderLeftWidth)) + "px");
+          it.t.style.setProperty("--stk-r", -(b.right - r.right - parseFloat(cs.borderRightWidth)) + "px");
+        }
+      }
+    });
+    update();
+  }
+  function update() {
+    raf = 0;
+    var top = toc && toc.getBoundingClientRect().top <= 1 ? toc.offsetHeight : 0;
+    items.forEach(function (it) {
+      var on = false;
+      if (it.long) {
+        var b = (it.fig || it.box).getBoundingClientRect(), r = it.t.getBoundingClientRect();
+        on = b.top < top - 1 && r.top >= top - 1 && r.top <= top + 9 && b.bottom > r.bottom + 4;  // pinned, not pushed up
+      }
+      it.t.classList.toggle("stuck", on);
+    });
+  }
+  function later() { if (!raf) raf = requestAnimationFrame(update); }
+  var lt; function relayout() { clearTimeout(lt); lt = setTimeout(layout, 120); }
+  window.addEventListener("scroll", later, { passive: true }); window.addEventListener("resize", relayout);
+  window.addEventListener("load", layout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(relayout); items.forEach(function (it) { ro.observe(it.box); }); }
+  layout();
+})();
+(function () {
+  var dlg = document.getElementById("lb");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  var img = dlg.querySelector("img"), title = dlg.querySelector(".lb-title"), sol = dlg.querySelector(".lb-solid");
+  document.querySelectorAll(".chart-img").forEach(function (b) {
+    b.addEventListener("click", function () {
+      img.src = b.dataset.full; img.alt = b.dataset.title; title.textContent = b.dataset.title;
+      sol.hidden = !b.dataset.solid; if (b.dataset.solid) sol.href = b.dataset.solid;
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
+})();
+</script>
+</body>
+</html>
