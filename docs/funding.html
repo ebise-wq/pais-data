@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/funding.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/funding.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Public biomedical R&D funding and output, 2024", "description": "Countries with bigger biomedical research budgets publish more papers, but not in proportion. Portugal publishes the most for its budget. Japan and the US publish the least. This is a rough signal, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.", "url": "https://data.howtosolveadisease.org/funding.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-22", "distribution": [{"@type": "DataDownload", "name": "biomedical_rnd_2024.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding/biomedical_rnd_2024.csv", "encodingFormat": "text/csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Public biomedical R&D funding and output, 2024", "description": "Countries with bigger biomedical research budgets publish more papers, but not in proportion. Portugal publishes the most for its budget. Japan and the US publish the least. This is a rough signal, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.", "url": "https://data.howtosolveadisease.org/funding.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-23", "distribution": [{"@type": "DataDownload", "name": "biomedical_rnd_2024.csv", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding/biomedical_rnd_2024.csv", "encodingFormat": "text/csv"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -362,7 +362,7 @@ footer .stats { font-variant-numeric: tabular-nums; }
 main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
 section { display: grid; gap: 1.25rem; min-width: 0; }
 .sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-head h1, .sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
 section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .sec-head { position: relative; }
@@ -661,7 +661,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 
   <section id="funding">
     <header class="sec-head">
-      <h2>Public biomedical R&amp;D funding and output <span class="tsub">2024</span></h2>
+      <h1>Public biomedical R&amp;D funding and output <span class="tsub">2024</span></h1>
     </header>
     <div class="finding"><p class="lead">Countries with bigger biomedical research budgets publish more papers, but not in proportion.</p><p><strong>Portugal</strong> publishes the most for its budget. <strong>Japan and the US</strong> publish the least.</p><p>This is a <strong>rough signal</strong>, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.</p></div>
     <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Budgets:</b> government money for biomedical research in 2024, for 19 countries.</li><li><b>Unit:</b> PPS, a currency unit that buys the same in every country. The US spends 32 billion and China about 14 billion.</li><li><b>Output:</b> medical papers and citations.</li><li><b>Not in proportion:</b> the slope is 0.76 on log scales: twice the budget goes with about 1.7 times the papers.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/funding/README.md" target="_blank" rel="noopener">funding/README.md</a></p></details></div>
@@ -1218,9 +1218,9 @@ if (tb) {
     <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
-  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v151 · built 2026-12-22</span>
+  <span class="ver">v152 · built 2026-12-23</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

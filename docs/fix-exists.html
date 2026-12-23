@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/fix-exists.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/fix-exists.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Research shortfall of diseases with a fix, 28 diseases", "description": "The question behind this site is: which diseases are neglected in research and development (R&D), and by how much? For some, the neglect is in research. But where a cheap, proven fix exists, such as a vaccine or glasses, much of the neglect is in delivery: getting it to people. If the fix reached everyone, 8 of 27 such diseases would still get fewer papers than their burden predicts, down from 25. For trials it is 7 of 26, down from 24.", "url": "https://data.howtosolveadisease.org/fix-exists.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-22", "distribution": [{"@type": "DataDownload", "name": "fix_adjusted_2021-2025.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fix_adjusted_2021-2025.json", "encodingFormat": "application/json"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Research shortfall of diseases with a fix, 28 diseases", "description": "The question behind this site is: which diseases are neglected in research and development (R&D), and by how much? For some, the neglect is in research. But where a cheap, proven fix exists, such as a vaccine or glasses, much of the neglect is in delivery: getting it to people. If the fix reached everyone, 8 of 27 such diseases would still get fewer papers than their burden predicts, down from 25. For trials it is 7 of 26, down from 24.", "url": "https://data.howtosolveadisease.org/fix-exists.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-23", "distribution": [{"@type": "DataDownload", "name": "fix_adjusted_2021-2025.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fix_adjusted_2021-2025.json", "encodingFormat": "application/json"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -362,7 +362,7 @@ footer .stats { font-variant-numeric: tabular-nums; }
 main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
 section { display: grid; gap: 1.25rem; min-width: 0; }
 .sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-head h1, .sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
 section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .sec-head { position: relative; }
@@ -661,7 +661,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 
   <section id="fix-exists">
     <header class="sec-head">
-      <h2>Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></h2>
+      <h1>Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></h1>
     </header>
     <div class="finding"><p class="lead">The question behind this site is: <strong>which diseases are neglected in research and development (R&amp;D), and by how much?</strong></p><p>For some, the neglect is in research. But where a cheap, proven fix exists, such as a vaccine or glasses, much of the neglect is in <strong>delivery</strong>: getting it to people.</p><p>If the fix reached everyone, <strong>8 of 27</strong> such diseases would still get fewer papers than their burden predicts, down from 25. For trials it is <strong>7 of 26</strong>, down from 24.</p></div>
     <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Shortfall:</b> the papers (or trials) a year that a disease’s burden predicts, divided by the number it gets. 2× means it gets half.</li><li><b>Which diseases:</b> 28 have a fix. 27 of them are clearly rarer in high-income countries than in the world, and only those are adjusted.</li><li><b>Trials:</b> cover 26 diseases, because measles has no trials figure.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/README.md" target="_blank" rel="noopener">expanded/README.md</a></p></details></div>
@@ -1273,9 +1273,9 @@ draw();lw=host.clientWidth;
     <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
-  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v151 · built 2026-12-22</span>
+  <span class="ver">v152 · built 2026-12-23</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

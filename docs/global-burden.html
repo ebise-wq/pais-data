@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/global-burden.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/global-burden.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-22", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2026-12-23", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -362,7 +362,7 @@ footer .stats { font-variant-numeric: tabular-nums; }
 main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
 section { display: grid; gap: 1.25rem; min-width: 0; }
 .sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-head h1, .sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
 section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .sec-head { position: relative; }
@@ -661,7 +661,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 
   <section id="global-burden">
     <header class="sec-head">
-      <h2>Global ME/CFS burden</h2>
+      <h1>Global ME/CFS burden</h1>
     </header>
     <aside class="anote" aria-label="Author's note"><div class="anote-h">Author's note</div><p>Figuring out how many people have a disease is remarkably hard. Despite the fact that there are hundreds of studies, none can be trusted as a single best estimate. Many lack (proper) control groups or have other methodological weaknesses. However, I needed an estimate of the burden of ME/CFS and Long Covid for many of my analyses, and didn&#x27;t like the lack of rigor in existing estimates.</p><p>Here, I&#x27;ve taken a few of the better studies as reference and attempted to compensate for their weaknesses through various adjustments using extensive back-and-forth with Claude. Any model like this is full of assumptions and judgement calls, all susceptible to bias. As a patient, I have a bias towards not low-balling the disease burden. But I also care about my reputation as someone who values truth and attempts to be accurate. The model is a living work. If I come across relevant evidence (through my own reading or criticism), I will update it.</p></aside>
     <div class="finding"><p class="lead">This model estimates how many people worldwide have ME/CFS, and how much health they lose.</p><p>About <strong>45 million people have ME/CFS now</strong>, about half of them after COVID-19. Together they lose <strong>17.5 million years of healthy life</strong> a year.</p><p>These numbers are uncertain. The 90% range for the number of people runs from <strong>27 to 77 million</strong>.</p></div>
@@ -2249,9 +2249,9 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
     <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
-  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v151 · built 2026-12-22</span>
+  <span class="ver">v152 · built 2026-12-23</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
