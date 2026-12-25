@@ -219,6 +219,7 @@
 - `docs/404.html` (v152) is generated too; Vercel shows it for unknown addresses. Topic page titles are `<h1>`.
 - Spelling (v153, user's preference): "Long Covid" everywhere readers see it. `spell()` in the builder and `add_credit()` for
   chart PNGs apply it; data files and script keys keep "Long COVID". "Post-COVID ME" and "COVID-19" stay.
+  Same for "Sjögren's" (v155): `spell()` adds the ö, data keep "Sjogren's"; the per-year page's search ignores accents.
 - The first topic's title is the question "Which diseases are neglected in research, and by how much?" (v153, user). It is
   not the question of the whole site: most of the site is about ME/CFS and Long Covid, and the tagline says so.
 - Bump `page_version` in `catalog.json` whenever the page changes, so the user can tell which

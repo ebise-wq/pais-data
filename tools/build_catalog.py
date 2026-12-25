@@ -1827,7 +1827,9 @@ ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]
 
 def spell(t):
     """The user's spelling, "Long Covid" (2026-12-23), in everything published. The data files and scripts keep the label
-    "Long COVID", which several of them use as a key; code and data on a page change together, so they still match."""
+    "Long COVID", which several of them use as a key; code and data on a page change together, so they still match.
+    Likewise "Sjögren's" (2026-12-25): the data keep "Sjogren's"."""
+    t = re.sub(r"\bSjogren", "Sjögren", t)
     return re.sub(r"\b[Ll]ong COVID\b", "Long Covid", re.sub(r"\b[Ll]ong-COVID\b", "Long-Covid", t))
 
 
