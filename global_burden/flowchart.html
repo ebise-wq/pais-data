@@ -95,7 +95,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
     ${join("M50 0V26M150 0V11H250V0M200 11V26")}
     <div class="gfl-mid">${line}${box("res b in", "routes", V.merge, "", V.B)}</div>
     ${join("M50 0V11H200V0M75 11V26")}
-    <div class="gfl-fin">${box("res tot in", "dalys", "People with ME/CFS", "", V.cases)}${box("res tot right", "dalys", "Disease burden", "health lost + early death", V.daly, V.pop ? "DALYs per 100,000" : "DALYs")}</div>`;
+    <div class="gfl-fin">${box("res tot in", "dalys", "People with ME/CFS", "", V.cases)}${box("res tot right", "dalys", "Disease burden", "health lost + early death", V.daly, V.pop ? "DALYs /100k" : "DALYs")}</div>`;
   if (!el._gflBound) {
     el._gflBound = true;
     const toggle = f => { const fa = f.querySelector("[data-fcol]"), col = fa.dataset.fcol; OPEN.has(col) ? OPEN.delete(col) : OPEN.add(col); fa.classList.toggle("open", OPEN.has(col)); };
