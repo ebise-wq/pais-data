@@ -27,7 +27,7 @@
   the redirect stubs or the artifact copy. Visits count only once the change is on `main` (production). Vercel's AI
   had opened PR #1 that hand-edited the generated pages (lost on the next build); it is replaced by this.
 - Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
-  https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../burden-120.html`); it needs the user's
+  https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../research-vs-burden.html`); it needs the user's
   Vercel login. Long branch names are cut and hashed: read the exact URL from the "Vercel Preview Comments" check run
   (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
@@ -72,7 +72,7 @@
   fragments are a `.qa` block: each caveat a question that opens.
 - Texts between panels (v140, user's request): a panel that the page's opening text doesn't introduce gets a short text
   section before it (`<div class="finding bridge">`, 1-2 short paragraphs: why the next chart, how to read it, what stands
-  out). Never put introductions inside a panel: tried in v139, the user called it clutter. On `burden-120`
+  out). Never put introductions inside a panel: tried in v139, the user called it clutter. On `research-vs-burden`
   (three, in `expanded/burden_interactive.html`), `framing` (one, before the paper types; v141) and `sex` (one, before the groups; v142). Be conservative (user):
   add none where the page already has text or the context isn't needed; if in doubt, ask first.
 - Don't retell the chart in the text (v142, user's request; opening texts and texts between panels): no lists of values or
@@ -304,7 +304,7 @@
   hover or touch-down, so they don't appear while scrolling; a list's pop-up closes when the list or page scrolls (v63).
   Tapping a country row shows its pop-up (it does not pick the country or jump to the scatter plot; v64, user's request). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
-  map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
+  map {"bvr", "ctry"}. `burden_countries/` is a subsection of research-vs-burden (README, data); `docs/burden-countries.html`
   redirects. European Union (v101, user's request): picker option `EU` (second, after "All countries") = 14 members with
   national GBD data and a model figure (`countries.EU`); papers from one ORed search (`fetch.py --eu`, rows appended to
   the papers CSV, pulled 2026-12-14), burden summed. Not a country: `country/profiles.py` leaves it out of rankings;
@@ -490,7 +490,9 @@
   v111: remaining texts brought up to date (by-country finding with the 176 numbers, without a rank; Horizon Europe texts
   say its labels cover the first 120 diseases). Horizon Europe is not relabelled for the 56 added diseases (user,
   2026-12-18: too costly in tokens); its view stays on 120 diseases plus ME/CFS.
-  The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
+  The section id is `research-vs-burden` since v158 (user's request; before: `burden-120`). To rename a page: change its `"id"`, put
+  the old one in `"old_ids"` (the build writes a redirect page), add a permanent redirect to `docs/vercel.json`, and
+  `git mv` its pictures in `docs/thumbs/` and `docs/previews/`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
 
 ## Match check: 173 diseases (v113–v115, user's go-ahead 2026-12-18)
 - Why: hypertensive heart disease looked far below the trend only because its research is filed as heart failure and

@@ -2271,8 +2271,8 @@ def country_body(r):
     if iso == "US" and "nih-funding" in SEC:
         # The US page shows NIH funding against US burden instead of papers (v92, user's request)
         parts.append(f'  <section class="cp-frag">{CFRAG["nih-funding"]}</section>')
-    elif r.get("papers_gap") not in (None, "") and "burden-120" in SEC:
-        parts.append(f'  <section class="cp-frag">{CFRAG["burden-120"]}</section>')
+    elif r.get("papers_gap") not in (None, "") and "research-vs-burden" in SEC:
+        parts.append(f'  <section class="cp-frag">{CFRAG["research-vs-burden"]}</section>')
     if "mecfs-countries" in SEC:
         parts.append(f'  <section class="cp-frag">{CFRAG["mecfs-countries"]}</section>')
     if r.get("rnd_pct_gdp") not in (None, "") and "funding" in SEC:
@@ -2487,6 +2487,14 @@ for s in sections:
     open(f"docs/{s['id']}.html", "w").write(document(f"{s['title']} · {FULL_TITLE}", topic_body(s), f"{s['id']}.html",
                                                     short_desc(plain(s)), topic_ld(s)))
     pages.add(f"{s['id']}.html")
+    for old in s.get("old_ids", []):  # earlier addresses of this page; keeps ?query and #part (docs/vercel.json redirects too)
+        target = f"{s['id']}.html"
+        open(f"docs/{old}.html", "w").write(
+            f'<!doctype html><meta charset="utf-8"><title>{e(s["title"])}</title>'
+            f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="1; url={target}"><link rel="canonical" href="{SITE + target}">'
+            f'<p>Moved to <a href="{target}">{e(s["title"])}</a>.</p>\n')
+        pages.add(f"{old}.html")
     for sub in s.get("subsections", []):  # old topic pages of what is now a subsection
         target = f"{s['id']}.html#{sub['id']}"
         open(f"docs/{sub['id']}.html", "w").write(
@@ -2496,7 +2504,7 @@ for s in sections:
         pages.add(f"{sub['id']}.html")
 # Country pages: the 120-disease (US: NIH funding), ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
 # opened on the country through window.PAGE_COUNTRY.
-CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("burden-120", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
+CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("research-vs-burden", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
 for r in COUNTRIES:
     path = f"country-{r['iso2'].lower()}.html"
     open(f"docs/{path}", "w").write(document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),
