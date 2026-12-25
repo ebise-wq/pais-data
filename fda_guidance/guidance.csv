@@ -1,0 +1,73 @@
+id,name,date,prior,specific,early,match,exclude,endpoint
+CABP,Community-acquired bacterial pneumonia,2009-03-20,1998,1,0,"community[- ]acquired.{0,20}pneumonia",covid|sars,"day [345]\b|early (clinical )?respon|72.{0,12}(h|120)"
+HPYL,Helicobacter pylori infection,2009-10-05,,1,1,helicobacter|h\.? pylori,vaccin,eradicat|urea breath
+IBS,Irritable bowel syndrome,2010-03-23,,1,0,irritable bowel,,"(pain.{0,200}(stool|csbm|bowel movement|consisten))|((stool|csbm|bowel movement|consisten).{0,200}pain)"
+ABSSSI,Acute bacterial skin infections,2010-08-27,1998,1,0,"absssi|cssti|csssi|skin (and|&) (skin|soft)|skin.{0,25}structure.{0,12}infect|skin infection|cellulitis",intra-?abdom|diabetic foot|orbital|periodont,"48.{0,12}72|early (clinical )?respon|lesion (size|area)|size of (the )?lesion"
+HCV,Chronic hepatitis C,2010-09-14,,1,1,hepatitis c\b|\bhcv\b,,"svr.{0,4}12|12 weeks (after|post|following)|(post-?treatment|follow-?up) week 12"
+HABP,Hospital-acquired and ventilator-associated pneumonia,2010-11-29,1998,1,0,"(hospital|ventilator|nosocomial|health ?care)[- ]?(acquired|associated)?.{0,25}pneumonia",covid|community,mortality|surviv
+NSCLC,Non-small cell lung cancer,2011-06-17,,1,1,non[- ]?small[- ]cell|nsclc,,progression[- ]free|overall survival|\bpfs\b|\bos\b
+CUTI,Complicated urinary tract infection,2012-02-24,1998,1,0,complicated urinary|\bcuti\b|pyelonephritis,uncomplicated urinary,microbiolog|eradicat|composite|overall (success|respon|cure)
+BREAST,Breast cancer (neoadjuvant pCR),2012-05-30,,1,1,breast (cancer|carcinoma|neoplasm|tumou?r),,"patholog.{0,20}complete|\bpcr\b"
+CIAI,Complicated intra-abdominal infection,2012-10-01,1998,1,0,intra-?abdominal infection|\bciai\b,,clinical (cure|respon|success)
+HIVPREV,"HIV prevention (microbicides, PrEP)",2012-11-23,,1,0,"hiv.{0,40}prevent|prevent.{0,40}hiv|pre-?exposure|\bprep\b|microbicid",vaccin|mother|perinatal|post-?exposure|bowel|colon,"seroconver|incidence|hiv.{0,10}infection|acquisition"
+AD,Early Alzheimer's disease,2013-02-08,,1,0,alzheimer|mild cognitive impairment,,cdr|clinical dementia rating
+RA,Rheumatoid arthritis,2013-05-31,1999,1,0,rheumatoid,juvenile,acr ?20|american college of rheum|haq
+HIVTX,HIV-1 treatment,2013-06-05,2002,1,1,\bhiv\b|human immunodeficiency,prevent|prophyla|vaccin|microbicid|hepatitis|tubercul,"rna.{0,60}(<|less|below|under)|(<|less than|below) ?(50|40|400).{0,30}(cop|c/)|viral load|virolog"
+TB,Pulmonary tuberculosis,2013-11-06,,1,1,tubercul,vaccin,"cultur.{0,20}(conver|negativ)|unfavou?rable|relapse"
+MECFS,ME/CFS,2014-03-11,,0,0,chronic fatigue syndrome|myalgic|cfs/me|me/cfs,covid,
+GONO,Uncomplicated gonorrhoea,2014-06-19,1998,1,1,gonorrh,vaccin,cultur|microbiolog|cure
+FACIAL,Upper facial lines (botulinum toxin),2014-08-06,,,,glabellar|forehead lines|frown|crow.?s feet|canthal lines|facial lines,filler,
+MIGR,Migraine,2014-10-22,,1,0,migraine,,2 ?-?(h|hour)|bothersome
+ALC,Alcohol use disorder,2015-02-12,,1,0,alcohol (use|depend|abuse|relat|addict|drink)|alcoholism,hepatitis|liver|cirrho,heavy drinking|abstin
+DMD,Duchenne muscular dystrophy,2015-06-10,,0,1,duchenne|dystrophinopath,,
+GASTROP,Gastroparesis,2015-07-23,,0,0,gastroparesis,,
+LICE,Head lice,2015-12-15,,,,head lice|pediculosis,,
+AR,Allergic rhinitis,2016-02-16,2000,1,0,allergic rhinit|hay ?fever|rhinoconjunct|pollen allerg,non-?allergic,tnss|nasal symptom
+NAR,Nonallergic rhinitis,2016-02-16,,1,0,non-?allergic rhinit|vasomotor rhinit,,tnss|nasal symptom
+COPD,COPD,2016-05-20,2007,,,\bcopd\b|chronic obstructive,covid,sgrq|george
+VVC,Vulvovaginal candidiasis,2016-07-01,1998,1,0,vulvovaginal candid|vaginal candid|vaginal yeast|vulvovaginitis candid,atroph,clinical cure|resolution|signs and symptoms
+COLDS,Recurrent herpes labialis,2016-07-01,2000,1,0,herpes labialis|cold sore,,duration|time to|episode
+BV,Bacterial vaginosis,2016-07-14,1998,1,0,bacterial vaginosis,,cure
+UC,Ulcerative colitis,2016-08-08,,1,0,ulcerative colitis,,remission
+HSDD,Low sexual interest or arousal in women,2016-10-26,2000,1,0,hypoactive sexual|sexual arousal disorder|female sexual|sexual interest,,satisf|satisfying|desire
+NMIBC,Non-muscle-invasive bladder cancer,2016-11-18,,1,1,"non-?muscle.{0,3}invasive|superficial bladder|bcg.{0,20}(unrespons|refract)|carcinoma in situ of (the )?bladder|nmibc",,complete respon|\bcr\b
+DGF,Delayed graft function (kidney),2017-03-23,,1,0,delayed graft,,dialysis|delayed graft
+RSV,"RSV infection (antivirals, antibodies)",2017-10-12,,1,0,respiratory syncytial|\brsv\b,vaccin,lower respiratory|lrti|medically attended|time to
+MHH,Male hypogonadism,2018-01-03,,0,0,hypogonad|low testosterone|testosterone deficien,female|prostate,
+ALS,Amyotrophic lateral sclerosis,2018-02-16,,0,0,amyotrophic|motor neuron,,
+OUD,Opioid use disorder,2018-04-23,,0,0,"opioid.{0,12}(use|depend|addict|abuse|withdraw)|opiate.{0,12}(depend|addict)|heroin",pain,
+UUTI,Uncomplicated urinary tract infection,2018-05-10,1998,1,0,uncomplicated urinary|\buuti\b|acute cystitis|uncomplicated cystitis|uncomplicated lower urinary,,microbiolog|composite|respon
+CMV,Cytomegalovirus in transplantation,2018-05-21,,1,1,cytomegalo|\bcmv\b,vaccin|congenital,cmv
+EB,Epidermolysis bullosa,2018-06-18,,0,0,epidermolysis bullosa,acquisita,
+MDD,Major depressive disorder,2018-06-21,1977,1,0,major depress|depressive disorder|treatment[- ]resistant depression,bipolar,madrs|ham-?d|montgomery|hamilton
+OA,Osteoarthritis (structure),2018-08-23,1999,0,0,osteoarthr,,
+HBV,Chronic hepatitis B,2018-11-02,,1,1,hepatitis b\b|\bhbv\b,vaccin|healthy,hbsag
+NMCRPC,Nonmetastatic castration-resistant prostate cancer,2018-11-14,,1,1,"(non-?metastatic|\bm0\b).{0,60}(castrat|crpc|prostat|hormone)|(castrat|crpc|prostat).{0,60}(non-?metastatic|\bm0\b)",,metastasis[- ]free
+NASH,NASH / MASH,2018-12-04,,1,1,non-?alcoholic steatohep|\bnash\b|\bmash\b|dysfunction.associated steatohep|nafld|fatty liver,,resolution|fibrosis
+EOE,Eosinophilic oesophagitis,2019-02-06,,1,0,eosinophilic o?esophagitis,,eos
+NICOT,Smoking cessation,2019-02-22,,1,0,smoking|tobacco|nicotine,lung|copd,abstin|quit
+ADHD,ADHD,2019-05-06,,1,0,attention[- ]deficit|\badhd\b,,adhd-?rs|rating scale|skamp|aisrs
+HF,Heart failure,2019-06-28,,0,0,heart failure,,
+FABRY,Fabry disease,2019-08-08,,1,1,fabry,,egfr|glomerular|gl-?3
+HDV,Chronic hepatitis D,2019-11-01,,1,1,hepatitis d(elta)?\b|\bhdv\b|hepatitis delta,,rna
+ICBPS,Interstitial cystitis / bladder pain,2019-12-05,,0,0,interstitial cystitis|bladder pain|painful bladder,,
+HEMOR,Haemorrhoids,2019-12-09,,0,0,ha?emorrhoid,,
+MPS3,Sanfilippo syndrome (MPS III),2020-02-05,,0,0,"sanfilippo|mucopolysaccharidosis.{0,8}\biii|mps.{0,2}iii",,
+AML,Acute myeloid leukaemia,2020-08-13,,1,1,acute myel(oid|ogenous|oblastic|ocytic)|\baml\b,,overall survival|complete (response|remission)|event[- ]free
+BLADJ,"Muscle-invasive bladder cancer, adjuvant",2020-10-02,,1,1,"(muscle[- ]invasive|adjuvant).{0,60}(bladder|urothelial)|(bladder|urothelial).{0,60}(adjuvant|muscle[- ]invasive)",non-?muscle,disease[- ]free|event[- ]free
+RCCADJ,"Kidney cancer, adjuvant",2020-10-02,,1,1,"adjuvant.{0,60}(renal|kidney)|(renal|kidney).{0,60}adjuvant",,disease[- ]free
+DRYEYE,Dry eye disease,2020-12-17,,1,0,dry eye|keratoconjunctivitis sicca,,schirmer|stain
+CINV,Chemotherapy-induced nausea and vomiting,2021-05-19,,1,0,"(chemo|cancer).{0,40}(nausea|vomit|emesis)|\bcinv\b",,complete respon|no (vomiting|eme)
+RABIES,Rabies post-exposure antibodies,2021-07-29,,,,rabies,,
+MAC,MAC lung disease,2021-09-29,,0,0,mycobacterium avium|nontubercul|non-tubercul,,
+CRSWNP,Chronic rhinosinusitis with nasal polyps,2021-12-10,,1,0,nasal polyp,,polyp score|nps|congestion
+BOWEL,Bowel cleansing for colonoscopy,2021-12-13,,1,0,bowel (prep|cleans)|colon cleans|colonoscopy,,cleans|successful
+CELIAC,Coeliac disease,2022-04-15,,0,0,co?eliac,,
+CROHN,Crohn's disease,2022-04-29,,1,0,crohn,,endoscop
+CDIFF,Clostridioides difficile infection,2022-10-28,,1,0,difficile,vaccin,recurr|clinical (cure|respon)|sustained
+ACRO,Acromegaly,2023-01-30,,,,acromegal,,
+LYME,Early Lyme disease,2023-02-01,,1,0,lyme,vaccin,
+NAMD,Neovascular macular degeneration,2023-02-27,,1,0,"(wet|neovascular|exudative).{0,30}(macular|amd)|(macular|amd).{0,30}(wet|neovascular|exudative)|namd",,bcva|visual acuity
+T2D,Diabetes (efficacy endpoints),2023-05-26,2008,1,1,diabet,foot|neuropath|nephropath|retinopath|macular|kidney|ulcer|gastropar|gestational,a1c
+CUSH,Cushing's syndrome,2023-09-08,,1,1,cushing,,ufc|urinary free cortisol
+GVHD,Graft-versus-host disease,2023-09-29,,1,0,graft[- ](versus|vs\.?)[- ]host|\bgvhd\b,,respon|gvhd-free|surviv
