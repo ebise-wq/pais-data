@@ -664,7 +664,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <h1>Papers and drug trials per year <span class="tsub">184 diseases</span></h1>
     </header>
     <div class="finding"><p class="lead">See how many papers and drug trials each disease got per year, from 1996 to 2025. <strong>Search and add diseases</strong> to compare them.</p><p>The chart starts with ME/CFS and three long-term conditions of similar burden: <strong>schizophrenia, epilepsy and osteoarthritis</strong>.</p></div>
-    <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Sources:</b> papers from PubMed and trials from ClinicalTrials.gov.</li><li><b>Diseases:</b> the 173 of the burden comparison, ME/CFS, Long Covid, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.</li><li><b>Trials with several conditions:</b> count as a share for each condition.</li><li><b>Research under other names:</b> is added as in the burden comparison. The share found for 2021–2025 is used for every year.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/clinicaltrials/README.md" target="_blank" rel="noopener">clinicaltrials/README.md</a><a href="https://github.com/ebise-wq/pais-data/blob/main/pubmed/README.md" target="_blank" rel="noopener">pubmed/README.md</a><a href="https://github.com/ebise-wq/pais-data/blob/main/gbd/citation.txt" target="_blank" rel="noopener">gbd/citation.txt</a></p></details></div>
+    <div class="qa"><details><summary>How this was counted</summary><ul><li><b>Sources:</b> papers from PubMed and trials from ClinicalTrials.gov.</li><li><b>Diseases:</b> the 173 of the burden comparison, ME/CFS, Long Covid, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.</li><li><b>Drug trials:</b> trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out.</li><li><b>Trials with several conditions:</b> count as a share for each condition.</li><li><b>Research under other names:</b> is added as in the burden comparison. The share found for 2021–2025 is used for every year.</li></ul><p class="full">Full method: <a href="https://github.com/ebise-wq/pais-data/blob/main/clinicaltrials/README.md" target="_blank" rel="noopener">clinicaltrials/README.md</a><a href="https://github.com/ebise-wq/pais-data/blob/main/pubmed/README.md" target="_blank" rel="noopener">pubmed/README.md</a><a href="https://github.com/ebise-wq/pais-data/blob/main/gbd/citation.txt" target="_blank" rel="noopener">gbd/citation.txt</a></p></details></div>
 <!-- Interactive "papers and trials per year" chart for the catalog pages.
      tools/build_catalog.py inserts this into docs/index.html and docs/sources.html, replacing
      (data) with {"more": expanded/per_year_*.csv (every disease of the burden chart, ME/CFS, Long Covid and nine
@@ -915,7 +915,7 @@ render();
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/per_year_2026-12-17.csv" target="_blank" rel="noopener">per_year_2026-12-17.csv</a><span class="folder">expanded/</span></div>
             <p>Papers and trials per year, 1996–2025, for every disease of the burden comparison (173), ME/CFS, Long Covid and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts, plus the research found under related terms (papers_related, trials_related) since 2026-12-18. The chart shows drug trials (trials_drug, pulled 2026-12-25).</p>
-            <div class="meta">5,520 rows · 275 KB · updated 19 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch_per_year.py" target="_blank" rel="noopener">expanded/fetch_per_year.py</a></div>
+            <div class="meta">5,520 rows · 275 KB · updated 25 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch_per_year.py" target="_blank" rel="noopener">expanded/fetch_per_year.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/per_year_2026-12-17.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/per_year_2026-12-17.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -977,7 +977,7 @@ render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v156 · built 2026-12-25</span>
+  <span class="ver">v157 · built 2026-12-25</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

@@ -69,7 +69,6 @@ ME/CFS has **13.6× fewer papers** and **7.9× fewer trials** than the trend lin
 - Burden: years of healthy life lost to illness and early death, called DALYs (Global Burden of Disease study, GBD 2023).
 - Diseases: every named disease in GBD whose burden can be compared between countries.
 - Trend line: goes through the 130 diseases common worldwide. The other 43 are found mainly in low-income regions. In the legend you can pick the line through all 173.
-- Drug trials: trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out.
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added for 99 diseases. Valve surgery, for example, counts towards valvular heart disease. A sample was read to see what share is about the disease, and only that share is added.
 - ME/CFS: includes ME/CFS after COVID-19. The 90% range is 9.5–19.2× for papers and 4.8–12.6× for trials.
@@ -434,6 +433,7 @@ The chart starts with ME/CFS and three long-term conditions of similar burden: *
 
 - Sources: papers from PubMed and trials from ClinicalTrials.gov.
 - Diseases: the 173 of the burden comparison, ME/CFS, Long Covid, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.
+- Drug trials: trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out.
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added as in the burden comparison. The share found for 2021–2025 is used for every year.
 
