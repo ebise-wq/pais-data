@@ -43,7 +43,7 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
 - `papers_vs_dalys_expanded.png`, `trials_vs_dalys_expanded.png`: static charts, now replaced on the
   catalog site by the interactive charts below.
 - `burden_interactive.html` + `burden_interactive_2021-2025.json`: interactive charts on the catalog site
-  (https://data.howtosolveadisease.org/burden-120.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
+  (https://data.howtosolveadisease.org/research-vs-burden.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
   the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden; trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers-vs-burden scatterplot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
   from `../burden_countries/`), the list "Diseases ranked by shortfall" with 90% ranges, the ME/CFS shortfall per
   country, and download buttons (the papers and trials shortfall rankings are one list with a

@@ -75,7 +75,7 @@ ME/CFS has **13.6× fewer papers** and **7.9× fewer trials** than the trend lin
 - ME/CFS: includes ME/CFS after COVID-19. The 90% range is 9.5–19.2× for papers and 4.8–12.6× for trials.
 - Fit of the trend line: R² is 0.45 for papers and 0.43 for trials.
 
-Page: https://data.howtosolveadisease.org/burden-120.html
+Page: https://data.howtosolveadisease.org/research-vs-burden.html
 
 | File | What it is | Rows |
 |---|---|---|
@@ -107,7 +107,7 @@ ME/CFS has fewer papers than the trend line predicts in every country. **Norway*
 - European Union: 14 member states with about 85% of its people, counted as one. ME/CFS has 8.7× fewer papers there (90% range 6.4–12.3), on EU burden.
 - Norway: the 90% range is 1.1–3.0×.
 
-Page: https://data.howtosolveadisease.org/burden-120.html#burden-countries
+Page: https://data.howtosolveadisease.org/research-vs-burden.html#burden-countries
 
 | File | What it is | Rows |
 |---|---|---|
@@ -131,7 +131,7 @@ With that correction, ME/CFS has **6.0–7.8× fewer trials** than the trend lin
 - Chinese registries: without the two Chinese registries, ME/CFS gains 1.8×.
 - Groups: common worldwide diseases and those of low-income regions gain about equally.
 
-Page: https://data.howtosolveadisease.org/burden-120.html#ictrp
+Page: https://data.howtosolveadisease.org/research-vs-burden.html#ictrp
 
 | File | What it is | Rows |
 |---|---|---|
