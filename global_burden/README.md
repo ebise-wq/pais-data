@@ -13,7 +13,7 @@ The ME/CFS burden in the research-vs-burden charts (`analysis/`, `expanded/`) co
 
 ## Files
 
-- `burden_interactive.html`: the interactive page (v11.8). Tabs: distribution, by age, countries;
+- `burden_interactive.html`: the interactive page (v11.9; its flowchart follows the Number / Percent setting). Tabs: distribution, by age, countries;
   "How it's built" follows below them rather than as a tab. A sticky "Sections" menu in the page header
   names the part in view and jumps to any part; "How it's built" opens with a flowchart of the model (its
   adjustments folded; tap to unfold, tap one to see its step). The sections run results → building the
