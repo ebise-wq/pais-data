@@ -217,6 +217,12 @@
   the blog, X and LinkedIn), topic pages with data files a Dataset with each CSV as a DataDownload (for Google
   Dataset Search), others a WebPage. The build writes `docs/sitemap.xml` and `docs/robots.txt`; robots.txt only
   counts at a domain's root, so it starts to matter on the user's own domain.
+- For AI agents and other readers without scripts (v160, user's request): (1) `expanded/export_table.py` writes
+  `research_vs_burden_2021-2025.csv`, the page's current numbers with clear column names, on every build; (2) the builder
+  puts the same table as plain HTML in the page's folded "Data table" (`rvb_table()`, `__RVB_TABLE__`; the fragment's
+  `table()` redraws it, so keep columns and rounding the same); (3) JSON-LD downloads carry each file's `about`;
+  (4) `docs/llms.txt` (`llms_txt()`) from `catalog.json`: a data entry with `"answers"` (a question) is listed at its top as
+  the file for that question. Mark a data file `"old": true` once its numbers no longer match the page, so agents don't use it.
 - `docs/404.html` (v152) is generated too; Vercel shows it for unknown addresses. Topic page titles are `<h1>`.
 - Spelling (v153, user's preference): "Long Covid" everywhere readers see it. `spell()` in the builder and `add_credit()` for
   chart PNGs apply it; data files and script keys keep "Long COVID". "Post-COVID ME" and "COVID-19" stay.

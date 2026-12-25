@@ -45,6 +45,14 @@ NOT_OUTPUTS = {"catalog.json", "LICENSE", "vercel.json"}
 NOT_OUTPUT_DIRS = ("tools/", "docs/", ".claude/", ".github/")
 
 
+# The research-vs-burden numbers as one plain CSV, remade from the page's own data on every build (v160).
+import importlib.util
+_x = importlib.util.spec_from_file_location("export_table", os.path.join("expanded", "export_table.py"))
+export_table = importlib.util.module_from_spec(_x)
+_x.loader.exec_module(export_table)
+RVB = export_table.build(write="--check" not in sys.argv)
+
+
 def git_date(paths):
     out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *paths],
                          capture_output=True, text=True).stdout.strip()
@@ -276,6 +284,34 @@ def profile_row(iso):
     return {k: num(v) for k, v in row.items()}
 
 
+def rvb_table():
+    """The folded data table on the research-vs-burden page as plain HTML, for readers without scripts (AI agents, some
+    crawlers; v160). The page's script redraws it with the same numbers when the reader picks another trend line:
+    keep the columns and rounding the same as table() in expanded/burden_interactive.html."""
+    def sig(v, n=2):
+        return f"{float(f'{v:.{n}g}'):g}"
+
+    def dalys(v):
+        return sig(v / 1e6, 3 if v >= 1e7 else 2) + "M" if v >= 1e6 else f"{v / 1e3:.0f}k" if v >= 1e3 else f"{v:.0f}"
+
+    def num(v):
+        return f"{math.floor(v + 0.5):,}" if v >= 100 else sig(v)   # halves up, as in the browser
+
+    def times(v):
+        return (f"{v:.0f}" if v >= 10 else f"{v:.1f}" if v >= 1 else "<0.01" if v < 0.01 else sig(v)) + "×"
+    head = ["Disease or group", "Group", "Disease burden (DALYs)", "Papers/yr", "Shortfall", "Rank", "Trials/yr", "Shortfall", "Rank"]
+    out = ["<tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>"]
+    for r in RVB:
+        cells = [e(r["category"]) + (" (mainly low-income regions)" if r["mainly_low_income_regions"] == "yes" else ""),
+                 dalys(r["burden_dalys"])]
+        for m in export_table.METRICS:
+            cells += ([num(r[f"{m}_per_year"]), times(r[f"{m}_shortfall_ratio"]), str(r[f"{m}_shortfall_rank"])]
+                      if f"{m}_per_year" in r else ["–"] * 3)
+        out.append(f"<tr><td>{e(r['disease'])}</td>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    out.append('<tr><td colspan="9">Against the trend of common worldwide diseases.</td></tr>')
+    return "\n".join(out)
+
+
 def fill_credit(frag):
     # <!-- include:path --> puts a shared file in place (the global burden flowchart, on the model page and the overview)
     frag = re.sub(r"<!-- include:([\w./-]+) -->", lambda m: open(m.group(1)).read(), frag)
@@ -298,6 +334,8 @@ def fill_credit(frag):
     frag = re.sub(r"__ROWS\(([\w./-]+)\|([\w.,]+)\)__", picked, frag)
     # __CARD(id)__ puts that page's picture card in place, so a fragment can point to another page
     frag = re.sub(r"__CARD\(([\w-]+)\)__", lambda m: thumb_card(SEC[m.group(1)]), frag)
+    if "__RVB_TABLE__" in frag:
+        frag = frag.replace("__RVB_TABLE__", rvb_table())
     # __PROFILE(NL)__ puts a country's row of country/country_profiles.csv in place (numbers as numbers), so a fragment
     # takes the burden model's national figures (the PAIS burden diagram uses the Netherlands)
     frag = re.sub(r"__PROFILE\((\w\w)\)__", lambda m: json.dumps(profile_row(m.group(1)), separators=(",", ":")), frag)
@@ -782,7 +820,7 @@ SITE_LD = {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], 
 
 def topic_ld(s):
     """A topic page with data files is a schema.org Dataset (Google Dataset Search reads these); without, a WebPage."""
-    files = [f for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
+    files = [(f, d) for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
     base = {"name": s["title"], "description": plain(s), "url": SITE + f"{s['id']}.html", "author": PERSON,
             "isPartOf": {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], "url": SITE}}
     if not files:
@@ -790,8 +828,8 @@ def topic_ld(s):
     fmt = {".csv": "text/csv", ".json": "application/json", ".tsv": "text/tab-separated-values"}
     return {"@type": "Dataset", **base, "creator": PERSON, "license": "https://creativecommons.org/licenses/by/4.0/",
             "isAccessibleForFree": True, "dateModified": built,
-            "distribution": [{"@type": "DataDownload", "name": os.path.basename(f), "contentUrl": RAW + f,
-                              "encodingFormat": fmt.get(os.path.splitext(f)[1], "application/octet-stream")} for f in files]}
+            "distribution": [{"@type": "DataDownload", "name": os.path.basename(f), "description": d["about"], "contentUrl": RAW + f,
+                              "encodingFormat": fmt.get(os.path.splitext(f)[1], "application/octet-stream")} for f, d in files]}
 
 
 # Link-preview title. Signal shows at most two title lines beside the image and the description below it, so
@@ -1863,6 +1901,50 @@ ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]
              '<script defer src="/_vercel/insights/script.js"></script>')
 
 
+def llms_txt():
+    """docs/llms.txt (v160): a short guide for AI agents (llmstxt.org): what the site is, which file answers which question
+    (a data entry's "answers"), how to read and cite the numbers, then each page with its finding and data files. Files
+    are named by their address on GitHub; everything comes from catalog.json."""
+    shown = [d for sec in CAT["sections"] for s in units(sec) for d in s.get("data", []) if not d.get("old")]
+    out = [f"# {CAT['title']} · {CAT['subtitle']}", "", f"> {CAT['tagline']} By {CAT['author']['name']}. Page version {version}, "
+           f"built {built}.", "",
+           "The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.", "",
+           "## Which file answers which question", ""]
+    out += [f"- {d['answers']} [{os.path.basename(f)}]({RAW + f})" for d in shown if d.get("answers") for f in d["files"]]
+    out += ["", "## How to read the numbers", "",
+            "- Shortfall = expected ÷ actual. The expected number comes from a trend line through many diseases. "
+            "10× means a tenth of what the trend line predicts. Below 1 means more than it predicts.",
+            "- The trend line describes what is usual, not what is right. Burden explains a bit under half of the differences "
+            "between diseases, so give the 90% range with a shortfall.",
+            "- Burden is in DALYs: years of healthy life lost to illness and early death.",
+            "- A shortfall does not always mean that research neglects a disease. Some have a cheap, proven fix that does not "
+            f"reach everyone: see {SITE}fix-exists.html",
+            "- The burden of ME/CFS and Long Covid comes from the author's own model, not from the Global Burden of Disease "
+            f"study: {SITE}global-burden.html",
+            "- Files under \"Earlier versions\" on a page are out of date and are not listed here.",
+            "", "## How to cite", "",
+            f"- {CAT['author']['name']}, {CAT['title']} · {CAT['subtitle']}, with the address of the page you used.",
+            f"- For the ME/CFS burden model: {MODEL_CITE}",
+            f"- Charts, text and tables are CC BY 4.0; code is GPL-3.0. Data from GBD (IHME) and WHO ICTRP are for "
+            f"non-commercial use only. Code and methods: {TREE}", ""]
+    for t in topics:
+        out += [f"## {t['title']}", ""]
+        for sid in [t["lead"], *[i for i in t["sections"] if i != t["lead"]]]:
+            s = SEC[sid]
+            out += [f"### [{s['title']}]({SITE}{sid}.html)", "", plain(s), ""]
+            for u in units(s):
+                if u is not s:
+                    out += [f"{u['title']}: {plain(u)}", ""]
+                for d in u.get("data", []):
+                    if not d.get("old") and not d.get("hidden"):
+                        out += [f"- [{os.path.basename(f)}]({RAW + f}): {d['about']}" for f in d["files"][:1]]
+                if u.get("readme"):
+                    out += [f"- [Method: {u['readme']}]({BLOB}{u['readme']})", ""]
+    out += ["## ME/CFS and Long Covid by country", ""]
+    out += [f"- [{r['country']}]({SITE}country-{r['iso2'].lower()}.html)" for r in COUNTRIES]
+    return "\n".join(out) + "\n"
+
+
 def spell(t):
     """The user's spelling, "Long Covid" (2026-12-23), in everything published. The data files and scripts keep the label
     "Long COVID", which several of them use as a key; code and data on a page change together, so they still match.
@@ -2535,6 +2617,7 @@ open("docs/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{e(u)}</loc><lastmod>{built}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open("docs/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+open("docs/llms.txt", "w", encoding="utf-8").write(spell(llms_txt()))
 if "--fragment" in sys.argv:
     IMG_BASE, PAGE_BASE = "", SITE
     out = sys.argv[sys.argv.index("--fragment") + 1]

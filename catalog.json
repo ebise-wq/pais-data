@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases.",
-  "page_version": 159,
+  "page_version": 160,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -37,7 +37,6 @@
         ["Burden", "years of healthy life lost to illness and early death, called DALYs (Global Burden of Disease study, GBD 2023)."],
         ["Diseases", "every named disease in GBD whose burden can be compared between countries."],
         ["Trend line", "goes through the 130 diseases common worldwide. The other 43 are found mainly in low-income regions. In the legend you can pick the line through all 173."],
-        ["Drug trials", "trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out."],
         ["Trials with several conditions", "count as a share for each condition."],
         ["Research under other names", "is added for 99 diseases. Valve surgery, for example, counts towards valvular heart disease. A sample was read to see what share is about the disease, and only that share is added."],
         ["ME/CFS", "includes ME/CFS after COVID-19. The 90% range is 9.5–19.2× for papers and 4.8–12.6× for trials."],
@@ -61,6 +60,12 @@
       ],
       "data": [
         {
+          "file": "expanded/research_vs_burden_2021-2025.csv",
+          "about": "Start here: the page's current numbers, one row per disease or group (173 diseases and 4 ME/CFS and long COVID groups). Burden in DALYs, papers and interventional trials per year (2021–2025), the number expected for that burden, the shortfall (expected ÷ actual; above 1 = less research than expected) with its 90% range, and the rank (1 = largest shortfall). Measured against the trend of the common worldwide diseases.",
+          "answers": "How much research does a disease get for its burden, and how neglected is it?",
+          "script": "expanded/export_table.py"
+        },
+        {
           "file": "expanded/burden_interactive_2021-2025.json",
           "about": "Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table.",
           "script": "expanded/build_data.py, expanded/shortfalls.py"
@@ -72,13 +77,15 @@
         },
         {
           "file": "expanded/burden_vs_research_expanded_2021-2025.csv",
-          "about": "One row per disease: DALYs, papers and trials per year (raw and cleaned), trend value and shortfall.",
-          "script": "expanded/analyse.py"
+          "about": "Earlier analysis with 120 diseases, before the search and match checks. Its shortfalls differ from the page: use research_vs_burden_2021-2025.csv. One row per disease: DALYs, papers and trials per year (raw and cleaned), trend value and shortfall.",
+          "script": "expanded/analyse.py",
+          "old": true
         },
         {
           "file": "expanded/fits_2021-2025.csv",
-          "about": "Log-log trend fits for several disease subsets and for the cleaned counts, with the ME/CFS shortfall under each.",
-          "script": "expanded/analyse.py"
+          "about": "Earlier analysis with 120 diseases: log-log trend fits for several disease subsets and for the cleaned counts, with the ME/CFS shortfall under each.",
+          "script": "expanded/analyse.py",
+          "old": true
         },
         {
           "file": "expanded/counts_2026-11-11.csv",
@@ -93,8 +100,9 @@
         },
         {
           "file": "expanded/more_diseases_2021-2025.csv",
-          "about": "Check with 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases.",
-          "script": "expanded/more_diseases.py"
+          "about": "Earlier check, before the match check, so its shortfalls differ from the page. With 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases.",
+          "script": "expanded/more_diseases.py",
+          "old": true
         },
         {
           "file": "expanded/more_counts_2026-12-17.csv",
@@ -193,6 +201,7 @@
             {
               "file": "burden_countries/countries_interactive_2021-2025.json",
               "about": "Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and long COVID shortfalls with 90% ranges and ranks.",
+              "answers": "How does research on ME/CFS and Long Covid compare with their burden in one country?",
               "script": "burden_countries/analyse.py"
             },
             {
@@ -483,6 +492,7 @@
         {
           "file": "nih_funding/funding_vs_burden_fy2025.csv",
           "about": "One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched.",
+          "answers": "How much NIH funding does a disease get for its burden?",
           "script": "nih_funding/analyse.py"
         },
         {
@@ -522,6 +532,7 @@
             {
               "file": "horizon_europe/funding_vs_burden_he.csv",
               "about": "One row per disease or group: EU funding (in full and split between a project's diseases), number of projects and of unclear ones, global DALYs with range, rank, shortfall with 90% range against each trend, and the three largest projects.",
+              "answers": "How much Horizon Europe funding does a disease get for its burden?",
               "script": "horizon_europe/analyse.py"
             },
             {
@@ -596,6 +607,7 @@
         {
           "file": "funding_over_time/funding_by_year_2018-2030.csv",
           "about": "Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money.",
+          "answers": "How much did the US, the Netherlands or the EU spend on ME/CFS and Long Covid research per year?",
           "script": "funding_over_time/analyse.py"
         },
         {
@@ -752,6 +764,7 @@
         {
           "file": "disability_weights/disability_weights_gbd2021.csv",
           "about": "One row per disease: average weight per patient, people living with it and years lived with disability (world, 2021), lowest and highest weight of its health states, and the ids of those states.",
+          "answers": "How disabling is a disease for the average patient?",
           "script": "disability_weights/build.py"
         },
         {
@@ -797,6 +810,7 @@
         {
           "file": "global_burden/model_output_2026-11-28.json",
           "about": "Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step's inputs.",
+          "answers": "How many people worldwide have ME/CFS, and how much health is lost to it?",
           "script": "global_burden/me_model.py"
         },
         {
@@ -989,6 +1003,7 @@
       ],
       "how": [
         ["Sources", "papers from PubMed and trials from ClinicalTrials.gov."],
+        ["Drug trials", "trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out."],
         ["Diseases", "the 173 of the burden comparison, ME/CFS, long COVID, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus."],
         ["Trials with several conditions", "count as a share for each condition."],
         ["Research under other names", "is added as in the burden comparison. The share found for 2021–2025 is used for every year."]
@@ -1014,6 +1029,7 @@
         {
           "file": "expanded/per_year_2026-12-17.csv",
           "about": "Papers and trials per year, 1996–2025, for every disease of the burden comparison (173), ME/CFS, long COVID and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts, plus the research found under related terms (papers_related, trials_related) since 2026-12-18. The chart shows drug trials (trials_drug, pulled 2026-12-25).",
+          "answers": "How many papers and trials did a disease get in a given year?",
           "script": "expanded/fetch_per_year.py"
         },
         {
@@ -1057,6 +1073,7 @@
         {
           "file": "country/country_profiles.csv",
           "about": "One row per country for the ME/CFS in <country> pages: people with ME/CFS and long COVID, severity, papers shortfall, research money and biomedical R&D budget.",
+          "answers": "How many people have ME/CFS or Long Covid in a country?",
           "script": "country/profiles.py"
         }
       ]

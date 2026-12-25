@@ -1,0 +1,208 @@
+# Data & Graphs · How To Solve A Disease?
+
+> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 160, built 2026-12-25.
+
+The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.
+
+## Which file answers which question
+
+- How much research does a disease get for its burden, and how neglected is it? [research_vs_burden_2021-2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/research_vs_burden_2021-2025.csv)
+- How does research on ME/CFS and Long Covid compare with their burden in one country? [countries_interactive_2021-2025.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/burden_countries/countries_interactive_2021-2025.json)
+- How much NIH funding does a disease get for its burden? [funding_vs_burden_fy2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/nih_funding/funding_vs_burden_fy2025.csv)
+- How much Horizon Europe funding does a disease get for its burden? [funding_vs_burden_he.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/horizon_europe/funding_vs_burden_he.csv)
+- How much did the US, the Netherlands or the EU spend on ME/CFS and Long Covid research per year? [funding_by_year_2018-2030.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/funding_by_year_2018-2030.csv)
+- How disabling is a disease for the average patient? [disability_weights_gbd2021.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/disability_weights/disability_weights_gbd2021.csv)
+- How many people worldwide have ME/CFS, and how much health is lost to it? [model_output_2026-11-28.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json)
+- How many papers and trials did a disease get in a given year? [per_year_2026-12-17.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/per_year_2026-12-17.csv)
+- How many people have ME/CFS or Long Covid in a country? [country_profiles.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/country/country_profiles.csv)
+
+## How to read the numbers
+
+- Shortfall = expected ÷ actual. The expected number comes from a trend line through many diseases. 10× means a tenth of what the trend line predicts. Below 1 means more than it predicts.
+- The trend line describes what is usual, not what is right. Burden explains a bit under half of the differences between diseases, so give the 90% range with a shortfall.
+- Burden is in DALYs: years of healthy life lost to illness and early death.
+- A shortfall does not always mean that research neglects a disease. Some have a cheap, proven fix that does not reach everyone: see https://data.howtosolveadisease.org/fix-exists.html
+- The burden of ME/CFS and Long Covid comes from the author's own model, not from the Global Burden of Disease study: https://data.howtosolveadisease.org/global-burden.html
+- Files under "Earlier versions" on a page are out of date and are not listed here.
+
+## How to cite
+
+- Siebe Rozendal, Data & Graphs · How To Solve A Disease?, with the address of the page you used.
+- For the ME/CFS burden model: Rozendal, 2026. ME/CFS burden model.
+- Charts, text and tables are CC BY 4.0; code is GPL-3.0. Data from GBD (IHME) and WHO ICTRP are for non-commercial use only. Code and methods: https://github.com/ebise-wq/pais-data
+
+## Which diseases are neglected in research, and by how much?
+
+### [Research vs disease burden, 173 diseases](https://data.howtosolveadisease.org/research-vs-burden.html)
+
+This chart compares how much research a disease gets with how much health it costs people worldwide. The trend line shows the usual amount of research for a given burden. It is a rough guide: burden explains a bit under half of the differences between diseases. ME/CFS has 13.6× fewer papers and 7.9× fewer trials than the trend line predicts.
+
+- [research_vs_burden_2021-2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/research_vs_burden_2021-2025.csv): Start here: the page's current numbers, one row per disease or group (173 diseases and 4 ME/CFS and Long Covid groups). Burden in DALYs, papers and interventional trials per year (2021–2025), the number expected for that burden, the shortfall (expected ÷ actual; above 1 = less research than expected) with its 90% range, and the rank (1 = largest shortfall). Measured against the trend of the common worldwide diseases.
+- [burden_interactive_2021-2025.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/burden_interactive_2021-2025.json): Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table.
+- [counts_all_2026-12-17.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/counts_all_2026-12-17.csv): The 176 named diseases and 4 groups from the own searches: burden, papers per year and weighted trials per year, 2021–2025, all pulled on 2026-12-17. The chart adds research filed under other names (match check) and leaves out 3 diseases.
+- [queries_2026-11-11.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/queries_2026-11-11.csv): The exact PubMed and ClinicalTrials.gov search for each cause.
+- [search_checks_2026-12-17.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/search_checks_2026-12-17.csv): Search check for the 176 diseases: share of 25 random titles on topic for each search and its wider version, then every sampled title with its label.
+- [trial_checks_2026-12-17.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/trial_checks_2026-12-17.csv): Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label.
+- [match_check_2026-12-18.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/match_check_2026-12-18.csv): Match check: papers and trials per year, 2021–2025, in fields where research on a disease is filed under other names, minus the disease's own search.
+- [match_samples_2026-12-18.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/match_samples_2026-12-18.csv): Match check: 40 random titles from each field that could move a dot, with the label given to each (which disease it is about, if any).
+- [match_extras_2026-12-18.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/match_extras_2026-12-18.csv): Match check: the extra papers and trials per year each disease would get from those fields, and whether that moves its dot outside its 90% range.
+- [match_corrections_2026-12-18.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/match_corrections_2026-12-18.json): Match check, as used on the chart: for each corrected disease, its related topics (search, papers or trials per year, the label value of every sampled item) and their overlaps; the 3 diseases left out; the 19 "A fix exists" tags.
+- [match_decisions_2026-12-18.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/match_decisions_2026-12-18.csv): Match check: per disease, the fix each field allows under rules 6–8, the burden spread among 22 high-income countries, and the "A fix exists" tag.
+- [Method: expanded/README.md](https://github.com/ebise-wq/pais-data/blob/main/expanded/README.md)
+
+By country (25 countries and the EU): Pick a country in the scatterplot above to see its own papers. Each country has its own trend line. ME/CFS has fewer papers than the trend line predicts in every country. Norway comes closest and India is furthest below.
+
+- [papers_by_country_2026-12-17.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/burden_countries/papers_by_country_2026-12-17.csv): PubMed papers 2021–2025 for each of the 180 diseases and groups (176 + 4) in each of 25 countries (whole counting by author affiliation), in 14 EU member states as one, and worldwide, with and without animal-only studies; all pulled 2026-12-17.
+- [field_papers_by_country_2026-12-18.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/burden_countries/field_papers_by_country_2026-12-18.csv): Match check by country: papers 2021–2025 on each related topic that the chart adds to a disease, in each country, the 14 EU members as one and worldwide; pulled 2026-12-18.
+- [countries_interactive_2021-2025.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/burden_countries/countries_interactive_2021-2025.json): Data behind the interactive charts: counts, burden, each country's trend fit, and the ME/CFS and Long Covid shortfalls with 90% ranges and ranks.
+- [term_test_2026-11-28.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/burden_countries/term_test_2026-11-28.csv): Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country.
+- [Method: burden_countries/README.md](https://github.com/ebise-wq/pais-data/blob/main/burden_countries/README.md)
+
+Trials in all registries (WHO ICTRP): ClinicalTrials.gov misses trials that are registered elsewhere. Counting all registries gives a typical disease 1.9× as many trials. ME/CFS gains 2.5×. With that correction, ME/CFS has 6.0–7.8× fewer trials than the trend line predicts, instead of 7.9×.
+
+- [ictrp_vs_ctgov_2021-2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/ictrp_vs_ctgov_2021-2025.csv): Trials per disease in all registries vs ClinicalTrials.gov, 31 diseases.
+- [mecfs_trial_criteria.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/mecfs_trial_criteria.csv): Every ME/CFS trial started 2021–2025, classified by diagnostic criteria. Checked by hand.
+- [ms_ra_trial_sample.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/ms_ra_trial_sample.csv): Random sample of 60 MS and 60 RA trials, classified by hand for comparison.
+- [export1.xml.gz](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export1.xml.gz): Raw ICTRP XML exports (5 files), downloaded by hand on 19 Nov 2026. WHO ICTRP terms: no commercial use.
+- [Method: expanded/ictrp/README.md](https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/README.md)
+
+### [Papers and drug trials per year, 184 diseases](https://data.howtosolveadisease.org/sources.html)
+
+See how many papers and drug trials each disease got per year, from 1996 to 2025. Search and add diseases to compare them. The chart starts with ME/CFS and three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.
+
+- [counts_2026-11-08.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/counts_2026-11-08.csv): Study counts for 24 diseases: all studies, trials, randomised, drug, phase and industry-led.
+- [trials_per_year_2026-11-08.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/trials_per_year_2026-11-08.csv): Interventional trials per start year, 1996–2026, for 24 diseases.
+- [per_year_2026-12-17.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/per_year_2026-12-17.csv): Papers and trials per year, 1996–2025, for every disease of the burden comparison (173), ME/CFS, Long Covid and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts, plus the research found under related terms (papers_related, trials_related) since 2026-12-18. The chart shows drug trials (trials_drug, pulled 2026-12-25).
+- [nct_ids_2026-11-08.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/nct_ids_2026-11-08.json): The trial IDs (NCT numbers) selected for each of the 24 diseases.
+- [pubs_per_year_long_2026-11-08.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/pubmed/pubs_per_year_long_2026-11-08.csv): Papers per year with the disease in the title, 1996–2026, for 24 diseases, plus publication-date and MeSH counts.
+- [queries_2026-11-08.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/pubmed/queries_2026-11-08.csv): The exact PubMed search string for each disease.
+- [IHME-GBD_2023_DATA-08b3fc6f-1.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/gbd/IHME-GBD_2023_DATA-08b3fc6f-1.csv): GBD 2023 DALYs, both sexes, all ages, level-3 and level-4 causes: global (2 files) and national for 25 countries (2 files, used by burden_countries/; Brazil lacks 85 causes). Cite as in gbd/citation.txt.
+- [Method: clinicaltrials/README.md](https://github.com/ebise-wq/pais-data/blob/main/clinicaltrials/README.md)
+
+### [Research by which sex a disease mostly affects, 173 diseases](https://data.howtosolveadisease.org/sex.html)
+
+Diseases that mostly affect women do not get clearly more or less research than others with the same burden. For every 10 percentage points more women, a disease gets 1.01× the papers and 1.02× the trials. That is almost no difference. Within disease groups, such as cancer or infections, diseases with more women get somewhat more of both. The share of women per disease is a best guess.
+
+- [sex_by_disease_2021-2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/sex_by_disease_2021-2025.csv): Per disease: sex group, female share with its basis and confidence, DALYs, papers and trials per year and their ratio to the trend.
+- [sex_results_2021-2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/sex/sex_results_2021-2025.csv): Every regression model, robustness check and sex-class average in one table (column `table` says which).
+- [Method: sex/README.md](https://github.com/ebise-wq/pais-data/blob/main/sex/README.md)
+
+### [Research shortfall of diseases with a fix, 28 diseases](https://data.howtosolveadisease.org/fix-exists.html)
+
+The question behind this site is: which diseases are neglected in research and development (R&D), and by how much? For some, the neglect is in research. But where a cheap, proven fix exists, such as a vaccine or glasses, much of the neglect is in delivery: getting it to people. If the fix reached everyone, 8 of 27 such diseases would still get fewer papers than their burden predicts, down from 25. For trials it is 7 of 26, down from 24.
+
+- [fix_adjusted_2021-2025.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fix_adjusted_2021-2025.json): Per disease with a listed fix: the fix, the rate ratio (high-income ÷ world, all ages), burden as it is and adjusted, and papers and trials shortfall and rank as it is and adjusted.
+- [Method: expanded/README.md](https://github.com/ebise-wq/pais-data/blob/main/expanded/README.md)
+
+### [ME/CFS papers by country, 1996–2025](https://data.howtosolveadisease.org/mecfs-countries.html)
+
+The US and the UK used to write about half of all ME/CFS papers. Their share has fallen since. The UK’s share fell the most. Germany, Spain and Australia grew. International papers rose too, but partly because older records often lack the last author’s address.
+
+- [papers_countries_2026-11-28.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/mecfs_countries/papers_countries_2026-11-28.csv): One row per ME/CFS paper (4,885, 1996–2026): PMID, year added to PubMed, label (country, INT or UNK), first and last author country with the source of each (PubMed text or OpenAlex), number of authors, paper type, and left_out (tcm or animal: not on the chart).
+- [Method: mecfs_countries/README.md](https://github.com/ebise-wq/pais-data/blob/main/mecfs_countries/README.md)
+
+## How many people have it?
+
+### [Global ME/CFS burden](https://data.howtosolveadisease.org/global-burden.html)
+
+This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.
+
+- [model_output_2026-11-28.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json): Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step's inputs.
+- [model_inputs_2026-11-28.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json): Model inputs: age bands (UN WPP 2024) for the world and each country, confirmed cases to mid-December 2021 and vaccination in mid-January 2022 (Our World in Data), and IHME's share infected.
+- [Method: global_burden/README.md](https://github.com/ebise-wq/pais-data/blob/main/global_burden/README.md)
+
+### [PAIS burden and ME](https://data.howtosolveadisease.org/pais-burden.html)
+
+This model shows how much disease burden long-term illness after infections (PAIS) causes in 24 high-income countries. You can switch to the Netherlands. With the starting numbers, ME is 44% of patients but 66% of the disease burden, because it is more disabling than most other PAIS. Long Covid is also 66% of the burden: the two overlap in post-COVID ME. It is an illustration. Some inputs are my own guesses, and you can change every one of them.
+
+- [pais_draws_2026-11-28.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/pais_draws_2026-11-28.json): Long Covid and ME from the ME/CFS burden model for the PAIS page: medians and 2,000 linked draws (CCC, 2026, both routes) for the Netherlands and summed over 24 high-income countries.
+- [Method: pais/README.md](https://github.com/ebise-wq/pais-data/blob/main/pais/README.md)
+
+### [How disabling is each disease? GBD disability weights](https://data.howtosolveadisease.org/disability-weights.html)
+
+A disability weight says how much health a person loses while living with a disease. It runs from 0 (full health) to 1 (as bad as death). Disease burden is built on these weights: a year lived with a weight of 0.2 counts as 0.2 years of healthy life lost. Years lost to early death are added to that. Most diseases have several weights, from their lightest to their heaviest state. The dot shows the average patient.
+
+- [disability_weights_gbd2021.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/disability_weights/disability_weights_gbd2021.csv): One row per disease: average weight per patient, people living with it and years lived with disability (world, 2021), lowest and highest weight of its health states, and the ids of those states.
+- [health_states_gbd2021.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/disability_weights/health_states_gbd2021.csv): One row per health state: name, disability weight with its 95% range, and the description used in the GBD surveys.
+- [Method: disability_weights/README.md](https://github.com/ebise-wq/pais-data/blob/main/disability_weights/README.md)
+
+## How much funding does each disease get?
+
+### [ME/CFS + Long Covid funding over time, US, Netherlands and EU](https://data.howtosolveadisease.org/funding-time.html)
+
+Money set aside for ME/CFS and Long Covid is a small part of each funder’s budget for health research. In 2025 it was 1.5% in the Netherlands, 0.50% at NIH in the US and 0.31% in the EU. ME/CFS alone gets a small part of that. Dutch Long Covid money ends in 2028.
+
+- [funding_by_year_2018-2030.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/funding_by_year_2018-2030.csv): Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money.
+- [eu_projects_2026-12-13.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/eu_projects_2026-12-13.csv): EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and Long Covid, and why.
+- [Method: funding_over_time/README.md](https://github.com/ebise-wq/pais-data/blob/main/funding_over_time/README.md)
+
+### [Public biomedical R&D funding and output, 2024](https://data.howtosolveadisease.org/funding.html)
+
+Countries with bigger biomedical research budgets publish more papers, but not in proportion. Portugal publishes the most for its budget. Japan and the US publish the least. This is a rough signal, not a ranking of efficiency. Seven budgets are estimates, and China’s is a guess.
+
+- [biomedical_rnd_2024.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding/biomedical_rnd_2024.csv): One row per country or funder: 2024 budget (reported, estimated or guessed, with range and % of GDP), its split by funding type, medicine papers 1999–2024 and 2024 citations, and how each estimate was built. Compiled in a separate session; that code is not in the repo.
+- [Method: funding/README.md](https://github.com/ebise-wq/pais-data/blob/main/funding/README.md)
+
+### [Funding vs disease burden, NIH and Horizon Europe](https://data.howtosolveadisease.org/nih-funding.html)
+
+Diseases with a bigger burden get more NIH money, but not in proportion. Ten times the burden brings about 3–4 times the money. For its burden, hepatitis A gets the least. Infertility and Alzheimer’s and other dementias are among those that get the most. ME/CFS gets $12M, where the trend line predicts $166M. Long Covid is about on the line.
+
+- [funding_vs_burden_fy2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/nih_funding/funding_vs_burden_fy2025.csv): One row per disease or group: NIH funding in FY2025, US and global DALYs with range, group (common worldwide or mainly low-income regions), shortfall with 90% range against each trend, rank, and the RCDC categories and GBD causes matched.
+- [nih_rcdc_2026-11-30.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/nih_funding/nih_rcdc_2026-11-30.csv): NIH's RCDC table: all 332 categories, funding in $ millions for FY2008–FY2025, FY2023–24 on the new method, and NIH's footnote numbers.
+- [Method: nih_funding/README.md](https://github.com/ebise-wq/pais-data/blob/main/nih_funding/README.md)
+
+Horizon Europe, 2021–2026: Horizon Europe is the EU’s research programme. 2,134 of its 24,911 projects target at least one of the diseases we looked for. They get €5.1 billion of the €67.6 billion. ME/CFS has 4 projects (€17.4M). The largest, DISCOVER-ME (€7.6M), is the only one about ME/CFS alone. The 2026 call on long-term conditions after infection funded four projects. One is about Long Covid (REALIGN, €7.9M) and none about ME/CFS.
+
+- [funding_vs_burden_he.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/horizon_europe/funding_vs_burden_he.csv): One row per disease or group: EU funding (in full and split between a project's diseases), number of projects and of unclear ones, global DALYs with range, rank, shortfall with 90% range against each trend, and the three largest projects.
+- [labels_2026-12-13.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/horizon_europe/labels_2026-12-13.csv): Every project with a disease label or marked unclear (2,547 of 24,911): acronym, signing date, status, EU contribution, diseases, and why it was unclear. Projects not listed have no disease.
+- [Method: horizon_europe/README.md](https://github.com/ebise-wq/pais-data/blob/main/horizon_europe/README.md)
+
+## What kind of research?
+
+### [Biomedical or psychosomatic? ME/CFS and Long Covid research, 1986–2026](https://data.howtosolveadisease.org/framing.html)
+
+How researchers see an illness shapes what they study: a psychosomatic view tends to lead to talking therapy and exercise, a biomedical view to a search for physical causes and drugs. Most papers on ME/CFS and Long Covid do not treat them as psychosomatic. About half of both literatures is biomedical. In 2021–2025, about 10% of ME/CFS papers and 6% of Long Covid papers were psychosomatic or about rehabilitation.
+
+- [frames_2026-11-29.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/framing/frames_2026-11-29.csv): One row per sampled paper (1,300): PMID, disease, period, title, journal, PubMed publication types, citations (NIH iCite), the final study type, frame and design (treatment papers), and the Haiku and Opus labels with their reasons (opus_check says which check).
+- [trials_frames_2026-11-29.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/framing/trials_frames_2026-11-29.csv): One row per registered ME/CFS or Long Covid trial per disease (796 rows): registry (ClinicalTrials.gov or ISRCTN), start year, design from the registry (randomised or not, arms, masking, phase), frame, a hand `override` where set, and the Haiku and Opus labels with reasons. Two off-topic trials are marked in `excluded`.
+- [census_frames_2026-12-02.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/framing/census_frames_2026-12-02.csv): Every paper matching the psychosomatic or rehab keywords (3,146 rows, one per paper per disease): PMID, disease, period, title, frame (activity rule applied), activity_treatment, where the label came from (random sample, Haiku or Opus) and Haiku's reason.
+- [census_estimates_2026-12-02.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/framing/census_estimates_2026-12-02.csv): Per period and frame: papers, keyword papers, the estimated share with its 95% range, total citations and citation-weighted share. The frame charts are drawn from this table.
+- [Method: framing/README.md](https://github.com/ebise-wq/pais-data/blob/main/framing/README.md)
+
+### [Long Covid and ME/CFS trials](https://data.howtosolveadisease.org/trials.html)
+
+New Long Covid trials peaked in 2023 and have fallen since. ME/CFS has had few new trials every year. Companies led 23% of the Long Covid drug trials and 10% of the ME/CFS ones (one trial). For diseases with a similar burden, a typical share is 27%.
+
+- [sponsor_by_disease_2021-2025.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_by_disease_2021-2025.csv): Per disease (25 with 10–30M DALYs, Long Covid, ME/CFS): drug trials, commercial count and share, large-pharma-led trials; weighted, with unweighted counts.
+- [sponsor_by_year_2020-2026.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/analysis/sponsor_by_year_2020-2026.csv): Drug trials and commercial trials per disease per start year, from the pull of 25 Nov 2026 (the per-year charts show Long Covid and ME/CFS).
+- [sponsor_trials_2026-12-18.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_trials_2026-12-18.csv): One row per drug trial per disease for the comparison chart: the 173-disease page's trials from each disease's own search, with their weights, lead sponsor, sponsor class, phase, title.
+- [sponsor_trials_2026-11-25.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_trials_2026-11-25.csv): Pull of 25 Nov 2026: one row per drug trial per disease (lead sponsor, sponsor class, phase, title). Input of the per-year charts.
+- [sponsor_all_types_2026-11-26.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_all_types_2026-11-26.csv): Every interventional Long Covid and ME/CFS trial started 2020–2026, any type, with its lead sponsor class.
+- [Method: analysis/README.md](https://github.com/ebise-wq/pais-data/blob/main/analysis/README.md)
+
+## ME/CFS and Long Covid by country
+
+- [Australia](https://data.howtosolveadisease.org/country-au.html)
+- [Austria](https://data.howtosolveadisease.org/country-at.html)
+- [Belgium](https://data.howtosolveadisease.org/country-be.html)
+- [Canada](https://data.howtosolveadisease.org/country-ca.html)
+- [Denmark](https://data.howtosolveadisease.org/country-dk.html)
+- [Finland](https://data.howtosolveadisease.org/country-fi.html)
+- [France](https://data.howtosolveadisease.org/country-fr.html)
+- [Germany](https://data.howtosolveadisease.org/country-de.html)
+- [Greece](https://data.howtosolveadisease.org/country-gr.html)
+- [Ireland](https://data.howtosolveadisease.org/country-ie.html)
+- [Israel](https://data.howtosolveadisease.org/country-il.html)
+- [Italy](https://data.howtosolveadisease.org/country-it.html)
+- [Japan](https://data.howtosolveadisease.org/country-jp.html)
+- [Netherlands](https://data.howtosolveadisease.org/country-nl.html)
+- [New Zealand](https://data.howtosolveadisease.org/country-nz.html)
+- [Norway](https://data.howtosolveadisease.org/country-no.html)
+- [Poland](https://data.howtosolveadisease.org/country-pl.html)
+- [Portugal](https://data.howtosolveadisease.org/country-pt.html)
+- [South Korea](https://data.howtosolveadisease.org/country-kr.html)
+- [Spain](https://data.howtosolveadisease.org/country-es.html)
+- [Sweden](https://data.howtosolveadisease.org/country-se.html)
+- [Switzerland](https://data.howtosolveadisease.org/country-ch.html)
+- [United Kingdom](https://data.howtosolveadisease.org/country-gb.html)
+- [United States](https://data.howtosolveadisease.org/country-us.html)
