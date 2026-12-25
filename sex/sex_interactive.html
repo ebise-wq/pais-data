@@ -341,7 +341,9 @@ function exportPng(pid,square){
   x0.font='400 '+NS_+'px '+EXP.font;const lines=[];{let cur='';note.split(' ').forEach(wd=>{const tr=cur?cur+' '+wd:wd;if(x0.measureText(tr).width>cwid&&cur){lines.push(cur);cur=wd;}else cur=tr;});lines.push(cur);}
   x0.font='500 '+LS+'px '+EXP.font;const rows=[[]];let lw=0;
   items.forEach(it=>{const w=x0.measureText(it.t).width+32;if(lw+w>cwid&&rows[rows.length-1].length){rows.push([]);lw=0;}rows[rows.length-1].push(it);lw+=w;});
-  const top=pad+TS+10+lines.length*NL+8+rows.length*LR+10,foot=72;
+  const T=window.dlTitle(x0,title,cwid,TS,EXP.font),TH=T.size+(T.lines.length-1)*T.lh;  // the title fits the width
+  const FT=window.dlFoot('Data: '+EXP.src+' · '+EXP.ver,cwid,EXP.font),foot=FT.h;
+  const top=pad+TH+10+lines.length*NL+8+rows.length*LR+10;
   let svg=host.querySelector('svg'),tmp=null;
   if(square){tmp=document.createElement('div');tmp.className='sxi-plot';tmp.style.cssText='position:absolute;left:-10000px;top:0;width:'+(cwid-8)+'px';
     card.appendChild(tmp);scatter(pid,{host:tmp,W:cwid-8,H:EXP.side-top-foot});svg=tmp.querySelector('svg');}
@@ -350,18 +352,14 @@ function exportPng(pid,square){
   img.onload=()=>{
     const cw=W+8+2*pad,ch=top+H+foot,cv=document.createElement('canvas'),x=cv.getContext('2d');
     cv.width=cw*S;cv.height=ch*S;x.scale(S,S);paintBg(x,cw,ch);
-    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+TS+'px '+EXP.font;x.fillText(title,pad,pad+TS-4);
-    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TS+10+NL*(i+1)-5));
-    let y=pad+TS+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
+    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+T.size+'px '+EXP.font;T.lines.forEach((t,i)=>x.fillText(t,pad,pad+T.size-4+i*T.lh));
+    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TH+10+NL*(i+1)-5));
+    let y=pad+TH+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
     rows.forEach(r=>{let cx=pad;r.forEach(it=>{
       if(it.c){x.fillStyle=it.c;x.beginPath();x.arc(cx+6,y-5,6,0,7);x.fill();if(it.ring){x.strokeStyle=C.ink;x.lineWidth=2;x.stroke();}}else{x.fillStyle=C.trend;x.fillRect(cx,y-6,16,2.2);}
       x.fillStyle=C.ink;x.fillText(it.t,cx+(it.c?18:22),y);cx+=x.measureText(it.t).width+32+(it.c?0:4);});y+=LR;});
     x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);
-    x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;x.fillText('Data: '+EXP.src+' · '+EXP.ver,pad,ch-50);
-    x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
-    x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
-    const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle='#9fd8b5';x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
-    const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
+    FT.draw(x,pad,cw-pad,ch);
     cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
       a.download=[MET==='p'?'papers':'trials','by-share-of-women',window.plotZoom.zoomed(host)?'zoomed':'',HIDE.size?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');};

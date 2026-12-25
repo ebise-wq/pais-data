@@ -1220,7 +1220,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v156 · built 2026-12-25</span>
+  <span class="ver">v157 · built 2026-12-25</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1346,6 +1346,39 @@ window.dlFonts = function () {
   }).catch(function () { return ""; });
   return window.dlFonts.p;
 };
+// Shared by the scatter plots' own exporters, so nothing runs off the right edge of a phone-width image.
+// dlWrap: text cut into lines no wider than w (the canvas font is already set).
+window.dlWrap = function (x, text, w) {
+  var out = [], cur = "";
+  text.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (cur && x.measureText(t).width > w) { out.push(cur); cur = wd; } else cur = t; });
+  out.push(cur); return out;
+};
+// dlTitle: the title a little smaller if that keeps it on one line (at least 20px), else at full size on more lines.
+window.dlTitle = function (x, text, w, size, font) {
+  var fits = function (f) { x.font = "700 " + f + "px " + font; return x.measureText(text).width <= w; }, f = size;
+  while (f > 20 && !fits(f)) f--;
+  if (!fits(f)) f = size;
+  x.font = "700 " + f + "px " + font;
+  return { size: f, lines: dlWrap(x, text, w), lh: Math.round(f * 1.2) };
+};
+// dlFoot: the source line (wrapped), a rule and the credit; "CC BY 4.0" takes its own line if the row is too wide.
+// h = the footer's height; draw(x, left, right, bottom).
+window.dlFoot = function (src, w, font) {
+  var m = document.createElement("canvas").getContext("2d"), parts = [["600", "#e9efe9", "Siebe Rozendal"], ["500", "#9fd8b5", "  ·  How To Solve A Disease?"], ["400", "#a7bdb2", "  ·  CC BY 4.0"]];
+  var size = function (f) { return parts.map(function (p) { m.font = p[0] + " " + f + "px " + font; return m.measureText(p[2]).width; }); };
+  m.font = "400 12.5px " + font;
+  var lines = dlWrap(m, src, w), cf = 15, cw = size(cf);
+  while (cw[0] + cw[1] > w && cf > 10) cw = size(--cf);
+  var ex = cw[0] + cw[1] + cw[2] > w ? 21 : 0;
+  return { h: 72 + ex + (lines.length - 1) * 16, draw: function (x, l, r, b) {
+    x.font = "400 12.5px " + font; x.fillStyle = "#7e978b";
+    lines.forEach(function (t, i) { x.fillText(t, l, b - 50 - ex - (lines.length - 1 - i) * 16); });
+    x.strokeStyle = "rgba(255,255,255,0.12)"; x.lineWidth = 1; x.beginPath(); x.moveTo(l, b - 40 - ex); x.lineTo(r, b - 40 - ex); x.stroke();
+    var cx = l;
+    parts.forEach(function (p, i) { var own = i === 2 && ex; x.font = p[0] + " " + cf + "px " + font; x.fillStyle = p[1];
+      x.fillText(own ? "CC BY 4.0" : p[2], own ? l : cx, b - 15 - (own ? 0 : ex)); cx += cw[i]; });
+  } };
+};
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
 // A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
@@ -1398,7 +1431,12 @@ window.srcHTML = function (t) {
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    var PAD = 24;
+    function headOf(width) {  // the header above the chart, fitted to its width
+      var m = document.createElement("canvas").getContext("2d"), t = title ? dlTitle(m, title, width, 27, FONT) : null;
+      m.font = "400 15px " + FONT; var s = sub ? dlWrap(m, sub, width) : [];
+      return { t: t, s: s, h: (t ? t.size + 9 + (t.lines.length - 1) * t.lh : 0) + (s.length ? 22 + (s.length - 1) * 20 : 0) + (t || s.length ? 8 : 0) };
+    }
     function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
       var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
       if (!src) return out;
@@ -1444,7 +1482,7 @@ window.srcHTML = function (t) {
           window.dispatchEvent(new Event("resize"));
           // second pass: charts that read --dl-extra grow by the height left over in the square
           ready = wait(450).then(function () {
-            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - headOf(root.offsetWidth).h - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
             if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
           });
         }
@@ -1452,7 +1490,7 @@ window.srcHTML = function (t) {
       };
       return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
     }).then(function (shot) {
-      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, hd = headOf(cw), head = hd.h, srcLines = srcWrap(cw);
       // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
       var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
         mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
@@ -1466,8 +1504,8 @@ window.srcHTML = function (t) {
       cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
       var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
       x.textBaseline = "alphabetic";
-      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
-      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      if (hd.t) { x.fillStyle = "#e9efe9"; x.font = "700 " + hd.t.size + "px " + FONT; hd.t.lines.forEach(function (l, i) { x.fillText(l, tx, ty + hd.t.size - 2 + i * hd.t.lh); }); ty += hd.t.size + 9 + (hd.t.lines.length - 1) * hd.t.lh; }
+      x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; hd.s.forEach(function (l, i) { x.fillText(l, tx, ty + 16 + i * 20); });
       x.drawImage(shot, ox, oy, cw, chh);
       var fy = (fmt === "square" ? oy + chh + foot : h);
       x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";

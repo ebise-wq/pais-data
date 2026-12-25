@@ -161,7 +161,8 @@
   alpha) adds a strip with the top of the same image, laid over it and shown only while pinned (`.stk-img`; set for the
   commercial trials chart). `--stick-top` puts them under the overview's sticky contents bar.
 - Download footer: when the credit row is wider than the chart ("As on screen" on a phone), "CC BY 4.0" moves to its own
-  line (v58). The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
+  line (v58). The scatter plots' own exporters do the same since v157: title, source and credit are fitted to the image's
+  width by `dlTitle()`, `dlWrap()` and `dlFoot()` in the page script; use these in any new exporter. The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
 - Scatter plot zoom (v103, user's request): every scatter plot (papers / trials vs burden, NIH / Horizon Europe funding vs
   burden, R&D output vs budget) zooms with the mouse wheel or a trackpad pinch over the plot and with a two-finger pinch on
