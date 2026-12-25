@@ -19,6 +19,7 @@ the `docs/` folder on `main`.
 | [`clinicaltrials/`](clinicaltrials/) | ClinicalTrials.gov pulls for 24 diseases, and the sponsor pull |
 | [`pubmed/`](pubmed/) | PubMed papers per year for 24 diseases |
 | [`gbd/`](gbd/) | GBD 2023 burden files (IHME) |
+| [`fda_guidance/`](fda_guidance/) | Do companies start more trials in a disease after FDA guidance? |
 | [`tools/`](tools/) | `build_catalog.py`, which builds the page in `docs/` and the catalog below |
 
 Each folder has its own README with methods, choices and caveats.

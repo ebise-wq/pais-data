@@ -1,0 +1,711 @@
+{
+ "uptake": {
+  "company, before to after": {
+   "n": 43,
+   "odds_ratio": 1.4583251941755835,
+   "lo": 1.0305510436701724,
+   "hi": 2.0069848408014055
+  },
+  "non-company, before to after": {
+   "n": 38,
+   "odds_ratio": 1.042459508632213,
+   "lo": 0.87910619594705,
+   "hi": 1.2961330825609048
+  },
+  "company change relative to non-company": {
+   "n": 33,
+   "odds_ratio": 0.9738322914902046,
+   "lo": 0.6785104549228499,
+   "hi": 1.3783256333324851
+  },
+  "company, years -5 to -3 vs -2 to -1 (trend before)": {
+   "n": 40,
+   "odds_ratio": 1.1418982240515079,
+   "lo": 0.9256232490312404,
+   "hi": 1.399445235879095
+  },
+  "company, years -2 to -1 vs after": {
+   "n": 40,
+   "odds_ratio": 1.3821338451318492,
+   "lo": 0.9457935631237909,
+   "hi": 1.9712667055299438
+  },
+  "company, before to after, without hepatitis C": {
+   "n": 42,
+   "odds_ratio": 1.2484592409632427,
+   "lo": 0.9798566891751017,
+   "hi": 1.6053138330968881
+  },
+  "company change relative to non-company, without hepatitis C": {
+   "n": 32,
+   "odds_ratio": 0.9823568818610363,
+   "lo": 0.6901604053301459,
+   "hi": 1.4136497782840614
+  }
+ },
+ "uptake_by_disease": {
+  "Community-acquired bacterial pneumonia": {
+   "company_early": "0/5",
+   "company_late": "0/7",
+   "company_y0": "0/2",
+   "company_post": "2/13",
+   "other_early": "0/0",
+   "other_late": "1/1",
+   "other_y0": "0/1",
+   "other_post": "1/6"
+  },
+  "Helicobacter pylori infection": {
+   "company_early": "0/0",
+   "company_late": "3/3",
+   "company_y0": "2/2",
+   "company_post": "5/7",
+   "other_early": "3/5",
+   "other_late": "1/5",
+   "other_y0": "1/1",
+   "other_post": "14/19"
+  },
+  "Irritable bowel syndrome": {
+   "company_early": "0/16",
+   "company_late": "2/11",
+   "company_y0": "3/7",
+   "company_post": "12/36",
+   "other_early": "0/3",
+   "other_late": "0/11",
+   "other_y0": "0/3",
+   "other_post": "2/16"
+  },
+  "Acute bacterial skin infections": {
+   "company_early": "0/13",
+   "company_late": "2/13",
+   "company_y0": "4/8",
+   "company_post": "14/21",
+   "other_early": "0/2",
+   "other_late": "0/3",
+   "other_y0": "0/1",
+   "other_post": "0/0"
+  },
+  "Chronic hepatitis C": {
+   "company_early": "2/62",
+   "company_late": "7/72",
+   "company_y0": "15/53",
+   "company_post": "216/300",
+   "other_early": "0/29",
+   "other_late": "0/22",
+   "other_y0": "0/11",
+   "other_post": "33/89"
+  },
+  "Hospital-acquired and ventilator-associated pneumonia": {
+   "company_early": "0/7",
+   "company_late": "0/1",
+   "company_y0": "0/0",
+   "company_post": "4/11",
+   "other_early": "1/4",
+   "other_late": "1/3",
+   "other_y0": "0/1",
+   "other_post": "1/11"
+  },
+  "Non-small cell lung cancer": {
+   "company_early": "95/174",
+   "company_late": "61/94",
+   "company_y0": "21/42",
+   "company_post": "129/298",
+   "other_early": "83/224",
+   "other_late": "40/116",
+   "other_y0": "23/42",
+   "other_post": "155/391"
+  },
+  "Complicated urinary tract infection": {
+   "company_early": "4/4",
+   "company_late": "3/5",
+   "company_y0": "5/5",
+   "company_post": "14/15",
+   "other_early": "0/1",
+   "other_late": "0/0",
+   "other_y0": "0/1",
+   "other_post": "0/3"
+  },
+  "Breast cancer (neoadjuvant pCR)": {
+   "company_early": "12/167",
+   "company_late": "3/89",
+   "company_y0": "2/46",
+   "company_post": "15/238",
+   "other_early": "49/360",
+   "other_late": "26/201",
+   "other_y0": "17/105",
+   "other_post": "69/665"
+  },
+  "Complicated intra-abdominal infection": {
+   "company_early": "4/5",
+   "company_late": "6/9",
+   "company_y0": "3/3",
+   "company_post": "6/9",
+   "other_early": "0/0",
+   "other_late": "0/0",
+   "other_y0": "0/0",
+   "other_post": "0/0"
+  },
+  "HIV prevention (microbicides, PrEP)": {
+   "company_early": "0/0",
+   "company_late": "0/1",
+   "company_y0": "0/0",
+   "company_post": "1/10",
+   "other_early": "6/12",
+   "other_late": "0/7",
+   "other_y0": "0/2",
+   "other_post": "7/19"
+  },
+  "Early Alzheimer's disease": {
+   "company_early": "2/89",
+   "company_late": "1/52",
+   "company_y0": "3/15",
+   "company_post": "15/122",
+   "other_early": "1/28",
+   "other_late": "0/24",
+   "other_y0": "0/12",
+   "other_post": "4/79"
+  },
+  "Rheumatoid arthritis": {
+   "company_early": "61/139",
+   "company_late": "40/92",
+   "company_y0": "19/47",
+   "company_post": "65/132",
+   "other_early": "2/14",
+   "other_late": "0/9",
+   "other_y0": "2/8",
+   "other_post": "6/34"
+  },
+  "HIV-1 treatment": {
+   "company_early": "38/69",
+   "company_late": "22/42",
+   "company_y0": "11/18",
+   "company_post": "41/77",
+   "other_early": "21/114",
+   "other_late": "14/69",
+   "other_y0": "7/33",
+   "other_post": "33/179"
+  },
+  "Pulmonary tuberculosis": {
+   "company_early": "2/5",
+   "company_late": "0/8",
+   "company_y0": "0/4",
+   "company_post": "4/16",
+   "other_early": "4/35",
+   "other_late": "2/23",
+   "other_y0": "3/14",
+   "other_post": "14/68"
+  },
+  "Uncomplicated gonorrhoea": {
+   "company_early": "1/1",
+   "company_late": "1/1",
+   "company_y0": "2/2",
+   "company_post": "1/2",
+   "other_early": "0/0",
+   "other_late": "0/0",
+   "other_y0": "1/1",
+   "other_post": "3/4"
+  },
+  "Migraine": {
+   "company_early": "6/14",
+   "company_late": "3/14",
+   "company_y0": "3/9",
+   "company_post": "30/86",
+   "other_early": "1/11",
+   "other_late": "1/5",
+   "other_y0": "0/5",
+   "other_post": "3/31"
+  },
+  "Alcohol use disorder": {
+   "company_early": "1/2",
+   "company_late": "0/4",
+   "company_y0": "1/3",
+   "company_post": "1/2",
+   "other_early": "19/37",
+   "other_late": "7/24",
+   "other_y0": "4/10",
+   "other_post": "24/87"
+  },
+  "Allergic rhinitis": {
+   "company_early": "32/80",
+   "company_late": "11/25",
+   "company_y0": "4/11",
+   "company_post": "12/32",
+   "other_early": "2/14",
+   "other_late": "3/6",
+   "other_y0": "2/6",
+   "other_post": "4/20"
+  },
+  "Nonallergic rhinitis": {
+   "company_early": "0/1",
+   "company_late": "0/0",
+   "company_y0": "0/0",
+   "company_post": "0/0",
+   "other_early": "0/0",
+   "other_late": "0/0",
+   "other_y0": "0/0",
+   "other_post": "1/1"
+  },
+  "Vulvovaginal candidiasis": {
+   "company_early": "0/4",
+   "company_late": "0/3",
+   "company_y0": "2/4",
+   "company_post": "7/14",
+   "other_early": "0/0",
+   "other_late": "0/0",
+   "other_y0": "0/0",
+   "other_post": "1/3"
+  },
+  "Recurrent herpes labialis": {
+   "company_early": "3/5",
+   "company_late": "1/3",
+   "company_y0": "1/2",
+   "company_post": "2/5",
+   "other_early": "0/0",
+   "other_late": "0/0",
+   "other_y0": "0/0",
+   "other_post": "0/0"
+  },
+  "Bacterial vaginosis": {
+   "company_early": "5/7",
+   "company_late": "3/7",
+   "company_y0": "2/2",
+   "company_post": "1/2",
+   "other_early": "0/3",
+   "other_late": "1/3",
+   "other_y0": "1/1",
+   "other_post": "0/6"
+  },
+  "Ulcerative colitis": {
+   "company_early": "23/44",
+   "company_late": "21/30",
+   "company_y0": "4/15",
+   "company_post": "54/94",
+   "other_early": "2/15",
+   "other_late": "4/12",
+   "other_y0": "3/5",
+   "other_post": "8/40"
+  },
+  "Low sexual interest or arousal in women": {
+   "company_early": "3/3",
+   "company_late": "1/4",
+   "company_y0": "1/1",
+   "company_post": "3/5",
+   "other_early": "0/2",
+   "other_late": "0/1",
+   "other_y0": "0/0",
+   "other_post": "1/4"
+  },
+  "Non-muscle-invasive bladder cancer": {
+   "company_early": "5/10",
+   "company_late": "5/7",
+   "company_y0": "1/3",
+   "company_post": "12/28",
+   "other_early": "1/4",
+   "other_late": "0/1",
+   "other_y0": "3/4",
+   "other_post": "8/28"
+  },
+  "Delayed graft function (kidney)": {
+   "company_early": "1/2",
+   "company_late": "4/5",
+   "company_y0": "0/0",
+   "company_post": "0/0",
+   "other_early": "2/4",
+   "other_late": "1/1",
+   "other_y0": "1/2",
+   "other_post": "1/4"
+  },
+  "RSV infection (antivirals, antibodies)": {
+   "company_early": "2/11",
+   "company_late": "1/9",
+   "company_y0": "1/7",
+   "company_post": "11/36",
+   "other_early": "0/1",
+   "other_late": "0/2",
+   "other_y0": "0/0",
+   "other_post": "0/1"
+  },
+  "Uncomplicated urinary tract infection": {
+   "company_early": "0/1",
+   "company_late": "1/1",
+   "company_y0": "1/2",
+   "company_post": "3/4",
+   "other_early": "0/0",
+   "other_late": "0/0",
+   "other_y0": "0/0",
+   "other_post": "0/2"
+  },
+  "Cytomegalovirus in transplantation": {
+   "company_early": "4/4",
+   "company_late": "3/4",
+   "company_y0": "0/0",
+   "company_post": "4/10",
+   "other_early": "4/10",
+   "other_late": "3/8",
+   "other_y0": "0/4",
+   "other_post": "17/30"
+  },
+  "Major depressive disorder": {
+   "company_early": "28/50",
+   "company_late": "24/34",
+   "company_y0": "16/26",
+   "company_post": "73/94",
+   "other_early": "28/39",
+   "other_late": "13/21",
+   "other_y0": "11/15",
+   "other_post": "51/97"
+  },
+  "Chronic hepatitis B": {
+   "company_early": "12/31",
+   "company_late": "7/26",
+   "company_y0": "5/10",
+   "company_post": "38/73",
+   "other_early": "2/15",
+   "other_late": "1/8",
+   "other_y0": "2/7",
+   "other_post": "11/32"
+  },
+  "Nonmetastatic castration-resistant prostate cancer": {
+   "company_early": "2/2",
+   "company_late": "0/0",
+   "company_y0": "0/0",
+   "company_post": "0/2",
+   "other_early": "0/2",
+   "other_late": "0/1",
+   "other_y0": "0/1",
+   "other_post": "0/5"
+  },
+  "NASH / MASH": {
+   "company_early": "5/36",
+   "company_late": "8/27",
+   "company_y0": "9/32",
+   "company_post": "35/95",
+   "other_early": "1/16",
+   "other_late": "0/9",
+   "other_y0": "0/14",
+   "other_post": "15/60"
+  },
+  "Eosinophilic oesophagitis": {
+   "company_early": "1/6",
+   "company_late": "3/3",
+   "company_y0": "0/1",
+   "company_post": "11/19",
+   "other_early": "2/5",
+   "other_late": "1/1",
+   "other_y0": "0/1",
+   "other_post": "2/2"
+  },
+  "Smoking cessation": {
+   "company_early": "2/5",
+   "company_late": "1/3",
+   "company_y0": "1/3",
+   "company_post": "9/13",
+   "other_early": "21/34",
+   "other_late": "9/27",
+   "other_y0": "6/17",
+   "other_post": "23/56"
+  },
+  "ADHD": {
+   "company_early": "14/27",
+   "company_late": "14/22",
+   "company_y0": "4/9",
+   "company_post": "11/18",
+   "other_early": "8/14",
+   "other_late": "2/5",
+   "other_y0": "0/4",
+   "other_post": "3/14"
+  },
+  "Fabry disease": {
+   "company_early": "2/7",
+   "company_late": "0/8",
+   "company_y0": "0/1",
+   "company_post": "1/17",
+   "other_early": "0/0",
+   "other_late": "0/0",
+   "other_y0": "0/0",
+   "other_post": "1/1"
+  },
+  "Chronic hepatitis D": {
+   "company_early": "3/8",
+   "company_late": "0/3",
+   "company_y0": "1/1",
+   "company_post": "9/15",
+   "other_early": "3/3",
+   "other_late": "1/1",
+   "other_y0": "0/0",
+   "other_post": "1/3"
+  },
+  "Acute myeloid leukaemia": {
+   "company_early": "30/74",
+   "company_late": "19/53",
+   "company_y0": "9/27",
+   "company_post": "35/92",
+   "other_early": "62/159",
+   "other_late": "42/126",
+   "other_y0": "15/59",
+   "other_post": "126/316"
+  },
+  "Muscle-invasive bladder cancer, adjuvant": {
+   "company_early": "1/5",
+   "company_late": "7/7",
+   "company_y0": "3/4",
+   "company_post": "3/14",
+   "other_early": "3/23",
+   "other_late": "3/23",
+   "other_y0": "1/16",
+   "other_post": "13/65"
+  },
+  "Kidney cancer, adjuvant": {
+   "company_early": "2/2",
+   "company_late": "0/1",
+   "company_y0": "0/0",
+   "company_post": "1/3",
+   "other_early": "1/3",
+   "other_late": "0/3",
+   "other_y0": "0/1",
+   "other_post": "4/19"
+  },
+  "Dry eye disease": {
+   "company_early": "23/44",
+   "company_late": "29/38",
+   "company_y0": "15/21",
+   "company_post": "41/75",
+   "other_early": "1/10",
+   "other_late": "2/6",
+   "other_y0": "5/13",
+   "other_post": "4/17"
+  },
+  "Chemotherapy-induced nausea and vomiting": {
+   "company_early": "0/2",
+   "company_late": "0/1",
+   "company_y0": "1/1",
+   "company_post": "3/5",
+   "other_early": "7/18",
+   "other_late": "6/12",
+   "other_y0": "3/7",
+   "other_post": "8/18"
+  },
+  "Chronic rhinosinusitis with nasal polyps": {
+   "company_early": "12/15",
+   "company_late": "3/6",
+   "company_y0": "2/5",
+   "company_post": "21/35",
+   "other_early": "2/7",
+   "other_late": "1/5",
+   "other_y0": "0/2",
+   "other_post": "0/6"
+  },
+  "Bowel cleansing for colonoscopy": {
+   "company_early": "12/17",
+   "company_late": "3/4",
+   "company_y0": "1/2",
+   "company_post": "7/8",
+   "other_early": "1/9",
+   "other_late": "1/2",
+   "other_y0": "0/0",
+   "other_post": "0/8"
+  },
+  "Crohn's disease": {
+   "company_early": "17/46",
+   "company_late": "9/24",
+   "company_y0": "5/8",
+   "company_post": "27/50",
+   "other_early": "3/22",
+   "other_late": "3/20",
+   "other_y0": "0/4",
+   "other_post": "3/24"
+  },
+  "Clostridioides difficile infection": {
+   "company_early": "6/9",
+   "company_late": "2/4",
+   "company_y0": "0/1",
+   "company_post": "4/5",
+   "other_early": "5/16",
+   "other_late": "4/9",
+   "other_y0": "1/2",
+   "other_post": "6/8"
+  },
+  "Neovascular macular degeneration": {
+   "company_early": "31/52",
+   "company_late": "16/31",
+   "company_y0": "10/18",
+   "company_post": "27/43",
+   "other_early": "2/6",
+   "other_late": "2/6",
+   "other_y0": "1/1",
+   "other_post": "1/2"
+  },
+  "Diabetes (efficacy endpoints)": {
+   "company_early": "86/158",
+   "company_late": "66/97",
+   "company_y0": "46/65",
+   "company_post": "94/183",
+   "other_early": "19/146",
+   "other_late": "15/91",
+   "other_y0": "8/57",
+   "other_post": "16/110"
+  },
+  "Cushing's syndrome": {
+   "company_early": "1/4",
+   "company_late": "0/2",
+   "company_y0": "1/2",
+   "company_post": "0/0",
+   "other_early": "1/1",
+   "other_late": "0/0",
+   "other_y0": "0/0",
+   "other_post": "1/5"
+  },
+  "Graft-versus-host disease": {
+   "company_early": "18/26",
+   "company_late": "6/9",
+   "company_y0": "8/8",
+   "company_post": "11/19",
+   "other_early": "32/64",
+   "other_late": "17/37",
+   "other_y0": "6/25",
+   "other_post": "26/49"
+  }
+ },
+ "with_influenza_and_acne": {
+  "n": 62,
+  "planned_weights": {
+   "ratio": 1.0860491450056773,
+   "lo": 0.9039238995758078,
+   "hi": 1.273218849400712
+  },
+  "weights_from_before": {
+   "ratio": 0.9585243873416973,
+   "lo": 0.7644500337240839,
+   "hi": 1.1769216204480761,
+   "placebo_mean": 0.9678423699213292,
+   "p": 0.8875
+  },
+  "added": {
+   "Influenza": {
+    "pre": 9,
+    "post": 41,
+    "ratio": 3.280630439215001,
+    "lo": 1.1899848441575818,
+    "hi": 9.044263153051386
+   },
+   "Acne vulgaris": {
+    "pre": 78,
+    "post": 16,
+    "ratio": 0.17713106820295724,
+    "lo": 0.12017427779236682,
+    "hi": 0.26108262016710515
+   }
+  }
+ },
+ "small_diseases": {
+  "n": 11,
+  "pre": 24,
+  "post": 40,
+  "expected": 25.638563810987147,
+  "range": [
+   9.0,
+   49.0
+  ],
+  "p": 0.153,
+  "rows": [
+   {
+    "name": "Helicobacter pylori infection",
+    "pre": 3,
+    "post": 7,
+    "expected": 3.4,
+    "comparisons": 44,
+    "share_with_none": 0.18
+   },
+   {
+    "name": "HIV prevention (microbicides, PrEP)",
+    "pre": 1,
+    "post": 10,
+    "expected": 1.5,
+    "comparisons": 239,
+    "share_with_none": 0.58
+   },
+   {
+    "name": "ME/CFS",
+    "pre": 3,
+    "post": 0,
+    "expected": 4.0,
+    "comparisons": 70,
+    "share_with_none": 0.26
+   },
+   {
+    "name": "Uncomplicated gonorrhoea",
+    "pre": 2,
+    "post": 2,
+    "expected": 2.3,
+    "comparisons": 100,
+    "share_with_none": 0.37
+   },
+   {
+    "name": "Nonallergic rhinitis",
+    "pre": 1,
+    "post": 0,
+    "expected": 1.2,
+    "comparisons": 231,
+    "share_with_none": 0.56
+   },
+   {
+    "name": "Uncomplicated urinary tract infection",
+    "pre": 2,
+    "post": 4,
+    "expected": 1.9,
+    "comparisons": 110,
+    "share_with_none": 0.45
+   },
+   {
+    "name": "Nonmetastatic castration-resistant prostate cancer",
+    "pre": 2,
+    "post": 2,
+    "expected": 2.1,
+    "comparisons": 128,
+    "share_with_none": 0.38
+   },
+   {
+    "name": "Haemorrhoids",
+    "pre": 2,
+    "post": 5,
+    "expected": 1.8,
+    "comparisons": 112,
+    "share_with_none": 0.4
+   },
+   {
+    "name": "Kidney cancer, adjuvant",
+    "pre": 3,
+    "post": 3,
+    "expected": 3.2,
+    "comparisons": 57,
+    "share_with_none": 0.14
+   },
+   {
+    "name": "Chemotherapy-induced nausea and vomiting",
+    "pre": 3,
+    "post": 5,
+    "expected": 2.4,
+    "comparisons": 57,
+    "share_with_none": 0.25
+   },
+   {
+    "name": "Rabies post-exposure antibodies",
+    "pre": 2,
+    "post": 2,
+    "expected": 2.0,
+    "comparisons": 112,
+    "share_with_none": 0.33
+   }
+  ]
+ },
+ "early_leave_one_out": {
+  "all": 1.43442177308877,
+  "lowest": [
+   1.3077139677809608,
+   "Male hypogonadism"
+  ],
+  "highest": [
+   1.5256117345372566,
+   "HIV-1 treatment"
+  ]
+ }
+}

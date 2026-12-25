@@ -1060,6 +1060,57 @@
           "script": "country/profiles.py"
         }
       ]
+    },
+    {
+      "id": "fda-guidance",
+      "hidden": true,
+      "title": "Do companies start more trials after FDA guidance?",
+      "folder": "fda_guidance/",
+      "readme": "fda_guidance/README.md",
+      "finding": "Company trials in 60 diseases before and after the FDA published guidance on developing drugs for them, compared with similar diseases without guidance. No change was found; the study could miss an effect smaller than about 25–30%.",
+      "charts": [
+        {
+          "file": "fda_guidance/around_guidance.png",
+          "title": "Company trials around FDA guidance",
+          "caption": "60 diseases against similar diseases without guidance, year by year.",
+          "script": "fda_guidance/plot.py",
+          "solid": true
+        },
+        {
+          "file": "fda_guidance/by_disease.png",
+          "title": "Company trials after FDA guidance, by disease",
+          "caption": "Change in company trials relative to similar diseases without guidance, with 95% ranges.",
+          "script": "fda_guidance/plot.py",
+          "solid": true
+        }
+      ],
+      "data": [
+        {
+          "file": "fda_guidance/guidance.csv",
+          "about": "The 72 guidance documents: date, earlier guidance, what they say about endpoints, and the search terms used to find trials.",
+          "script": "fda_guidance/README.md"
+        },
+        {
+          "file": "fda_guidance/per_disease.csv",
+          "about": "One row per disease: company trials before and after, the change relative to similar diseases, and the share of trials using the named endpoint.",
+          "script": "fda_guidance/analyse.py"
+        },
+        {
+          "file": "fda_guidance/results.json",
+          "about": "The planned results.",
+          "script": "fda_guidance/analyse.py"
+        },
+        {
+          "file": "fda_guidance/checks.json",
+          "about": "Checks added after the first results: corrected weights, trials with a US site, a planted effect.",
+          "script": "fda_guidance/checks.py"
+        },
+        {
+          "file": "fda_guidance/more_checks.json",
+          "about": "Use of the named endpoint, two forgotten diseases, and the smallest diseases.",
+          "script": "fda_guidance/more_checks.py"
+        }
+      ]
     }
   ],
   "topics": [

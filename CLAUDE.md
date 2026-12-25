@@ -516,6 +516,10 @@
   --correct, shortfalls.py, burden_countries/analyse.py, nih_funding/analyse.py, horizon_europe/analyse.py,
   sex/analyse_sex.py, expanded/ictrp/analyse_ictrp.py, sponsor_class.py + sponsor_summary.py + sponsor_charts.py, rebuild.
 
+## FDA guidance study (2026-12-25)
+- `fda_guidance/`: do companies start more trials in a disease after FDA guidance? The user asked for it in chat; hidden in `catalog.json` (`fda-guidance`) until
+  they decide whether it goes on the site. The plan was committed before the data; checks added later are marked as such in the README. Keep it that way.
+
 ## Video explainers (parked, user 2026-12-23)
 - Two planned: ME/CFS neglect for people who know nothing about it (first), then the most neglected diseases in R&D. Vertical
   (TikTok, Reels). Not a priority: the website launch comes first. A first draft (2026-12-22) was not kept.

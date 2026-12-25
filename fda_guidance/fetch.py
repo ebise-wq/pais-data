@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATE = os.environ.get("PULL_DATE", datetime.date.today().isoformat())
 API = "https://clinicaltrials.gov/api/v2/studies"
 FIELDS = ("NCTId,BriefTitle,Condition,StartDate,Phase,LeadSponsorName,LeadSponsorClass,DesignPrimaryPurpose,"
-          "ConditionMeshTerm,ConditionAncestorTerm,PrimaryOutcomeMeasure,PrimaryOutcomeTimeFrame,EnrollmentCount")
+          "ConditionMeshTerm,ConditionAncestorTerm,PrimaryOutcomeMeasure,PrimaryOutcomeTimeFrame,EnrollmentCount,LocationCountry")
 
 
 def get(p):
@@ -38,6 +38,7 @@ def quarter(a):
                             p=de.get("phases", []), s=sp.get("name", ""), k=sp.get("class", ""),
                             pu=de.get("designInfo", {}).get("primaryPurpose", ""), n=de.get("enrollmentInfo", {}).get("count"),
                             m=[x["term"] for x in b.get("meshes", [])], a=[x["term"] for x in b.get("ancestors", [])],
+                            us=any(l.get("country") == "United States" for l in s.get("contactsLocationsModule", {}).get("locations", [])),
                             o=" || ".join(o.get("measure", "") + " [" + o.get("timeFrame", "") + "]" for o in
                                           s.get("outcomesModule", {}).get("primaryOutcomes", []))[:3000]))
         tok = d.get("nextPageToken")
