@@ -104,8 +104,10 @@ function pick() {
   list();
 }
 function list() {
-  const t = q("#py-q").value.trim().toLowerCase();
-  const hits = all.filter((d) => !t || d.toLowerCase().includes(t) || name(d).toLowerCase().includes(t));
+  // accents and apostrophe style don't matter: "sjogren" and "Sjögren’s" both find Sjögren's
+  const fold = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[‘’]/g, "'");
+  const t = fold(q("#py-q").value.trim());
+  const hits = all.filter((d) => !t || fold(d).includes(t) || fold(name(d)).includes(t));
   q("#py-list").innerHTML = hits.map((d) => `<button type="button" data-add="${esc(d)}" aria-pressed="${S.on.includes(d)}"><span>${esc(name(d))}</span>` +
     `<small>${dalys[d] != null ? fmtD(dalys[d]) + " DALYs" : "no GBD estimate"}</small></button>`).join("") ||
     `<p style="padding:0.4rem 0.8rem;color:var(--faint);margin:0">No match</p>`;
