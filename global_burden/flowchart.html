@@ -2,7 +2,7 @@
      (overview.html); tools/build_catalog.py puts this file in place of their "include" comment. window.gmeFlow(el, V, o)
      draws it into el. V holds [5th percentile, median, 95th percentile] for each box (A classic ME, R1 and R2 the two
      post-COVID routes, LC all long COVID, B post-COVID ME as used, cases, daly), V.crit the criteria and V.merge the label
-     of the post-COVID box. o.link(target) gives the attributes that make a box a link (target: a section or step id of the
+     of the post-COVID box. With V.pop (world population) the boxes show % of the population, and DALYs per 100,000 people. o.link(target) gives the attributes that make a box a link (target: a section or step id of the
      model page), o.tag the element for links ("a" or "div"), o.title and o.sub an optional heading (both pages put theirs in the panel instead, so the download button sits beside it). The adjustments are folded;
      a tap unfolds them. Classes start with gfl-. -->
 <style>
@@ -59,11 +59,13 @@
 window.gmeFlow = window.gmeFlow || function (el, V, o) {
   const f1 = x => x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(x < 1 ? 2 : 1);
   const fr = x => x >= 10 ? x.toFixed(0) : x.toFixed(1);
-  const M = v => f1(v / 1e6) + "M", RG = v => `${fr(v[0] / 1e6)}–${fr(v[2] / 1e6)}M`;
+  const p = x => (100 * x / V.pop).toFixed(100 * x / V.pop < 1 ? 2 : 1), n = x => Math.round(1e5 * x / V.pop).toLocaleString("en");
+  const M = (v, d) => !V.pop ? f1(v / 1e6) + "M" : d ? n(v) : p(v) + "%";
+  const RG = (v, d) => !V.pop ? `${fr(v[0] / 1e6)}–${fr(v[2] / 1e6)}M` : d ? `${n(v[0])}–${n(v[2])}` : `${p(v[0])}–${p(v[2])}%`;
   const tag = o.tag || "div";
   const box = (cls, go, head, body, v, unit) => {
     const t = go ? tag : "div", at = go ? o.link(go) : "";
-    return `<${t} class="fb ${cls}"${at}${cls.includes("tg") ? ' tabindex="0" role="button"' : ""}>${head ? `<div class="fh">${head}</div>` : ""}${body ? `<div class="fx">${body}</div>` : ""}${v ? `<div class="fv">${M(v[1])}${unit ? ` <span class="fr">${unit}</span>` : ""}</div><div class="fr">${RG(v)}</div>` : ""}</${t}>`;
+    return `<${t} class="fb ${cls}"${at}${cls.includes("tg") ? ' tabindex="0" role="button"' : ""}>${head ? `<div class="fh">${head}</div>` : ""}${body ? `<div class="fx">${body}</div>` : ""}${v ? `<div class="fv">${M(v[1], unit)}${unit ? ` <span class="fr">${unit}</span>` : ""}</div><div class="fr">${RG(v, unit)}</div>` : ""}</${t}>`;
   };
   if (!el._gflOpen) el._gflOpen = new Set();
   const OPEN = el._gflOpen;
@@ -93,7 +95,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
     ${join("M50 0V26M150 0V11H250V0M200 11V26")}
     <div class="gfl-mid">${line}${box("res b in", "routes", V.merge, "", V.B)}</div>
     ${join("M50 0V11H200V0M75 11V26")}
-    <div class="gfl-fin">${box("res tot in", "dalys", "People with ME/CFS", "", V.cases)}${box("res tot right", "dalys", "Disease burden", "health lost + early death", V.daly, "DALYs")}</div>`;
+    <div class="gfl-fin">${box("res tot in", "dalys", "People with ME/CFS", "", V.cases)}${box("res tot right", "dalys", "Disease burden", "health lost + early death", V.daly, V.pop ? "DALYs per 100,000" : "DALYs")}</div>`;
   if (!el._gflBound) {
     el._gflBound = true;
     const toggle = f => { const fa = f.querySelector("[data-fcol]"), col = fa.dataset.fcol; OPEN.has(col) ? OPEN.delete(col) : OPEN.add(col); fa.classList.toggle("open", OPEN.has(col)); };
