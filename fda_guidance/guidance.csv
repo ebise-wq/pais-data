@@ -30,7 +30,7 @@ COLDS,Recurrent herpes labialis,2016-07-01,2000,1,0,herpes labialis|cold sore,,d
 BV,Bacterial vaginosis,2016-07-14,1998,1,0,bacterial vaginosis,,cure
 UC,Ulcerative colitis,2016-08-08,,1,0,ulcerative colitis,,remission
 HSDD,Low sexual interest or arousal in women,2016-10-26,2000,1,0,hypoactive sexual|sexual arousal disorder|female sexual|sexual interest,,satisf|satisfying|desire
-NMIBC,Non-muscle-invasive bladder cancer,2016-11-18,,1,1,"non-?muscle.{0,3}invasive|superficial bladder|bcg.{0,20}(unrespons|refract)|carcinoma in situ of (the )?bladder|nmibc",,complete respon|\bcr\b
+NMIBC,Non-muscle-invasive bladder cancer,2016-11-18,,1,1,"non[- ]?muscle.{0,3}invasive|superficial bladder|bcg.{0,20}(unrespons|refract)|carcinoma in situ of (the )?bladder|nmibc",,complete respon|\bcr\b
 DGF,Delayed graft function (kidney),2017-03-23,,1,0,delayed graft,,dialysis|delayed graft
 RSV,"RSV infection (antivirals, antibodies)",2017-10-12,,1,0,respiratory syncytial|\brsv\b,vaccin,lower respiratory|lrti|medically attended|time to
 MHH,Male hypogonadism,2018-01-03,,0,0,hypogonad|low testosterone|testosterone deficien,female|prostate,
@@ -54,11 +54,11 @@ ICBPS,Interstitial cystitis / bladder pain,2019-12-05,,0,0,interstitial cystitis
 HEMOR,Haemorrhoids,2019-12-09,,0,0,ha?emorrhoid,,
 MPS3,Sanfilippo syndrome (MPS III),2020-02-05,,0,0,"sanfilippo|mucopolysaccharidosis.{0,8}\biii|mps.{0,2}iii",,
 AML,Acute myeloid leukaemia,2020-08-13,,1,1,acute myel(oid|ogenous|oblastic|ocytic)|\baml\b,,overall survival|complete (response|remission)|event[- ]free
-BLADJ,"Muscle-invasive bladder cancer, adjuvant",2020-10-02,,1,1,"(muscle[- ]invasive|adjuvant).{0,60}(bladder|urothelial)|(bladder|urothelial).{0,60}(adjuvant|muscle[- ]invasive)",non-?muscle,disease[- ]free|event[- ]free
+BLADJ,"Muscle-invasive bladder cancer, adjuvant",2020-10-02,,1,1,"(muscle[- ]invasive|adjuvant).{0,60}(bladder|urothelial)|(bladder|urothelial).{0,60}(adjuvant|muscle[- ]invasive)",non[- ]?muscle,disease[- ]free|event[- ]free
 RCCADJ,"Kidney cancer, adjuvant",2020-10-02,,1,1,"adjuvant.{0,60}(renal|kidney)|(renal|kidney).{0,60}adjuvant",,disease[- ]free
 DRYEYE,Dry eye disease,2020-12-17,,1,0,dry eye|keratoconjunctivitis sicca,,schirmer|stain
 CINV,Chemotherapy-induced nausea and vomiting,2021-05-19,,1,0,"(chemo|cancer).{0,40}(nausea|vomit|emesis)|\bcinv\b",,complete respon|no (vomiting|eme)
-RABIES,Rabies post-exposure antibodies,2021-07-29,,,,rabies,,
+RABIES,Rabies post-exposure antibodies,2021-07-29,,,,rabies,vaccin|vero|imovax,
 MAC,MAC lung disease,2021-09-29,,0,0,mycobacterium avium|nontubercul|non-tubercul,,
 CRSWNP,Chronic rhinosinusitis with nasal polyps,2021-12-10,,1,0,nasal polyp,,polyp score|nps|congestion
 BOWEL,Bowel cleansing for colonoscopy,2021-12-13,,1,0,bowel (prep|cleans)|colon cleans|colonoscopy,,cleans|successful
@@ -66,7 +66,7 @@ CELIAC,Coeliac disease,2022-04-15,,0,0,co?eliac,,
 CROHN,Crohn's disease,2022-04-29,,1,0,crohn,,endoscop
 CDIFF,Clostridioides difficile infection,2022-10-28,,1,0,difficile,vaccin,recurr|clinical (cure|respon)|sustained
 ACRO,Acromegaly,2023-01-30,,,,acromegal,,
-LYME,Early Lyme disease,2023-02-01,,1,0,lyme,vaccin,
+LYME,Early Lyme disease,2023-02-01,,1,0,\blyme\b|borreli,vaccin,
 NAMD,Neovascular macular degeneration,2023-02-27,,1,0,"(wet|neovascular|exudative).{0,30}(macular|amd)|(macular|amd).{0,30}(wet|neovascular|exudative)|namd",,bcva|visual acuity
 T2D,Diabetes (efficacy endpoints),2023-05-26,2008,1,1,diabet,foot|neuropath|nephropath|retinopath|macular|kidney|ulcer|gastropar|gestational,a1c
 CUSH,Cushing's syndrome,2023-09-08,,1,1,cushing,,ufc|urinary free cortisol

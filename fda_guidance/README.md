@@ -49,3 +49,10 @@ without infections; leaving out one disease at a time; a Poisson model, which co
 
 **What would count as an answer.** Only question 1 is the main test. Everything else is a clue, whatever its p-value.
 All results are reported, including null ones, with the smallest effect the study could have detected.
+
+## Changes after the plan, before any result was seen
+- Four disease filters were corrected after reading sample trial titles, without dates ("lyme" matched "polymerase"; "non
+  muscle" with a space was missed; rabies was mostly vaccine trials).
+- Vaccine trials are left out everywhere (title contains "vaccin" or "immunogenic"), as the guidance list has no vaccines.
+- "General terms" also covers every MeSH term with 8 or more narrower terms under it in these trials.
+- A second placebo test picks stand-in diseases of the same size as the guided ones; the plan had only the random pick.
