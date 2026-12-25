@@ -14,7 +14,7 @@ Columns: `studies` = all registered studies (any type); `interventional` = trial
 Limits: ClinicalTrials.gov only (no EU CTR, ISRCTN, ChiCTR etc.). Regex filtering is
 imperfect in both directions. 35 studies are counted under both ME/CFS and long COVID.
 
-`per_year_interactive.html`: the interactive chart on the catalog page ("Papers and trials per year,
+`per_year_interactive.html`: the interactive chart on the catalog page ("Papers and drug trials per year,
 184 diseases"). Since 2026-12-17 it reads one file, `../expanded/per_year_*.csv` (from `../expanded/fetch_per_year.py`,
 all pulled on one date): the 173 diseases of the burden comparison, ME/CFS, long COVID and the nine conditions below,
 with the searches and the weighted trial counting of the 2021–2025 charts (a trial whose title names the disease counts
@@ -28,6 +28,24 @@ Gulf War illness, Sjögren's, lupus, celiac disease, IBS, post-treatment Lyme an
 they have no DALYs. It shows 1996–2025, since 2026 is a partial year. The chart opens on a linear scale (v3, at the
 user's request); log is a button away. Until 2026-12-17 it showed 131 diseases with raw trial counts, from this
 folder's 24-disease files (8 Nov) and `../expanded/per_year_2026-11-26.csv` (26 Nov).
+
+Drug trials (v156, 2026-12-25): the chart's trials view shows drug trials instead of all interventional trials (column
+`trials_drug`; `fetch_per_year.py --drug`). Drug trial = a DRUG, BIOLOGICAL or GENETIC intervention, as in this folder's
+other counts, any phase. Weights and related topics as before, but a related topic counts only its drug trials, weighted
+by the on-topic share among the drug trials of its hand-labelled sample (the whole sample's share if it holds fewer than
+10; rule set before counting). Trials were pulled again on 2026-12-25; counting all trials in that pull gives 199,454
+against 199,442 in the 17 December table. Papers are still from 17 December. The register's labels are the sponsor's own,
+so some supplements are filed as drugs. Weighted totals, 2021–2025:
+
+| | All trials | Drug trials |
+|---|---|---|
+| Osteoarthritis | 1,880 | 566 |
+| Long COVID | 568 | 156 |
+| Schizophrenia | 506 | 203 |
+| Epilepsy | 407 | 144 |
+| Fibromyalgia | 269 | 46 |
+| Sjögren's | 70 | 54 |
+| ME/CFS | 62 | 13 |
 
 `trials_per_year_*.csv` (from `trials_per_year.py`): interventional studies per start year,
 1996–2026. Registration only became expected in 2005 (ICMJE) and required for many US trials

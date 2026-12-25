@@ -69,6 +69,7 @@ ME/CFS has **13.6× fewer papers** and **7.9× fewer trials** than the trend lin
 - Burden: years of healthy life lost to illness and early death, called DALYs (Global Burden of Disease study, GBD 2023).
 - Diseases: every named disease in GBD whose burden can be compared between countries.
 - Trend line: goes through the 130 diseases common worldwide. The other 43 are found mainly in low-income regions. In the legend you can pick the line through all 173.
+- Drug trials: trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out.
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added for 99 diseases. Valve surgery, for example, counts towards valvular heart disease. A sample was read to see what share is about the disease, and only that share is added.
 - ME/CFS: includes ME/CFS after COVID-19. The 90% range is 9.5–19.2× for papers and 4.8–12.6× for trials.
@@ -425,9 +426,9 @@ Page: https://data.howtosolveadisease.org/framing.html
 
 Notes: [`framing/README.md`](framing/README.md)
 
-### Papers and trials per year, 184 diseases
+### Papers and drug trials per year, 184 diseases
 
-See how many papers and trials each disease got per year, from 1996 to 2025. **Search and add diseases** to compare them.
+See how many papers and drug trials each disease got per year, from 1996 to 2025. **Search and add diseases** to compare them.
 
 The chart starts with ME/CFS and three long-term conditions of similar burden: **schizophrenia, epilepsy and osteoarthritis**.
 
@@ -442,7 +443,7 @@ Page: https://data.howtosolveadisease.org/sources.html
 |---|---|---|
 | [`clinicaltrials/counts_2026-11-08.csv`](clinicaltrials/counts_2026-11-08.csv) | Study counts for 24 diseases: all studies, trials, randomised, drug, phase and industry-led. | 24 |
 | [`clinicaltrials/trials_per_year_2026-11-08.csv`](clinicaltrials/trials_per_year_2026-11-08.csv) | Interventional trials per start year, 1996–2026, for 24 diseases. | 24 |
-| [`expanded/per_year_2026-12-17.csv`](expanded/per_year_2026-12-17.csv) | Papers and trials per year, 1996–2025, for every disease of the burden comparison (173), ME/CFS, Long Covid and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts, plus the research found under related terms (papers_related, trials_related) since 2026-12-18. | 5,520 |
+| [`expanded/per_year_2026-12-17.csv`](expanded/per_year_2026-12-17.csv) | Papers and trials per year, 1996–2025, for every disease of the burden comparison (173), ME/CFS, Long Covid and nine conditions without a GBD estimate: trials weighted (and raw), with the searches of the 2021–2025 counts, plus the research found under related terms (papers_related, trials_related) since 2026-12-18. The chart shows drug trials (trials_drug, pulled 2026-12-25). | 5,520 |
 | [`clinicaltrials/nct_ids_2026-11-08.json`](clinicaltrials/nct_ids_2026-11-08.json) | The trial IDs (NCT numbers) selected for each of the 24 diseases. | 24 |
 | [`pubmed/pubs_per_year_long_2026-11-08.csv`](pubmed/pubs_per_year_long_2026-11-08.csv) | Papers per year with the disease in the title, 1996–2026, for 24 diseases, plus publication-date and MeSH counts. | 744 |
 | [`pubmed/queries_2026-11-08.csv`](pubmed/queries_2026-11-08.csv) | The exact PubMed search string for each disease. | 24 |
