@@ -361,6 +361,11 @@
   this rule, €32.6M with a share per listed aim, preferred).
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
+- Papers and drug trials per year (v156, user's request: "interventional trials replaced by drug trials"): the trials view
+  of `clinicaltrials/per_year_interactive.html` shows `trials_drug` (drug, biologic or gene therapy, any phase, weighted),
+  added to `expanded/per_year_2026-12-17.csv` by `fetch_per_year.py --drug <csv>`; run that after any rerun of
+  `fetch_per_year.py`, which writes the table without these columns. The trials-vs-burden scatterplot and the
+  shortfall lists still count all interventional trials.
 - Topics (v82–83, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
   title, lead, sections): How much research is there? (first since v88: the papers scatter is the user's flagship chart) / How many
   people have it? / How much funding does each disease get? (v84) / What kind of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The

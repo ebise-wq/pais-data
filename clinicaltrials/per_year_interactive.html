@@ -1,7 +1,7 @@
 <!-- Interactive "papers and trials per year" chart for the catalog pages.
      tools/build_catalog.py inserts this into docs/index.html and docs/sources.html, replacing
      __DATA__ with {"more": expanded/per_year_*.csv (every disease of the burden chart, ME/CFS, long COVID and nine
-     conditions without a GBD estimate; trials weighted; since 2026-12-17), "burden": expanded/burden_interactive_2021-2025.json
+     conditions without a GBD estimate; since v156 the trials view shows drug trials, column trials_drug, weighted), "burden": expanded/burden_interactive_2021-2025.json
      (DALYs, incl. ME/CFS and long COVID).
      Colours and fonts come from the page's tokens. Classes and ids start with py-. -->
 <style>
@@ -12,6 +12,7 @@
 .py-seg button { font: 500 0.9rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px;
   padding: 0.3rem 0.85rem; cursor: pointer; }
 .py-seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 560px) { .py-bar { gap: 0.4rem; } .py-seg button { font-size: 0.8rem; padding: 0.3rem 0.55rem; } }
 .py-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0.1rem 0 0.15rem; }
 .py-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.5rem; }
 .py-plot { position: relative; width: 100%; min-height: 280px; }
@@ -47,10 +48,10 @@
 .py button:focus-visible { outline: 2px solid var(--sunset); outline-offset: 2px; }
 </style>
 <div class="py" id="py">
-  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023; ME/CFS and long COVID: Rozendal, 2026. ME/CFS burden model." data-dl-ver="v15" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.">
+  <div class="py-card" data-dl="papers-trials-per-year" data-dl-skip=".py-bar,.py-pick-h,.py-pick,.py-add,.py-tip" data-dl-source="PubMed, ClinicalTrials.gov; DALYs: GBD 2023; ME/CFS and long COVID: Rozendal, 2026. ME/CFS burden model." data-dl-ver="v16" data-foot-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model.">
     <div class="py-bar">
       <div class="py-seg" role="group" aria-label="Measure" data-k="m">
-        <button type="button" data-v="papers" aria-pressed="true">Papers</button><button type="button" data-v="trials" aria-pressed="false">Trials</button>
+        <button type="button" data-v="papers" aria-pressed="true">Papers</button><button type="button" data-v="trials" aria-pressed="false">Drug trials</button>
       </div>
       <div class="py-seg" role="group" aria-label="Scale" data-k="log">
         <button type="button" data-v="1" aria-pressed="false">Log scale</button><button type="button" data-v="0" aria-pressed="true">Linear</button>
@@ -81,8 +82,8 @@ const SHORT = { "All ME/CFS (classic + post-COVID)": "ME/CFS", "Long COVID, incl
   "Fatty liver disease (NAFLD/MASLD)": "Fatty liver disease", "Interstitial lung disease & sarcoidosis": "Interstitial lung disease" };
 const dalys = {}; D.burden.rows.forEach((r) => { dalys[r.label] = r.d; });
 const series = {}, put = (d, k, i, v) => { const s = series[d] = series[d] || { papers: YEARS.map(() => null), trials: YEARS.map(() => null) }; s[k][i] = v; };
-// trials: weighted counts (a trial listing several conditions counts a share for each); empty = no figure (measles)
-D.more.forEach((r) => { if (r.year >= Y0 && r.year <= Y1) { put(r.disease, "papers", r.year - Y0, r.papers); put(r.disease, "trials", r.year - Y0, r.trials === "" || r.trials == null ? null : +r.trials); } });
+// trials: drug trials, weighted counts (a trial listing several conditions counts a share for each); empty = no figure (measles)
+D.more.forEach((r) => { if (r.year >= Y0 && r.year <= Y1) { put(r.disease, "papers", r.year - Y0, r.papers); put(r.disease, "trials", r.year - Y0, r.trials_drug == null ? null : +r.trials_drug); } });
 const ME_KEY = "All ME/CFS (classic + post-COVID)";
 const name = (d) => SHORT[d] || d;
 const all = Object.keys(series).sort((a, b) => (dalys[b] ?? -1) - (dalys[a] ?? -1) || a.localeCompare(b));
@@ -122,10 +123,10 @@ function spread(items, top, bottom) {
 
 function draw() {
   const plot = q("#py-plot"), m = S.m;
-  q("#py-title").textContent = m === "papers" ? "Papers per year" : "Trials per year";
+  q("#py-title").textContent = m === "papers" ? "Papers per year" : "Drug trials per year";
   q("#py-sub").textContent = m === "papers"
     ? "PubMed papers naming the disease in the title, plus an estimate for related terms, 1996–2025."
-    : "Interventional trials on ClinicalTrials.gov by start year, weighted (a trial listing several conditions counts a share for each), plus an estimate for related terms, 1996–2025. Few were registered before 2005.";
+    : "Trials of a drug, biologic or gene therapy on ClinicalTrials.gov, by start year, 1996–2025. Few were registered before 2005.";
   const W = plot.clientWidth || 640, H = Math.round(Math.min(460, Math.max(290, W * 0.62))) + (window.dlExtra ? window.dlExtra(plot) : 0);  // taller in the square download
   const on = S.on.filter((d) => series[d] && series[d][m]);
   // type sizes: line labels and axis numbers, larger in the square download (readable for older eyes)
@@ -154,7 +155,7 @@ function draw() {
   // y numbers start at the left edge (in line with the title); the plot starts just after the widest one
   mc.font = TF + "px " + getComputedStyle(plot).fontFamily;
   M.l = Math.ceil(Math.max(...ticks.map((t) => mc.measureText(big(t)).width))) + 10;
-  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${m} per year for the selected diseases">`;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${m === "trials" ? "drug trials" : m} per year for the selected diseases">`;
   if (m === "trials") s += `<rect x="${X(Y0)}" y="${M.t}" width="${X(2005) - X(Y0)}" height="${H - M.t - M.b}" fill="var(--bg)" opacity=".7"/>`;
   ticks.forEach((t) => { s += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="0" y="${Y(t) + 4}" font-size="${TF}">${big(t)}</text>`; });
   for (let y = 2000; y <= Y1; y += W < 560 && !sq ? 10 : 5) s += `<text x="${X(y)}" y="${H - M.b + TF + 7}" text-anchor="middle" font-size="${TF}">${y}</text>`;
