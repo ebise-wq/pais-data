@@ -34,6 +34,13 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
   needs the `cache/` pages, so it can only be re-run after `fetch.py`.
 - `analyse.py`: joins counts to GBD DALYs, adds the 13 original comparators and ME/CFS from
   `../analysis/plot_data_2021-2025.csv`, fits trends and draws the plots.
+- `export_table.py` → `research_vs_burden_2021-2025.csv`: the current numbers of the page as a plain table, one row per
+  disease or group, remade on every site build. `*_expected_per_year` is the trend of the common worldwide diseases at
+  that burden; `*_shortfall_ratio` = expected ÷ actual, with its 90% range (`_p5`, `_p95`); rank 1 = largest shortfall.
+  Trials are all interventional trials, weighted. Burden: GBD 2023 with its 95% range; for the ME/CFS and long COVID
+  groups the ME/CFS burden model (2026) with its 90% range. Measles has no trials figure.
+- The next two files are the earlier 120-disease analysis. Their shortfalls differ from the page; a few scripts still
+  read the disease list from the first.
 - `burden_vs_research_expanded_2021-2025.csv`: one row per disease. `*_trend` is the value of the
   120-disease trend at that disease's DALYs. `*_shortfall` = trend ÷ actual; above 1 means fewer
   papers or trials than the trend predicts. `papers_cleaned_per_year` and `trials_weighted_per_year`
@@ -43,7 +50,7 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
 - `papers_vs_dalys_expanded.png`, `trials_vs_dalys_expanded.png`: static charts, now replaced on the
   catalog site by the interactive charts below.
 - `burden_interactive.html` + `burden_interactive_2021-2025.json`: interactive charts on the catalog site
-  (https://data.howtosolveadisease.org/burden-120.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
+  (https://data.howtosolveadisease.org/research-vs-burden.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
   the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden; trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers-vs-burden scatterplot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
   from `../burden_countries/`), the list "Diseases ranked by shortfall" with 90% ranges, the ME/CFS shortfall per
   country, and download buttons (the papers and trials shortfall rankings are one list with a

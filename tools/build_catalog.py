@@ -45,6 +45,14 @@ NOT_OUTPUTS = {"catalog.json", "LICENSE", "vercel.json"}
 NOT_OUTPUT_DIRS = ("tools/", "docs/", ".claude/", ".github/")
 
 
+# The research-vs-burden numbers as one plain CSV, remade from the page's own data on every build (v160).
+import importlib.util
+_x = importlib.util.spec_from_file_location("export_table", os.path.join("expanded", "export_table.py"))
+export_table = importlib.util.module_from_spec(_x)
+_x.loader.exec_module(export_table)
+RVB = export_table.build(write="--check" not in sys.argv)
+
+
 def git_date(paths):
     out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *paths],
                          capture_output=True, text=True).stdout.strip()
@@ -276,6 +284,34 @@ def profile_row(iso):
     return {k: num(v) for k, v in row.items()}
 
 
+def rvb_table():
+    """The folded data table on the research-vs-burden page as plain HTML, for readers without scripts (AI agents, some
+    crawlers; v160). The page's script redraws it with the same numbers when the reader picks another trend line:
+    keep the columns and rounding the same as table() in expanded/burden_interactive.html."""
+    def sig(v, n=2):
+        return f"{float(f'{v:.{n}g}'):g}"
+
+    def dalys(v):
+        return sig(v / 1e6, 3 if v >= 1e7 else 2) + "M" if v >= 1e6 else f"{v / 1e3:.0f}k" if v >= 1e3 else f"{v:.0f}"
+
+    def num(v):
+        return f"{math.floor(v + 0.5):,}" if v >= 100 else sig(v)   # halves up, as in the browser
+
+    def times(v):
+        return (f"{v:.0f}" if v >= 10 else f"{v:.1f}" if v >= 1 else "<0.01" if v < 0.01 else sig(v)) + "×"
+    head = ["Disease or group", "Group", "Disease burden (DALYs)", "Papers/yr", "Shortfall", "Rank", "Trials/yr", "Shortfall", "Rank"]
+    out = ["<tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>"]
+    for r in RVB:
+        cells = [e(r["category"]) + (" (mainly low-income regions)" if r["mainly_low_income_regions"] == "yes" else ""),
+                 dalys(r["burden_dalys"])]
+        for m in export_table.METRICS:
+            cells += ([num(r[f"{m}_per_year"]), times(r[f"{m}_shortfall_ratio"]), str(r[f"{m}_shortfall_rank"])]
+                      if f"{m}_per_year" in r else ["–"] * 3)
+        out.append(f"<tr><td>{e(r['disease'])}</td>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    out.append('<tr><td colspan="9">Against the trend of common worldwide diseases.</td></tr>')
+    return "\n".join(out)
+
+
 def fill_credit(frag):
     # <!-- include:path --> puts a shared file in place (the global burden flowchart, on the model page and the overview)
     frag = re.sub(r"<!-- include:([\w./-]+) -->", lambda m: open(m.group(1)).read(), frag)
@@ -298,6 +334,8 @@ def fill_credit(frag):
     frag = re.sub(r"__ROWS\(([\w./-]+)\|([\w.,]+)\)__", picked, frag)
     # __CARD(id)__ puts that page's picture card in place, so a fragment can point to another page
     frag = re.sub(r"__CARD\(([\w-]+)\)__", lambda m: thumb_card(SEC[m.group(1)]), frag)
+    if "__RVB_TABLE__" in frag:
+        frag = frag.replace("__RVB_TABLE__", rvb_table())
     # __PROFILE(NL)__ puts a country's row of country/country_profiles.csv in place (numbers as numbers), so a fragment
     # takes the burden model's national figures (the PAIS burden diagram uses the Netherlands)
     frag = re.sub(r"__PROFILE\((\w\w)\)__", lambda m: json.dumps(profile_row(m.group(1)), separators=(",", ":")), frag)
@@ -350,7 +388,7 @@ def licence_html():
     return f"""<div class="licence" id="licence">
     <p><b>Using these charts.</b> Charts, text and tables here are {link(CC_BY, "CC BY 4.0")}. You can share,
     copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
-    conditions: credit &ldquo;{e(CAT["author"]["name"])} · {e(PUB)}&rdquo; with a link to {link(CAT["site"], "this site")},
+    conditions: give credit with the name {e(CAT["author"]["name"])} or a link to {link(CAT["site"], "this site")} (either is enough),
     and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
     the work as your own, is not allowed.</p>
     <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
@@ -782,7 +820,7 @@ SITE_LD = {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], 
 
 def topic_ld(s):
     """A topic page with data files is a schema.org Dataset (Google Dataset Search reads these); without, a WebPage."""
-    files = [f for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
+    files = [(f, d) for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
     base = {"name": s["title"], "description": plain(s), "url": SITE + f"{s['id']}.html", "author": PERSON,
             "isPartOf": {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], "url": SITE}}
     if not files:
@@ -790,8 +828,8 @@ def topic_ld(s):
     fmt = {".csv": "text/csv", ".json": "application/json", ".tsv": "text/tab-separated-values"}
     return {"@type": "Dataset", **base, "creator": PERSON, "license": "https://creativecommons.org/licenses/by/4.0/",
             "isAccessibleForFree": True, "dateModified": built,
-            "distribution": [{"@type": "DataDownload", "name": os.path.basename(f), "contentUrl": RAW + f,
-                              "encodingFormat": fmt.get(os.path.splitext(f)[1], "application/octet-stream")} for f in files]}
+            "distribution": [{"@type": "DataDownload", "name": os.path.basename(f), "description": d["about"], "contentUrl": RAW + f,
+                              "encodingFormat": fmt.get(os.path.splitext(f)[1], "application/octet-stream")} for f, d in files]}
 
 
 # Link-preview title. Signal shows at most two title lines beside the image and the description below it, so
@@ -1438,6 +1476,39 @@ window.dlFonts = function () {
   }).catch(function () { return ""; });
   return window.dlFonts.p;
 };
+// Shared by the scatter plots' own exporters, so nothing runs off the right edge of a phone-width image.
+// dlWrap: text cut into lines no wider than w (the canvas font is already set).
+window.dlWrap = function (x, text, w) {
+  var out = [], cur = "";
+  text.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (cur && x.measureText(t).width > w) { out.push(cur); cur = wd; } else cur = t; });
+  out.push(cur); return out;
+};
+// dlTitle: the title a little smaller if that keeps it on one line (at least 20px), else at full size on more lines.
+window.dlTitle = function (x, text, w, size, font) {
+  var fits = function (f) { x.font = "700 " + f + "px " + font; return x.measureText(text).width <= w; }, f = size;
+  while (f > 20 && !fits(f)) f--;
+  if (!fits(f)) f = size;
+  x.font = "700 " + f + "px " + font;
+  return { size: f, lines: dlWrap(x, text, w), lh: Math.round(f * 1.2) };
+};
+// dlFoot: the source line (wrapped), a rule and the credit; "CC BY 4.0" takes its own line if the row is too wide.
+// h = the footer's height; draw(x, left, right, bottom).
+window.dlFoot = function (src, w, font) {
+  var m = document.createElement("canvas").getContext("2d"), parts = [["600", "#e9efe9", "Siebe Rozendal"], ["500", "#9fd8b5", "  ·  How To Solve A Disease?"], ["400", "#a7bdb2", "  ·  CC BY 4.0"]];
+  var size = function (f) { return parts.map(function (p) { m.font = p[0] + " " + f + "px " + font; return m.measureText(p[2]).width; }); };
+  m.font = "400 12.5px " + font;
+  var lines = dlWrap(m, src, w), cf = 15, cw = size(cf);
+  while (cw[0] + cw[1] > w && cf > 10) cw = size(--cf);
+  var ex = cw[0] + cw[1] + cw[2] > w ? 21 : 0;
+  return { h: 72 + ex + (lines.length - 1) * 16, draw: function (x, l, r, b) {
+    x.font = "400 12.5px " + font; x.fillStyle = "#7e978b";
+    lines.forEach(function (t, i) { x.fillText(t, l, b - 50 - ex - (lines.length - 1 - i) * 16); });
+    x.strokeStyle = "rgba(255,255,255,0.12)"; x.lineWidth = 1; x.beginPath(); x.moveTo(l, b - 40 - ex); x.lineTo(r, b - 40 - ex); x.stroke();
+    var cx = l;
+    parts.forEach(function (p, i) { var own = i === 2 && ex; x.font = p[0] + " " + cf + "px " + font; x.fillStyle = p[1];
+      x.fillText(own ? "CC BY 4.0" : p[2], own ? l : cx, b - 15 - (own ? 0 : ex)); cx += cw[i]; });
+  } };
+};
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
 // A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
@@ -1490,7 +1561,12 @@ window.srcHTML = function (t) {
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    var PAD = 24;
+    function headOf(width) {  // the header above the chart, fitted to its width
+      var m = document.createElement("canvas").getContext("2d"), t = title ? dlTitle(m, title, width, 27, FONT) : null;
+      m.font = "400 15px " + FONT; var s = sub ? dlWrap(m, sub, width) : [];
+      return { t: t, s: s, h: (t ? t.size + 9 + (t.lines.length - 1) * t.lh : 0) + (s.length ? 22 + (s.length - 1) * 20 : 0) + (t || s.length ? 8 : 0) };
+    }
     function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
       var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
       if (!src) return out;
@@ -1536,7 +1612,7 @@ window.srcHTML = function (t) {
           window.dispatchEvent(new Event("resize"));
           // second pass: charts that read --dl-extra grow by the height left over in the square
           ready = wait(450).then(function () {
-            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - headOf(root.offsetWidth).h - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
             if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
           });
         }
@@ -1544,7 +1620,7 @@ window.srcHTML = function (t) {
       };
       return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
     }).then(function (shot) {
-      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, hd = headOf(cw), head = hd.h, srcLines = srcWrap(cw);
       // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
       var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
         mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
@@ -1558,8 +1634,8 @@ window.srcHTML = function (t) {
       cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
       var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
       x.textBaseline = "alphabetic";
-      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
-      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      if (hd.t) { x.fillStyle = "#e9efe9"; x.font = "700 " + hd.t.size + "px " + FONT; hd.t.lines.forEach(function (l, i) { x.fillText(l, tx, ty + hd.t.size - 2 + i * hd.t.lh); }); ty += hd.t.size + 9 + (hd.t.lines.length - 1) * hd.t.lh; }
+      x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; hd.s.forEach(function (l, i) { x.fillText(l, tx, ty + 16 + i * 20); });
       x.drawImage(shot, ox, oy, cw, chh);
       var fy = (fmt === "square" ? oy + chh + foot : h);
       x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";
@@ -1823,6 +1899,50 @@ def topic_body(s):
 # site's own domain. Only on the real pages: not in the artifact copy, not in the redirect stubs.
 ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n'
              '<script defer src="/_vercel/insights/script.js"></script>')
+
+
+def llms_txt():
+    """docs/llms.txt (v160): a short guide for AI agents (llmstxt.org): what the site is, which file answers which question
+    (a data entry's "answers"), how to read and cite the numbers, then each page with its finding and data files. Files
+    are named by their address on GitHub; everything comes from catalog.json."""
+    shown = [d for sec in CAT["sections"] for s in units(sec) for d in s.get("data", []) if not d.get("old")]
+    out = [f"# {CAT['title']} · {CAT['subtitle']}", "", f"> {CAT['tagline']} By {CAT['author']['name']}. Page version {version}, "
+           f"built {built}.", "",
+           "The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.", "",
+           "## Which file answers which question", ""]
+    out += [f"- {d['answers']} [{os.path.basename(f)}]({RAW + f})" for d in shown if d.get("answers") for f in d["files"]]
+    out += ["", "## How to read the numbers", "",
+            "- Shortfall = expected ÷ actual. The expected number comes from a trend line through many diseases. "
+            "10× means a tenth of what the trend line predicts. Below 1 means more than it predicts.",
+            "- The trend line describes what is usual, not what is right. Burden explains a bit under half of the differences "
+            "between diseases, so give the 90% range with a shortfall.",
+            "- Burden is in DALYs: years of healthy life lost to illness and early death.",
+            "- A shortfall does not always mean that research neglects a disease. Some have a cheap, proven fix that does not "
+            f"reach everyone: see {SITE}fix-exists.html",
+            "- The burden of ME/CFS and Long Covid comes from the author's own model, not from the Global Burden of Disease "
+            f"study: {SITE}global-burden.html",
+            "- Files under \"Earlier versions\" on a page are out of date and are not listed here.",
+            "", "## How to cite", "",
+            f"- The name {CAT['author']['name']} or a link to the page you used: either is enough.",
+            f"- For the ME/CFS burden model: {MODEL_CITE}",
+            f"- Charts, text and tables are CC BY 4.0; code is GPL-3.0. Data from GBD (IHME) and WHO ICTRP are for "
+            f"non-commercial use only. Code and methods: {TREE}", ""]
+    for t in topics:
+        out += [f"## {t['title']}", ""]
+        for sid in [t["lead"], *[i for i in t["sections"] if i != t["lead"]]]:
+            s = SEC[sid]
+            out += [f"### [{s['title']}]({SITE}{sid}.html)", "", plain(s), ""]
+            for u in units(s):
+                if u is not s:
+                    out += [f"{u['title']}: {plain(u)}", ""]
+                for d in u.get("data", []):
+                    if not d.get("old") and not d.get("hidden"):
+                        out += [f"- [{os.path.basename(f)}]({RAW + f}): {d['about']}" for f in d["files"][:1]]
+                if u.get("readme"):
+                    out += [f"- [Method: {u['readme']}]({BLOB}{u['readme']})", ""]
+    out += ["## ME/CFS and Long Covid by country", ""]
+    out += [f"- [{r['country']}]({SITE}country-{r['iso2'].lower()}.html)" for r in COUNTRIES]
+    return "\n".join(out) + "\n"
 
 
 def spell(t):
@@ -2233,8 +2353,8 @@ def country_body(r):
     if iso == "US" and "nih-funding" in SEC:
         # The US page shows NIH funding against US burden instead of papers (v92, user's request)
         parts.append(f'  <section class="cp-frag">{CFRAG["nih-funding"]}</section>')
-    elif r.get("papers_gap") not in (None, "") and "burden-120" in SEC:
-        parts.append(f'  <section class="cp-frag">{CFRAG["burden-120"]}</section>')
+    elif r.get("papers_gap") not in (None, "") and "research-vs-burden" in SEC:
+        parts.append(f'  <section class="cp-frag">{CFRAG["research-vs-burden"]}</section>')
     if "mecfs-countries" in SEC:
         parts.append(f'  <section class="cp-frag">{CFRAG["mecfs-countries"]}</section>')
     if r.get("rnd_pct_gdp") not in (None, "") and "funding" in SEC:
@@ -2449,6 +2569,14 @@ for s in sections:
     open(f"docs/{s['id']}.html", "w").write(document(f"{s['title']} · {FULL_TITLE}", topic_body(s), f"{s['id']}.html",
                                                     short_desc(plain(s)), topic_ld(s)))
     pages.add(f"{s['id']}.html")
+    for old in s.get("old_ids", []):  # earlier addresses of this page; keeps ?query and #part (docs/vercel.json redirects too)
+        target = f"{s['id']}.html"
+        open(f"docs/{old}.html", "w").write(
+            f'<!doctype html><meta charset="utf-8"><title>{e(s["title"])}</title>'
+            f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="1; url={target}"><link rel="canonical" href="{SITE + target}">'
+            f'<p>Moved to <a href="{target}">{e(s["title"])}</a>.</p>\n')
+        pages.add(f"{old}.html")
     for sub in s.get("subsections", []):  # old topic pages of what is now a subsection
         target = f"{s['id']}.html#{sub['id']}"
         open(f"docs/{sub['id']}.html", "w").write(
@@ -2458,7 +2586,7 @@ for s in sections:
         pages.add(f"{sub['id']}.html")
 # Country pages: the 120-disease (US: NIH funding), ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
 # opened on the country through window.PAGE_COUNTRY.
-CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("burden-120", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
+CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("research-vs-burden", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
 for r in COUNTRIES:
     path = f"country-{r['iso2'].lower()}.html"
     open(f"docs/{path}", "w").write(document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),
@@ -2489,6 +2617,7 @@ open("docs/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{e(u)}</loc><lastmod>{built}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open("docs/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+open("docs/llms.txt", "w", encoding="utf-8").write(spell(llms_txt()))
 if "--fragment" in sys.argv:
     IMG_BASE, PAGE_BASE = "", SITE
     out = sys.argv[sys.argv.index("--fragment") + 1]
