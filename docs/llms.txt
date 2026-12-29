@@ -1,6 +1,6 @@
 # Data & Graphs · How To Solve A Disease?
 
-> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 160, built 2026-12-25.
+> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 161, built 2026-12-29.
 
 The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.
 
@@ -27,7 +27,7 @@ The charts are drawn by scripts, so their numbers are not all in the page text. 
 
 ## How to cite
 
-- Siebe Rozendal, Data & Graphs · How To Solve A Disease?, with the address of the page you used.
+- The name Siebe Rozendal or a link to the page you used: either is enough.
 - For the ME/CFS burden model: Rozendal, 2026. ME/CFS burden model.
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Data from GBD (IHME) and WHO ICTRP are for non-commercial use only. Code and methods: https://github.com/ebise-wq/pais-data
 

@@ -558,6 +558,8 @@
   https://data.howtosolveadisease.org/global-burden.html. The country pages no longer show the model version.
 
 ## Credit and licence (v42)
+- Credit (user, 2026-12-29): the name "Siebe Rozendal" or a link to the site is enough, not both. Same wording in the page
+  footer, `llms.txt` and `README.md`.
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms
   of GBD (IHME) and WHO ICTRP data.

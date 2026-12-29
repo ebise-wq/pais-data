@@ -41,8 +41,8 @@ committed. Data files carry the date they were pulled in their name.
 ## Licence and data terms
 
 Charts, text and the tables made here are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can
-share, copy and adapt them, also commercially (an article, a talk, a company's fundraising deck), if you credit
-"Siebe Rozendal · How To Solve A Disease?" with a link to https://ebise-wq.github.io/pais-data/ and say if you
+share, copy and adapt them, also commercially (an article, a talk, a company's fundraising deck), if you give credit with
+the name Siebe Rozendal or a link to the site (either is enough), and say if you
 changed anything. The credit line on each chart is enough. Removing it, or presenting the work as your own, is
 not allowed.
 

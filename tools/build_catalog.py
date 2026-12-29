@@ -388,7 +388,7 @@ def licence_html():
     return f"""<div class="licence" id="licence">
     <p><b>Using these charts.</b> Charts, text and tables here are {link(CC_BY, "CC BY 4.0")}. You can share,
     copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
-    conditions: credit &ldquo;{e(CAT["author"]["name"])} · {e(PUB)}&rdquo; with a link to {link(CAT["site"], "this site")},
+    conditions: give credit with the name {e(CAT["author"]["name"])} or a link to {link(CAT["site"], "this site")} (either is enough),
     and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
     the work as your own, is not allowed.</p>
     <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
@@ -1923,7 +1923,7 @@ def llms_txt():
             f"study: {SITE}global-burden.html",
             "- Files under \"Earlier versions\" on a page are out of date and are not listed here.",
             "", "## How to cite", "",
-            f"- {CAT['author']['name']}, {CAT['title']} · {CAT['subtitle']}, with the address of the page you used.",
+            f"- The name {CAT['author']['name']} or a link to the page you used: either is enough.",
             f"- For the ME/CFS burden model: {MODEL_CITE}",
             f"- Charts, text and tables are CC BY 4.0; code is GPL-3.0. Data from GBD (IHME) and WHO ICTRP are for "
             f"non-commercial use only. Code and methods: {TREE}", ""]
