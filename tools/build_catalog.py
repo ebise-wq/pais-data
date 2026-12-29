@@ -343,9 +343,13 @@ def fill_credit(frag):
             .replace("__MODEL_URL__", page_href("global-burden")))
 
 
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")   # in findings (v162)
+
+
 def finding_html(t):
-    """*text* is shown bold (the user's emphasis); the model citation becomes a link."""
+    """*text* is shown bold (the user's emphasis), [text](https://...) as a link; the model citation becomes a link."""
     h = re.sub(r"\*([^*]+)\*", r"<strong>\1</strong>", e(t))
+    h = MD_LINK.sub(lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', h)
     return h.replace(e(MODEL_CITE), model_link())
 
 
@@ -356,8 +360,8 @@ def paras(s):
 
 
 def plain(s):
-    """A section's finding without the *emphasis* marks, for meta descriptions and JSON-LD."""
-    return " ".join(paras(s)).replace("*", "")
+    """A section's finding without the *emphasis* marks and link addresses, for meta descriptions and JSON-LD."""
+    return MD_LINK.sub(r"\1", " ".join(paras(s)).replace("*", ""))
 
 
 def intro_html(s):
@@ -378,8 +382,32 @@ def intro_md(s):
     return out + [f"- {a}: {md(t)}" for a, t in s.get("how", [])] + ([""] if s.get("how") else [])
 
 
+# On a Vercel preview of a branch, charts load from that branch instead of main, so new and redrawn PNGs show before the
+# merge (v162, user's report). The build writes in the branch it ran on; if an image is not there (any more), main's is
+# used. Does nothing on the real site. Must come before the page script, which reads these addresses.
+_branch = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
+PREVIEW_JS = "" if _branch in ("", BRANCH) else """<script>
+(function () {
+  if (!/^pais-data-git-(?!main-).*\\.vercel\\.app$/.test(location.hostname)) return;
+  var M = __MAIN__, B = __BRANCH__;
+  function swap(el, a, b) {
+    [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
+  }
+  document.querySelectorAll("main *").forEach(function (el) { swap(el, M, B); });
+  addEventListener("error", function (ev) {
+    var i = ev.target;
+    if (i.tagName !== "IMG" || (i.currentSrc || i.src).indexOf(B) < 0) return;
+    if (i.parentNode.tagName === "PICTURE") i.parentNode.querySelectorAll("source").forEach(function (s) { swap(s, B, M); });
+    swap(i, B, M);
+  }, true);
+})();
+</script>
+""".replace("__MAIN__", json.dumps(RAW)).replace(
+    "__BRANCH__", json.dumps(f"https://raw.githubusercontent.com/{REPO}/{_branch}/"))
+
+
 def page_script():
-    return (SCRIPT.replace("__MODEL_HREF__", json.dumps(page_href("global-burden")))
+    return (("" if PAGE_BASE else PREVIEW_JS) + SCRIPT.replace("__MODEL_HREF__", json.dumps(page_href("global-burden")))
             .replace("__MODEL_EXT__", "true" if PAGE_BASE else "false"))
 
 

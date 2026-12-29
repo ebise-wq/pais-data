@@ -1,6 +1,6 @@
 # Data & Graphs · How To Solve A Disease?
 
-> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 161, built 2026-12-29.
+> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 162, built 2026-12-29.
 
 The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.
 
@@ -179,6 +179,17 @@ New Long Covid trials peaked in 2023 and have fallen since. ME/CFS has had few n
 - [sponsor_trials_2026-11-25.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_trials_2026-11-25.csv): Pull of 25 Nov 2026: one row per drug trial per disease (lead sponsor, sponsor class, phase, title). Input of the per-year charts.
 - [sponsor_all_types_2026-11-26.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/clinicaltrials/sponsor_all_types_2026-11-26.csv): Every interventional Long Covid and ME/CFS trial started 2020–2026, any type, with its lead sponsor class.
 - [Method: analysis/README.md](https://github.com/ebise-wq/pais-data/blob/main/analysis/README.md)
+
+### [Does FDA guidance attract drug companies?](https://data.howtosolveadisease.org/fda-guidance.html)
+
+The FDA, the US medicines regulator, sometimes publishes guidance on testing drugs for a disease. It often names the endpoint: the result a trial has to improve, such as no migraine pain after two hours. The guidance for ME/CFS is outdated. It is a draft from 2014 and names no useful endpoints. I think it needs an update, so I wanted to see if there is any evidence that guidance attracts companies. I found no clear evidence. After guidance came out for 60 diseases, company trials rose or fell about as much as in similar diseases without it. A modest effect could still be hidden: up to about a fifth fewer or a quarter more trials.
+
+- [guidance.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/fda_guidance/guidance.csv): The 72 guidance documents: date, earlier guidance, what they say about endpoints, and the search terms used to find trials.
+- [per_disease.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/fda_guidance/per_disease.csv): One row per disease: company trials before and after, the change relative to similar diseases, and the share of trials using the named endpoint.
+- [results.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/fda_guidance/results.json): The planned results.
+- [checks.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/fda_guidance/checks.json): Checks added after the first results: corrected weights, trials with a US site, a planted effect.
+- [more_checks.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/fda_guidance/more_checks.json): Use of the named endpoint, two forgotten diseases, and the smallest diseases.
+- [Method: fda_guidance/README.md](https://github.com/ebise-wq/pais-data/blob/main/fda_guidance/README.md)
 
 ## ME/CFS and Long Covid by country
 

@@ -29,7 +29,7 @@
 - Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
   https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../research-vs-burden.html`); it needs the user's
   Vercel login. Long branch names are cut and hashed: read the exact URL from the "Vercel Preview Comments" check run
-  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
+  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs load from the branch there since v162 (`PREVIEW_JS`; the build writes in the branch it ran on, so build on the branch and push the PNGs), and from `main` if the branch lacks them.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
   page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
   The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
@@ -521,6 +521,15 @@
   analysis, ICTRP, commercial-sponsor comparison (25 comparators; own searches only). Order after a change: build_data.py
   --correct, shortfalls.py, burden_countries/analyse.py, nih_funding/analyse.py, horizon_europe/analyse.py,
   sex/analyse_sex.py, expanded/ictrp/analyse_ictrp.py, sponsor_class.py + sponsor_summary.py + sponsor_charts.py, rebuild.
+
+## FDA guidance study (2026-12-25; page since v160, 2026-12-29)
+- `fda_guidance/`: do companies start more trials in a disease after FDA guidance? The user asked for it in chat, then for a small page: section
+  `fda-guidance` under "What kind of research?". The plan was committed before the data; checks added later are marked as such in the README. Keep it that way.
+- Page: the PNG chart (`plot.py`, tall and wide), then `endpoints_interactive.html` (classes `fdg-`): one text between the panels, dots per disease in three
+  endpoint groups (tap for numbers; group averages are `groups` in `checks.json`), caveats. `by_disease.png` is `"old"`. The page uses the corrected weights;
+  "Change of method" in `"how"` gives the planned result too. Numbers in the texts are typed: check them after a rerun.
+- The intro says why the user looked (v162, their request): the ME/CFS guidance is an outdated 2014 draft without useful endpoints, linked to their
+  post on X. Findings can hold links since v162: `[text](https://...)` (`MD_LINK`).
 
 ## Video explainers (parked, user 2026-12-23)
 - Two planned: ME/CFS neglect for people who know nothing about it (first), then the most neglected diseases in R&D. Vertical
