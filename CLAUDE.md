@@ -29,7 +29,7 @@
 - Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
   https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../research-vs-burden.html`); it needs the user's
   Vercel login. Long branch names are cut and hashed: read the exact URL from the "Vercel Preview Comments" check run
-  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
+  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs load from the branch there since v162 (`PREVIEW_JS`; the build writes in the branch it ran on, so build on the branch and push the PNGs), and from `main` if the branch lacks them.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
   page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
   The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
@@ -217,6 +217,12 @@
   the blog, X and LinkedIn), topic pages with data files a Dataset with each CSV as a DataDownload (for Google
   Dataset Search), others a WebPage. The build writes `docs/sitemap.xml` and `docs/robots.txt`; robots.txt only
   counts at a domain's root, so it starts to matter on the user's own domain.
+- For AI agents and other readers without scripts (v160, user's request): (1) `expanded/export_table.py` writes
+  `research_vs_burden_2021-2025.csv`, the page's current numbers with clear column names, on every build; (2) the builder
+  puts the same table as plain HTML in the page's folded "Data table" (`rvb_table()`, `__RVB_TABLE__`; the fragment's
+  `table()` redraws it, so keep columns and rounding the same); (3) JSON-LD downloads carry each file's `about`;
+  (4) `docs/llms.txt` (`llms_txt()`) from `catalog.json`: a data entry with `"answers"` (a question) is listed at its top as
+  the file for that question. Mark a data file `"old": true` once its numbers no longer match the page, so agents don't use it.
 - `docs/404.html` (v152) is generated too; Vercel shows it for unknown addresses. Topic page titles are `<h1>`.
 - Spelling (v153, user's preference): "Long Covid" everywhere readers see it. `spell()` in the builder and `add_credit()` for
   chart PNGs apply it; data files and script keys keep "Long COVID". "Post-COVID ME" and "COVID-19" stay.
@@ -522,6 +528,8 @@
 - Page: the PNG chart (`plot.py`, tall and wide), then `endpoints_interactive.html` (classes `fdg-`): one text between the panels, dots per disease in three
   endpoint groups (tap for numbers; group averages are `groups` in `checks.json`), caveats. `by_disease.png` is `"old"`. The page uses the corrected weights;
   "Change of method" in `"how"` gives the planned result too. Numbers in the texts are typed: check them after a rerun.
+- The intro says why the user looked (v162, their request): the ME/CFS guidance is an outdated 2014 draft without useful endpoints, linked to their
+  post on X. Findings can hold links since v162: `[text](https://...)` (`MD_LINK`).
 
 ## Video explainers (parked, user 2026-12-23)
 - Two planned: ME/CFS neglect for people who know nothing about it (first), then the most neglected diseases in R&D. Vertical
@@ -559,6 +567,8 @@
   https://data.howtosolveadisease.org/global-burden.html. The country pages no longer show the model version.
 
 ## Credit and licence (v42)
+- Credit (user, 2026-12-29): the name "Siebe Rozendal" or a link to the site is enough, not both. Same wording in the page
+  footer, `llms.txt` and `README.md`.
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms
   of GBD (IHME) and WHO ICTRP data.

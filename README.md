@@ -42,8 +42,8 @@ committed. Data files carry the date they were pulled in their name.
 ## Licence and data terms
 
 Charts, text and the tables made here are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can
-share, copy and adapt them, also commercially (an article, a talk, a company's fundraising deck), if you credit
-"Siebe Rozendal · How To Solve A Disease?" with a link to https://ebise-wq.github.io/pais-data/ and say if you
+share, copy and adapt them, also commercially (an article, a talk, a company's fundraising deck), if you give credit with
+the name Siebe Rozendal or a link to the site (either is enough), and say if you
 changed anything. The credit line on each chart is enough. Removing it, or presenting the work as your own, is
 not allowed.
 
@@ -70,7 +70,6 @@ ME/CFS has **13.6× fewer papers** and **7.9× fewer trials** than the trend lin
 - Burden: years of healthy life lost to illness and early death, called DALYs (Global Burden of Disease study, GBD 2023).
 - Diseases: every named disease in GBD whose burden can be compared between countries.
 - Trend line: goes through the 130 diseases common worldwide. The other 43 are found mainly in low-income regions. In the legend you can pick the line through all 173.
-- Drug trials: trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out.
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added for 99 diseases. Valve surgery, for example, counts towards valvular heart disease. A sample was read to see what share is about the disease, and only that share is added.
 - ME/CFS: includes ME/CFS after COVID-19. The 90% range is 9.5–19.2× for papers and 4.8–12.6× for trials.
@@ -80,12 +79,10 @@ Page: https://data.howtosolveadisease.org/research-vs-burden.html
 
 | File | What it is | Rows |
 |---|---|---|
+| [`expanded/research_vs_burden_2021-2025.csv`](expanded/research_vs_burden_2021-2025.csv) | Start here: the page's current numbers, one row per disease or group (173 diseases and 4 ME/CFS and Long Covid groups). Burden in DALYs, papers and interventional trials per year (2021–2025), the number expected for that burden, the shortfall (expected ÷ actual; above 1 = less research than expected) with its 90% range, and the rank (1 = largest shortfall). Measured against the trend of the common worldwide diseases. | 177 |
 | [`expanded/burden_interactive_2021-2025.json`](expanded/burden_interactive_2021-2025.json) | Data behind the interactive charts: each disease's counts, burden, group, shortfall against its reference trend with 90% range and rank (and against its own group's trend for diseases mainly in low-income regions), and the comparator-set table. | 177 |
 | [`expanded/counts_all_2026-12-17.csv`](expanded/counts_all_2026-12-17.csv) | The 176 named diseases and 4 groups from the own searches: burden, papers per year and weighted trials per year, 2021–2025, all pulled on 2026-12-17. The chart adds research filed under other names (match check) and leaves out 3 diseases. | 180 |
-| [`expanded/burden_vs_research_expanded_2021-2025.csv`](expanded/burden_vs_research_expanded_2021-2025.csv) | One row per disease: DALYs, papers and trials per year (raw and cleaned), trend value and shortfall. | 120 |
-| [`expanded/fits_2021-2025.csv`](expanded/fits_2021-2025.csv) | Log-log trend fits for several disease subsets and for the cleaned counts, with the ME/CFS shortfall under each. | 16 |
 | [`expanded/queries_2026-11-11.csv`](expanded/queries_2026-11-11.csv) | The exact PubMed and ClinicalTrials.gov search for each cause. | 111 |
-| [`expanded/more_diseases_2021-2025.csv`](expanded/more_diseases_2021-2025.csv) | Check with 176 diseases: the 56 named GBD diseases the 120 left out, each with burden, papers and trials per year, shortfall and rank, then the ME/CFS shortfall with 120 and with 176 diseases. | 66 |
 | [`expanded/search_checks_2026-12-17.csv`](expanded/search_checks_2026-12-17.csv) | Search check for the 176 diseases: share of 25 random titles on topic for each search and its wider version, then every sampled title with its label. | 698 |
 | [`expanded/trial_checks_2026-12-17.csv`](expanded/trial_checks_2026-12-17.csv) | Trials search check: share of sampled ClinicalTrials.gov trials on topic for each search and its wider version, then every sampled trial with its label. | 673 |
 | [`expanded/match_check_2026-12-18.csv`](expanded/match_check_2026-12-18.csv) | Match check: papers and trials per year, 2021–2025, in fields where research on a disease is filed under other names, minus the disease's own search. | 157 |
@@ -434,6 +431,7 @@ See how many papers and drug trials each disease got per year, from 1996 to 2025
 The chart starts with ME/CFS and three long-term conditions of similar burden: **schizophrenia, epilepsy and osteoarthritis**.
 
 - Sources: papers from PubMed and trials from ClinicalTrials.gov.
+- Drug trials: trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out.
 - Diseases: the 173 of the burden comparison, ME/CFS, Long Covid, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added as in the burden comparison. The share found for 2021–2025 is used for every year.
@@ -456,9 +454,9 @@ Notes: [`clinicaltrials/README.md`](clinicaltrials/README.md), [`pubmed/README.m
 
 The FDA, the US medicines regulator, sometimes publishes **guidance** on testing drugs for a disease. It often names the **endpoint**: the result a trial has to improve, such as no migraine pain after two hours.
 
-Clear rules could attract companies. But after guidance came out for **60 diseases**, company trials **rose or fell about as much as in similar diseases without it**.
+The guidance for ME/CFS is **outdated**. It is a draft from 2014 and names no useful endpoints. [I think it needs an update](https://x.com/PatientPersists/status/2136064701385658679), so I wanted to see if there is any evidence that guidance attracts companies.
 
-A modest effect could still be hidden: up to about a fifth fewer or a quarter more trials.
+I found no clear evidence. After guidance came out for **60 diseases**, company trials **rose or fell about as much as in similar diseases without it**. A modest effect could still be hidden: up to about a fifth fewer or a quarter more trials.
 
 - Guidance: FDA documents on developing drugs for one disease, first published from January 2009 to September 2023.
 - Company trials: phase 2 and 3 trials (also phase 1/2) of drugs, biologics and gene therapies on ClinicalTrials.gov, led by a company.
