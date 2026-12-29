@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases.",
-  "page_version": 159,
+  "page_version": 160,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -1063,27 +1063,92 @@
     },
     {
       "id": "fda-guidance",
-      "hidden": true,
-      "title": "Do companies start more trials after FDA guidance?",
+      "title": "Does FDA guidance attract drug companies?",
       "folder": "fda_guidance/",
       "readme": "fda_guidance/README.md",
-      "finding": "Company trials in 60 diseases before and after the FDA published guidance on developing drugs for them, compared with similar diseases without guidance. No change was found; the study could miss an effect smaller than about 25–30%.",
+      "finding": [
+        "The FDA, the US medicines regulator, sometimes publishes *guidance* on testing drugs for a disease. It often names the *endpoint*: the result a trial has to improve, such as no migraine pain after two hours.",
+        "Clear rules could attract companies. But after guidance came out for *60 diseases*, company trials *rose or fell about as much as in similar diseases without it*.",
+        "A modest effect could still be hidden: up to about a fifth fewer or a quarter more trials."
+      ],
+      "how": [
+        [
+          "Guidance",
+          "FDA documents on developing drugs for one disease, first published from January 2009 to September 2023."
+        ],
+        [
+          "Company trials",
+          "phase 2 and 3 trials (also phase 1/2) of drugs, biologics and gene therapies on ClinicalTrials.gov, led by a company."
+        ],
+        [
+          "Before and after",
+          "the five years before the guidance against years 2 to 6 after it. The first year is skipped, because those trials were planned earlier."
+        ],
+        [
+          "Similar diseases",
+          "for each disease, the ten with the closest number and trend of company trials before the guidance, out of 515 diseases without FDA guidance."
+        ],
+        [
+          "Chance",
+          "the same sums were done 600 times for diseases without guidance, as if they had been given it. The shaded band holds 95% of those runs."
+        ],
+        [
+          "Result",
+          "0.97 times the change in similar diseases (95% range 0.77–1.19). Chance gives 0.97 too."
+        ],
+        [
+          "Change of method",
+          "the first version gave growing diseases too much weight, and this was corrected after the first results were seen. It gave 1.11 (0.95–1.29), where chance gives 1.04. The conclusion is the same."
+        ],
+        [
+          "Endpoints",
+          "an AI model read each guidance text and noted the endpoint before any trials were counted. Nobody checked its labels."
+        ]
+      ],
       "charts": [
         {
           "file": "fda_guidance/around_guidance.png",
           "title": "Company trials around FDA guidance",
-          "caption": "60 diseases against similar diseases without guidance, year by year.",
+          "caption": "Above 1×: company trials grew more than in similar diseases. After the guidance, the line stays within what chance gives.",
           "script": "fda_guidance/plot.py",
-          "solid": true
+          "solid": true,
+          "wide": true
         },
         {
           "file": "fda_guidance/by_disease.png",
           "title": "Company trials after FDA guidance, by disease",
-          "caption": "Change in company trials relative to similar diseases without guidance, with 95% ranges.",
+          "caption": "All 60 diseases in one list, with 95% ranges. The page now shows them as dots.",
           "script": "fda_guidance/plot.py",
-          "solid": true
+          "solid": true,
+          "old": true
         }
       ],
+      "interactive": {
+        "html": "fda_guidance/endpoints_interactive.html",
+        "data": {
+          "rows": {
+            "file": "fda_guidance/per_disease.csv",
+            "columns": [
+              "name",
+              "date",
+              "specific",
+              "early",
+              "company_pre",
+              "company_post",
+              "post_months",
+              "ratio",
+              "lo",
+              "hi"
+            ]
+          },
+          "checks": "fda_guidance/checks.json"
+        },
+        "after_charts": true,
+        "charts": 1
+      },
+      "thumb": {
+        "dl": "fda-guidance-endpoints"
+      },
       "data": [
         {
           "file": "fda_guidance/guidance.csv",
@@ -1151,7 +1216,8 @@
       "lead": "framing",
       "sections": [
         "framing",
-        "trials"
+        "trials",
+        "fda-guidance"
       ]
     }
   ]

@@ -451,4 +451,35 @@ Page: https://data.howtosolveadisease.org/sources.html
 | [`gbd/IHME-GBD_2023_DATA-*.csv`](gbd) | GBD 2023 DALYs, both sexes, all ages, level-3 and level-4 causes: global (2 files) and national for 25 countries (2 files, used by burden_countries/; Brazil lacks 85 causes). Cite as in gbd/citation.txt. | 79,953 |
 
 Notes: [`clinicaltrials/README.md`](clinicaltrials/README.md), [`pubmed/README.md`](pubmed/README.md), [`gbd/citation.txt`](gbd/citation.txt)
+
+### Does FDA guidance attract drug companies?
+
+The FDA, the US medicines regulator, sometimes publishes **guidance** on testing drugs for a disease. It often names the **endpoint**: the result a trial has to improve, such as no migraine pain after two hours.
+
+Clear rules could attract companies. But after guidance came out for **60 diseases**, company trials **rose or fell about as much as in similar diseases without it**.
+
+A modest effect could still be hidden: up to about a fifth fewer or a quarter more trials.
+
+- Guidance: FDA documents on developing drugs for one disease, first published from January 2009 to September 2023.
+- Company trials: phase 2 and 3 trials (also phase 1/2) of drugs, biologics and gene therapies on ClinicalTrials.gov, led by a company.
+- Before and after: the five years before the guidance against years 2 to 6 after it. The first year is skipped, because those trials were planned earlier.
+- Similar diseases: for each disease, the ten with the closest number and trend of company trials before the guidance, out of 515 diseases without FDA guidance.
+- Chance: the same sums were done 600 times for diseases without guidance, as if they had been given it. The shaded band holds 95% of those runs.
+- Result: 0.97 times the change in similar diseases (95% range 0.77–1.19). Chance gives 0.97 too.
+- Change of method: the first version gave growing diseases too much weight, and this was corrected after the first results were seen. It gave 1.11 (0.95–1.29), where chance gives 1.04. The conclusion is the same.
+- Endpoints: an AI model read each guidance text and noted the endpoint before any trials were counted. Nobody checked its labels.
+
+Page: https://data.howtosolveadisease.org/fda-guidance.html
+
+<a href="fda_guidance/around_guidance.png"><img src="fda_guidance/around_guidance.png" width="260" alt="Company trials around FDA guidance"></a>
+
+| File | What it is | Rows |
+|---|---|---|
+| [`fda_guidance/guidance.csv`](fda_guidance/guidance.csv) | The 72 guidance documents: date, earlier guidance, what they say about endpoints, and the search terms used to find trials. | 72 |
+| [`fda_guidance/per_disease.csv`](fda_guidance/per_disease.csv) | One row per disease: company trials before and after, the change relative to similar diseases, and the share of trials using the named endpoint. | 60 |
+| [`fda_guidance/results.json`](fda_guidance/results.json) | The planned results. | 13 |
+| [`fda_guidance/checks.json`](fda_guidance/checks.json) | Checks added after the first results: corrected weights, trials with a US site, a planted effect. | 6 |
+| [`fda_guidance/more_checks.json`](fda_guidance/more_checks.json) | Use of the named endpoint, two forgotten diseases, and the smallest diseases. | 5 |
+
+Notes: [`fda_guidance/README.md`](fda_guidance/README.md)
 <!-- catalog:end -->

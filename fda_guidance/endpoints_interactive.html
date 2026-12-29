@@ -1,0 +1,103 @@
+<!-- "FDA guidance" page: the diseases in three groups by what the guidance says about the endpoint, one dot per disease (change in
+     company trials relative to similar diseases), with each group's average and 95% range; tap a dot for its numbers. Then
+     the caveats. tools/build_catalog.py replaces __DATA__ with columns of per_disease.csv and checks.json ("groups").
+     Shown after the page's PNG chart ("after_charts"). Classes and ids start with fdg-. -->
+<style>
+.fdg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
+.fdg-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.75rem 0.75rem; position: relative; min-width: 0; }
+.fdg-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0.35rem 0.15rem; }
+.fdg-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.5rem; }
+.fdg-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0 0.35rem 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.fdg-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.fdg-legend i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #a7bdb2; }
+.fdg-legend i.av { width: 3px; height: 15px; border-radius: 2px; background: #e9efe9; }
+.fdg-legend i.rg { width: 20px; height: 13px; border-radius: 3px; background: #e9efe926; }
+.fdg-plot { position: relative; width: 100%; }
+.fdg svg { display: block; max-width: 100%; overflow: visible; }
+.fdg svg text { font-family: var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.fdg svg [data-hit] { cursor: pointer; } .fdg svg [data-hit]:focus-visible { outline: 2px solid var(--sunset); }
+.fdg-tip { position: absolute; pointer-events: none; background: #0c2620; border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.7rem;
+  font-size: 0.9rem; line-height: 1.45; color: var(--ink); width: max-content; max-width: min(290px, 92%); z-index: 5; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); display: none; }
+.fdg-tip b { display: block; font-size: 0.97rem; } .fdg-tip span { color: var(--muted); }
+</style>
+<div class="fdg">
+  <div class="finding bridge">
+    <p>Does it matter which endpoint the FDA accepts? Some are <b>early or lab results</b>, such as a virus gone from the blood or a shrinking tumour. Others are about how patients feel, function or survive, which often takes longer to show.</p>
+    <p>The groups below overlap a lot. Diseases with an early or lab endpoint did a little better on average, but the difference <b>could be chance</b>. Single diseases also move for their own reasons. Hepatitis C trials more than doubled as new cures arrived.</p>
+  </div>
+  <div class="fdg-card" id="fdg-c" data-dl="fda-guidance-endpoints" data-dl-skip=".fdg-hint,.fdg-tip" data-dl-source="ClinicalTrials.gov, FDA, Federal Register" data-dl-ver="v1">
+    <h3>Company trials, by type of endpoint</h3>
+    <p class="fdg-sub">Change after FDA guidance (1× = same as similar diseases).<span class="fdg-hint"> Tap a dot for details.</span></p>
+    <div class="fdg-legend"><span><i></i>One disease</span><span><i class="av"></i>Average</span><span><i class="rg"></i>95% range</span></div>
+    <div class="fdg-plot" id="fdg-p"></div>
+  </div>
+  <div class="qa">
+    <h3>Caveats</h3>
+    <details><summary>Does this show that guidance is useless?</summary>
+      <p>No. It only counts new trials. Guidance may still lead to better trials or faster approval. Companies also often hear the FDA’s view earlier, in meetings. If they acted on that, this comparison would miss it.</p></details>
+    <details><summary>How large an effect could have been missed?</summary>
+      <p>A modest one. In test runs with a built-in rise of 30%, the method found it 92 out of 100 times. Smaller effects are easier to miss.</p>
+      <p>The comparison between endpoints is much weaker. Only 11 diseases are in the group with no endpoint named, so whether naming one helps is still an open question.</p></details>
+    <details><summary>Are the comparison diseases really free of guidance?</summary>
+      <p>Only of FDA guidance. Some, such as schizophrenia and Parkinson’s disease, have guidelines from the European regulator (EMA). If those attract companies too, the effect of FDA guidance would look smaller than it is.</p></details>
+    <details><summary>Why are some diseases missing?</summary>
+      <p>Twelve had fewer than five company trials in the five years before the guidance. That is too few to measure a change. The 11 with at least one went from 24 trials to 40. Similar diseases without guidance would have reached about 26, but chance alone can give anything from 9 to 49.</p>
+      <p>Influenza and acne were left out by mistake. Adding them later did not change the result. The dots leave out four more diseases, because the text of their guidance was not available.</p></details>
+    <details><summary>What about ME/CFS?</summary>
+      <p>It is one of the twelve. The FDA published guidance in 2014 that left the choice of endpoint open. Companies started three trials in the five years before, and none in years 2 to 6 after. Of the other diseases that also had three trials before, about a quarter had none after. So this says little about the guidance.</p></details>
+    <details><summary>Has this been studied before?</summary>
+      <p>We found no study of this exact question. Three come close. Companies <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4557975/">favour cancer trials that give an answer sooner</a> (Budish and others, 2015). <a href="https://pubmed.ncbi.nlm.nih.gov/28390139/">Fewer diabetes drugs entered mid-stage trials</a> after the FDA asked for more heart-safety data in 2008 (Hwang and others, 2017). Alzheimer’s trials <a href="https://pubmed.ncbi.nlm.nih.gov/35356740/">changed their endpoints</a> after FDA guidance (Yu and others, 2022).</p></details>
+  </div>
+</div>
+<script>
+(function(){
+const D=__DATA__,host=document.getElementById('fdg-p');if(!host)return;
+const NAME={'Breast cancer (neoadjuvant pCR)':'Breast cancer','Diabetes (efficacy endpoints)':'Diabetes','Osteoarthritis (structure)':'Osteoarthritis','Delayed graft function (kidney)':'Delayed kidney graft function','RSV infection (antivirals, antibodies)':'RSV infection'};
+const K=Object.keys(D.rows),ROWS=D.rows.name.map((_,i)=>Object.fromEntries(K.map(k=>[k,D.rows[k][i]]))).map(r=>({...r,name:NAME[r.name]||r.name}));
+const GR=[['early','Early or lab endpoint accepted','#f2b880',r=>r.early===1],['named','Another endpoint named','#7fb2f0',r=>r.early===0&&r.specific===1],['open','No endpoint named','#9fd8b5',r=>r.early===0&&r.specific===0]];
+const LO=.095,HI=5.2,TK=[[.125,'⅛×'],[.25,'¼×'],[.5,'½×'],[1,'1×'],[2,'2×'],[4,'4×']],NS='http://www.w3.org/2000/svg';
+const el=(n,a,p,t)=>{const x=document.createElementNS(NS,n);for(const k in a)x.setAttribute(k,a[k]);if(t!=null)x.textContent=t;p.appendChild(x);return x;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f1=v=>v<.05?'under 0.1':v.toFixed(1),MON='January February March April May June July August September October November December'.split(' ');
+function tipHtml(r){const [y,m,d]=r.date.split('-').map(Number),mo=Math.min(60,(y-2006)*12+m-1+(d>15?1:0));   // months before (registration from 2006), as in analyse.py
+  return `<b>${esc(r.name)}</b><span>FDA guidance: ${MON[m-1]} ${y}</span><br><span>Company trials a year:</span> ${f1(r.company_pre/mo*12)} → ${r.company_post?f1(r.company_post/r.post_months*12):'none'}<br>`+
+    `<span>Compared with similar diseases:</span> ${f1(r.ratio)}× <span>(95% range ${f1(r.lo)}–${f1(r.hi)}×)</span>`+(r.lo<1&&r.hi>1?'<br><span>This could be chance.</span>':'');}
+const tip=document.createElement('div');tip.className='fdg-tip';
+function show(x,y,r){tip.innerHTML=tipHtml(r);tip.style.display='block';const W=host.clientWidth,w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(2,Math.min(W-w-2,x-w/2))+'px';tip.style.top=(y-h-12<-60?y+14:y-h-12)+'px';}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#fdg-p [data-hit]'))tip.style.display='none';});
+function draw(){
+  const sq=!!host.closest('.dl-sq'),W=host.clientWidth;if(!W)return;host.innerHTML='';
+  const fs=sq?17:W<520?13.5:14.5,R=sq?6:W<520?4.6:5.5,P=8,lx=v=>P+(Math.log(Math.max(LO,Math.min(HI,v)))-Math.log(LO))/(Math.log(HI)-Math.log(LO))*(W-2*P);
+  const gap=(sq?26:20)+(sq&&window.dlExtra?window.dlExtra(host)/4:0),mc=document.createElement('canvas').getContext('2d');mc.font=(fs-1.5)+'px '+getComputedStyle(host).fontFamily;
+  let H=0;const rows=GR.map(([k,name,col,is])=>{const q=ROWS.filter(is).map(r=>({r,x:lx(r.ratio)})).sort((a,b)=>a.x-b.x),done=[];
+    q.forEach(p=>{for(let i=0;i<40;i++){const o=(i%2?1:-1)*Math.ceil(i/2)*(2*R+1.5);if(!done.some(z=>Math.abs(z.x-p.x)<2*R+1.5&&Math.abs(z.o-o)<2*R+1)){p.o=o;break;}}p.o=p.o||0;done.push(p);});
+    const ext=Math.max(...q.map(p=>Math.abs(p.o)))+R+3,y0=H+fs+9,mid=y0+ext;H=mid+ext+fs+4+gap;return {k,name,col,q,ext,y0,mid};});
+  const ay=H-gap+8;H=ay+2*fs+18;
+  const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Change in company trials after FDA guidance, three groups of diseases by type of endpoint'},host);
+  TK.forEach(([v,l])=>{rows.forEach(g=>el('line',{x1:lx(v),x2:lx(v),y1:g.y0-2,y2:g.mid+g.ext+2,stroke:v===1?'#e9efe999':'#ffffff1f','stroke-width':v===1?1.3:1},svg));
+    el('text',{x:lx(v),y:ay+fs,'text-anchor':'middle','font-size':fs-.5},svg,l);});
+  el('text',{x:5.6,y:H-5,'font-size':fs-.5},svg,'← fewer trials');el('text',{x:W-P,y:H-5,'text-anchor':'end','font-size':fs-.5},svg,'more trials →');
+  const hits=[];
+  rows.forEach(g=>{const a=D.checks.groups[g.k],t=el('text',{x:5.6,y:g.y0-9,'font-size':fs},svg);
+    el('tspan',{'font-weight':600,style:'fill:#e9efe9'},t,g.name);const t2=el('tspan',{},t,` · ${a.n} diseases · average ${a.ratio.toFixed(1)}×`);
+    if(t.getComputedTextLength()>W-2*P)t2.textContent=` · ${a.n} · avg ${a.ratio.toFixed(1)}×`;
+    el('rect',{x:lx(a.lo),y:g.mid-g.ext,width:lx(a.hi)-lx(a.lo),height:2*g.ext,rx:4,fill:'#e9efe9',opacity:.13},svg);
+    el('line',{x1:lx(a.ratio),x2:lx(a.ratio),y1:g.mid-g.ext-3,y2:g.mid+g.ext+3,stroke:'#e9efe9','stroke-width':3,'stroke-linecap':'round'},svg);
+    g.q.forEach(p=>{const y=g.mid+p.o,x=p.x;if(p.r.ratio<LO)el('path',{d:`M${x-R-1} ${y}L${x+R} ${y-R}V${y+R}Z`,fill:g.col},svg);
+      else el('circle',{cx:x,cy:y,r:R,fill:g.col,stroke:'#133329','stroke-width':1},svg);hits.push([x,y,p.r]);});
+    // names under the dots: only where nothing lies below the dot; the outermost and the most studied first
+    const free=g.q.filter(p=>!g.q.some(z=>z!==p&&z.o>p.o&&Math.abs(z.x-p.x)<R+2)),used=[],yl=g.mid+g.ext+fs-1;
+    const ord=[...new Set([free[0],free[free.length-1],...free.slice().sort((a,b)=>b.r.company_pre-a.r.company_pre)])].filter(p=>p&&p.r.name.length<27);
+    ord.forEach(p=>{const w=mc.measureText(p.r.name).width*1.03,x0=Math.max(5.6,Math.min(W-w,p.x-w/2));if(used.some(([a,b])=>x0<b+12&&x0+w>a-12))return;used.push([x0,x0+w]);
+      el('line',{x1:p.x,x2:p.x,y1:g.mid+p.o+R+1,y2:yl-fs+3,stroke:'#a7bdb2','stroke-width':1,opacity:.55},svg);
+      el('text',{x:x0,y:yl,'font-size':fs-1.5},svg,p.r.name);});});
+  hits.forEach(([x,y,r])=>{const c=el('circle',{cx:x,cy:y,r:R+3.5,fill:'transparent','data-hit':1,tabindex:0,role:'button','aria-label':r.name},svg);
+    c.addEventListener('click',()=>show(x,y,r));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(x,y,r);}});});
+  tip.style.display='none';host.appendChild(tip);
+}
+draw();let w0=host.clientWidth;
+window.addEventListener('resize',()=>{const sq=!!host.closest('.dl-sq');if(sq||host.clientWidth!==w0||draw.sq){w0=host.clientWidth;draw.sq=sq;draw();}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>

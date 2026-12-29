@@ -516,9 +516,12 @@
   --correct, shortfalls.py, burden_countries/analyse.py, nih_funding/analyse.py, horizon_europe/analyse.py,
   sex/analyse_sex.py, expanded/ictrp/analyse_ictrp.py, sponsor_class.py + sponsor_summary.py + sponsor_charts.py, rebuild.
 
-## FDA guidance study (2026-12-25)
-- `fda_guidance/`: do companies start more trials in a disease after FDA guidance? The user asked for it in chat; hidden in `catalog.json` (`fda-guidance`) until
-  they decide whether it goes on the site. The plan was committed before the data; checks added later are marked as such in the README. Keep it that way.
+## FDA guidance study (2026-12-25; page since v160, 2026-12-29)
+- `fda_guidance/`: do companies start more trials in a disease after FDA guidance? The user asked for it in chat, then for a small page: section
+  `fda-guidance` under "What kind of research?". The plan was committed before the data; checks added later are marked as such in the README. Keep it that way.
+- Page: the PNG chart (`plot.py`, tall and wide), then `endpoints_interactive.html` (classes `fdg-`): one text between the panels, dots per disease in three
+  endpoint groups (tap for numbers; group averages are `groups` in `checks.json`), caveats. `by_disease.png` is `"old"`. The page uses the corrected weights;
+  "Change of method" in `"how"` gives the planned result too. Numbers in the texts are typed: check them after a rerun.
 
 ## Video explainers (parked, user 2026-12-23)
 - Two planned: ME/CFS neglect for people who know nothing about it (first), then the most neglected diseases in R&D. Vertical

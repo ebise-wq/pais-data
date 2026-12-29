@@ -87,6 +87,12 @@ def main():
             i = [x for x, u in enumerate(U) if u[k] != ""]; r["split_" + k] = A.split(c[i, 0], c[i, 1], [U[x][k] == "1" for x in i], rng)
         res[name] = r
         if name == "all":
+            # the page's three groups (a disease in only one), with a generator of their own so no other number moves
+            r2, res["groups"] = np.random.default_rng(A.SEED + 4), {}
+            for l, t in (("early", lambda u: u["early"] == "1"), ("named", lambda u: u["early"] == "0" and u["specific"] == "1"),
+                         ("open", lambda u: u["early"] == "0" and u["specific"] == "0")):
+                i = [x for x, u in enumerate(U) if t(u)]; q = A.boot(c[i, 0], c[i, 1], r2)
+                res["groups"][l] = dict(n=len(i), ratio=math.exp(A.pool(c[i, 0], c[i, 1])[0]), lo=math.exp(q[0]), hi=math.exp(q[1]))
             Q = np.array(sum((x for x, k in zip(out, key) if k == ("all", 1.3)), []))[:, 0]
             res["planted_effect_1.3"] = dict(runs=len(Q), found=math.exp(Q.mean()), lo=math.exp(np.percentile(Q, 2.5)), hi=math.exp(np.percentile(Q, 97.5)),
                                              detected=float((np.abs(Q - P[:, 0].mean()) > 1.96 * P[:, 0].std()).mean()))

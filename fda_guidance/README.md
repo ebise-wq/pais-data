@@ -63,9 +63,16 @@ prevention 1 → 10, Helicobacter pylori 3 → 7, haemorrhoids 2 → 5, ME/CFS 3
 **A known case.** Hwang et al. 2017 found 31% fewer diabetes drugs entering phase 2 after the FDA's 2008 heart-safety guidance. This method gives 0.82 (0.60–1.13)
 for phase 2 trials: the same direction, too uncertain to confirm it. A single disease is hard to judge this way.
 
+**Three groups (on the page, `endpoints_interactive.html`).** Each disease in one group, corrected weights: early or lab endpoint accepted 1.26 (1.02–1.56, 16
+diseases), another endpoint named 0.96 (0.74–1.25, 29), no endpoint named 0.71 (0.29–1.25, 11). Four diseases without an available text are left out.
+The first range just excludes 1, but the test that matters here is the difference from the other diseases, p = 0.15 (table above). Duchenne muscular dystrophy
+counts as early: its guidance names no single endpoint but allows a lab measure.
+
 ### What this cannot show
 - This is not an experiment. The FDA picks diseases for reasons that can also move trials. Matching and placebo runs help, but do not remove that.
 - Companies often know the FDA's view before the guidance, from meetings and workshops. An effect that came earlier would be missed.
+- The comparison diseases are free of FDA guidance, not of all guidance. Some, such as schizophrenia and Parkinson's disease, have guidelines from
+  the European Medicines Agency. If those attract companies too, the effect of FDA guidance would look smaller than it is.
 - It counts trials, not money, success or speed. Guidance could make trials better or approval faster without more trials.
 - Endpoints were coded by one reader (an AI), without a second check, from the versions online in December 2026. Earlier drafts could not be opened.
 - Guidance can cover one part of a disease (breast cancer before surgery) while all trials of the disease are counted, which waters down an effect.
@@ -79,7 +86,8 @@ for phase 2 trials: the same direction, too uncertain to confirm it. A single di
 - `checks.py` and `more_checks.py` were written after the first results were seen.
 
 ### Files
-`fetch.py` (trials, into `cache/`, not committed) → `analyse.py` (`results.json`, `per_disease.csv`) → `checks.py`, `more_checks.py` → `plot.py`.
+`fetch.py` (trials, into `cache/`, not committed) → `analyse.py` (`results.json`, `per_disease.csv`) → `checks.py`, `more_checks.py` → `plot.py`; `endpoints_interactive.html` draws the dots on
+https://data.howtosolveadisease.org/fda-guidance.html.
 
 `guidance.csv`: `date` = Federal Register date of the first public version; `prior` = year of older guidance, if any; `specific` = 1 if for at least one covered use the text names a
 primary endpoint a sponsor could copy (a measure plus a cut-off, definition or timing), 0 if it leaves the measure open, blank if the text was not available; `early` = 1 if a lab,
