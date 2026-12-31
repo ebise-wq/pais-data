@@ -29,6 +29,10 @@ they have no DALYs. It shows 1996–2025, since 2026 is a partial year. The char
 user's request); log is a button away. Until 2026-12-17 it showed 131 diseases with raw trial counts, from this
 folder's 24-disease files (8 Nov) and `../expanded/per_year_2026-11-26.csv` (26 Nov).
 
+Since v163 (2026-12-31) a Per year / Cumulative switch adds up all papers or drug trials since 1996, and the "Add diseases"
+list is grouped into common worldwide, mainly low-income regions (the `gh` field of the burden comparison), ME/CFS and Long
+COVID, and no burden estimate, with a filter.
+
 Drug trials (v156, 2026-12-25): the chart's trials view shows drug trials instead of all interventional trials (column
 `trials_drug`; `fetch_per_year.py --drug`). Drug trial = a DRUG, BIOLOGICAL or GENETIC intervention, as in this folder's
 other counts, any phase. Weights and related topics as before, but a related topic counts only its drug trials, weighted

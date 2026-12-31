@@ -48,9 +48,9 @@ def build(write=True):
             o.update({f"{m}_per_year": v["n"], f"{m}_expected_per_year": t, f"{m}_shortfall_ratio": sf,
                       f"{m}_shortfall_ratio_p5": p5, f"{m}_shortfall_ratio_p95": p95})
         out.append(o)
-    # rank 1 = furthest below the trend; as on the page: the diseases and All ME/CFS among those, the other groups
-    # among the diseases + itself
-    main = [o for o, r in zip(out, rows) if r["kind"] == "c" or r["short"] == "All ME/CFS"]
+    # rank 1 = furthest below the trend; as on the page: the diseases, All ME/CFS and Long COVID among those, the other
+    # groups among the diseases + itself
+    main = [o for o, r in zip(out, rows) if r["kind"] == "c" or r["short"] in ("All ME/CFS", "Long COVID")]
     diseases = [o for o in out if o["type"] == "disease"]
     for m in METRICS:
         k = f"{m}_shortfall_ratio"

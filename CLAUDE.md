@@ -332,6 +332,11 @@
   `fmtA()` flip the sign). Ratios get no sign: "−10×" was considered and rejected. Never write "× more" for a value below 1. A thin bar under the axis numbers runs red (shortfall) → neutral at the
   trend → mint (more than the trend) (`axisCue()`). List pop-ups sit on the card, outside the scrolling panel, above the
   row if they fit on screen, else below (`mkTip()` / `showTip()`; class `bvr-ltip` / `nfb-ltip`).
+- Long Covid in the shortfall list (v163, user's request): "Long COVID" (incl. post-COVID ME) is ranked among the diseases like
+  All ME/CFS (`X.inPool`, `X.poolAll` in the fragment; `export_table.py` uses the same rule); only the two overlapping mixes stay under
+  "Other groups". In the square image it keeps a row under "Further down the list" when it is outside the top rows.
+- Papers and drug trials per year (v163, user's request): Per year / Cumulative switch (since 1996), and the "Add diseases" list
+  grouped and filterable by common worldwide / mainly low-income regions.
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
   (ids and classes `nfb-`), copied from the 120-disease fragment (same trend bands, log/linear, groups, list, downloads)
   plus a US / global burden switch; data `nih_funding/funding_vs_burden_fy2025.csv` from `analyse.py`. FY2025 RCDC
