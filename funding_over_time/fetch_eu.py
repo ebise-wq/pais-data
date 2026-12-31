@@ -49,6 +49,7 @@ INCLUDE = {
     "101136582": (1 / 6, 1 / 6, "Six diseases, among them post-COVID condition and ME/CFS"),
     "101310280": (0, 1 / 3, "Three pilots: type 2 diabetes, long COVID recovery, nutrition literacy"),
     "101342991": (0, 1, "Main subject long COVID, with comparator post-infection conditions (REALIGN, signed 2026-11-14)"),
+    "101344224": (0, 1 / 2, "Rule 2, two conditions: post-COVID and post-sepsis (RESTART, signed 2026-12-15)"),
     # Rule 3: COVID-19 projects with long COVID or long-term effects as one listed aim
     "101016167": (0, 1 / 4, "Rule 3, 4 aims: risk factors and progression, long-term consequences, vaccine response, variants"),
     "101046314": (0, 1 / 4, "Rule 3, 4 aims: variants' spread, vaccines, treatment, long-term sequelae (with a long COVID prediction tool)"),

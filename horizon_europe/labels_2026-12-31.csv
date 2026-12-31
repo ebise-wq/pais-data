@@ -1861,7 +1861,9 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101287728,MINDSET,2026-11-30,SIGNED,7999967.00,Schizophrenia,yes,psychotic disorders as group
 101287766,DISCOVER-ME,2026-06-23,SIGNED,7588595.00,ME/CFS,,
 101287826,ComBaScale,2026-05-13,SIGNED,3999621.25,Type 2 diabetes,,
+101287852,TRANSCEND,2026-12-11,SIGNED,7766697.74,Autism; ADHD,yes,neurodevelopmental group; autism and ADHD named as examples
 101287957,CLUSTREL,2026-03-17,SIGNED,2494115.63,Epilepsy,,
+101288116,RECALL,2026-12-10,SIGNED,7498054.73,Alzheimer's & other dementias,yes,brain ageing; preclinical Alzheimer's as one risk group and clinical panel
 101288185,TOAST,2026-11-10,SIGNED,9976940.33,Autism,,
 101288259,ExoCordOA,2026-09-30,SIGNED,13000000.00,Osteoarthritis,,
 101288282,ELEVATE,2026-11-26,SIGNED,7994463.76,Autism,,
@@ -1880,11 +1882,13 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101289129,OCTOPOD-Ph2a,2026-05-15,SIGNED,7998791.25,Ovarian cancer,,
 101289307,ELI-ALL,2026-05-13,SIGNED,6502240.00,Leukemia,,
 101289562,SPIDR,2026-05-29,SIGNED,3854643.75,Ischemic heart disease,,
+101289702,GenAI4Care,2026-11-25,SIGNED,19935360.00,Breast cancer,yes,AI system; breast cancer as one of two use cases
 101289715,BEACON-HD,2026-05-21,SIGNED,3908205.00,Type 2 diabetes,,
 101289864,CARDIO,2026-10-02,SIGNED,6940517.00,Ischemic heart disease,,
 101290269,SATURN,2026-10-01,SIGNED,13286449.25,Crohn's disease,,
 101290423,LiT-Met,2026-05-29,SIGNED,9999962.50,Colorectal cancer,,
 101290450,NeuroDegRNA-Tx,2026-04-30,SIGNED,150000.00,Alzheimer's & other dementias,,
+101290468,NANOPANTHER,2026-12-11,SIGNED,9221954.33,Pancreatic cancer,,
 101290494,MICRO-NEST,2026-05-13,SIGNED,5999949.50,Autism,,
 101291160,Q-MSOT,2026-08-10,SIGNED,2450723.00,Breast cancer,,
 101291203,AutismScreeningTool,2026-05-29,SIGNED,150000.00,Autism,,
@@ -1928,6 +1932,7 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101299724,EXPOSES,2026-06-04,SIGNED,1763520.00,Breast cancer,,
 101300008,SMART-MENISCUS,2026-10-09,SIGNED,1500000.00,Osteoarthritis,yes,"OA risk is a stated goal, not the core target"
 101300009,GUT-4D,2026-03-26,SIGNED,1568130.00,Parkinson's disease; Alzheimer's & other dementias; ALS / motor neuron disease,,
+101300011,FRAME-T1D,2026-12-09,SIGNED,8825000.00,Type 1 diabetes,,
 101300096,BRIDGE-HIV,2026-05-04,SIGNED,1703400.00,HIV/AIDS,,
 101300141,TRANSFORM,2026-11-26,SIGNED,20202000.00,Depressive disorders; Alzheimer's & other dementias,,
 101300186,EPI-SENSOR,2026-10-14,SIGNED,1499423.00,Leukemia,,
@@ -1939,12 +1944,14 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101300747,VIBRA,2026-11-18,SIGNED,1925200.00,Anxiety disorders,yes,mouse decision circuits; anxiety treatment as aim
 101300870,RESET-DMG,2026-09-29,SIGNED,1449468.75,Brain & CNS cancer,,
 101300939,VideoTranscriptomics,2026-10-12,SIGNED,1484173.00,Brain & CNS cancer,,
+101300990,POWERFUL,2026-12-14,SIGNED,1494000.00,Leukemia; Colorectal cancer,,
 101301064,CODED,2026-11-04,SIGNED,1407855.00,Alcohol use disorders,,
 101301363,NEUROCLICK,2026-11-17,SIGNED,1499992.00,Encephalitis,yes,autoimmune (anti-NMDAR) encephalitis
 101301617,LIFE,2026-10-20,SIGNED,1499511.00,Leukemia,,
 101301696,ARETEOS,2026-10-05,SIGNED,1499068.00,Type 2 diabetes,,
 101301916,OPTIMsAB,2026-11-06,SIGNED,1499100.00,Non-Hodgkin lymphoma,,
 101301972,MigSense,2026-11-05,SIGNED,1919058.00,Migraine,,
+101302134,BITE,2026-12-10,SIGNED,2415833.00,Brain & CNS cancer,,
 101302158,ONE2MANY,2026-08-20,SIGNED,1499468.00,Cardiomyopathy & myocarditis,,
 101302467,REMIND,2026-10-12,SIGNED,2000742.00,Multiple sclerosis,,
 101302485,ESCAPE-HPV,2026-08-31,SIGNED,1493450.00,Cervical cancer,,
@@ -1997,6 +2004,7 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101312962,AIREST,2026-05-30,SIGNED,494964.38,Depressive disorders; Anxiety disorders,,
 101313289,ENGAGE,2026-07-02,SIGNED,1206000.00,Malaria; Tuberculosis,yes,AMR programme names TB and malaria pathogens as targets
 101314565,Meliora Next,2026-09-23,SIGNED,2499875.00,Depressive disorders,,
+101317209,MAGICPI,2026-12-11,SIGNED,2400000.00,Pancreatic cancer,yes,pancreatic cancer as proof of concept
 101326871,ORACLE,2026-09-18,SIGNED,150000.00,Pancreatic cancer,,
 101327792,Pan-NAM,2026-07-03,SIGNED,300000.00,Type 2 diabetes,,
 101328131,InSteps,2026-07-03,SIGNED,300000.00,Stroke,,
@@ -2027,6 +2035,7 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101335332,Nano-BITE,2026-07-01,SIGNED,150000.00,Breast cancer,,
 101335341,Smart-MRI,2026-08-11,SIGNED,150000.00,Breast cancer,,
 101335402,INFLAME-TME,2026-07-03,SIGNED,150000.00,Colorectal cancer,,
+101335435,FLAVIGEN,2026-11-23,SIGNED,150000.00,Dengue,,
 101335496,XHIST,2026-09-03,SIGNED,150000.00,Liver cancer,,
 101335511,AUTO-FES,2026-09-28,SIGNED,150000.00,Stroke,,
 101335535,LiveRNA,2026-07-22,SIGNED,150000.00,Liver cancer,,
@@ -2046,6 +2055,7 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101344053,REVIVE-CAP,2026-11-12,SIGNED,7996961.39,Lower respiratory infections,yes,cardiovascular sequelae after community-acquired pneumonia; pneumonia cohort is the target
 101344074,BRAIN-ONCONAM,2026-11-26,SIGNED,7948399.53,Brain & CNS cancer,,
 101344170,VEDNA,2026-12-07,SIGNED,6789288.75,Encephalitis,yes,vaccine against Venezuelan equine encephalitis virus
+101344224,RESTART,2026-12-15,SIGNED,7993609.00,Long COVID,,
 101344241,SATERN,2026-11-18,SIGNED,1861200.00,Alzheimer's & other dementias,yes,video codec; remote dementia monitoring as validation use case
 101344356,DINAMIC,2026-11-26,SIGNED,6898320.15,Lower respiratory infections,yes,influenza and RSV as use cases of mucosal models and a vaccine study
 101344580,SEPANIMO,2026-11-18,SIGNED,594550.00,Pancreatic cancer,,
@@ -2053,6 +2063,8 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101344935,EQUITY-AF,2026-11-11,SIGNED,6998825.93,Atrial fibrillation,,
 101345227,BREAD3,2026-11-18,SIGNED,1106380.00,Breast cancer,,
 101345821,PROSPECT-MRI,2026-11-04,SIGNED,15920279.19,Prostate cancer,,
+101351938,SWIM,2026-12-22,SIGNED,3999367.36,Breast cancer,,
+101353161,METACARE,2026-12-22,SIGNED,4101655.82,Gonorrhea,,
 190100321,LungQ-Care,2023-10-31,SIGNED,2499999.00,COPD,yes,lung disease broad; COPD cited as case
 190101904,ELANA®,2022-09-29,SIGNED,2497469.00,Ischemic heart disease,,
 190102649,RePace,2022-05-23,CLOSED,2499000.00,Osteoarthritis,,
@@ -2497,6 +2509,7 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101286924,PANDAI,2026-05-13,SIGNED,7999968.75,,yes,pandemics in general; dengue only in keywords
 101287548,TwinRISE,2026-05-07,SIGNED,9999912.72,,yes,proton therapy oncology use case; no cancer named
 101288899,iNDUCARE,2026-05-18,SIGNED,7985334.00,,yes,heart failure/congenital defects only motivation; cell manufacturing
+101289100,PLASTIC-HEART,2026-12-10,SIGNED,7898559.79,,yes,"atherosclerosis and CVD, no listed disease named"
 101289202,AMALIA,2026-04-09,SIGNED,150000.00,,yes,amyloid diseases named as motivation only
 101290656,4U-PI,2026-05-07,SIGNED,10091411.25,,yes,"radiotherapy use, no cancer named"
 101291046,e-Perinatal-Clinical,2026-05-18,SIGNED,150000.00,,yes,perinatal mental disorders broad; depression/anxiety not named
@@ -2506,6 +2519,7 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101296608,STAND,2026-05-15,SIGNED,4185790.00,,yes,diabetic foot syndrome; diabetes type not stated
 101298721,IRIS Africa,2026-04-03,SIGNED,1999982.00,,yes,CGM use case; diabetes not named
 101299938,DISSEX,2026-10-21,SIGNED,1499585.00,,yes,SCAD not on list; closest is ischemic heart disease
+101300168,NEUROSPACE,2026-12-09,SIGNED,1499711.00,,yes,recordings in epilepsy patients; epilepsy as a side question
 101301039,IDOL,2026-08-27,SIGNED,1499927.00,,yes,childhood infections generic; respiratory not named
 101301321,UBACT,2026-09-30,SIGNED,1898233.00,,yes,Shigella model; dysentery only background
 101303821,LIVER-CIRCUITS,2026-10-19,SIGNED,1500000.00,,yes,cholangiocarcinoma has no listed label; liver cancer label unclear
@@ -2528,6 +2542,11 @@ project_id,acronym,signed,status,eu_contribution_eur,labels,hard,why
 101335124,CAMIRA,2026-08-07,SIGNED,150000.00,,yes,Alzheimer's and Parkinson's named only as application examples
 101335360,Q-SENSE-EDO,2026-07-02,SIGNED,150000.00,,yes,generic cancer; tumour types unnamed
 101335472,CLAUSTUNE,2026-09-17,SIGNED,150000.00,,yes,disorders named as motivation; mouse model unnamed
+101343552,DPOPS,2026-12-14,SIGNED,5300034.00,,yes,diabetic foot only in keywords
+101344185,GENEVALVE,2026-12-14,SIGNED,6918083.81,,yes,valve disease not in list
+101344188,SEARISE,2026-12-11,SIGNED,7999876.07,,yes,maternal cardiovascular outcomes of salty water; no listed disease named
+101344278,STRIVE,2026-12-11,SIGNED,8986315.72,,yes,serious mental illness as a group; no listed disease named
+101344394,EVADER,2026-12-11,SIGNED,10881040.14,,yes,enterovirus D68 respiratory disease and paralysis; listed label unclear
 190119289,SWAN,2022-06-09,CLOSED,2500000.00,,yes,"skin cancer, melanoma not named"
 190120397,CancERVacc,2022-06-17,SIGNED,2500000.00,,yes,cancers named only as HERV-expression targets; product is generic solid cancer
 190120429,Heart Function Support,2022-08-31,TERMINATED,2500000.00,,yes,heart failure not in list
