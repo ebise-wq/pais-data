@@ -369,8 +369,12 @@
   `nih_funding/analyse.py`. Diseases with no project sit in a "0" lane (log view) and share one row in the list. Long COVID is left off the
   Horizon Europe view (v79, user's request: one rule for all diseases there counts mixed COVID-19 projects in full;
   its rows stay in the CSV with `on_chart` = 0 and a `note`; the fragment drops rows with `on_chart` 0 and the
-  legend hides its button); the notes give both figures (€64.9M by
-  this rule, €32.6M with a share per listed aim, preferred).
+  legend hides its button); the notes give both figures (€80.8M by
+  this rule, €44.5M with a share per listed aim, preferred).
+  Updates (v100, v164): the steps are at the top of `pipeline.py`. `fetch.py --since` must go back to before the zip was last
+  refreshed (it lagged by two months), else signed projects count as gone; delete `funding_over_time/cache/HORIZON.zip` for a
+  fresh copy. `analyse.py` keeps only the 120 labelled diseases (v164: the added ones had shown as "no project" since v115).
+  RESTART counts half for long COVID (user, 2026-12-31).
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
 - Papers and drug trials per year (v156, user's request: "interventional trials replaced by drug trials"): the trials view

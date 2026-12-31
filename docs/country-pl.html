@@ -2296,13 +2296,29 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v163 · built 2026-12-31</span>
+  <span class="ver">v164 · built 2026-12-31</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
   <img alt="">
 </dialog>
 </div>
+<script>
+(function () {
+  if (!/^pais-data-git-(?!main-).*\.vercel\.app$/.test(location.hostname)) return;
+  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/loving-planck-edgbj3/";
+  function swap(el, a, b) {
+    [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
+  }
+  document.querySelectorAll("main *").forEach(function (el) { swap(el, M, B); });
+  addEventListener("error", function (ev) {
+    var i = ev.target;
+    if (i.tagName !== "IMG" || (i.currentSrc || i.src).indexOf(B) < 0) return;
+    if (i.parentNode.tagName === "PICTURE") i.parentNode.querySelectorAll("source").forEach(function (s) { swap(s, B, M); });
+    swap(i, B, M);
+  }, true);
+})();
+</script>
 <script>
 // Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
 // data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.
