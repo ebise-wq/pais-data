@@ -878,7 +878,7 @@ const isComp=r=>r.kind==='c'||r.kind==='g';
 // how many diseases (written into the texts, so they follow the data)
 const NCOMP=R.filter(isComp).length,NCOM=R.filter(r=>r.kind==='c').length;
 document.querySelectorAll('.bvr [data-bvr-n]').forEach(e=>{e.textContent=e.dataset.bvrN==='com'?NCOM:NCOMP;});
-const all=R.find(r=>r.short==='All ME/CFS');
+const all=R.find(r=>r.short==='All ME/CFS'),lcv=R.find(r=>r.short==='Long Covid');  // both ranked among the diseases
 // ME/CFS and Long Covid: highlighted, blended in (the colour of common worldwide diseases) or hidden
 const BLEND=new Set();
 const col=k=>BLEND.has(k)?C.blue:k==='c'?C.blue:k==='g'?C.teal:k==='m'?C.coral:C.gold;
@@ -1106,17 +1106,17 @@ function ctx(m,world,abs){
     }});
   if(ctry&&abs){const AR=absRange(P,k,CODE+'|'+v+'|'+k);P.forEach(p=>{const g=AR.get(p.r.i);if(g&&isComp(p.r)){p.g5=g[0];p.g95=g[1];}});}
   const comps=P.filter(p=>isComp(p.r));
-  // rank (1 = furthest below its trend): comparators and All ME/CFS among the shown comparators + All ME/CFS;
-  // the other groups among the shown comparators + itself
-  const me=P.find(p=>p.r===all),pool=comps.filter(q=>shown(q.r)).concat(me&&shown(all)?[me]:[]);
-  const inPool=p=>isComp(p.r)||p===me;
+  // rank (1 = furthest below its trend): comparators, All ME/CFS and Long Covid among the shown ones of these;
+  // the other groups (overlapping mixes of the two) among the shown comparators + itself
+  const me=P.find(p=>p.r===all),two=P.filter(p=>p.r===all||p.r===lcv),pool=comps.concat(two).filter(q=>shown(q.r));
+  const inPool=p=>isComp(p.r)||two.includes(p),onlyC=q=>isComp(q.r);
   const V=abs?(p=>p.ab):(p=>p.sf);  // rank by the ratio, or by the absolute shortfall (list only)
-  const rankOf=(p,above)=>1+(inPool(p)?pool:pool.filter(q=>q!==me)).filter(q=>q!==p&&(above?V(q)<V(p):V(q)>V(p))).length;
-  const poolSize=p=>inPool(p)?pool.length+(pool.includes(p)?0:1):pool.filter(q=>q!==me).length+1;
+  const rankOf=(p,above)=>1+(inPool(p)?pool:pool.filter(onlyC)).filter(q=>q!==p&&(above?V(q)<V(p):V(q)>V(p))).length;
+  const poolSize=p=>inPool(p)?pool.length+(pool.includes(p)?0:1):pool.filter(onlyC).length+1;
   // the same, ignoring what is hidden (the "(All)" column)
-  const poolAll=comps.concat(me?[me]:[]);
-  const rankAll=(p,above)=>1+(inPool(p)?poolAll:poolAll.filter(q=>q!==me)).filter(q=>q!==p&&(above?V(q)<V(p):V(q)>V(p))).length;
-  return {ctry,v,P,F,k,comps,rankOf,rankAll,poolSize,me,abs:!!abs};
+  const poolAll=comps.concat(two);
+  const rankAll=(p,above)=>1+(inPool(p)?poolAll:comps).filter(q=>q!==p&&(above?V(q)<V(p):V(q)>V(p))).length;
+  return {ctry,v,P,F,k,comps,rankOf,rankAll,poolSize,me,inPool,poolAll,abs:!!abs};
 }
 const REFNAME={common:'common worldwide diseases',all:`all ${NCOMP} diseases`,own:'diseases mainly in low-income regions'};
 
@@ -1332,26 +1332,29 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
 // a list value at the right edge, in the colour of its side of the trend line
 function valOut(svg,W,cy,fs,text,weight,ink){const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':weight},svg);v.textContent=text;v.style.fill=ink;}
 
-// ---------- ranking: top 20 of comparators + All ME/CFS, then the other groups (all countries)
+// ---------- ranking: comparators, All ME/CFS and Long Covid in one list, then the other groups. In the square image (15 rows)
+// ME/CFS and Long Covid keep a row of their own when they are not among the top rows
 function rank(id,m){
   const host=$(id);host.innerHTML='';
   const W=host.clientWidth,narrow=W<520,fs=host.closest('.dl-sq')?16.5:(narrow?14:14.5);  // larger in the square download
-  const X=ctx(m,m!=='papers',ABS),me=X.me,card0=host.closest('.bvr-card'),above=!!card0&&card0.dataset.o==='above';
+  const X=ctx(m,m!=='papers',ABS),card0=host.closest('.bvr-card'),above=!!card0&&card0.dataset.o==='above';
   const V=ABS?(p=>p.ab):(p=>p.sf),lo=p=>ABS?p.g5:p.p5,hi=p=>ABS?p.g95:p.p95;
+  const filtered=HIDE.size>0;
   const where=X.ctry?`${inN(CODE)}, ${X.v==='national'?'national':'global'} burden`:'all countries';
   const ord=(a,b)=>above?V(a)-V(b):V(b)-V(a);
-  const others=X.P.filter(p=>!isComp(p.r)&&p!==me&&shown(p.r)).sort(ord);
+  const others=X.P.filter(p=>!X.inPool(p)&&shown(p.r)).sort(ord);
   // the square download (class dl-sq on the card) keeps it to 15 rows in all
-  const card=card0,sq=!!(card&&card.classList.contains('dl-sq')),nTop=sq?Math.max(5,15-others.length):Infinity;
-  const pool=X.comps.concat([me]),top=pool.filter(p=>shown(p.r)).sort(ord).slice(0,nTop);
+  const card=card0,sq=!!(card&&card.classList.contains('dl-sq')),full=X.poolAll.filter(p=>shown(p.r)).sort(ord);
+  let nTop=sq?Math.max(5,15-others.length):Infinity,extra=[];
+  if(sq)for(let i=0;i<2;i++){extra=full.slice(nTop).filter(p=>!isComp(p.r));nTop=Math.max(5,15-others.length-extra.length);}
+  const pool=X.poolAll,top=full.slice(0,nTop);extra=full.slice(nTop).filter(p=>!isComp(p.r));
   const sub=$('bvr-s-rk');if(sub)sub.textContent=`${m==='papers'?'Papers':'Trials'}${above?', smallest shortfall first':''}. ${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}, ${where}. ${ABS?(m==='papers'?'Actual − trend, papers a year.':'Actual − trend, trials a year.'):'Trend ÷ actual.'} Bars: 90% range.`;
-  const list=top.map(p=>({p})).concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
+  const list=top.map(p=>({p})).concat(extra.length?[{sep:'Further down the list'}]:[],extra.map(p=>({p})),others.length?[{sep:filtered?'Other groups (rank among shown diseases + itself)':`Other groups (rank among the ${X.comps.length} + itself)`}]:[],others.map(p=>({p})));
   if(!list.length){host.innerHTML='<p class="bvr-sub">All categories are hidden.</p>';return;}
   const [hd,hs]=hdr(host,W,28);sortBtn(host,hd);
   const svg=el('svg',{width:W,height:10,viewBox:`0 0 ${W} 10`,role:'img','aria-label':`${m} shortfall, ${top.length} of ${pool.length}`},host);
   const meas=el('text',{'font-size':fs,'font-weight':650},svg);
   const tw=t=>{meas.textContent=t;return meas.getComputedTextLength();};
-  const filtered=HIDE.size>0;
   const colMax=Math.round(W*(narrow?(filtered?0.30:0.34):0.34)),rkW=filtered?(narrow?70:78):(narrow?30:34);
   // names wrap to the column: two lines split near the middle, more when two are still too wide
   const lines=list.map(o=>{if(o.sep)return [o.sep];const t=o.p.r.short;if(tw(t)<=colMax)return [t];
@@ -1360,7 +1363,7 @@ function rank(id,m){
     const two=[t.slice(0,best),t.slice(best+1)];if(Math.max(...two.map(tw))<=colMax)return two;
     const out=[];let cur='';t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);
     return out;});
-  const nameW=Math.max(60,...lines.flat().map(tw)); /* wrapped lines can exceed colMax: size to the longest */
+  const nameW=Math.max(60,...lines.filter((l,i)=>!list[i].sep).flat().map(tw)); /* wrapped lines can exceed colMax: size to the longest */
   meas.remove();
   const valT=el('text',{'font-size':fs,'font-weight':700},svg);const vtext=p=>ABS?fmtAbs(p.ab):fmtX(p.sf),vcol=(p,ink)=>ABS?absCol(p.ab,ink):sfCol(p.sf,ink);
   const valW=Math.ceil(Math.max(narrow?40:48,...list.filter(o=>o.p).map(o=>{valT.textContent=vtext(o.p);return valT.getComputedTextLength();})))+4,gap=12;valT.remove();
@@ -1390,7 +1393,7 @@ function rank(id,m){
   list.forEach((o,i)=>{
     const y0=ys[i],cy=y0+rh[i]/2;
     if(o.sep){el('line',{x1:0,x2:W,y1:y0+4,y2:y0+4,stroke:C.grid},svg);
-      const t=el('text',{x:4,y:cy+8,'font-size':13,fill:C.muted},svg);t.textContent=filtered?'Other groups (rank among shown diseases + itself)':`Other groups (rank among the ${X.comps.length} + itself)`;return;}
+      const t=el('text',{x:4,y:cy+8,'font-size':13,fill:C.muted},svg);t.textContent=o.sep;return;}
     const p=o.p,r=p.r,c=col(r.kind),grp=!isComp(r)&&hl(r.kind);  // blended in: drawn like any other row
     const ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
     if(filtered){
@@ -1802,29 +1805,13 @@ render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v162 · built 2026-12-29</span>
+  <span class="ver">v163 · built 2026-12-31</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
   <img alt="">
 </dialog>
 </div>
-<script>
-(function () {
-  if (!/^pais-data-git-(?!main-).*\.vercel\.app$/.test(location.hostname)) return;
-  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/blissful-brahmagupta-nukyo9/";
-  function swap(el, a, b) {
-    [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
-  }
-  document.querySelectorAll("main *").forEach(function (el) { swap(el, M, B); });
-  addEventListener("error", function (ev) {
-    var i = ev.target;
-    if (i.tagName !== "IMG" || (i.currentSrc || i.src).indexOf(B) < 0) return;
-    if (i.parentNode.tagName === "PICTURE") i.parentNode.querySelectorAll("source").forEach(function (s) { swap(s, B, M); });
-    swap(i, B, M);
-  }, true);
-})();
-</script>
 <script>
 // Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
 // data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.

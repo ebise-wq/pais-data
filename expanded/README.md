@@ -113,6 +113,10 @@ Results (90% ranges add counting noise to burden uncertainty and the bootstrap; 
   all mainly low-income diseases measured against the all-120 trend (lymphatic filariasis 30×, cysticercosis 26×,
   measles 25×, ...); among the common worldwide diseases none falls further below.
 - Ranks are as before: the 120 and All ME/CFS among those 121, the other groups among the 120 + itself.
+  Since v163 (2026-12-31, user's request) Long COVID is ranked among the diseases too, like All ME/CFS, on the page and in
+  `research_vs_burden_2021-2025.csv` (175 rows ranked on papers), so every disease with a smaller shortfall than Long COVID
+  moved down one place. No shortfall changed. The two overlapping mixes (classic ME/CFS; long COVID + classic ME/CFS) stay
+  under "Other groups". The `rank` fields in `burden_interactive_2021-2025.json` keep the earlier rule; the page doesn't use them.
 - The tables below are the earlier analysis with one trend over all 120 (10.3× and 7.7×).
 
 ## Check: every named GBD disease (176 diseases, 2026-12-17, user's request)

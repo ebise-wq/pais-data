@@ -433,6 +433,8 @@ The chart starts with ME/CFS and three long-term conditions of similar burden: *
 - Sources: papers from PubMed and trials from ClinicalTrials.gov.
 - Drug trials: trials that test a drug, biologic (such as a vaccine or antibody) or gene therapy, as labelled in the register. Trials of exercise, devices, talking therapy or supplements alone are left out.
 - Diseases: the 173 of the burden comparison, ME/CFS, Long Covid, and nine conditions without a burden estimate, such as fibromyalgia, POTS and lupus.
+- Cumulative: all papers or drug trials since 1996 added up. Earlier ones are not included.
+- Mainly low-income regions: diseases much less common in high-income countries, the same group as in the burden comparison.
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added as in the burden comparison. The share found for 2021–2025 is used for every year.
 
