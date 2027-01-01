@@ -55,7 +55,7 @@ def chart(name, shape, title, sub, rows, ticks, src, legend=None, per=False, xma
     for s in ax.spines.values(): s.set_visible(False)
     ax.patch.set_alpha(0); ax.tick_params(length=0, colors=MUTED, labelsize=fs - 1)
     lo = np.log10(ticks[0]); zero = lo - .45; X = lambda v: np.log10(v) if v > 0 else zero; n = y0 - .35
-    for g, y in heads: ax.text(M, y, g, transform=matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData), fontsize=fs - .5, va="center", color=MINT, fontweight="bold")
+    for g, y in heads: ax.text(M, y, g, transform=matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData), fontsize=fs - .5, va="center", color="#f28e80" if g == "Often fatal" else MINT, fontweight="bold")
     for d, pts in rows:
         i = ys[d]; me = d == "ME/CFS"; ax.axhline(i, color=GRID, lw=.8, zorder=0)
         ax.text(M, i, NAME.get(d, d), transform=matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData), fontsize=fs, va="center", color=PEACH if me else INK, fontweight="bold" if me else "normal")
@@ -69,7 +69,7 @@ def chart(name, shape, title, sub, rows, ticks, src, legend=None, per=False, xma
     tk = ([zero] if any(p[0] == 0 for _, q in rows for p in q) else []) + [np.log10(t) for t in ticks]
     ax.set_xticks(tk, (["0"] if len(tk) > len(ticks) else []) + [f"{t:,g}" for t in ticks]); ax.set_yticks([]); ax.grid(axis="x", color=GRID, lw=.8); ax.set_axisbelow(True)
     for i, l in enumerate(src[::-1]): fig.text(M, .02 + .024 * i if tall else .022 + .022 * i, l, fontsize=9.5 if tall else 12, color=MUTED)
-    add_credit(fig, "v2"); save(fig, name if tall else "wide/" + name)
+    add_credit(fig, "v3"); save(fig, name if tall else "wide/" + name)
 
 
 if __name__ == "__main__":
