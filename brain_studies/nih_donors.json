@@ -1,0 +1,216 @@
+{
+ "source": "NIH NeuroBioBank, https://neurobiobank.nih.gov/subjects, diagnosis during life",
+ "pulled": "2027-01-01",
+ "total": 18131,
+ "diseases": {
+  "ME/CFS": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Myalgic Encephalomyelitis / Chronic Fatigue Syndrome",
+    "Myalgic encephalomyelitis/chronic fatigue syndrome"
+   ],
+   "donors": 9
+  },
+  "Alzheimer's disease": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Alzheimer's disease with early onset",
+    "Alzheimer's disease with late onset",
+    "Alzheimer's disease, unspecified",
+    "Other Alzheimer's disease"
+   ],
+   "donors": 2675
+  },
+  "Parkinson's disease": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Parkinson's Disease with dementia",
+    "Parkinson's Disease without dementia",
+    "Parkinson's disease"
+   ],
+   "donors": 1187
+  },
+  "Multiple sclerosis": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Multiple sclerosis"
+   ],
+   "donors": 1651
+  },
+  "ALS": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Amyotrophic lateral sclerosis",
+    "Motor neuron disease, unspecified",
+    "Other motor neuron disease"
+   ],
+   "donors": 449
+  },
+  "Huntington's disease": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Huntington's disease"
+   ],
+   "donors": 872
+  },
+  "Epilepsy": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Absence epileptic syndrome",
+    "Epilepsy, unspecified",
+    "Epilepsy, unspecified, intractable",
+    "Epilepsy, unspecified, not intractable",
+    "Epilepsy, unspecified, not intractable, with status epilepticus",
+    "Epileptic seizures related to external causes",
+    "Epileptic seizures related to external causes, not intractable, with status epilepticus",
+    "Epileptic seizures related to external causes, not intractable, without status epilepticus",
+    "Frontal lobe epilepsy",
+    "Generalized idiopathic epilepsy and epileptic syndromes",
+    "Generalized idiopathic epilepsy and epileptic syndromes, intractable, with status epilepticus",
+    "Generalized idiopathic epilepsy and epileptic syndromes, not intractable, with status epilepticus",
+    "Generalized idiopathic epilepsy and epileptic syndromes, not intractable, without status epilepticus",
+    "Lennox-Gastaut syndrome, intractable, with status epilepticus",
+    "Lennox-Gastaut syndrome, intractable, without status epilepticus",
+    "Localization-related (focal) (partial) idiopathic epilepsy and epileptic syndromes with seizures of localized onset",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with complex partial seizures",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with complex partial seizures, not intractable, with status epilepticus",
+    "Localization-related (focal) (partial) symptomatic epilepsy and epileptic syndromes with complex partial seizures, not intractable, without status epilepticus",
+    "Other epilepsy",
+    "Other epilepsy, intractable, with status epilepticus",
+    "Other generalized epilepsy and epileptic syndromes",
+    "Other generalized epilepsy and epileptic syndromes, not intractable, without status epilepticus",
+    "Temporal lobe epilepsy"
+   ],
+   "donors": 296
+  },
+  "Multiple system atrophy": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Degenerative disease of basal ganglia, unspecified / Multi-system atrophy, cerebellar variant",
+    "Multi-system degeneration of the autonomic nervous system / Multi-system atrophy, parkinson's variant"
+   ],
+   "donors": 82
+  },
+  "Progressive supranuclear palsy": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Progressive supranuclear ophthalmoplegia [Steele-Richardson-Olszewski] / Progressive supranuclear palsy"
+   ],
+   "donors": 154
+  },
+  "Narcolepsy": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Narcolepsy with cataplexy",
+    "Narcolepsy, unspecified"
+   ],
+   "donors": 17
+  },
+  "Migraine": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Chronic migraine without aura",
+    "Chronic migraine without aura, not intractable, without status migrainosus",
+    "Menstrual migraine, not intractable",
+    "Menstrual migraine, unspecified",
+    "Migraine with aura",
+    "Migraine with aura, intractable",
+    "Migraine without aura",
+    "Migraine without aura, not intractable",
+    "Migraine, unspecified",
+    "Ophthalmoplegic migraine",
+    "Other migraine"
+   ],
+   "donors": 270
+  },
+  "Schizophrenia": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Catatonic schizophrenia",
+    "Disorganized schizophrenia",
+    "Other schizophrenia",
+    "Paranoid schizophrenia",
+    "Paranoid type schizophrenia, in remission",
+    "Residual schizophrenia",
+    "Schizophrenia, unspecified",
+    "Undifferentiated schizophrenia"
+   ],
+   "donors": 1037
+  },
+  "Bipolar disorder": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Bipolar II disorder",
+    "Bipolar disorder, current or most recent episode depressed, mild",
+    "Bipolar disorder, current or most recent episode depressed, mild or moderate severity, unspecified",
+    "Bipolar disorder, current or most recent episode depressed, moderate",
+    "Bipolar disorder, current or most recent episode depressed, severe, with psychotic features",
+    "Bipolar disorder, current or most recent episode depressed, severe, without psychotic features",
+    "Bipolar disorder, current or most recent episode hypomanic",
+    "Bipolar disorder, current or most recent episode manic severe with psychotic features",
+    "Bipolar disorder, current or most recent episode manic without psychotic features, moderate",
+    "Bipolar disorder, current or most recent episode manic without psychotic features, severe",
+    "Bipolar disorder, current or most recent episode manic without psychotic features, unspecified",
+    "Bipolar disorder, current or most recent episode mixed, moderate",
+    "Bipolar disorder, current or most recent episode mixed, severe, with psychotic features",
+    "Bipolar disorder, current or most recent episode mixed, severe, without psychotic features",
+    "Bipolar disorder, current or most recent episode mixed, unspecified",
+    "Bipolar disorder, in full remission, most recent episode depressed",
+    "Bipolar disorder, in full remission, most recent episode hypomanic",
+    "Bipolar disorder, in full remission, most recent episode manic",
+    "Bipolar disorder, in partial remission, most recent episode depressed",
+    "Bipolar disorder, in partial remission, most recent episode manic",
+    "Bipolar disorder, unspecified",
+    "Other bipolar disorder"
+   ],
+   "donors": 630
+  },
+  "Depression": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Depressive Episode, severe with psychotic symptoms",
+    "Major depressive disorder, recurrent severe without psychotic features",
+    "Major depressive disorder, recurrent, in full remission",
+    "Major depressive disorder, recurrent, in partial remission",
+    "Major depressive disorder, recurrent, in remission, unspecified",
+    "Major depressive disorder, recurrent, mild",
+    "Major depressive disorder, recurrent, moderate",
+    "Major depressive disorder, recurrent, severe with psychotic symptoms",
+    "Major depressive disorder, recurrent, unspecified",
+    "Major depressive disorder, single episode, in full remission",
+    "Major depressive disorder, single episode, in partial remission",
+    "Major depressive disorder, single episode, mild",
+    "Major depressive disorder, single episode, moderate",
+    "Major depressive disorder, single episode, severe with psychotic features",
+    "Major depressive disorder, single episode, severe without psychotic features",
+    "Major depressive disorder, single episode, unspecified",
+    "Other recurrent depressive disorders",
+    "Other specified depressive episodes",
+    "Postpartum depression",
+    "Unspecified Depressive Disorder"
+   ],
+   "donors": 1660
+  },
+  "Autism": {
+   "field": "clinical_brain_diagnosis.raw",
+   "labels": [
+    "Autism Spectrum Disorders (ASD)"
+   ],
+   "donors": 131
+  },
+  "Fibromyalgia": {
+   "field": "non_brain_diagnosis.raw",
+   "labels": [
+    "Fibromyalgia"
+   ],
+   "donors": 43
+  },
+  "Long COVID": {
+   "field": "non_brain_diagnosis.raw",
+   "labels": [
+    "Post COVID-19 condition, unspecified"
+   ],
+   "donors": 7
+  }
+ }
+}

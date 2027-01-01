@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases.",
-  "page_version": 169,
+  "page_version": 170,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -1197,6 +1197,105 @@
           "script": "fda_guidance/more_checks.py"
         }
       ]
+    },
+    {
+      "id": "brain-studies",
+      "title": "How often are brains studied after death?",
+      "folder": "brain_studies/",
+      "readme": "brain_studies/README.md",
+      "finding": [
+        "Some questions about a brain disease can only be answered by looking at *brain tissue*. That mostly comes from people who donated their brain.",
+        "For ME/CFS this has hardly been done. Two large brain banks, in the US and the Netherlands, hold *about 20 donors with ME/CFS* together. They hold more than 1,000 with schizophrenia.",
+        "ME/CFS is not the only one. Migraine and fibromyalgia also have very few studies, although the US bank has more donors with them."
+      ],
+      "how": [
+        [
+          "Studies",
+          "PubMed papers with the disease in the title and post-mortem and brain words in the title or abstract. Many of those are reviews, animal work or scans, so a random sample was read to estimate how many really examined brains."
+        ],
+        [
+          "What counts",
+          "original research on brain or spinal cord tissue of at least one person who had the disease, after death. Single cases count, and so do new analyses of existing data."
+        ],
+        [
+          "Ranges",
+          "95%, from the size of the sample. Diseases without a bar had so few results that all were read."
+        ],
+        [
+          "US donors",
+          "the public inventory of the NIH NeuroBioBank, by the diagnosis given during life. A donor with two diagnoses counts for both."
+        ],
+        [
+          "Dutch donors",
+          "autopsies in the Netherlands Brain Bank's progress report for 2025. ME/CFS comes from a talk in February 2026."
+        ],
+        [
+          "Order of work",
+          "the 17 diseases and the rules were set before any paper was read for the counts, but after a first look at the raw search results and the donor numbers."
+        ]
+      ],
+      "charts": [
+        {
+          "file": "brain_studies/studies_number.png",
+          "title": "Post-mortem brain studies",
+          "caption": "Estimated number of studies that examined brains of people with the disease. Log scale.",
+          "script": "brain_studies/plot.py",
+          "solid": true,
+          "wide": true,
+          "label": "Number",
+          "toggle": [
+            {
+              "file": "brain_studies/studies_share.png",
+              "label": "Per 1,000 papers"
+            }
+          ]
+        },
+        {
+          "file": "brain_studies/donors.png",
+          "title": "Brains in two brain banks",
+          "caption": "Donors with each diagnosis in the US and Dutch brain banks. Log scale.",
+          "script": "brain_studies/plot.py",
+          "solid": true,
+          "wide": true
+        }
+      ],
+      "interactive": {
+        "html": "brain_studies/mecfs_interactive.html",
+        "data": "brain_studies/mecfs_brains.csv",
+        "after_charts": true
+      },
+      "thumb": {
+        "file": "brain_studies/wide/donors.png"
+      },
+      "data": [
+        {
+          "file": "brain_studies/by_disease.csv",
+          "about": "One row per disease: PubMed papers, search hits, hits read, estimated post-mortem brain studies with 95% range, and donors in the US and Dutch brain banks.",
+          "script": "brain_studies/analyse.py",
+          "answers": "How many post-mortem brain studies and brain donors are there per disease?"
+        },
+        {
+          "file": "brain_studies/mecfs_brains.csv",
+          "about": "Every report found in which brains of people with ME/CFS were examined after death: cases, tissue, finding, status, link.",
+          "script": "brain_studies/README.md"
+        },
+        {
+          "file": "brain_studies/papers_labelled_2027-01-01.csv",
+          "about": "The 472 papers that were read, with the label each got (1 counts, 0.5 unclear, 0 does not).",
+          "script": "brain_studies/label.py"
+        },
+        {
+          "file": "brain_studies/nih_donors.json",
+          "about": "Donors per disease in the NIH NeuroBioBank, with the diagnosis labels that were counted.",
+          "script": "brain_studies/fetch_nih_donors.js"
+        },
+        {
+          "file": "brain_studies/hits_2027-01-01.json",
+          "about": "PubMed papers, search hits and hits read per disease.",
+          "script": "brain_studies/fetch.py",
+          "hidden": true
+        }
+      ]
     }
   ],
   "topics": [
@@ -1238,7 +1337,8 @@
       "sections": [
         "framing",
         "trials",
-        "fda-guidance"
+        "fda-guidance",
+        "brain-studies"
       ]
     }
   ]

@@ -1,0 +1,473 @@
+disease,pmid,year,title,counts
+ME/CFS,42539798,2026,Microstructural alterations in brain tissue of ME/CFS and long COVID using diffusion tensor imaging and diffusion kurtosis imaging.,0
+ME/CFS,36589231,2022,Tissue specific signature of HHV-6 infection in ME/CFS.,1
+ME/CFS,28386034,2017,CNS findings in chronic fatigue syndrome and a neuropathological case report.,1
+ME/CFS,24938650,2014,Considerations in establishing a post-mortem brain and tissue bank for the study of myalgic encephalomyelitis/chronic fatigue syndrome: a proposed protocol.,0
+ME/CFS,9342690,1997,Neuropsychology of chronic fatigue syndrome: a critical review.,0
+ME/CFS,8655125,1996,[Chronic fatigue syndrome--psychiatric aspects].,0
+Long COVID,42652915,2026,Blood-Brain Barrier Changes and Related Microvascular Outcomes in Long-COVID: A Comprehensive Review.,0
+Long COVID,42539798,2026,Microstructural alterations in brain tissue of ME/CFS and long COVID using diffusion tensor imaging and diffusion kurtosis imaging.,0
+Long COVID,42053865,2026,Pathogenic IgG from long COVID patients with neurological sequelae triggers sensitive but not cognitive impairments upon transfer into mice.,0
+Long COVID,41718988,2026,Golgi Fragmentation as a Potential Link Between SARS-CoV-2 Infection and Alzheimer's Disease: Mechanisms and Implications for Neurodegeneration in Long COVID.,0
+Long COVID,41440051,2025,Brain Volumetric Changes Post-COVID-19: A Systematic Review.,0
+Long COVID,41157582,2025,Insights into Persistent SARS-CoV-2 Reservoirs in Chronic Long COVID.,0
+Long COVID,40536011,2025,Neuroimmune pathophysiology of long COVID.,0
+Long COVID,40327103,2025,Need for awareness and surveillance of long-term post-COVID neurodegenerative disorders. A position paper from the neuroCOVID-19 task force of the European Academy of Neurology.,0
+Long COVID,40011942,2025,Long COVID - a critical disruption of cholinergic neurotransmission?,0
+Long COVID,38590789,2024,Investigating the structural network underlying brain-immune interactions using combined histopathology and neuroimaging: a critical review for its relevance in acute and long COVID-19.,0
+Long COVID,38518038,2024,"Long COVID's Impact on Patients, Workers, & Society: A review.",0
+Long COVID,37103631,2024,Damage to endothelial barriers and its contribution to long COVID.,0
+Long COVID,38098317,2024,Intrinsic factors behind long COVID: III. Persistence of SARS-CoV-2 and its components.,0
+Long COVID,37402856,2023,Detrimental effects of COVID-19 in the brain and therapeutic options for long COVID: The role of Epstein-Barr virus and the gut-brain axis.,0
+Long COVID,37953801,2023,Role of Tau protein in long COVID and potential therapeutic targets.,0
+Long COVID,37713808,2023,Long-COVID cognitive impairments and reproductive hormone deficits in men may stem from GnRH neuronal death.,0
+Long COVID,37163427,2023,Complications of COVID-19 on the Central Nervous System: Mechanisms and Potential Treatment for Easing Long COVID.,0
+Long COVID,37506544,2023,"Prolonged indoleamine 2,3-dioxygenase-2 activity and associated cellular stress in post-acute sequelae of SARS-CoV-2 infection.",1
+Long COVID,37453364,2023,Hippocampal subfield abnormalities and biomarkers of pathologic brain changes: from SARS-CoV-2 acute infection to post-COVID syndrome.,0
+Long COVID,37583958,2023,Cognitive impairment after long COVID-19: current evidence and perspectives.,0
+Long COVID,36773054,2023,Long COVID could become a widespread post-pandemic disease? A debate on the organs most affected.,0
+Long COVID,37195112,2023,[Long COVID : neurological aspects].,0
+Long COVID,36993423,2023,"Mouse Adapted SARS-CoV-2 Model Induces ""Long-COVID"" Neuropathology in BALB/c Mice.",0
+Long COVID,36846139,2023,Imaging and neuropathological findings in patients with Post COVID-19 Neurological Syndrome-A review.,0
+Long COVID,36570532,2022,Post-COVID-19 human memory impairment: A PRISMA-based systematic review of evidence from brain imaging studies.,0
+Long COVID,35923904,2022,An Overview of Neurological and Psychiatric Complications During Post-COVID Period: A Narrative Review.,0
+Long COVID,35144718,2022,"Long COVID, neuropsychiatric disorders, psychotropics, present and future.",0
+Long COVID,34949230,2021,"APOE ε4 associates with increased risk of severe COVID-19, cerebral microhaemorrhages and post-COVID mental fatigue: a Finnish biobank, autopsy and clinical study.",0
+Long COVID,33538586,2021,Persistent Brainstem Dysfunction in Long-COVID: A Hypothesis.,0
+Alzheimer's disease,8301883,1993,An autopsy case of coexisting portal systemic encephalopathy and senile dementia of the Alzheimer type.,1
+Alzheimer's disease,41301682,2025,Loss of AT8 Nuclear Tau as a Marker of Neuronal Ageing and Alzheimer's Disease Progression.,1
+Alzheimer's disease,16129514,2006,Impaired coupling of muscarinic M1 receptors to G-proteins in the neocortex is associated with severity of dementia in Alzheimer's disease.,1
+Alzheimer's disease,40678024,2025,Evaluation of [125I]α-Bungarotoxin Binding to α7 Nicotinic Acetylcholinergic Receptors in Hippocampus-Subiculum of Postmortem Human Alzheimer's Disease Brain.,1
+Alzheimer's disease,37774677,2023,"Single-cell atlas reveals correlates of high cognitive function, dementia, and resilience to Alzheimer's disease pathology.",1
+Alzheimer's disease,11754988,2001,Postmortem studies of the effect of anti-inflammatory drugs on Alzheimer-type pathology and associated inflammation.,0
+Alzheimer's disease,34472487,2022,Striatal oxidative damages and neuroinflammation correlate with progression and survival of Lewy body and Alzheimer diseases.,1
+Alzheimer's disease,35941185,2022,Synaptosome microRNAs regulate synapse functions in Alzheimer's disease.,1
+Alzheimer's disease,12214078,2001,The neuronal endosomal-lysosomal system in Alzheimer's disease.,0
+Alzheimer's disease,19358844,2009,"Amyloid beta, mitochondrial structural and functional dynamics in Alzheimer's disease.",0
+Alzheimer's disease,12633148,2003,Caspase gene expression in the brain as a function of the clinical progression of Alzheimer disease.,1
+Alzheimer's disease,40720045,2026,Intersection of COVID-19 and Alzheimer's Disease: Genetic Insights and Neuropathological Consequences.,0
+Alzheimer's disease,32417774,2020,Change in Expression of 5-HT6 Receptor at Different Stages of Alzheimer's Disease: A Postmortem Study with the PET Radiopharmaceutical [18F]2FNQ1P.,1
+Alzheimer's disease,19088848,2008,The Toll-->NFkappaB signaling pathway mediates the neuropathological effects of the human Alzheimer's Abeta42 polypeptide in Drosophila.,0
+Alzheimer's disease,41465242,2025,Molecular Crossroads: Shared and Divergent Molecular Signatures in Alzheimer's Disease and Dementia with Lewy Bodies.,0
+Alzheimer's disease,42270887,2026,Three-dimensional direct neuronal reprogramming for modeling Alzheimer's disease neuropathology.,0
+Alzheimer's disease,23834172,2013,Oxidative stress and amyloid beta toxicity in Alzheimer's disease: intervention in a complex relationship by antioxidants.,0
+Alzheimer's disease,40196645,2025,Rewired m6A methylation of promoter antisense RNAs in Alzheimer's disease regulates global gene transcription in the 3D nucleome.,1
+Alzheimer's disease,24139179,2013,Antimicrobial peptide β-defensin-1 expression is upregulated in Alzheimer's brain.,1
+Alzheimer's disease,6268760,1981,"Neuropeptides in Alzheimer's disease, depression and schizophrenia. A post mortem analysis of vasoactive intestinal peptide and cholecystokinin in cerebral cortex.",1
+Alzheimer's disease,33020534,2020,Effects of Alzheimer's disease and formalin fixation on the different mineralised-iron forms in the human brain.,1
+Alzheimer's disease,10675649,2000,Amyloid precursor protein gene isoforms in Alzheimer's disease and other neurodegenerative disorders.,1
+Alzheimer's disease,27601437,2016,Decreased synaptic proteins in neuronal exosomes of frontotemporal dementia and Alzheimer's disease.,0
+Alzheimer's disease,42792773,2026,A Cross-Region Meta-Analysis and Machine Learning Identifies a 37-Gene Signature Associated with Alzheimer's Disease.,1
+Alzheimer's disease,35811006,2022,Cognitive and neuroimaging correlates of financial exploitation vulnerability in older adults without dementia: Implications for early detection of Alzheimer's disease.,0
+Alzheimer's disease,16135089,2005,Globular amyloid beta-peptide oligomer - a homogenous and stable neuropathological protein in Alzheimer's disease.,1
+Alzheimer's disease,34687637,2021,Alzheimer's disease associated with Down syndrome: a genetic form of dementia.,0
+Alzheimer's disease,37189652,2023,"Measurement of Aβ Amyloid Plaques and Tau Protein in Postmortem Human Alzheimer's Disease Brain by Autoradiography Using [18F]Flotaza, [125I]IBETA, [124/125I]IPPI and Immunohistochemistry Analysis Using QuPath.",1
+Alzheimer's disease,17875348,2009,Reduced olfactory bulb and tract volume in early Alzheimer's disease--a MRI study.,0
+Alzheimer's disease,7830939,1994,Phosphoinositide kinase activities in synaptosomes prepared from brains of patients with Alzheimer's disease and controls.,1
+Parkinson's disease,3737015,1986,"Idiopathic Parkinson's disease, progressive supranuclear palsy and glutathione metabolism in the substantia nigra of patients.",1
+Parkinson's disease,34532720,2021,Diverse midbrain dopaminergic neuron subtypes and implications for complex clinical symptoms of Parkinson's disease.,0
+Parkinson's disease,30059066,2018,"[Lewy bodies in Parkinson's disease: histological, immunohistochemical, and interferometric examinations].",1
+Parkinson's disease,39199337,2024,Novel Therapeutic Horizons: SNCA Targeting in Parkinson's Disease.,0
+Parkinson's disease,21056669,2012,Current status and future directions of gene expression profiling in Parkinson's disease.,0
+Parkinson's disease,16971520,2006,Blocking soluble tumor necrosis factor signaling with dominant-negative tumor necrosis factor inhibitor attenuates loss of dopaminergic neurons in models of Parkinson's disease.,0
+Parkinson's disease,33137444,2021,Alpha-synuclein seeds of Parkinson's disease show high prion-exceeding resistance to steam sterilization.,0.5
+Parkinson's disease,28742811,2017,Decreased Rhes mRNA levels in the brain of patients with Parkinson's disease and MPTP-treated macaques.,1
+Parkinson's disease,29843235,2018,Parkinsonism is a Phenotypical Signature of Amyloidopathy in Patients with Gait Disorders.,0
+Parkinson's disease,27188193,2016,The association between symptoms of sexual dysfunction and age at onset in Parkinson's disease.,0
+Parkinson's disease,26748453,2017,Altered Expression of Growth Associated Protein-43 and Rho Kinase in Human Patients with Parkinson's Disease.,1
+Parkinson's disease,42710180,2026,Striatal temporal interference stimulation alleviates motor deficits and confers neuroprotection in an MPTP-induced mouse model of Parkinson's disease with associated improvements in mitochondrial homeostasis.,0
+Parkinson's disease,22323720,2012,"Plasticity of subventricular zone neuroprogenitors in MPTP (1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine) mouse model of Parkinson's disease involves cross talk between inflammatory and Wnt/β-catenin signaling pathways: functional consequences for neuroprotection and repair.",0
+Parkinson's disease,27508417,2016,The 4p16.3 Parkinson Disease Risk Locus Is Associated with GAK Expression and Genes Involved with the Synaptic Vesicle Membrane.,1
+Parkinson's disease,9014426,1997,[Definition and nosological concept of juvenile parkinsonism].,0
+Parkinson's disease,40113639,2025,The role of uric acid in Parkinson's disease: a UK brain bank pathology-validated case-control study.,0
+Parkinson's disease,17576580,2007,Development of alpha-synuclein immunoreactive astrocytes in the forebrain parallels stages of intraneuronal pathology in sporadic Parkinson's disease.,1
+Parkinson's disease,22166434,2012,Pre-motor features of Parkinson's disease: the Honolulu-Asia Aging Study experience.,0
+Parkinson's disease,12018970,2002,"Postencephalitic Parkinson's disease, amyotrophic lateral sclerosis on Guam and influenza revisited: focusing on neurofibrillary tangles and the trail of tau.",0
+Parkinson's disease,11568418,1998,"Intellectual, mnemonic, and frontal functions in dementia with Lewy bodies: A comparison with early and advanced Parkinson's disease.",0
+Parkinson's disease,12574946,2003,A clinical and pathological study of a Japanese case of Amyotrophic Lateral Sclerosis/Parkinsonism-Dementia Complex with family history.,0.5
+Parkinson's disease,14736756,2004,Association between cardiac denervation and parkinsonism caused by alpha-synuclein gene triplication.,0
+Parkinson's disease,35222000,2022,Retinal Nerve Fiber Layer Thickness and Associations With Cognitive Impairment in Parkinson's Disease.,0
+Parkinson's disease,39934841,2025,"Neuropathological stages of neuronal, astrocytic and oligodendrocytic alpha-synuclein pathology in Parkinson's disease.",1
+Parkinson's disease,19085345,2008,The pedunculopontine nucleus in Parkinson's disease: primate studies.,0
+Parkinson's disease,1388697,1992,Human brain phenolsulfotransferase. Regional distribution in Parkinson's disease.,1
+Parkinson's disease,19892579,2010,Sexual and relationship dysfunction in people with Parkinson's disease.,0
+Parkinson's disease,37790398,2023,Epigenetic insights into neuropsychiatric and cognitive symptoms in Parkinson's disease: A DNA co-methylation network analysis.,1
+Parkinson's disease,1634907,1992,Parkinson's disease: pathological mechanisms and actions of piribedil.,0
+Parkinson's disease,40427510,2025,The Role of N6-Methyladenosine (m6A) RNA Modification in the Pathogenesis of Parkinson's Disease.,0
+Multiple sclerosis,10844781,1999,Angiotrophic large cell lymphoma mimicking multiple sclerosis associated transverse myelitis.,0
+Multiple sclerosis,34550187,2021,Regional brain atrophy is related to social cognition impairment in multiple sclerosis.,0
+Multiple sclerosis,8548625,1995,[Asymptomatic multiple sclerosis: a neuropathological study].,1
+Multiple sclerosis,10960048,2000,Regional axonal loss in the corpus callosum correlates with cerebral white matter lesion volume and distribution in multiple sclerosis.,0
+Multiple sclerosis,31965607,2020,Remodeling of the interstitial extracellular matrix in white matter multiple sclerosis lesions: Implications for remyelination (failure).,0
+Multiple sclerosis,11166797,2001,Magnetization transfer and diffusion tensor MR imaging of basal ganglia from patients with multiple sclerosis.,0
+Multiple sclerosis,29518260,2018,Inflammatory intrathecal profiles and cortical damage in multiple sclerosis.,1
+Multiple sclerosis,22067141,2011,Human brain endothelial cells endeavor to immunoregulate CD8 T cells via PD-1 ligand expression in multiple sclerosis.,1
+Multiple sclerosis,19018248,2008,Expression of TWEAK and its receptor Fn14 in the multiple sclerosis brain: implications for inflammatory tissue injury.,1
+Multiple sclerosis,8239560,1993,"Correlation between magnetic resonance imaging findings and lesion development in chronic, active multiple sclerosis.",1
+Multiple sclerosis,18645602,2007,Gene expression studies in multiple sclerosis.,0
+Multiple sclerosis,15043708,2004,Magnetic resonance imaging as a tool to examine the neuropathology of multiple sclerosis.,0
+Multiple sclerosis,36779059,2023,Attitudes of people with multiple sclerosis toward brain donation.,0
+Multiple sclerosis,15571982,2004,"Reduced expression of NO-sensitive guanylyl cyclase in reactive astrocytes of Alzheimer disease, Creutzfeldt-Jakob disease, and multiple sclerosis brains.",1
+Multiple sclerosis,8042923,1994,"Clinical and pathological features of an autosomal dominant, adult-onset leukodystrophy simulating chronic progressive multiple sclerosis.",0
+Multiple sclerosis,29338732,2018,Transcriptional profile and Epstein-Barr virus infection status of laser-cut immune infiltrates from the brain of patients with progressive multiple sclerosis.,1
+Multiple sclerosis,2691257,1989,Glioblastoma associated with multiple sclerosis: coincidence or induction?,1
+Multiple sclerosis,37464205,2023,Brain and cognitive reserve mitigate balance dysfunction in multiple sclerosis.,0
+Multiple sclerosis,19205362,2008,[The type of involvement of the nervous system in multiple sclerosis in children and adolescents].,0
+Multiple sclerosis,9064993,1996,[Pathogenesis of multiple sclerosis and other neural autoimmune diseases].,0
+Multiple sclerosis,10808046,2000,IL-1beta immunoreactive neurons in the human hypothalamus: reduced numbers in multiple sclerosis.,1
+Multiple sclerosis,2927638,1989,Multiple sclerosis-like illness occurring with human immunodeficiency virus infection.,0.5
+Multiple sclerosis,29570004,2019,Demographics and clinical characteristics of episodic hypothermia in multiple sclerosis.,1
+Multiple sclerosis,41645334,2026,B-cell abundance in perivascular cuffs associates with local lesion activity in multiple sclerosis.,1
+Multiple sclerosis,40485478,2026,First-Line Use of Higher-Efficacy Disease-Modifying Therapies in Multiple Sclerosis: Canadian Consensus Recommendations.,0
+Multiple sclerosis,31829283,2019,Regulation of microglial TMEM119 and P2RY12 immunoreactivity in multiple sclerosis white and grey matter lesions is dependent on their inflammatory environment.,1
+Multiple sclerosis,22971467,2012,CCSVI is associated with multiple sclerosis.,0
+Multiple sclerosis,2723673,1989,Immunological studies on patients with optic neuritis without evidence of multiple sclerosis.,0
+Multiple sclerosis,28408633,2017,Heterogeneity of Cortical Lesion Susceptibility Mapping in Multiple Sclerosis.,1
+Multiple sclerosis,39217272,2024,Disability independent of cerebral white matter demyelination in progressive multiple sclerosis.,1
+ALS,37540751,2023,Monomerization of TDP-43 is a key determinant for inducing TDP-43 pathology in amyotrophic lateral sclerosis.,1
+ALS,31241177,2019,Class I and II histone deacetylase expression is not altered in human amyotrophic lateral sclerosis: Neuropathological and positron emission tomography molecular neuroimaging evidence.,1
+ALS,41911331,2026,Clinical and biochemical characterization of amyotrophic lateral sclerosis in a CHCHD10 R15L family.,1
+ALS,10787043,2000,Pathology of Madras type of motor neuron disease (MMND)--a histological and immunohistochemical study.,1
+ALS,31269988,2019,"Response to the Letter from Garcia-Montojo and colleagues concerning our paper entitled, Quantitative analysis of human endogenous retrovirus-K transcripts in postmortem premotor cortex fails to confirm elevated expression of HERV-K RNA in amyotrophic lateral sclerosis.",0
+ALS,27703407,2016,Four cases of equine motor neuron disease in Japan.,0
+ALS,29101254,2018,Imaging the pathoanatomy of amyotrophic lateral sclerosis in vivo: targeting a propagation-based biological marker.,0
+ALS,40222103,2025,A polytherapy approach demonstrates therapeutic efficacy for the treatment of SOD1 associated amyotrophic lateral sclerosis.,0
+ALS,11464853,2000,Cognitive function in amyotrophic lateral sclerosis.,0
+ALS,34857917,2022,Ferroptosis mediates selective motor neuron death in amyotrophic lateral sclerosis.,1
+ALS,28070599,2017,"Organophosphate neurotoxicity to the voluntary motor system on the trail of environment-caused amyotrophic lateral sclerosis: the known, the misknown, and the unknown.",0
+ALS,42696048,2026,"Familial, neuropathological and cellular analysis identify ARPP21 as a major amyotrophic lateral sclerosis associated gene in French cohorts.",1
+ALS,7583686,1995,CSF and plasma amino acid levels in motor neuron disease: elevation of CSF glutamate in a subset of patients.,1
+ALS,32500222,2020,Development of neurodegeneration in amyotrophic lateral sclerosis: from up or down?,0
+ALS,40341849,2025,Exploring Potential Biomarkers for Amyotrophic Lateral Sclerosis Using Postmortem In Situ Magnetic Resonance Imaging.,1
+ALS,20202124,2010,HtrA2/Omi-immunoreactive intraneuronal inclusions in the anterior horn of patients with sporadic and Cu/Zn superoxide dismutase (SOD1) mutant amyotrophic lateral sclerosis.,1
+ALS,20140439,2010,"Sporadic four-repeat tauopathy with frontotemporal lobar degeneration, Parkinsonism, and motor neuron disease: a distinct clinicopathological and biochemical disease entity.",1
+ALS,11464950,2000,New consensus research on neuropathological aspects of familial amyotrophic lateral sclerosis with superoxide dismutase 1 (SOD1) gene mutations: inclusions containing SOD1 in neurons and astrocytes.,0
+ALS,26096467,2015,An autopsy case of familial amyotrophic lateral sclerosis with a TARDBP Q343R mutation.,1
+ALS,32438517,2020,Early life metal dysregulation in amyotrophic lateral sclerosis.,0
+ALS,27174644,2016,CSF1R blockade slows the progression of amyotrophic lateral sclerosis by reducing microgliosis and invasion of macrophages into peripheral nerves.,0
+ALS,2904794,1988,"Dementia, parkinsonism, and motor neuron disease: neurochemical and neuropathological correlates.",1
+ALS,39217293,2024,Multiple sclerosis and amyotrophic lateral sclerosis: is there an association or a red flag? A case report and literature review.,0
+ALS,21029204,2011,Semantic dementia with lower motor neuron disease showing FTLD-TDP type 3 pathology (sensu Mackenzie).,1
+ALS,23971854,2013,The Department of Veterans Affairs Biorepository Brain Bank: a national resource for amyotrophic lateral sclerosis research.,1
+ALS,11078211,2000,"Familial amyotrophic lateral sclerosis with onset in bulbar sign, benign clinical course, and Bunina bodies: a clinical, genetic, and pathological study of a Japanese family.",1
+ALS,6644329,1983,Increased manganese level in spinal cords of amyotrophic lateral sclerosis determined by radiochemical neutron activation analysis.,1
+ALS,15306251,2004,Accumulation of protein-bound 4-hydroxy-2-hexenal in spinal cords from patients with sporadic amyotrophic lateral sclerosis.,1
+ALS,27503823,2016,[An Autopsy Case of Globular Glial Tauopathy Presenting with Amyotrophic Lateral Sclerosis with Dementia].,1
+ALS,36793534,2023,RNA Dysmetabolism and Repeat-Associated Non-AUG Translation in Frontotemporal Lobar Degeneration/Amyotrophic Lateral Sclerosis due to C9orf72 Hexanucleotide Repeat Expansion.,0
+Huntington's disease,21904093,2011,Exploring the correlates of intermediate CAG repeats in Huntington disease.,0
+Huntington's disease,8456699,1993,MR of human postmortem brain tissue: correlative study between T2 and assays of iron and ferritin in Parkinson and Huntington disease.,1
+Huntington's disease,31715317,2020,Deterioration of neuroregenerative plasticity in association with testicular atrophy and dysregulation of the hypothalamic-pituitary-gonadal (HPG) axis in Huntington's disease: A putative role of the huntingtin gene in steroidogenesis.,0
+Huntington's disease,41128022,2026,Camillo Golgi and the pathology of Huntington's disease: An unresolved controversy.,0
+Huntington's disease,39976324,2025,Neuroimaging Techniques in Huntington's Disease: A Critical Review.,0
+Huntington's disease,16626669,2006,DNA microarray analysis of striatal gene expression in symptomatic transgenic Huntington's mice (R6/2) reveals neuroinflammation and insulin associations.,0
+Huntington's disease,25575955,2014,An automated and quantitative method to evaluate progression of striatal pathology in Huntington's disease transgenic mice.,0
+Huntington's disease,10468506,1999,"Reduced basal ganglia blood flow and volume in pre-symptomatic, gene-tested persons at-risk for Huntington's disease.",0
+Huntington's disease,29526016,2018,Pituitary Adenylate Cyclase-Activating Polypeptide (PACAP) Enhances Hippocampal Synaptic Plasticity and Improves Memory Performance in Huntington's Disease.,1
+Huntington's disease,15350968,2004,Adenosine and glutamate extracellular concentrations and mitogen-activated protein kinases in the striatum of Huntington transgenic mice. Selective antagonism of adenosine A2A receptors reduces transmitter outflow.,0
+Huntington's disease,9460715,1997,Significant loss of pyramidal neurons in the angular gyrus of patients with Huntington's disease.,1
+Huntington's disease,34621236,2021,Volumetric MRI-Based Biomarkers in Huntington's Disease: An Evidentiary Review.,0
+Huntington's disease,6237280,1984,Reduced GABA transaminase activity in the Huntington's disease putamen.,1
+Huntington's disease,7581375,1995,Expression of the Huntington's disease (IT15) protein product in HD patients.,1
+Huntington's disease,15036808,2004,Huntingtin-protein interactions and the pathogenesis of Huntington's disease.,0
+Huntington's disease,30573872,2019,Spectrum of tau pathologies in Huntington's disease.,1
+Huntington's disease,20524177,2011,"Antipsychotic drug binding in the substantia nigra: an examination of high metoclopramide binding in the brains of normal, Alzheimer's disease, Huntington's disease, and Multiple Sclerosis patients, and its relation to tardive dyskinesia.",1
+Huntington's disease,27124580,2016,GSK-3β-induced Tau pathology drives hippocampal neuronal cell death in Huntington's disease: involvement of astrocyte-neuron interactions.,1
+Huntington's disease,42910642,2026,Progenitor transcriptional alterations link fetal and adult pathology in Huntington's disease.,1
+Huntington's disease,31745548,2020,Potent and sustained huntingtin lowering via AAV5 encoding miRNA preserves striatal volume and cognitive function in a humanized mouse model of Huntington disease.,0
+Huntington's disease,15548647,2004,Chemotherapy for the brain: the antitumor antibiotic mithramycin prolongs survival in a mouse model of Huntington's disease.,0
+Huntington's disease,12396844,2002,Complex language functions and subcortical mechanisms: evidence from Huntington's disease and patients with non-thalamic subcortical lesions.,0
+Huntington's disease,20493143,1986,Brain serotonin receptors in Huntington's disease.,1
+Huntington's disease,6453209,1981,Cerebellar atrophy in Huntington's disease.,1
+Huntington's disease,12812983,2003,Selective striatal neuronal loss in a YAC128 mouse model of Huntington disease.,0
+Huntington's disease,17551926,2007,Ferritin accumulation in dystrophic microglia is an early event in the development of Huntington's disease.,1
+Huntington's disease,4278580,1974,Decreased muscarinic receptor concentration in post-mortem brain in Huntington's chorea.,1
+Huntington's disease,17493035,2007,Neuronal intranuclear and neuropil inclusions for pathological assessment of Huntington's disease.,1
+Huntington's disease,35631226,2022,Phospholipid Profiles Are Selectively Altered in the Putamen and White Frontal Cortex of Huntington's Disease.,1
+Huntington's disease,31264738,2019,"Clinicopathological differences between the motor onset and psychiatric onset of Huntington's disease, focusing on the nucleus accumbens.",1
+Epilepsy,21490684,2011,The influence of epileptic neuropathology and prior peripheral immunity on CNS transduction by rAAV2 and rAAV5.,0
+Epilepsy,7805645,1994,"Dendritic morphology in epileptogenic cortex from TRPE patients, revealed by intracellular Lucifer Yellow microinjection and confocal laser scanning microscopy.",0
+Epilepsy,23439993,2012,Familial cortical myoclonic tremor with epilepsy and cerebellar changes: description of a new pathology case and review of the literature.,1
+Epilepsy,35938285,2025,A companion to the preclinical common data elements and case report forms for neuropathology studies in epilepsy research. A report of the TASK3 WG2 Neuropathology Working Group of the ILAE/AES Joint Translational Task Force.,0
+Epilepsy,17046856,2006,Altered expression of alpha3-containing GABAA receptors in the neocortex of patients with focal epilepsy.,0
+Epilepsy,39637127,,Hippocampal Sclerosis in Temporal Lobe Epilepsy: New Views and Challenges,0
+Epilepsy,35069411,2021,Pathological Targets for Treating Temporal Lobe Epilepsy: Discoveries From Microscale to Macroscale.,0
+Epilepsy,28758946,2017,Hippocampal Proteome of Rats Subjected to the Li-Pilocarpine Epilepsy Model and the Effect of Carisbamate Treatment.,0
+Epilepsy,16165106,2006,A magnetization transfer imaging study in patients with temporal lobe epilepsy and interictal psychosis.,0
+Epilepsy,24486384,2014,The recovery of acetylcholinesterase activity and the progression of neuropathological and pathophysiological alterations in the rat basolateral amygdala after soman-induced status epilepticus: relation to anxiety-like behavior.,0
+Epilepsy,27127715,2016,Long-term drug-resistant temporal lobe epilepsy associated with a mixed ganglioglioma and dysembryoplastic neuroepithelial tumor in an elderly patient.,0
+Epilepsy,12948324,2003,Stroke in the developing brain and intractable epilepsy: effect of timing on hippocampal sclerosis.,0
+Epilepsy,30248630,2018,The impact of epilepsy duration in a series of patients with mesial temporal lobe epilepsy due to unilateral hippocampal sclerosis.,0
+Epilepsy,40844076,2025,Increased Incidence of Epilepsy in a Brain Bank Alzheimer's Disease Cohort and Its Association With TDP-43 Pathology.,1
+Epilepsy,16804257,2006,Neuropathological spectrum of lesions associated with intractable epilepsies: a 10-year experience with a series of 153 resections.,0
+Epilepsy,10584972,1999,"Blood-brain barrier, ion homeostatis and epilepsy: possible implications towards the understanding of ketogenic diet mechanisms.",0
+Epilepsy,12350385,2002,Pilocarpine-induced epileptogenesis in the rat: impact of initial duration of status epilepticus on electrophysiological and neuropathological alterations.,0
+Epilepsy,22941844,2012,[An autopsied case of dementia with lewy bodies presenting with hemispheric cerebral cortical atrophy with selective neuronal necrosis after status epilepticus].,0
+Epilepsy,11701285,2001,Neuropathology of early-infantile epileptic encephalopathy with suppression-bursts; comparison with those of early myoclonic encephalopathy and West syndrome.,1
+Epilepsy,14167379,1964,"294 MEDICOLEGAL AUTOPSIES ON EPILEPTICS, CEREBRAL FINDINGS.",1
+Epilepsy,4976570,1969,Neuropathological changes in epilepsy with behavior and intellectual disorders.,0.5
+Epilepsy,32147509,2020,"Neurobiological Mechanisms of Autism Spectrum Disorder and Epilepsy, Insights from Animal Models.",0
+Epilepsy,15034726,2004,An isomorphic subtype of long-term epilepsy-associated astrocytomas associated with benign prognosis.,0
+Epilepsy,21573851,2011,Sudden unexpected death in epilepsy in childhood.,0
+Epilepsy,23706953,2013,"TLR4, ATF-3 and IL8 inflammation mediator expression correlates with seizure frequency in human epileptic brain tissue.",0
+Epilepsy,10764041,2000,Northern epilepsy: a novel form of neuronal ceroid-lipofuscinosis.,1
+Epilepsy,29155349,2018,Endogenous sulfur dioxide regulates hippocampal neuron apoptosis in developing epileptic rats and is associated with the PERK signaling pathway.,0
+Epilepsy,24631559,2014,Increased population of oligodendroglia-like cells in pediatric intractable epilepsy.,0
+Epilepsy,7951697,1994,Electrophysiological characterization of CA2 pyramidal cells from epileptic humans.,0
+Epilepsy,11893007,2002,"Increased expression of ""peripheral-type"" benzodiazepine receptors in human temporal lobe epilepsy: implications for PET imaging of hippocampal sclerosis.",0
+Schizophrenia,19088852,2008,The cerebral microvasculature in schizophrenia: a laser capture microdissection study.,1
+Schizophrenia,18461545,2008,[Psychopathology of schizophrenia and brain imaging].,0
+Schizophrenia,10610043,1999,Regional differentiation of neuron morphology in human left and right hippocampus: comparing normal to schizophrenia.,1
+Schizophrenia,38528182,2024,Regulation of Zbp1 by miR-99b-5p in microglia controls the development of schizophrenia-like symptoms in mice.,1
+Schizophrenia,8643758,1996,A case study of temporal lobe development in familial schizophrenia.,1
+Schizophrenia,24070017,2013,Meta-analysis of gene coexpression networks in the post-mortem prefrontal cortex of patients with schizophrenia and unaffected controls.,1
+Schizophrenia,8530074,1995,Decreased cytochrome-c oxidase activity and lack of age-related accumulation of mitochondrial DNA deletions in the brains of schizophrenics.,1
+Schizophrenia,24560881,2014,Abnormal partitioning of hexokinase 1 suggests disruption of a glutamate transport protein complex in schizophrenia.,1
+Schizophrenia,16828464,2006,"Preliminary evidence for a link between schizophrenia and NMDA-glycine site receptor ligand metabolic enzymes, d-amino acid oxidase (DAAO) and kynurenine aminotransferase-1 (KAT-1).",1
+Schizophrenia,32855107,2021,Impact of Endocannabinoid System Manipulation on Neurodevelopmental Processes Relevant to Schizophrenia.,0
+Schizophrenia,26048298,2016,From Imaging the Brain to Imaging the Retina: Optical Coherence Tomography (OCT) in Schizophrenia.,0
+Schizophrenia,25458567,2015,Searching human brain for mechanisms of psychiatric disorders. Implications for studies on schizophrenia.,0
+Schizophrenia,31792225,2019,Altered levels of dopamine transporter in the frontal pole and dorsal striatum in schizophrenia.,1
+Schizophrenia,474174,1979,Monoamines and monoamine metabolites in brains from demented schizophrenics.,1
+Schizophrenia,14654460,2004,"Neuroanatomy of ""hearing voices"": a frontotemporal brain structural abnormality associated with auditory hallucinations in schizophrenia.",0
+Schizophrenia,27219343,2016,Transcriptome analysis of cortical tissue reveals shared sets of downregulated genes in autism and schizophrenia.,1
+Schizophrenia,32404945,2020,Aberrant glycosylation in schizophrenia: a review of 25 years of post-mortem brain studies.,0
+Schizophrenia,24704220,2014,Sudden unexpected death in schizophrenia: autopsy findings in psychiatric inpatients.,0.5
+Schizophrenia,24145218,2014,Clinimetric evaluation of the Simpson-Angus Scale in older adults with schizophrenia.,0
+Schizophrenia,3363012,1988,Concentration and distribution of thioridazine and metabolites in schizophrenic post-mortem brain tissue.,1
+Schizophrenia,26834653,2016,New Insights into the Nature of Cerebellar-Dependent Eyeblink Conditioning Deficits in Schizophrenia: A Hierarchical Linear Modeling Approach.,0
+Schizophrenia,36108465,2022,Increased immune cell and altered microglia and neurogenesis transcripts in an Australian schizophrenia subgroup with elevated inflammation.,1
+Schizophrenia,1574565,1992,Distribution of CCK binding sites in the human hippocampal formation and their alteration in schizophrenia: a post-mortem autoradiographic study.,1
+Schizophrenia,36750240,2023,Hippocampal subfield alterations in schizophrenia and major depressive disorder: a systematic review and network meta-analysis of anatomic MRI studies.,0
+Schizophrenia,18056996,2008,"Crystal structure of human kynurenine aminotransferase II, a drug target for the treatment of schizophrenia.",0
+Schizophrenia,38796179,2024,Biomarkers of neurodegeneration in schizophrenia: systematic review and meta-analysis.,0
+Schizophrenia,35360919,2022,Synaptic Variability and Cortical Gamma Oscillation Power in Schizophrenia.,1
+Schizophrenia,16618933,2006,Neuregulin 1 transcripts are differentially expressed in schizophrenia and regulated by 5' SNPs associated with the disease.,1
+Schizophrenia,33343248,2020,What a Clinician Should Know About the Neurobiology of Schizophrenia: A Historical Perspective to Current Understanding.,0
+Schizophrenia,15653257,2005,Chronic phencyclidine administration induces schizophrenia-like changes in N-acetylaspartate and N-acetylaspartylglutamate in rat brain.,0
+Bipolar disorder,18430502,2008,"State-dependent changes in the expression levels of NCAM-140 and L1 in the peripheral blood cells of bipolar disorders, but not in the major depressive disorders.",0
+Bipolar disorder,33906006,2021,Abnormal transitions of dynamic functional connectivity states in bipolar disorder: A whole-brain resting-state fMRI study.,0
+Bipolar disorder,19488045,2010,Increased excitotoxicity and neuroinflammatory markers in postmortem frontal cortex from bipolar disorder patients.,1
+Bipolar disorder,18069969,2008,Changes in density of calcium-binding-protein-immunoreactive GABAergic neurons in prefrontal cortex in schizophrenia and bipolar disorder.,1
+Bipolar disorder,41082830,2025,Tumor Necrosis Factor-alpha and its association with bipolar disorder: a systematic review and meta-analysis.,0
+Bipolar disorder,40297439,2025,Association between epigenetic aging acceleration and amyloid biomarkers in bipolar disorder.,1
+Bipolar disorder,29155801,2018,A comparative expression analysis of isocitrate dehydrogenase-3 gene and protein levels in postmortem brain tissues from subjects with bipolar disorder.,1
+Bipolar disorder,16725206,2006,"Toward a biaxial model of ""bipolar"" affective disorders: spectrum phenotypes as the products of neuroelectrical and neurochemical alterations.",0
+Bipolar disorder,19464249,2009,Detection of stable reference genes for real-time PCR analysis in schizophrenia and bipolar disorder.,1
+Bipolar disorder,31746071,2020,Accelerated hippocampal biological aging in bipolar disorder.,1
+Bipolar disorder,23279996,2012,[Schizophrenia and/or bipolar disorder: neurobiological endophenotypes].,0
+Bipolar disorder,29225347,2017,Accelerated epigenetic aging and mitochondrial DNA copy number in bipolar disorder.,1
+Bipolar disorder,24794031,2014,An updated meta-analysis of oxidative stress markers in bipolar disorder.,0
+Bipolar disorder,22085484,2011,"Hippocampal α7 nicotinic acetylcholine receptor levels in patients with schizophrenia, bipolar disorder, or major depressive disorder.",1
+Bipolar disorder,18186176,2007,Comprehensive gene expression analysis in bipolar disorder.,0
+Bipolar disorder,25132825,2014,Morphometric differences in planum temporale in schizophrenia and bipolar disorder revealed by statistical analysis of labeled cortical depth maps.,0
+Bipolar disorder,23955702,2014,Cortical glutathione levels in young people with bipolar disorder: a pilot study using magnetic resonance spectroscopy.,0
+Bipolar disorder,21525861,2011,Dopamine transporter gene variant affecting expression in human brain is associated with bipolar disorder.,0
+Bipolar disorder,16482088,2006,Decreased amygdala CRF-binding protein mRNA in post-mortem tissue from male but not female bipolar and schizophrenic subjects.,1
+Bipolar disorder,16894394,2006,Gene expression analysis of bipolar disorder reveals downregulation of the ubiquitin cycle and alterations in synaptic genes.,1
+Bipolar disorder,19691043,2010,Sex-specific association of the Reelin gene with bipolar disorder.,0
+Bipolar disorder,11388954,2001,Neuroanatomical studies on bipolar disorder.,0
+Bipolar disorder,32003693,2020,Neuroserpin in Bipolar Disorder.,0
+Bipolar disorder,25486577,2015,Neuroprotective kynurenine metabolite indices are abnormally reduced and positively associated with hippocampal and amygdalar volume in bipolar disorder.,0
+Bipolar disorder,40316678,2025,"Transcriptomic and epigenomic consequences of heterozygous loss-of-function mutations in AKAP11, a shared risk gene for bipolar disorder and schizophrenia.",0
+Bipolar disorder,22649454,2012,Bipolar affective disorder and migraine.,0
+Bipolar disorder,17251911,2007,A promoter haplotype of the inositol monophosphatase 2 gene (IMPA2) at 18p11.2 confers a possible risk for bipolar disorder by enhancing transcription.,1
+Bipolar disorder,42846741,2026,Elevated Galvanic Skin Response and Associated Brain Network Patterns in Youth at High Familial Risk for Bipolar Disorder.,0
+Bipolar disorder,17370106,2007,"Expression of CB1 cannabinoid receptor in the anterior cingulate cortex in schizophrenia, bipolar disorder, and major depression.",1
+Bipolar disorder,32295454,2021,Diminished levels of the chemokine fractalkine in post-mortem prefrontal cortex in schizophrenia but not bipolar disorder.,1
+Depression,25178406,2015,BICC1 expression is elevated in depressed subjects and contributes to depressive behavior in rodents.,1
+Depression,12027783,2002,Morphological brain changes in depression: can antidepressants reverse them?,0
+Depression,39772570,2025,Airborne Staphylococcus aureus Exposure Induces Depression-like Behaviors in Mice via Abnormal Neural Oscillation and Mitochondrial Dysfunction.,0
+Depression,35338312,2022,Connectome gradient dysfunction in major depression and its association with gene expression profiles and treatment outcomes.,0
+Depression,37346999,2023,"Effect of Gabapentin-Fluoxetine Derivative GBP1F in a Murine Model of Depression, Anxiety and Cognition.",0
+Depression,15820228,2005,Alterations in cell adhesion molecule L1 and functionally related genes in major depression: a postmortem study.,1
+Depression,30214045,2019,Linking unfolded protein response to inflammation and depression: potential pathologic and therapeutic implications.,0
+Depression,20004363,2010,Reduced density of calbindin immunoreactive GABAergic neurons in the occipital cortex in major depression: relevance to neuroimaging studies.,1
+Depression,42324251,2026,Postmortem brain single-nucleus and bulk gene expression analyses identify shared and distinct abnormalities in bipolar disorder and major depressive disorder.,1
+Depression,1522937,1992,[Cerebral multisystem atrophy in a patient with depressive hallucinatory syndrome. A case report].,1
+Depression,21179660,2010,[Blood levels of brain-derived neurotrophic factor (BDNF) in major depressive disorder].,0
+Depression,15354182,2004,Neuropathologic correlates of late-onset major depression.,1
+Depression,23644515,2013,Astrocyte-derived ATP modulates depressive-like behaviors.,0
+Depression,12643442,2002,Fewer beta-endorphin expressing arcuate nucleus neurons and reduced beta-endorphinergic innervation of paraventricular neurons in schizophrenics and patients with depression.,1
+Depression,27274905,2016,Impact of Major Depressive Disorder on Prediabetes by Impairing Insulin Sensitivity.,1
+Depression,41895621,2026,Parsing neurobiological heterogeneity in treatment-resistant depression using brain network localization.,0
+Depression,41018676,2025,Exploratory study of the dysregulation of age-related changes in neural/glial antigen 2 and neuroinflammation markers in individuals with major depression.,1
+Depression,22511943,2012,Genome-wide DNA methylation scan in major depressive disorder.,1
+Depression,29753198,2018,Prefrontal alterations in GABAergic and glutamatergic gene expression in relation to depression and suicide.,1
+Depression,21733244,2011,"Prefrontal cortex glutathione S-transferase levels in patients with bipolar disorder, major depression and schizophrenia.",1
+Depression,30643290,2019,Cannabinoid CB1 receptors in the amygdalar cholecystokinin glutamatergic afferents to nucleus accumbens modulate depressive-like behavior.,0
+Depression,19696424,2009,Differential impact of lacunes and microvascular lesions on poststroke depression.,1
+Depression,40727846,2025,"Deciphering transcriptomic signatures in schizophrenia, bipolar disorder, and major depressive disorder.",1
+Depression,41772870,2026,Roudoukou-Suanzaoren Ameliorates Chronic Restraint-Induced Anxiety- and Depression-Like Behaviors in Mice via the Gut-Brain Axis.,0
+Depression,20849864,2011,Reelin as a putative vulnerability factor for depression: examining the depressogenic effects of repeated corticosterone in heterozygous reeler mice.,0
+Depression,27474226,2016,Expression of p21-activated kinases 1 and 3 is altered in the brain of subjects with depression.,1
+Depression,32898821,2020,Abnormal information flow in postpartum depression: A resting-state functional magnetic resonance imaging study.,0
+Depression,23093381,2013,Brain RGS4 and RGS10 protein expression in schizophrenia and depression. Effect of drug treatment.,1
+Depression,21057414,2010,Late life depression and late onset depression: are the same clinical and pathopsysiological picture?,0
+Depression,14512215,2003,Focal and lateralized subcortical abnormalities in unipolar major depressive disorder: an automated multivoxel proton magnetic resonance spectroscopy study.,0
+Autism,38696601,2024,Increased number of excitatory synapsis and decreased number of inhibitory synapsis in the prefrontal cortex in autism.,1
+Autism,32345355,2020,Enhanced accumulation of N-terminally truncated Aβ with and without pyroglutamate-11 modification in parvalbumin-expressing GABAergic neurons in idiopathic and dup15q11.2-q13 autism.,1
+Autism,39955485,2025,The striatal matrix compartment is expanded in autism spectrum disorder.,0
+Autism,26417083,2015,Administration of thimerosal-containing vaccines to infant rhesus macaques does not result in autism-like behavior or neuropathology.,0
+Autism,25626149,2015,Autism spectrum disorders: linking neuropathological findings to treatment with transcranial magnetic stimulation.,0
+Autism,25392730,2014,Ubiquitin-proteasome dependent degradation of GABAAα1 in autism spectrum disorder.,1
+Autism,32460837,2020,Identification of amygdala-expressed genes associated with autism spectrum disorder.,1
+Autism,10102428,1999,"Brain weight in autism: normal in the majority of cases, megalencephalic in rare cases.",1
+Autism,21373179,2011,"Lack of infection with XMRV or other MLV-related viruses in blood, post-mortem brains and paternal gametes of autistic individuals.",1
+Autism,25432637,2015,"GABA receptor subunit distribution and FMRP-mGluR5 signaling abnormalities in the cerebellum of subjects with schizophrenia, mood disorders, and autism.",0
+Autism,41131636,2025,Age-related differences in axon pruning and myelination may alter neural signaling in autism spectrum disorder.,1
+Autism,22477362,2012,Altered white matter structure of the dentatorubrothalamic pathway in children with autistic spectrum disorders.,0
+Autism,10937459,2000,Autism: current theories regarding its pathogenesis and implications for rational pharmacotherapy.,0
+Autism,16950524,2007,Neurobiological effects of intraventricular propionic acid in rats: possible role of short chain fatty acids on the pathogenesis and characteristics of autism spectrum disorders.,0
+Autism,35493330,2022,Region-Specific Alterations of Perineuronal Net Expression in Postmortem Autism Brain Tissue.,1
+Autism,24834316,2014,N-ethylmaleimide-sensitive factor interacts with the serotonin transporter and modulates its trafficking: implications for pathophysiology in autism.,1
+Autism,40096794,2025,The developing visual system: A building block on the path to autism.,0
+Autism,32937121,2020,Brain mRNA Expression Associated with Cortical Volume Alterations in Autism Spectrum Disorder.,0
+Autism,30524240,2018,Molecular Pathology and Pharmacological Treatment of Autism Spectrum Disorder-Like Phenotypes Using Rodent Models.,0
+Autism,39094731,2024,The role of nicotinic acetylcholine receptors in the pathophysiology and pharmacotherapy of autism spectrum disorder: Focus on α7 nicotinic receptors.,0
+Autism,17574771,2008,The minicolumnopathy of autism: A link between migraine and gastrointestinal symptoms.,0
+Autism,38994948,2024,"iPSC-Derived Astrocytes and Neurons Replicate Brain Gene Expression, Epigenetic, Cell Morphology and Connectivity Alterations Found in Autism.",1
+Autism,27409070,2017,Primary olfactory cortex in autism and epilepsy: increased glial cells in autism.,1
+Autism,18706993,2009,Detection of autoantibodies to neural cells of the cerebellum in the plasma of subjects with autism spectrum disorders.,0
+Autism,32285255,2020,Genetic and environmental factors of schizophrenia and autism spectrum disorder: insights from twin studies.,0
+Autism,12363196,2002,Reduced blood levels of reelin as a vulnerability factor in pathophysiology of autistic disorder.,0
+Autism,32147509,2020,"Neurobiological Mechanisms of Autism Spectrum Disorder and Epilepsy, Insights from Animal Models.",0
+Autism,39146282,2024,Frontal and occipital brain glutathione levels are unchanged in autistic adults.,0
+Autism,38900637,2024,Transcriptional determinism and stochasticity contribute to the complexity of autism-associated SHANK family genes.,1
+Autism,17277936,2007,From anxiety to autism: spectrum of abnormal social behaviors modeled by progressive disruption of inhibitory neuronal function in the basolateral amygdala in Wistar rats.,0
+Migraine,43069630,2026,"[Resting-State Imaging of Vestibular Migraine:Integrative Insights From Amplitude,Homogeneity,and Functional Connection].",0
+Migraine,42481940,2026,Genetic regulation of cell type-specific chromatin accessibility contributes to migraine etiology.,0
+Migraine,41235412,2026,"Bizarre astrocytes with cytoplasmic/intranuclear inclusions in an individual with alternating hemiplegia, migraine, and brain swelling associated with a GGC repeat expansion in NOTCH2NLC.",1
+Migraine,40693628,2025,Decreases in Hormone Levels Modulate Neurovascular Coupling but Not Reduced Insular Functional Connectivity in Menstrual-Related Migraine.,0
+Migraine,39281172,2024,Increased effective connectivity from the hypothalamus to the left superior frontal gyrus and its association with visual analogue scale in persons with migraines.,0
+Migraine,39087006,2024,Aberrant functional connectivity in anterior cingulate gyrus subregions in migraine without aura patients.,0
+Migraine,38612517,2024,Differences in Neuropathology between Nitroglycerin-Induced Mouse Models of Episodic and Chronic Migraine.,0
+Migraine,38449298,2024,Neurocysticercosis Presenting as Migraine in the United States.,0
+Migraine,36943161,2023,Abnormally Increased Effective Connectivity of the Periaqueductal Gray in Migraine Without Aura Patients.,0
+Migraine,36158972,2022,Neurological mechanism and treatment effects prediction of acupuncture on migraine without aura: Study protocol for a randomized controlled trial.,0
+Migraine,34321411,2022,White matter changes in the trigeminal spinal tract in chronic migraineurs: an ex vivo study combining ultra-high-field diffusion tensor imaging and polarized light imaging microscopy.,1
+Migraine,34187358,2021,Aberrant cerebral blood flow in tinnitus patients with migraine: a perfusion functional MRI study.,0
+Migraine,31183773,2020,Impaired functional connectivity of limbic system in migraine without aura.,0
+Migraine,31792366,2020,Association between endothelial nitric oxide synthase (NOS3) rs2070744 and the risk for migraine.,0
+Migraine,31711434,2019,Altered functional connectivity of the red nucleus and substantia nigra in migraine without aura.,0
+Migraine,30913910,2019,Differences in fibertract profiles between patients with migraine and those with persistent post-traumatic headache.,0
+Migraine,29441041,2018,Altered Brain Functional Connectome in Migraine with and without Restless Legs Syndrome: A Resting-State Functional MRI Study.,0
+Migraine,26862113,2016,Blood gene expression studies in migraine: Potential and caveats.,0
+Migraine,26808556,2016,Isolated Vestibular Suppression Impairment With Vestibular Migraine: A Phenotypic CANVAS Variant.,0
+Migraine,26115899,2015,Central retinal vein occlusion in a migraine patient.,0
+Migraine,26283425,2015,"Neuronal Nitric Oxide Synthase (nNOS, NOS1) rs693534 and rs7977109 Variants and Risk for Migraine.",0
+Migraine,22649454,2012,Bipolar affective disorder and migraine.,0
+Migraine,17574771,2008,The minicolumnopathy of autism: A link between migraine and gastrointestinal symptoms.,0
+Migraine,17598792,2007,Vanishing cerebellar infarcts in a migraine patient.,0
+Migraine,16193840,2005,Autopsy case of acute encephalopathy linked to familial hemiplegic migraine with cerebellar atrophy and mental retardation.,1
+Migraine,15948565,2005,Migraine with and without aura: electrophysiological and functional neuroimaging evidence.,0
+Migraine,11409427,2001,Delayed cerebral edema and fatal coma after minor head trauma: role of the CACNA1A calcium channel subunit gene and relationship with familial hemiplegic migraine.,1
+Migraine,1295058,1992,[Death during migraine crisis].,0.5
+Migraine,6568948,1984,Fatal migraine.,1
+Migraine,432579,1979,[Recurring loss of conciousness with middle brain symptoms in migraine].,1
+Migraine,912273,1977,Respiratory arrest in familial hemiplegic migraine: a clinical and neuropathological study.,1
+Narcolepsy,43218052,2026,Hypocretin system as a bridge between wakefulness and reproduction in narcolepsy: Evidence from a narrative review.,0
+Narcolepsy,42348342,2026,Postmortem Evidence of CRH Neuron Reduction in Narcolepsy Without Cataplexy With Borderline Hypocretin-1 Levels.,1
+Narcolepsy,42321519,2026,Narcolepsy is (not) an autoimmune disease.,0
+Narcolepsy,42416062,2026,"Narcolepsy: immunity, neural circuitry, and brain network reconfiguration.",0
+Narcolepsy,41914665,2026,Hypothalamic volume reduction in adult patients with narcolepsy type 1.,0
+Narcolepsy,41830424,2026,Increased Numbers of CD4+ T-Cells in the Hypocretin/Orexin Region of Narcolepsy Type 1.,1
+Narcolepsy,42006054,2026,Narcolepsy as an immune-associated hypothalamic encephalopathy: orexin dysfunction and implications for precision sleep medicine.,0
+Narcolepsy,40707858,2026,Corticotropin-Releasing Hormone (CRH) in Murine Narcolepsy: What Do Genetic and Immune Models Tell Us?,0
+Narcolepsy,41076550,2025,"Orexin Deficiency in Narcolepsy: Molecular Mechanisms, Clinical Phenotypes, and Emerging Therapeutic Frontiers.",0
+Narcolepsy,39546396,2025,Physiological and psychological stress reactivity in narcolepsy type 1.,0
+Narcolepsy,38669634,2024,"Microglia Density and Its Association With Disease Duration, Severity, and Orexin Levels in Patients With Narcolepsy Type 1.",0
+Narcolepsy,38128432,2024,Connecting the dots: An updated review of the role of autoimmunity in narcolepsy and emerging immunotherapeutic approaches.,0
+Narcolepsy,34704497,2023,Brain Circuits Underlying Narcolepsy.,0
+Narcolepsy,37463428,2023,Larger hypothalamic volume in narcolepsy type 1.,0
+Narcolepsy,37395722,2023,Activated Wake Systems in Narcolepsy Type 1.,1
+Narcolepsy,37126681,2023,Epigenetic silencing of selected hypothalamic neuropeptides in narcolepsy with cataplexy.,1
+Narcolepsy,36358399,2022,Narcolepsy-A Neuropathological Obscure Sleep Disorder: A Narrative Review of Current Literature.,0
+Narcolepsy,34981555,2022,Reduced Numbers of Corticotropin-Releasing Hormone Neurons in Narcolepsy Type 1.,1
+Narcolepsy,32071946,2020,"Antibody-Negative Paraneoplastic Limbic Encephalitis, Parkinsonism, Hypothermia, and Narcolepsy Associated with Endometrial Carcinoma.",0.5
+Narcolepsy,29950444,2018,Opiates increase the number of hypocretin-producing cells in human and mouse brain and reverse cataplexy in a mouse model of narcolepsy.,0
+Narcolepsy,29449194,2018,Prostaglandin D2 Receptor DP1 Antibodies Predict Vaccine-induced and Spontaneous Narcolepsy Type 1: Large-scale Study of Antibody Profiling.,0
+Narcolepsy,26951397,2016,Disrupted Sleep in Narcolepsy: Exploring the Integrity of Galanin Neurons in the Ventrolateral Preoptic Area.,1
+Narcolepsy,24825774,2014,History of narcolepsy at Stanford University.,0
+Narcolepsy,23570723,2013,Increased serum brain-derived neurotrophic factor (BDNF) levels in patients with narcolepsy.,0
+Narcolepsy,23713377,2013,[Narcolepsy as an autoimmune disease].,0
+Narcolepsy,21257235,2012,Coexistence of narcolepsy and Alzheimer's disease.,1
+Narcolepsy,19725250,2009,Localized loss of hypocretin (orexin) cells in narcolepsy without cataplexy.,1
+Narcolepsy,18375081,2008,Pediatric narcolepsy.,0
+Narcolepsy,18853938,2008,Searching for a marker of REM sleep behavior disorder: submentalis muscle EMG amplitude analysis during sleep in patients with narcolepsy/cataplexy.,0
+Narcolepsy,16135770,2005,Narp immunostaining of human hypocretin (orexin) neurons: loss in narcolepsy.,1
+Narcolepsy,14580598,2003,Clinical aspects and pathophysiology of narcolepsy.,0
+Narcolepsy,11796186,2002,Plasma orexin-A is lower in patients with narcolepsy.,0
+Narcolepsy,10445004,1999,A case of narcolepsy-cataplexy associated with distemper encephalitis.,0
+Narcolepsy,8673965,1996,Narcolepsy secondary to fourth ventricular subependymoma.,1
+Narcolepsy,8747854,1995,Autosomal dominant cerebellar ataxia deafness and narcolepsy.,1
+Narcolepsy,7847059,1994,Dopamine D2-receptors in human narcolepsy: a SPECT study with 123I-IBZM.,0
+Narcolepsy,8383284,1993,Autoradiographic studies of post-mortem human narcoleptic brain.,1
+Narcolepsy,1338429,1992,A perspective on narcolepsy.,1
+Narcolepsy,1370862,1992,Brain neurotransmitter changes in human narcolepsy.,1
+Narcolepsy,1651801,1991,A model for narcolepsy.,1
+Narcolepsy,11980061,1991,The neurobiology of narcolepsy-cataplexy syndrome.,0
+Fibromyalgia,42328944,2026,Irritable bowel syndrome is related to small fibre pathology in patients with fibromyalgia.,0
+Fibromyalgia,41339998,2025,Coenzyme Q10 Ameliorates Fibromyalgia-like Symptoms and Cognitive Deficits by Enhancing Hippocampal PGC-1α/FNDC5/BDNF Pathway in Reserpine-Treated Rats.,0
+Fibromyalgia,40589353,2025,Two Neuroanatomical Subtypes in Fibromyalgia Patients: Distinct Morphological Patterns and Treatment Outcomes.,0
+Fibromyalgia,38759912,2024,Exercise Training Alleviates Symptoms and Cognitive Decline in a Reserpine-induced Fibromyalgia Model by Activating Hippocampal PGC-1α/FNDC5/BDNF Pathway.,0
+Fibromyalgia,33409721,2021,Dorsal root ganglia: fibromyalgia pain factory?,0
+Multiple system atrophy,40707187,2025,[An autopsy case of spinal bulbar muscular atrophy concomitant with multiple system atrophy pathology].,1
+Multiple system atrophy,26443310,2015,Quantitative pathological changes in the cerebellum of multiple system atrophy.,1
+Multiple system atrophy,36303452,2022,Pathological Appearance of a Case of Preclinical Multiple System Atrophy: A Comparison With Advanced Cases.,1
+Multiple system atrophy,41986335,2026,Single-nucleus brain transcriptomics reveals microglia dysfunction in multiple system atrophy.,1
+Multiple system atrophy,2450175,1988,Marked depletion of dorsal spinal cord substance P and calcitonin gene-related peptide with intact skin flare responses in multiple system atrophy.,1
+Multiple system atrophy,19845011,2009,A validation exercise on the new consensus criteria for multiple system atrophy.,1
+Multiple system atrophy,17237936,2007,Mutant ubiquitin and p62 immunoreactivity in cases of combined multiple system atrophy and Alzheimer's disease.,1
+Multiple system atrophy,12065607,2002,Increased brain histamine levels in Parkinson's disease but not in multiple system atrophy.,1
+Multiple system atrophy,38696728,2024,Distinct ultrastructural phenotypes of glial and neuronal alpha-synuclein inclusions in multiple system atrophy.,1
+Multiple system atrophy,32623306,2020,GBA variation and susceptibility to multiple system atrophy.,0.5
+Multiple system atrophy,19429902,2009,Depletion of medullary serotonergic neurons in patients with multiple system atrophy who succumbed to sudden death.,1
+Multiple system atrophy,24698767,2014,α-Synuclein impairs oligodendrocyte progenitor maturation in multiple system atrophy.,1
+Multiple system atrophy,24397755,2014,Definite familial multiple system atrophy with unknown genetics.,1
+Multiple system atrophy,37581647,2023,Mild cognitive impairment in multiple system atrophy: a brain network disorder.,0
+Multiple system atrophy,43036148,2026,Cortical Macro- and Microstructural Alterations in Multiple System Atrophy and Their Clinical Correlates.,0
+Multiple system atrophy,29660838,2018,TDP-43 pathology in multiple system atrophy: colocalization of TDP-43 and α-synuclein in glial cytoplasmic inclusions.,1
+Multiple system atrophy,42095271,2026,Clinical prognostic indicators in multiple system atrophy.,0.5
+Multiple system atrophy,24981430,2015,Altered expression of miR-202 in cerebellum of multiple-system atrophy.,1
+Multiple system atrophy,40389287,2025,Late-onset multiple system atrophy: Neuropathological features associated with slow disease progression.,1
+Multiple system atrophy,34935202,2022,Tufted astrocyte-like glia in two autopsy cases of multiple system atrophy: Is it a concomitant neurodegenerative disorder with multiple system atrophy and progressive supranuclear palsy?,1
+Multiple system atrophy,14991385,2004,Pathological properties of the Parkinson's disease-associated protein DJ-1 in alpha-synucleinopathies and tauopathies: relevance for multiple system atrophy and Pick's disease.,1
+Multiple system atrophy,32963152,2021,Effectiveness of Levodopa in Patients with Multiple System Atrophy and Associated Clinicopathological Features.,1
+Multiple system atrophy,22074330,2012,"The neuropathology, pathophysiology and genetics of multiple system atrophy.",0
+Multiple system atrophy,24753321,2014,Cognitive impairment in multiple system atrophy: a position statement by the Neuropsychology Task Force of the MDS Multiple System Atrophy (MODIMSA) study group.,0
+Multiple system atrophy,35997131,2022,Common Variants Near ZIC1 and ZIC4 in Autopsy-Confirmed Multiple System Atrophy.,0.5
+Multiple system atrophy,11307616,2001,P39 immunoreactivity in glial cytoplasmic inclusions in brains with multiple system atrophy.,1
+Multiple system atrophy,27859650,2017,Profile of cognitive impairment and underlying pathology in multiple system atrophy.,1
+Multiple system atrophy,10689934,1999,[The cerebral peduncle lesion in multiple system atrophy].,1
+Multiple system atrophy,16092088,2005,Grading of neuropathology in multiple system atrophy: proposal for a novel scale.,1
+Multiple system atrophy,30295793,2018,NLRP3 Inflammasome-Related Proteins Are Upregulated in the Putamen of Patients With Multiple System Atrophy.,1
+Progressive supranuclear palsy,33755262,2021,Olfaction in Neuropathologically Defined Progressive Supranuclear Palsy.,1
+Progressive supranuclear palsy,39154163,2024,MAPT haplotype-associated transcriptomic changes in progressive supranuclear palsy.,1
+Progressive supranuclear palsy,23320789,2013,An autopsied case of progressive supranuclear palsy presenting with cerebellar ataxia and severe cerebellar involvement.,1
+Progressive supranuclear palsy,32943110,2020,"Associations of mitochondrial genomic variation with corticobasal degeneration, progressive supranuclear palsy, and neuropathological tau measures.",0.5
+Progressive supranuclear palsy,16157753,2005,"A new mutation of the tau gene, G303V, in early-onset familial progressive supranuclear palsy.",1
+Progressive supranuclear palsy,11940684,2002,Cholinergic vesicular transporters in progressive supranuclear palsy.,1
+Progressive supranuclear palsy,2440513,1987,Brain neuropeptides in progressive supranuclear palsy.,1
+Progressive supranuclear palsy,15548504,2004,Pathological substrate for regional distribution of increased atrophy rates in progressive supranuclear palsy.,1
+Progressive supranuclear palsy,24575030,2014,Brain dopamine transporter binding and glucose metabolism in progressive supranuclear palsy-like creutzfeldt-jakob disease.,0
+Progressive supranuclear palsy,31860007,2020,Diagnosis Across the Spectrum of Progressive Supranuclear Palsy and Corticobasal Syndrome.,1
+Progressive supranuclear palsy,18462470,2009,Delineation of early changes in cases with progressive supranuclear palsy-like pathology. Astrocytes in striatum are primary targets of tau phosphorylation and GFAP oxidation.,1
+Progressive supranuclear palsy,30892739,2019,"In vivo binding of a tau imaging probe, [11 C]PBB3, in patients with progressive supranuclear palsy.",0
+Progressive supranuclear palsy,16771179,2006,"Pick's disease with Pick bodies combined with progressive supranuclear palsy without tuft-shaped astrocytes: a clinical, neuroradiologic and pathological study of an autopsied case.",1
+Progressive supranuclear palsy,8332256,1993,Serotoninergic terminal transporters are differentially affected in Parkinson's disease and progressive supranuclear palsy: an autoradiographic study with [3H]citalopram.,1
+Progressive supranuclear palsy,28122879,2017,18F-AV-1451 positron emission tomography in Alzheimer's disease and progressive supranuclear palsy.,1
+Progressive supranuclear palsy,27915581,2017,FTLD-TDP and progressive supranuclear palsy in comorbidity-a report of two cases with different clinical presentations.,1
+Progressive supranuclear palsy,22181323,2012,Autopsy-proven progressive supranuclear palsy presenting as behavioral variant frontotemporal dementia.,1
+Progressive supranuclear palsy,6107328,1980,Progressive supranuclear palsy: clinico-pathological and biochemical studies.,1
+Progressive supranuclear palsy,37546878,2023,Comparative brain metabolomics reveals shared and distinct metabolic alterations in Alzheimer's disease and progressive supranuclear palsy.,1
+Progressive supranuclear palsy,31216016,2019,Coexistence of Progressive Supranuclear Palsy With Pontocerebellar Atrophy and Myotonic Dystrophy Type 1.,1
+Progressive supranuclear palsy,22411688,2013,Spatial patterns of the tau pathology in progressive supranuclear palsy.,1
+Progressive supranuclear palsy,15651349,2004,"[Corticobasal degeneration and atypical progressive supranuclear palsy: their symptomatology, laboratory examination and differential diagnosis].",0
+Progressive supranuclear palsy,419938,1979,The fine structure of subcortical neurofibrillary tangles in progressive supranuclear palsy.,1
+Progressive supranuclear palsy,23180183,2013,MM2 subtype of sporadic Creutzfeldt-Jakob disease may underlie the clinical presentation of progressive supranuclear palsy.,0
+Progressive supranuclear palsy,38494398,2024,Correlation between clinical and neuropathological subtypes of progressive supranuclear palsy.,1
+Progressive supranuclear palsy,19235444,2008,Progressive supranuclear palsy: a review of co-existing neurodegeneration.,1
+Progressive supranuclear palsy,1934773,1991,[Cerebral blood flow pattern in progressive supranuclear palsy].,0.5
+Progressive supranuclear palsy,14502669,2003,Diagnostic accuracy of progressive supranuclear palsy in the Society for Progressive Supranuclear Palsy brain bank.,1
+Progressive supranuclear palsy,35602649,2022,A data-driven model of brain volume changes in progressive supranuclear palsy.,0
+Progressive supranuclear palsy,36382344,2023,Tau seeds from patients induce progressive supranuclear palsy pathology and symptoms in primates.,1

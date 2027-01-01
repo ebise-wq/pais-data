@@ -1,6 +1,6 @@
 # Data & Graphs · How To Solve A Disease?
 
-> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 169, built 2027-01-01.
+> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 170, built 2027-01-01.
 
 The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.
 
@@ -15,6 +15,7 @@ The charts are drawn by scripts, so their numbers are not all in the page text. 
 - How many people worldwide have ME/CFS, and how much health is lost to it? [model_output_2026-11-28.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json)
 - How many papers and trials did a disease get in a given year? [per_year_2026-12-17.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/per_year_2026-12-17.csv)
 - How many people have ME/CFS or Long Covid in a country? [country_profiles.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/country/country_profiles.csv)
+- How many post-mortem brain studies and brain donors are there per disease? [by_disease.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/brain_studies/by_disease.csv)
 
 ## How to read the numbers
 
@@ -190,6 +191,16 @@ The FDA, the US medicines regulator, sometimes publishes guidance on testing dru
 - [checks.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/fda_guidance/checks.json): Checks added after the first results: corrected weights, trials with a US site, a planted effect.
 - [more_checks.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/fda_guidance/more_checks.json): Use of the named endpoint, two forgotten diseases, and the smallest diseases.
 - [Method: fda_guidance/README.md](https://github.com/ebise-wq/pais-data/blob/main/fda_guidance/README.md)
+
+### [How often are brains studied after death?](https://data.howtosolveadisease.org/brain-studies.html)
+
+Some questions about a brain disease can only be answered by looking at brain tissue. That mostly comes from people who donated their brain. For ME/CFS this has hardly been done. Two large brain banks, in the US and the Netherlands, hold about 20 donors with ME/CFS together. They hold more than 1,000 with schizophrenia. ME/CFS is not the only one. Migraine and fibromyalgia also have very few studies, although the US bank has more donors with them.
+
+- [by_disease.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/brain_studies/by_disease.csv): One row per disease: PubMed papers, search hits, hits read, estimated post-mortem brain studies with 95% range, and donors in the US and Dutch brain banks.
+- [mecfs_brains.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/brain_studies/mecfs_brains.csv): Every report found in which brains of people with ME/CFS were examined after death: cases, tissue, finding, status, link.
+- [papers_labelled_2027-01-01.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/brain_studies/papers_labelled_2027-01-01.csv): The 472 papers that were read, with the label each got (1 counts, 0.5 unclear, 0 does not).
+- [nih_donors.json](https://raw.githubusercontent.com/ebise-wq/pais-data/main/brain_studies/nih_donors.json): Donors per disease in the NIH NeuroBioBank, with the diagnosis labels that were counted.
+- [Method: brain_studies/README.md](https://github.com/ebise-wq/pais-data/blob/main/brain_studies/README.md)
 
 ## ME/CFS and Long Covid by country
 

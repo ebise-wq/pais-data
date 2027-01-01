@@ -482,4 +482,34 @@ Page: https://data.howtosolveadisease.org/fda-guidance.html
 | [`fda_guidance/more_checks.json`](fda_guidance/more_checks.json) | Use of the named endpoint, two forgotten diseases, and the smallest diseases. | 5 |
 
 Notes: [`fda_guidance/README.md`](fda_guidance/README.md)
+
+### How often are brains studied after death?
+
+Some questions about a brain disease can only be answered by looking at **brain tissue**. That mostly comes from people who donated their brain.
+
+For ME/CFS this has hardly been done. Two large brain banks, in the US and the Netherlands, hold **about 20 donors with ME/CFS** together. They hold more than 1,000 with schizophrenia.
+
+ME/CFS is not the only one. Migraine and fibromyalgia also have very few studies, although the US bank has more donors with them.
+
+- Studies: PubMed papers with the disease in the title and post-mortem and brain words in the title or abstract. Many of those are reviews, animal work or scans, so a random sample was read to estimate how many really examined brains.
+- What counts: original research on brain or spinal cord tissue of at least one person who had the disease, after death. Single cases count, and so do new analyses of existing data.
+- Ranges: 95%, from the size of the sample. Diseases without a bar had so few results that all were read.
+- US donors: the public inventory of the NIH NeuroBioBank, by the diagnosis given during life. A donor with two diagnoses counts for both.
+- Dutch donors: autopsies in the Netherlands Brain Bank's progress report for 2025. ME/CFS comes from a talk in February 2026.
+- Order of work: the 17 diseases and the rules were set before any paper was read for the counts, but after a first look at the raw search results and the donor numbers.
+
+Page: https://data.howtosolveadisease.org/brain-studies.html
+
+<a href="brain_studies/studies_number.png"><img src="brain_studies/studies_number.png" width="260" alt="Post-mortem brain studies"></a> <a href="brain_studies/donors.png"><img src="brain_studies/donors.png" width="260" alt="Brains in two brain banks"></a>
+
+Post-mortem brain studies, per 1,000 papers: [`brain_studies/studies_share.png`](brain_studies/studies_share.png)
+
+| File | What it is | Rows |
+|---|---|---|
+| [`brain_studies/by_disease.csv`](brain_studies/by_disease.csv) | One row per disease: PubMed papers, search hits, hits read, estimated post-mortem brain studies with 95% range, and donors in the US and Dutch brain banks. | 17 |
+| [`brain_studies/mecfs_brains.csv`](brain_studies/mecfs_brains.csv) | Every report found in which brains of people with ME/CFS were examined after death: cases, tissue, finding, status, link. | 8 |
+| [`brain_studies/papers_labelled_2027-01-01.csv`](brain_studies/papers_labelled_2027-01-01.csv) | The 472 papers that were read, with the label each got (1 counts, 0.5 unclear, 0 does not). | 472 |
+| [`brain_studies/nih_donors.json`](brain_studies/nih_donors.json) | Donors per disease in the NIH NeuroBioBank, with the diagnosis labels that were counted. | 4 |
+
+Notes: [`brain_studies/README.md`](brain_studies/README.md)
 <!-- catalog:end -->

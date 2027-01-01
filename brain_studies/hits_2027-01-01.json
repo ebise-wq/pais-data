@@ -1,0 +1,87 @@
+{
+ "ME/CFS": {
+  "papers": 5626,
+  "hits": 6,
+  "read": 6
+ },
+ "Long COVID": {
+  "papers": 13589,
+  "hits": 29,
+  "read": 29
+ },
+ "Alzheimer's disease": {
+  "papers": 117147,
+  "hits": 7560,
+  "read": 30
+ },
+ "Parkinson's disease": {
+  "papers": 104286,
+  "hits": 2942,
+  "read": 30
+ },
+ "Multiple sclerosis": {
+  "papers": 70024,
+  "hits": 858,
+  "read": 30
+ },
+ "ALS": {
+  "papers": 19260,
+  "hits": 825,
+  "read": 30
+ },
+ "Huntington's disease": {
+  "papers": 12426,
+  "hits": 713,
+  "read": 30
+ },
+ "Epilepsy": {
+  "papers": 111042,
+  "hits": 968,
+  "read": 30
+ },
+ "Schizophrenia": {
+  "papers": 97808,
+  "hits": 2560,
+  "read": 30
+ },
+ "Bipolar disorder": {
+  "papers": 36694,
+  "hits": 527,
+  "read": 30
+ },
+ "Depression": {
+  "papers": 213487,
+  "hits": 926,
+  "read": 30
+ },
+ "Autism": {
+  "papers": 59021,
+  "hits": 635,
+  "read": 30
+ },
+ "Migraine": {
+  "papers": 30901,
+  "hits": 31,
+  "read": 31
+ },
+ "Narcolepsy": {
+  "papers": 3770,
+  "hits": 41,
+  "read": 41
+ },
+ "Fibromyalgia": {
+  "papers": 10702,
+  "hits": 5,
+  "read": 5
+ },
+ "Multiple system atrophy": {
+  "papers": 3098,
+  "hits": 330,
+  "read": 30
+ },
+ "Progressive supranuclear palsy": {
+  "papers": 2749,
+  "hits": 349,
+  "read": 30
+ }
+}

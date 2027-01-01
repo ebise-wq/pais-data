@@ -1,0 +1,48 @@
+<!-- "Post-mortem brain research" page: every ME/CFS brain report found, one tile each, and the caveats. tools/build_catalog.py replaces
+     __DATA__ with mecfs_brains.csv. Shown after the PNG charts ("after_charts"). Classes start with bst-. -->
+<style>
+.bst { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; font-family: var(--f-body); }
+.bst-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 0.9rem 0.75rem; position: relative; min-width: 0; }
+.bst-card h3 { font: 600 1.15rem/1.3 var(--f-display); margin: 0 0 0.15rem; }
+.bst-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.6rem; }
+.bst-row { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); gap: 0 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.bst-n { font: 600 1.7rem/1.1 var(--f-display); color: var(--sunset); } .bst-n small { display: block; font: 400 0.8rem/1.3 var(--f-body); color: var(--muted); }
+.bst-row p { margin: 0.1rem 0 0; font-size: 0.95rem; line-height: 1.45; color: var(--soft); }
+.bst-row b { color: var(--ink); font-weight: 600; } .bst-row .m { color: var(--muted); font-size: 0.88rem; }
+.bst-row.out .bst-n { color: var(--muted); }
+</style>
+<div class="bst">
+  <div class="finding bridge">
+    <p>Keyword searches miss old case reports and talks, so I also searched by hand for ME/CFS. Since 1994 I found reports on <b>about 18 to 21 people</b>. At most six of them are in published papers. The rest were only shown at conferences.</p>
+  </div>
+  <div class="bst-card" id="bst-c" data-dl="mecfs-brain-studies" data-dl-source="journal papers, conference reports, MEpedia" data-dl-ver="v1">
+    <h3>Reports on the brains of people with ME/CFS</h3>
+    <p class="bst-sub">People examined after death, per report.</p>
+    <div id="bst-l"></div>
+  </div>
+  <div class="qa">
+    <h3>Caveats</h3>
+    <details><summary>Is this a fair comparison?</summary>
+      <p>Only partly. Alzheimer’s, ALS and Huntington’s are fatal and leave clear damage in the brain. Alzheimer’s was even defined by it. They will always have more of this research. Schizophrenia, bipolar disorder, depression, narcolepsy and migraine are closer comparisons, because most patients die of something else.</p></details>
+    <details><summary>How sure are the numbers of studies?</summary>
+      <p>They are estimates. An AI model read up to 30 random search results per disease, mostly titles and abstracts, and judged whether brains were really examined. Nobody checked its labels. For the five diseases with few results, it read them all.</p>
+      <p>The search needs words such as “post-mortem” or “autopsy”, and the disease in the title. Studies without those words are missed, for every disease.</p></details>
+    <details><summary>Why not count the brains in all studies?</summary>
+      <p>Many studies use tissue from the same donors. Adding them up would count the same brain many times. Brain banks count each donor once.</p></details>
+    <details><summary>Are the donors in the US bank typical ME/CFS patients?</summary>
+      <p>Probably not all. Four of the nine were also diagnosed with Alzheimer’s, vascular dementia, ALS or progressive supranuclear palsy. Some of the ME/CFS diagnoses are listed as an investigator’s impression, not as confirmed.</p></details>
+    <details><summary>What do the Dutch numbers cover?</summary>
+      <p>All autopsies since 1985, from the bank’s report for 2025. Parkinson’s includes dementia with Lewy bodies there. The report does not give ME/CFS autopsies, so the ten come from a talk in February 2026. Another 60 people with ME/CFS had signed up as donors by the end of 2025. For diseases without a blue dot, the report gives no number.</p></details>
+    <details><summary>Could the same person be counted twice?</summary>
+      <p>Yes. The three people in the 2022 study came from a brain bank in Cambridge. They may also be among the four in the 2009–10 reports. That is why the total is a range.</p></details>
+  </div>
+</div>
+<script>
+(function(){
+const D=__DATA__,h=document.getElementById('bst-l');if(!h)return;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const R=Array.isArray(D)?D:D.year.map((_,i)=>Object.fromEntries(Object.keys(D).map(k=>[k,D[k][i]])));
+h.innerHTML=R.map(r=>{const out=/Not in the total/.test(r.note||'');
+  return `<div class="bst-row${out?' out':''}"><div class="bst-n">${esc(r.cases)}<small>${esc(r.year)}</small></div><div><p><b><a href="${esc(r.link)}">${esc(r.study)}</a></b> <span class="m">· ${esc(r.status)}</span></p><p>${esc(r.finding)}</p><p class="m">${esc(r.tissue)}${out?'. Not in the total: diagnosed before any ME/CFS criteria':''}</p></div></div>`;}).join('');
+})();
+</script>

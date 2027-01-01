@@ -542,6 +542,13 @@
 - The intro says why the user looked (v162, their request): the ME/CFS guidance is an outdated 2014 draft without useful endpoints, linked to their
   post on X. Findings can hold links since v162: `[text](https://...)` (`MD_LINK`).
 
+## Post-mortem brain research (v170, 2027-01-01)
+- `brain_studies/`, section `brain-studies` under "What kind of research?": post-mortem brain studies for 17 diseases (PubMed hits x the share that
+  counts in a labelled sample), donors in the NIH NeuroBioBank and the Netherlands Brain Bank, and a list of every ME/CFS report found
+  (`mecfs_brains.csv`, shown by `mecfs_interactive.html`, classes `bst-`). The plan was committed before the papers were read.
+- Update when the Amsterdam group's ME/CFS paper comes out (manuscript in review, late 2026) or the Dutch bank's next yearly report. Totals in the texts
+  ("about 20 donors", "18 to 21 people", "at most six") are typed.
+
 ## Video explainers (parked, user 2026-12-23)
 - Two planned: ME/CFS neglect for people who know nothing about it (first), then the most neglected diseases in R&D. Vertical
   (TikTok, Reels). Not a priority: the website launch comes first. A first draft (2026-12-22) was not kept.

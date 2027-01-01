@@ -15,3 +15,30 @@ Estimate = hits × share that counts, with a 95% Wilson range. The same search i
 **2. Brains.** Donors per diagnosis in two banks that publish them: the NIH NeuroBioBank (public inventory, clinical diagnosis during life, each donor once per disease) and the Netherlands Brain Bank (progress report 2025). Adding up sample sizes from papers would count the same donors many times, so that is not done.
 
 **3. ME/CFS table.** Every report found, with the number of cases, tissue, finding, and whether it was peer reviewed.
+
+## Results (2027-01-01)
+
+All numbers are in `by_disease.csv`; the ME/CFS reports in `mecfs_brains.csv`.
+
+- Papers: 472 hits read. The share of hits that count runs from 18% (epilepsy) to 82% (multiple system atrophy) among the sampled diseases, so raw hit counts would mislead.
+- ME/CFS by the common search: 2 studies from 6 hits. Migraine 7.5 from 31, Long Covid 1 from 29, fibromyalgia 0 from 5, narcolepsy 15.5 from 41.
+- ME/CFS by hand: 21 people since 1994 if no one is counted twice, 18 if the three in Kasimir 2022 (Cambridge Brain Bank) are among the four of Cader and O'Donovan 2009–10. At most 6 are in journal papers (McGarry 1, Richardson 1, Ferrero 1, Kasimir 3).
+- Donors with ME/CFS: 9 of 18,131 in the NIH NeuroBioBank; 10 autopsies in the Netherlands by February 2026, and 60 registered donors at the end of 2025.
+
+## Choices made while working (not in the plan)
+
+- New analyses of existing post-mortem data count. Genetic or survival studies that only use autopsy to confirm the diagnosis are "unclear" (half).
+- The Netherlands Brain Bank's 2025 report does not list ME/CFS autopsies (they are in "Other"). The 10 comes from a forum summary of a talk. Its Parkinson's figure includes Lewy body dementia.
+- Fibromyalgia and "Post COVID-19 condition" are listed in the NIH inventory as non-brain diagnoses.
+
+## Caveats
+
+- One AI model labelled the papers, mostly from titles and the sentences with post-mortem words; about 50 doubtful ones from the start of the abstract. No second reader.
+- The range covers sampling only, not labelling errors or studies the search misses.
+- Four of the nine NIH donors with ME/CFS also had Alzheimer's, vascular dementia, ALS or progressive supranuclear palsy as a diagnosis, and several ME/CFS labels are "Investigator Impression".
+- McGarry, Richardson, Chia and the Royal Free cases are described from MEpedia; the originals were not read. The Dutch figures come from summaries of talks. A hand search can miss reports, so the ME/CFS total is a minimum.
+- Fatal diseases defined by their pathology will always have more of this research.
+
+## Order to re-run
+
+`fetch.py` (hits, sample) → read and update `label.py` → copy `cache/hits.json` to `hits_<date>.json` → `node fetch_nih_donors.js` → `analyse.py` → `plot.py` → rebuild the site.
