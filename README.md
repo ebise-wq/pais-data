@@ -291,6 +291,7 @@ In 2025 it was **1.5%** in the Netherlands, **0.50%** at NIH in the US and **0.3
 
 Dutch Long Covid money ends in 2028.
 
+- Reading the charts: tap a year for its amounts. Lighter, dashed years are money committed for later.
 - Budget: government money for health research that is given out as grants.
 - Netherlands: 1.4–2.1% a year since 2021.
 - NIH: up to 0.86% in 2023, mostly from its Long Covid programme RECOVER.
@@ -463,6 +464,7 @@ I found no clear evidence. After guidance came out for **60 diseases**, company 
 - Guidance: FDA documents on developing drugs for one disease, first published from January 2009 to September 2023.
 - Company trials: phase 2 and 3 trials (also phase 1/2) of drugs, biologics and gene therapies on ClinicalTrials.gov, led by a company.
 - Before and after: the five years before the guidance against years 2 to 6 after it. The first year is skipped, because those trials were planned earlier.
+- Above 1×: company trials grew more than in similar diseases. Below 1×, they grew less.
 - Similar diseases: for each disease, the ten with the closest number and trend of company trials before the guidance, out of 515 diseases without FDA guidance.
 - Chance: the same sums were done 600 times for diseases without guidance, as if they had been given it. The shaded band holds 95% of those runs.
 - Result: 0.97 times the change in similar diseases (95% range 0.77–1.19). Chance gives 0.97 too.

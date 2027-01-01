@@ -193,6 +193,8 @@
   `global_burden/pais_draws_*.json`, which `me_model.py` writes with the date of its `OUT`, so a model rerun and a
   rebuild update it (v129). The PAIS page (`pais/burden_me.html`, `pme-`) defaults to 24 high-income countries;
   its editable table is folded at the bottom under a sticky strip with the two shares and mini diagrams.
+- No caption cards under current PNG charts, on any page (v172, user's request): `caption` in `catalog.json` is used only for charts under
+  "Earlier versions" and in the README. Put what a reader needs in the chart itself, the opening text or `"how"`.
 - Data files show in a collapsed block under each section's charts on its topic page.
 - A data entry with `"hidden": true` is catalogued but not shown: use it for pipeline inputs whose
   contents already appear in another table (e.g. `sex/sex_labels.csv`, `expanded/cleaned_counts_*.csv`).

@@ -476,7 +476,7 @@ def script_links(scripts, label=None):
 
 
 def chart_card(c, bare=False, wide_ok=False):
-    """A chart with its title, caption and links; bare=True (overview) shows the image and switches only.
+    """A chart with its title, caption and links (earlier versions only); bare=True (all current charts) shows the image and switches only.
     wide_ok: the overview's main chart, which also uses its landscape copy on desktop."""
     f = c["file"]
     script = script_links(c["script"], "Script") if c.get("script") else ""
@@ -782,7 +782,7 @@ def files_html(s):
     old_data = [d for d in s.get("data", []) if d.get("old") and not d.get("hidden")]
     parts = []
     if charts:
-        parts.append('    <div class="charts">' + "".join(chart_card(c) for c in charts) + "\n    </div>")
+        parts.append('    <div class="charts">' + "".join(chart_card(c, bare=True, wide_ok=True) for c in charts) + "\n    </div>")
     if data:
         label = "Data behind these charts" if charts or s.get("interactive") else "Data files"
         parts.append(f'    <details class="datablock"><summary>{label} <span class="count">{len(data)}</span></summary>\n'

@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases.",
-  "page_version": 171,
+  "page_version": 172,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -555,6 +555,10 @@
         "Dutch long COVID money ends in 2028."
       ],
       "how": [
+        [
+          "Reading the charts",
+          "tap a year for its amounts. Lighter, dashed years are money committed for later."
+        ],
         ["Budget", "government money for health research that is given out as grants."],
         ["Netherlands", "1.4–2.1% a year since 2021."],
         ["NIH", "up to 0.86% in 2023, mostly from its long COVID programme RECOVER."]
@@ -1104,6 +1108,10 @@
         [
           "Before and after",
           "the five years before the guidance against years 2 to 6 after it. The first year is skipped, because those trials were planned earlier."
+        ],
+        [
+          "Above 1×",
+          "company trials grew more than in similar diseases. Below 1×, they grew less."
         ],
         [
           "Similar diseases",
