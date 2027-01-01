@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases.",
-  "page_version": 165,
+  "page_version": 168,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -793,7 +793,7 @@
       "readme": "global_burden/README.md",
       "author_note": [
         "Figuring out how many people have a disease is remarkably hard. Despite the fact that there are hundreds of studies, none can be trusted as a single best estimate. Many lack (proper) control groups or have other methodological weaknesses. However, I needed an estimate of the burden of ME/CFS and Long Covid for many of my analyses, and didn't like the level of rigor in existing estimates.",
-        "Here, I've taken a few of the better studies as reference and attempted to compensate for their weaknesses through various adjustments using extensive back-and-forth with Claude. Any model like this is full of assumptions and judgement calls, all susceptible to bias. As a patient, I have a bias towards not low-balling the disease burden. But I also care about my reputation as someone who values truth and attempts to be accurate. The model is a living work. If I come across relevant evidence (through my own reading or criticism), I will update it.",
+        "Here, I've taken a few of the better studies as reference and attempted to compensate for their weaknesses through various adjustments using extensive back-and-forth with Claude. [more] Any model like this is full of assumptions and judgement calls, all susceptible to bias. As a patient, I have a bias towards not low-balling the disease burden. But I also care about my reputation as someone who values truth and attempts to be accurate. The model is a living work. If I come across relevant evidence (through my own reading or criticism), I will update it.",
         "However, I have to admit I'm unlikely to dive even more deeply into Long Covid numbers. Not because I think my estimate is correct (I think it's weak), but because I think it's practically unknowable. It cannot be diagnosed by symptoms alone or by biomarker, it must also be linked to a covid infection."
       ],
       "finding": [
@@ -990,7 +990,8 @@
       ]
     },
     {
-      "id": "sources",
+      "id": "papers-and-trials-per-year",
+      "old_ids": ["sources"],
       "title": "Papers and drug trials per year, 184 diseases",
       "folder": "clinicaltrials/, pubmed/, expanded/, gbd/",
       "readme": "clinicaltrials/README.md",
@@ -1205,7 +1206,7 @@
       "lead": "research-vs-burden",
       "sections": [
         "research-vs-burden",
-        "sources",
+        "papers-and-trials-per-year",
         "sex",
         "fix-exists",
         "mecfs-countries"

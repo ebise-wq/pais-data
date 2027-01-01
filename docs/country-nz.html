@@ -406,6 +406,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
 .anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.anote-b { display: none; border: 0; background: none; padding: 0.4rem 0; margin: -0.4rem 0; font: 500 1rem/1.55 var(--f-body); color: var(--ocean);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.anote.cut [data-open] { display: inline; }
+.anote.fold:not(.cut) [data-close] { display: block; margin-top: 0; justify-self: start; text-align: left; }
+.anote.cut .anote-x { display: none; }
+.anote-x:focus { outline: none; }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
@@ -655,7 +661,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">ME/CFS in New Zealand</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">Which diseases are neglected in research, and by how much?</a><ol><li><a href="research-vs-burden.html">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="sources.html">Papers and drug trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html">Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li><li><a href="disability-weights.html">How disabling is each disease? GBD disability weights</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + Long Covid funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and Long Covid research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long Covid and ME/CFS trials</a></li><li><a href="fda-guidance.html">Does FDA guidance attract drug companies?</a></li></ol></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">Which diseases are neglected in research, and by how much?</a><ol><li><a href="research-vs-burden.html">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="papers-and-trials-per-year.html">Papers and drug trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html">Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li><li><a href="disability-weights.html">How disabling is each disease? GBD disability weights</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + Long Covid funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and Long Covid research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long Covid and ME/CFS trials</a></li><li><a href="fda-guidance.html">Does FDA guidance attract drug companies?</a></li></ol></li></ol></div>
   </div>
 </nav>
 <main class="wrap">
@@ -1805,7 +1811,7 @@ render();
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v165 · built 2027-01-01</span>
+  <span class="ver">v168 · built 2027-01-01</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

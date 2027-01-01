@@ -406,6 +406,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
 .anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.anote-b { display: none; border: 0; background: none; padding: 0.4rem 0; margin: -0.4rem 0; font: 500 1rem/1.55 var(--f-body); color: var(--ocean);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.anote.cut [data-open] { display: inline; }
+.anote.fold:not(.cut) [data-close] { display: block; margin-top: 0; justify-self: start; text-align: left; }
+.anote.cut .anote-x { display: none; }
+.anote-x:focus { outline: none; }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
@@ -654,7 +660,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">Research vs disease burden</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">Which diseases are neglected in research, and by how much?</a><ol><li><a href="research-vs-burden.html" aria-current="true">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="sources.html">Papers and drug trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html">Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li><li><a href="disability-weights.html">How disabling is each disease? GBD disability weights</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + Long Covid funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and Long Covid research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long Covid and ME/CFS trials</a></li><li><a href="fda-guidance.html">Does FDA guidance attract drug companies?</a></li></ol></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">Which diseases are neglected in research, and by how much?</a><ol><li><a href="research-vs-burden.html" aria-current="true">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="papers-and-trials-per-year.html">Papers and drug trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html">Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li><li><a href="disability-weights.html">How disabling is each disease? GBD disability weights</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + Long Covid funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and Long Covid research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long Covid and ME/CFS trials</a></li><li><a href="fda-guidance.html">Does FDA guidance attract drug companies?</a></li></ol></li></ol></div>
   </div>
 </nav>
 <main class="wrap">
@@ -1724,7 +1730,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/research_vs_burden_2021-2025.csv" target="_blank" rel="noopener">research_vs_burden_2021-2025.csv</a><span class="folder">expanded/</span></div>
             <p>Start here: the page&#x27;s current numbers, one row per disease or group (173 diseases and 4 ME/CFS and Long Covid groups). Burden in DALYs, papers and interventional trials per year (2021–2025), the number expected for that burden, the shortfall (expected ÷ actual; above 1 = less research than expected) with its 90% range, and the rank (1 = largest shortfall). Measured against the trend of the common worldwide diseases.</p>
-            <div class="meta">177 rows · 22 KB · updated 1 Jan 2027 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/export_table.py" target="_blank" rel="noopener">expanded/export_table.py</a></div>
+            <div class="meta">177 rows · 22 KB · updated 31 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/export_table.py" target="_blank" rel="noopener">expanded/export_table.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/research_vs_burden_2021-2025.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/research_vs_burden_2021-2025.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1748,7 +1754,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">queries_2026-11-11.csv</a><span class="folder">expanded/</span></div>
             <p>The exact PubMed and ClinicalTrials.gov search for each cause.</p>
-            <div class="meta">111 rows · 29 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
+            <div class="meta">111 rows · 29 KB · updated 11 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/queries_2026-11-11.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1842,7 +1848,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/burden_vs_research_expanded_2021-2025.csv" target="_blank" rel="noopener">burden_vs_research_expanded_2021-2025.csv</a><span class="folder">expanded/</span></div>
             <p>Earlier analysis with 120 diseases, before the search and match checks. Its shortfalls differ from the page: use research_vs_burden_2021-2025.csv. One row per disease: DALYs, papers and trials per year (raw and cleaned), trend value and shortfall.</p>
-            <div class="meta">120 rows · 14 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
+            <div class="meta">120 rows · 14 KB · updated 25 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/burden_vs_research_expanded_2021-2025.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/burden_vs_research_expanded_2021-2025.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1850,7 +1856,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fits_2021-2025.csv" target="_blank" rel="noopener">fits_2021-2025.csv</a><span class="folder">expanded/</span></div>
             <p>Earlier analysis with 120 diseases: log-log trend fits for several disease subsets and for the cleaned counts, with the ME/CFS shortfall under each.</p>
-            <div class="meta">16 rows · 1 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
+            <div class="meta">16 rows · 1 KB · updated 25 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/analyse.py" target="_blank" rel="noopener">expanded/analyse.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fits_2021-2025.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/fits_2021-2025.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1858,7 +1864,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">counts_2026-11-11.csv</a><span class="folder">expanded/</span></div>
             <p>Raw papers and trials per year, 2021–2025, for the 111 fetched causes.</p>
-            <div class="meta">111 rows · 10 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
+            <div class="meta">111 rows · 10 KB · updated 11 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/fetch.py" target="_blank" rel="noopener">expanded/fetch.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/counts_2026-11-11.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1914,7 +1920,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/term_test_2026-11-28.csv" target="_blank" rel="noopener">term_test_2026-11-28.csv</a><span class="folder">burden_countries/</span></div>
             <p>Test of the country affiliation filters against OpenAlex on samples of real papers: recall and precision per country.</p>
-            <div class="meta">25 rows · 1 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/test_terms.py" target="_blank" rel="noopener">burden_countries/test_terms.py</a></div>
+            <div class="meta">25 rows · 1 KB · updated 28 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/test_terms.py" target="_blank" rel="noopener">burden_countries/test_terms.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/burden_countries/term_test_2026-11-28.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/burden_countries/term_test_2026-11-28.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1949,7 +1955,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">mecfs_trial_criteria.csv</a><span class="folder">expanded/ictrp/</span></div>
             <p>Every ME/CFS trial started 2021–2025, classified by diagnostic criteria. Checked by hand.</p>
-            <div class="meta">114 rows · 21 KB · updated 2 Dec 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
+            <div class="meta">114 rows · 21 KB · updated 20 Nov 2026 · made by <a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/analyse_ictrp.py" target="_blank" rel="noopener">expanded/ictrp/analyse_ictrp.py</a></div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/mecfs_trial_criteria.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1957,7 +1963,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><a class="fname" href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">ms_ra_trial_sample.csv</a><span class="folder">expanded/ictrp/</span></div>
             <p>Random sample of 60 MS and 60 RA trials, classified by hand for comparison.</p>
-            <div class="meta">120 rows · 24 KB · updated 2 Dec 2026</div>
+            <div class="meta">120 rows · 24 KB · updated 20 Nov 2026</div>
           </div>
           <div class="actions"><a href="https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">View</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/ms_ra_trial_sample.csv" target="_blank" rel="noopener">Download</a></div>
         </li>
@@ -1965,7 +1971,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
           <div class="data-main">
             <div class="data-name"><span class="fname">export*.xml.gz</span><span class="folder">expanded/ictrp/raw/</span></div>
             <p>Raw ICTRP XML exports (5 files), downloaded by hand on 19 Nov 2026. WHO ICTRP terms: no commercial use.</p>
-            <div class="meta">19.0 MB · updated 2 Dec 2026</div>
+            <div class="meta">19.0 MB · updated 20 Nov 2026</div>
           </div>
           <div class="actions"><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export1.xml.gz" target="_blank" rel="noopener">export1.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export2.xml.gz" target="_blank" rel="noopener">export2.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export3.xml.gz" target="_blank" rel="noopener">export3.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export4.xml.gz" target="_blank" rel="noopener">export4.xml.gz</a><a href="https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export5.xml.gz" target="_blank" rel="noopener">export5.xml.gz</a></div>
         </li>
@@ -1987,7 +1993,7 @@ window.addEventListener('resize',later);window.addEventListener('load',later);
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v165 · built 2027-01-01</span>
+  <span class="ver">v168 · built 2027-01-01</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
