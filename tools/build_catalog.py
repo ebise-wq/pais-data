@@ -658,7 +658,7 @@ ANOTE_JS = """<script>
 
 
 def author_note_html(s):
-    """Optional "author_note" (list of paragraphs): a signed note from the author at the top of a topic page.
+    """Optional "author_note" (list of paragraphs): a signed note from the author after a topic page's intro text.
     "[more]" in a paragraph folds everything after it behind a "Read more" button. The script folds it, so readers
     without scripts get the whole note."""
     note = s.get("author_note")
@@ -687,7 +687,7 @@ def section_html(s, page=False):
     <header class="sec-head">
       {title_html_of(s['title'], "h1")}
     </header>
-    {author_note_html(s)}{intro_html(s)}"""]
+    {intro_html(s)}{author_note_html(s)}"""]
     fh = files_html(s)
     if s.get("interactive"):
         # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
