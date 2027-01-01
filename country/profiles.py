@@ -83,12 +83,15 @@ def build(write=True):
         if r["disease"] == MECFS:
             counts[r["country_code"]] = int(r["papers"])
 
-    # money: the last year that is not only commitments, and not the current year
+    # money: the current year (budgets are mostly set the year before; user's request, 2027-01-01), or the newest
+    # earlier year with an ME/CFS figure (the US: NIH reports it only after the year; later rows hold RECOVER alone)
     this_year = datetime.date.today().year
     money = {}
-    for r in csv.DictReader(open(money_f)):
+    money_rows = [r for r in csv.DictReader(open(money_f)) if r["funder"] != "eu" and int(r["year"]) <= this_year]
+    has_me = {(r["funder"], r["year"]) for r in money_rows if r["disease"] == "mecfs"}
+    for r in money_rows:
         y = int(r["year"])
-        if r["funder"] in ("eu",) or r["committed_only"] == "1" or y >= this_year:
+        if (r["funder"], r["year"]) not in has_me:
             continue
         iso = r["funder"].upper()
         cur = money.setdefault(iso, {})

@@ -24,7 +24,7 @@ country's research fall short of its burden, and how much does it spend? One pag
 | `both_daly` | Same model: DALYs of ME/CFS and long COVID together, post-COVID ME counted once (`mix_daly`). Shown in the panel where there is no money figure |
 | `lc_without_me` | Median of all long COVID minus median of post-COVID ME. Rough: the model does not give this per country |
 | `papers_*` | `../burden_countries/`: ME/CFS (classic + post-COVID) papers 2021–2025 with an author in the country, and how many times fewer than the trend of common worldwide diseases predicts for its burden, with 90% range. National burden where GBD has it, else global (`papers_burden`). `papers_gap_rank` is 1 for the smallest shortfall |
-| `money_*` | `../funding_over_time/`: dedicated ME/CFS and long COVID money in the last full year (US: NIH RCDC plus RECOVER spread evenly; Netherlands: ZonMw PAIS budget), its share of the health research grants budget, and ME/CFS money per person with ME/CFS |
+| `money_*` | `../funding_over_time/`: dedicated ME/CFS and long COVID money in the current year, or the newest earlier year with an ME/CFS figure (US: NIH RCDC plus RECOVER spread evenly; Netherlands: ZonMw PAIS budget, set beforehand), its share of the health research grants budget, and ME/CFS money per person with ME/CFS |
 | `*_daly*` | Disease burden in healthy years lost a year (DALYs), same model: `me_daly` all ME/CFS, `me_classic_daly`, `me_post_covid_daly`, `lc_daly` all long COVID with post-COVID ME at the ME/CFS weight, `lc_without_me_daly` = `lc_daly` − `me_post_covid_daly` (medians, rough). For the Euler diagram's Disease burden view |
 | `rnd_*` | `../funding/biomedical_rnd_2024.csv`: public biomedical R&D budget as % of GDP |
 
