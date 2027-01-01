@@ -36,7 +36,8 @@
   merged into `main`.
 - Every chart and data file must have an entry in `catalog.json` (title, one-line description,
   the script that makes it). Mark superseded items with `"old": true` instead of deleting them.
-- After adding or changing outputs, run `python3 -I tools/build_catalog.py` and commit the result.
+- After adding or changing outputs, run `python3 -I tools/build_catalog.py` and commit the result. The data files' "updated"
+  dates come from git history: in a shallow clone run `git fetch --unshallow origin` first, or they come out wrong (v168).
   `--check` exits non-zero if any chart or data file is missing from the catalog.
 - A section with `"hidden": true` stays in `catalog.json` (so `--check` passes) but is left off the
   page and the README. The first 13-disease comparison is hidden this way at the user's request.
@@ -78,21 +79,21 @@
 - Don't retell the chart in the text (v142, user's request; opening texts and texts between panels): no lists of values or
   peaks the reader can see in the graph. Say why it matters, how to read it and the main point, with one or two key numbers
   at most, for the same period as the chart's labels. Typed numbers need a check after a data change.
-- Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
-  user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
-  accent colour.
+- Brand (v169, user's request): the overview's only header is "How To Solve A Disease?" (`"subtitle"` in `catalog.json`; its
+  question mark takes the accent colour), on one line at every width, with `"tagline"` under it ("Data and graphs on ME/CFS,
+  Long Covid, and 173 other diseases") and the blog button beside that. "Data & Graphs" (`"title"`) remains on the topic
+  pages, in page titles and in link previews.
 - Blog links (v43): the blog is the Substack (https://viralpersistence.substack.com/; siebepersists.substack.com is only the
-  user's profile), linked through `"blog"` in `catalog.json` = https://www.howtosolveadisease.org/, which redirects there. "How To Solve A Disease?" under the title links to it, and a
-  small "Read the blog →" button with a mint outline (v45, chosen from six options) sits on the same line, right after it (v44, user's request; "Blog →" below 520px
-  wide so it stays on that line on phones). Topic pages have "Blog →" at the right of the "← All topics"
+  user's profile), linked through `"blog"` in `catalog.json` = https://www.howtosolveadisease.org/, which redirects there. The
+  overview has a "Read the blog →" button with a mint outline ("Blog →" on phones); the user wants it kept (v169). Topic pages have "Blog →" at the right of the "← All topics"
   row and the small Substack name links there too; every footer has "Blog: How To Solve A Disease?". Blog links open
   in the same tab (one site with the blog), except in the artifact copy. The user plans to move to their own domain
   (blog at www.howtosolveadisease.org on Substack, this site at data.howtosolveadisease.org on Vercel; done in v56).
 - Header in two columns from 820px wide (v89, user's request: it sat on the left while the chart below spans the page):
   title, blog line and byline on the left (`.hero-l`), the country link at the right, level with the byline; the title
   and blog line shrink with the screen on tablets so the title stays on one line; the country list opens over the page.
-- Overview on phones (≤560px, v168, user's request: the first screen showed no data): title 2rem, no Blog button,
-  `"tagline_short"`, one-line byline, one slim country row with "Others (24)", the contents bar fixed and shown only once the
+- Overview on phones (≤560px, v168, user's request: the first screen showed no data): one-line title, subtitle
+  with the Blog button beside it, one-line byline, one slim country row with "Others (24)", the contents bar fixed and shown only once the
   header has scrolled away (`.toc.show`), the first topic's section title left out ("Open →" sits beside the chart title),
   and the papers-vs-burden scatterplot's switches and legend under the plot. All in one CSS block in `COUNTRY_CSS`
   (`.ph-only` / `.ph-no` for texts); wider screens are unchanged.
@@ -169,6 +170,7 @@
   line (v58). The scatter plots' own exporters do the same since v157: title, source and credit are fitted to the image's
   width by `dlTitle()`, `dlWrap()` and `dlFoot()` in the page script; use these in any new exporter. The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
+- Linear view opens at 4× (v169, user's request) in the papers / trials and the NIH / Horizon Europe scatterplots.
 - Scatter plot zoom (v103, user's request): every scatter plot (papers / trials vs burden, NIH / Horizon Europe funding vs
   burden, R&D output vs budget) zooms with the mouse wheel or a trackpad pinch over the plot and with a two-finger pinch on
   phones; a mouse drag (or moving the two fingers) pans; "Reset zoom" (top left of the plot) or a double-click goes back.

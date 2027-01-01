@@ -246,7 +246,7 @@ const HAS_NAT=!!(CT.nat&&Object.keys(CT.nat).length);
 
 const CATS=[['c',C.blue,'Common worldwide'],['g',C.teal,'Mainly low-income regions'],['m',C.coral,'ME/CFS'],['l',C.gold,'Long COVID (+ ME)']];
 const HIDE=new Set();
-let SCALE='log',ZOOM=0,CODE='WORLD',VIEW='national',autoG=false;
+let SCALE='log',ZOOM=1,CODE='WORLD',VIEW='national',autoG=false;
 // trend lines: at most one at a time; tap its legend entry to show or hide it
 const TSHOW={common:true,g:false};
 // shortfalls are measured against the trend selected last (also when its line is hidden again)

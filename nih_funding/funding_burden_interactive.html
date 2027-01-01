@@ -260,7 +260,7 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 
 const CATS=[['c',C.blue,'Common worldwide'],['g',C.teal,'Mainly low-income regions'],['m',C.coral,'ME/CFS'],['l',C.gold,'Long COVID (+ ME)']];
 const HIDE=new Set();
-let SCALE='log',ZOOM=0;
+let SCALE='log',ZOOM=1;  // linear opens at 4× (v169, user's request)
 const TSHOW={common:true,g:false};
 let REF='common';
 const ownRef=()=>HIDE.has('c');
