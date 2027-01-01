@@ -91,6 +91,11 @@
 - Header in two columns from 820px wide (v89, user's request: it sat on the left while the chart below spans the page):
   title, blog line and byline on the left (`.hero-l`), the country link at the right, level with the byline; the title
   and blog line shrink with the screen on tablets so the title stays on one line; the country list opens over the page.
+- Overview on phones (≤560px, v168, user's request: the first screen showed no data): title 2rem, no Blog button,
+  `"tagline_short"`, one-line byline, one slim country row with "Others (24)", the contents bar fixed and shown only once the
+  header has scrolled away (`.toc.show`), the first topic's section title left out ("Open →" sits beside the chart title),
+  and the papers-vs-burden scatterplot's switches and legend under the plot. All in one CSS block in `COUNTRY_CSS`
+  (`.ph-only` / `.ph-no` for texts); wider screens are unchanged.
 - Under the overview header: "By Siebe Rozendal" with links to X and LinkedIn (from `"author"` in `catalog.json`)
   and "Last updated" (the build date).
 - Contents (v19): one slim bar under the header, sticky while scrolling and collapsed by default, in

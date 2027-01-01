@@ -694,7 +694,7 @@ def overview_lead(s):
   <section id="{e(s['id'])}" class="ov">
     <header class="ov-head">
       {title_html_of(s['title'], "h3", href=href)}
-      {page_link(s["id"], "Open page →", "open")}
+      {page_link(s["id"], 'Open<span class="pg"> page</span> →', "open")}
     </header>"""]
     if main_is_interactive(s):
         ov = s["interactive"].get("overview", True)
@@ -1478,9 +1478,16 @@ document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(funct
     });
     cur.textContent = t;
   }
+  // phones: the bar shows only once the header has scrolled away (CSS at 560px; elsewhere the class does nothing)
+  var hero = document.querySelector(".hero"), phone = window.matchMedia("(max-width: 560px)");
+  function reveal() {
+    var on = !hero || hero.getBoundingClientRect().bottom <= 0;
+    if (!on && phone.matches && !drop.hidden) setOpen(false);
+    bar.classList.toggle("show", on);
+  }
   var raf = 0;
-  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; spy(); }); }, { passive: true });
-  spy();
+  window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; reveal(); spy(); }); }, { passive: true });
+  reveal(); spy();
 })();
 // ---------- Download: one button per chart (elements with data-dl), with a small menu of formats.
 // The chart is rendered by the browser itself (html-to-image, loaded on first use), then placed on the page's
@@ -1876,9 +1883,9 @@ def body():
   <div class="hero-l">
   <h1>{title_html}</h1>
   <p class="kicker">{blog_a(sub_html)}{blog_a('<b class="bb-l">Read the blog</b><b class="bb-s">Blog</b> <span aria-hidden="true">→</span>', "blog-btn")}</p>
-  <p class="tagline">{e(CAT['tagline'])}</p>
+  <p class="tagline"><span class="ph-no">{e(CAT['tagline'])}</span><span class="ph-only">{e(CAT['tagline_short'])}</span></p>
   <p class="byline">By {e(CAT['author']['name'])} · {" · ".join(link(l["url"], e(l["label"])) for l in CAT['author']['links'])}
-    <span class="upd">Last updated {nice_date(built)}</span></p>
+    <span class="upd"><span class="ph-only" aria-hidden="true">· </span><span class="ph-no">Last updated </span>{nice_date(built)}</span></p>
   </div>
 {country_cta()}
 </div>
@@ -2050,7 +2057,7 @@ def country_cta():
            'stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>')
     return f"""<div class="cty-wrap">
   <a class="cty" id="cty" href="#cty-list"><span class="flag cty-f">{pin}</span><span class="cty-t">ME/CFS in your country</span><span class="cty-a" aria-hidden="true">→</span></a>
-  <details class="cty-more" id="cty-list"><summary>Other countries ({len(COUNTRIES)})</summary>{country_list_html()}</details>
+  <details class="cty-more" id="cty-list"><summary><span class="ph-no">Other countries</span><span class="ph-only">Others</span> ({len(COUNTRIES)})</summary>{country_list_html()}</details>
 </div>
 <script>
 (function () {{
@@ -2492,6 +2499,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   .hero .cty-more[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
 }
+.ph-only { display: none; }
 .cty { display: flex; align-items: center; gap: 0.8rem; width: 100%; max-width: 30rem; padding: 0.85rem 1rem; border-radius: 16px;
   background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); color: var(--ink); text-decoration: none; }
 .cty:hover { background: rgba(159, 216, 181, 0.16); text-decoration: none; }
@@ -2505,6 +2513,46 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
 .mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
 .cty-list a:hover { background: var(--raise); text-decoration: none; }
+/* Overview on phones (v168, user's request): the chart is on the first screen. A small title, one-line byline, one slim
+   country row, the contents bar only after the header has scrolled away (.toc.show, page script), the first topic's
+   question straight above its chart, and that chart's switches and legend under the plot. */
+@media (max-width: 560px) {
+  .ph-only { display: inline; } .ph-no { display: none; }
+  .hero { padding-top: 1.1rem; }
+  .hero h1 { font-size: 2rem; }
+  .hero .kicker { margin-top: 0.3rem; font-size: 1.1rem; }
+  .hero .kicker .blog-btn { display: none; }
+  .hero .tagline { margin-top: 0.55rem; font-size: 1.02rem; line-height: 1.4; color: var(--strong); max-width: none; }
+  .hero .byline { margin-top: 0.4rem; font-size: 0.86rem; }
+  .hero .byline .upd { display: inline; margin: 0; font-size: inherit; color: inherit; }
+  .hero .cty-wrap { position: relative; display: flex; align-items: stretch; gap: 0; margin-top: 0.75rem;
+    background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); border-radius: 12px; }
+  .hero .cty { flex: 1; min-width: 0; width: auto; min-height: 44px; gap: 0.4rem; padding: 0.3rem 0.5rem 0.3rem 0.6rem; background: none; border: 0; }
+  .hero .cty-f { font-size: 1.25rem; min-width: 1.4rem; }
+  .hero .cty-t { font-size: min(0.97rem, 3.95vw); letter-spacing: -0.01em; }
+  .hero .cty-a { font-size: 1rem; }
+  .hero .cty-more { flex: none; display: flex; border-left: 1px solid rgba(159, 216, 181, 0.25); }
+  .hero .cty-more summary { display: flex; align-items: center; gap: 0.25em; min-height: 44px; padding: 0 0.6rem; font-size: 0.85rem; }
+  .hero .cty-more[open] .cty-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); margin: 0; z-index: 30;
+    grid-template-columns: 1fr 1fr; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+  .toc:not(.toc-static) { position: fixed; left: 0; right: 0; margin: 0; visibility: hidden; transform: translateY(-100%); transition: transform 0.18s, visibility 0.18s; }
+  .toc:not(.toc-static).show { visibility: visible; transform: none; }
+  main.overview { padding-top: 1.2rem; }
+  .tg-h { font-size: 1.5rem; line-height: 1.15; }
+  .overview > .tg:first-child { gap: 0.8rem; }
+  .overview > .tg:first-child > .ov { position: relative; }
+  .overview > .tg:first-child > .ov > .ov-head { display: block; position: absolute; top: 0; right: 0; z-index: 5; margin: 0; padding: 0; }
+  .overview > .tg:first-child > .ov > .ov-head h3, .overview > .tg:first-child .ov-head .pg { display: none; }
+  .overview > .tg:first-child .ov-head .open { display: block; padding: 0.9rem 0.95rem 0.5rem 0.6rem; font-size: 0.95rem; line-height: 1.4; }
+  .overview #bvr-c-papers { display: flex; flex-wrap: wrap; align-items: center; padding-top: 0.8rem; }
+  .overview #bvr-c-papers > * { flex: 0 0 auto; }
+  .overview #bvr-c-papers > h3 { flex: 0 0 calc(100% - 0.7rem); box-sizing: border-box; padding-right: 3.6rem; font-size: 1.02rem; line-height: 1.4; }
+  .overview #bvr-c-papers > .bvr-plot { flex: 0 0 100%; }
+  .overview #bvr-c-papers > .bvr-ctl { order: 1; flex: 0 0 calc(100% - 0.7rem); margin-top: 0.7rem; }
+  .overview #bvr-c-papers > .bvr-seg { order: 2; }
+  .overview #bvr-c-papers > .bvr-legend { order: 3; flex: 0 0 calc(100% - 0.7rem); }
+  .overview #bvr-c-papers > .pfoot { order: 4; flex: 0 0 100%; min-width: 0; }
+}
 .cty-list a[aria-current="true"] { color: var(--sunset); }
 .cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
