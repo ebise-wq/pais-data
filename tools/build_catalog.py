@@ -644,13 +644,39 @@ def title_html_of(t, tag="h2", href=None):
     return f"<{tag}>{inner}</{tag}>"
 
 
+ANOTE_JS = """<script>
+(function (n) {
+  var o = n.querySelector("[data-open]"), x = n.querySelector(".anote-x");
+  n.classList.add("fold", "cut");
+  o.onclick = function () { n.classList.remove("cut"); x.focus({ preventScroll: true }); };
+  n.querySelector("[data-close]").onclick = function () {
+    n.classList.add("cut"); o.focus({ preventScroll: true });
+    if (n.getBoundingClientRect().top < 0) n.scrollIntoView({ block: "start", behavior: "instant" });
+  };
+})(document.currentScript.previousElementSibling);
+</script>"""
+
+
 def author_note_html(s):
-    """Optional "author_note" (list of paragraphs): a signed note from the author at the top of a topic page."""
+    """Optional "author_note" (list of paragraphs): a signed note from the author after a topic page's intro text.
+    "[more]" in a paragraph folds everything after it behind a "Read more" button. The script folds it, so readers
+    without scripts get the whole note."""
     note = s.get("author_note")
     if not note:
         return ""
-    ps = "".join(f"<p>{e(t)}</p>" for t in note)
-    return f'<aside class="anote" aria-label="Author\'s note"><div class="anote-h">Author\'s note</div>{ps}</aside>\n    '
+    ps, folded = "", False
+    for t in note:
+        head, cut, rest = t.partition(" [more] ")
+        if cut:
+            folded = True
+            ps += (f'<p>{e(head)} <button type="button" class="anote-b" data-open aria-expanded="false">Read more</button>'
+                   f'<span class="anote-x" tabindex="-1">{e(rest)}</span></p>')
+        else:
+            ps += f'<p{" class=anote-x" if folded else ""}>{e(t)}</p>'
+    if folded:
+        ps += '<button type="button" class="anote-b" data-close aria-expanded="true">Read less</button>'
+    return (f'<aside class="anote" aria-label="Author\'s note"><div class="anote-h">Author\'s note</div>{ps}</aside>'
+            + (ANOTE_JS if folded else "") + "\n    ")
 
 
 def section_html(s, page=False):
@@ -661,7 +687,7 @@ def section_html(s, page=False):
     <header class="sec-head">
       {title_html_of(s['title'], "h1")}
     </header>
-    {author_note_html(s)}{intro_html(s)}"""]
+    {intro_html(s)}{author_note_html(s)}"""]
     fh = files_html(s)
     if s.get("interactive"):
         # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
@@ -689,19 +715,15 @@ def overview_lead(s):
     """A topic's lead page on the overview (v91, user's request): one main panel at the full width (the interactive,
     or else the first chart, with its landscape copy on desktop); the page's other panels become picture cards
     ("more_panels" in the catalog, see panel_card)."""
-    href = page_href(s["id"])
     parts = [f"""
-  <section id="{e(s['id'])}" class="ov">
-    <header class="ov-head">
-      {title_html_of(s['title'], "h3", href=href)}
-      {page_link(s["id"], 'Open<span class="pg"> page</span> →', "open")}
-    </header>"""]
+  <section id="{e(s['id'])}" class="ov">"""]   # no section title (v170, user's request): the topic's question above it, the chart's own title in it
     if main_is_interactive(s):
         ov = s["interactive"].get("overview", True)
         parts.append(interactive_html(s, full=False) if ov is True else snapshot_html(s))
     else:
         c = next(c for c in s.get("charts", []) if not c.get("old"))
         parts.append('    <div class="charts one">' + chart_card(c, bare=True, wide_ok=True) + "\n    </div>")
+    parts.append('    ' + page_link(s["id"], f'Open page<span class="vh">: {e(s["title"])}</span> →', "ov-open"))
     parts.append("  </section>")
     return "\n".join(parts)
 
@@ -882,9 +904,10 @@ ZOOM_JS = """<script>
   addEventListener("scroll", function () { lastScroll = Date.now(); }, { passive: true, capture: true });
   function shift(a, w, lo, hi) { a = Math.max(lo, Math.min(hi - w, a)); return [a, a + w]; }
   var Z = window.plotZoom = {
-    // d = the full window [x0, x1, y0, y1]; key = the reader's choices that make a new chart (zoom resets when it changes)
-    view: function (host, key, d) {
-      if (host.pzKey !== key) { host.pzKey = key; host.pz = null; }
+    // d = the full window [x0, x1, y0, y1]; key = the reader's choices that make a new chart (zoom resets when it changes);
+    // start = a smaller window the chart opens at (optional; its button then says "Show all")
+    view: function (host, key, d, start) {
+      if (host.pzKey !== key) { host.pzKey = key; host.pz = start ? start.slice() : null; host.pzStart = !!start; }
       host.pzD = d.slice();
       var z = host.pz;
       if (z) {
@@ -908,7 +931,7 @@ ZOOM_JS = """<script>
       host.classList.toggle("pz-zoomed", zm);
       if (zm && svg) {
         var b = document.createElement("button"), sr = svg.getBoundingClientRect(), hr = host.getBoundingClientRect(), k = sr.width / svg.viewBox.baseVal.width;
-        b.type = "button"; b.className = "pz-reset"; b.textContent = "Reset zoom";
+        b.type = "button"; b.className = "pz-reset"; b.textContent = host.pzStart ? "Show all" : "Reset zoom";
         b.style.left = (sr.left - hr.left + box.l * k + 6) + "px"; b.style.top = (sr.top - hr.top + box.t * k + 6) + "px";
         b.addEventListener("click", function (e) { e.stopPropagation(); host.pz = null; schedule(host); });
         host.appendChild(b);
@@ -1270,6 +1293,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
 .anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.anote-b { display: none; border: 0; background: none; padding: 0.4rem 0; margin: -0.4rem 0; font: 500 1rem/1.55 var(--f-body); color: var(--ocean);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.anote.cut [data-open] { display: inline; }
+.anote.fold:not(.cut) [data-close] { display: block; margin-top: 0; justify-self: start; text-align: left; }
+.anote.cut .anote-x { display: none; }
+.anote-x:focus { outline: none; }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
@@ -1881,7 +1910,7 @@ def body():
     {blog_a('<b class="bb-l">Read the blog</b><b class="bb-s">Blog</b> <span aria-hidden="true">→</span>', "blog-btn")}
   </div>
   <p class="byline">By {e(CAT['author']['name'])} · {" · ".join(link(l["url"], e(l["label"])) for l in CAT['author']['links'])}
-    <span class="upd"><span class="ph-only" aria-hidden="true">· </span><span class="ph-no">Last updated </span>{nice_date(built)}</span></p>
+    <span class="upd">Last updated {nice_date(built)}</span></p>
   </div>
 {country_cta()}
 </div>
@@ -1890,6 +1919,7 @@ def body():
 {topics_html()}
 </main>
 <footer class="wrap">
+  <span class="ph-only">By {e(CAT['author']['name'])} · {" · ".join(link(l["url"], e(l["label"])) for l in CAT['author']['links'])} · Last updated {nice_date(built)}</span>
   {licence_html()}
   <span class="stats">{n_charts} charts · {n_data} data files · {link(TREE, "code and data on GitHub")}</span>
   <span>Blog: {blog_a(e(CAT["subtitle"]))}</span>
@@ -2053,7 +2083,7 @@ def country_cta():
            'stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>')
     return f"""<div class="cty-wrap">
   <a class="cty" id="cty" href="#cty-list"><span class="flag cty-f">{pin}</span><span class="cty-t">ME/CFS in your country</span><span class="cty-a" aria-hidden="true">→</span></a>
-  <details class="cty-more" id="cty-list"><summary><span class="ph-no">Other countries</span><span class="ph-only">Others</span> ({len(COUNTRIES)})</summary>{country_list_html()}</details>
+  <details class="cty-more" id="cty-list"><summary><span class="ph-no">Other countries ({len(COUNTRIES)})</span><span class="ph-only">Others</span></summary>{country_list_html()}</details>
 </div>
 <script>
 (function () {{
@@ -2508,6 +2538,15 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
 .mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
 .cty-list a:hover { background: var(--raise); text-decoration: none; }
+/* Overview (v170): the scatterplot's legend under the plot, without the trend line choice; "Open page" under each panel */
+.overview #bvr-c-papers { display: flex; flex-direction: column; }
+.overview #bvr-c-papers > * { min-width: 0; }
+.overview #bvr-c-papers > .bvr-seg { align-self: flex-start; margin-top: 0.3rem; }
+.overview #bvr-c-papers > .bvr-legend { order: 1; margin-top: 0.5rem; }
+.overview #bvr-c-papers > .pfoot { order: 2; }
+.overview #bvr-c-papers .bvr-tl > button { display: none; }
+.ov-open { justify-self: end; margin: -0.9rem 0 -0.5rem auto; padding: 0.55rem 0.1rem 0.3rem 1rem; font-size: 0.95rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Overview on phones (v168, user's request): the chart is on the first screen. A small title, one-line byline, one slim
    country row, the contents bar only after the header has scrolled away (.toc.show, page script), the first topic's
    question straight above its chart, and that chart's switches and legend under the plot. */
@@ -2516,8 +2555,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   .hero { padding-top: 1.1rem; }
   .hero .subline { flex-wrap: nowrap; justify-content: space-between; gap: 0.75rem; margin-top: 0.45rem; }
   .hero .tagline { font-size: 1.02rem; text-wrap: balance; }
-  .hero .byline { margin-top: 0.5rem; font-size: 0.86rem; }
-  .hero .byline .upd { display: inline; margin: 0; font-size: inherit; color: inherit; }
   .hero .cty-wrap { position: relative; display: flex; align-items: stretch; gap: 0; margin-top: 0.75rem;
     background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); border-radius: 12px; }
   .hero .cty { flex: 1; min-width: 0; width: auto; min-height: 44px; gap: 0.4rem; padding: 0.3rem 0.5rem 0.3rem 0.6rem; background: none; border: 0; }
@@ -2532,19 +2569,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   .toc:not(.toc-static).show { visibility: visible; transform: none; }
   main.overview { padding-top: 1.2rem; }
   .tg-h { font-size: 1.5rem; line-height: 1.15; }
-  .overview > .tg:first-child { gap: 0.8rem; }
-  .overview > .tg:first-child > .ov { position: relative; }
-  .overview > .tg:first-child > .ov > .ov-head { display: block; position: absolute; top: 0; right: 0; z-index: 5; margin: 0; padding: 0; }
-  .overview > .tg:first-child > .ov > .ov-head h3, .overview > .tg:first-child .ov-head .pg { display: none; }
-  .overview > .tg:first-child .ov-head .open { display: block; padding: 0.9rem 0.95rem 0.5rem 0.6rem; font-size: 0.95rem; line-height: 1.4; }
-  .overview #bvr-c-papers { display: flex; flex-wrap: wrap; align-items: center; padding-top: 0.8rem; }
-  .overview #bvr-c-papers > * { flex: 0 0 auto; }
-  .overview #bvr-c-papers > h3 { flex: 0 0 calc(100% - 0.7rem); box-sizing: border-box; padding-right: 3.6rem; font-size: 1.02rem; line-height: 1.4; }
-  .overview #bvr-c-papers > .bvr-plot { flex: 0 0 100%; }
-  .overview #bvr-c-papers > .bvr-ctl { order: 1; flex: 0 0 calc(100% - 0.7rem); margin-top: 0.7rem; }
-  .overview #bvr-c-papers > .bvr-seg { order: 2; }
-  .overview #bvr-c-papers > .bvr-legend { order: 3; flex: 0 0 calc(100% - 0.7rem); }
-  .overview #bvr-c-papers > .pfoot { order: 4; flex: 0 0 100%; min-width: 0; }
+  .hero .byline { display: none; }   /* in the footer instead */
+  .overview #bvr-c-papers > h3 { font-size: min(1.15rem, 4vw); letter-spacing: -0.02em; white-space: nowrap; margin-right: 0; }
+  .overview #bvr-c-papers > .bvr-legend { gap: 0.2rem 0.8rem; }
+  .overview #bvr-c-papers > .bvr-legend button { font-size: min(0.88rem, 3.5vw); }
 }
 .cty-list a[aria-current="true"] { color: var(--sunset); }
 .cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -2621,7 +2649,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
 .cp-frag .nfb-foot { display: none; }
-.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
+.cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }

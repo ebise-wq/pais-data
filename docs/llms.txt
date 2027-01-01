@@ -1,6 +1,6 @@
 # Data & Graphs · How To Solve A Disease?
 
-> Data and graphs on ME/CFS, Long Covid, and 173 other diseases. By Siebe Rozendal. Page version 169, built 2027-01-01.
+> Data and graphs on ME/CFS, Long Covid, and 173 other diseases. By Siebe Rozendal. Page version 170, built 2027-01-01.
 
 The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.
 

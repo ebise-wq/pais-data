@@ -10,9 +10,10 @@
   addEventListener("scroll", function () { lastScroll = Date.now(); }, { passive: true, capture: true });
   function shift(a, w, lo, hi) { a = Math.max(lo, Math.min(hi - w, a)); return [a, a + w]; }
   var Z = window.plotZoom = {
-    // d = the full window [x0, x1, y0, y1]; key = the reader's choices that make a new chart (zoom resets when it changes)
-    view: function (host, key, d) {
-      if (host.pzKey !== key) { host.pzKey = key; host.pz = null; }
+    // d = the full window [x0, x1, y0, y1]; key = the reader's choices that make a new chart (zoom resets when it changes);
+    // start = a smaller window the chart opens at (optional; its button then says "Show all")
+    view: function (host, key, d, start) {
+      if (host.pzKey !== key) { host.pzKey = key; host.pz = start ? start.slice() : null; host.pzStart = !!start; }
       host.pzD = d.slice();
       var z = host.pz;
       if (z) {
@@ -36,7 +37,7 @@
       host.classList.toggle("pz-zoomed", zm);
       if (zm && svg) {
         var b = document.createElement("button"), sr = svg.getBoundingClientRect(), hr = host.getBoundingClientRect(), k = sr.width / svg.viewBox.baseVal.width;
-        b.type = "button"; b.className = "pz-reset"; b.textContent = "Reset zoom";
+        b.type = "button"; b.className = "pz-reset"; b.textContent = host.pzStart ? "Show all" : "Reset zoom";
         b.style.left = (sr.left - hr.left + box.l * k + 6) + "px"; b.style.top = (sr.top - hr.top + box.t * k + 6) + "px";
         b.addEventListener("click", function (e) { e.stopPropagation(); host.pz = null; schedule(host); });
         host.appendChild(b);
@@ -400,6 +401,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
 .anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.anote-b { display: none; border: 0; background: none; padding: 0.4rem 0; margin: -0.4rem 0; font: 500 1rem/1.55 var(--f-body); color: var(--ocean);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.anote.cut [data-open] { display: inline; }
+.anote.fold:not(.cut) [data-close] { display: block; margin-top: 0; justify-self: start; text-align: left; }
+.anote.cut .anote-x { display: none; }
+.anote-x:focus { outline: none; }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
@@ -555,6 +562,15 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cty-list a { display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 8px; color: var(--ink); font-size: 0.95rem; }
 .mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
 .cty-list a:hover { background: var(--raise); text-decoration: none; }
+/* Overview (v170): the scatterplot's legend under the plot, without the trend line choice; "Open page" under each panel */
+.overview #bvr-c-papers { display: flex; flex-direction: column; }
+.overview #bvr-c-papers > * { min-width: 0; }
+.overview #bvr-c-papers > .bvr-seg { align-self: flex-start; margin-top: 0.3rem; }
+.overview #bvr-c-papers > .bvr-legend { order: 1; margin-top: 0.5rem; }
+.overview #bvr-c-papers > .pfoot { order: 2; }
+.overview #bvr-c-papers .bvr-tl > button { display: none; }
+.ov-open { justify-self: end; margin: -0.9rem 0 -0.5rem auto; padding: 0.55rem 0.1rem 0.3rem 1rem; font-size: 0.95rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Overview on phones (v168, user's request): the chart is on the first screen. A small title, one-line byline, one slim
    country row, the contents bar only after the header has scrolled away (.toc.show, page script), the first topic's
    question straight above its chart, and that chart's switches and legend under the plot. */
@@ -563,8 +579,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   .hero { padding-top: 1.1rem; }
   .hero .subline { flex-wrap: nowrap; justify-content: space-between; gap: 0.75rem; margin-top: 0.45rem; }
   .hero .tagline { font-size: 1.02rem; text-wrap: balance; }
-  .hero .byline { margin-top: 0.5rem; font-size: 0.86rem; }
-  .hero .byline .upd { display: inline; margin: 0; font-size: inherit; color: inherit; }
   .hero .cty-wrap { position: relative; display: flex; align-items: stretch; gap: 0; margin-top: 0.75rem;
     background: rgba(159, 216, 181, 0.1); border: 1px solid rgba(159, 216, 181, 0.35); border-radius: 12px; }
   .hero .cty { flex: 1; min-width: 0; width: auto; min-height: 44px; gap: 0.4rem; padding: 0.3rem 0.5rem 0.3rem 0.6rem; background: none; border: 0; }
@@ -579,19 +593,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   .toc:not(.toc-static).show { visibility: visible; transform: none; }
   main.overview { padding-top: 1.2rem; }
   .tg-h { font-size: 1.5rem; line-height: 1.15; }
-  .overview > .tg:first-child { gap: 0.8rem; }
-  .overview > .tg:first-child > .ov { position: relative; }
-  .overview > .tg:first-child > .ov > .ov-head { display: block; position: absolute; top: 0; right: 0; z-index: 5; margin: 0; padding: 0; }
-  .overview > .tg:first-child > .ov > .ov-head h3, .overview > .tg:first-child .ov-head .pg { display: none; }
-  .overview > .tg:first-child .ov-head .open { display: block; padding: 0.9rem 0.95rem 0.5rem 0.6rem; font-size: 0.95rem; line-height: 1.4; }
-  .overview #bvr-c-papers { display: flex; flex-wrap: wrap; align-items: center; padding-top: 0.8rem; }
-  .overview #bvr-c-papers > * { flex: 0 0 auto; }
-  .overview #bvr-c-papers > h3 { flex: 0 0 calc(100% - 0.7rem); box-sizing: border-box; padding-right: 3.6rem; font-size: 1.02rem; line-height: 1.4; }
-  .overview #bvr-c-papers > .bvr-plot { flex: 0 0 100%; }
-  .overview #bvr-c-papers > .bvr-ctl { order: 1; flex: 0 0 calc(100% - 0.7rem); margin-top: 0.7rem; }
-  .overview #bvr-c-papers > .bvr-seg { order: 2; }
-  .overview #bvr-c-papers > .bvr-legend { order: 3; flex: 0 0 calc(100% - 0.7rem); }
-  .overview #bvr-c-papers > .pfoot { order: 4; flex: 0 0 100%; min-width: 0; }
+  .hero .byline { display: none; }   /* in the footer instead */
+  .overview #bvr-c-papers > h3 { font-size: min(1.15rem, 4vw); letter-spacing: -0.02em; white-space: nowrap; margin-right: 0; }
+  .overview #bvr-c-papers > .bvr-legend { gap: 0.2rem 0.8rem; }
+  .overview #bvr-c-papers > .bvr-legend button { font-size: min(0.88rem, 3.5vw); }
 }
 .cty-list a[aria-current="true"] { color: var(--sunset); }
 .cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -668,7 +673,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
 .cp-frag .nfb-foot { display: none; }
-.cpage .bvr-pt, .cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
+.cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
 .cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }
@@ -812,7 +817,19 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .bvr-sub { font-size: 0.92rem; color: var(--muted); margin: 0 0.35rem 0.6rem; }
 .bvr-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 0 0.35rem 0.6rem; background: var(--bg); }
 .bvr-seg button { font: 500 0.88rem var(--f-body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 0.25rem 0.85rem; cursor: pointer; }
-.bvr-zoom[hidden] { display: none; }
+.bvr-seg[hidden], #bvr-in[hidden] { display: none; }
+/* the papers-vs-burden scatterplot's choices are words in its title (v170): mint, underlined, with a small arrow */
+.bvr-w { all: unset; cursor: pointer; color: var(--ocean); border-bottom: 1.5px solid rgba(159, 216, 181, 0.45); padding: 0.25rem 0 0; -webkit-tap-highlight-color: transparent; }
+.bvr-w::after { content: ""; display: inline-block; margin: 0 1px 0.16em 0.3em; border: 0.26em solid transparent; border-top-color: currentColor; border-bottom: 0; }
+.bvr-w:hover { border-bottom-color: var(--ocean); }
+.bvr-w:disabled { color: inherit; border: 0; cursor: default; } .bvr-w:disabled::after { content: none; }
+.bvr-pop.bvr-pop-s { width: 8.5rem; }
+h3 .bvr-pop { letter-spacing: 0; white-space: normal; }
+/* above the plot: what the vertical axis counts (left), log or linear axes (right) */
+.bvr-axr { display: flex; justify-content: space-between; align-items: center; margin: 0.1rem 0.35rem 0 0; font-size: 0.88rem; color: var(--muted); }
+.bvr-axr button { all: unset; cursor: pointer; padding: 0.45rem 0.45rem; -webkit-tap-highlight-color: transparent; }
+.bvr-axr button + button { padding-right: 0; }
+.bvr-axr button.on { color: var(--ink); font-weight: 600; }
 .bvr-seg button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .bvr-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0.35rem 0.4rem; font-size: 0.88rem; color: var(--muted); }
 .bvr-legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; padding: 0.15rem 0.1rem; border-radius: 6px; color: var(--muted); font-size: 0.88rem; -webkit-tap-highlight-color: transparent; }
@@ -877,10 +894,10 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 <div class="bvr">
   <div class="bvr-grid">
     <div class="bvr-card" id="bvr-c-papers" data-m="papers" data-dl="papers-vs-burden" data-dl-custom="bvr-sc-papers" data-dl-source="PubMed, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v50">
-      <h3 id="bvr-t-papers">Papers per year vs disease burden</h3>
+      <h3 id="bvr-t-papers"><span class="bvr-pk"><button type="button" class="bvr-w" id="bvr-what" aria-haspopup="listbox" aria-expanded="false">Papers</button><span class="bvr-pop bvr-pop-s" id="bvr-what-pop" role="listbox" aria-label="Papers or trials" hidden><button type="button" role="option" class="all" data-p="papers">Papers</button><button type="button" role="option" class="all" data-p="trials">Trials</button></span></span> vs disease burden<span id="bvr-in">, <span class="bvr-pk"><button type="button" class="bvr-w" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">all countries</button><span class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></span></span></span></h3>
       <p class="bvr-sub"><span id="bvr-s-papers">2021–2025 averages. Disease burden in DALYs (healthy years lost).</span> <span class="bvr-scl">Log scales.</span> Tap a dot for details.</p>
-      <div class="bvr-ctl"><div class="bvr-seg bvr-pt" role="group" aria-label="Papers or trials"><button type="button" data-p="papers">Papers</button><button type="button" data-p="trials">Trials</button></div><div class="bvr-pk"><button type="button" class="bvr-sel" id="bvr-pick" aria-haspopup="listbox" aria-expanded="false">All countries</button><div class="bvr-pop" id="bvr-pop" role="listbox" aria-label="Country" hidden></div></div><div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden"><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div></div>
-      <div class="bvr-seg" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></div><div class="bvr-seg bvr-zoom" role="group" aria-label="Zoom into the bottom left" hidden><button type="button" data-z="0">Full</button><button type="button" data-z="1">4×</button><button type="button" data-z="2">8×</button></div>
+      <div class="bvr-seg bvr-vw" id="bvr-view" role="group" aria-label="Burden" hidden><button type="button" data-v="global">Global burden</button><button type="button" data-v="national">National burden</button></div>
+      <div class="bvr-axr"><span id="bvr-yl">Papers per year</span><span class="bvr-ax" role="group" aria-label="Axis scale"><button type="button" data-s="log">Log</button><button type="button" data-s="lin">Linear</button></span></div>
       <div class="bvr-legend" id="bvr-lg1"></div>
       <div class="bvr-legend" id="bvr-lg2" hidden></div>
       <div class="bvr-plot" id="bvr-sc-papers"></div>
@@ -951,7 +968,7 @@ const HAS_NAT=!!(CT.nat&&Object.keys(CT.nat).length);
 
 const CATS=[['c',C.blue,'Common worldwide'],['g',C.teal,'Mainly low-income regions'],['m',C.coral,'ME/CFS'],['l',C.gold,'Long Covid (+ ME)']];
 const HIDE=new Set();
-let SCALE='log',ZOOM=1,CODE='WORLD',VIEW='national',autoG=false;
+let SCALE='log',CODE='WORLD',VIEW='national',autoG=false;
 // trend lines: at most one at a time; tap its legend entry to show or hide it
 const TSHOW={common:true,g:false};
 // shortfalls are measured against the trend selected last (also when its line is hidden again)
@@ -960,12 +977,15 @@ const refKey=()=>REF==='common'?'common':(ownRef()?'own':'all');
 // keep the tapped control where it is on screen while the charts redraw (they empty and rebuild)
 function keep(anchor,fn){const y0=anchor?anchor.getBoundingClientRect().top:0;fn();
   if(anchor&&anchor.isConnected){const dy=anchor.getBoundingClientRect().top-y0;if(Math.abs(dy)>0.5)window.scrollBy(0,dy);}}
-// Linear view zoom levels into the bottom left (world): x (DALYs) and y maxima. Countries scale these to their data.
-const ZX=[2e8,5e7,2.5e7],ZY={papers:[16000,4000,2000],trials:[750,200,120]},ZF=[1.08,1/4,1/8];
+// Linear view, world: x (DALYs) and y maxima of the whole plot, and of the 4× window it opens at (bottom left). Countries
+// scale these to their data.
+const ZX=[2e8,5e7],ZY={papers:[16000,4000],trials:[750,200]},ZF=[1.08,1/4];
+const OV=!!ROOT.closest('.overview');  // the homepage: shorter legend names, no trend line choice (CSS)
+const SHORT={g:'Low-income regions',l:'Long Covid'};
 const shown=r=>!HIDE.has(r.kind);
 function legend(id,trend){
   const h=$(id);if(!h)return;
-  h.innerHTML=CATS.map(([k,c,t])=>`<button type="button" data-k="${k}"><i style="background:${c};--ring:${c}"></i>${t}</button>`).join('')+
+  h.innerHTML=CATS.map(([k,c,t])=>`<button type="button" data-k="${k}"><i style="background:${c};--ring:${c}"></i>${OV&&SHORT[k]||t}</button>`).join('')+
     (trend?'<span class="bvr-tl" style="display:contents"></span>':'')+(id==='bvr-lg1'?'<span class="hint">Tap to change what is shown</span>':'');
   h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.t){const t=b.dataset.t,on=!TSHOW[t];keep(h,()=>{TSHOW.common=false;TSHOW.g=false;TSHOW[t]=on;if(on)REF=t;redrawAll();});return;}
@@ -980,16 +1000,14 @@ function syncLegends(){ROOT.querySelectorAll('.bvr-legend button[data-k]').forEa
   b.classList.toggle('off',off);b.setAttribute('aria-pressed',String(!off));
   const i=b.querySelector('i');if(i){i.style.background=bl?C.blue:CATS.find(c=>c[0]===k)[1];i.classList.toggle('bl',bl);}
   if(k==='m'||k==='l')b.title=STATE[off?'off':bl?'bl':'hi']+' (tap to change)';});}
-function syncScale(){ROOT.querySelectorAll('.bvr-seg button[data-s]').forEach(b=>{const on=b.dataset.s===SCALE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
-  ROOT.querySelectorAll('.bvr-zoom').forEach(z=>z.hidden=SCALE!=='lin');
-  ROOT.querySelectorAll('.bvr-seg button[data-z]').forEach(b=>{const on=+b.dataset.z===ZOOM;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+function syncScale(){ROOT.querySelectorAll('button[data-s]').forEach(b=>{const on=b.dataset.s===SCALE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   ROOT.querySelectorAll('.bvr-seg button[data-v]').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   const vw=$('bvr-view');if(vw)vw.hidden=CODE==='WORLD'||!HAS_NAT||PT==='trials';  // all countries: global burden only
   const vw2=$('bvr-view2'),rc=$('bvr-c-rk');if(vw2)vw2.hidden=CODE==='WORLD'||!HAS_NAT||!rc||rc.dataset.m!=='papers';
   ROOT.querySelectorAll('.bvr-vw').forEach(e=>{if(e!==vw&&e!==vw2)e.hidden=!HAS_NAT;});
   ROOT.querySelectorAll('.bvr-scl').forEach(e=>e.textContent=SCALE==='log'?'Log scales.':'Linear scales.');}
-ROOT.querySelectorAll('.bvr-seg button[data-s]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{SCALE=b.dataset.s;syncScale();redrawAll();})));
-ROOT.querySelectorAll('.bvr-seg button[data-z]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{ZOOM=+b.dataset.z;syncScale();redrawAll();})));
+// choosing Linear (again) opens it at 4×
+ROOT.querySelectorAll('button[data-s]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{SCALE=b.dataset.s;['papers','trials'].forEach(m=>{const h=$('bvr-sc-'+m);if(h)h.pzKey=null;});syncScale();redrawAll();})));
 // list order: furthest below the trend first (arrow down), or the other way round (arrow up: closest to or furthest
 // above the trend first). A small arrow above the numbers flips it.
 // lists scroll inside their panel: the axis numbers and the sort arrow sit in a header pinned to its top
@@ -1030,10 +1048,10 @@ function setPT(m){PT=m;if(!ptCard)return;const tr=m==='trials';ptCard.dataset.m=
   if(PT_SRC[m][1])ptCard.dataset.footSource=PT_SRC[m][1];else delete ptCard.dataset.footSource;
   const f=ptCard.querySelector('.pfoot-src');if(f)f.innerHTML=window.srcHTML('Data: '+(PT_SRC[m][1]||PT_SRC[m][0])+' · '+ptCard.dataset.dlVer);
   $('bvr-sc-papers').hidden=tr;$('bvr-lg1').hidden=tr;$('bvr-sc-trials').hidden=!tr;$('bvr-lg2').hidden=!tr;
-  const pk=ptCard.querySelector('.bvr-pk');if(pk)pk.hidden=tr;
-  ptCard.querySelectorAll('.bvr-pt button').forEach(b=>{const on=b.dataset.p===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  $('bvr-in').hidden=tr;$('bvr-what').textContent=tr?'Trials':'Papers';$('bvr-yl').textContent=(tr?'Trials':'Papers')+' per year';
+  ptCard.querySelectorAll('button[data-p]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===m)));
   syncScale();}
-if(ptCard)ptCard.querySelectorAll('.bvr-pt button').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{setPT(b.dataset.p);redrawAll();})));
+if(window.PAGE_COUNTRY&&$('bvr-what'))$('bvr-what').disabled=true;  // country pages: papers only
 // country picker (papers-vs-burden scatterplot): a small panel instead of the phone's full-screen list. All countries: global
 // burden. Picking a country switches to its national burden (when GBD has it); the burden switch can set it back to
 // global. In a national view the low-income diseases are hidden at first.
@@ -1047,20 +1065,24 @@ function viewChanged(was){const now=isNat();
 ROOT.querySelectorAll('.bvr-seg button[data-v]').forEach(b=>b.addEventListener('click',()=>keep(b,()=>{const was=isNat();VIEW=b.dataset.v;viewChanged(was);syncScale();syncLegends();redrawAll();})));
 function setCode(c){
   const was=isNat();CODE=c;if(c!=='WORLD')VIEW='national';viewChanged(was);syncScale();
-  PICKS.forEach(([pick,pop])=>{pick.textContent=c==='WORLD'?'All countries':CNAME[c];
+  PICKS.forEach(([pick,pop])=>{pick.textContent=c==='WORLD'?(pick.id==='bvr-pick'?'all countries':'All countries'):CNAME[c];
     pop.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.c===c)));});
   rkTitles();syncLegends();redrawAll();}
-PICKS.forEach(([pick,pop])=>{
-  const opts=[['WORLD','All countries']].concat(CT.countries.filter(([c])=>c==='EU'),CT.countries.filter(([c])=>c!=='WORLD'&&c!=='EU').slice().sort((a,b)=>a[1].localeCompare(b[1])));
-  pop.innerHTML=opts.map(([c,n])=>`<button type="button" role="option" data-c="${c}" class="${c==='WORLD'||c==='EU'?'all':''}" aria-selected="${c===CODE}">${esc(n)}</button>`).join('');
+// a button that opens a small list under it; choose(button) runs on a pick
+function popup(pick,pop,choose){
   const close=()=>{pop.hidden=true;pick.setAttribute('aria-expanded','false');};
   pick.addEventListener('click',e=>{e.stopPropagation();const open=pop.hidden;pop.hidden=!open;pick.setAttribute('aria-expanded',String(open));
     if(open){pop.style.left='0px';const r=pop.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-8);  // keep the list on screen
       if(over>0)pop.style.left=-Math.min(over,r.left-8)+'px';
       const s=pop.querySelector('[aria-selected="true"]');if(s)s.focus();}});
-  pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;close();keep(pick,()=>setCode(b.dataset.c));pick.focus({preventScroll:true});});
-  document.addEventListener('click',e=>{if(!pop.hidden&&!e.target.closest('.bvr-pk'))close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){close();pick.focus();}});});
+  pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;close();choose(b);pick.focus({preventScroll:true});});
+  document.addEventListener('click',e=>{if(!pop.hidden&&!pop.parentNode.contains(e.target))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){close();pick.focus();}});}
+if($('bvr-what'))popup($('bvr-what'),$('bvr-what-pop'),b=>keep($('bvr-what'),()=>{setPT(b.dataset.p);redrawAll();}));
+PICKS.forEach(([pick,pop])=>{
+  const opts=[['WORLD','All countries']].concat(CT.countries.filter(([c])=>c==='EU'),CT.countries.filter(([c])=>c!=='WORLD'&&c!=='EU').slice().sort((a,b)=>a[1].localeCompare(b[1])));
+  pop.innerHTML=opts.map(([c,n])=>`<button type="button" role="option" data-c="${c}" class="${c==='WORLD'||c==='EU'?'all':''}" aria-selected="${c===CODE}">${esc(n)}</button>`).join('');
+  popup(pick,pop,b=>keep(pick,()=>setCode(b.dataset.c)));});
 function linTicks(max){const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p,st=(n<1.5?1:n<3.5?2:5)*p,out=[];
   for(let v=0;v<=max*1.0001;v+=st)out.push(v);return out;}
 // ticks for a log axis of multipliers: the densest of 1-2-5, 1-3 or 1 per decade that leaves room for the labels
@@ -1190,12 +1212,12 @@ function trendItems(X){const out=[],F=X.F;
 function texts(m,X){
   const lg=$(m==='papers'?'bvr-lg1':'bvr-lg2'),tl=lg&&lg.querySelector('.bvr-tl');
   if(tl)tl.innerHTML=trendItems(X).map(it=>`<button type="button" data-t="${it.key}" aria-pressed="${it.on}" class="${it.on?'':'off'}"><i class="${it.k==='common'?'ln':'ln2'}"></i>${it.t}</button>`).join('')+(X.v==='national'?'<span><i class="es"></i>Burden estimated</span>':'');
-  const t=$('bvr-t-papers'),s=$('bvr-s-papers');
+  const s=$('bvr-s-papers');
   if(m!==PT)return;
-  if(m==='trials'){if(t)t.textContent='Trials per year vs disease burden';
+  if(m==='trials'){ptCard.dataset.title='Trials per year vs disease burden';
     if(s)s.textContent='Interventional trials on ClinicalTrials.gov, 2021–2025 averages. Global disease burden (DALYs).';return;}
   const nm=inN(CODE);
-  if(t)t.textContent=X.ctry?`Papers per year vs disease burden, ${CNAME[CODE]}`:'Papers per year vs disease burden';
+  ptCard.dataset.title=X.ctry?`Papers per year vs disease burden, ${CNAME[CODE]}`:'Papers per year vs disease burden';
   if(s)s.textContent=(X.ctry?`Papers with an author in ${nm}, 2021–2025 averages. `:'2021–2025 averages. ')+
     (X.v==='national'?`Disease burden in ${nm} (DALYs).`:'Global disease burden (DALYs).')+
     (X.v==='national'&&!X.me?' No national ME/CFS estimate for this country.':'')+
@@ -1213,7 +1235,7 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   const LOG=SCALE==='log',P=X.P,me=X.me;
   const vis=P.filter(p=>shown(p.r));
   // axes. World: fixed ranges as before. A country: decades around its data, and a "0" line for diseases without papers.
-  let xd,yd,y0=null;
+  let xd,yd,y0=null,z4=null;
   const nz=vis.filter(p=>p.n>0).map(p=>p.n);
   if(LOG){
     if(X.v==='national'){const ds=vis.map(p=>p.d);xd=ds.length?[Math.pow(10,Math.floor(Math.log10(Math.min(...ds)/1.3)*2)/2),Math.pow(10,Math.ceil(Math.log10(Math.max(...ds)*1.3)*2)/2)]:[1,1e7];}
@@ -1222,12 +1244,13 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
     else{const lo=nz.length?Math.min(...nz):1,hi=nz.length?Math.max(...nz):10,ylo=Math.pow(10,Math.floor(Math.log10(lo)));
       if(vis.some(p=>p.n===0))y0=ylo/Math.sqrt(10);yd=[y0?y0/1.6:lo/1.6,hi*1.8];}
   }else{
-    if(!X.ctry){xd=[0,ZX[ZOOM]];yd=[0,ZY[m][ZOOM]];}
-    else{xd=[0,(X.v==='national'?Math.max(...vis.map(p=>p.d),1):ZX[0]/ZF[0])*ZF[ZOOM]];yd=[0,Math.max(...vis.map(p=>p.n),1)*ZF[ZOOM]];}
+    if(!X.ctry){xd=[0,ZX[0]];yd=[0,ZY[m][0]];z4=[0,ZX[1],0,ZY[m][1]];}
+    else{xd=[0,(X.v==='national'?Math.max(...vis.map(p=>p.d),1):ZX[0]/ZF[0])*ZF[0]];yd=[0,Math.max(...vis.map(p=>p.n),1)*ZF[0]];z4=[0,xd[1]*ZF[1]/ZF[0],0,yd[1]*ZF[1]/ZF[0]];}
   }
   const fx=v=>LOG?Math.log10(v):v,fy=v=>LOG?Math.log10(Math.max(v,1e-9)):v;
   // pinch or wheel zoom (plotZoom, page head script): a window inside these ranges; it resets when the reader changes the chart
-  const PZ=window.plotZoom,zh=opt?$(id):host,zv=PZ.view(zh,[m,SCALE,ZOOM,CODE,X.v].join('|'),[fx(xd[0]),fx(xd[1]),fy(yd[0]),fy(yd[1])]),ZM=PZ.zoomed(zh);
+  const PZ=window.plotZoom,zh=opt?$(id):host,zv=PZ.view(zh,[m,SCALE,CODE,X.v].join('|'),[fx(xd[0]),fx(xd[1]),fy(yd[0]),fy(yd[1])],z4),ZM=PZ.zoomed(zh),
+    AT4=ZM&&!!z4&&z4.every((v,i)=>Math.abs(v-zv[i])<=1e-6*(z4[1]+z4[3]));  // linear as it opens: 4×
   if(ZM){const iv=v=>LOG?Math.pow(10,v):v;xd=[iv(zv[0]),iv(zv[1])];yd=[iv(zv[2]),iv(zv[3])];}
   const yTicks=[];
   if(ZM)yTicks.push(...(LOG?PZ.logTicks(zv[2],zv[3]):PZ.linTicks(yd[0],yd[1])));
@@ -1283,7 +1306,7 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   const boxes=[showAll?{x:hx-3,y:Math.min(hty,hy),w:6,h:Math.abs(hy-hty)}:{x:-99,y:-99,w:0,h:0}];
   pts.forEach(q=>boxes.push({x:q.x-q.rad-1,y:q.y-q.rad-1,w:2*q.rad+2,h:2*q.rad+2}));
   const ptBoxes=boxes.slice(1);
-  if(ZM)boxes.push({x:M.l,y:M.t-4,w:116,h:38});  // the "Reset zoom" button: labels keep clear of it
+  if(ZM)boxes.push({x:M.l,y:M.t-4,w:116,h:38});  // the "Reset zoom" / "Show all" button: labels keep clear of it
   const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
   // highlighted groups on top; blended ones drawn like the common worldwide diseases
   const onTop=r=>hl(r.kind)&&!isComp(r)?1:0;
@@ -1313,7 +1336,7 @@ function scatter(id,m,opt){  // opt {host, W, H}: draw at a set size into anothe
   const cand=pts.filter(q=>isComp(q.r)).sort((a,b)=>Math.abs(Math.log(b.p.sf))-Math.abs(Math.log(a.p.sf)));
   const mq=pts.find(q=>q.p===me);
   const order=(meHi&&mq?[mq]:[]).concat(cand);
-  let placed=0;const cap=ZM?60:narrow?6:12;  // zoomed in: name every dot that has room
+  let placed=0;const cap=ZM&&!AT4?60:narrow?6:12;  // zoomed in: name every dot that has room
   order.forEach(q=>{
     const isMe=q.p===me;if(!isMe&&placed>=cap)return;
     const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(isMe)t.setAttribute('class','halo');
@@ -1518,7 +1541,7 @@ function svgUrl(svg){
 function exportPng(pid,square){
   if(EXP.css==null&&window.dlFonts)return window.dlFonts().then(css=>{EXP.css=css||'';return exportPng(pid,square);});
   const host=$(pid);if(!host||!host.querySelector('svg'))return;
-  const card=host.closest('.bvr-card'),title=card.querySelector('h3').textContent,sc=pid.startsWith('bvr-sc'),m=pid.endsWith('papers')?'papers':'trials';
+  const card=host.closest('.bvr-card'),title=card.dataset.title||card.querySelector('h3').textContent,sc=pid.startsWith('bvr-sc'),m=pid.endsWith('papers')?'papers':'trials';
   const S=square?2.5:3,pad=square?28:22,x0=document.createElement('canvas').getContext('2d');
   const XC=ctx(m,!sc),nm=inN(CODE);
   const note=sc?(m==='papers'?(XC.ctry?`Papers a year with an author in ${nm} (whole counting), 2021–2025, vs ${XC.v==='national'?'burden in '+nm:'global burden'} (DALYs, GBD 2023)`
@@ -1555,7 +1578,7 @@ function exportPng(pid,square){
     FT.draw(x,pad,cw-pad,ch);
     const hid=CATS.some(([k])=>HIDE.has(k)); 
     cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
-      a.download=[m,sc?'vs-burden':'shortfalls',sc&&XC.ctry?CODE.toLowerCase()+(XC.v==='national'?'-national':''):'',sc?(SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:'')):'',sc&&window.plotZoom.zoomed(host)?'zoomed':'',hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
+      a.download=[m,sc?'vs-burden':'shortfalls',sc&&XC.ctry?CODE.toLowerCase()+(XC.v==='national'?'-national':''):'',sc?(SCALE==='log'?'log':'linear'):'',sc&&window.plotZoom.zoomed(host)?'zoomed':'',hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');
   };
   img.src=url;
@@ -2327,7 +2350,7 @@ if (tb) {
   </div>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v169 · built 2027-01-01</span>
+  <span class="ver">v170 · built 2027-01-01</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

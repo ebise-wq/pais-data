@@ -60,8 +60,9 @@
   ≥800px via `<picture>`; switches, "Full size", "Solid background" and the full-size view follow the shape
   on screen. The trials chart (all four views) and the sex scatter have wide copies; portrait charts
   without one are capped at 82vh on desktop. Interactive charts draw landscape at ≥700px wide.
-- The overview is kept clean at the user's request (v16): each section shows only its title (a link to
-  the topic page, with "Open page →" on the same line) and its charts. No findings, chart captions,
+- The overview is kept clean at the user's request (v16): each topic shows its question, the lead page's main chart and, under
+  it, "Open page →". No section title between question and chart (v170: "double titles"), so the chart's own title must say
+  what it is (ME/CFS, the funder). No findings, chart captions,
   README links, data files, earlier versions or subsection links; those are on the topic pages. PNG
   charts show without their caption card, and the explanation lines inside interactive fragments
   (`bvr-sub`, `fnd-sub`, `fnd-note`, `py-sub`, `pme-lede`, `hint`) are hidden by CSS under `.overview`.
@@ -92,11 +93,16 @@
 - Header in two columns from 820px wide (v89, user's request: it sat on the left while the chart below spans the page):
   title, blog line and byline on the left (`.hero-l`), the country link at the right, level with the byline; the title
   and blog line shrink with the screen on tablets so the title stays on one line; the country list opens over the page.
-- Overview on phones (≤560px, v168, user's request: the first screen showed no data): one-line title, subtitle
-  with the Blog button beside it, one-line byline, one slim country row with "Others (24)", the contents bar fixed and shown only once the
-  header has scrolled away (`.toc.show`), the first topic's section title left out ("Open →" sits beside the chart title),
-  and the papers-vs-burden scatterplot's switches and legend under the plot. All in one CSS block in `COUNTRY_CSS`
-  (`.ph-only` / `.ph-no` for texts); wider screens are unchanged.
+- Overview on phones (≤560px, v168–v170, user's request: the first screen showed no data, then "still a little cluttered"):
+  one-line title, subtitle with the Blog button beside it, one slim country row with "Others", the byline and date in the
+  footer, the contents bar fixed and shown only once the header has scrolled away (`.toc.show`). CSS block in `COUNTRY_CSS`
+  (`.ph-only` / `.ph-no` for texts).
+- Too many options on panels (user, v169–v170: wants it cleaner without hiding choices behind a button). The papers-vs-burden
+  scatterplot has its choices as words in its title: "Papers ▾ vs disease burden, all countries ▾" (`.bvr-w`, `popup()`), and
+  above the plot what the vertical axis counts and Log / Linear (`.bvr-axr`). The burden switch shows only with a country
+  picked. No zoom buttons: linear opens at 4× (`start` in `plotZoom.view`) with a "Show all" button; tapping Linear again goes
+  back to 4×. Downloads use the plain title (`data-title`). On the overview the legend sits under the plot with shorter names
+  (`SHORT`) and no trend line choice (that is on the topic page). First tried here; the other panels only if the user likes it.
 - Under the overview header: "By Siebe Rozendal" with links to X and LinkedIn (from `"author"` in `catalog.json`)
   and "Last updated" (the build date).
 - Contents (v19): one slim bar under the header, sticky while scrolling and collapsed by default, in
@@ -170,7 +176,7 @@
   line (v58). The scatter plots' own exporters do the same since v157: title, source and credit are fitted to the image's
   width by `dlTitle()`, `dlWrap()` and `dlFoot()` in the page script; use these in any new exporter. The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
-- Linear view opens at 4× (v169, user's request) in the papers / trials and the NIH / Horizon Europe scatterplots.
+- Linear view opens at 4× (v169, user's request); the NIH / Horizon Europe scatterplot still has its Full / 4× / 8× buttons.
 - Scatter plot zoom (v103, user's request): every scatter plot (papers / trials vs burden, NIH / Horizon Europe funding vs
   burden, R&D output vs budget) zooms with the mouse wheel or a trackpad pinch over the plot and with a two-finger pinch on
   phones; a mouse drag (or moving the two fingers) pans; "Reset zoom" (top left of the plot) or a double-click goes back.
@@ -290,9 +296,9 @@
   JSON's rows) for the scatterplot. Trial filters accept plural condition names (Filariases, Cholelithiases, Fibroses;
   v125). `build_data.py` and `fetch_per_year.py` take their date from PULL_DATE (default today, which refetches
   everything): run them with PULL_DATE=2026-12-17.
-- Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
+- Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials choice (`#bvr-what`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
-  Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
+  Trials have no country split, so the country picker and burden switch hide in trials view; country pages show papers only (the word can't be tapped).
   The card takes the full width, also on the overview on desktop (v88); on desktop the plot is landscape and at most
   the screen height minus 380px (at least 440px), so the whole card fits on screen.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
@@ -440,7 +446,8 @@
   preview reads "ME/CFS in your country · Data & Graphs", so the card is the same for every recipient.
 
 - Author's note (v94, user's request): a section's `"author_note"` (list of paragraphs, the user's own words; don't
-  reword them) shows as a boxed "Author's note" under the title of its topic page, above the finding (`author_note_html()`).
+  reword them) shows as a boxed "Author's note" on its topic page, after the intro text (v169, user's request; before: above it; `author_note_html()`).
+  " [more] " in a paragraph folds the rest of the note behind "Read more" (v168, user's request).
   Used on the global ME/CFS burden model page. A finding may mark words as `*bold*` (`finding_html()`; `plain()` strips
   the marks for meta descriptions and JSON-LD).
 - Global burden page navigation (v95, fragment v11.7, user's request): sticky "Sections" menu in the `.gme-top` header
