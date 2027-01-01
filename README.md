@@ -438,7 +438,7 @@ The chart starts with ME/CFS and three long-term conditions of similar burden: *
 - Trials with several conditions: count as a share for each condition.
 - Research under other names: is added as in the burden comparison. The share found for 2021–2025 is used for every year.
 
-Page: https://data.howtosolveadisease.org/sources.html
+Page: https://data.howtosolveadisease.org/papers-and-trials-per-year.html
 
 | File | What it is | Rows |
 |---|---|---|

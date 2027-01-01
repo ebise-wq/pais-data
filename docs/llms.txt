@@ -1,6 +1,6 @@
 # Data & Graphs · How To Solve A Disease?
 
-> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 165, built 2027-01-01.
+> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 166, built 2027-01-01.
 
 The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.
 
@@ -66,7 +66,7 @@ Trials in all registries (WHO ICTRP): ClinicalTrials.gov misses trials that are 
 - [export1.xml.gz](https://raw.githubusercontent.com/ebise-wq/pais-data/main/expanded/ictrp/raw/export1.xml.gz): Raw ICTRP XML exports (5 files), downloaded by hand on 19 Nov 2026. WHO ICTRP terms: no commercial use.
 - [Method: expanded/ictrp/README.md](https://github.com/ebise-wq/pais-data/blob/main/expanded/ictrp/README.md)
 
-### [Papers and drug trials per year, 184 diseases](https://data.howtosolveadisease.org/sources.html)
+### [Papers and drug trials per year, 184 diseases](https://data.howtosolveadisease.org/papers-and-trials-per-year.html)
 
 See how many papers and drug trials each disease got per year, from 1996 to 2025. Search and add diseases to compare them. The chart starts with ME/CFS and three long-term conditions of similar burden: schizophrenia, epilepsy and osteoarthritis.
 

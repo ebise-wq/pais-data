@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases.",
-  "page_version": 165,
+  "page_version": 166,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -990,7 +990,8 @@
       ]
     },
     {
-      "id": "sources",
+      "id": "papers-and-trials-per-year",
+      "old_ids": ["sources"],
       "title": "Papers and drug trials per year, 184 diseases",
       "folder": "clinicaltrials/, pubmed/, expanded/, gbd/",
       "readme": "clinicaltrials/README.md",
@@ -1205,7 +1206,7 @@
       "lead": "research-vs-burden",
       "sections": [
         "research-vs-burden",
-        "sources",
+        "papers-and-trials-per-year",
         "sex",
         "fix-exists",
         "mecfs-countries"

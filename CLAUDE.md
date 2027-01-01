@@ -505,6 +505,7 @@
   v111: remaining texts brought up to date (by-country finding with the 176 numbers, without a rank; Horizon Europe texts
   say its labels cover the first 120 diseases). Horizon Europe is not relabelled for the 56 added diseases (user,
   2026-12-18: too costly in tokens); its view stays on 120 diseases plus ME/CFS.
+  The per-year page is `papers-and-trials-per-year` since v166 (user: "sources" had nothing to do with its content).
   The section id is `research-vs-burden` since v158 (user's request; before: `burden-120`). To rename a page: change its `"id"`, put
   the old one in `"old_ids"` (the build writes a redirect page), add a permanent redirect to `docs/vercel.json`, and
   `git mv` its pictures in `docs/thumbs/` and `docs/previews/`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
