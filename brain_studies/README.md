@@ -1,6 +1,6 @@
 # Post-mortem brain research: ME/CFS and other diseases
 
-How often have the brains of people with ME/CFS been studied after death, compared with other brain diseases and psychiatric conditions?
+How often have the brains of people with ME/CFS been studied after death, compared with neurological diseases and psychiatric conditions? (ME/CFS may or may not be a neurological disease: the WHO classifies it as one, its cause is unknown.)
 
 ## Plan (written 2027-01-01, before any paper was read for the counts)
 
@@ -30,6 +30,8 @@ All numbers are in `by_disease.csv`; the ME/CFS reports in `mecfs_brains.csv`.
 - New analyses of existing post-mortem data count. Genetic or survival studies that only use autopsy to confirm the diagnosis are "unclear" (half).
 - The Netherlands Brain Bank's 2025 report does not list ME/CFS autopsies (they are in "Other"). The 10 comes from a forum summary of a talk. Its Parkinson's figure includes Lewy body dementia.
 - Fibromyalgia and "Post COVID-19 condition" are listed in the NIH inventory as non-brain diagnoses.
+
+- Often fatal / usually not fatal (added 2027-01-01 at the user's request, after the results were known): often fatal = at least 20 deaths from the disease a year per 1,000 patients (GBD deaths 2023 over people living with it 2021; `deaths_per_1000_patients`). ALS 163, Alzheimer's and other dementias 39, Parkinson's 36; multiple sclerosis 10, epilepsy 7. The cut lies in the wide gap between 10 and 36. Huntington's, PSP and MSA are not in GBD; they are in the fatal group on published survival (PSP and MSA: median 5 to 10 years from onset; Huntington's: 15 to 18 years in the usual references, longer in a European registry).
 
 ## Caveats
 

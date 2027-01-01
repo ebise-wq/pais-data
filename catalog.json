@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases.",
-  "page_version": 170,
+  "page_version": 171,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -1204,9 +1204,10 @@
       "folder": "brain_studies/",
       "readme": "brain_studies/README.md",
       "finding": [
-        "Some questions about a brain disease can only be answered by looking at *brain tissue*. That mostly comes from people who donated their brain.",
-        "For ME/CFS this has hardly been done. Two large brain banks, in the US and the Netherlands, hold *about 20 donors with ME/CFS* together. They hold more than 1,000 with schizophrenia.",
-        "ME/CFS is not the only one. Migraine and fibromyalgia also have very few studies, although the US bank has more donors with them."
+        "Some questions about a neurological disease can only be answered by looking at *brain tissue*. That mostly comes from people who donated their brain.",
+        "ME/CFS *may or may not be a neurological disease*. The World Health Organization lists it as one, but its cause is unknown. Brain tissue could help settle that.",
+        "So far this has hardly been done. Two large brain banks, in the US and the Netherlands, hold *about 20 donors with ME/CFS* together. They hold more than 1,000 with schizophrenia.",
+        "Often fatal diseases get more of this research, so the charts show them apart. Among the others, migraine and fibromyalgia also have very few studies."
       ],
       "how": [
         [
@@ -1216,6 +1217,14 @@
         [
           "What counts",
           "original research on brain or spinal cord tissue of at least one person who had the disease, after death. Single cases count, and so do new analyses of existing data."
+        ],
+        [
+          "Diseases",
+          "neurological and psychiatric conditions, plus fibromyalgia, ME/CFS and Long Covid. Being on the list does not mean that a disease is known to be neurological."
+        ],
+        [
+          "Often fatal",
+          "at least 20 in every 1,000 patients die of it each year, from Global Burden of Disease figures. It has no figures for Huntington's, progressive supranuclear palsy and multiple system atrophy; they are in this group because of how long patients live."
         ],
         [
           "Ranges",
@@ -1238,7 +1247,7 @@
         {
           "file": "brain_studies/studies_number.png",
           "title": "Post-mortem brain studies",
-          "caption": "Estimated number of studies that examined brains of people with the disease. Log scale.",
+          "caption": "Studies that examined brains of people with the disease: estimated number, or per 1,000 papers. Log scale.",
           "script": "brain_studies/plot.py",
           "solid": true,
           "wide": true,

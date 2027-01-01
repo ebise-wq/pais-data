@@ -546,6 +546,8 @@
 - `brain_studies/`, section `brain-studies` under "What kind of research?": post-mortem brain studies for 17 diseases (PubMed hits x the share that
   counts in a labelled sample), donors in the NIH NeuroBioBank and the Netherlands Brain Bank, and a list of every ME/CFS report found
   (`mecfs_brains.csv`, shown by `mecfs_interactive.html`, classes `bst-`). The plan was committed before the papers were read.
+- v171 (user's request): say "neurological disease", not "brain disease", and that ME/CFS may or may not be one. Charts group the diseases as often
+  fatal (at least 20 deaths a year per 1,000 patients, `analyse.py`) / usually not fatal.
 - Update when the Amsterdam group's ME/CFS paper comes out (manuscript in review, late 2026) or the Dutch bank's next yearly report. Totals in the texts
   ("about 20 donors", "18 to 21 people", "at most six") are typed.
 

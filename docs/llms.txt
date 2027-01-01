@@ -1,6 +1,6 @@
 # Data & Graphs · How To Solve A Disease?
 
-> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 170, built 2027-01-01.
+> ME/CFS and Long Covid in numbers: patients, research and funding, next to 173 other diseases. By Siebe Rozendal. Page version 171, built 2027-01-01.
 
 The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.
 
@@ -194,7 +194,7 @@ The FDA, the US medicines regulator, sometimes publishes guidance on testing dru
 
 ### [How often are brains studied after death?](https://data.howtosolveadisease.org/brain-studies.html)
 
-Some questions about a brain disease can only be answered by looking at brain tissue. That mostly comes from people who donated their brain. For ME/CFS this has hardly been done. Two large brain banks, in the US and the Netherlands, hold about 20 donors with ME/CFS together. They hold more than 1,000 with schizophrenia. ME/CFS is not the only one. Migraine and fibromyalgia also have very few studies, although the US bank has more donors with them.
+Some questions about a neurological disease can only be answered by looking at brain tissue. That mostly comes from people who donated their brain. ME/CFS may or may not be a neurological disease. The World Health Organization lists it as one, but its cause is unknown. Brain tissue could help settle that. So far this has hardly been done. Two large brain banks, in the US and the Netherlands, hold about 20 donors with ME/CFS together. They hold more than 1,000 with schizophrenia. Often fatal diseases get more of this research, so the charts show them apart. Among the others, migraine and fibromyalgia also have very few studies.
 
 - [by_disease.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/brain_studies/by_disease.csv): One row per disease: PubMed papers, search hits, hits read, estimated post-mortem brain studies with 95% range, and donors in the US and Dutch brain banks.
 - [mecfs_brains.csv](https://raw.githubusercontent.com/ebise-wq/pais-data/main/brain_studies/mecfs_brains.csv): Every report found in which brains of people with ME/CFS were examined after death: cases, tissue, finding, status, link.

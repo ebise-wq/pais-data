@@ -12,6 +12,7 @@ INK, MUTED, GRID, BG = "#e9efe9", "#a7bdb2", "#ffffff1f", "#0e2a22"
 PEACH, BLUE, MINT = "#f2b880", "#7fb2f0", "#9fd8b5"
 plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "text.color": INK})
 R = [{k: (float(v) if v and k != "disease" else v) for k, v in r.items()} for r in csv.DictReader(open(os.path.join(HERE, "by_disease.csv")))]
+FATAL = {r["disease"]: r["often_fatal"] for r in R}
 NAME = {"Alzheimer's disease": "Alzheimer’s", "Parkinson's disease": "Parkinson’s", "Huntington's disease": "Huntington’s", "Progressive supranuclear palsy": "PSP*", "Multiple system atrophy": "MSA*", "Bipolar disorder": "Bipolar"}
 
 
@@ -28,13 +29,19 @@ def save(fig, name):
 
 
 def fmt(v, per=False):      # estimates: two significant figures
-    if per: return f"{v:.0f}" if v >= 10 else f"{v:.1f}" if v >= .1 else f"{v:.2g}"
+    if per: return f"{v:.0f}" if v >= 10 else f"{v:.1f}" if v >= .1 else f"{v:.1g}"
     return f"{round(v, -2 if v >= 1000 else -1 if v >= 100 else 0):,.0f}"
 
 
 def chart(name, shape, title, sub, rows, ticks, src, legend=None, per=False, xmax=None):
-    """rows: (disease, [(value, lo, hi, colour)]); log axis with a lane for 0 at the left."""
-    tall = shape == "tall"; W, Ht = (5.2, 8.1) if tall else (14, 9.2); M = .04 if tall else .02; fs = 12.5 if tall else 16
+    """rows: (disease, [(value, lo, hi, colour)]); log axis with a lane for 0 at the left. Two groups: often fatal first."""
+    G = [("Often fatal", [r for r in rows if FATAL[r[0]]]), ("Usually not fatal", [r for r in rows if not FATAL[r[0]]])]
+    ys, heads, y0 = {}, [], 0
+    for g, q in G:
+        heads.append((g, y0)); y0 += .95
+        for r in q: ys[r[0]] = y0; y0 += 1
+        y0 += .35
+    tall = shape == "tall"; W, Ht = (5.2, 8.9) if tall else (14, 9.9); M = .04 if tall else .02; fs = 12.5 if tall else 16
     fig = plt.figure(figsize=(W, Ht)); px = lambda inch: 1 - inch / Ht
     fig.text(M, px(.42 if tall else .5), title, fontsize=17.5 if tall else 26, fontweight="bold")
     for i, l in enumerate(sub if tall else [" ".join(sub)]): fig.text(M, px((.74 if tall else .95) + .25 * i), l, fontsize=12 if tall else 15.5, color=MUTED)
@@ -47,9 +54,10 @@ def chart(name, shape, title, sub, rows, ticks, src, legend=None, per=False, xma
     left = .325 if tall else .15; ax = fig.add_axes([left, .1 if tall else .11, .96 - left - (.07 if tall else .03), px(top) - (.1 if tall else .11)])
     for s in ax.spines.values(): s.set_visible(False)
     ax.patch.set_alpha(0); ax.tick_params(length=0, colors=MUTED, labelsize=fs - 1)
-    lo = np.log10(ticks[0]); zero = lo - .45; X = lambda v: np.log10(v) if v > 0 else zero; n = len(rows)
-    for i, (d, pts) in enumerate(rows):
-        me = d == "ME/CFS"; ax.axhline(i, color=GRID, lw=.8, zorder=0)
+    lo = np.log10(ticks[0]); zero = lo - .45; X = lambda v: np.log10(v) if v > 0 else zero; n = y0 - .35
+    for g, y in heads: ax.text(M, y, g, transform=matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData), fontsize=fs - .5, va="center", color=MINT, fontweight="bold")
+    for d, pts in rows:
+        i = ys[d]; me = d == "ME/CFS"; ax.axhline(i, color=GRID, lw=.8, zorder=0)
         ax.text(M, i, NAME.get(d, d), transform=matplotlib.transforms.blended_transform_factory(fig.transFigure, ax.transData), fontsize=fs, va="center", color=PEACH if me else INK, fontweight="bold" if me else "normal")
         off = .19 if len(pts) > 1 else 0
         for j, (v, a, b, c) in enumerate(pts):
@@ -61,7 +69,7 @@ def chart(name, shape, title, sub, rows, ticks, src, legend=None, per=False, xma
     tk = ([zero] if any(p[0] == 0 for _, q in rows for p in q) else []) + [np.log10(t) for t in ticks]
     ax.set_xticks(tk, (["0"] if len(tk) > len(ticks) else []) + [f"{t:,g}" for t in ticks]); ax.set_yticks([]); ax.grid(axis="x", color=GRID, lw=.8); ax.set_axisbelow(True)
     for i, l in enumerate(src[::-1]): fig.text(M, .02 + .024 * i if tall else .022 + .022 * i, l, fontsize=9.5 if tall else 12, color=MUTED)
-    add_credit(fig, "v1"); save(fig, name if tall else "wide/" + name)
+    add_credit(fig, "v2"); save(fig, name if tall else "wide/" + name)
 
 
 if __name__ == "__main__":
