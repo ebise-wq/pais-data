@@ -413,8 +413,8 @@ def page_script():
 
 def licence_html():
     """Plain-English note on what the licence allows, at the bottom of every page."""
-    return f"""<div class="licence" id="licence">
-    <p><b>Using these charts.</b> Charts, text and tables here are {link(CC_BY, "CC BY 4.0")}. You can share,
+    return f"""<details class="licence" id="licence"><summary>Free to use with credit (CC BY 4.0)</summary>
+    <p>Charts, text and tables here are {link(CC_BY, "CC BY 4.0")}. You can share,
     copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
     conditions: give credit with the name {e(CAT["author"]["name"])} or a link to {link(CAT["site"], "this site")} (either is enough),
     and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
@@ -423,7 +423,7 @@ def licence_html():
     so commercial users should check {link("https://www.healthdata.org/node/822", "IHME&rsquo;s")} and
     {link("https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database", "WHO ICTRP&rsquo;s")}
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
-  </div>"""
+  </details>"""
 
 
 # ---------- HTML ----------
@@ -521,11 +521,8 @@ def chart_card(c, bare=False, wide_ok=False):
           {f'<picture><source media="{WIDE_MQ}" srcset="{e(IMG_BASE + wide_of(f))}"{dims(wide_of(f))}>' if wide else ""}<img src="{e(IMG_BASE + f)}"{dims(f)} alt="{e(c['title'])}" loading="lazy" decoding="async">{"</picture>" if wide else ""}
         </button>{"" if bare else f"""
         <figcaption>
-          <h3>{e(c['title'])}</h3>
           <p>{e(c['caption'])}</p>
           <div class="links">
-            <span class="path">{e(f)}</span>
-            <span class="sep"></span>
             {link(RAW + f, "Full size", "full")}{solid_link}{script}
           </div>
         </figcaption>"""}
@@ -1111,7 +1108,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 .top { padding-block: 2.75rem 0; }
 .top h1 { font: 700 min(4rem, 7.9vw)/1.1 var(--f-display); margin: 0; letter-spacing: -0.02em; }   /* the name stays on one line */
-.top h1 span, .top-sm .kicker-sm span { color: var(--sunset); }
+.top h1 span { color: var(--sunset); }
 .subline { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.1rem; margin-top: 0.8rem; }
 .top .tagline { color: var(--strong); font-size: 1.15rem; line-height: 1.4; margin: 0; }
 /* The blog: a small mint outline button beside the subtitle (v45, v169). */
@@ -1127,9 +1124,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .blog-btn:hover span { transform: translateX(3px); }
 .top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .blog-link { font-size: 0.95rem; font-weight: 600; color: var(--ocean); text-decoration: none; }
-.top-sm .site a.kicker-sm { text-decoration: none; border-bottom: 1px solid rgba(167, 189, 178, 0.4); }
-.top-sm .site a.kicker-sm:hover { color: var(--ocean); border-bottom-color: var(--ocean); }
-.top-sm .site .kicker-sm { font: 500 0.95rem var(--f-body); color: var(--muted); margin-left: 0.3rem; white-space: nowrap; }
 .byline { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted); }
 .byline a { color: var(--ocean); }
 .byline .upd { display: block; margin-top: 0.15rem; color: var(--faint); font-size: 0.88rem; }
@@ -1259,6 +1253,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .back { font-size: 0.95rem; color: var(--muted); }
 .top-sm { padding-block: 1.4rem 0.6rem; }
 .top-sm .site { font: 600 1.35rem/1.2 var(--f-display); color: var(--ink); margin: 0.3rem 0 0; }
+.top-sm .site a { color: inherit; } .top-sm .site a:hover { text-decoration: none; }
 .top-sm .site span { color: var(--sunset); }
 .nav a[aria-current="page"] { border-color: var(--sunset); color: var(--ink); background: var(--raise); }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
@@ -1309,8 +1304,6 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .chart h3 { margin: 0; font: 600 1.05rem/1.3 var(--f-body); }
 .chart p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.9rem; margin-top: 0.35rem; font-size: 0.92rem; }
-.links .path { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); overflow-wrap: anywhere; }
-.links .sep { flex: 1; }
 
 .datalist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .data { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1.25rem; align-items: start;
@@ -1373,8 +1366,8 @@ footer { border-top: 1px solid var(--line); padding-block: 1.5rem 2.5rem; color:
 footer code { font: 400 0.85rem var(--f-mono); color: var(--ink); background: var(--surface); padding: 0.1rem 0.35rem; border-radius: 4px; }
 footer .ver { color: var(--faint); font: 400 0.78rem var(--f-mono); }
 footer .licence { flex-basis: 100%; max-width: 44rem; line-height: 1.55; scroll-margin-top: 4rem; }
-footer .licence p + p { margin-top: 0.6rem; }
-footer .licence b { color: var(--ink); font-weight: 600; }
+footer .licence summary { cursor: pointer; }
+footer .licence p { margin-top: 0.6rem; }
 /* credit row under every interactive chart, as in the downloads */
 .credit-row { margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.4rem; font: 500 0.8rem/1.4 var(--f-body); color: var(--muted); }
@@ -1411,6 +1404,12 @@ dialog.lb button { font: 500 0.95rem var(--f-body); color: var(--ink); backgroun
 SCRIPT = """<script>
 // Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
 // data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.
+// "CC BY 4.0" under a chart opens the licence note in the footer
+(function () {
+  function open() { var l = document.getElementById("licence"); if (l) l.open = true; }
+  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest('a[href="#licence"]')) open(); });
+  if (location.hash === "#licence") open();
+})();
 var WIDE = window.matchMedia ? window.matchMedia("(min-width: 800px)") : { matches: false };
 document.querySelectorAll(".chart[data-views], .chart[data-wide]").forEach(function (fig) {
   var d = fig.dataset, sp = function (k) { return d[k] ? d[k].split("|") : []; };
@@ -1932,14 +1931,18 @@ def body():
 {page_script()}"""
 
 
+# These pages open on the country in the address (?c=NL), as linked from the country pages
+OPEN_ON = '<script>window.PAGE_COUNTRY = (/[?&]c=([A-Z]{2})\\b/.exec(location.search) || [])[1];</script>\n'
+
+
 def topic_body(s):
     return f"""<div class="topic">
 <div class="wrap top top-sm">
   <div class="top-row"><a class="back" href="index.html">← All topics</a>{blog_a('Blog <span aria-hidden="true">→</span>', "blog-link")}</div>
-  <p class="site">{title_html} {blog_a(sub_html, "kicker-sm")}</p>
+  <p class="site"><a href="index.html">{sub_html}</a></p>
 </div>
 {toc_html(s)}
-<main class="wrap">
+{OPEN_ON if s["id"] in ("mecfs-countries", "funding") else ""}<main class="wrap">
 {section_html(s, page=True)}
 </main>
 <footer class="wrap">
@@ -2032,7 +2035,7 @@ def document(title, inner, path="", desc=None, ld=None):
 
 
 # ---------- Topics on the overview, picture cards, and the "ME/CFS in <country>" pages (v82) ----------
-def thumb_card(s):
+def thumb_card(s, query=""):
     """A small picture of a page's main chart (docs/thumbs/<id>.png, made by tools/make_thumbs.py) and its title."""
     f = f"docs/thumbs/{s['id']}.png"
     ext = ' target="_blank" rel="noopener"' if PAGE_BASE else ""
@@ -2040,7 +2043,7 @@ def thumb_card(s):
            if os.path.exists(f) else '<span class="tc-none" aria-hidden="true"></span>')
     main, _, rest = s["title"].partition(", ")
     sub = f'<span class="tc-s">{e(rest)}</span>' if rest else ""
-    return f'<a class="tcard" id="{e(s["id"])}" href="{e(page_href(s["id"]))}"{ext}>{img}<span class="tc-t">{e(main)}{sub}</span></a>'
+    return f'<a class="tcard" id="{e(s["id"])}" href="{e(page_href(s["id"]) + query)}"{ext}>{img}<span class="tc-t">{e(main)}{sub}</span></a>'
 
 
 def topics_html():
@@ -2264,17 +2267,17 @@ def country_panel(r):
     lc_rows = [(l, p, rnd_people(lc * p / 100, lc), rnd_people(kl * p / 100, kl), c)
                for l, p, c in zip(["Not limited", "Limited a little", "Limited a lot"], lim, LIM_COL)]
     blocks = [f"""<div class="cp-b">
-      <div class="cp-l">People with ME/CFS</div>
+      <div class="cp-l">People with ME/CFS <small class="cp-pg">2026</small></div>
       <div class="cp-big">{rnd_people(me)}</div>
-      <div class="cp-t">{pct_txt(r["me_pct_of_people"])} of people · includes post-COVID ME</div>
-      <div class="cp-r">Range {rnd_people(r["me_lo"])}–{rnd_people(r["me_hi"])}</div>
+      <div class="cp-t">{pct_txt(r["me_pct_of_people"])} of people<span class="cp-sq"> · includes post-COVID ME</span><span class="cp-pg cp-rg"> · {rnd_people(r["me_lo"])}–{rnd_people(r["me_hi"])}</span></div>
+      <div class="cp-r cp-sq">Range {rnd_people(r["me_lo"])}–{rnd_people(r["me_hi"])}</div>
       {stack_bar(me_rows, km)}
       {kid_line(km, r["children_u15"])}
     </div>""", f"""<div class="cp-b">
-      <div class="cp-l">People with long COVID</div>
+      <div class="cp-l">People with long COVID <small class="cp-pg">2026</small></div>
       <div class="cp-big">{rnd_people(lc)}</div>
-      <div class="cp-t">{pct_txt(r["lc_pct_of_people"])} of people · includes post-COVID ME</div>
-      <div class="cp-r">Range {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</div>
+      <div class="cp-t">{pct_txt(r["lc_pct_of_people"])} of people<span class="cp-sq"> · includes post-COVID ME</span><span class="cp-pg cp-rg"> · {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</span></div>
+      <div class="cp-r cp-sq">Range {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</div>
       {stack_bar(lc_rows, kl)}
       {kid_line(kl, r["children_u15"])}
     </div>"""]
@@ -2304,7 +2307,7 @@ def country_panel(r):
         if m_lc is not None:
             bars += (f'<span class="lab">Long COVID · about {sym}{round(m_lc * 1e6 / lc):,} per patient</span>'
                      f'<div class="bar" style="width:{100 * m_lc / top:.1f}%;background:{LIM_COL[2]}"></div><span class="num">{money_txt(m_lc, cur)}</span>')
-        gdp = (f'<div class="cp-r cp-gdp">All public biomedical R&amp;D: {float(r["rnd_pct_gdp"]):.2f}% of GDP</div>'
+        gdp = (f'<div class="cp-r cp-gdp cp-sq">All public biomedical R&amp;D: {float(r["rnd_pct_gdp"]):.2f}% of GDP</div>'
                if r.get("rnd_pct_gdp") not in (None, "") else "")
         blocks.append(f"""<div class="cp-b">
       <div class="cp-l">Research money, {r["money_year"]}</div>
@@ -2330,7 +2333,7 @@ def country_panel(r):
     source = " · ".join(f"{k}: {v}" for k, v in src)
     short = ", ".join(v for k, v in src)
     return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v3">
-    <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
+    <h2 class="cp-h"><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
     {"".join(blocks)}
     </div>
@@ -2376,7 +2379,7 @@ def country_body(r):
     parts = [f"""<div class="topic cpage">
 <div class="wrap top top-sm">
   <div class="top-row"><a class="back" href="index.html">← All topics</a>{blog_a('Blog <span aria-hidden="true">→</span>', "blog-link")}</div>
-  <p class="site">{title_html} {blog_a(sub_html, "kicker-sm")}</p>
+  <p class="site"><a href="index.html">{sub_html}</a></p>
 </div>
 {toc_html("ME/CFS in " + r["name_in"])}
 <main class="wrap">
@@ -2405,10 +2408,7 @@ def country_body(r):
         t.querySelectorAll(".cp-eu").forEach(function (d) {{ d.hidden = d.dataset.eu !== b.dataset.eu; }});
       }}); }});
     }})();</script>
-    <div class="cp-note">
-      <p>No one counts people with ME/CFS in {e(r["name_in"])}. These are estimates from my model, adjusted for the country's ages, COVID waves and vaccination.</p>
-      <p class="cp-cite">{model_link()} · {page_link("global-burden", "How the model works →")}</p>
-    </div>
+    <p class="cp-note">No one counts people with ME/CFS in {e(r["name_in"])}. These are estimates from my model. {page_link("global-burden", "How it works\u00a0→")}</p>
   </section>
 <script>window.PAGE_COUNTRY = {json.dumps(iso)};</script>"""]
     if iso == "US" and "nih-funding" in SEC:
@@ -2416,15 +2416,16 @@ def country_body(r):
         parts.append(f'  <section class="cp-frag">{CFRAG["nih-funding"]}</section>')
     elif r.get("papers_gap") not in (None, "") and "research-vs-burden" in SEC:
         parts.append(f'  <section class="cp-frag">{CFRAG["research-vs-burden"]}</section>')
-    if "mecfs-countries" in SEC:
-        parts.append(f'  <section class="cp-frag">{CFRAG["mecfs-countries"]}</section>')
-    if r.get("rnd_pct_gdp") not in (None, "") and "funding" in SEC:
-        parts.append(f'  <section class="cp-frag">{CFRAG["funding"]}</section>')
+    # Comparisons between countries: picture cards to those pages, which open on this country (?c=ISO; v171, user's request for a calmer page)
+    cards = [s for s, ok in (("mecfs-countries", True), ("funding", r.get("rnd_pct_gdp") not in (None, ""))) if ok and s in SEC]
     amounts = f"funding_over_time/amounts_{iso.lower()}.png"
     if os.path.exists(amounts) and "funding-time" in SEC:
         c0 = next(c for c in SEC["funding-time"]["charts"] if c["file"].startswith("funding_over_time/amounts_"))
         c = dict(c0, file=amounts, toggle=[], title=f"ME/CFS + long COVID funding, {r['country']}")
-        parts.append(f'  <section class="cp-frag cp-png">{chart_card(c, bare=True, wide_ok=True)}\n  <p class="cp-more">{page_link("funding-time", "Funding over time, US, Netherlands and EU →")}</p></section>')
+        parts.append(f'  <section class="cp-frag cp-png">{chart_card(c, bare=True, wide_ok=True)}</section>')
+        cards.append("funding-time")
+    if cards:
+        parts.append(f'  <section class="cp-cards"><h2>Compare countries</h2><div class="tcards">{"".join(thumb_card(SEC[s], "?c=" + iso) for s in cards)}</div></section>')
     parts.append(f"""  <details class="cp-cav"><summary>Caveats</summary><ul>
     <li>Patient numbers are estimates from a model, not counts. The ranges show how uncertain they are.</li>
     <li>The severity split is the same in every country (UK and European patient surveys); long COVID's comes from the UK's ONS survey.</li>
@@ -2456,7 +2457,7 @@ def mycountry_body():
 <div class="topic cpage">
 <div class="wrap top top-sm">
   <div class="top-row"><a class="back" href="index.html">← All topics</a>{blog_a('Blog <span aria-hidden="true">→</span>', "blog-link")}</div>
-  <p class="site">{title_html} {blog_a(sub_html, "kicker-sm")}</p>
+  <p class="site"><a href="index.html">{sub_html}</a></p>
 </div>
 <main class="wrap">
   <header class="cp-head"><h1>ME/CFS in your country</h1></header>
@@ -2539,11 +2540,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .mc-msg { font-size: 1.1rem; color: var(--muted); margin: 0 0 -1.2rem; }
 .cty-list a:hover { background: var(--raise); text-decoration: none; }
 /* Overview (v170): the scatterplot's legend under the plot, without the trend line choice; "Open page" under each panel */
-.overview #bvr-c-papers { display: flex; flex-direction: column; }
-.overview #bvr-c-papers > * { min-width: 0; }
-.overview #bvr-c-papers > .bvr-seg { align-self: flex-start; margin-top: 0.3rem; }
-.overview #bvr-c-papers > .bvr-legend { order: 1; margin-top: 0.5rem; }
-.overview #bvr-c-papers > .pfoot { order: 2; }
 .overview #bvr-c-papers .bvr-tl > button { display: none; }
 .ov-open { justify-self: end; margin: -0.9rem 0 -0.5rem auto; padding: 0.55rem 0.1rem 0.3rem 1rem; font-size: 0.95rem; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -2571,8 +2567,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   .tg-h { font-size: 1.5rem; line-height: 1.15; }
   .hero .byline { display: none; }   /* in the footer instead */
   .overview #bvr-c-papers > h3 { font-size: min(1.15rem, 4vw); letter-spacing: -0.02em; white-space: nowrap; margin-right: 0; }
-  .overview #bvr-c-papers > .bvr-legend { gap: 0.2rem 0.8rem; }
-  .overview #bvr-c-papers > .bvr-legend button { font-size: min(0.88rem, 3.5vw); }
 }
 .cty-list a[aria-current="true"] { color: var(--sunset); }
 .cpage main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -2585,16 +2579,22 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-head h1 { display: flex; align-items: center; gap: 0.7rem; margin: 0; font: 700 clamp(2.2rem, 9vw, 3.2rem)/1.05 var(--f-display); letter-spacing: -0.01em; }
 .cp-head h1 .flag { font-size: 0.85em; }
 .cp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
-.cp-h { font: 600 1.2rem/1.25 var(--f-display); margin: 0 0 1rem; }
-.cp-h .cp-dl { display: none; }
+.cp-h { display: none; }  /* the page header names the country; downloads carry it in the image */
 .cp-h small { display: block; font: 400 1rem var(--f-body); color: var(--muted); margin-top: 0.2rem; }
-.dl-capturing .cp-h .cp-on { display: none; }
+.dl-capturing .cp-h { display: block; font: 600 1.2rem/1.25 var(--f-display); margin: 0 0 1rem; }
 .dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
+/* the page is calmer than the square download (v171, user's request): .cp-sq shows in the square only, .cp-pg on the page only */
+.cp-panel:not(.dl-sq) .cp-sq, .cp-panel:not(.dl-sq) .cp-lab .k, .dl-sq .cp-pg { display: none; }
+.cp-panel:not(.dl-sq) .cp-b + .cp-b { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.cp-l small { font: 400 0.9rem var(--f-body); color: var(--muted); }
 .cp-grid { display: grid; gap: 1.6rem; }
 .cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
 .cp-l { font: 600 1.1rem/1.2 var(--f-display); color: var(--ink); letter-spacing: -0.005em; }
 .cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
 .cp-t { font-size: 0.95rem; }
+.cp-rg { color: var(--muted); white-space: nowrap; }
+.cp-panel { position: relative; }
+.cp-panel > .dl { position: absolute; right: 1rem; top: 1rem; margin: 0; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
 .cp-none { color: var(--muted); }
 .cp-gdp { margin-top: 0.35rem; }
@@ -2604,6 +2604,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-labs { position: relative; height: 4.6rem; }
 .cp-lab { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 0.78rem; line-height: 1.3; white-space: nowrap; }
 .cp-hc.tight .cp-lab { font-size: 0.7rem; }
+.cp-panel:not(.dl-sq) .cp-hc.tight .cp-lab { font-size: 0.76rem; } .cp-panel:not(.dl-sq) .cp-hc.tight .nm em { display: block; }
+@media (max-width: 380px) { .cp-panel:not(.dl-sq) .cp-hc.tight .cp-lab b { font-size: 0.82rem; } }
 .cp-lab .nm { display: block; color: var(--muted); }
 .cp-lab .nm em { font-style: normal; opacity: 0.85; }
 .cp-lab b { display: block; font: 600 1.05rem var(--f-body); font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -2644,13 +2646,9 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-leg { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 0.5rem 0.7rem; font-size: 0.98rem; }
 .cp-leg i { width: 12px; height: 12px; border-radius: 3px; }
 .cp-leg b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
-.cp-note { margin-top: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04); font-size: 0.95rem; }
-.cp-note p { margin: 0; color: #c9d6cf; }
-.cp-note .cp-cite { margin-top: 0.45rem; color: var(--muted); }
+.cp-note { margin: 0.3rem 0 0; font-size: 0.95rem; color: var(--muted); }
 .cp-frag { display: block; min-width: 0; }
-.cp-frag .nfb-foot { display: none; }
-.cpage .fnd-card[data-card="scat"], .cpage .fnd-foot { display: none !important; }
-.cp-more { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.cp-cards h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0 0 0.8rem; }
 .cp-cav { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 1rem; font-size: 0.95rem; }
 .cp-cav summary { cursor: pointer; font-weight: 600; }
 .cp-cav ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: #c9d6cf; display: grid; gap: 0.35rem; }
@@ -2683,7 +2681,7 @@ for s in sections:
         pages.add(f"{sub['id']}.html")
 # Country pages: the 120-disease (US: NIH funding), ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
 # opened on the country through window.PAGE_COUNTRY.
-CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("research-vs-burden", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
+CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("research-vs-burden", "nih-funding") if sid in SEC}
 for r in COUNTRIES:
     path = f"country-{r['iso2'].lower()}.html"
     open(f"docs/{path}", "w").write(document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),

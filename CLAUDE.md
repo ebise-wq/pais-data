@@ -82,12 +82,12 @@
   at most, for the same period as the chart's labels. Typed numbers need a check after a data change.
 - Brand (v169, user's request): the overview's only header is "How To Solve A Disease?" (`"subtitle"` in `catalog.json`; its
   question mark takes the accent colour), on one line at every width, with `"tagline"` under it ("Data and graphs on ME/CFS,
-  Long Covid, and 173 other diseases") and the blog button beside that. "Data & Graphs" (`"title"`) remains on the topic
-  pages, in page titles and in link previews.
+  Long Covid, and 173 other diseases") and the blog button beside that. "Data & Graphs" (`"title"`) remains in page
+  titles and link previews.
 - Blog links (v43): the blog is the Substack (https://viralpersistence.substack.com/; siebepersists.substack.com is only the
   user's profile), linked through `"blog"` in `catalog.json` = https://www.howtosolveadisease.org/, which redirects there. The
   overview has a "Read the blog →" button with a mint outline ("Blog →" on phones); the user wants it kept (v169). Topic pages have "Blog →" at the right of the "← All topics"
-  row and the small Substack name links there too; every footer has "Blog: How To Solve A Disease?". Blog links open
+  row; every footer has "Blog: How To Solve A Disease?". Blog links open
   in the same tab (one site with the blog), except in the artifact copy. The user plans to move to their own domain
   (blog at www.howtosolveadisease.org on Substack, this site at data.howtosolveadisease.org on Vercel; done in v56).
 - Header in two columns from 820px wide (v89, user's request: it sat on the left while the chart below spans the page):
@@ -102,7 +102,16 @@
   above the plot what the vertical axis counts and Log / Linear (`.bvr-axr`). The burden switch shows only with a country
   picked. No zoom buttons: linear opens at 4× (`start` in `plotZoom.view`) with a "Show all" button; tapping Linear again goes
   back to 4×. Downloads use the plain title (`data-title`). On the overview the legend sits under the plot with shorter names
-  (`SHORT`) and no trend line choice (that is on the topic page). First tried here; the other panels only if the user likes it.
+  (`SHORT`) and no trend line choice (that is on the topic page).
+- Same pattern elsewhere (v171, the user liked it): the shortfall list, the NIH / Horizon Europe scatterplot and its list
+  ("NIH ▾ funding vs US burden ▾"; linear opens at 4× with "Show all"), Ratio / Absolute as plain words above the axis, legends
+  under the scatterplots on every page. PNG charts show no second title or file path under the image, panels no second
+  source line, the licence text in the footer is folded (`#licence` links open it), and topic pages name only "How To Solve A
+  Disease?" at the top (links to the overview).
+- Country pages are calmer (v171, user's request): no "At a glance", no child figure per severity level, one line for share and
+  range. The square download keeps everything (`.cp-sq` = square only, `.cp-pg` = page only). The ME/CFS-papers-by-country
+  and R&D panels became picture cards under "Compare countries"; they open their page on that country (`?c=NL`, `OPEN_ON`).
+  Subtitle of the scatterplot only when there is something to warn about; no trend line choice.
 - Under the overview header: "By Siebe Rozendal" with links to X and LinkedIn (from `"author"` in `catalog.json`)
   and "Last updated" (the build date).
 - Contents (v19): one slim bar under the header, sticky while scrolling and collapsed by default, in
@@ -176,7 +185,7 @@
   line (v58). The scatter plots' own exporters do the same since v157: title, source and credit are fitted to the image's
   width by `dlTitle()`, `dlWrap()` and `dlFoot()` in the page script; use these in any new exporter. The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
-- Linear view opens at 4× (v169, user's request); the NIH / Horizon Europe scatterplot still has its Full / 4× / 8× buttons.
+- Linear view opens at 4× (v169, user's request), on the NIH / Horizon Europe scatterplot too (v171).
 - Scatter plot zoom (v103, user's request): every scatter plot (papers / trials vs burden, NIH / Horizon Europe funding vs
   burden, R&D output vs budget) zooms with the mouse wheel or a trackpad pinch over the plot and with a two-finger pinch on
   phones; a mouse drag (or moving the two fingers) pans; "Reset zoom" (top left of the plot) or a double-click goes back.
@@ -427,8 +436,7 @@
   colours yellow, orange, red, dark red `#7a2030` (`SEV_COL`); long COVID mint, darker = more limited (`LIM_COL`);
   Euler diagrams ME/CFS orange, long COVID mint. Children: the model's first age band (`u15` in the model output,
   added 2026-12-08 without changing any other number); then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
-  model, then the topic pages' own panels opened on the country via `window.PAGE_COUNTRY` (120-disease papers scatter,
-  ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL (with its landscape copy
+  model, then the papers-vs-burden scatterplot opened on the country via `window.PAGE_COUNTRY` and the funding-over-time PNG for US/NL (with its landscape copy
   from 800px, v92). The US page shows the NIH funding-vs-burden scatter (US burden) instead of the papers scatter (v92,
   user's request). The user's term is
   "post-COVID ME". The model is cited as "Rozendal, 2026. ME/CFS burden model." (see "Model citation" below).

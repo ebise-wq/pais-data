@@ -25,7 +25,7 @@ const sfCol=v=>v>=1.05?'#f28e80':v<0.95?'#9fd8b5':C.ink2;
 // the diseases without a fix, and of the ME/CFS and long COVID groups only All ME/CFS
 const ALL=ROWS.filter(r=>!r[5]&&(r[2]==='c'||r[1]==='All ME/CFS')).map(r=>({label:r[0],short:r[2]==='c'?r[1]:'ME/CFS',me:r[2]!=='c',low:r[3],d:r[4],
   papers:r[7]&&{n:r[6],t:r[7][0],sf:r[7][1],p5:r[7][2],p95:r[7][3],g5:r[7][4],g95:r[7][5]},trials:r[9]&&{n:r[8],t:r[9][0],sf:r[9][1],p5:r[9][2],p95:r[9][3],g5:r[9][4],g95:r[9][5]}}));
-const LG=window.fxaLegend('fxa-rl',[{k:'com',c:C.com,t:'Common worldwide'},{k:'low',c:C.low,t:'Mainly low-income regions'},{k:'me',c:C.me,t:'ME/CFS',blend:C.com}],()=>draw());
+const LG=window.fxaLegend('fxa-rl',[{k:'com',c:C.com,t:'Common worldwide'},{k:'low',c:C.low,t:'Low-income regions'},{k:'me',c:C.me,t:'ME/CFS',blend:C.com}],()=>draw());
 const LS=window.fxaList;
 const cat=o=>o.me?'me':o.low?'low':'com';
 const hide=()=>card.querySelectorAll('.fxa-tip').forEach(t=>{t.style.display='none';});
