@@ -36,7 +36,8 @@
   merged into `main`.
 - Every chart and data file must have an entry in `catalog.json` (title, one-line description,
   the script that makes it). Mark superseded items with `"old": true` instead of deleting them.
-- After adding or changing outputs, run `python3 -I tools/build_catalog.py` and commit the result.
+- After adding or changing outputs, run `python3 -I tools/build_catalog.py` and commit the result. The data files' "updated"
+  dates come from git history: in a shallow clone run `git fetch --unshallow origin` first, or they come out wrong (v168).
   `--check` exits non-zero if any chart or data file is missing from the catalog.
 - A section with `"hidden": true` stays in `catalog.json` (so `--check` passes) but is left off the
   page and the README. The first 13-disease comparison is hidden this way at the user's request.
@@ -59,8 +60,9 @@
   ≥800px via `<picture>`; switches, "Full size", "Solid background" and the full-size view follow the shape
   on screen. The trials chart (all four views) and the sex scatter have wide copies; portrait charts
   without one are capped at 82vh on desktop. Interactive charts draw landscape at ≥700px wide.
-- The overview is kept clean at the user's request (v16): each section shows only its title (a link to
-  the topic page, with "Open page →" on the same line) and its charts. No findings, chart captions,
+- The overview is kept clean at the user's request (v16): each topic shows its question, the lead page's main chart and, under
+  it, "Open page →". No section title between question and chart (v170: "double titles"), so the chart's own title must say
+  what it is (ME/CFS, the funder). No findings, chart captions,
   README links, data files, earlier versions or subsection links; those are on the topic pages. PNG
   charts show without their caption card, and the explanation lines inside interactive fragments
   (`bvr-sub`, `fnd-sub`, `fnd-note`, `py-sub`, `pme-lede`, `hint`) are hidden by CSS under `.overview`.
@@ -78,19 +80,38 @@
 - Don't retell the chart in the text (v142, user's request; opening texts and texts between panels): no lists of values or
   peaks the reader can see in the graph. Say why it matters, how to read it and the main point, with one or two key numbers
   at most, for the same period as the chart's labels. Typed numbers need a check after a data change.
-- Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
-  user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
-  accent colour.
+- Brand (v169, user's request): the overview's only header is "How To Solve A Disease?" (`"subtitle"` in `catalog.json`; its
+  question mark takes the accent colour), on one line at every width, with `"tagline"` under it ("Data and graphs on ME/CFS,
+  Long Covid, and 173 other diseases") and the blog button beside that. "Data & Graphs" (`"title"`) remains in page
+  titles and link previews.
 - Blog links (v43): the blog is the Substack (https://viralpersistence.substack.com/; siebepersists.substack.com is only the
-  user's profile), linked through `"blog"` in `catalog.json` = https://www.howtosolveadisease.org/, which redirects there. "How To Solve A Disease?" under the title links to it, and a
-  small "Read the blog →" button with a mint outline (v45, chosen from six options) sits on the same line, right after it (v44, user's request; "Blog →" below 520px
-  wide so it stays on that line on phones). Topic pages have "Blog →" at the right of the "← All topics"
-  row and the small Substack name links there too; every footer has "Blog: How To Solve A Disease?". Blog links open
+  user's profile), linked through `"blog"` in `catalog.json` = https://www.howtosolveadisease.org/, which redirects there. The
+  overview has a "Read the blog →" button with a mint outline ("Blog →" on phones); the user wants it kept (v169). Topic pages have "Blog →" at the right of the "← All topics"
+  row; every footer has "Blog: How To Solve A Disease?". Blog links open
   in the same tab (one site with the blog), except in the artifact copy. The user plans to move to their own domain
   (blog at www.howtosolveadisease.org on Substack, this site at data.howtosolveadisease.org on Vercel; done in v56).
 - Header in two columns from 820px wide (v89, user's request: it sat on the left while the chart below spans the page):
   title, blog line and byline on the left (`.hero-l`), the country link at the right, level with the byline; the title
   and blog line shrink with the screen on tablets so the title stays on one line; the country list opens over the page.
+- Overview on phones (≤560px, v168–v170, user's request: the first screen showed no data, then "still a little cluttered"):
+  one-line title, subtitle with the Blog button beside it, one slim country row with "Others", the byline and date in the
+  footer, the contents bar fixed and shown only once the header has scrolled away (`.toc.show`). CSS block in `COUNTRY_CSS`
+  (`.ph-only` / `.ph-no` for texts).
+- Too many options on panels (user, v169–v170: wants it cleaner without hiding choices behind a button). The papers-vs-burden
+  scatterplot has its choices as words in its title: "Papers ▾ vs disease burden, all countries ▾" (`.bvr-w`, `popup()`), and
+  above the plot what the vertical axis counts and Log / Linear (`.bvr-axr`). The burden switch shows only with a country
+  picked. No zoom buttons: linear opens at 4× (`start` in `plotZoom.view`) with a "Show all" button; tapping Linear again goes
+  back to 4×. Downloads use the plain title (`data-title`). On the overview the legend sits under the plot with shorter names
+  (`SHORT`) and no trend line choice (that is on the topic page).
+- Same pattern elsewhere (v171, the user liked it): the shortfall list, the NIH / Horizon Europe scatterplot and its list
+  ("NIH ▾ funding vs US burden ▾"; linear opens at 4× with "Show all"), Ratio / Absolute as plain words above the axis, legends
+  under the scatterplots on every page. PNG charts show no second title or file path under the image, panels no second
+  source line, the licence text in the footer is folded (`#licence` links open it), and topic pages name only "How To Solve A
+  Disease?" at the top (links to the overview).
+- Country pages are calmer (v171, user's request): no "At a glance", no child figure per severity level, one line for share and
+  range. The square download keeps everything (`.cp-sq` = square only, `.cp-pg` = page only). The ME/CFS-papers-by-country
+  and R&D panels became picture cards under "Compare countries"; they open their page on that country (`?c=NL`, `OPEN_ON`).
+  Subtitle of the scatterplot only when there is something to warn about; no trend line choice.
 - Under the overview header: "By Siebe Rozendal" with links to X and LinkedIn (from `"author"` in `catalog.json`)
   and "Last updated" (the build date).
 - Contents (v19): one slim bar under the header, sticky while scrolling and collapsed by default, in
@@ -164,6 +185,7 @@
   line (v58). The scatter plots' own exporters do the same since v157: title, source and credit are fitted to the image's
   width by `dlTitle()`, `dlWrap()` and `dlFoot()` in the page script; use these in any new exporter. The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
+- Linear view opens at 4× (v169, user's request), on the NIH / Horizon Europe scatterplot too (v171).
 - Scatter plot zoom (v103, user's request): every scatter plot (papers / trials vs burden, NIH / Horizon Europe funding vs
   burden, R&D output vs budget) zooms with the mouse wheel or a trackpad pinch over the plot and with a two-finger pinch on
   phones; a mouse drag (or moving the two fingers) pans; "Reset zoom" (top left of the plot) or a double-click goes back.
@@ -285,9 +307,9 @@
   JSON's rows) for the scatterplot. Trial filters accept plural condition names (Filariases, Cholelithiases, Fibroses;
   v125). `build_data.py` and `fetch_per_year.py` take their date from PULL_DATE (default today, which refetches
   everything): run them with PULL_DATE=2026-12-17.
-- Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
+- Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials choice (`#bvr-what`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
-  Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
+  Trials have no country split, so the country picker and burden switch hide in trials view; country pages show papers only (the word can't be tapped).
   The card takes the full width, also on the overview on desktop (v88); on desktop the plot is landscape and at most
   the screen height minus 380px (at least 440px), so the whole card fits on screen.
 - Papers by country (`burden_countries/`, no fragment of its own since v52): whole counting by PubMed affiliation for 25
@@ -416,8 +438,7 @@
   colours yellow, orange, red, dark red `#7a2030` (`SEV_COL`); long COVID mint, darker = more limited (`LIM_COL`);
   Euler diagrams ME/CFS orange, long COVID mint. Children: the model's first age band (`u15` in the model output,
   added 2026-12-08 without changing any other number); then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
-  model, then the topic pages' own panels opened on the country via `window.PAGE_COUNTRY` (120-disease papers scatter,
-  ME/CFS papers by country, R&D bars on % of GDP) and the funding-over-time PNG for US/NL (with its landscape copy
+  model, then the papers-vs-burden scatterplot opened on the country via `window.PAGE_COUNTRY` and the funding-over-time PNG for US/NL (with its landscape copy
   from 800px, v92). The US page shows the NIH funding-vs-burden scatter (US burden) instead of the papers scatter (v92,
   user's request). The user's term is
   "post-COVID ME". The model is cited as "Rozendal, 2026. ME/CFS burden model." (see "Model citation" below).
@@ -544,11 +565,11 @@
 - The intro says why the user looked (v162, their request): the ME/CFS guidance is an outdated 2014 draft without useful endpoints, linked to their
   post on X. Findings can hold links since v162: `[text](https://...)` (`MD_LINK`).
 
-## Post-mortem brain research (v170, 2027-01-01)
+## Post-mortem brain research (on `main` since v172, 2027-01-01)
 - `brain_studies/`, section `brain-studies` under "What kind of research?": post-mortem brain studies for 17 diseases (PubMed hits x the share that
   counts in a labelled sample), donors in the NIH NeuroBioBank and the Netherlands Brain Bank, and a list of every ME/CFS report found
   (`mecfs_brains.csv`, shown by `mecfs_interactive.html`, classes `bst-`). The plan was committed before the papers were read.
-- v171 (user's request): say "neurological disease", not "brain disease", and that ME/CFS may or may not be one. Charts group the diseases as often
+- User's request: say "neurological disease", not "brain disease", and that ME/CFS may or may not be one. Charts group the diseases as often
   fatal (at least 20 deaths a year per 1,000 patients, `analyse.py`) / usually not fatal.
 - Update when the Amsterdam group's ME/CFS paper comes out (manuscript in review, late 2026) or the Dutch bank's next yearly report. Totals in the texts
   ("about 20 donors", "18 to 21 people", "at most six") are typed.
