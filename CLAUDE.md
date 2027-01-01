@@ -451,12 +451,6 @@
   sources and the new "Changes" list (update it with every model or page change) are folded. YLD and YLL shown apart.
   Rerunning `me_model.py` must leave every earlier number unchanged (it did on 2026-12-08: only keys were added).
 
-## All long COVID, route 2 (2026-12-19, not on the page yet)
-- `me_model.py` has a second all-long-COVID route from controlled cohorts (infections x risk above the uninfected x
-  share still ill; own generator, seed 20260823; output `lc.route2`). Method, sources and results in
-  `global_burden/README.md`. The page still shows route 1 only; ask the user before putting route 2 (or the geometric
-  mean of both) on the page, since it changes the headline long COVID numbers, country pages and 2040.
-
 - Disability weights (v150, user's request: "helps to put things in context"; `disability_weights/`, section
   `disability-weights`, topic "How many people have it?"): a list of the 173 diseases plus ME/CFS and long COVID, with the
   lightest to heaviest health state as a line and the average patient (YLDs ÷ people living with it) as a dot; tap a row for
@@ -464,6 +458,12 @@
   and WHO's copy of the weights has errors (README). ME/CFS and the long COVID average come from the newest model output, so
   re-run `build.py` after a model run. The user asked to make clear that these are assumed (v151): open dots, a dashed line
   for ME/CFS, an "assumed" tag in the row, legend and caveat. A new disease on the page needs a line in `SEQ`.
+
+## All long COVID, route 2 (2026-12-19, not on the page yet)
+- `me_model.py` has a second all-long-COVID route from controlled cohorts (infections x risk above the uninfected x
+  share still ill; own generator, seed 20260823; output `lc.route2`). Method, sources and results in
+  `global_burden/README.md`. The page still shows route 1 only; ask the user before putting route 2 (or the geometric
+  mean of both) on the page, since it changes the headline long COVID numbers, country pages and 2040.
 
 ## Reporting results (user's request, 2026-12-17)
 - The user wants accuracy, not a narrative that ME/CFS is the most neglected disease. Don't lead summaries, findings or
