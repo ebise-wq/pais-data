@@ -406,7 +406,7 @@
   the number under 15; placed by `CP_BAR_JS`, which reruns on resize and uses a smaller font if labels would touch),
   then "Children under 15: N (1 in M)"; papers shortfall as one dashed bar (what its burden warrants) with the published
   part filled; and in the last corner money (bars ME/CFS vs long COVID, per patient, R&D % of GDP) where there is a
-  money figure (US, NL), else "Disease burden, 2026": DALYs of both together (`both_daly`) with a small Euler diagram
+  money figure (US, NL; the current year, or the newest year with an ME/CFS figure: v167, user's request, as budgets are set the year before), else "Disease burden, 2026": DALYs of both together (`both_daly`) with a small Euler diagram
   in DALYs, its lines matching the papers block so the square lines up. v126 (user's request: readable from a distance and in the link
   preview): the four block headers (`.cp-l`, "People with ME/CFS", "Research papers, 2021–2025", ...) are semibold ink
   in the display font, 1.1rem on the page and 1.6rem in the square; the link preview leaves out "At a glance, 2026"
@@ -505,6 +505,7 @@
   v111: remaining texts brought up to date (by-country finding with the 176 numbers, without a rank; Horizon Europe texts
   say its labels cover the first 120 diseases). Horizon Europe is not relabelled for the 56 added diseases (user,
   2026-12-18: too costly in tokens); its view stays on 120 diseases plus ME/CFS.
+  The per-year page is `papers-and-trials-per-year` since v166 (user: "sources" had nothing to do with its content).
   The section id is `research-vs-burden` since v158 (user's request; before: `burden-120`). To rename a page: change its `"id"`, put
   the old one in `"old_ids"` (the build writes a redirect page), add a permanent redirect to `docs/vercel.json`, and
   `git mv` its pictures in `docs/thumbs/` and `docs/previews/`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
