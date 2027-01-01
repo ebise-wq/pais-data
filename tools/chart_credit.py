@@ -9,7 +9,10 @@ everything already drawn moves up. Call it last, just before save().
 Scripts run from the repo root (python3 -I folder/script.py), so they import this with
 sys.path.insert(0, "tools"). The page builds the same credit from catalog.json ("author" and "subtitle").
 """
+import re
+
 from matplotlib.lines import Line2D
+from matplotlib.text import Text
 
 NAME, PUB, LICENCE = "Siebe Rozendal", "How To Solve A Disease?", "CC BY 4.0"
 INK, MINT, MUTED = "#e9efe9", "#9fd8b5", "#a7bdb2"
@@ -20,6 +23,9 @@ SIZE = 12        # credit font size (pt); the source lines are 9.5-10.5
 
 
 def add_credit(fig, version):
+    for t in fig.findobj(Text):   # the user's spelling (2026-12-23); the data keep the label "Long COVID"
+        if re.search(r"[Ll]ong COVID", t.get_text()):
+            t.set_text(re.sub(r"[Ll]ong COVID", "Long Covid", t.get_text()))
     h, w = fig.get_figheight(), fig.get_figwidth()
     src = min(fig.texts, key=lambda t: t.get_position()[1])
     x0 = src.get_position()[0]

@@ -54,7 +54,13 @@ def rows():
     P = [r for r in csv.DictReader(open(LABELS)) if r["labels"]]
     for p in P:
         p["L"] = p["labels"].split("; "); p["eur"] = float(p["eu_contribution_eur"])
-    bvr = json.load(open(nih.BVR))["rows"]
+    # only the diseases the projects were labelled with (the first 120): one added to the site later has no label, which
+    # is not the same as no project
+    asked = {r["label"] for r in csv.DictReader(open(os.path.join(ROOT, "expanded", "burden_vs_research_expanded_2021-2025.csv")))}
+    bvr = [b for b in json.load(open(nih.BVR))["rows"] if b["label"] in asked or b["label"] in GROUPS]
+    gone = asked - {b["label"] for b in bvr}
+    if gone:
+        print("labelled but not on the site:", sorted(gone))
     out = []
     for b in bvr:
         cover, kind = GROUPS.get(b["label"], ([b["label"]], "g" if b["gh"] else "c"))

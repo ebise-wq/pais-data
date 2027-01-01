@@ -38,7 +38,7 @@ year,funder,disease,amount_m,currency,eur_m,eur_per_resident,grants_budget_m,pct
 2026,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,0,ZonMw budget
 2026,nl,long_covid,9.1,EUR,9.1,0.5072,611.65,1.4878,0,ZonMw budget
 2027,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,1,"ZonMw budget, later year"
-2027,nl,long_covid,3.6,EUR,3.6,0.2007,611.65,0.5886,1,"ZonMw budget, later year"
+2027,nl,long_covid,4.52,EUR,4.52,0.252,611.65,0.739,1,"ZonMw budget, later year"
 2028,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,1,"ZonMw budget, later year"
 2028,nl,long_covid,0.5,EUR,0.5,0.0279,611.65,0.0817,1,"ZonMw budget, later year"
 2029,nl,mecfs,3.2,EUR,3.2,0.1784,611.65,0.5232,1,"ZonMw budget, later year"
@@ -64,10 +64,10 @@ year,funder,disease,amount_m,currency,eur_m,eur_per_resident,grants_budget_m,pct
 2026,eu,mecfs,1.343,EUR,1.343,0.003,2500,0.0537,0,"CORDIS grants, spread over project dates"
 2026,eu,long_covid,5.454,EUR,5.454,0.0121,2500,0.2182,0,"CORDIS grants, spread over project dates"
 2027,eu,mecfs,2.26,EUR,2.26,0.005,2500,0.0904,1,"CORDIS grants, spread over project dates"
-2027,eu,long_covid,5.423,EUR,5.423,0.0121,2500,0.2169,1,"CORDIS grants, spread over project dates"
+2027,eu,long_covid,6.154,EUR,6.154,0.0137,2500,0.2462,1,"CORDIS grants, spread over project dates"
 2028,eu,mecfs,2.266,EUR,2.266,0.005,2500,0.0907,1,"CORDIS grants, spread over project dates"
-2028,eu,long_covid,2.265,EUR,2.265,0.005,2500,0.0906,1,"CORDIS grants, spread over project dates"
+2028,eu,long_covid,3.066,EUR,3.066,0.0068,2500,0.1226,1,"CORDIS grants, spread over project dates"
 2029,eu,mecfs,2.021,EUR,2.021,0.0045,2500,0.0808,1,"CORDIS grants, spread over project dates"
-2029,eu,long_covid,1.978,EUR,1.978,0.0044,2500,0.0791,1,"CORDIS grants, spread over project dates"
+2029,eu,long_covid,2.777,EUR,2.777,0.0062,2500,0.1111,1,"CORDIS grants, spread over project dates"
 2030,eu,mecfs,0.94,EUR,0.94,0.0021,2500,0.0376,1,"CORDIS grants, spread over project dates"
-2030,eu,long_covid,1.978,EUR,1.978,0.0044,2500,0.0791,1,"CORDIS grants, spread over project dates"
+2030,eu,long_covid,2.777,EUR,2.777,0.0062,2500,0.1111,1,"CORDIS grants, spread over project dates"

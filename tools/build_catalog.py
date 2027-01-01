@@ -37,12 +37,20 @@ CAT = json.load(open("catalog.json"))
 REPO, BRANCH = CAT["repo"], CAT["branch"]
 BLOB = f"https://github.com/{REPO}/blob/{BRANCH}/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/"
-TREE = f"https://github.com/{REPO}/tree/{BRANCH}/"
+TREE = f"https://github.com/{REPO}"   # not .../tree/main/: GitHub answers that with an error (400)
 SITE = CAT["site"]
 # File types that count as outputs. Anything with these extensions must be in the catalog.
 OUTPUT_EXT = (".png", ".svg", ".csv", ".json", ".gz", ".txt")
 NOT_OUTPUTS = {"catalog.json", "LICENSE", "vercel.json"}
 NOT_OUTPUT_DIRS = ("tools/", "docs/", ".claude/", ".github/")
+
+
+# The research-vs-burden numbers as one plain CSV, remade from the page's own data on every build (v160).
+import importlib.util
+_x = importlib.util.spec_from_file_location("export_table", os.path.join("expanded", "export_table.py"))
+export_table = importlib.util.module_from_spec(_x)
+_x.loader.exec_module(export_table)
+RVB = export_table.build(write="--check" not in sys.argv)
 
 
 def git_date(paths):
@@ -194,7 +202,7 @@ for s in (u for sec in sections for u in units(sec)):
         ov = s["interactive"].get("overview")
         for f in [s["interactive"]["html"], *data_paths(s["interactive"]),
                   *([ov["html"]] if isinstance(ov, dict) else [])]:
-            if not os.path.exists(f):
+            if not (glob.glob(f) if "*" in f else os.path.exists(f)):
                 sys.exit(f"Missing interactive file in catalog.json: {f}")
     for r in [s["readme"], *s.get("extra_readmes", [])]:
         if not os.path.exists(r):
@@ -265,6 +273,45 @@ def model_link():
     return page_link("global-burden", e(MODEL_CITE), "cite")
 
 
+def profile_row(iso):
+    with open(os.path.join("country", "country_profiles.csv"), newline="") as f:
+        row = next(r for r in csv.DictReader(f) if r["iso2"] == iso)
+    def num(v):
+        try:
+            return float(v) if any(c in v for c in ".eE") else int(v)
+        except ValueError:
+            return v
+    return {k: num(v) for k, v in row.items()}
+
+
+def rvb_table():
+    """The folded data table on the research-vs-burden page as plain HTML, for readers without scripts (AI agents, some
+    crawlers; v160). The page's script redraws it with the same numbers when the reader picks another trend line:
+    keep the columns and rounding the same as table() in expanded/burden_interactive.html."""
+    def sig(v, n=2):
+        return f"{float(f'{v:.{n}g}'):g}"
+
+    def dalys(v):
+        return sig(v / 1e6, 3 if v >= 1e7 else 2) + "M" if v >= 1e6 else f"{v / 1e3:.0f}k" if v >= 1e3 else f"{v:.0f}"
+
+    def num(v):
+        return f"{math.floor(v + 0.5):,}" if v >= 100 else sig(v)   # halves up, as in the browser
+
+    def times(v):
+        return (f"{v:.0f}" if v >= 10 else f"{v:.1f}" if v >= 1 else "<0.01" if v < 0.01 else sig(v)) + "×"
+    head = ["Disease or group", "Group", "Disease burden (DALYs)", "Papers/yr", "Shortfall", "Rank", "Trials/yr", "Shortfall", "Rank"]
+    out = ["<tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>"]
+    for r in RVB:
+        cells = [e(r["category"]) + (" (mainly low-income regions)" if r["mainly_low_income_regions"] == "yes" else ""),
+                 dalys(r["burden_dalys"])]
+        for m in export_table.METRICS:
+            cells += ([num(r[f"{m}_per_year"]), times(r[f"{m}_shortfall_ratio"]), str(r[f"{m}_shortfall_rank"])]
+                      if f"{m}_per_year" in r else ["–"] * 3)
+        out.append(f"<tr><td>{e(r['disease'])}</td>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    out.append('<tr><td colspan="9">Against the trend of common worldwide diseases.</td></tr>')
+    return "\n".join(out)
+
+
 def fill_credit(frag):
     # <!-- include:path --> puts a shared file in place (the global burden flowchart, on the model page and the overview)
     frag = re.sub(r"<!-- include:([\w./-]+) -->", lambda m: open(m.group(1)).read(), frag)
@@ -272,23 +319,95 @@ def fill_credit(frag):
     # a fix" card, on the 173-disease page and on its own page)
     frag = re.sub(r"__JSON\(([\w./-]+)\)__", lambda m: json.dumps(json.load(open(m.group(1))), separators=(",", ":"),
                                                                  ensure_ascii=False).replace("</", "<\\/"), frag)
+    # __ROWS(path|a,b.c)__ puts picked fields of a JSON file's "rows" in place, as lists (a light copy for one chart)
+    def picked(m):
+        out = []
+        for r in json.load(open(m.group(1)))["rows"]:
+            vals = []
+            for key in m.group(2).split(","):
+                v = r
+                for part in key.split("."):
+                    v = v.get(part) if isinstance(v, dict) else None
+                vals.append(v)
+            out.append(vals)
+        return json.dumps(out, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    frag = re.sub(r"__ROWS\(([\w./-]+)\|([\w.,]+)\)__", picked, frag)
+    # __CARD(id)__ puts that page's picture card in place, so a fragment can point to another page
+    frag = re.sub(r"__CARD\(([\w-]+)\)__", lambda m: thumb_card(SEC[m.group(1)]), frag)
+    if "__RVB_TABLE__" in frag:
+        frag = frag.replace("__RVB_TABLE__", rvb_table())
+    # __PROFILE(NL)__ puts a country's row of country/country_profiles.csv in place (numbers as numbers), so a fragment
+    # takes the burden model's national figures (the PAIS burden diagram uses the Netherlands)
+    frag = re.sub(r"__PROFILE\((\w\w)\)__", lambda m: json.dumps(profile_row(m.group(1)), separators=(",", ":")), frag)
     return (frag.replace("__CREDIT__", CREDIT_HTML).replace("__MODEL__", model_link())
             .replace("__MODEL_URL__", page_href("global-burden")))
 
 
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")   # in findings (v162)
+
+
 def finding_html(t):
-    """*text* is shown bold (the user's emphasis); the model citation becomes a link."""
+    """*text* is shown bold (the user's emphasis), [text](https://...) as a link; the model citation becomes a link."""
     h = re.sub(r"\*([^*]+)\*", r"<strong>\1</strong>", e(t))
+    h = MD_LINK.sub(lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noopener">{m.group(1)}</a>', h)
     return h.replace(e(MODEL_CITE), model_link())
 
 
-def plain(t):
-    """Finding without the *emphasis* marks, for meta descriptions and JSON-LD."""
-    return t.replace("*", "")
+def paras(s):
+    """A section's finding as a list of paragraphs (v137); a hidden section may still have one string."""
+    f = s["finding"]
+    return [f] if isinstance(f, str) else f
+
+
+def plain(s):
+    """A section's finding without the *emphasis* marks and link addresses, for meta descriptions and JSON-LD."""
+    return MD_LINK.sub(r"\1", " ".join(paras(s)).replace("*", ""))
+
+
+def intro_html(s):
+    """The text above a page's charts (v137, user's choice "B: Short"): a few short paragraphs, then the method ("how":
+    [[label, text], ...]) and the README links folded under "How this was counted"."""
+    ps = "".join(f'<p{" class=\"lead\"" if i == 0 else ""}>{finding_html(t)}</p>' for i, t in enumerate(paras(s)))
+    how = "".join(f"<li><b>{e(a)}:</b> {finding_html(t)}</li>" for a, t in s.get("how", []))
+    how = f"<ul>{how}</ul>" if how else ""
+    return (f'<div class="finding">{ps}</div>\n    <div class="qa"><details><summary>How this was counted</summary>{how}'
+            f'<p class="full">Full method: {readme_links(s)}</p></details></div>')
+
+
+def intro_md(s):
+    md = lambda t: re.sub(r"\*([^*]+)\*", r"**\1**", t)
+    out = []
+    for t in paras(s):
+        out += [md(t), ""]
+    return out + [f"- {a}: {md(t)}" for a, t in s.get("how", [])] + ([""] if s.get("how") else [])
+
+
+# On a Vercel preview of a branch, charts load from that branch instead of main, so new and redrawn PNGs show before the
+# merge (v162, user's report). The build writes in the branch it ran on; if an image is not there (any more), main's is
+# used. Does nothing on the real site. Must come before the page script, which reads these addresses.
+_branch = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
+PREVIEW_JS = "" if _branch in ("", BRANCH) else """<script>
+(function () {
+  if (!/^pais-data-git-(?!main-).*\\.vercel\\.app$/.test(location.hostname)) return;
+  var M = __MAIN__, B = __BRANCH__;
+  function swap(el, a, b) {
+    [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
+  }
+  document.querySelectorAll("main *").forEach(function (el) { swap(el, M, B); });
+  addEventListener("error", function (ev) {
+    var i = ev.target;
+    if (i.tagName !== "IMG" || (i.currentSrc || i.src).indexOf(B) < 0) return;
+    if (i.parentNode.tagName === "PICTURE") i.parentNode.querySelectorAll("source").forEach(function (s) { swap(s, B, M); });
+    swap(i, B, M);
+  }, true);
+})();
+</script>
+""".replace("__MAIN__", json.dumps(RAW)).replace(
+    "__BRANCH__", json.dumps(f"https://raw.githubusercontent.com/{REPO}/{_branch}/"))
 
 
 def page_script():
-    return (SCRIPT.replace("__MODEL_HREF__", json.dumps(page_href("global-burden")))
+    return (("" if PAGE_BASE else PREVIEW_JS) + SCRIPT.replace("__MODEL_HREF__", json.dumps(page_href("global-burden")))
             .replace("__MODEL_EXT__", "true" if PAGE_BASE else "false"))
 
 
@@ -297,7 +416,7 @@ def licence_html():
     return f"""<div class="licence" id="licence">
     <p><b>Using these charts.</b> Charts, text and tables here are {link(CC_BY, "CC BY 4.0")}. You can share,
     copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
-    conditions: credit &ldquo;{e(CAT["author"]["name"])} · {e(PUB)}&rdquo; with a link to {link(CAT["site"], "this site")},
+    conditions: give credit with the name {e(CAT["author"]["name"])} or a link to {link(CAT["site"], "this site")} (either is enough),
     and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
     the work as your own, is not allowed.</p>
     <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
@@ -350,11 +469,17 @@ def chart_id(c):
     return "c-" + os.path.splitext(os.path.basename(c["file"]))[0]
 
 
+def script_links(scripts, label=None):
+    """One link per script: "script" in catalog.json can name several, separated by commas."""
+    names = [x.strip() for x in scripts.split(",")]
+    return ", ".join(link(BLOB + n, e(label or n) if len(names) == 1 or not label else e(os.path.basename(n))) for n in names)
+
+
 def chart_card(c, bare=False, wide_ok=False):
     """A chart with its title, caption and links; bare=True (overview) shows the image and switches only.
     wide_ok: the overview's main chart, which also uses its landscape copy on desktop."""
     f = c["file"]
-    script = link(BLOB + c["script"], "Script") if c.get("script") else ""
+    script = script_links(c["script"], "Script") if c.get("script") else ""
     solid = c.get("solid")
     wide = c.get("wide") and (not bare or wide_ok)   # landscape copies on desktop topic pages
     solid_link = link(RAW + solid_of(f), "Solid background", "solid") if solid else ""
@@ -421,7 +546,7 @@ def data_row(d):
         name = f'<span class="fname">{e(os.path.basename(d["file"]))}</span>'
         actions = "".join(link(RAW + f, e(os.path.basename(f))) for f in files)
     folder = os.path.dirname(files[0]) + "/"
-    script = f' · made by {link(BLOB + d["script"], e(d["script"]))}' if d.get("script") else ""
+    script = f' · made by {script_links(d["script"])}' if d.get("script") else ""
     return f"""
         <li class="data">
           <div class="data-main">
@@ -434,7 +559,14 @@ def data_row(d):
 
 
 def load_data(path):
-    """JSON as is; CSV as a list of row objects, with numbers parsed and blanks as null."""
+    """JSON as is; CSV as a list of row objects, with numbers parsed and blanks as null.
+    A path with * means the newest file (by the date in its name), e.g. global_burden/pais_draws_*.json,
+    so a page follows a model rerun without editing catalog.json."""
+    if "*" in path:
+        found = sorted(glob.glob(path))
+        if not found:
+            sys.exit(f"No file matches {path}")
+        path = found[-1]
     if not path.endswith(".csv"):
         return json.load(open(path))
 
@@ -527,10 +659,9 @@ def section_html(s, page=False):
     parts = [f"""
   <section id="{e(s['id'])}">
     <header class="sec-head">
-      {title_html_of(s['title'])}
-      <div class="sec-links"><span>Notes:</span>{readme_links(s)}</div>
+      {title_html_of(s['title'], "h1")}
     </header>
-    {author_note_html(s)}<p class="finding">{finding_html(s['finding'])}</p>"""]
+    {author_note_html(s)}{intro_html(s)}"""]
     fh = files_html(s)
     if s.get("interactive"):
         # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
@@ -541,9 +672,8 @@ def section_html(s, page=False):
         parts.append(f"""    <div class="subsec" id="{e(sub['id'])}">
     <header class="sec-head">
       {title_html_of(sub['title'], "h3")}
-      <div class="sec-links"><span>Notes:</span>{readme_links(sub)}</div>
     </header>
-    <p class="finding">{finding_html(sub['finding'])}</p>""")
+    {intro_html(sub)}""")
         parts += files_html(sub)
         parts.append("    </div>")
     parts.append("  </section>")
@@ -718,16 +848,16 @@ SITE_LD = {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], 
 
 def topic_ld(s):
     """A topic page with data files is a schema.org Dataset (Google Dataset Search reads these); without, a WebPage."""
-    files = [f for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
-    base = {"name": s["title"], "description": plain(s["finding"]), "url": SITE + f"{s['id']}.html", "author": PERSON,
+    files = [(f, d) for u in units(s) for d in u.get("data", []) if not d.get("old") and not d.get("hidden") for f in d["files"]]
+    base = {"name": s["title"], "description": plain(s), "url": SITE + f"{s['id']}.html", "author": PERSON,
             "isPartOf": {"@type": "WebSite", "name": CAT["title"] + " · " + CAT["subtitle"], "url": SITE}}
     if not files:
         return {"@type": "WebPage", **base}
     fmt = {".csv": "text/csv", ".json": "application/json", ".tsv": "text/tab-separated-values"}
     return {"@type": "Dataset", **base, "creator": PERSON, "license": "https://creativecommons.org/licenses/by/4.0/",
             "isAccessibleForFree": True, "dateModified": built,
-            "distribution": [{"@type": "DataDownload", "name": os.path.basename(f), "contentUrl": RAW + f,
-                              "encodingFormat": fmt.get(os.path.splitext(f)[1], "application/octet-stream")} for f in files]}
+            "distribution": [{"@type": "DataDownload", "name": os.path.basename(f), "description": d["about"], "contentUrl": RAW + f,
+                              "encodingFormat": fmt.get(os.path.splitext(f)[1], "application/octet-stream")} for f, d in files]}
 
 
 # Link-preview title. Signal shows at most two title lines beside the image and the description below it, so
@@ -935,6 +1065,7 @@ STYLE = """<style>
      --ocean and --sunset keep their names but are now mint and peach. */
   --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
   --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --soft: #b3c6bc; --soft-2: #c2d1c9; --strong: #d8e3dc;  /* running text, first lines, bold in running text (v137) */
   --ocean: #9fd8b5; --sunset: #f2b880;
   --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -1101,7 +1232,7 @@ footer .stats { font-variant-numeric: tabular-nums; }
 main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
 section { display: grid; gap: 1.25rem; min-width: 0; }
 .sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-head h1, .sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
 section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .sec-head { position: relative; }
@@ -1116,7 +1247,31 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
-.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+/* Page text (v137, user's request): soft grey-green instead of near-white, short paragraphs, the method folded away.
+   .qa: a list of questions that open (the method, the caveats inside the fragments). */
+.finding { max-width: 66ch; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.finding p { margin: 0; }
+.finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
+.finding strong, .qa b { font-weight: 600; color: var(--strong); }
+/* A short text between two panels that introduces the next one (v140, user's request): on the page, never in a panel */
+.bridge { margin-top: 1.5rem; }
+.qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.finding + .qa { margin-top: -0.5rem; }
+.qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-child { border-bottom: 1px solid var(--line); }
+.qa summary { cursor: pointer; min-height: 44px; padding: 0.45rem 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ocean);
+  font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ""; flex: none; margin-left: 3px; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.qa details[open] > summary::before { transform: rotate(45deg); }
+.qa p { margin: 0 0 0.65rem; }
+.qa ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.qa li { margin-bottom: 0.4rem; }
+.qa li::marker { color: var(--ocean); }
+.qa .full { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.qa .full a + a { margin-left: 0.8rem; }
 .anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
@@ -1143,7 +1298,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
 a.fname:hover { color: var(--sunset); }
 .folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
-.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.data p { margin: 0; color: var(--soft); font-size: 0.95rem; }
 .meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
@@ -1349,6 +1504,39 @@ window.dlFonts = function () {
   }).catch(function () { return ""; });
   return window.dlFonts.p;
 };
+// Shared by the scatter plots' own exporters, so nothing runs off the right edge of a phone-width image.
+// dlWrap: text cut into lines no wider than w (the canvas font is already set).
+window.dlWrap = function (x, text, w) {
+  var out = [], cur = "";
+  text.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (cur && x.measureText(t).width > w) { out.push(cur); cur = wd; } else cur = t; });
+  out.push(cur); return out;
+};
+// dlTitle: the title a little smaller if that keeps it on one line (at least 20px), else at full size on more lines.
+window.dlTitle = function (x, text, w, size, font) {
+  var fits = function (f) { x.font = "700 " + f + "px " + font; return x.measureText(text).width <= w; }, f = size;
+  while (f > 20 && !fits(f)) f--;
+  if (!fits(f)) f = size;
+  x.font = "700 " + f + "px " + font;
+  return { size: f, lines: dlWrap(x, text, w), lh: Math.round(f * 1.2) };
+};
+// dlFoot: the source line (wrapped), a rule and the credit; "CC BY 4.0" takes its own line if the row is too wide.
+// h = the footer's height; draw(x, left, right, bottom).
+window.dlFoot = function (src, w, font) {
+  var m = document.createElement("canvas").getContext("2d"), parts = [["600", "#e9efe9", "Siebe Rozendal"], ["500", "#9fd8b5", "  ·  How To Solve A Disease?"], ["400", "#a7bdb2", "  ·  CC BY 4.0"]];
+  var size = function (f) { return parts.map(function (p) { m.font = p[0] + " " + f + "px " + font; return m.measureText(p[2]).width; }); };
+  m.font = "400 12.5px " + font;
+  var lines = dlWrap(m, src, w), cf = 15, cw = size(cf);
+  while (cw[0] + cw[1] > w && cf > 10) cw = size(--cf);
+  var ex = cw[0] + cw[1] + cw[2] > w ? 21 : 0;
+  return { h: 72 + ex + (lines.length - 1) * 16, draw: function (x, l, r, b) {
+    x.font = "400 12.5px " + font; x.fillStyle = "#7e978b";
+    lines.forEach(function (t, i) { x.fillText(t, l, b - 50 - ex - (lines.length - 1 - i) * 16); });
+    x.strokeStyle = "rgba(255,255,255,0.12)"; x.lineWidth = 1; x.beginPath(); x.moveTo(l, b - 40 - ex); x.lineTo(r, b - 40 - ex); x.stroke();
+    var cx = l;
+    parts.forEach(function (p, i) { var own = i === 2 && ex; x.font = p[0] + " " + cf + "px " + font; x.fillStyle = p[1];
+      x.fillText(own ? "CC BY 4.0" : p[2], own ? l : cx, b - 15 - (own ? 0 : ex)); cx += cw[i]; });
+  } };
+};
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
 // A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
@@ -1401,7 +1589,12 @@ window.srcHTML = function (t) {
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    var PAD = 24;
+    function headOf(width) {  // the header above the chart, fitted to its width
+      var m = document.createElement("canvas").getContext("2d"), t = title ? dlTitle(m, title, width, 27, FONT) : null;
+      m.font = "400 15px " + FONT; var s = sub ? dlWrap(m, sub, width) : [];
+      return { t: t, s: s, h: (t ? t.size + 9 + (t.lines.length - 1) * t.lh : 0) + (s.length ? 22 + (s.length - 1) * 20 : 0) + (t || s.length ? 8 : 0) };
+    }
     function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
       var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
       if (!src) return out;
@@ -1447,7 +1640,7 @@ window.srcHTML = function (t) {
           window.dispatchEvent(new Event("resize"));
           // second pass: charts that read --dl-extra grow by the height left over in the square
           ready = wait(450).then(function () {
-            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - headOf(root.offsetWidth).h - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
             if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
           });
         }
@@ -1455,7 +1648,7 @@ window.srcHTML = function (t) {
       };
       return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
     }).then(function (shot) {
-      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, hd = headOf(cw), head = hd.h, srcLines = srcWrap(cw);
       // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
       var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
         mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
@@ -1469,8 +1662,8 @@ window.srcHTML = function (t) {
       cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
       var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
       x.textBaseline = "alphabetic";
-      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
-      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      if (hd.t) { x.fillStyle = "#e9efe9"; x.font = "700 " + hd.t.size + "px " + FONT; hd.t.lines.forEach(function (l, i) { x.fillText(l, tx, ty + hd.t.size - 2 + i * hd.t.lh); }); ty += hd.t.size + 9 + (hd.t.lines.length - 1) * hd.t.lh; }
+      x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; hd.s.forEach(function (l, i) { x.fillText(l, tx, ty + 16 + i * 20); });
       x.drawImage(shot, ox, oy, cw, chh);
       var fy = (fmt === "square" ? oy + chh + foot : h);
       x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";
@@ -1736,8 +1929,60 @@ ANALYTICS = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]
              '<script defer src="/_vercel/insights/script.js"></script>')
 
 
+def llms_txt():
+    """docs/llms.txt (v160): a short guide for AI agents (llmstxt.org): what the site is, which file answers which question
+    (a data entry's "answers"), how to read and cite the numbers, then each page with its finding and data files. Files
+    are named by their address on GitHub; everything comes from catalog.json."""
+    shown = [d for sec in CAT["sections"] for s in units(sec) for d in s.get("data", []) if not d.get("old")]
+    out = [f"# {CAT['title']} · {CAT['subtitle']}", "", f"> {CAT['tagline']} By {CAT['author']['name']}. Page version {version}, "
+           f"built {built}.", "",
+           "The charts are drawn by scripts, so their numbers are not all in the page text. Take them from the data files below.", "",
+           "## Which file answers which question", ""]
+    out += [f"- {d['answers']} [{os.path.basename(f)}]({RAW + f})" for d in shown if d.get("answers") for f in d["files"]]
+    out += ["", "## How to read the numbers", "",
+            "- Shortfall = expected ÷ actual. The expected number comes from a trend line through many diseases. "
+            "10× means a tenth of what the trend line predicts. Below 1 means more than it predicts.",
+            "- The trend line describes what is usual, not what is right. Burden explains a bit under half of the differences "
+            "between diseases, so give the 90% range with a shortfall.",
+            "- Burden is in DALYs: years of healthy life lost to illness and early death.",
+            "- A shortfall does not always mean that research neglects a disease. Some have a cheap, proven fix that does not "
+            f"reach everyone: see {SITE}fix-exists.html",
+            "- The burden of ME/CFS and Long Covid comes from the author's own model, not from the Global Burden of Disease "
+            f"study: {SITE}global-burden.html",
+            "- Files under \"Earlier versions\" on a page are out of date and are not listed here.",
+            "", "## How to cite", "",
+            f"- The name {CAT['author']['name']} or a link to the page you used: either is enough.",
+            f"- For the ME/CFS burden model: {MODEL_CITE}",
+            f"- Charts, text and tables are CC BY 4.0; code is GPL-3.0. Data from GBD (IHME) and WHO ICTRP are for "
+            f"non-commercial use only. Code and methods: {TREE}", ""]
+    for t in topics:
+        out += [f"## {t['title']}", ""]
+        for sid in [t["lead"], *[i for i in t["sections"] if i != t["lead"]]]:
+            s = SEC[sid]
+            out += [f"### [{s['title']}]({SITE}{sid}.html)", "", plain(s), ""]
+            for u in units(s):
+                if u is not s:
+                    out += [f"{u['title']}: {plain(u)}", ""]
+                for d in u.get("data", []):
+                    if not d.get("old") and not d.get("hidden"):
+                        out += [f"- [{os.path.basename(f)}]({RAW + f}): {d['about']}" for f in d["files"][:1]]
+                if u.get("readme"):
+                    out += [f"- [Method: {u['readme']}]({BLOB}{u['readme']})", ""]
+    out += ["## ME/CFS and Long Covid by country", ""]
+    out += [f"- [{r['country']}]({SITE}country-{r['iso2'].lower()}.html)" for r in COUNTRIES]
+    return "\n".join(out) + "\n"
+
+
+def spell(t):
+    """The user's spelling, "Long Covid" (2026-12-23), in everything published. The data files and scripts keep the label
+    "Long COVID", which several of them use as a key; code and data on a page change together, so they still match.
+    Likewise "Sjögren's" (2026-12-25): the data keep "Sjogren's"."""
+    t = re.sub(r"\bSjogren", "Sjögren", t)
+    return re.sub(r"\b[Ll]ong COVID\b", "Long Covid", re.sub(r"\b[Ll]ong-COVID\b", "Long-Covid", t))
+
+
 def document(title, inner, path="", desc=None, ld=None):
-    return f"""<!doctype html>
+    return spell(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1750,7 +1995,7 @@ def document(title, inner, path="", desc=None, ld=None):
 {inner}
 </body>
 </html>
-"""
+""")
 
 
 # ---------- Topics on the overview, picture cards, and the "ME/CFS in <country>" pages (v82) ----------
@@ -2051,7 +2296,7 @@ def country_panel(r):
     src.append(("People", MODEL_CITE))  # last: the citation ends in a full stop
     source = " · ".join(f"{k}: {v}" for k, v in src)
     short = ", ".join(v for k, v in src)
-    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v2">
+    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v3">
     <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
     {"".join(blocks)}
@@ -2136,8 +2381,8 @@ def country_body(r):
     if iso == "US" and "nih-funding" in SEC:
         # The US page shows NIH funding against US burden instead of papers (v92, user's request)
         parts.append(f'  <section class="cp-frag">{CFRAG["nih-funding"]}</section>')
-    elif r.get("papers_gap") not in (None, "") and "burden-120" in SEC:
-        parts.append(f'  <section class="cp-frag">{CFRAG["burden-120"]}</section>')
+    elif r.get("papers_gap") not in (None, "") and "research-vs-burden" in SEC:
+        parts.append(f'  <section class="cp-frag">{CFRAG["research-vs-burden"]}</section>')
     if "mecfs-countries" in SEC:
         parts.append(f'  <section class="cp-frag">{CFRAG["mecfs-countries"]}</section>')
     if r.get("rnd_pct_gdp") not in (None, "") and "funding" in SEC:
@@ -2278,7 +2523,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
 .cp-grid { display: grid; gap: 1.6rem; }
 .cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
-.cp-l { font-size: 0.9rem; color: var(--muted); }
+.cp-l { font: 600 1.1rem/1.2 var(--f-display); color: var(--ink); letter-spacing: -0.005em; }
 .cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
 .cp-t { font-size: 0.95rem; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
@@ -2316,7 +2561,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
 .dl-sq .cp-big { font-size: 3rem; }
 .dl-sq .cp-t { font-size: 1.05rem; }
-.dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
+.dl-sq .cp-r { font-size: 0.98rem; }
+.dl-sq .cp-l { font-size: 1.6rem; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
 .cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
@@ -2349,8 +2595,16 @@ open("docs/index.html", "w").write(document(FULL_TITLE, body(), "", None, SITE_L
 pages = {"index.html"}
 for s in sections:
     open(f"docs/{s['id']}.html", "w").write(document(f"{s['title']} · {FULL_TITLE}", topic_body(s), f"{s['id']}.html",
-                                                    short_desc(plain(s["finding"])), topic_ld(s)))
+                                                    short_desc(plain(s)), topic_ld(s)))
     pages.add(f"{s['id']}.html")
+    for old in s.get("old_ids", []):  # earlier addresses of this page; keeps ?query and #part (docs/vercel.json redirects too)
+        target = f"{s['id']}.html"
+        open(f"docs/{old}.html", "w").write(
+            f'<!doctype html><meta charset="utf-8"><title>{e(s["title"])}</title>'
+            f'<script>location.replace("{target}" + location.search + location.hash)</script>'
+            f'<meta http-equiv="refresh" content="1; url={target}"><link rel="canonical" href="{SITE + target}">'
+            f'<p>Moved to <a href="{target}">{e(s["title"])}</a>.</p>\n')
+        pages.add(f"{old}.html")
     for sub in s.get("subsections", []):  # old topic pages of what is now a subsection
         target = f"{s['id']}.html#{sub['id']}"
         open(f"docs/{sub['id']}.html", "w").write(
@@ -2360,7 +2614,7 @@ for s in sections:
         pages.add(f"{sub['id']}.html")
 # Country pages: the 120-disease (US: NIH funding), ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
 # opened on the country through window.PAGE_COUNTRY.
-CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("burden-120", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
+CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("research-vs-burden", "mecfs-countries", "funding", "nih-funding") if sid in SEC}
 for r in COUNTRIES:
     path = f"country-{r['iso2'].lower()}.html"
     open(f"docs/{path}", "w").write(document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),
@@ -2371,6 +2625,15 @@ if COUNTRIES:
     open("docs/mycountry.html", "w").write(document(f"ME/CFS in your country · {FULL_TITLE}", mycountry_body(), "mycountry",
                                                     "ME/CFS and long COVID in your country: how many people have it, how much research there is, and how much money goes to it."))
     pages.add("mycountry.html")
+# Shown by Vercel for an address that doesn't exist; links are absolute because it can show at any depth.
+open("docs/404.html", "w").write(
+    re.sub(r'\n<link rel="canonical"[^>]*>\n<meta property="og:url"[^>]*>', '\n<meta name="robots" content="noindex">',
+           document(f"Page not found · {FULL_TITLE}", mycountry_body()
+                    .replace('href="index.html"', 'href="/"')
+                    .replace("<h1>ME/CFS in your country</h1>", "<h1>Page not found</h1>")
+                    .split('<p class="mc-msg"')[0]
+                    + '<p>This page doesn\'t exist, or has moved. <a href="/">See all topics →</a></p>\n</main>\n', "404.html")))
+pages.add("404.html")
 for old in glob.glob("docs/*.html"):  # pages of removed or hidden sections
     if os.path.basename(old) not in pages:
         os.remove(old)
@@ -2382,18 +2645,19 @@ open("docs/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{e(u)}</loc><lastmod>{built}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open("docs/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+open("docs/llms.txt", "w", encoding="utf-8").write(spell(llms_txt()))
 if "--fragment" in sys.argv:
     IMG_BASE, PAGE_BASE = "", SITE
     out = sys.argv[sys.argv.index("--fragment") + 1]
-    open(out, "w").write(f"{HEAD}\n{STYLE}\n{body()}\n")
+    open(out, "w").write(spell(f"{HEAD}\n{STYLE}\n{body()}\n"))
 
 
 # ---------- README section ----------
 def md_section(s, sub_of=None):
     if sub_of:
-        lines = [f"#### {s['title']}", "", s["finding"], "", f"Page: {SITE}{sub_of['id']}.html#{s['id']}", ""]
+        lines = [f"#### {s['title']}", "", *intro_md(s), f"Page: {SITE}{sub_of['id']}.html#{s['id']}", ""]
     else:
-        lines = [f"### {s['title']}", "", s["finding"], "", f"Page: {SITE}{s['id']}.html", ""]
+        lines = [f"### {s['title']}", "", *intro_md(s), f"Page: {SITE}{s['id']}.html", ""]
     charts = [c for c in s.get("charts", []) if not c.get("old")]
     if charts:
         lines.append(" ".join(f'<a href="{c["file"]}"><img src="{c["file"]}" width="260" alt="{c["title"]}"></a>'
@@ -2424,6 +2688,6 @@ if START not in readme or END not in readme:
 gen = (f"{START}\n<!-- Made by tools/build_catalog.py from catalog.json. Do not edit by hand. -->\n\n"
        + "\n".join(md_section(s) for s in sections) + END)
 head, rest = readme.split(START, 1)
-open("README.md", "w").write(head + gen + rest.split(END, 1)[1])
+open("README.md", "w").write(spell(head + gen + rest.split(END, 1)[1]))
 
 print(f"Wrote docs/index.html, {len(sections)} topic pages and README.md: {n_charts} charts, {n_data} data files, page v{version}.")

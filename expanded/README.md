@@ -34,6 +34,13 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
   needs the `cache/` pages, so it can only be re-run after `fetch.py`.
 - `analyse.py`: joins counts to GBD DALYs, adds the 13 original comparators and ME/CFS from
   `../analysis/plot_data_2021-2025.csv`, fits trends and draws the plots.
+- `export_table.py` → `research_vs_burden_2021-2025.csv`: the current numbers of the page as a plain table, one row per
+  disease or group, remade on every site build. `*_expected_per_year` is the trend of the common worldwide diseases at
+  that burden; `*_shortfall_ratio` = expected ÷ actual, with its 90% range (`_p5`, `_p95`); rank 1 = largest shortfall.
+  Trials are all interventional trials, weighted. Burden: GBD 2023 with its 95% range; for the ME/CFS and long COVID
+  groups the ME/CFS burden model (2026) with its 90% range. Measles has no trials figure.
+- The next two files are the earlier 120-disease analysis. Their shortfalls differ from the page; a few scripts still
+  read the disease list from the first.
 - `burden_vs_research_expanded_2021-2025.csv`: one row per disease. `*_trend` is the value of the
   120-disease trend at that disease's DALYs. `*_shortfall` = trend ÷ actual; above 1 means fewer
   papers or trials than the trend predicts. `papers_cleaned_per_year` and `trials_weighted_per_year`
@@ -43,8 +50,8 @@ Including them made ME/CFS look closer to the bottom of the ranking than it is.
 - `papers_vs_dalys_expanded.png`, `trials_vs_dalys_expanded.png`: static charts, now replaced on the
   catalog site by the interactive charts below.
 - `burden_interactive.html` + `burden_interactive_2021-2025.json`: interactive charts on the catalog site
-  (https://data.howtosolveadisease.org/burden-120.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
-  the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden; "A fix exists": own colour, yellow, hidden; v118), trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers-vs-burden scatterplot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
+  (https://data.howtosolveadisease.org/research-vs-burden.html): scatterplots with log/linear switch (Full / 4× / 8× zoom in
+  the linear view), category toggles (ME/CFS and long COVID: highlighted, blended, hidden; trend lines shown one at a time, a Papers / Trials switch (one card since v84), a country picker on the papers-vs-burden scatterplot (all countries: global burden; picking a country switches to its national burden, and a switch sets it back to global) (data
   from `../burden_countries/`), the list "Diseases ranked by shortfall" with 90% ranges, the ME/CFS shortfall per
   country, and download buttons (the papers and trials shortfall rankings are one list with a
   Papers / Trials switch). The per-disease counts, burden, groups and "mainly low-income regions"
@@ -106,6 +113,10 @@ Results (90% ranges add counting noise to burden uncertainty and the bootstrap; 
   all mainly low-income diseases measured against the all-120 trend (lymphatic filariasis 30×, cysticercosis 26×,
   measles 25×, ...); among the common worldwide diseases none falls further below.
 - Ranks are as before: the 120 and All ME/CFS among those 121, the other groups among the 120 + itself.
+  Since v163 (2026-12-31, user's request) Long COVID is ranked among the diseases too, like All ME/CFS, on the page and in
+  `research_vs_burden_2021-2025.csv` (175 rows ranked on papers), so every disease with a smaller shortfall than Long COVID
+  moved down one place. No shortfall changed. The two overlapping mixes (classic ME/CFS; long COVID + classic ME/CFS) stay
+  under "Other groups". The `rank` fields in `burden_interactive_2021-2025.json` keep the earlier rule; the page doesn't use them.
 - The tables below are the earlier analysis with one trend over all 120 (10.3× and 7.7×).
 
 ## Check: every named GBD disease (176 diseases, 2026-12-17, user's request)
@@ -364,19 +375,28 @@ related terms, trend value, shortfall with 90% range, rank):
 
 ## Diseases with a fix (v121, 2026-12-19, user's request)
 
-`fix_adjust.py` writes `fix_adjusted_2021-2025.json`, shown by `fix_card.html` on the 173-disease page and on its own page
-(`fix_page.html`, section `fix-exists`). For the 28 diseases with a cheap, proven fix listed in `match_check.FIX` (rule 8,
+Both shortfall lists on that page can show the ratio (predicted ÷ actual) or the absolute gap (actual − predicted, a year),
+in either order (v149).
+
+`fix_adjust.py` writes `fix_adjusted_2021-2025.json`, shown on its own page (`fix_page.html`, section `fix-exists`:
+`fix_card.html` and `fix_scatter.html`). For the 28 diseases with a cheap, proven fix listed in `match_check.FIX` (rule 8,
 test 1; tagged or not), the rate ratio is the DALY rate of the 22 high-income countries pooled ÷ the world rate (GBD
 2023, all ages; `match_check.rule8(None)`). Below 0.90 (cut chosen by the user) the burden becomes world DALYs × ratio,
-and the shortfall is measured against the same trend as on the chart, not refitted. 0.90 or more: not adjusted (only
+and the shortfall is measured against the common worldwide trend, not refitted. 0.90 or more: not adjusted (only
 hepatitis C, 1.06). The adjusted 90% range (v122) comes from `shortfalls.py`: in the same 4,000 draws, the trend at the
 drawn burden × ratio (row field `fx`, against each of the three trends; `fxr` = the ratio). No earlier number moved
 (checked: the JSON is identical without the new keys). It does not include uncertainty in the ratio itself. Rank after
 adjustment on the card: with only that disease adjusted.
 
-The shortfall list on the 173-disease page has an "As it is / Adjust for fixes" switch (v122, user's request): all 27
-adjusted diseases at once, with their `fx` numbers, drawn as rings; all countries only (a country's national burden
-already has its own rates). A shortfall of 0 gets a lane of its own left of the log axis.
+Since v144 (user's request) everything about fixes is on the fix page: a measles example, a scatterplot with the fix
+diseases highlighted (`fix_scatter.html`; "If the fix reached everyone" slides them to their adjusted burden), the list
+and the tables. The research vs burden page only points to it with a sentence and a picture card. The "As it is / Adjust
+for fixes" switch, the "A fix exists" legend button and tag, and the fix line in pop-ups are gone from that page. The
+fix page shows each rich-country rate as a percentage of the world rate, not as a ratio.
+
+The other 145 diseases and ME/CFS are ranked on the same page with the 28 left out of the list (`fix_rest.html`, v147), against the
+same trend line. Fitting the common worldwide trend without the 8 of the 28 in it (130 → 122 diseases) raises the other
+diseases' shortfalls by 6–8% for papers and 5–14% for trials, so the 28 stay in the trend and in the scatterplot.
 
 The fix page also lists the 10 diseases that failed test 1 (`match_check.NOT_FIX`, the reasons written down with rule 8;
 v124, user's request after asking about malaria), with the same rate ratio and their shortfall as it is, not adjusted
@@ -394,9 +414,11 @@ mass drug administration are registered elsewhere or run as programmes rather th
 nearby trials not counted (mitral stenosis of any cause, group A strep vaccines and throat infections) are other topics
 under rule 6, which was applied to papers only for this disease.
 
-Papers: 27 adjusted, 25 below the trend as they are, 8 after (presbyopia 20.5× → 9.0×, iodine deficiency 8.9× → 4.2×,
-scabies 7.3× → 2.9×, trichomoniasis 3.4× → 2.8×, iron deficiency 5.0× → 2.5×, hepatitis A 5.0× → 1.4×, neonatal jaundice
-4.8× → 1.1×, malnutrition 1.8× → 1.04×). Trials: 26 adjusted (measles has no trial figure), 24 below as they are, 6 after.
+Papers: 27 adjusted, 25 below the trend today, 8 after (presbyopia 20× → 9.0×, iodine deficiency 12× → 5.6×, scabies 9.7× → 3.9×, iron deficiency 6.7× → 3.3×, neonatal jaundice 6.4× → 1.4×, hepatitis A 5.0× → 1.4×, trichomoniasis 3.4× → 2.8×, malnutrition 2.4× → 1.4×). Trials: 26 adjusted (measles has no trial
+figure), 24 below today, 7 after (iodine deficiency 22× → 8.9×, hepatitis A 20× → 4.2×, scabies 10× → 3.3×, trichomoniasis 8.5× → 6.7×, iron deficiency 5.4× → 2.3×, malnutrition 2.2× → 1.1×, chlamydia 1.9× → 1.5×).
+Every disease is measured against the common worldwide trend, as on the research vs burden page (v144; before that the
+mainly low-income diseases were measured against the trend of all diseases here, so the two pages gave different
+numbers for them, and trials still short were 6).
 Yellow fever, schistosomiasis and onchocerciasis have no recorded burden in the 22 countries (adjusted shortfall 0).
 
 Caveats: all-ages rates (the files in `gbd/` have no age-standardised rates; to do: download them), so ratios are too

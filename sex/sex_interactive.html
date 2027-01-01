@@ -43,8 +43,6 @@
 .sxi thead th:first-child { z-index: 2; }
 .sxi th { color: var(--muted); font-weight: 500; }
 .sxi td.l { text-align: left; white-space: normal; min-width: 14rem; color: var(--muted); }
-.sxi-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
-.sxi-notes li { margin-bottom: 0.3rem; }
 .sxi-res { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; max-width: 72ch; }
 </style>
 <div class="sxi">
@@ -56,6 +54,9 @@
     <div class="sxi-plot" id="sxi-sc"></div>
   </div>
   <!-- more:start -->
+  <div class="finding bridge">
+    <p>The next chart shows the same diseases in five groups, from women only to men only.</p>
+  </div>
   <div class="sxi-card" id="sxi-c-gr" data-dl="research-by-sex-groups" data-dl-skip=".hint,.sxi-tip,.sxi-m" data-dl-source="PubMed, ClinicalTrials.gov, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v2">
     <h3 id="sxi-t-gr">Papers vs burden, by sex group</h3>
     <p class="sxi-sub">Line: group average, with its 95% interval.</p>
@@ -72,19 +73,39 @@
     <summary>Data table</summary>
     <div class="sxi-tw"><table id="sxi-tbl"></table></div>
   </details>
-  <details class="sxi-det">
-    <summary>Caveats</summary>
-    <ul class="sxi-notes">
-      <li>How to read it: across diseases, the number of papers and trials rises with disease burden. “As expected” means a disease has as much research as that trend predicts for its burden; “3× fewer” means a third of it. The trend is the same one as on the 173-disease page: the common worldwide diseases are measured against the trend of the common worldwide diseases, the diseases mainly in low-income regions against the trend of all 173.</li>
-      <li>The share of women is a best guess per disease, coded by hand from typical published sex ratios of patients. It is not taken from a dataset. Each disease has a one-line basis and a confidence rating (tap a dot, or see the data table). 56 of the 173 are rated low confidence, mostly infections with about equal numbers of women and men. A better version would use GBD's burden by sex.</li>
-      <li>Groups: women only or men only (95% or more of one sex, for example maternal conditions, prostate cancer; breast cancer at 99% counts as women only), mostly women (60% or more), balanced, mostly men (40% or less).</li>
-      <li>The line is a straight fit of the dots that are not women- or men-only, with its 95% band. The main test adjusts for burden directly and gives almost the same slope; its results are under Results. Both leave out the women-only and men-only conditions, which are a different kind of disease (pregnancy, sex organs).</li>
-      <li>ME/CFS and long COVID are shown against the same trend but are not part of the line or the group averages. About 70% of people with ME/CFS and about 62% of people with long COVID are women; both are rough figures. Their burden comes from __MODEL__</li>
-      <li>Most diseases sit between 40% and 60% women, and only 22 of the 173 are mostly (not only) women, so small differences cannot be detected.</li>
-      <li>Disease burden is counted in DALYs (healthy years lost) from GBD 2023. If disability weights undervalue conditions common in women (often chronic and not fatal), adjusting for burden hides that bias. This analysis cannot test it.</li>
-      <li>Same counts as the 173-disease page: papers from PubMed title searches, trials from ClinicalTrials.gov (weighted by how much a trial is about the disease), 2021–2025. Measles has no trials figure. Research filed under other names is added for 99 diseases, and 3 diseases are left out, as on that page.</li>
-    </ul>
-  </details>
+  <div class="qa">
+    <h3>Caveats</h3>
+    <details><summary>What does “3× fewer” mean?</summary>
+      <p>Diseases with a larger burden get more papers and trials. “As expected” means a disease gets as much as the <b>trend line</b> predicts for its burden. <b>3× fewer</b> means a third of that.</p>
+      <p>The trend line is the one on the 173-disease page. Common worldwide diseases are compared with their own trend line, and diseases mainly in low-income regions with that of all 173.</p>
+    </details>
+    <details><summary>Where does the share of women come from?</summary>
+      <p>It is a <b>best guess</b> per disease, entered by hand from typical published sex ratios of patients. It is not taken from a dataset. Tap a dot to see the basis and how confident we are. Confidence is low for 56 of the 173, mostly infections with about equal numbers of women and men. A better version would use GBD’s burden by sex.</p>
+    </details>
+    <details><summary>How are the groups defined?</summary>
+      <ul>
+        <li><b>Women only or men only:</b> 95% or more of one sex, such as maternal conditions, prostate cancer and breast cancer (99% women).</li>
+        <li><b>Mostly women:</b> 60% or more.</li>
+        <li><b>Mostly men:</b> 40% women or less.</li>
+        <li><b>Balanced:</b> in between.</li>
+      </ul>
+    </details>
+    <details><summary>How was the link tested?</summary>
+      <p>The line is a straight fit with its 95% band. The main test adjusts for burden directly and gives almost the same slope; see Results. Both leave out the women-only and men-only conditions, which are a different kind of disease (pregnancy, sex organs).</p>
+    </details>
+    <details><summary>How are ME/CFS and long COVID shown?</summary>
+      <p>Against the same trend line, but they are not part of the line or the group averages. About 70% of people with ME/CFS and about 62% of people with long COVID are women. Both are rough figures. Their burden comes from __MODEL__</p>
+    </details>
+    <details><summary>What can this analysis not show?</summary>
+      <ul>
+        <li><b>Small differences:</b> most diseases are between 40% and 60% women, and only 22 of the 173 are mostly (not only) women.</li>
+        <li><b>Bias in the burden itself:</b> burden is counted in years of healthy life lost (DALYs, GBD 2023). If that undervalues conditions common in women, which are often chronic and not fatal, adjusting for burden hides the bias.</li>
+      </ul>
+    </details>
+    <details><summary>How were papers and trials counted?</summary>
+      <p>As on the 173-disease page: title searches in PubMed and trials on ClinicalTrials.gov, 2021–2025. Trials are weighted by how much they are about the disease. Measles has no trials figure. Research filed under other names is added for 99 diseases, and 3 diseases are left out.</p>
+    </details>
+  </div>
   <!-- more:end -->
 </div>
 <script>
@@ -281,7 +302,7 @@ function results(){
     return `<td>${fmtM(v[0])} <span style="color:var(--muted)">(${v[1].toFixed(2)}–${v[2].toFixed(2)})</span></td><td>${v[3]<0.001?'<0.001':v[3].toFixed(2)}</td>`;}).join('')+'</tr>';
   t.innerHTML=`<thead><tr><th>Per 10 percentage points more women</th><th>Papers</th><th>p</th><th>Trials</th><th>p</th></tr></thead><tbody>`+
     row('Adjusted for burden','DALYs')+row('… and disease group','DALYs + group')+row('… and low-income regions','DALYs + low-income')+'</tbody>';
-  $('sxi-res-t').textContent=`1× means no difference; above 1, diseases with more women get more research for their burden. 95% intervals in brackets. ${DATA.line.papers.n} diseases that are not women- or men-only (${DATA.line.trials.n} for trials). Disease groups: cancer, other non-communicable, infectious, neglected tropical, maternal and newborn, nutritional. The README has all models and checks.`;
+  $('sxi-res-t').textContent=`1× means no difference. Above 1× means diseases with more women get more research for their burden. 95% intervals in brackets. Based on ${DATA.line.papers.n} diseases that are not women- or men-only (${DATA.line.trials.n} for trials).`;
 }
 function table(){
   const t=$('sxi-tbl');if(!t)return;
@@ -320,7 +341,9 @@ function exportPng(pid,square){
   x0.font='400 '+NS_+'px '+EXP.font;const lines=[];{let cur='';note.split(' ').forEach(wd=>{const tr=cur?cur+' '+wd:wd;if(x0.measureText(tr).width>cwid&&cur){lines.push(cur);cur=wd;}else cur=tr;});lines.push(cur);}
   x0.font='500 '+LS+'px '+EXP.font;const rows=[[]];let lw=0;
   items.forEach(it=>{const w=x0.measureText(it.t).width+32;if(lw+w>cwid&&rows[rows.length-1].length){rows.push([]);lw=0;}rows[rows.length-1].push(it);lw+=w;});
-  const top=pad+TS+10+lines.length*NL+8+rows.length*LR+10,foot=72;
+  const T=window.dlTitle(x0,title,cwid,TS,EXP.font),TH=T.size+(T.lines.length-1)*T.lh;  // the title fits the width
+  const FT=window.dlFoot('Data: '+EXP.src+' · '+EXP.ver,cwid,EXP.font),foot=FT.h;
+  const top=pad+TH+10+lines.length*NL+8+rows.length*LR+10;
   let svg=host.querySelector('svg'),tmp=null;
   if(square){tmp=document.createElement('div');tmp.className='sxi-plot';tmp.style.cssText='position:absolute;left:-10000px;top:0;width:'+(cwid-8)+'px';
     card.appendChild(tmp);scatter(pid,{host:tmp,W:cwid-8,H:EXP.side-top-foot});svg=tmp.querySelector('svg');}
@@ -329,18 +352,14 @@ function exportPng(pid,square){
   img.onload=()=>{
     const cw=W+8+2*pad,ch=top+H+foot,cv=document.createElement('canvas'),x=cv.getContext('2d');
     cv.width=cw*S;cv.height=ch*S;x.scale(S,S);paintBg(x,cw,ch);
-    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+TS+'px '+EXP.font;x.fillText(title,pad,pad+TS-4);
-    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TS+10+NL*(i+1)-5));
-    let y=pad+TS+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
+    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+T.size+'px '+EXP.font;T.lines.forEach((t,i)=>x.fillText(t,pad,pad+T.size-4+i*T.lh));
+    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TH+10+NL*(i+1)-5));
+    let y=pad+TH+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
     rows.forEach(r=>{let cx=pad;r.forEach(it=>{
       if(it.c){x.fillStyle=it.c;x.beginPath();x.arc(cx+6,y-5,6,0,7);x.fill();if(it.ring){x.strokeStyle=C.ink;x.lineWidth=2;x.stroke();}}else{x.fillStyle=C.trend;x.fillRect(cx,y-6,16,2.2);}
       x.fillStyle=C.ink;x.fillText(it.t,cx+(it.c?18:22),y);cx+=x.measureText(it.t).width+32+(it.c?0:4);});y+=LR;});
     x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);
-    x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;x.fillText('Data: '+EXP.src+' · '+EXP.ver,pad,ch-50);
-    x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
-    x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
-    const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle='#9fd8b5';x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
-    const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
+    FT.draw(x,pad,cw-pad,ch);
     cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
       a.download=[MET==='p'?'papers':'trials','by-share-of-women',window.plotZoom.zoomed(host)?'zoomed':'',HIDE.size?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';
       document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);},'image/png');};

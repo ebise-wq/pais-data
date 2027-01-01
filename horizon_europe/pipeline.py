@@ -7,7 +7,9 @@ Run from the repo root, after fetch.py:
   python3 -I horizon_europe/pipeline.py merge    # -> labels_<pull date>.csv
 Then horizon_europe/analyse.py.
 
-Update (first done 2026-12-13): fetch.py --since <day after the last pull> saves the projects CORDIS added since then;
+Update (first done 2026-12-13): fetch.py --since <a day before the zip was last refreshed> saves the projects CORDIS added
+since then. Go back far enough: a project in neither the zip nor this list counts as "no longer in CORDIS". newchunks takes
+only those added since the last pull (the date of the last labels file):
   python3 -I horizon_europe/pipeline.py newchunks   # the same pre-filter, chunks in cache/work_<pull date>/
   (label them as above; check and merge read that folder when given --update)
   python3 -I horizon_europe/pipeline.py check --update
@@ -122,7 +124,7 @@ def check():
 
 
 def api_new():
-    """The projects CORDIS added since the last pull (fetch.py --since), in the shape of project.csv rows,
+    """The projects in the list of fetch.py --since, in the shape of project.csv rows,
     with "med" (a EuroSciVoc field under medical and health sciences)."""
     f = sorted(glob.glob(os.path.join(SRC, "api_since_*.json")))[-1]
     out = []
@@ -133,8 +135,9 @@ def api_new():
         med = any(c.get("attributes", {}).get("classification") == "euroSciVoc"
                   and c.get("displayCode", "").startswith("/medical and health sciences") for c in rel.get("categories", []))
         out.append({"id": h["id"], "acronym": h["acronym"], "title": h["title"], "objective": h.get("objective", ""),
-                    "keywords": h.get("keywords", ""), "status": h["status"], "ecSignatureDate": h["ecSignatureDate"],
-                    "ecMaxContribution": h.get("ecMaxContribution", "0"), "masterCall": (call or [""])[0], "med": med})
+                    "keywords": h.get("keywords", ""), "status": h["status"], "ecSignatureDate": h.get("ecSignatureDate", ""),
+                    "ecMaxContribution": h.get("ecMaxContribution", "0"), "masterCall": (call or [""])[0], "med": med,
+                    "added": h["contentCreationDate"][:10]})
     return out
 
 
@@ -145,12 +148,18 @@ def previous():
     return L[-1]
 
 
+def unread():
+    """The projects added to CORDIS since the last pull that the last labels file does not hold."""
+    old = {r["project_id"] for r in csv.DictReader(open(previous()))}
+    day = os.path.basename(previous())[7:17]
+    return [p for p in api_new() if p["added"] >= day and p["id"] not in old]
+
+
 def newchunks():
     os.makedirs(os.path.join(WORK, "in"), exist_ok=True)
     os.makedirs(os.path.join(WORK, "out"), exist_ok=True)
     open(os.path.join(WORK, "labels.txt"), "w").write("\n".join(labels()))
-    old = {r["project_id"] for r in csv.DictReader(open(previous()))}
-    P = [p for p in api_new() if p["id"] not in old]
+    P = unread()
     keep = [p for p in P if p["med"] or p["masterCall"].startswith("HORIZON-HLTH")
             or FILTER.search(p["title"] + " " + p["objective"] + " " + p["keywords"])]
     kept = {p["id"] for p in keep}
@@ -164,14 +173,14 @@ def newchunks():
 def merge_update():
     if not check():
         sys.exit("fix the chunks above first")
-    new = {p["id"]: p for p in api_new()}
+    new = {p["id"] for p in unread()}
     P = {p["id"]: p for p in projects()}
-    P.update({i: p for i, p in new.items() if i not in P})
+    P.update({p["id"]: p for p in api_new() if p["id"] not in P})
     lab = {}
     for got, _ in read_out().values():
         lab.update(got)
     filt = set(open(os.path.join(WORK, "filtered_out.txt")).read().split())
-    if set(lab) | filt != set(new) or set(lab) & filt:
+    if set(lab) | filt != new or set(lab) & filt:
         sys.exit("labelled + filtered out must be every new project exactly once")
     rows = []
     for r in csv.DictReader(open(previous())):
@@ -194,7 +203,7 @@ def merge_update():
         w.writerows(sorted(rows, key=lambda x: (not x[5], x[0])))
     n = sum(1 for j in lab.values() if j["labels"])
     print(f"{len(new)} new projects: {len(lab)} read, {len(filt)} filtered out; {n} with a label; "
-          f"{len(rows)} rows in all -> {os.path.relpath(out, ROOT)}")
+          f"{len(rows)} rows of {len(P)} projects -> {os.path.relpath(out, ROOT)}")
 
 
 def merge():

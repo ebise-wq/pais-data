@@ -17,6 +17,12 @@ years assume the same share); papers_related and trials_related give that part. 
 were pulled on 2026-12-18 into the 2026-12-17 caches (PULL_DATE=2026-12-17).
 
 Run from the repo root: python3 -I expanded/fetch_per_year.py
+Drug trials (2026-12-25, user's request; the chart's trials view shows these): python3 -I expanded/fetch_per_year.py
+--drug <per_year csv> pulls the trials again (own cache, today's date) and adds to that table trials_drug (weighted, incl.
+related topics), trials_drug_raw and trials_drug_related. Drug trial = interventional with a DRUG, BIOLOGICAL or GENETIC
+intervention, as in ../clinicaltrials/. Related topics: only their drug trials, weighted by the mean label of the drug
+trials in the hand-labelled sample, or of the whole sample when it has fewer than 10 drug trials (set before counting).
+It also recounts all trials and prints how far they are from the table's trials column.
 Writes expanded/per_year_<date>.csv (one row per disease and year). ClinicalTrials.gov pages are cached in
 expanded/cache/per_year_<date>/ and PubMed counts in expanded/cache/pubmed_per_year_<date>.json (not committed).
 Until 2026-12-17 this script counted only the 111 causes of diseases.py, with raw trial counts (per_year_2026-11-26.csv).
@@ -48,13 +54,22 @@ CORR = json.load(open(MC.CORR))
 MC_NAME = {v: k for k, v in MC.GROUP_ROW.items()}   # chart row -> name in match_check's lists
 
 
-def related(lab, pm, own_ids):
+DRUG = {"DRUG", "BIOLOGICAL", "GENETIC"}
+
+
+def is_drug(s):
+    iv = s["protocolSection"].get("armsInterventionsModule", {}).get("interventions", [])
+    return bool({i.get("type") for i in iv} & DRUG)
+
+
+def related(lab, pm, own_ids, papers=True, means=None, keep=None):
     """Match check, per year: the related topics of this row (papers by [edat] year, trials by start year, minus the
     row's own trials), each weighted by the mean label of its 2021-2025 sample; overlaps scaled by the first topic's
-    count that year. Returns ({year: papers}, {year: trials}); empty when the row has no correction."""
+    count that year. Returns ({year: papers}, {year: trials}); empty when the row has no correction. With papers=False
+    only the trials dict; means replaces the sample means, keep filters the trials (both for drug trials)."""
     c = CORR["rows"].get(lab, {})
     rp, rt = {}, {}
-    if "papers" in c:
+    if "papers" in c and papers:
         fs, mean = c["papers"]["fields"], [sum(f["v"]) / len(f["v"]) for f in c["papers"]["fields"]]
         cnt = []
         for f in fs:
@@ -73,13 +88,13 @@ def related(lab, pm, own_ids):
     if "trials" in c:
         name = MC_NAME.get(lab, lab)
         if name == "Non-COVID (classic) ME/CFS" or lab not in MC_NAME and name not in MC.TFIELDS:
-            return rp, rt
-        fs, mean = c["trials"]["fields"], [sum(f["v"]) / len(f["v"]) for f in c["trials"]["fields"]]
+            return (rp, rt) if papers else rt
+        fs, mean = c["trials"]["fields"], means or [sum(f["v"]) / len(f["v"]) for f in c["trials"]["fields"]]
         sets = []
         for f in fs:
             cond = next(t["cond"] for t in MC.TFIELDS[name] if t["name"] == f["name"])
             st = T.fetch("match_" + name + "_" + f["name"], "cond", cond)
-            sets.append({B.nct(x): B.year(x) for x in st if B.nct(x) not in own_ids
+            sets.append({B.nct(x): B.year(x) for x in st if B.nct(x) not in own_ids and (not keep or keep(x))
                          and x["protocolSection"]["statusModule"].get("startDateStruct")})   # no start date: no year
         for y in YEARS:
             per = [sum(1 for v in S.values() if v == y) for S in sets]
@@ -89,7 +104,7 @@ def related(lab, pm, own_ids):
                     both = sum(1 for k, v in sets[i].items() if v == y and k in sets[j])
                     x -= both * (mean[i] + mean[j]) / 2
             rt[y] = max(x, 0)
-    return rp, rt
+    return (rp, rt) if papers else rt
 
 
 def main():
@@ -125,5 +140,86 @@ def main():
     print("Wrote", out)
 
 
+def sample_drug_flags():
+    """NCT id -> is it a drug trial, for the hand-labelled trials of the match check."""
+    ids = sorted({r["id"] for r in csv.DictReader(open(MC.SAMPLES)) if r["metric"] == "trials"})
+    fn = os.path.join(T.CACHE, "sample_flags.json")
+    if os.path.exists(fn):
+        return json.load(open(fn))
+    out = {}
+    for i in range(0, len(ids), 100):
+        d = T.get({"filter.ids": ",".join(ids[i:i + 100]), "pageSize": 100, "fields": T.FIELDS})
+        out.update({B.nct(x): is_drug(x) for x in d["studies"]})
+    json.dump(out, open(fn, "w"))
+    return out
+
+
+def add_drug(path):
+    import datetime
+    from concurrent.futures import ThreadPoolExecutor
+    T.CACHE = os.path.join(HERE, "cache", f"per_year_drug_{datetime.date.today().isoformat()}")
+    T.FIELDS += ",InterventionType"
+    os.makedirs(T.CACHE, exist_ok=True)
+    todo = [(lab, s.get("src", lab), s["tr"]) for lab, s in B.diseases().items()]
+    todo += [(lab, src, T.orig(src)) for src, lab in OTHER.items()]
+    todo = [t for t in todo if t[0] not in CORR["exclude"] and t[0] not in B.TRIALS_NONE]
+    jobs = {}
+    for lab, name, sp in todo:
+        jobs[(name, "cond")] = sp["cond"]
+        if lab in B.TRIALS_WIDE:
+            jobs[(name, "term")] = T.WIDE_Q[name]
+        mc = MC_NAME.get(lab, lab)
+        for f in CORR["rows"].get(lab, {}).get("trials", {}).get("fields", []):
+            c = [t["cond"] for t in MC.TFIELDS.get(mc, []) if t["name"] == f["name"]]
+            if c:
+                jobs[("match_" + mc + "_" + f["name"], "cond")] = c[0]
+    with ThreadPoolExecutor(4) as ex:   # downloads only; the pages land in the cache
+        list(ex.map(lambda j: len(T.fetch(j[0][0], j[0][1], j[1])), jobs.items()))
+    flags = sample_drug_flags()
+    samples = [r for r in csv.DictReader(open(MC.SAMPLES)) if r["label"] != "x" and r["metric"] == "trials"]
+    rows = list(csv.DictReader(open(path)))
+    new, check, shares = {}, [], []
+    for lab, name, sp in todo:
+        W = B.trial_weights(name, sp, wide=lab in B.TRIALS_WIDE)
+        st = {B.nct(x): x for x in T.fetch(name, "cond", sp["cond"])}
+        if lab in B.TRIALS_WIDE:
+            st.update({B.nct(x): x for x in T.fetch(name, "term", T.WIDE_Q[name])})
+        dr = {k: v for k, v in W.items() if is_drug(st[k])}
+        full = related(lab, {}, set(W), papers=False)
+        mc, means = MC_NAME.get(lab, lab), []
+        for f in CORR["rows"].get(lab, {}).get("trials", {}).get("fields", []):
+            items = [r for r in samples if r["field"] == f["name"] and mc in r["diseases"].split("; ")]
+            if len(items) != len(f["v"]):   # only the group rows that related() skips
+                assert lab in MC_NAME, lab
+                means = None
+                break
+            d = [v for v, r in zip(f["v"], items) if flags.get(r["id"])]
+            use = d if len(d) >= 10 else f["v"]
+            means.append(sum(use) / len(use))
+            shares.append((lab, f["name"], round(sum(f["v"]) / len(f["v"]), 2), len(d), round(means[-1], 2)))
+        rel = related(lab, {}, set(W), papers=False, means=means, keep=is_drug)
+        for y in YEARS:
+            w = sum(v for yy, v in dr.values() if yy == y)
+            r = rel.get(y)
+            new[lab, y] = {"trials_drug": round(w + (r or 0), 4), "trials_drug_raw": sum(1 for yy, _ in dr.values() if yy == y),
+                           "trials_drug_related": "" if r is None else round(r, 2)}
+        a = sum(v for yy, v in W.values()) + sum(full.values())
+        b = sum(float(r["trials"] or 0) for r in rows if r["disease"] == lab)
+        check.append((lab, round(b, 1), round(a, 1)))
+    extra = ["trials_drug", "trials_drug_raw", "trials_drug_related"]
+    for r in rows:
+        r.update(new.get((r["disease"], int(r["year"])), dict.fromkeys(extra, "")))
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    print("related topics (share in sample, drug trials in sample, share used):"); [print("  ", *s, sep=" | ") for s in shares]
+    print("all trials, table vs now: total", round(sum(c[1] for c in check)), round(sum(c[2] for c in check)))
+    for c in sorted(check, key=lambda c: -abs(c[2] / max(c[1], 1) - 1))[:12]:
+        print("  ", *c, sep=" | ")
+    print("rows without a drug figure:", sorted({r["disease"] for r in rows if r["trials_drug"] == ""}))
+
+
 if __name__ == "__main__":
-    main()
+    if "--drug" in sys.argv:
+        add_drug(sys.argv[sys.argv.index("--drug") + 1])
+    else:
+        main()

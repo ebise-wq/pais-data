@@ -27,9 +27,9 @@
   the redirect stubs or the artifact copy. Visits count only once the change is on `main` (production). Vercel's AI
   had opened PR #1 that hand-edited the generated pages (lost on the next build); it is replaced by this.
 - Preview (user's request: give this link every session, after pushing): Vercel builds every pushed branch at
-  https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../burden-120.html`); it needs the user's
+  https://pais-data-git-<branch>-siebes-projects-7201c0c3.vercel.app/ (e.g. `.../research-vs-burden.html`); it needs the user's
   Vercel login. Long branch names are cut and hashed: read the exact URL from the "Vercel Preview Comments" check run
-  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs still load from `main`, so new or redrawn PNGs show only after the merge.
+  (`gh api repos/ebise-wq/pais-data/commits/<sha>/check-runs`); Vercel's build result is in the commit statuses. Chart PNGs load from the branch there since v162 (`PREVIEW_JS`; the build writes in the branch it ran on, so build on the branch and push the PNGs), and from `main` if the branch lacks them.
 - GitHub Pages still serves `docs/` from `main` at https://ebise-wq.github.io/pais-data/ ; a script at the top of every
   page (`MOVE_JS`) sends visitors there on to the same page on the new domain, and the canonical tags point there.
   The page loads chart images from raw.githubusercontent.com on `main`, so a new chart shows only after it is
@@ -64,6 +64,20 @@
   README links, data files, earlier versions or subsection links; those are on the topic pages. PNG
   charts show without their caption card, and the explanation lines inside interactive fragments
   (`bvr-sub`, `fnd-sub`, `fnd-note`, `py-sub`, `pme-lede`, `hint`) are hidden by CSS under `.overview`.
+- Page text (v137, user's choice "B: Short" from mockups): `"finding"` is a list of 2–3 short paragraphs (first = plain
+  opening line; `*bold*` for key words), `"how"` a list of [label, text] folded under "How this was counted" with the README
+  links (`intro_html()`). About 40–80 words before the chart; ranges, R², weighting and definitions go in `"how"`. Plain
+  English for outsiders: say "trend line", "years of healthy life lost"; no rule numbers, file names or random seeds. Text is
+  soft grey-green (`--soft`, first line `--soft-2`, bold `--strong`), never near-white `--ink` (headings only). Caveats in
+  fragments are a `.qa` block: each caveat a question that opens.
+- Texts between panels (v140, user's request): a panel that the page's opening text doesn't introduce gets a short text
+  section before it (`<div class="finding bridge">`, 1-2 short paragraphs: why the next chart, how to read it, what stands
+  out). Never put introductions inside a panel: tried in v139, the user called it clutter. On `research-vs-burden`
+  (three, in `expanded/burden_interactive.html`), `framing` (one, before the paper types; v141) and `sex` (one, before the groups; v142). Be conservative (user):
+  add none where the page already has text or the context isn't needed; if in doubt, ask first.
+- Don't retell the chart in the text (v142, user's request; opening texts and texts between panels): no lists of values or
+  peaks the reader can see in the graph. Say why it matters, how to read it and the main point, with one or two key numbers
+  at most, for the same period as the chart's labels. Typed numbers need a check after a data change.
 - Brand (v24): the overview's title is "Data & Graphs" (`"title"` in `catalog.json`), very large, with the
   user's Substack name "How To Solve A Disease?" (`"subtitle"`) under it; its question mark takes the
   accent colour.
@@ -147,7 +161,8 @@
   alpha) adds a strip with the top of the same image, laid over it and shown only while pinned (`.stk-img`; set for the
   commercial trials chart). `--stick-top` puts them under the overview's sticky contents bar.
 - Download footer: when the credit row is wider than the chart ("As on screen" on a phone), "CC BY 4.0" moves to its own
-  line (v58). The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
+  line (v58). The scatter plots' own exporters do the same since v157: title, source and credit are fitted to the image's
+  width by `dlTitle()`, `dlWrap()` and `dlFoot()` in the page script; use these in any new exporter. The ME/CFS-by-country list lays out at 800px for the square image, so it fills the square.
 - Subtitles stay short (user's request, v58): one line of what is plotted; details go in the Caveats list.
 - Scatter plot zoom (v103, user's request): every scatter plot (papers / trials vs burden, NIH / Horizon Europe funding vs
   burden, R&D output vs budget) zooms with the mouse wheel or a trackpad pinch over the plot and with a two-finger pinch on
@@ -174,6 +189,10 @@
   The WHO ICTRP analysis is a subsection of the 120-disease section this way.
 - An interactive's `"data"` can be a map `{"name": path}`; the fragment then gets an object of those
   tables (used by `clinicaltrials/per_year_interactive.html`).
+- A data path with `*` means the newest matching file by name (`load_data()`): the PAIS page reads
+  `global_burden/pais_draws_*.json`, which `me_model.py` writes with the date of its `OUT`, so a model rerun and a
+  rebuild update it (v129). The PAIS page (`pais/burden_me.html`, `pme-`) defaults to 24 high-income countries;
+  its editable table is folded at the bottom under a sticky strip with the two shares and mini diagrams.
 - Data files show in a collapsed block under each section's charts on its topic page.
 - A data entry with `"hidden": true` is catalogued but not shown: use it for pipeline inputs whose
   contents already appear in another table (e.g. `sex/sex_labels.csv`, `expanded/cleaned_counts_*.csv`).
@@ -198,6 +217,18 @@
   the blog, X and LinkedIn), topic pages with data files a Dataset with each CSV as a DataDownload (for Google
   Dataset Search), others a WebPage. The build writes `docs/sitemap.xml` and `docs/robots.txt`; robots.txt only
   counts at a domain's root, so it starts to matter on the user's own domain.
+- For AI agents and other readers without scripts (v160, user's request): (1) `expanded/export_table.py` writes
+  `research_vs_burden_2021-2025.csv`, the page's current numbers with clear column names, on every build; (2) the builder
+  puts the same table as plain HTML in the page's folded "Data table" (`rvb_table()`, `__RVB_TABLE__`; the fragment's
+  `table()` redraws it, so keep columns and rounding the same); (3) JSON-LD downloads carry each file's `about`;
+  (4) `docs/llms.txt` (`llms_txt()`) from `catalog.json`: a data entry with `"answers"` (a question) is listed at its top as
+  the file for that question. Mark a data file `"old": true` once its numbers no longer match the page, so agents don't use it.
+- `docs/404.html` (v152) is generated too; Vercel shows it for unknown addresses. Topic page titles are `<h1>`.
+- Spelling (v153, user's preference): "Long Covid" everywhere readers see it. `spell()` in the builder and `add_credit()` for
+  chart PNGs apply it; data files and script keys keep "Long COVID". "Post-COVID ME" and "COVID-19" stay.
+  Same for "Sjögren's" (v155): `spell()` adds the ö, data keep "Sjogren's"; the per-year page's search ignores accents.
+- The first topic's title is the question "Which diseases are neglected in research, and by how much?" (v153, user). It is
+  not the question of the whole site: most of the site is about ME/CFS and Long Covid, and the tagline says so.
 - Bump `page_version` in `catalog.json` whenever the page changes, so the user can tell which
   version is showing.
 - The page is also published as a private claude.ai artifact:
@@ -211,8 +242,7 @@
   computes shortfalls, 90% ranges, ranks and the comparator-set table into `expanded/burden_interactive_2021-2025.json`.
   v118 (user's request): the comparator-set card ("Does the choice of diseases matter?") is off the page (data kept in
   `sens`); the shortfall list is titled "Diseases ranked by shortfall" (subtitle names papers or trials and the order)
-  and sits above the ME/CFS-by-country list; the legends of the scatter plots and the list have an "A fix exists"
-  button (`FIX`: own colour by default, legend dot green -> yellow `#f0dc6e` -> hidden; hiding leaves the trends as they are).
+  and sits above the ME/CFS-by-country list. (The "A fix exists" legend button of v118 went with v144, see below.)
   v120 (user's request): the list has a Ratio / Absolute switch (`ABS`, list only; `ctx(m, world, abs)` ranks by `p.ab`
   = trend − actual, a year). Linear axis with 0 at the trend. World ranges from `shortfalls.py` (`ref` [t, sf, p5, p95,
   g5, g95]); country ranges worked out on the page (`absRange()`, same method as `burden_countries/analyse.py` `ranges()`,
@@ -221,22 +251,38 @@
   [sf, p5, p95, rank, g5, g95, ab, rank_ab] from `burden_countries/analyse.py`) and on the NIH / Horizon Europe funding
   list (`nfb-ab`; CSV columns `<view>_g5_<ref>`, `<view>_g95_<ref>` from `nih_funding/analyse.py`; with no funding the
   absolute shortfall is the trend itself, so Horizon Europe's zero rows get rows of their own in that view).
-- Diseases with a fix (v121, user's request): `expanded/fix_adjust.py` → `fix_adjusted_2021-2025.json`; one card,
-  `expanded/fix_card.html` (classes `fxa-`), put by `<!-- include: -->` into the 173-disease fragment (after the
-  ME/CFS-by-country list, with a link) and into its own page `expanded/fix_page.html` (section `fix-exists`, topic
-  "How much research is there?"). The card carries its numbers through `__JSON(path)__` (filled in `fill_credit()`).
+- The question the site answers (user, v145, stated at the top of the fix page): which diseases are neglected in R&D,
+  and by how much? For some the neglect is in research; where a fix exists, much of it is in delivery (getting it to
+  people). E.g. measles is not neglected in R&D, though research on delivery may still be worthwhile. Don't write
+  "the list was fixed beforehand" (it reads as the other "fix"); say "chosen before looking at any rates".
+- The fix page's two shortfall lists have the Ratio / Absolute switch and the order arrow too (v149, user's request);
+  shared code `window.fxaList` in `fix_page.html` (absolute = actual − predicted, 90% ranges `g5`, `g95` and ranks `rank_ab`
+  from `fix_adjust.py`).
+- Interactive legends (user, v148: "nearly every panel should have" one): tap an entry to hide it; ME/CFS cycles
+  highlighted → blended in (the common colour, normal size, no bold, also in lists: `grp` needs `hl()`) → hidden. The fix
+  page's three charts share `window.fxaLegend()` (in `fix_page.html`).
+- Diseases with a fix (v121; moved to its own page in v144, user's request: "everything fix-related" on the separate
+  page, because a beta tester didn't understand it): `expanded/fix_adjust.py` → `fix_adjusted_2021-2025.json`; page
+  `expanded/fix_page.html` (section `fix-exists`, topic "How much research is there?"): a measles example (filled from the
+  data by the card script), the scatterplot `fix_scatter.html` (fix diseases yellow, others muted, ME/CFS peach; Papers /
+  Trials and "Today / If the fix reached everyone", which slides the adjusted dots to their burden with a line back;
+  burden 0 sits in a "0" lane; plotZoom; the x axis starts at the smallest burden shown and widens as the dots move,
+  v145; ME/CFS is always named), the list `fix_card.html` (one colour, an arrow from today to if fixed; on
+  phones each disease is a tile: name and "20× → 9.0×" on one line, its arrow close below, grid lines only behind the
+  arrow, v148), the list `fix_rest.html` (v147,
+  user's request: the other 145 diseases and ME/CFS ranked with the 28 left out; same trend line, so one shortfall per
+  disease across the site; the 28 stay in the main scatterplot, because redrawing the trend without them moves the others
+  only 6–8% for papers, 5–14% for trials: typed in a caveat, recheck after a data change) and tables showing the "rich-country rate" as % of the world rate. The research
+  vs burden page has only a sentence and `__CARD(fix-exists)__` (a picture card). Plain words: "Today", "If the fix
+  reached everyone", "rich-country rate"; no "A fix exists" tag on screen, no ratio like 0.1.
   The 28 diseases of `match_check.FIX`; rate ratio high-income ÷ world (all ages); below 0.90 (user's cut) the burden is
-  world DALYs × ratio, same trend, not refitted; dot = as it is, ring = at high-income rates. After `shortfalls.py`,
-  re-run `fix_adjust.py`. v122 (user's requests): `shortfalls.py` stores the adjusted numbers per trend from the same
-  draws (`fx` [t, sf, p5, p95, g5, g95], row `fxr`), so the card's pop-up has a 90% range; the shortfall list has an
-  "As it is / Adjust for fixes" switch (`FXA`, `ctx(m, world, abs, fxa)`, all countries only; rings; a "0" lane on the
-  log axis; file names get "-fix-adjusted"). The card's list scrolls in a panel with the axis pinned (`.fxa-scroll`,
-  `.fxa-hdr`); the page's table has four columns (fix under the name, adjusted under as is) so it fits a phone. v124: a second
-  table, "Considered but not counted as a fix" (`match_check.NOT_FIX`, test-1 failures with reasons; `considered` in the JSON).
-  v125: the pop-ups name the fix for all 28 (`fxm` from `shortfalls.py`; "A fix exists:" for the 19 tagged, "Fix:"
-  for the others) and no longer show the "found under related terms" line (user's request). Trial filters accept
-  plural condition names (Filariases, Cholelithiases, Fibroses). `build_data.py` and `fetch_per_year.py` take their
-  date from PULL_DATE (default today, which refetches everything): run them with PULL_DATE=2026-12-17.
+  world DALYs × ratio, same trend, not refitted. Since v144 every disease there is measured against the common worldwide
+  trend, as on the research vs burden page by default. After `shortfalls.py`, re-run `fix_adjust.py` (`fx` in
+  `shortfalls.py` gives the 90% range from the same draws). The second table, "Considered but not counted as a fix"
+  (`match_check.NOT_FIX`), is `considered` in the JSON. The builder fills `__ROWS(path|fields)__` (picked fields of a
+  JSON's rows) for the scatterplot. Trial filters accept plural condition names (Filariases, Cholelithiases, Fibroses;
+  v125). `build_data.py` and `fetch_per_year.py` take their date from PULL_DATE (default today, which refetches
+  everything): run them with PULL_DATE=2026-12-17.
 - Papers and trials scatter plots share one card (v84, user's request) with a Papers / Trials switch (`.bvr-pt`,
   `setPT()`), on the overview and the topic page; the card's `data-dl`, `data-dl-custom` and source follow the switch.
   Trials have no country split, so the country picker and burden switch hide in trials view; country pages hide the switch.
@@ -264,7 +310,7 @@
   hover or touch-down, so they don't appear while scrolling; a list's pop-up closes when the list or page scrolls (v63).
   Tapping a country row shows its pop-up (it does not pick the country or jump to the scatter plot; v64, user's request). Caveats are plain English for outside readers (v63, user's request). Controls keep their place on screen while charts redraw (`keep()`; `.bvr` has
   `overflow-anchor: none`), because a shorter subtitle above a switch made the page jump. The interactive's data is the
-  map {"bvr", "ctry"}. `burden_countries/` is a subsection of burden-120 (README, data); `docs/burden-countries.html`
+  map {"bvr", "ctry"}. `burden_countries/` is a subsection of research-vs-burden (README, data); `docs/burden-countries.html`
   redirects. European Union (v101, user's request): picker option `EU` (second, after "All countries") = 14 members with
   national GBD data and a model figure (`countries.EU`); papers from one ORed search (`fetch.py --eu`, rows appended to
   the papers CSV, pulled 2026-12-14), burden summed. Not a country: `country/profiles.py` leaves it out of rankings;
@@ -277,6 +323,20 @@
   22 countries; China, India and Brazil get none, at the user's request: no population-share estimates). After a new
   download or model run, update the path in `burden_countries/analyse.py` if needed, re-run it and rebuild.
 
+- Shortfall lists read from the left (v136, user's request): every shortfall list (diseases ranked by shortfall, ME/CFS by
+  country, the fix card, the NIH / Horizon Europe list) puts the largest shortfall at the left end of its axis (`mirror()`;
+  the fix card's "0" lane sits at the right end). One scale everywhere (v145, user's request: "2× more" next to
+  "2× shortfall" was very confusing): the number is always predicted ÷ actual, red (`#f28e80`) from 1× up, green below
+  1× (`sfCol()` / `paint()` in the three fragments; in lists, plot labels, pop-ups and tables). Absolute views show actual −
+  trend (v146, user's request): shortfall "−" in red, surplus "+" in green (the data stays trend − actual; `fmtAbs()` /
+  `fmtA()` flip the sign). Ratios get no sign: "−10×" was considered and rejected. Never write "× more" for a value below 1. A thin bar under the axis numbers runs red (shortfall) → neutral at the
+  trend → mint (more than the trend) (`axisCue()`). List pop-ups sit on the card, outside the scrolling panel, above the
+  row if they fit on screen, else below (`mkTip()` / `showTip()`; class `bvr-ltip` / `nfb-ltip`).
+- Long Covid in the shortfall list (v163, user's request): "Long COVID" (incl. post-COVID ME) is ranked among the diseases like
+  All ME/CFS (`X.inPool`, `X.poolAll` in the fragment; `export_table.py` uses the same rule); only the two overlapping mixes stay under
+  "Other groups". In the square image it keeps a row under "Further down the list" when it is outside the top rows.
+- Papers and drug trials per year (v163, user's request): Per year / Cumulative switch (since 1996), and the "Add diseases" list
+  grouped and filterable by common worldwide / mainly low-income regions.
 - NIH funding vs burden (v65, `nih_funding/`, section `nih-funding`): fragment `nih_funding/funding_burden_interactive.html`
   (ids and classes `nfb-`), copied from the 120-disease fragment (same trend bands, log/linear, groups, list, downloads)
   plus a US / global burden switch; data `nih_funding/funding_vs_burden_fy2025.csv` from `analyse.py`. FY2025 RCDC
@@ -309,10 +369,19 @@
   `nih_funding/analyse.py`. Diseases with no project sit in a "0" lane (log view) and share one row in the list. Long COVID is left off the
   Horizon Europe view (v79, user's request: one rule for all diseases there counts mixed COVID-19 projects in full;
   its rows stay in the CSV with `on_chart` = 0 and a `note`; the fragment drops rows with `on_chart` 0 and the
-  legend hides its button); the notes give both figures (€64.9M by
-  this rule, €32.6M with a share per listed aim, preferred).
+  legend hides its button); the notes give both figures (€80.8M by
+  this rule, €44.5M with a share per listed aim, preferred).
+  Updates (v100, v164): the steps are at the top of `pipeline.py`. `fetch.py --since` must go back to before the zip was last
+  refreshed (it lagged by two months), else signed projects count as gone; delete `funding_over_time/cache/HORIZON.zip` for a
+  fresh copy. `analyse.py` keeps only the 120 labelled diseases (v164: the added ones had shown as "no project" since v115).
+  RESTART counts half for long COVID (user, 2026-12-31).
   More funders (e.g. Australia's NHMRC) can be added to `FUNDERS` with a CSV in the same shape.
 
+- Papers and drug trials per year (v156, user's request: "interventional trials replaced by drug trials"): the trials view
+  of `clinicaltrials/per_year_interactive.html` shows `trials_drug` (drug, biologic or gene therapy, any phase, weighted),
+  added to `expanded/per_year_2026-12-17.csv` by `fetch_per_year.py --drug <csv>`; run that after any rerun of
+  `fetch_per_year.py`, which writes the table without these columns. The trials-vs-burden scatterplot and the
+  shortfall lists still count all interventional trials.
 - Topics (v82–83, user's request): the overview groups the sections under four questions (`"topics"` in `catalog.json`: id,
   title, lead, sections): How much research is there? (first since v88: the papers scatter is the user's flagship chart) / How many
   people have it? / How much funding does each disease get? (v84) / What kind of research?. Each shows its lead section as before (title link + charts) and a picture card for each other page. The
@@ -338,7 +407,10 @@
   then "Children under 15: N (1 in M)"; papers shortfall as one dashed bar (what its burden warrants) with the published
   part filled; and in the last corner money (bars ME/CFS vs long COVID, per patient, R&D % of GDP) where there is a
   money figure (US, NL), else "Disease burden, 2026": DALYs of both together (`both_daly`) with a small Euler diagram
-  in DALYs, its lines matching the papers block so the square lines up. v98 (user's choice from mockups): severity
+  in DALYs, its lines matching the papers block so the square lines up. v126 (user's request: readable from a distance and in the link
+  preview): the four block headers (`.cp-l`, "People with ME/CFS", "Research papers, 2021–2025", ...) are semibold ink
+  in the display font, 1.1rem on the page and 1.6rem in the square; the link preview leaves out "At a glance, 2026"
+  (`make_previews.py`), so the rest draws larger. v98 (user's choice from mockups): severity
   colours yellow, orange, red, dark red `#7a2030` (`SEV_COL`); long COVID mint, darker = more limited (`LIM_COL`);
   Euler diagrams ME/CFS orange, long COVID mint. Children: the model's first age band (`u15` in the model output,
   added 2026-12-08 without changing any other number); then an Euler diagram (classic / post-COVID ME / long COVID without ME) with the pointer to the
@@ -384,6 +456,14 @@
   share still ill; own generator, seed 20260823; output `lc.route2`). Method, sources and results in
   `global_burden/README.md`. The page still shows route 1 only; ask the user before putting route 2 (or the geometric
   mean of both) on the page, since it changes the headline long COVID numbers, country pages and 2040.
+
+- Disability weights (v150, user's request: "helps to put things in context"; `disability_weights/`, section
+  `disability-weights`, topic "How many people have it?"): a list of the 173 diseases plus ME/CFS and long COVID, with the
+  lightest to heaviest health state as a line and the average patient (YLDs ÷ people living with it) as a dot; tap a row for
+  its states and GBD's descriptions. GBD 2021 (Lancet appendix, CC BY, from the open PMC copy): IHME's site blocks downloads,
+  and WHO's copy of the weights has errors (README). ME/CFS and the long COVID average come from the newest model output, so
+  re-run `build.py` after a model run. The user asked to make clear that these are assumed (v151): open dots, a dashed line
+  for ME/CFS, an "assumed" tag in the row, legend and caveat. A new disease on the page needs a line in `SEQ`.
 
 ## Reporting results (user's request, 2026-12-17)
 - The user wants accuracy, not a narrative that ME/CFS is the most neglected disease. Don't lead summaries, findings or
@@ -431,7 +511,9 @@
   v111: remaining texts brought up to date (by-country finding with the 176 numbers, without a rank; Horizon Europe texts
   say its labels cover the first 120 diseases). Horizon Europe is not relabelled for the 56 added diseases (user,
   2026-12-18: too costly in tokens); its view stays on 120 diseases plus ME/CFS.
-  The section id stays `burden-120`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
+  The section id is `research-vs-burden` since v158 (user's request; before: `burden-120`). To rename a page: change its `"id"`, put
+  the old one in `"old_ids"` (the build writes a redirect page), add a permanent redirect to `docs/vercel.json`, and
+  `git mv` its pictures in `docs/thumbs/` and `docs/previews/`. PubMed scripts read `NCBI_API_KEY` (10 requests a second) when it is set.
 
 ## Match check: 173 diseases (v113–v115, user's go-ahead 2026-12-18)
 - Why: hypertensive heart disease looked far below the trend only because its research is filed as heart failure and
@@ -447,13 +529,32 @@
   (`match_check.py --draw-unread`, column `round`), so the correction works in both directions. Group rows: an All ME/CFS
   topic counts in full for All ME/CFS; for classic and for long COVID + classic its COVID-19 titles count 0.
 - Rule 7: hypertensive heart disease, SIDS and pressure ulcers left out everywhere (`exclude` in the corrections JSON;
-  NIH, sponsor, sex, per-year and country scripts all read it). Rule 8: "A fix exists" tag on 19 diseases (`fix` in a
-  row; the pop-up names the fix); they stay in the trends.
+  NIH, sponsor, sex, per-year and country scripts all read it). Rule 8: "A fix exists" (`fix` in a row, 19 diseases;
+  no longer shown as a tag since v144); they stay in the trends.
 - Dependent parts: countries (`burden_countries/fetch.py --fields`, point estimates per country), per-year chart (topics
   counted per year, weighted by the 2021–2025 share; columns `papers_related`, `trials_related`), NIH (59 rows), sex
   analysis, ICTRP, commercial-sponsor comparison (25 comparators; own searches only). Order after a change: build_data.py
   --correct, shortfalls.py, burden_countries/analyse.py, nih_funding/analyse.py, horizon_europe/analyse.py,
   sex/analyse_sex.py, expanded/ictrp/analyse_ictrp.py, sponsor_class.py + sponsor_summary.py + sponsor_charts.py, rebuild.
+
+## FDA guidance study (2026-12-25; page since v160, 2026-12-29)
+- `fda_guidance/`: do companies start more trials in a disease after FDA guidance? The user asked for it in chat, then for a small page: section
+  `fda-guidance` under "What kind of research?". The plan was committed before the data; checks added later are marked as such in the README. Keep it that way.
+- Page: the PNG chart (`plot.py`, tall and wide), then `endpoints_interactive.html` (classes `fdg-`): one text between the panels, dots per disease in three
+  endpoint groups (tap for numbers; group averages are `groups` in `checks.json`), caveats. `by_disease.png` is `"old"`. The page uses the corrected weights;
+  "Change of method" in `"how"` gives the planned result too. Numbers in the texts are typed: check them after a rerun.
+- The intro says why the user looked (v162, their request): the ME/CFS guidance is an outdated 2014 draft without useful endpoints, linked to their
+  post on X. Findings can hold links since v162: `[text](https://...)` (`MD_LINK`).
+
+## Video explainers (parked, user 2026-12-23)
+- Two planned: ME/CFS neglect for people who know nothing about it (first), then the most neglected diseases in R&D. Vertical
+  (TikTok, Reels). Not a priority: the website launch comes first. A first draft (2026-12-22) was not kept.
+- Next time: send the script for review first, before any voice or graphics. User's feedback on the draft: script not great;
+  disliked all the synthetic voices (sounded American although described as Irish and Northern English); start the
+  papers-vs-burden scatterplot on the log scale, then switch to linear and zoom in (not the reverse); show research over
+  time for a few diseases including ME/CFS (data: the papers and trials per year page); name Long Covid, with some
+  context, where the script says "after COVID"; stronger ending than "tell someone"; better graphics (Blender?).
+- Only the site's own numbers and wording: no outside studies, and no new sums from the severity mix ("72% housebound").
 
 ## User's to-do list
 - Download age-standardised DALY rates (GBD 2023, 2023, both sexes) for the 22 high-income countries and the world, for
@@ -464,6 +565,13 @@
   A rough check with deaths per DALY (deaths are already in `gbd/`) found: papers, the 49 diseases with under 0.5
   deaths per 1,000 DALYs have a median shortfall of 2.3× against 0.96× for the rest (Spearman −0.41); trials, no
   difference in medians (1.17× both; Spearman −0.24).
+- Ask Orji et al. (University of Tasmania; Qual Life Res 2023, doi 10.1007/s11136-023-03498-8) for their EQ-5D-5L
+  answers per person (198 people with ME/CFS in Australia), to score mild, moderate and severe ME/CFS on the UK
+  EQ-5D-3L scale (5L-to-3L mapping) and compare them with the 199 conditions in Falk Hvidberg & Hernández Alava 2023
+  (PharmacoEconomics 41:1287–1388; Danish registers + surveys, n = 55,616, UK and US 3L value sets; ME/CFS not in it).
+  Orji is the only ME/CFS EQ-5D study with a severity split (DSQ-SF disability: mild 0.69, n=40; moderate 0.44, n=137;
+  severe 0.02, n=19; Australian scoring algorithm), so its published means can't be put on the catalogue's scale.
+  Nothing in the repo yet (2026-12-22).
 
 ## Model citation (v93, user's request)
 - Every reference to the ME/CFS burden model uses one citation, "Rozendal, 2026. ME/CFS burden model." (`MODEL_CITE` in
@@ -474,6 +582,8 @@
   https://data.howtosolveadisease.org/global-burden.html. The country pages no longer show the model version.
 
 ## Credit and licence (v42)
+- Credit (user, 2026-12-29): the name "Siebe Rozendal" or a link to the site is enough, not both. Same wording in the page
+  footer, `llms.txt` and `README.md`.
 - Charts, text and tables are CC BY 4.0; code is GPL-3.0. Every page footer has a plain-English licence note
   (`licence_html()` in `tools/build_catalog.py`, anchor `#licence`), which also names the non-commercial terms
   of GBD (IHME) and WHO ICTRP data.

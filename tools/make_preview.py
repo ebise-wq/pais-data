@@ -51,7 +51,7 @@ ax.grid(True, color="#ffffff", alpha=0.10, lw=1.2)
 x = [r["d"] for r in dis]; y = [r["papers"]["n"] for r in dis]
 ax.set_xlim(min(x) / 1.4, max(x) * 1.4); ax.set_ylim(min(y) / 1.5, max(y) * 1.5)
 ax.scatter(x, y, s=170, color=MINT, alpha=0.6, lw=0, clip_on=False)
-for r, c, name, dy in [(me, PEACH, "ME/CFS", -26), (lc, VIOLET, "Long COVID", 24)]:
+for r, c, name, dy in [(me, PEACH, "ME/CFS", -26), (lc, VIOLET, "Long Covid", 24)]:
     ax.scatter([r["d"]], [r["papers"]["n"]], s=620, color=c, lw=0, zorder=5)
     ax.annotate(name, (r["d"], r["papers"]["n"]), xytext=(0, dy), textcoords="offset points",
                 color=c, fontsize=30, fontweight="bold", ha="center", va="top" if dy < 0 else "bottom", zorder=6,

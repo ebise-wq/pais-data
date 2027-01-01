@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": { "api/country.js": { "maxDuration": 5 } },
+  "redirects": [
+    { "source": "/burden-120.html", "destination": "/research-vs-burden.html", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/mycountry", "destination": "/mycountry.html" },
     { "source": "/mycountry/", "destination": "/mycountry.html" }

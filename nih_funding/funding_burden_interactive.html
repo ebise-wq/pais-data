@@ -43,8 +43,6 @@
   box-shadow: inset -1px 0 0 var(--line); white-space: normal; width: 9.5rem; min-width: 7rem; }
 @media (min-width: 700px) { .nfb th:first-child, .nfb td:first-child { width: 14rem; } }
 .nfb th { color: var(--muted); font-weight: 500; }
-.nfb-notes { font-size: 0.92rem; color: var(--muted); margin: 0.6rem 0 0; padding-left: 1.1rem; max-width: 72ch; }
-.nfb-notes li { margin-bottom: 0.3rem; }
 .nfb-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .nfb-ctl { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0 0.35rem 0.6rem; }
 .nfb-ctl .nfb-seg { margin: 0; }
@@ -69,7 +67,7 @@
 .nfb-pk { position: relative; }
 .nfb-pop { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 15rem; display: grid; gap: 2px; padding: 6px;
   background: #10302a; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4); }
-.nfb-pop[hidden], .nfb-vw[hidden], .nfb-notes[hidden] { display: none; }
+.nfb-pop[hidden], .nfb-legend button[hidden], .nfb-vw[hidden], .nfb-notes[hidden] { display: none; }
 .nfb-pop button { all: unset; box-sizing: border-box; font: 400 0.92rem/1.3 var(--f-body); color: var(--ink); padding: 0.45rem 0.6rem; border-radius: 7px; cursor: pointer; }
 .nfb-pop button small { display: block; color: var(--muted); font-size: 0.8rem; }
 .nfb-pop button:hover { background: var(--raise); }
@@ -79,7 +77,7 @@
 </style>
 <div class="nfb">
   <div class="nfb-grid">
-    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v14">
+    <div class="nfb-card" id="nfb-c-sc" data-dl="nih-funding-vs-burden" data-dl-custom="nfb-sc" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v15">
       <h3 id="nfb-t-sc">NIH funding vs disease burden</h3>
       <p class="nfb-sub"><span id="nfb-s-sc">NIH funding in FY2025. US disease burden in DALYs (healthy years lost).</span> <span class="nfb-scl">Log scales.</span> Tap a dot for details.</p>
       <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div></div>
@@ -89,7 +87,7 @@
     </div>
   </div>
   <!-- more:start -->
-  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v14">
+  <div class="nfb-card" id="nfb-c-rk" data-dl="nih-funding-shortfalls" data-dl-square-width="700" data-dl-skip=".hint,.nfb-tip,.nfb-ctl,.nfb-sort" data-dl-source="NIH RCDC, GBD 2023, Rozendal, 2026. ME/CFS burden model." data-dl-ver="v19">
     <h3 id="nfb-t-rk">Largest funding shortfalls</h3>
     <p class="nfb-sub" id="nfb-s-rk">Trend ÷ actual. Bars: 90% range.</p>
     <div class="nfb-ctl"><div class="nfb-pk"><button type="button" class="nfb-sel" aria-haspopup="listbox" aria-expanded="false">NIH</button><div class="nfb-pop" role="listbox" aria-label="Funder" hidden></div></div><div class="nfb-seg nfb-vw" role="group" aria-label="Burden"><button type="button" data-v="us">US burden</button><button type="button" data-v="global">Global burden</button></div><div class="nfb-seg nfb-ab" role="group" aria-label="Shortfall as"><button type="button" data-a="0">Ratio</button><button type="button" data-a="1">Absolute</button></div></div>
@@ -100,34 +98,104 @@
     <summary>Data table</summary>
     <div class="nfb-tw"><table id="nfb-tbl"></table></div>
   </details>
-  <details class="nfb-det">
-    <summary>Caveats</summary>
-    <ul class="nfb-notes" data-f="nih">
-      <li>How to read a shortfall: across diseases, NIH funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS, long COVID and HIV/AIDS are not part of the trend.</li>
-      <li>Absolute shortfall (the list's “Absolute” switch): the trend's amount minus the actual amount. A minus sign means more than the trend. The ratio treats small and large diseases alike; the absolute shortfall shows how much money is missing, so diseases with a large burden come first more often. Its axis is linear, with 0 at the trend.</li>
-      <li>Funding is NIH's own estimate per research category (RCDC) for FY2025 (October 2024 to September 2025). NIH finds these categories by text-mining grant descriptions; one grant can count for several diseases. They are not budget lines. FY2025 is close to earlier years for most diseases (typically within about 15%); COVID-19 research halved.</li>
-      <li>ME/CFS and long COVID, as in the papers-vs-burden and trials-vs-burden scatterplots: classic ME/CFS and all ME/CFS (classic plus post-COVID) both use NIH's ME/CFS figure ($12M). Long COVID uses NIH's long COVID figure ($98M) plus an estimate for RECOVER, NIH's main long COVID programme, which NIH reports separately because it is paid from pandemic money. RECOVER started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for FY2025–2029, without a split by year; spread evenly, that is about $132M for FY2025, so long COVID gets about $230M (ringed: an estimate). Long COVID + classic ME/CFS adds the ME/CFS figure. The two ME/CFS figures overlap with the long COVID ones: post-COVID ME counts in both.</li>
-      <li>Diseases: the same 173 as the papers-vs-burden and trials-vs-burden scatterplots, kept only where NIH reports funding for that same condition under its own name. A broader category (for example “Kidney Disease” for chronic kidney disease), a narrower one (“Childhood Leukemia” for leukaemia) or a topic (“Alcoholism, Alcohol Use and Health” for alcohol use disorders) does not count. Type 1 and type 2 diabetes are shown together, as NIH reports them, and so are melanoma and other skin cancers. HIV/AIDS is left out because NIH reports its whole AIDS budget for it. That leaves 59 rows; the rest have no category of their own and are not counted as unfunded. The README lists every disease and why it is in or out.</li>
-      <li>Disease burden is counted in DALYs (disability-adjusted life years): years of healthy life lost to illness and early death, from GBD 2023 (with its 95% interval), in the US or worldwide. GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__</li>
-      <li>US or global burden: NIH is a US funder, but it pays for research that helps patients everywhere, and some of it (malaria, tuberculosis) is mainly for other countries. Malaria has no US burden in GBD, so it shows only with global burden.</li>
-      <li>HIV/AIDS (ringed): NIH reports its whole AIDS budget for it, overhead and buildings included, so it is not comparable and is left out of the trend.</li>
-      <li>Which trend: by default every disease is compared with the trend of the 56 common worldwide diseases. You can pick the trend of all the diseases in the legend instead. “Mainly low-income regions” (blue) uses the same list as the papers-vs-burden and trials-vs-burden scatterplots; of the 60 rows, malaria, tuberculosis, hepatitis B and sickle cell disease are on it, so their own trend rests on very few points.</li>
-      <li>The trend is rough. Burden explains a bit under half of the differences in NIH funding with US burden and about a third with global burden (R² 0.48 and 0.31). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1825514938).</li>
-      <li>The linear view shows the same trend, so the line curves. A few diseases with a very large burden or budget stretch the axes; the 4× and 8× buttons zoom in on the bottom left.</li>
-    </ul>
-    <ul class="nfb-notes" data-f="he" hidden>
-      <li>How to read a shortfall: across diseases, Horizon Europe funding rises with disease burden. The line is that trend. A shortfall of 10× means a disease gets a tenth of the money the trend predicts for its burden. ME/CFS is not part of the trend.</li>
-      <li>Funding is the EU contribution to each Horizon Europe project signed from July 2021 to early December 2026 (CORDIS open data and search API, read 13 December 2026). It covers the whole life of a project, usually several years, so these are not yearly amounts. Projects that ended early count with their signed amount. Horizon Europe runs until 2027.</li>
-      <li>Which projects count: an AI model (Claude Haiku) read the title, keywords and summary of every project and gave it a disease only when that disease is a main target, following a rule written before the results were known. In a test of 108 projects it agreed 95–97% of the time with a slower reading by a larger model (Claude Opus). 2,134 of the 24,911 projects target one or more of these diseases. 851 projects were marked as unclear; they count as labelled. The 493 projects added to CORDIS after the first reading (November–December 2026) were read by the larger model. About 10,100 projects with no sign of health research (no medical field tag, not from a health call, no medical word) were not read; among the projects that were read, this check would have missed 1 in 578 with a disease.</li>
-      <li>A project that targets several diseases counts in full for each, as NIH counts its grants. The data file also has a column that splits such projects equally.</li>
-      <li>ME/CFS: 4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Classic ME/CFS and all ME/CFS both use the ME/CFS projects.</li>
-      <li>Long COVID is not shown for Horizon Europe. Most EU long COVID money is in COVID-19 projects (variants, cohorts, severe disease) that have long COVID as one aim among several. This chart counts a project in full for each disease it targets, which gives long COVID €72.8M from 14 projects. Giving such projects only a share of their money, one per listed aim, gives €40.5M from 12 Horizon Europe projects; that is the figure we prefer, and the one used in the funding-over-time charts. Giving one disease its own rule would make it incomparable with the others, so it is left out here.</li>
-      <li>Diseases: the first 120 of the papers-vs-burden and trials-vs-burden scatterplots, because each project was read for these. The 56 diseases added to those scatterplots in December 2026 were not labelled (reading every project again costs too much), so they are not in this view. 13 of the 120 have no project at all (the “0” row at the bottom of the log chart; one row in the list). A log scale has no zero, so they are not part of the trend; they rank below every disease with funding.</li>
-      <li>Disease burden is counted in DALYs (disability-adjusted life years) worldwide, from GBD 2023 (with its 95% interval). GBD has no figure for ME/CFS or long COVID. Theirs (CCC criteria, 2026, with its 90% range) comes from __MODEL__ Horizon Europe pays for research meant to help patients everywhere, and some of it is mainly for other regions; the GBD data used here has no EU total.</li>
-      <li>Which trend: by default every disease is compared with the trend of the common worldwide diseases that have funding. You can pick the trend of all the diseases in the legend instead.</li>
-      <li>The trend is rough. Burden explains less than a third of the differences in Horizon Europe funding (R² 0.31). Ten times the burden goes with about 3–4 times the money. The bars show the 90% range: they allow for uncertainty in the burden and in the line itself (random seed 1401327035).</li>
-    </ul>
-  </details>
+  <div class="qa nfb-notes" data-f="nih">
+    <h3>Caveats</h3>
+    <details><summary>What does “10× below” mean?</summary>
+      <p>Diseases with a larger burden get more NIH money. The <b>trend line</b> shows how much diseases with that burden usually get. <b>10× below</b> means a tenth of that amount. We call this the shortfall.</p>
+      <p>ME/CFS and long COVID are not part of the trend line.</p>
+    </details>
+    <details><summary>How sure are these numbers?</summary>
+      <p>The trend line is rough. With US burden, it explains a bit under half of the differences in NIH funding (R² 0.48). With global burden it is about a third (0.31). Ten times the burden goes with about 3–4 times the money.</p>
+      <p>The bars show the <b>90% range</b>. It covers uncertainty in the burden and in the trend line.</p>
+    </details>
+    <details><summary>Where does the funding figure come from?</summary>
+      <p>It is NIH’s own estimate per disease for fiscal year 2025 (October 2024 to September 2025). NIH finds the grants by scanning their descriptions, and one grant can count for several diseases. These are not budget lines.</p>
+      <p>For most diseases 2025 is close to earlier years, typically within about 15%. COVID-19 research halved.</p>
+    </details>
+    <details><summary>How is ME/CFS and long COVID funding counted?</summary>
+      <ul>
+        <li><b>ME/CFS:</b> NIH’s own figure, $12M. It is used both for classic ME/CFS and for all ME/CFS (classic plus after COVID-19).</li>
+        <li><b>Long COVID:</b> about $230M (ringed, because it is an estimate). That is NIH’s figure of $98M plus about $132M for RECOVER, its main long COVID programme. NIH reports RECOVER separately because it is paid from pandemic money.</li>
+        <li><b>RECOVER:</b> it started with $1.15 billion in 2021, most of it committed by 2024. In December 2024 NIH planned another $662 million for 2025–2029, without a split by year. We spread that evenly.</li>
+        <li><b>Long COVID + classic ME/CFS</b> adds the two figures.</li>
+        <li><b>Overlap:</b> ME/CFS after COVID-19 counts in both groups.</li>
+      </ul>
+    </details>
+    <details><summary>Which diseases are included?</summary>
+      <p>The 173 diseases of the papers-vs-burden and trials-vs-burden scatterplots, but only where NIH reports funding for exactly that condition. That leaves <b>59</b>. The rest have no category of their own, which does not mean they get no money.</p>
+      <ul>
+        <li><b>Too broad:</b> “Kidney Disease” does not count for chronic kidney disease.</li>
+        <li><b>Too narrow:</b> “Childhood Leukemia” does not count for leukaemia.</li>
+        <li><b>A topic:</b> “Alcoholism, Alcohol Use and Health” does not count for alcohol use disorders.</li>
+        <li><b>Shown together:</b> type 1 and type 2 diabetes, and melanoma and other skin cancers.</li>
+        <li><b>HIV/AIDS</b> is left out, because NIH reports its whole AIDS budget for it.</li>
+      </ul>
+      <p>The <a href="https://github.com/ebise-wq/pais-data/blob/main/nih_funding/README.md">full method</a> lists every disease and why it is in or out.</p>
+    </details>
+    <details><summary>Where does the disease burden come from?</summary>
+      <p>Burden is counted in <b>DALYs</b>: years of healthy life lost to illness and early death, in the US or worldwide. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval).</p>
+      <p>GBD has no figure for ME/CFS or long COVID. Theirs is for 2026, with a 90% range, and uses strict criteria for ME/CFS (the Canadian Consensus Criteria). It comes from __MODEL__</p>
+    </details>
+    <details><summary>US or global burden?</summary>
+      <p>NIH is a US funder, but it pays for research that helps patients everywhere. Some of it, such as malaria and tuberculosis, is mainly for other countries. Malaria has no US burden in GBD, so it shows only with global burden.</p>
+    </details>
+    <details><summary>Which trend line is used?</summary>
+      <p>At first, every disease is compared with the trend line of the 55 common worldwide diseases. In the legend you can pick the trend line of all diseases instead.</p>
+      <p>Only four of the 59 are “mainly low-income regions” (blue): malaria, tuberculosis, hepatitis B and sickle cell disease. Their own trend line rests on very few points.</p>
+    </details>
+    <details><summary>What is the difference between “Ratio” and “Absolute”?</summary>
+      <p><b>Ratio</b> treats small and large diseases alike. <b>Absolute</b> shows the gap in money: the actual amount minus the trend line’s amount. A red number with a minus sign is what is missing. A green number with a plus sign is more than the trend line predicts. Diseases with a large burden then come first more often.</p>
+    </details>
+    <details><summary>Why is the line curved in the linear view?</summary>
+      <p>It is the same trend line on a different scale. A few diseases with a very large burden stretch the axes, so most dots crowd near zero. The 4× and 8× buttons zoom in there.</p>
+    </details>
+  </div>
+  <div class="qa nfb-notes" data-f="he" hidden>
+    <h3>Caveats</h3>
+    <details><summary>What does “10× below” mean?</summary>
+      <p>Diseases with a larger burden get more Horizon Europe money. The <b>trend line</b> shows how much diseases with that burden usually get. <b>10× below</b> means a tenth of that amount. We call this the shortfall.</p>
+      <p>ME/CFS is not part of the trend line.</p>
+    </details>
+    <details><summary>How sure are these numbers?</summary>
+      <p>The trend line is rough. Burden explains less than a third of the differences in funding (R² 0.29). Ten times the burden goes with about 3–4 times the money.</p>
+      <p>The bars show the <b>90% range</b>. It covers uncertainty in the burden and in the trend line.</p>
+    </details>
+    <details><summary>What does the funding figure cover?</summary>
+      <p>The EU’s contribution to each project signed from July 2021 to 22 December 2026 (from the EU’s project database CORDIS, read on 31 December 2026). It covers a project’s whole life, usually several years, so these are <b>not yearly amounts</b>. Projects that ended early count with their signed amount. Horizon Europe runs until 2027.</p>
+      <p>A project that targets several diseases counts in full for each, as NIH counts its grants. The data file also has a column that splits such projects equally.</p>
+    </details>
+    <details><summary>How were projects matched to diseases?</summary>
+      <p>An AI model (Claude Haiku) read the title, keywords and summary of each project. It gave a project a disease only when that disease is a main target, following a rule written before the results were known. <b>2,146 of the 25,144 projects</b> target one or more of these diseases.</p>
+      <ul>
+        <li><b>Check:</b> in a test of 108 projects it agreed 95–97% of the time with a larger model (Claude Opus).</li>
+        <li><b>Unclear:</b> 862 projects were marked as unclear. They count as labelled.</li>
+        <li><b>Late projects:</b> the larger model read the 726 projects added in November and December 2026.</li>
+        <li><b>Not read:</b> about 10,200 projects with no sign of health research. Judging from the projects that were read, this misses about 1 in 578 projects with a disease.</li>
+      </ul>
+    </details>
+    <details><summary>Which ME/CFS projects are counted?</summary>
+      <p>4 projects (€17.4M). The largest are DISCOVER-ME (€7.6M), the only one about ME/CFS alone, and ID-DarkMatter-NCD (€7.2M), which studies ME/CFS with five other diseases. Classic ME/CFS and all ME/CFS both use these projects.</p>
+    </details>
+    <details><summary>Why is long COVID not shown?</summary>
+      <p>Most EU long COVID money is in COVID-19 projects that have long COVID as <b>one aim among several</b>. This chart counts a project in full for each disease, which gives long COVID €80.8M from 15 projects.</p>
+      <p>Counting only a share per listed aim gives €44.5M from 13 projects. We prefer that figure and use it in the funding-over-time charts. Giving one disease its own rule would make it incomparable with the others, so it is left out here.</p>
+    </details>
+    <details><summary>Which diseases are included?</summary>
+      <p>The first 120 of the papers-vs-burden and trials-vs-burden scatterplots. The 56 diseases added in December 2026 were not labelled, because reading every project again costs too much.</p>
+      <p>13 of the 120 have no project. They sit in the “0” row, are not part of the trend line, and rank below every disease with funding.</p>
+    </details>
+    <details><summary>Where does the disease burden come from?</summary>
+      <p>Burden is counted in <b>DALYs</b>: years of healthy life lost to illness and early death, worldwide. For most diseases it comes from the Global Burden of Disease study (GBD 2023, with its 95% interval).</p>
+      <p>GBD has no figure for ME/CFS or long COVID. Theirs is for 2026, with a 90% range, and uses strict criteria for ME/CFS (the Canadian Consensus Criteria). It comes from __MODEL__</p>
+      <p>Horizon Europe pays for research meant to help patients everywhere, and some of it is mainly for other regions. The GBD data used here has no EU total.</p>
+    </details>
+    <details><summary>Which trend line is used?</summary>
+      <p>At first, every disease is compared with the trend line of the common worldwide diseases that have funding. In the legend you can pick the trend line of all diseases instead.</p>
+    </details>
+    <details><summary>What is the difference between “Ratio” and “Absolute”?</summary>
+      <p><b>Ratio</b> treats small and large diseases alike. <b>Absolute</b> shows the gap in money: the actual amount minus the trend line’s amount. A red number with a minus sign is what is missing. A green number with a plus sign is more than the trend line predicts. Diseases with a large burden then come first more often.</p>
+    </details>
+  </div>
   <!-- more:end -->
   <div class="nfb-foot"><span id="nfb-src">Data: nih_funding/funding_vs_burden_fy2025.csv</span><span>v8</span></div>
 </div>
@@ -176,8 +244,17 @@ const NS='http://www.w3.org/2000/svg';
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
 const fmtD=v=>v>=1e6?String(+(v/1e6).toPrecision(v>=1e7?3:2))+'M':v>=1e3?String(Math.round(v/1e3))+'k':v>=1?String(Math.round(v)):String(+v.toPrecision(1));
 const fmtN=v=>{const c=FN().cur;return v===0?c+'0':v>=1000?c+(+(v/1000).toPrecision(3))+'B':c+(v>=100?Math.round(v):+v.toPrecision(v>=10?3:2))+'M';};
-const fmtA=v=>(v<0?'−':'')+fmtN(Math.abs(v));   // absolute shortfall, signed
-const fmtX=v=>v===Infinity?'∞':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+// absolute gap, shown as actual − trend: a shortfall has a minus sign, a surplus a plus (v is trend − actual, as in the data)
+const fmtA=v=>(v===0?'':v>0?'−':'+')+fmtN(Math.abs(v));
+// one scale everywhere: predicted ÷ actual. 1× and up is a shortfall (red), below 1× more than predicted (green)
+const RED='#f28e80',GREEN='#9fd8b5';
+const sfCol=(v,ink)=>v>=1.05?RED:v<0.95?GREEN:ink;
+const paint=(t,v,ink)=>`<em style="font-style:normal;font-weight:600;color:${sfCol(v,ink||'inherit')}">${t}</em>`;
+const fmtX=v=>v===Infinity?'∞':v===0?'0×':v<0.01?'<0.01×':(v>=10?v.toFixed(0):v>=1?v.toFixed(1):String(+v.toPrecision(2)))+'×';
+const rangeS=(a,b)=>`90% range ${+a.toPrecision(2)}–${+b.toPrecision(2)}`;
+// absolute: what the trend predicts minus what there is; positive red, negative green
+const absCol=(v,ink)=>v===0?ink:v>0?RED:GREEN;
+const paintAbs=v=>`<em style="font-style:normal;font-weight:600;color:${absCol(v,'inherit')}">${fmtA(v)}</em>`;
 const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -301,13 +378,22 @@ function ctx(abs){
 const REFNAME={common:'common worldwide diseases',get all(){return `all ${ncomp()} diseases`;},own:'diseases mainly in low-income regions'};
 
 // ---------- tooltip
-function mkTip(host){const t=document.createElement('div');t.className='nfb-tip';host.appendChild(t);return t;}
+// a list's pop-up sits on its card, outside the scrolling panel (which would cut it off), above the row if it fits on
+// screen, else below it
+function mkTip(host){const t=document.createElement('div');t.className='nfb-tip';
+  if(host.classList.contains('nfb-scroll')&&host.parentElement){if(host._tip)host._tip.remove();host._tip=t;t.classList.add('nfb-ltip');host.parentElement.appendChild(t);}
+  else host.appendChild(t);return t;}
 function showTip(t,host,x,y,html){
   t.innerHTML=html;t.style.display='block';
-  const W=host.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+  const tw=t.offsetWidth,th=t.offsetHeight;
+  if(t.parentElement!==host){const b=t.parentElement,br=b.getBoundingClientRect(),hr=host.getBoundingClientRect();
+    const W=b.clientWidth,px=hr.left-br.left+x,py=hr.top-br.top+y-host.scrollTop,vh=window.innerHeight;
+    let l=px+14;if(l+tw>W-2)l=px-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,px-tw/2));
+    const up=py-th-12,dn=py+16,roomUp=br.top+up,roomDn=vh-(br.top+dn+th);
+    t.style.left=l+'px';t.style.top=(roomUp>=6||roomUp>=roomDn?up:dn)+'px';return;}
+  const W=host.clientWidth;
   let l=x+14;if(l+tw>W-2)l=x-tw-14;if(l<2)l=Math.max(2,Math.min(W-tw-2,x-tw/2));
-  const st=host.classList.contains('nfb-scroll')?host.scrollTop+30:0;
-  let tp=y-th-12;if(tp<st)tp=y+16;
+  let tp=y-th-12;if(tp<0)tp=y+16;
   t.style.left=l+'px';t.style.top=tp+'px';
 }
 function tipHtml(p,X){
@@ -317,12 +403,12 @@ function tipHtml(p,X){
   <span>${esc(r.cat)}${r.kind==='g'?' · mainly low-income regions':''}</span><br>
   <span>${V()==='us'?'US disease burden':'Global disease burden'}:</span> ${fmtD(p.d)} DALYs <span>(${fmtD(p.lo)}–${fmtD(p.hi)})</span><br>
   <span>${FN().fund}:</span> ${fmtN(p.n)} <span>(trend ${fmtN(p.t)})</span><br>
-  <span>Shortfall:</span> ${p.n===0?'no funding, so no shortfall can be computed (not in the trend)':fmtX(p.sf)}`+(p.p5!=null?` <span>(90% range ${+p.p5.toPrecision(2)}–${+p.p95.toPrecision(2)})</span>`:'')+
-  (X.abs?`<br><span>Absolute shortfall:</span> ${fmtA(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtA(p.g5)} to ${fmtA(p.g95)})</span>`:''):'')+
+  ${p.n===0?'<span>Shortfall:</span> no funding, so no shortfall can be computed (not in the trend)':`<span>Shortfall:</span> ${paint(fmtX(p.sf),p.sf)}`}`+(p.p5!=null?` <span>(${rangeS(p.p5,p.p95)})</span>`:'')+
+  (X.abs?`<br><span>Gap to trend line:</span> ${paintAbs(p.ab)}`+(p.g5!=null?` <span>(90% range ${fmtA(p.g95)} to ${fmtA(p.g5)})</span>`:''):'')+
   `<br><span>Against the trend of ${REFNAME[p.ref]}</span>`+(r.kind==='h'?'':`<br><span>Rank:</span> ${ord(X.rankOf(p))} of ${X.poolSize(p)}`)+note;
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-hit]'))ROOT.querySelectorAll('.nfb-tip').forEach(t=>t.style.display='none');});
-const hideListTips=()=>ROOT.querySelectorAll('.nfb-scroll .nfb-tip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
+const hideListTips=()=>ROOT.querySelectorAll('.nfb-ltip').forEach(t=>{if(t.style.display!=='none')t.style.display='none';});
 ROOT.querySelectorAll('.nfb-scroll').forEach(h=>h.addEventListener('scroll',hideListTips,{passive:true}));
 window.addEventListener('scroll',hideListTips,{passive:true});
 
@@ -411,7 +497,7 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
   const compact=showAll&&(hy-hty)<(2*fs+30);
   if(showAll&&!compact){
   const at=el('text',{'font-size':fs+7,'font-weight':700,class:'halo'},svg);at.style.fill=C.ink;
-  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);
+  const t1=el('tspan',{},at);t1.textContent=fmtX(me.sf);t1.style.fill=sfCol(me.sf,C.ink);
   const t2=el('tspan',{'font-size':fs+1,'font-weight':600},at);t2.textContent='shortfall';
   {const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()),l1=fs+7,l2=fs+3,h=l1+l2+4;let best=null;
    for(const side of ['start','end'])for(const f of [.5,.6,.4,.7,.3,.8,.2]){
@@ -446,7 +532,8 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
       sp.forEach((e,i)=>{e.setAttribute('x',tx);if(i)e.setAttribute('dy',lh);});
       boxes.push({x:side==='start'?tx-4:tx-w-4,y:y1-fs-4,w:w+8,h:(L.length-1)*lh+fs+8});return;}
     const t=el('text',{'font-size':fs,'font-weight':isMe?650:400},svg);if(big)t.setAttribute('class','halo');
-    t.textContent=(isMe&&compact)?`All ME/CFS: ${fmtX(me.sf)} shortfall`:(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=big?C.ink:C.ink2;
+    t.textContent=(isMe&&compact)?'All ME/CFS: ':(isMe&&!showAll?'All ME/CFS':q.r.short);t.style.fill=big?C.ink:C.ink2;
+    if(isMe&&compact){const n=el('tspan',{},t);n.textContent=fmtX(me.sf);n.style.fill=sfCol(me.sf,C.ink);el('tspan',{},t).textContent=' shortfall';}
     const w=t.getComputedTextLength(),h=fs+2,g0=q.rad+5;
     const ring=[[g0,h*.32,'start'],[-g0,h*.32,'end'],[0,-g0-2,'middle'],[0,g0+h*.8,'middle'],
       [g0-2,-g0+3,'start'],[g0-2,g0+h*.55,'start'],[-g0+2,-g0+3,'end'],[-g0+2,g0+h*.55,'end']];
@@ -481,6 +568,8 @@ function scatter(id,opt){  // opt {host, W, H}: draw at a set size into another 
 }
 
 // ---------- ranking: every comparator + ME/CFS, then the rows not in the trend
+// a list value at the right edge, in the colour of its side of the trend line
+function valOut(svg,W,cy,fs,text,weight,ink){const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':weight},svg);v.textContent=text;v.style.fill=ink;}
 function rank(id){
   const host=$(id);host.innerHTML='';
   const W=host.clientWidth,narrow=W<520,fs=host.closest('.dl-sq')?16.5:(narrow?14:14.5);
@@ -494,7 +583,7 @@ function rank(id){
   const zr=AB?[]:srt.filter(p=>p.n===0);let ent=srt.filter(p=>AB||p.n>0).map(p=>({p}));  // absolute: rows of their own
   if(zr.length){const z={zero:zr,p:zr[0]};if(above)ent.push(z);else ent.unshift(z);}
   ent=ent.slice(0,nTop);const top=ent.flatMap(o=>o.zero||[o.p]);
-  const sub=$('nfb-s-rk');if(sub)sub.textContent=`${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}. ${AB?`Trend − actual, ${FN().cur}M${FUND==='nih'?' a year':', '+FN().when}`:'Trend ÷ actual'}. Bars: 90% range.`;
+  const sub=$('nfb-s-rk');if(sub)sub.textContent=`${sq?(above?'Bottom ':'Top ')+top.length+' of '+pool.length:top.length===pool.length?'All '+pool.length:top.length+' of '+pool.length}. ${AB?`Actual − trend, ${FN().cur}M${FUND==='nih'?' a year':', '+FN().when}`:'Trend ÷ actual'}. Bars: 90% range.`;
   const list=ent.concat(others.length?[{sep:'Other groups'}]:[],others.map(p=>({p})));
   if(!list.length){host.innerHTML='<p class="nfb-sub">All categories are hidden.</p>';return;}
   const [hd,hs]=hdr(host,W,28);sortBtn(host,hd);
@@ -510,7 +599,8 @@ function rank(id){
     const out=[];let cur='';t.split(' ').forEach(w=>{const n=cur?cur+' '+w:w;if(cur&&tw(n)>colMax){out.push(cur);cur=w;}else cur=n;});out.push(cur);
     return out;});
   const nameW=Math.max(60,...lines.filter((l,i)=>!list[i].sep).flat().map(tw));meas.remove();
-  const valW=AB?(narrow?58:66):(narrow?44:52),gap=12;
+  const vtext=p=>AB?fmtA(p.ab):fmtX(p.sf),vcol=(p,ink)=>AB?absCol(p.ab,ink):sfCol(p.sf,ink);
+  const vm=el('text',{'font-size':fs,'font-weight':700},svg);const valW=Math.ceil(Math.max(narrow?40:48,...list.filter(o=>o.p).map(o=>{vm.textContent=vtext(o.p);return vm.getComputedTextLength();})))+4,gap=12;vm.remove();
   const L=rkW+nameW+gap+6,Rr=W-valW-gap,top0=28;
   const rh=list.map((o,i)=>o.sep?34:30+14*(lines[i].length-1));
   const ys=[];let acc=top0;rh.forEach(h=>{ys.push(acc);acc+=h;});const H=acc+6;
@@ -518,13 +608,19 @@ function rank(id){
   const vals=list.filter(o=>o.p&&(AB||o.p.n>0)).flatMap(o=>[Vl(o.p),lo(o.p)==null?Vl(o.p):lo(o.p),hi(o.p)==null?Vl(o.p):hi(o.p)]);
   let x,ticks,ref;
   if(!AB){const d0=Math.log10(Math.max(0.01,Math.min(1,...vals)/1.15)),d1=Math.log10(Math.min(100,Math.max(1,...vals)*1.1));
-    x=v=>L+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L);
+    x=v=>L+Rr-(L+(Math.log10(Math.min(Math.max(v,Math.pow(10,d0)),Math.pow(10,d1)))-d0)/(d1-d0)*(Rr-L));  // largest shortfall at the left
     ticks=logTicks(d0,d1,Rr-L,34).map(t=>[t,t+'×']);ref=1;}
   else{  // a linear axis, 0 = on the trend; ticks at a round step, at least 64px apart (money labels are wide)
     const mn=Math.min(0,...vals),mx=Math.max(0,...vals),pd=(mx-mn)*0.04||1,u0=mn-pd,u1=mx+pd;
-    x=v=>L+(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);
+    x=v=>Rr-(Math.min(Math.max(v,u0),u1)-u0)/(u1-u0)*(Rr-L);  // largest shortfall at the left
     const raw=(u1-u0)/Math.max(1,Math.floor((Rr-L)/64)),e=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,5,10].map(k=>k*e).find(k=>k>=raw);
-    ticks=[];for(let v=Math.ceil(u0/step)*step;v<=u1;v+=step){const w=Math.abs(v)<step/2?0:v;ticks.push([w,w===0?'0':fmtA(w)]);}ref=0;}
+    // on a phone the track can be so short that only 0 fits the step: halve it until there are two numbers
+    const at=st=>{const t=[];for(let v=Math.ceil(u0/st)*st;v<=u1;v+=st){const w=Math.abs(v)<st/2?0:v;t.push([w,w===0?'0':fmtA(w)]);}return t;};
+    ticks=at(step);for(let st=step;ticks.length<2;){st/=2;ticks=at(st);}ref=0;}
+  // a thin bar under the axis numbers: red on the shortfall side, neutral at the trend, green beyond it
+  {const f=Math.min(1,Math.max(0,(x(ref)-L)/(Rr-L))),g=el('linearGradient',{id:'nfb-cue',x1:0,x2:1,y1:0,y2:0},el('defs',{},hs));
+    [[0,'#e8877c',.8],[f,'#e9efe9',.25],[1,'#9fd8b5',.8]].forEach(([o,c,a])=>el('stop',{offset:o,'stop-color':c,'stop-opacity':a},g));
+    el('rect',{x:L,y:23,width:Rr-L,height:3,rx:1.5,fill:'url(#nfb-cue)'},hs);}
   ticks.forEach(([v,t])=>{
     el('line',{x1:x(v),x2:x(v),y1:top0-4,y2:H-4,stroke:v===ref?C.trend:C.grid,'stroke-width':v===ref?1.5:1,opacity:v===ref?.6:1},svg);
     el('text',{x:x(v),y:top0-10,'text-anchor':'middle','font-size':13,fill:v===ref?C.ink2:C.muted},hs).textContent=t;});
@@ -537,7 +633,7 @@ function rank(id){
     const y0=ys[i],cy=y0+rh[i]/2;
     if(o.sep){el('line',{x1:0,x2:W,y1:y0+4,y2:y0+4,stroke:C.grid},svg);
       const t=el('text',{x:4,y:cy+8,'font-size':13,fill:C.muted},svg);t.textContent=filtered?'Other groups (rank among shown diseases + itself)':`Other groups (rank among the ${ncomp()} + itself)`;return;}
-    const p=o.p,r=p.r,c=col(r.kind),grp=r.kind==='m'||r.kind==='l';
+    const p=o.p,r=p.r,c=col(r.kind),grp=(r.kind==='m'||r.kind==='l')&&hl(r.kind);  // blended in: drawn like any other row
     const ls=lines[i],lh=fs+3,ty0=cy-(ls.length-1)*lh/2+fs*.35;
     if(r.kind!=='h'){
       if(filtered){
@@ -550,8 +646,7 @@ function rank(id){
     else{if(lo(p)!=null)el('line',{x1:x(lo(p)),x2:x(hi(p)),y1:cy,y2:cy,stroke:c,'stroke-width':grp?8:6,opacity:.38,'stroke-linecap':'round'},svg);
     if(p.est)el('circle',{cx:x(Vl(p)),cy:cy,r:grp?5.5:4.5,fill:C.bg,stroke:c,'stroke-width':2},svg);
     else el('circle',{cx:x(Vl(p)),cy:cy,r:grp?6.5:5,fill:c,stroke:C.bg,'stroke-width':1},svg);}
-    const v=el('text',{x:W-4,y:cy+fs*.35,'text-anchor':'end','font-size':fs,'font-weight':grp?700:400},svg);
-    v.textContent=AB?fmtA(p.ab):fmtX(p.sf);v.style.fill=grp?C.ink:C.ink2;
+    valOut(svg,W,cy,fs,vtext(p),grp?700:500,vcol(p,C.ink2));
     const hr=el('rect',{x:0,y:y0,width:W,height:rh[i],fill:'transparent','data-hit':1},svg);hr.style.cursor='pointer';
     const on=()=>showTip(tip,host,x(AB||p.n>0?Vl(p):0),cy,o.zero?`<b>No ${esc(FN().name)} project</b><span>Not in the trend (a log scale has no zero); joint rank 1.</span><br>${o.zero.map(q=>esc(q.r.label)).join(', ')}`:tipHtml(p,X));
     hr.addEventListener('click',on);
@@ -563,11 +658,11 @@ function rank(id){
 function table(){const t=$('nfb-tbl');if(!t)return;
   const X=ctx();
   t.innerHTML=`<tr><th>Disease or group</th><th>Group</th><th>${V()==='us'?'US':'Global'} burden (DALYs)</th><th>${FN().fund}</th><th>Trend</th><th>Shortfall</th><th>Rank</th><th>${FN().rcHead}</th></tr>`+
-  X.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r;return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(p.d)}</td><td>${fmtN(p.n)}</td><td>${fmtN(p.t)}</td><td>${fmtX(p.sf)}</td><td>${r.kind==='h'?'–':X.rankAll(p)}</td><td style="text-align:left">${esc(r.rc)}</td></tr>`;}).join('')+
+  X.P.slice().sort((a,b)=>b.sf-a.sf).map(p=>{const r=p.r;return `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.cat)}${r.kind==='g'?' (mainly low-income regions)':''}</td><td>${fmtD(p.d)}</td><td>${fmtN(p.n)}</td><td>${fmtN(p.t)}</td><td>${paint(fmtX(p.sf),p.sf)}</td><td>${r.kind==='h'?'–':X.rankAll(p)}</td><td style="text-align:left">${esc(r.rc)}</td></tr>`;}).join('')+
   `<tr><td colspan="8" style="text-align:left;color:var(--faint)">Against the trend of ${REFNAME[X.k]}.</td></tr>`;}
 
 // ---------- download: the chart as set up on screen (scale, zoom, hidden groups) as a PNG on the page's glow.
-const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v10',side:640};
+const EXP={bg:'#0e2a22',halo:'#11302a',font:'Inter, "Helvetica Neue", Arial, sans-serif',ver:'v11',side:640};
 function paintBg(x,w,h){x.fillStyle='#0b231c';x.fillRect(0,0,w,h);x.save();x.translate(0.1*w,0);x.scale(1.2*w,0.8*h);
   const g=x.createRadialGradient(0,0,0,0,0,1);[[0,'#1f4d3e'],[0.38,'#12342a'],[0.62,'#0e2a22'],[1,'#0b231c']].forEach(([o,c])=>g.addColorStop(o,c));
   x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();}
@@ -597,7 +692,9 @@ function exportPng(pid,square){
   x0.font='400 '+NS_+'px '+EXP.font;const lines=[];{let cur='';note.split(' ').forEach(wd=>{const tr=cur?cur+' '+wd:wd;if(x0.measureText(tr).width>cwid&&cur){lines.push(cur);cur=wd;}else cur=tr;});lines.push(cur);}
   x0.font='500 '+LS+'px '+EXP.font;const rows=[[]];let lw=0;
   items.forEach(it=>{const w=x0.measureText(it.t).width+32;if(lw+w>cwid&&rows[rows.length-1].length){rows.push([]);lw=0;}rows[rows.length-1].push(it);lw+=w;});
-  const top=pad+TS+10+lines.length*NL+8+rows.length*LR+10,foot=72;
+  const T=window.dlTitle(x0,title,cwid,TS,EXP.font),TH=T.size+(T.lines.length-1)*T.lh;  // the title fits the width
+  const FT=window.dlFoot('Data: '+FN().src+' · '+EXP.ver,cwid,EXP.font),foot=FT.h;
+  const top=pad+TH+10+lines.length*NL+8+rows.length*LR+10;
   let svg=host.querySelector('svg'),tmp=null;
   if(square){tmp=document.createElement('div');tmp.className='nfb-plot';tmp.style.cssText='position:absolute;left:-10000px;top:0;width:'+(cwid-8)+'px';
     card.appendChild(tmp);scatter(pid,{host:tmp,W:cwid-8,H:EXP.side-top-foot});svg=tmp.querySelector('svg');}
@@ -606,19 +703,14 @@ function exportPng(pid,square){
   img.onload=()=>{
     const cw=W+8+2*pad,ch=top+H+foot,cv=document.createElement('canvas'),x=cv.getContext('2d');
     cv.width=cw*S;cv.height=ch*S;x.scale(S,S);paintBg(x,cw,ch);
-    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+TS+'px '+EXP.font;x.fillText(title,pad,pad+TS-4);
-    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TS+10+NL*(i+1)-5));
-    let y=pad+TS+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
+    x.textBaseline='alphabetic';x.fillStyle=C.ink;x.font='700 '+T.size+'px '+EXP.font;T.lines.forEach((t,i)=>x.fillText(t,pad,pad+T.size-4+i*T.lh));
+    x.font='400 '+NS_+'px '+EXP.font;x.fillStyle=C.ink2;lines.forEach((t,i)=>x.fillText(t,pad,pad+TH+10+NL*(i+1)-5));
+    let y=pad+TH+10+lines.length*NL+8+LR-6;x.font='500 '+LS+'px '+EXP.font;
     rows.forEach(r=>{let cx=pad;r.forEach(it=>{
       if(it.c){x.fillStyle=it.c;x.beginPath();x.arc(cx+6,y-5,6,0,7);x.fill();}else if(it.dash){x.fillStyle=C.teal;x.fillRect(cx,y-6,6,2.2);x.fillRect(cx+10,y-6,6,2.2);}else{x.fillStyle=C.trend;x.fillRect(cx,y-6,16,2.2);}
       x.fillStyle=C.ink;x.fillText(it.t,cx+(it.c?18:22),y);cx+=x.measureText(it.t).width+32+(it.c?0:4);});y+=LR;});
     x.drawImage(img,pad-8,top,W+8,H);URL.revokeObjectURL(url);
-    x.font='400 12.5px '+EXP.font;x.fillStyle=C.muted;
-    x.fillText('Data: '+FN().src+' · '+EXP.ver,pad,ch-50);
-    x.strokeStyle='rgba(255,255,255,0.12)';x.beginPath();x.moveTo(pad,ch-40);x.lineTo(cw-pad,ch-40);x.stroke();
-    x.font='600 15px '+EXP.font;x.fillStyle=C.ink;const nm='Siebe Rozendal';x.fillText(nm,pad,ch-15);
-    const nw=x.measureText(nm).width;x.font='500 15px '+EXP.font;x.fillStyle=C.blue;x.fillText('  ·  How To Solve A Disease?',pad+nw,ch-15);
-    const pw=x.measureText('  ·  How To Solve A Disease?').width;x.font='400 15px '+EXP.font;x.fillStyle=C.ink2;x.fillText('  ·  CC BY 4.0',pad+nw+pw,ch-15);
+    FT.draw(x,pad,cw-pad,ch);
     const hid=CATS.some(([k])=>HIDE.has(k));
     cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
       a.download=[FN().stem+'-vs-'+(V()==='us'?'us':'global')+'-burden',SCALE==='log'?'log':'linear'+(ZOOM?'-'+['','4x','8x'][ZOOM]:''),window.plotZoom.zoomed(host)?'zoomed':'',hid?'some-hidden':'',square?'square':''].filter(Boolean).join('-')+'.png';

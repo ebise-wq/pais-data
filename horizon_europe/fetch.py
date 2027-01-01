@@ -7,7 +7,8 @@ The tables use ";" as separator and decimal commas.
 
 --since: also asks CORDIS's search API (https://cordis.europa.eu/search, format=json) for every Horizon Europe
 project added to CORDIS on or after that date (contentCreationDate), and saves them as api_since_<date>.json in the
-same folder. The zip lags the website by weeks; an update labels these projects (pipeline.py newchunks).
+same folder. The zip lags the website by weeks (on 2026-12-31 it still ended in early November), so pick a date before the zip was last
+refreshed; pipeline.py newchunks then takes those added since the last pull.
 """
 import datetime, io, json, os, sys, urllib.parse, urllib.request, zipfile
 

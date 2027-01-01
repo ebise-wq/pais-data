@@ -59,20 +59,24 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(1200);
     const el = j.dl ? await p.$(`[data-dl="${j.dl}"]`) : await p.$('[data-dl]');
     if (!el) { console.log('no panel', j.page); await p.close(); continue; }
-    if (j.sq) {  // lay the panel out as for the square download (country pages: two by two)
-      await el.evaluate((n, w) => { n.classList.add('dl-sq'); n.style.width = w + 'px'; window.dispatchEvent(new Event('resize')); }, j.sq);
+    if (j.sq) {  // lay the panel out as for the square download (country pages: two by two), without its
+      // "At a glance" heading: the card's title names the country, and the space goes to larger text
+      await el.evaluate((n, w) => { n.classList.add('dl-sq'); const h = n.querySelector('.cp-h'); if (h) h.style.display = 'none'; n.style.width = w + 'px'; window.dispatchEvent(new Event('resize')); }, j.sq);
       await p.waitForTimeout(600);
     }
     let t = el;
-    if (!j.whole) {
+    if (j.clip) {  // [selector, width, height]: the top of a long HTML list
+      t = await el.$(j.clip[0]);
+      await t.evaluate((n, c) => { n.style.cssText += `;width:${c[1]}px;height:${c[2]}px;max-height:none;overflow:hidden`; }, j.clip);
+    } else if (!j.whole) {
       let best = null, area = 0;
       for (const c of await el.$$('svg, canvas')) { const bb = await c.boundingBox(); if (bb && bb.width * bb.height > area) { area = bb.width * bb.height; best = c; } }
       if (best) t = best;
     }
     await t.scrollIntoViewIfNeeded();
     // a see-through picture: no page glow and no card behind the chart (the Python side paints the glow);
-    // no download button or panel footer
-    await p.addStyleTag({ content: 'html,body,body::before,body::after{background:transparent!important} .dl,.dl-png,.pfoot{display:none!important}' });
+    // no download button or panel footer; pinned list headers lose their frosted background, as in downloads
+    await p.addStyleTag({ content: 'html,body,body::before,body::after{background:transparent!important} .dl,.dl-png,.pfoot{display:none!important} .fxa-hdr,.bvr-hdr,.dwt-hdr{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' });
     await t.evaluate(n => { for (let a = n; a && a !== document.documentElement; a = a.parentElement) {
       a.style.setProperty('background', 'transparent', 'important'); a.style.setProperty('border-color', 'transparent', 'important');
       a.style.setProperty('box-shadow', 'none', 'important'); } });
@@ -98,7 +102,7 @@ def main():
             made += 1
         elif s.get("interactive"):
             jobs.append({"page": f"{s['id']}.html", "out": s["id"], "dl": th.get("dl"), "whole": bool(th.get("whole")),
-                         "vw": th.get("vw")})
+                         "vw": th.get("vw"), "clip": th.get("clip")})
     for path in sorted(glob.glob("docs/country-*.html")):
         stem = os.path.basename(path)[:-5]
         jobs.append({"page": f"{stem}.html", "out": stem, "whole": True, "vw": 1100, "sq": 900})

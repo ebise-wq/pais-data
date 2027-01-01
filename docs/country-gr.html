@@ -169,7 +169,7 @@
 })();
 </script><title>ME/CFS in Greece · Data &amp; Graphs · How To Solve A Disease?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="About 54,000 people in Greece have ME/CFS (0.54%) and 92,000 long COVID. Estimates, research papers and research money.">
+<meta name="description" content="About 54,000 people in Greece have ME/CFS (0.54%) and 92,000 Long Covid. Estimates, research papers and research money.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Data &amp; Graphs">
 <meta property="og:title" content="ME/CFS in Greece · Data &amp; Graphs">
@@ -184,7 +184,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/country-gr.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/country-gr.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ME/CFS in Greece", "description": "About 54,000 people in Greece have ME/CFS (0.54%) and 92,000 long COVID. Estimates, research papers and research money.", "url": "https://data.howtosolveadisease.org/country-gr.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ME/CFS in Greece", "description": "About 54,000 people in Greece have ME/CFS (0.54%) and 92,000 Long Covid. Estimates, research papers and research money.", "url": "https://data.howtosolveadisease.org/country-gr.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -195,6 +195,7 @@
      --ocean and --sunset keep their names but are now mint and peach. */
   --bg: #0e2a22; --surface: rgba(255, 255, 255, 0.045); --raise: rgba(255, 255, 255, 0.09); --line: rgba(255, 255, 255, 0.11);
   --ink: #e9efe9; --muted: #a7bdb2; --faint: #7e978b;
+  --soft: #b3c6bc; --soft-2: #c2d1c9; --strong: #d8e3dc;  /* running text, first lines, bold in running text (v137) */
   --ocean: #9fd8b5; --sunset: #f2b880;
   --f-display: "Inter Tight", "Inter", system-ui, sans-serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -361,7 +362,7 @@ footer .stats { font-variant-numeric: tabular-nums; }
 main { display: grid; gap: 3.5rem; padding-block: 2.25rem 3rem; }
 section { display: grid; gap: 1.25rem; min-width: 0; }
 .sec-head { display: grid; gap: 0.35rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
+.sec-head h1, .sec-head h2 { font: 600 clamp(1.45rem, 3.6vw, 1.85rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
 .sec-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font: 400 0.85rem/1.5 var(--f-mono); color: var(--faint); }
 section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .sec-head { position: relative; }
@@ -376,7 +377,31 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .bvr-more { font-size: 0.95rem; color: var(--muted); margin: 0; }
 .subsec { display: grid; gap: 1.25rem; min-width: 0; margin-top: 1rem; }
 .subsec .sec-head h3 { font: 600 clamp(1.25rem, 3.2vw, 1.5rem)/1.2 var(--f-display); margin: 0; text-wrap: balance; }
-.finding { margin: 0; max-width: 68ch; font-size: 1.08rem; color: var(--ink); }
+/* Page text (v137, user's request): soft grey-green instead of near-white, short paragraphs, the method folded away.
+   .qa: a list of questions that open (the method, the caveats inside the fragments). */
+.finding { max-width: 66ch; display: grid; gap: 0.7rem; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.finding p { margin: 0; }
+.finding .lead { font-size: 1.06rem; line-height: 1.5; color: var(--soft-2); }
+.finding strong, .qa b { font-weight: 600; color: var(--strong); }
+/* A short text between two panels that introduces the next one (v140, user's request): on the page, never in a panel */
+.bridge { margin-top: 1.5rem; }
+.qa { max-width: 72ch; min-width: 0; font-size: 0.95rem; line-height: 1.55; color: var(--soft); }
+.finding + .qa { margin-top: -0.5rem; }
+.qa h3 { font: 600 1.1rem/1.3 var(--f-display); color: var(--soft-2); margin: 0 0 0.5rem; }
+.qa details { border-top: 1px solid var(--line); }
+.qa details:last-child { border-bottom: 1px solid var(--line); }
+.qa summary { cursor: pointer; min-height: 44px; padding: 0.45rem 0; display: flex; align-items: center; gap: 0.65rem; color: var(--ocean);
+  font-weight: 500; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ""; flex: none; margin-left: 3px; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.qa details[open] > summary::before { transform: rotate(45deg); }
+.qa p { margin: 0 0 0.65rem; }
+.qa ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.qa li { margin-bottom: 0.4rem; }
+.qa li::marker { color: var(--ocean); }
+.qa .full { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.qa .full a + a { margin-left: 0.8rem; }
 .anote { margin: 0; max-width: 68ch; padding: 0.85rem 1.1rem 0.9rem; border-left: 3px solid var(--ocean); background: var(--surface);
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
@@ -403,7 +428,7 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
 .fname { font: 500 0.95rem/1.4 var(--f-mono); color: var(--sunset); overflow-wrap: anywhere; }
 a.fname:hover { color: var(--sunset); }
 .folder { font: 400 0.78rem/1.4 var(--f-mono); color: var(--faint); }
-.data p { margin: 0; color: var(--ink); font-size: 0.97rem; }
+.data p { margin: 0; color: var(--soft); font-size: 0.95rem; }
 .meta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meta a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: flex-end; max-width: 22rem; }
@@ -554,7 +579,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-capturing .cp-h .cp-dl { display: block; font-size: 2.3rem !important; line-height: 1.1; }
 .cp-grid { display: grid; gap: 1.6rem; }
 .cp-b { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
-.cp-l { font-size: 0.9rem; color: var(--muted); }
+.cp-l { font: 600 1.1rem/1.2 var(--f-display); color: var(--ink); letter-spacing: -0.005em; }
 .cp-big { font: 700 2.5rem/1 var(--f-display); margin: 0.1rem 0; font-variant-numeric: tabular-nums; }
 .cp-t { font-size: 0.95rem; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
@@ -592,7 +617,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .dl-sq .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.2rem; }
 .dl-sq .cp-big { font-size: 3rem; }
 .dl-sq .cp-t { font-size: 1.05rem; }
-.dl-sq .cp-r, .dl-sq .cp-l { font-size: 0.98rem; }
+.dl-sq .cp-r { font-size: 0.98rem; }
+.dl-sq .cp-l { font-size: 1.6rem; }
 .dl-sq .cp-panel, .dl-sq.cp-panel { border: 0; background: none; }
 .cp-sec { display: grid; gap: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 0.9rem; }
 .cp-sec h2 { font: 600 1.35rem/1.2 var(--f-display); margin: 0; }
@@ -629,17 +655,17 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <button class="toc-btn" type="button" aria-expanded="false" aria-controls="toc-drop">
       <span class="lab">Contents</span><span class="cur">ME/CFS in Greece</span><span class="chev" aria-hidden="true"></span>
     </button>
-    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">How much research is there?</a><ol><li><a href="burden-120.html">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="sources.html">Papers and trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html">Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + long COVID funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and long COVID research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long COVID and ME/CFS trials</a></li></ol></li></ol></div>
+    <div class="toc-drop" id="toc-drop" hidden><ol class="toc-list"><li class="toc-t"><a href="index.html#t-research">Which diseases are neglected in research, and by how much?</a><ol><li><a href="research-vs-burden.html">Research vs disease burden <span class="tsub">173 diseases</span></a></li><li><a href="sources.html">Papers and drug trials per year <span class="tsub">184 diseases</span></a></li><li><a href="sex.html">Research by which sex a disease mostly affects <span class="tsub">173 diseases</span></a></li><li><a href="fix-exists.html">Research shortfall of diseases with a fix <span class="tsub">28 diseases</span></a></li><li><a href="mecfs-countries.html">ME/CFS papers by country <span class="tsub">1996–2025</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-people">How many people have it?</a><ol><li><a href="global-burden.html">Global ME/CFS burden</a></li><li><a href="pais-burden.html">PAIS burden and ME</a></li><li><a href="disability-weights.html">How disabling is each disease? GBD disability weights</a></li></ol></li><li class="toc-t"><a href="index.html#t-money">How much funding does each disease get?</a><ol><li><a href="funding-time.html">ME/CFS + Long Covid funding over time <span class="tsub">US, Netherlands and EU</span></a></li><li><a href="funding.html">Public biomedical R&amp;D funding and output <span class="tsub">2024</span></a></li><li><a href="nih-funding.html">Funding vs disease burden <span class="tsub">NIH and Horizon Europe</span></a></li></ol></li><li class="toc-t"><a href="index.html#t-kind">What kind of research?</a><ol><li><a href="framing.html">Biomedical or psychosomatic? ME/CFS and Long Covid research <span class="tsub">1986–2026</span></a></li><li><a href="trials.html">Long Covid and ME/CFS trials</a></li><li><a href="fda-guidance.html">Does FDA guidance attract drug companies?</a></li></ol></li></ol></div>
   </div>
 </nav>
 <main class="wrap">
   <header class="cp-head">
-    <div class="cp-pre"><span>ME/CFS and long COVID in</span>
+    <div class="cp-pre"><span>ME/CFS and Long Covid in</span>
       <details class="cp-change"><summary>Change</summary><ul class="cty-list"><li><a href="country-au.html"><span class="flag" aria-hidden="true">🇦🇺</span>Australia</a></li><li><a href="country-at.html"><span class="flag" aria-hidden="true">🇦🇹</span>Austria</a></li><li><a href="country-be.html"><span class="flag" aria-hidden="true">🇧🇪</span>Belgium</a></li><li><a href="country-ca.html"><span class="flag" aria-hidden="true">🇨🇦</span>Canada</a></li><li><a href="country-dk.html"><span class="flag" aria-hidden="true">🇩🇰</span>Denmark</a></li><li><a href="country-fi.html"><span class="flag" aria-hidden="true">🇫🇮</span>Finland</a></li><li><a href="country-fr.html"><span class="flag" aria-hidden="true">🇫🇷</span>France</a></li><li><a href="country-de.html"><span class="flag" aria-hidden="true">🇩🇪</span>Germany</a></li><li><a href="country-gr.html" aria-current="true"><span class="flag" aria-hidden="true">🇬🇷</span>Greece</a></li><li><a href="country-ie.html"><span class="flag" aria-hidden="true">🇮🇪</span>Ireland</a></li><li><a href="country-il.html"><span class="flag" aria-hidden="true">🇮🇱</span>Israel</a></li><li><a href="country-it.html"><span class="flag" aria-hidden="true">🇮🇹</span>Italy</a></li><li><a href="country-jp.html"><span class="flag" aria-hidden="true">🇯🇵</span>Japan</a></li><li><a href="country-nl.html"><span class="flag" aria-hidden="true">🇳🇱</span>Netherlands</a></li><li><a href="country-nz.html"><span class="flag" aria-hidden="true">🇳🇿</span>New Zealand</a></li><li><a href="country-no.html"><span class="flag" aria-hidden="true">🇳🇴</span>Norway</a></li><li><a href="country-pl.html"><span class="flag" aria-hidden="true">🇵🇱</span>Poland</a></li><li><a href="country-pt.html"><span class="flag" aria-hidden="true">🇵🇹</span>Portugal</a></li><li><a href="country-kr.html"><span class="flag" aria-hidden="true">🇰🇷</span>South Korea</a></li><li><a href="country-es.html"><span class="flag" aria-hidden="true">🇪🇸</span>Spain</a></li><li><a href="country-se.html"><span class="flag" aria-hidden="true">🇸🇪</span>Sweden</a></li><li><a href="country-ch.html"><span class="flag" aria-hidden="true">🇨🇭</span>Switzerland</a></li><li><a href="country-gb.html"><span class="flag" aria-hidden="true">🇬🇧</span>United Kingdom</a></li><li><a href="country-us.html"><span class="flag" aria-hidden="true">🇺🇸</span>United States</a></li></ul></details></div>
     <h1><span class="flag" aria-hidden="true">🇬🇷</span>Greece</h1>
   </header>
-  <div class="cp-panel" data-dl="mecfs-gr" data-dl-square-width="800" data-dl-source="People: Rozendal, 2026. ME/CFS burden model." data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v2">
-    <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">🇬🇷</span> ME/CFS in Greece <small>and long COVID · 2026</small></span></h2>
+  <div class="cp-panel" data-dl="mecfs-gr" data-dl-square-width="800" data-dl-source="People: Rozendal, 2026. ME/CFS burden model." data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v3">
+    <h2 class="cp-h"><span class="cp-on">At a glance, 2026</span><span class="cp-dl"><span class="flag">🇬🇷</span> ME/CFS in Greece <small>and Long Covid · 2026</small></span></h2>
     <div class="cp-grid">
     <div class="cp-b">
       <div class="cp-l">People with ME/CFS</div>
@@ -649,7 +675,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <div class="cp-hc" data-shares="28.00,54.00,14.00,4.00"><div class="cp-bar"><i style="flex:28.00;background:#f5d77e"></i><i style="flex:54.00;background:#f2a35e"></i><i style="flex:14.00;background:#e3604f"></i><i style="flex:4.00;background:#7a2030"></i></div><svg aria-hidden="true"></svg><div class="cp-labs"><div class="cp-lab"><span class="nm">Mild <em>28%</em></span><b>15,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>700</span></div><div class="cp-lab"><span class="nm">Moderate <em>54%</em></span><b>29,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>1,300</span></div><div class="cp-lab"><span class="nm">Severe <em>14%</em></span><b>7,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>300</span></div><div class="cp-lab"><span class="nm">Very severe <em>4%</em></span><b>2,000</b><span class="k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>100</span></div></div></div>
       <div class="cp-k"><svg class="ki" viewBox="0 0 10 15" aria-hidden="true"><circle cx="5" cy="3.1" r="2.7"></circle><path d="M1 14.4V9.6a4 4 0 0 1 8 0v4.8z"></path></svg>Children under 15: <b>2,400</b> (1 in 520)</div>
     </div><div class="cp-b">
-      <div class="cp-l">People with long COVID</div>
+      <div class="cp-l">People with Long Covid</div>
       <div class="cp-big">92,000</div>
       <div class="cp-t">0.93% of people · includes post-COVID ME</div>
       <div class="cp-r">Range 59,000–143,000</div>
@@ -659,15 +685,15 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
       <div class="cp-l">Disease burden, 2026</div>
       <div class="cp-big">32,000</div>
       <div class="cp-t">healthy years lost each year (DALYs)</div>
-      <div class="cp-r">ME/CFS and long COVID, overlap counted once</div>
-      <svg class="cp-euler cp-euler-sm" viewBox="0 0 300 140" role="img" aria-label="Euler diagram of disease burden: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+      <div class="cp-r">ME/CFS and Long Covid, overlap counted once</div>
+      <svg class="cp-euler cp-euler-sm" viewBox="0 0 300 140" role="img" aria-label="Euler diagram of disease burden: ME/CFS and Long Covid overlap; the overlap is post-COVID ME">
       <circle cx="121.8" cy="70" r="66.0" fill="#f2a35e" fill-opacity="0.3" stroke="#f2a35e" stroke-width="1"></circle>
       <circle cx="178.2" cy="70" r="66.0" fill="#8fcfa8" fill-opacity="0.28" stroke="#8fcfa8" stroke-width="1"></circle>
     </svg>
       <div class="cp-leg">
       <i style="background:#f2a35e"></i><span>ME/CFS, not after COVID</span><b>10,000</b>
       <i style="background:linear-gradient(90deg,#f2a35e 50%,#8fcfa8 50%)"></i><span>Post-COVID ME (both)</span><b>10,000</b>
-      <i style="background:#8fcfa8"></i><span>Long COVID without ME</span><b>11,000</b>
+      <i style="background:#8fcfa8"></i><span>Long Covid without ME</span><b>11,000</b>
     </div>
     </div>
     </div>
@@ -700,29 +726,29 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <h2>How the two overlap</h2>
     <div class="toggle cp-eu-t" role="group" aria-label="People or disease burden"><button type="button" data-eu="p" aria-pressed="true">People</button><button type="button" data-eu="b" aria-pressed="false">Disease burden</button></div>
     <div class="cp-eu" data-eu="p">
-    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of people: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of people: ME/CFS and Long Covid overlap; the overlap is post-COVID ME">
       <circle cx="111.5" cy="96" r="50.4" fill="#f2a35e" fill-opacity="0.3" stroke="#f2a35e" stroke-width="1"></circle>
       <circle cx="172.8" cy="96" r="66.0" fill="#8fcfa8" fill-opacity="0.28" stroke="#8fcfa8" stroke-width="1"></circle>
       <text x="93.9" y="38.6" text-anchor="middle" fill="#f2a35e">ME/CFS</text>
-      <text x="189.3" y="23.0" text-anchor="middle" fill="#8fcfa8">Long COVID</text>
+      <text x="189.3" y="23.0" text-anchor="middle" fill="#8fcfa8">Long Covid</text>
     </svg>
     <div class="cp-leg">
       <i style="background:#f2a35e"></i><span>ME/CFS, not after COVID</span><b>26,000</b>
       <i style="background:linear-gradient(90deg,#f2a35e 50%,#8fcfa8 50%)"></i><span>Post-COVID ME (both)</span><b>25,000</b>
-      <i style="background:#8fcfa8"></i><span>Long COVID without ME</span><b>about 67,000</b>
+      <i style="background:#8fcfa8"></i><span>Long Covid without ME</span><b>about 67,000</b>
     </div>
     </div>
     <div class="cp-eu" data-eu="b" hidden>
-    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of disease burden: ME/CFS and long COVID overlap; the overlap is post-COVID ME">
+    <svg class="cp-euler" viewBox="0 0 300 176" role="img" aria-label="Euler diagram of disease burden: ME/CFS and Long Covid overlap; the overlap is post-COVID ME">
       <circle cx="121.8" cy="96" r="66.0" fill="#f2a35e" fill-opacity="0.3" stroke="#f2a35e" stroke-width="1"></circle>
       <circle cx="178.2" cy="96" r="66.0" fill="#8fcfa8" fill-opacity="0.28" stroke="#8fcfa8" stroke-width="1"></circle>
       <text x="98.7" y="23.0" text-anchor="middle" fill="#f2a35e">ME/CFS</text>
-      <text x="194.7" y="23.0" text-anchor="middle" fill="#8fcfa8">Long COVID</text>
+      <text x="194.7" y="23.0" text-anchor="middle" fill="#8fcfa8">Long Covid</text>
     </svg>
     <div class="cp-leg">
       <i style="background:#f2a35e"></i><span>ME/CFS, not after COVID</span><b>10,000</b>
       <i style="background:linear-gradient(90deg,#f2a35e 50%,#8fcfa8 50%)"></i><span>Post-COVID ME (both)</span><b>10,000</b>
-      <i style="background:#8fcfa8"></i><span>Long COVID without ME</span><b>about 11,000</b>
+      <i style="background:#8fcfa8"></i><span>Long Covid without ME</span><b>about 11,000</b>
     </div>
     <p class="cp-unit">Healthy years lost each year (DALYs)</p>
     </div>
@@ -970,9 +996,9 @@ render();
 </section>
   <details class="cp-cav"><summary>Caveats</summary><ul>
     <li>Patient numbers are estimates from a model, not counts. The ranges show how uncertain they are.</li>
-    <li>The severity split is the same in every country (UK and European patient surveys); long COVID's comes from the UK's ONS survey.</li>
+    <li>The severity split is the same in every country (UK and European patient surveys); Long Covid's comes from the UK's ONS survey.</li>
     <li>Children under 15 come from the model's age profile (fewer children than adults are ill). Their split by severity is the adults' split; there are no good data for children alone.</li>
-    <li>Long COVID without ME is the median of all long COVID minus the median of post-COVID ME, so it is rough.</li>
+    <li>Long Covid without ME is the median of all Long Covid minus the median of post-COVID ME, so it is rough.</li>
     <li>Research money counts dedicated programmes only, not ME/CFS projects funded through general calls.</li>
   </ul></details>
 </main>
@@ -980,7 +1006,7 @@ render();
   <div class="licence" id="licence">
     <p><b>Using these charts.</b> Charts, text and tables here are <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. You can share,
     copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
-    conditions: credit &ldquo;Siebe Rozendal · How To Solve A Disease?&rdquo; with a link to <a href="https://data.howtosolveadisease.org/" target="_blank" rel="noopener">this site</a>,
+    conditions: give credit with the name Siebe Rozendal or a link to <a href="https://data.howtosolveadisease.org/" target="_blank" rel="noopener">this site</a> (either is enough),
     and say if you changed anything. Leaving the credit line on the image is enough. Removing it, or presenting
     the work as your own, is not allowed.</p>
     <p>Some data keep their own terms. GBD 2023 (IHME) and WHO ICTRP data are free for non-commercial use only,
@@ -988,15 +1014,31 @@ render();
     <a href="https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database" target="_blank" rel="noopener">WHO ICTRP&rsquo;s</a>
     terms for charts built on them. PubMed and ClinicalTrials.gov counts have no such limit. Code is GPL-3.0.</p>
   </div>
-  <span><a href="https://github.com/ebise-wq/pais-data/tree/main/" target="_blank" rel="noopener">Code and data on GitHub</a></span>
+  <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v125 · built 2026-12-19</span>
+  <span class="ver">v165 · built 2027-01-01</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
   <img alt="">
 </dialog>
 </div>
+<script>
+(function () {
+  if (!/^pais-data-git-(?!main-).*\.vercel\.app$/.test(location.hostname)) return;
+  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/epic-ritchie-rwcol7/";
+  function swap(el, a, b) {
+    [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
+  }
+  document.querySelectorAll("main *").forEach(function (el) { swap(el, M, B); });
+  addEventListener("error", function (ev) {
+    var i = ev.target;
+    if (i.tagName !== "IMG" || (i.currentSrc || i.src).indexOf(B) < 0) return;
+    if (i.parentNode.tagName === "PICTURE") i.parentNode.querySelectorAll("source").forEach(function (s) { swap(s, B, M); });
+    swap(i, B, M);
+  }, true);
+})();
+</script>
 <script>
 // Charts: switches pick one of the chart's images (key = chosen option of each switch, e.g. "1,0"). Charts with
 // data-wide also have landscape copies, shown on desktop; links and the full-size view follow the shape on screen.
@@ -1116,6 +1158,39 @@ window.dlFonts = function () {
   }).catch(function () { return ""; });
   return window.dlFonts.p;
 };
+// Shared by the scatter plots' own exporters, so nothing runs off the right edge of a phone-width image.
+// dlWrap: text cut into lines no wider than w (the canvas font is already set).
+window.dlWrap = function (x, text, w) {
+  var out = [], cur = "";
+  text.split(" ").forEach(function (wd) { var t = cur ? cur + " " + wd : wd; if (cur && x.measureText(t).width > w) { out.push(cur); cur = wd; } else cur = t; });
+  out.push(cur); return out;
+};
+// dlTitle: the title a little smaller if that keeps it on one line (at least 20px), else at full size on more lines.
+window.dlTitle = function (x, text, w, size, font) {
+  var fits = function (f) { x.font = "700 " + f + "px " + font; return x.measureText(text).width <= w; }, f = size;
+  while (f > 20 && !fits(f)) f--;
+  if (!fits(f)) f = size;
+  x.font = "700 " + f + "px " + font;
+  return { size: f, lines: dlWrap(x, text, w), lh: Math.round(f * 1.2) };
+};
+// dlFoot: the source line (wrapped), a rule and the credit; "CC BY 4.0" takes its own line if the row is too wide.
+// h = the footer's height; draw(x, left, right, bottom).
+window.dlFoot = function (src, w, font) {
+  var m = document.createElement("canvas").getContext("2d"), parts = [["600", "#e9efe9", "Siebe Rozendal"], ["500", "#9fd8b5", "  ·  How To Solve A Disease?"], ["400", "#a7bdb2", "  ·  CC BY 4.0"]];
+  var size = function (f) { return parts.map(function (p) { m.font = p[0] + " " + f + "px " + font; return m.measureText(p[2]).width; }); };
+  m.font = "400 12.5px " + font;
+  var lines = dlWrap(m, src, w), cf = 15, cw = size(cf);
+  while (cw[0] + cw[1] > w && cf > 10) cw = size(--cf);
+  var ex = cw[0] + cw[1] + cw[2] > w ? 21 : 0;
+  return { h: 72 + ex + (lines.length - 1) * 16, draw: function (x, l, r, b) {
+    x.font = "400 12.5px " + font; x.fillStyle = "#7e978b";
+    lines.forEach(function (t, i) { x.fillText(t, l, b - 50 - ex - (lines.length - 1 - i) * 16); });
+    x.strokeStyle = "rgba(255,255,255,0.12)"; x.lineWidth = 1; x.beginPath(); x.moveTo(l, b - 40 - ex); x.lineTo(r, b - 40 - ex); x.stroke();
+    var cx = l;
+    parts.forEach(function (p, i) { var own = i === 2 && ex; x.font = p[0] + " " + cf + "px " + font; x.fillStyle = p[1];
+      x.fillText(own ? "CC BY 4.0" : p[2], own ? l : cx, b - 15 - (own ? 0 : ex)); cx += cw[i]; });
+  } };
+};
 // Extra height a chart should add while the square download lays it out (0 otherwise); charts call this.
 window.dlExtra = function (el) { var c = el && el.closest(".dl-sq"); return c ? (parseFloat(getComputedStyle(c).getPropertyValue("--dl-extra")) || 0) : 0; };
 // A source line as HTML: the ME/CFS burden model's citation links to its page. Fragments that change a footer's
@@ -1168,7 +1243,12 @@ window.srcHTML = function (t) {
     var opt = { pixelRatio: 3, backgroundColor: "transparent", cacheBust: false,
       filter: function (n) { return !(n.nodeType === 1 && n.matches && n.matches(skip)); } };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    var PAD = 24, HEAD = (title ? 36 : 0) + (sub ? 22 : 0) + (title || sub ? 8 : 0);
+    var PAD = 24;
+    function headOf(width) {  // the header above the chart, fitted to its width
+      var m = document.createElement("canvas").getContext("2d"), t = title ? dlTitle(m, title, width, 27, FONT) : null;
+      m.font = "400 15px " + FONT; var s = sub ? dlWrap(m, sub, width) : [];
+      return { t: t, s: s, h: (t ? t.size + 9 + (t.lines.length - 1) * t.lh : 0) + (s.length ? 22 + (s.length - 1) * 20 : 0) + (t || s.length ? 8 : 0) };
+    }
     function srcWrap(width) {  // the footer's source line, wrapped to the chart's width
       var src = d.dlSource ? "Data: " + d.dlSource + (d.dlVer ? " · " + d.dlVer : "") : "", out = [];
       if (!src) return out;
@@ -1214,7 +1294,7 @@ window.srcHTML = function (t) {
           window.dispatchEvent(new Event("resize"));
           // second pass: charts that read --dl-extra grow by the height left over in the square
           ready = wait(450).then(function () {
-            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - HEAD - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
+            var side = root.offsetWidth + 2 * PAD, spare = side - PAD - headOf(root.offsetWidth).h - (52 + srcWrap(root.offsetWidth).length * 16) - root.offsetHeight - PAD / 2;
             if (spare > 24) { root.style.setProperty("--dl-extra", Math.round(spare) + "px"); window.dispatchEvent(new Event("resize")); return wait(450); }
           });
         }
@@ -1222,7 +1302,7 @@ window.srcHTML = function (t) {
       };
       return window.dlFonts().then(function (css) { if (css) opt.fontEmbedCSS = css; else opt.skipFonts = true; return go(); });
     }).then(function (shot) {
-      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, head = HEAD, srcLines = srcWrap(cw);
+      var cw = shot.width / 3, chh = shot.height / 3, pad = PAD, hd = headOf(cw), head = hd.h, srcLines = srcWrap(cw);
       // credit row: "CC BY 4.0" moves to a line of its own when the row is wider than the chart (phones, "As on screen")
       var mc = document.createElement("canvas").getContext("2d"), cf = 15, cr = function (f) {
         mc.font = "600 " + f + "px " + FONT; var a = mc.measureText("Siebe Rozendal").width;
@@ -1236,8 +1316,8 @@ window.srcHTML = function (t) {
       cv.width = Math.round(w * S); cv.height = Math.round(h * S); x.scale(S, S); glow(x, w, h);
       var tx = fmt === "square" ? ox : pad, ty = (fmt === "square" ? oy - head : pad);
       x.textBaseline = "alphabetic";
-      if (title) { x.fillStyle = "#e9efe9"; x.font = "700 27px " + FONT; x.fillText(title, tx, ty + 25); ty += 36; }
-      if (sub) { x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; x.fillText(sub, tx, ty + 16); }
+      if (hd.t) { x.fillStyle = "#e9efe9"; x.font = "700 " + hd.t.size + "px " + FONT; hd.t.lines.forEach(function (l, i) { x.fillText(l, tx, ty + hd.t.size - 2 + i * hd.t.lh); }); ty += hd.t.size + 9 + (hd.t.lines.length - 1) * hd.t.lh; }
+      x.fillStyle = "#a7bdb2"; x.font = "400 15px " + FONT; hd.s.forEach(function (l, i) { x.fillText(l, tx, ty + 16 + i * 20); });
       x.drawImage(shot, ox, oy, cw, chh);
       var fy = (fmt === "square" ? oy + chh + foot : h);
       x.font = "400 12.5px " + FONT; x.fillStyle = "#7e978b";
