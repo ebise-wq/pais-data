@@ -433,7 +433,8 @@
   preview reads "ME/CFS in your country · Data & Graphs", so the card is the same for every recipient.
 
 - Author's note (v94, user's request): a section's `"author_note"` (list of paragraphs, the user's own words; don't
-  reword them) shows as a boxed "Author's note" under the title of its topic page, above the finding (`author_note_html()`).
+  reword them) shows as a boxed "Author's note" on its topic page, after the intro text (v169, user's request; before: above it; `author_note_html()`).
+  " [more] " in a paragraph folds the rest of the note behind "Read more" (v168, user's request).
   Used on the global ME/CFS burden model page. A finding may mark words as `*bold*` (`finding_html()`; `plain()` strips
   the marks for meta descriptions and JSON-LD).
 - Global burden page navigation (v95, fragment v11.7, user's request): sticky "Sections" menu in the `.gme-top` header

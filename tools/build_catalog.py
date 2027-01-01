@@ -644,13 +644,39 @@ def title_html_of(t, tag="h2", href=None):
     return f"<{tag}>{inner}</{tag}>"
 
 
+ANOTE_JS = """<script>
+(function (n) {
+  var o = n.querySelector("[data-open]"), x = n.querySelector(".anote-x");
+  n.classList.add("fold", "cut");
+  o.onclick = function () { n.classList.remove("cut"); x.focus({ preventScroll: true }); };
+  n.querySelector("[data-close]").onclick = function () {
+    n.classList.add("cut"); o.focus({ preventScroll: true });
+    if (n.getBoundingClientRect().top < 0) n.scrollIntoView({ block: "start", behavior: "instant" });
+  };
+})(document.currentScript.previousElementSibling);
+</script>"""
+
+
 def author_note_html(s):
-    """Optional "author_note" (list of paragraphs): a signed note from the author at the top of a topic page."""
+    """Optional "author_note" (list of paragraphs): a signed note from the author after a topic page's intro text.
+    "[more]" in a paragraph folds everything after it behind a "Read more" button. The script folds it, so readers
+    without scripts get the whole note."""
     note = s.get("author_note")
     if not note:
         return ""
-    ps = "".join(f"<p>{e(t)}</p>" for t in note)
-    return f'<aside class="anote" aria-label="Author\'s note"><div class="anote-h">Author\'s note</div>{ps}</aside>\n    '
+    ps, folded = "", False
+    for t in note:
+        head, cut, rest = t.partition(" [more] ")
+        if cut:
+            folded = True
+            ps += (f'<p>{e(head)} <button type="button" class="anote-b" data-open aria-expanded="false">Read more</button>'
+                   f'<span class="anote-x" tabindex="-1">{e(rest)}</span></p>')
+        else:
+            ps += f'<p{" class=anote-x" if folded else ""}>{e(t)}</p>'
+    if folded:
+        ps += '<button type="button" class="anote-b" data-close aria-expanded="true">Read less</button>'
+    return (f'<aside class="anote" aria-label="Author\'s note"><div class="anote-h">Author\'s note</div>{ps}</aside>'
+            + (ANOTE_JS if folded else "") + "\n    ")
 
 
 def section_html(s, page=False):
@@ -661,7 +687,7 @@ def section_html(s, page=False):
     <header class="sec-head">
       {title_html_of(s['title'], "h1")}
     </header>
-    {author_note_html(s)}{intro_html(s)}"""]
+    {intro_html(s)}{author_note_html(s)}"""]
     fh = files_html(s)
     if s.get("interactive"):
         # "after_charts": the interactive follows the PNG charts (framing: chart A first, then the stacked charts)
@@ -1276,6 +1302,12 @@ section:first-child .sec-head { border-top: 0; padding-top: 0; }
   border-radius: 0 10px 10px 0; display: grid; gap: 0.6rem; }
 .anote-h { font: 600 0.8rem/1.2 var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ocean); }
 .anote p { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.anote-b { display: none; border: 0; background: none; padding: 0.4rem 0; margin: -0.4rem 0; font: 500 1rem/1.55 var(--f-body); color: var(--ocean);
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.anote.cut [data-open] { display: inline; }
+.anote.fold:not(.cut) [data-close] { display: block; margin-top: 0; justify-self: start; text-align: left; }
+.anote.cut .anote-x { display: none; }
+.anote-x:focus { outline: none; }
 
 .charts { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
 .chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; overflow: clip;
