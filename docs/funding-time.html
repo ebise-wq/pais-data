@@ -185,7 +185,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/funding-time.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/funding-time.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "ME/CFS + Long Covid funding over time, US, Netherlands and EU", "description": "Money set aside for ME/CFS and Long Covid is a small part of each funder’s budget for health research. In 2025 it was 1.5% in the Netherlands, 0.50% at NIH in the US and 0.31% in the EU. ME/CFS alone gets a small part of that. Dutch Long Covid money ends in 2028.", "url": "https://data.howtosolveadisease.org/funding-time.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2027-01-01", "distribution": [{"@type": "DataDownload", "name": "funding_by_year_2018-2030.csv", "description": "Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/funding_by_year_2018-2030.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "eu_projects_2026-12-31.csv", "description": "EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and Long Covid, and why.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/eu_projects_2026-12-31.csv", "encodingFormat": "text/csv"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "ME/CFS + Long Covid funding over time, US, Netherlands and EU", "description": "Money set aside for ME/CFS and Long Covid is a small part of each funder’s budget for health research. In 2025 it was 1.5% in the Netherlands, 0.50% at NIH in the US and 0.31% in the EU. ME/CFS alone gets a small part of that. Dutch Long Covid money ends in 2028.", "url": "https://data.howtosolveadisease.org/funding-time.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2027-01-02", "distribution": [{"@type": "DataDownload", "name": "funding_by_year_2018-2030.csv", "description": "Per year, funder and disease: amount in US$ or € million, € million, € per resident, grants budget for health research and % of it, and whether it is a later year with only committed money.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/funding_by_year_2018-2030.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "eu_projects_2026-12-31.csv", "description": "EU projects counted (CORDIS): dates, EU contribution, share for ME/CFS and Long Covid, and why.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/funding_over_time/eu_projects_2026-12-31.csv", "encodingFormat": "text/csv"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -592,6 +592,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
 .cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
 .cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
+.cp-acts { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.cp-lang { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); font-size: 0.92rem; }
 .cp-change summary::after { content: " ▾"; color: var(--muted); }
 .cp-change[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
@@ -744,7 +746,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
   </details>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v173 · built 2027-01-01</span>
+  <span class="ver">v174 · built 2027-01-02</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -754,7 +756,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 <script>
 (function () {
   if (!/^pais-data-git-(?!main-).*\.vercel\.app$/.test(location.hostname)) return;
-  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/intelligent-ritchie-g8kjt3/";
+  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/determined-clarke-zjle53/";
   function swap(el, a, b) {
     [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
   }

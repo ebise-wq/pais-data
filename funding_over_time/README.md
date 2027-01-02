@@ -24,7 +24,7 @@ through grants, while the US has no such stream. Comparing with the grants budge
   `committed_only` (1 = a later year, only money already committed) and `basis`. Reads Eurostat's GBARD table
   (cached in `cache/`).
 - Charts, in the style of the framing charts (`../framing/plot_stack.py`): `amounts_us.png`, `amounts_nl.png`,
-  `amounts_eu.png` (ME/CFS with long COVID stacked on top, € million per year, one image per funder, chosen with a
+  `amounts_eu.png` and a Dutch copy `amounts_nl_dutch.png` (ME/CFS with long COVID stacked on top, € million per year, one image per funder, chosen with a
   switch on the page) and `grants_share_both.png`, `_mecfs.png`, `_long_covid.png` (lines, % of the grants budget,
   2018–2025). Copies on solid green in `solid/`, landscape copies in `wide/` (and `wide/solid/`), and square copies on
   solid green for downloads in `square/solid/` (2400 × 2400 px).

@@ -3,7 +3,7 @@
   "subtitle": "How To Solve A Disease?",
   "blog": "https://www.howtosolveadisease.org/",
   "tagline": "Data and graphs on ME/CFS, Long Covid, and 173 other diseases.",
-  "page_version": 173,
+  "page_version": 174,
   "repo": "ebise-wq/pais-data",
   "branch": "main",
   "site": "https://data.howtosolveadisease.org/",
@@ -623,6 +623,24 @@
           "file": "funding_over_time/nl_pais_budget.csv",
           "about": "Dutch PAIS budget per year (ZonMw), as compiled by the author. Input to analyse.py.",
           "script": null,
+          "hidden": true
+        },
+        {
+          "file": "funding_over_time/amounts_nl_dutch.png",
+          "about": "The Netherlands chart in Dutch, for the Dutch page (country-nl-nl).",
+          "script": "funding_over_time/analyse.py",
+          "hidden": true
+        },
+        {
+          "file": "funding_over_time/*/amounts_nl_dutch.png",
+          "about": "Solid and landscape copies of the Dutch chart.",
+          "script": "funding_over_time/analyse.py",
+          "hidden": true
+        },
+        {
+          "file": "funding_over_time/*/solid/amounts_nl_dutch.png",
+          "about": "Solid copies of the landscape and square Dutch charts.",
+          "script": "funding_over_time/analyse.py",
           "hidden": true
         },
         {

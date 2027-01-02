@@ -58,3 +58,8 @@ https://data.howtosolveadisease.org/mycountry opens the reader's own country pag
   vaccination. They are not counts, and the ranges are wide.
 - Severity and long COVID limitation are not measured per country.
 - Research money covers dedicated programmes only, not ME/CFS projects funded through general calls.
+
+## Dutch copy
+
+`docs/country-nl-nl.html` is the Netherlands' page in Dutch. `dutch.py` makes it from the finished English page on every build, so the
+numbers are always the same. The build names any English text that no longer has a translation.

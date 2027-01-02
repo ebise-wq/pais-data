@@ -592,6 +592,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
 .cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
 .cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
+.cp-acts { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.cp-lang { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); font-size: 0.92rem; }
 .cp-change summary::after { content: " ▾"; color: var(--muted); }
 .cp-change[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
@@ -683,7 +685,7 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
     <a class="blog-btn" href="https://www.howtosolveadisease.org/"><b class="bb-l">Read the blog</b><b class="bb-s">Blog</b> <span aria-hidden="true">→</span></a>
   </div>
   <p class="byline">By Siebe Rozendal · <a href="https://x.com/PatientPersists" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/in/sieberozendal/" target="_blank" rel="noopener">LinkedIn</a>
-    <span class="upd">Last updated 1 Jan 2027</span></p>
+    <span class="upd">Last updated 2 Jan 2027</span></p>
   </div>
 <div class="cty-wrap">
   <a class="cty" id="cty" href="#cty-list"><span class="flag cty-f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span><span class="cty-t">ME/CFS in your country</span><span class="cty-a" aria-hidden="true">→</span></a>
@@ -1726,7 +1728,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
 </section>
 </main>
 <footer class="wrap">
-  <span class="ph-only">By Siebe Rozendal · <a href="https://x.com/PatientPersists" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/in/sieberozendal/" target="_blank" rel="noopener">LinkedIn</a> · Last updated 1 Jan 2027</span>
+  <span class="ph-only">By Siebe Rozendal · <a href="https://x.com/PatientPersists" target="_blank" rel="noopener">X</a> · <a href="https://www.linkedin.com/in/sieberozendal/" target="_blank" rel="noopener">LinkedIn</a> · Last updated 2 Jan 2027</span>
   <details class="licence" id="licence"><summary>Free to use with credit (CC BY 4.0)</summary>
     <p>Charts, text and tables here are <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. You can share,
     copy and adapt them, also commercially: in an article, a talk, or a company&rsquo;s fundraising deck. Two
@@ -1740,7 +1742,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   </details>
   <span class="stats">32 charts · 74 data files · <a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v173 · built 2027-01-01</span>
+  <span class="ver">v174 · built 2027-01-02</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -1749,7 +1751,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
 <script>
 (function () {
   if (!/^pais-data-git-(?!main-).*\.vercel\.app$/.test(location.hostname)) return;
-  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/intelligent-ritchie-g8kjt3/";
+  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/determined-clarke-zjle53/";
   function swap(el, a, b) {
     [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
   }

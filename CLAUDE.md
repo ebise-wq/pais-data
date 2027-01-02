@@ -442,6 +442,11 @@
   from 800px, v92). The US page shows the NIH funding-vs-burden scatter (US burden) instead of the papers scatter (v92,
   user's request). The user's term is
   "post-COVID ME". The model is cited as "Rozendal, 2026. ME/CFS burden model." (see "Model citation" below).
+- Dutch copy of the Netherlands' page (v174, user's request): `docs/country-nl-nl.html`, linked with a "Nederlands" / "English" button. Made
+  from the finished English page on every build by `country/dutch.py` (exact English texts -> Dutch, Dutch numbers, disease names), so the
+  numbers follow. When an English text on that page changes, the build prints "no translation used for ...": update its line there. Words:
+  ME/CVS, ziektelast, tekort; the model citation stays English. Its funding chart is `amounts_nl_dutch.png`
+  (`funding_over_time/analyse.py --dutch` redraws only that one; a full run makes it too). Pages it links to are English and say so.
 - Homepage country link: "ME/CFS in <country> →" with the flag. The country Vercel reads from the IP address decides
   (`docs/api/country.js`, returns `x-vercel-ip-country`, stores nothing; a country without a page resets the link). Before
   it answers, a guess (v84, user's report: their Dutch tablet said Sweden): the browser's language region (nl-NL) if that

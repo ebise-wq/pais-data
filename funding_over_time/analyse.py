@@ -11,6 +11,7 @@ import csv
 import glob
 import json
 import os
+import re
 import urllib.request
 import sys
 from datetime import date
@@ -286,21 +287,42 @@ def money(v):
     return f"€{v:,.0f}M" if v >= 20 else f"€{v:.1f}M" if v >= 0.05 else "€0"
 
 
-def amounts(rows, f, shape="tall"):
+# The Dutch funder's chart in Dutch, for docs/country-nl-nl.html (amounts_nl_dutch.png): English text -> Dutch. Numbers
+# by dutch_num().
+DUTCH = {"ME/CFS + long COVID funding": "Geld voor ME/CVS + Long Covid",
+         "Netherlands (ZonMw) · € million per year": "Nederland (ZonMw) · miljoen euro per jaar",
+         "Committed\nso far": "Al\ntoegezegd",
+         "Lighter: budget already set for later years. Without ZonMw's\n8% overhead. ZonMw PAIS budget.":
+             "Lichter: budget dat al vastligt voor latere jaren. Zonder de\n8% overhead van ZonMw. Bron: PAIS-budget van ZonMw.",
+         "No dedicated money before 2021": "Geen apart budget vóór 2021", "Committed so far": "Al toegezegd",
+         "ME/CFS": "ME/CVS", "Total": "Totaal"}
+
+
+def dutch_num(t):
+    """€3.20M -> € 3,20 mln"""
+    t = re.sub(r"(\d)\.(\d)", r"\1,\2", t)
+    return re.sub(r"€(?=\d)", "€\u00a0", re.sub(r"(\d)M\b", "\\1\u00a0mln", t))
+
+
+def amounts(rows, f, shape="tall", dutch=False):
     """One funder: ME/CFS with long COVID stacked on top, € million per year. Later years (lighter, dashed): only
     money already committed. The US stops at its last RCDC year: NIH sets each year's budget, so a later stack would
     show only RECOVER and look like a cut."""
+    tr = (lambda t: DUTCH[t]) if dutch else (lambda t: t)
+    num = dutch_num if dutch else (lambda t: t)
+    dname = {k: DUTCH.get(v, v) for k, v in DNAME.items()} if dutch else DNAME
+    name = f"amounts_{f}{'_dutch' if dutch else ''}.png"
     val = {(r["year"], r["disease"]): r["eur_m"] for r in rows if r["funder"] == f}
     x0 = 2018
     x1 = (LAST["us"] if f == "us" else max(y for y, _ in val)) + 1
     years = list(range(x0, x1))
     me = [val.get((y, "mecfs"), 0) for y in years]
     lc = [val.get((y, "long_covid"), 0) for y in years]
-    fig, fs = frame(shape, "ME/CFS + long COVID funding", f"{PANEL[f]} · € million per year")
+    fig, fs = frame(shape, tr("ME/CFS + long COVID funding"), tr(f"{PANEL[f]} · € million per year"))
     tot = max(a + b for a, b in zip(me, lc))
     ticks = nice_ticks(tot * 1.08)
     top = max(ticks[-1], tot * 1.06)
-    fmt = lambda t: "0" if not t else (f"€{t:,.0f}M" if ticks[1] >= 1 else f"€{t:g}M")
+    fmt = lambda t: "0" if not t else num(f"€{t:,.0f}M" if ticks[1] >= 1 else f"€{t:g}M")
     ax, W = axes(fig, fs, shape, ticks, fmt, SHAPES[shape]["lab"][0])
     ax.set_xlim(x0, x1); ax.set_ylim(0, top)
     x = np.linspace(x0, x1, 1600)
@@ -317,19 +339,19 @@ def amounts(rows, f, shape="tall"):
             ax.plot(x[later], hi[later], color=c, lw=2.2, ls=(0, (2, 1.6)), zorder=5)
     if cut < x1:
         ax.axvline(cut, color=MUTED, lw=1, ls=(0, (3, 3)), zorder=2)
-        ax.text(cut + 0.1, top * 0.99, "Committed\nso far", fontsize=fs - 2.5, color=MUTED, va="top", ha="left",
+        ax.text(cut + 0.1, top * 0.99, tr("Committed\nso far"), fontsize=fs - 2.5, color=MUTED, va="top", ha="left",
                 linespacing=1.1)
-    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, shape, {
+    unit = finish(ax, fig, fs, x0, x1, ticks, fmt, shape, tr({
         "us": "Long COVID includes RECOVER, spread evenly; RECOVER plans\n\\$662M for 2025–2029. NIH RCDC; \\$ at ECB rates.",
         "nl": "Lighter: budget already set for later years. Without ZonMw's\n8% overhead. ZonMw PAIS budget.",
-        "eu": "Lighter: signed grants running into later years. EU contribution,\nspread over each project's dates. CORDIS."}[f])
+        "eu": "Lighter: signed grants running into later years. EU contribution,\nspread over each project's dates. CORDIS."}[f]))
     ends = []
     for d, vals, base in (("mecfs", me, [0] * len(me)), ("long_covid", lc, me)):
         last = vals[-1]
         if last > 0 or not any(vals):
-            t = f"{DNAME[d]}\n{money(last)}" if shape == "tall" else f"{DNAME[d]}\n{money(last)} in {years[-1]}"
+            t = f"{dname[d]}\n{num(money(last))}" if shape == "tall" else f"{dname[d]}\n{num(money(last))} in {years[-1]}"
         else:
-            t = f"{DNAME[d]}\nuntil {max(y for y, v in zip(years, vals) if v > 0)}"
+            t = f"{dname[d]}\n{'tot en met' if dutch else 'until'} {max(y for y, v in zip(years, vals) if v > 0)}"
         ends.append((base[-1] + last / 2, t, DCOL[d]))
     right_labels(ax, fig, fs, x1, ends, unit, W)
     by = {(r["year"], r["disease"]): r for r in rows if r["funder"] == f}
@@ -341,11 +363,11 @@ def amounts(rows, f, shape="tall"):
         if f == "us" and not later:
             usd = sum(by[(y, d)]["amount_m"] for d in DIS if (y, d) in by)
             note = f"Fiscal year (Oct–Sep) · ${usd:,.0f}M" + (" · long COVID incl. RECOVER" if y in RECOVER else "")
-        tips.append([str(y), [[DNAME["mecfs"], tip_money(a_), DCOL["mecfs"]],
-                              [DNAME["long_covid"], tip_money(b_), DCOL["long_covid"]],
-                              ["Total", tip_money(a_ + b_), INK]], note])
-    hotspots(fig, ax, shape, f"amounts_{f}.png", x0, years, tips)
-    save_shape(fig, shape, f"amounts_{f}.png")
+        tips.append([str(y), [[dname["mecfs"], num(tip_money(a_)), DCOL["mecfs"]],
+                              [dname["long_covid"], num(tip_money(b_)), DCOL["long_covid"]],
+                              [tr("Total"), num(tip_money(a_ + b_)), INK]], tr(note) if note else ""])
+    hotspots(fig, ax, shape, name, x0, years, tips)
+    save_shape(fig, shape, name)
 
 
 VIEWS = {"both": ("ME/CFS + long COVID funding", DIS), "mecfs": ("ME/CFS funding", ("mecfs",)),
@@ -426,11 +448,26 @@ def save_shape(fig, shape, name):
     save(fig, os.path.join(HERE, "" if shape == "tall" else shape, name), transparent=shape != "square")
 
 
+def dutch_only():
+    """--dutch: redraw only the Dutch copy of the Netherlands chart, from the saved table (no download)."""
+    with open(os.path.join(HERE, "funding_by_year_2018-2030.csv")) as fh:
+        rows = [dict(r, year=int(r["year"]), eur_m=float(r["eur_m"])) for r in csv.DictReader(fh)]
+    with open(os.path.join(HERE, "chart_years.json")) as fh:
+        HS.update(json.load(fh))
+    for shape in SHAPES:
+        amounts(rows, "nl", shape, dutch=True)
+    with open(os.path.join(HERE, "chart_years.json"), "w") as fh:
+        json.dump(HS, fh, ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
+    if "--dutch" in sys.argv:
+        return dutch_only()
     rows = table()
     for shape in SHAPES:
         for f in ("us", "nl", "eu"):
             amounts(rows, f, shape)
+        amounts(rows, "nl", shape, dutch=True)
         for view in VIEWS:
             share(rows, view, shape)
     with open(os.path.join(HERE, "chart_years.json"), "w") as fh:

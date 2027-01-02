@@ -245,6 +245,9 @@ _spec = importlib.util.spec_from_file_location("profiles", os.path.join("country
 profiles = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(profiles)
 COUNTRIES, CMETA = profiles.build(write=True)
+_spec = importlib.util.spec_from_file_location("dutch", os.path.join("country", "dutch.py"))
+dutch = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(dutch)
 
 
 def nice_date(iso):
@@ -2372,7 +2375,12 @@ def euler_svg(me, post, lc, what="people", labels=True):
     </svg>"""
 
 
-def country_body(r):
+# The Netherlands' page also exists in Dutch (country/dutch.py), one link apart
+LANG_LINK = '<a class="cp-lang" href="country-nl-nl.html" lang="nl" hreflang="nl">Nederlands</a>'
+LANG_BACK = '<a class="cp-lang" href="country-nl.html" lang="en" hreflang="en">English</a>'
+
+
+def country_body(r, in_dutch=False):
     iso = r["iso2"]
     name_h1 = r["name_in"][0].upper() + r["name_in"][1:]
     me, post, lc = float(r["me_cases"]), float(r["me_post_covid"]), float(r["lc_cases"])
@@ -2385,7 +2393,7 @@ def country_body(r):
 <main class="wrap">
   <header class="cp-head">
     <div class="cp-pre"><span>ME/CFS and long COVID in</span>
-      <details class="cp-change"><summary>Change</summary>{country_list_html(r)}</details></div>
+      <span class="cp-acts">{LANG_LINK if iso == "NL" else ""}<details class="cp-change"><summary>Change</summary>{country_list_html(r)}</details></span></div>
     <h1><span class="flag" aria-hidden="true">{FLAG(iso)}</span>{e(name_h1)}</h1>
   </header>
   {country_panel(r)}
@@ -2418,7 +2426,7 @@ def country_body(r):
         parts.append(f'  <section class="cp-frag">{CFRAG["research-vs-burden"]}</section>')
     # Comparisons between countries: picture cards to those pages, which open on this country (?c=ISO; v171, user's request for a calmer page)
     cards = [s for s, ok in (("mecfs-countries", True), ("funding", r.get("rnd_pct_gdp") not in (None, ""))) if ok and s in SEC]
-    amounts = f"funding_over_time/amounts_{iso.lower()}.png"
+    amounts = f"funding_over_time/amounts_{iso.lower()}{'_dutch' if in_dutch else ''}.png"
     if os.path.exists(amounts) and "funding-time" in SEC:
         c0 = next(c for c in SEC["funding-time"]["charts"] if c["file"].startswith("funding_over_time/amounts_"))
         c = dict(c0, file=amounts, toggle=[], title=f"ME/CFS + long COVID funding, {r['country']}")
@@ -2573,6 +2581,8 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-head { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
 .cp-pre { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); position: relative; }
 .cp-change summary { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); }
+.cp-acts { display: flex; align-items: center; gap: 0.6rem; flex: none; }
+.cp-lang { border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; color: var(--ink); font-size: 0.92rem; }
 .cp-change summary::after { content: " ▾"; color: var(--muted); }
 .cp-change[open] .cty-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: min(40rem, calc(100vw - 32px));
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
@@ -2682,11 +2692,29 @@ for s in sections:
 # Country pages: the 120-disease (US: NIH funding), ME/CFS-by-country and R&D fragments as on their topic pages (overview cut), each
 # opened on the country through window.PAGE_COUNTRY.
 CFRAG = {sid: interactive_html(SEC[sid], full=False) for sid in ("research-vs-burden", "nih-funding") if sid in SEC}
+ALT_LANG = "".join(f'\n<link rel="alternate" hreflang="{h}" href="{SITE}{p}">' for h, p in
+                   (("en", "country-nl.html"), ("nl", "country-nl-nl.html")))
 for r in COUNTRIES:
     path = f"country-{r['iso2'].lower()}.html"
-    open(f"docs/{path}", "w").write(document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),
-                                             {"@type": "WebPage", "name": f"ME/CFS in {r['name_in']}", "description": country_desc(r),
-                                              "url": SITE + path, "author": PERSON}))
+    page = document(f"ME/CFS in {r['name_in']} · {FULL_TITLE}", country_body(r), path, country_desc(r),
+                    {"@type": "WebPage", "name": f"ME/CFS in {r['name_in']}", "description": country_desc(r),
+                     "url": SITE + path, "author": PERSON})
+    if r["iso2"] == "NL":
+        page = page.replace("\n</head>", ALT_LANG + "\n</head>", 1)
+        # the Dutch copy: same body, translated by country/dutch.py
+        desc = (f"Ongeveer {rnd_people(r['me_cases'])} mensen in Nederland hebben ME/CVS ({pct_txt(r['me_pct_of_people'])}) en "
+                f"{rnd_people(r['lc_cases'])} hebben Long Covid. Schattingen, wetenschappelijke artikelen en onderzoeksgeld.")
+        desc, nl_path = dutch.numbers(desc), "country-nl-nl.html"
+        nl, missing = dutch.translate(
+            document(f"ME/CVS in Nederland · {FULL_TITLE}", country_body(r, in_dutch=True).replace(LANG_LINK, LANG_BACK), nl_path, desc,
+                     {"@type": "WebPage", "name": "ME/CVS in Nederland", "description": desc, "inLanguage": "nl",
+                      "url": SITE + nl_path, "author": PERSON}).replace("\n</head>", ALT_LANG + "\n</head>", 1))
+        open(f"docs/{nl_path}", "w").write(nl)
+        pages.add(nl_path)
+        missing += dutch.new_names(json.load(open("expanded/burden_interactive_2021-2025.json"))["rows"])
+        for t in missing:
+            print(f"Dutch page: no translation used for {t!r}; update country/dutch.py")
+    open(f"docs/{path}", "w").write(page)
     pages.add(path)
 if COUNTRIES:
     open("docs/mycountry.html", "w").write(document(f"ME/CFS in your country · {FULL_TITLE}", mycountry_body(), "mycountry",
@@ -2708,6 +2736,7 @@ open("docs/.nojekyll", "w").close()
 # For search engines: the overview and topic pages (not the redirect stubs). robots.txt only counts at the root
 # of a domain, so it starts to matter once the site has its own domain; the sitemap can be sent to Search Console now.
 urls = [SITE] + [SITE + f"{s['id']}.html" for s in sections] + [SITE + f"country-{r['iso2'].lower()}.html" for r in COUNTRIES]
+urls.append(SITE + "country-nl-nl.html")
 open("docs/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{e(u)}</loc><lastmod>{built}</lastmod></url>\n" for u in urls) + "</urlset>\n")
