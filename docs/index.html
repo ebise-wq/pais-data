@@ -619,6 +619,22 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
 .cp-none { color: var(--muted); }
 .cp-hc { position: relative; margin-top: 0.9rem; }
+.cp-bar i { cursor: pointer; }
+.cp-hc.open .cp-bar i:not(.on) { opacity: 0.35; }
+.cp-lab { background: none; border: 0; padding: 0; color: inherit; font-family: var(--f-body); cursor: pointer; }
+.cp-lab u { text-decoration: underline dotted rgba(233, 239, 233, 0.55); text-underline-offset: 3px; }
+.cp-lab[aria-expanded="true"] u { color: var(--ink); text-decoration-style: solid; }
+.cp-tap { font-size: 0.82rem; color: var(--faint); margin-top: 0.5rem; }
+.cp-tip { position: absolute; z-index: 6; width: min(17.5rem, 100%); padding: 0.7rem 0.85rem; background: #0d2820; border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45); font-size: 0.95rem; line-height: 1.4; color: var(--ink); }
+.cp-tip[hidden] { display: none; }
+.cp-tip strong { display: flex; align-items: center; gap: 0.5rem; font: 600 1.05rem/1.2 var(--f-display); }
+.cp-tip strong i { width: 0.7rem; height: 0.7rem; border-radius: 3px; flex: none; }
+.cp-tip p { margin: 0.35rem 0 0.5rem; }
+.cp-tip .r { display: flex; justify-content: space-between; gap: 0.8rem; color: var(--muted); }
+.cp-tip .r b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cp-tip small { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 0.8rem; }
+.dl-sq .cp-tap, .dl-capturing .cp-tap { display: none; } .dl-sq .cp-lab u, .dl-capturing .cp-lab u { text-decoration: none; }
 .cp-bar { display: flex; gap: 1.5px; height: 28px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 239, 233, 0.2); }
 .cp-hc > svg { display: block; width: 100%; height: 22px; overflow: visible; }
 .cp-labs { position: relative; height: 4.6rem; }
@@ -1677,7 +1693,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
 .gmo-panel .gfl-sub { margin-bottom: 8px; }
 </style>
 <div class="gmo" id="gmo-root">
-  <div class="gmo-panel" data-dl="mecfs-model-flowchart" data-dl-keep data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.10">
+  <div class="gmo-panel" data-dl="mecfs-model-flowchart" data-dl-keep data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.11">
     <h3 class="gfl-h">Global ME/CFS burden</h3>
     <p class="gfl-sub">Canadian criteria (CCC), now · 90% ranges</p>
     <div class="gfl" id="gmo-flow" role="figure" aria-label="Flowchart of the ME/CFS burden model"></div>
@@ -1741,7 +1757,7 @@ window.gmeFlow = window.gmeFlow || function (el, V, o) {
   </details>
   <span class="stats">32 charts · 74 data files · <a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v176 · built 2027-01-02</span>
+  <span class="ver">v177 · built 2027-01-02</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>

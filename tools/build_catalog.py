@@ -2203,15 +2203,30 @@ def sig2(x):
     return int(math.floor(x / e10 + 0.5) * e10)
 
 
-def stack_bar(rows, kid_total):
+# What each level means, for the pop-up of the severity bars (v177, user's request). ME/CFS: the same words as on the model
+# page, read from its SEV list. Long COVID: the three answers in the UK's ONS survey.
+SEV_MEANS = [json.loads(f'"{t}"') for t in re.findall(r'\["(?:Mild|Moderate|Severe|Very severe)", "([^"]+)", 0\.', open(
+    os.path.join("global_burden", "burden_interactive.html")).read().split("const SEV = {", 1)[1].split("mix:", 1)[0])]
+assert len(SEV_MEANS) == 4, "severity levels not found in global_burden/burden_interactive.html"
+LIM_MEANS = ["Has symptoms, but says they don't reduce daily activities.", "Says the symptoms reduce daily activities a little.",
+             "Says the symptoms reduce daily activities a lot."]
+
+
+def stack_bar(rows, means, about, hint=False):
     """A full-width bar split by level, labels spaced evenly under it, each joined to its part by a line (placed by
-    the script in country_panel). rows: (label, share in %, people, children, colour)."""
-    segs = "".join(f'<i style="flex:{p:.2f};background:{c}"></i>' for _, p, _, _, c in rows)
+    the script in country_panel). rows: (label, share in %, people, children, colour). Tapping a level (label or part of
+    the bar) opens its pop-up: what it means (means), people, and children under 15; about = where the levels come from."""
+    segs = "".join(f'<i data-lv="{i}" style="flex:{p:.2f};background:{c}"></i>' for i, (_, p, _, _, c) in enumerate(rows))
     labs = "".join(
-        f'<div class="cp-lab"><span class="nm">{e(l)} <em>{p:.0f}%</em></span><b>{n}</b>'
-        f'<span class="k">{KID_ICON}{k}</span></div>' for l, p, n, k, _ in rows)
+        f'<button type="button" class="cp-lab" data-lv="{i}" aria-expanded="false"><span class="nm"><u>{e(l)}</u> <em>{p:.0f}%</em></span><b>{n}</b>'
+        f'<span class="k">{KID_ICON}{k}</span></button>' for i, (l, p, n, k, _) in enumerate(rows))
+    tips = "".join(
+        f'<div class="cp-tip" data-lv="{i}" role="status" hidden><strong><i style="background:{c}"></i>{e(l)}</strong><p>{e(m)}</p>'
+        f'<div class="r"><span>People</span><b>{n}</b></div><div class="r"><span>Children under 15</span><b>{k}</b></div>'
+        f'<small>{e(about)} Children: split as for adults.</small></div>' for i, ((l, _, n, k, c), m) in enumerate(zip(rows, means)))
+    tap = '<div class="cp-tap">Tap a level for details</div>' if hint else ""
     shares = ",".join(f"{p:.2f}" for _, p, _, _, _ in rows)
-    return f'<div class="cp-hc" data-shares="{shares}"><div class="cp-bar">{segs}</div><svg aria-hidden="true"></svg><div class="cp-labs">{labs}</div></div>'
+    return f'<div class="cp-hc" data-shares="{shares}"><div class="cp-bar">{segs}</div><svg aria-hidden="true"></svg><div class="cp-labs">{labs}</div>{tips}</div>{tap}'
 
 
 def kid_line(n, children):
@@ -2251,6 +2266,27 @@ CP_BAR_JS = """<script>(function () {
       ',6 ' + c[i].toFixed(1) + ',17 ' + c[i].toFixed(1) + ',22" fill="none" stroke="rgba(233,239,233,.35)" stroke-width="1"></polyline>'; }).join("");
   };
   var all = function () { document.querySelectorAll(".cp-hc").forEach(window.cpBars); };
+  // tap a level: its pop-up under the labels; a second tap, a tap elsewhere or Escape closes it
+  var close = function () {
+    document.querySelectorAll(".cp-tip").forEach(function (t) { t.hidden = true; });
+    document.querySelectorAll(".cp-lab").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    document.querySelectorAll(".cp-hc.open").forEach(function (h) { h.classList.remove("open"); h.querySelectorAll(".cp-bar .on").forEach(function (i) { i.classList.remove("on"); }); });
+  };
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest(".cp-tip")) return;
+    var hit = ev.target.closest(".cp-hc [data-lv]"), hc = hit && hit.closest(".cp-hc"), q = hit && '[data-lv="' + hit.dataset.lv + '"]';
+    var tip = hc && hc.querySelector(".cp-tip" + q), again = tip && !tip.hidden;
+    close();
+    if (!tip || again) return;
+    var lab = hc.querySelector(".cp-lab" + q);
+    lab.setAttribute("aria-expanded", "true"); hc.classList.add("open"); hc.querySelector(".cp-bar " + q).classList.add("on");
+    tip.hidden = false;
+    var W = hc.clientWidth, w = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(W - w, parseFloat(lab.style.left) - w / 2)) + "px";
+    tip.style.top = (hc.querySelector(".cp-labs").offsetTop + lab.offsetHeight + 6) + "px";
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+  window.addEventListener("resize", close);
   var ro = new ResizeObserver(function (es) { es.forEach(function (e) { window.cpBars(e.target); }); });
   document.querySelectorAll(".cp-hc").forEach(function (el) { ro.observe(el); });
   if (document.fonts) document.fonts.ready.then(all);
@@ -2274,14 +2310,14 @@ def country_panel(r):
       <div class="cp-big">{rnd_people(me)}</div>
       <div class="cp-t">{pct_txt(r["me_pct_of_people"])} of people<span class="cp-sq"> · includes post-COVID ME</span><span class="cp-pg cp-rg"> · {rnd_people(r["me_lo"])}–{rnd_people(r["me_hi"])}</span></div>
       <div class="cp-r cp-sq">Range {rnd_people(r["me_lo"])}–{rnd_people(r["me_hi"])}</div>
-      {stack_bar(me_rows, km)}
+      {stack_bar(me_rows, SEV_MEANS, "Levels from the International Consensus Criteria.", hint=True)}
       {kid_line(km, r["children_u15"])}
     </div>""", f"""<div class="cp-b">
       <div class="cp-l">People with long COVID <small class="cp-pg">2026</small></div>
       <div class="cp-big">{rnd_people(lc)}</div>
       <div class="cp-t">{pct_txt(r["lc_pct_of_people"])} of people<span class="cp-sq"> · includes post-COVID ME</span><span class="cp-pg cp-rg"> · {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</span></div>
       <div class="cp-r cp-sq">Range {rnd_people(r["lc_lo"])}–{rnd_people(r["lc_hi"])}</div>
-      {stack_bar(lc_rows, kl)}
+      {stack_bar(lc_rows, LIM_MEANS, "Levels from the UK's ONS survey.")}
       {kid_line(kl, r["children_u15"])}
     </div>"""]
     src = []
@@ -2330,7 +2366,7 @@ def country_panel(r):
     src.append(("People", MODEL_CITE))  # last: the citation ends in a full stop
     source = " · ".join(f"{k}: {v}" for k, v in src)
     short = ", ".join(v for k, v in src)
-    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v4">
+    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v5">
     <h2 class="cp-h"><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
     {"".join(blocks)}
@@ -2603,6 +2639,22 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
 .cp-none { color: var(--muted); }
 .cp-hc { position: relative; margin-top: 0.9rem; }
+.cp-bar i { cursor: pointer; }
+.cp-hc.open .cp-bar i:not(.on) { opacity: 0.35; }
+.cp-lab { background: none; border: 0; padding: 0; color: inherit; font-family: var(--f-body); cursor: pointer; }
+.cp-lab u { text-decoration: underline dotted rgba(233, 239, 233, 0.55); text-underline-offset: 3px; }
+.cp-lab[aria-expanded="true"] u { color: var(--ink); text-decoration-style: solid; }
+.cp-tap { font-size: 0.82rem; color: var(--faint); margin-top: 0.5rem; }
+.cp-tip { position: absolute; z-index: 6; width: min(17.5rem, 100%); padding: 0.7rem 0.85rem; background: #0d2820; border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45); font-size: 0.95rem; line-height: 1.4; color: var(--ink); }
+.cp-tip[hidden] { display: none; }
+.cp-tip strong { display: flex; align-items: center; gap: 0.5rem; font: 600 1.05rem/1.2 var(--f-display); }
+.cp-tip strong i { width: 0.7rem; height: 0.7rem; border-radius: 3px; flex: none; }
+.cp-tip p { margin: 0.35rem 0 0.5rem; }
+.cp-tip .r { display: flex; justify-content: space-between; gap: 0.8rem; color: var(--muted); }
+.cp-tip .r b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cp-tip small { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 0.8rem; }
+.dl-sq .cp-tap, .dl-capturing .cp-tap { display: none; } .dl-sq .cp-lab u, .dl-capturing .cp-lab u { text-decoration: none; }
 .cp-bar { display: flex; gap: 1.5px; height: 28px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 239, 233, 0.2); }
 .cp-hc > svg { display: block; width: 100%; height: 22px; overflow: visible; }
 .cp-labs { position: relative; height: 4.6rem; }

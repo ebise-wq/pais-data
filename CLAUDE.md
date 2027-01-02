@@ -442,6 +442,9 @@
   from 800px, v92). The US page shows the NIH funding-vs-burden scatter (US burden) instead of the papers scatter (v92,
   user's request). The user's term is
   "post-COVID ME". The model is cited as "Rozendal, 2026. ME/CFS burden model." (see "Model citation" below).
+- Tap a severity level on a country page (v177, user's request: children per level and what each level means): `stack_bar()` makes
+  a pop-up (`.cp-tip`) per level. ME/CFS meanings are read from `SEV` in `global_burden/burden_interactive.html`; long COVID's are the
+  answers in the ONS survey (`LIM_MEANS`). A changed meaning needs its Dutch line in `country/dutch.py`.
 - Dutch copy of the Netherlands' page (v174, user's request): `docs/country-nl-nl.html`, linked with a "Nederlands" / "English" button. Made
   from the finished English page on every build by `country/dutch.py` (exact English texts -> Dutch, Dutch numbers, disease names), so the
   numbers follow. When an English text on that page changes, the build prints "no translation used for ...": update its line there. Words:
