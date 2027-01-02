@@ -171,6 +171,9 @@
 .gme .step .x { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; }
 
 .gme .step .t { font-family: var(--mono); font-size: 13px; text-align: right; min-width: 64px; }
+/* header row: words in the text font, and they wrap instead of running over the first column */
+.gme .step.hd { grid-template-columns: max-content minmax(0, 1fr) auto; }
+.gme .step.hd .x, .gme .step.hd .t { font-family: inherit; }
 
 .gme .step.final .l, .gme .step.final .t { color: var(--cyan); font-weight: 600; }
 
@@ -1193,7 +1196,7 @@ function renderExplain(c) {
   {
     const L = D.lc.nat;
     byId("natRows").innerHTML =
-      `<div class="step"><div class="l" style="color:var(--muted);font-size:12.5px">Country</div><div class="x">before Omicron · vaccinated</div><div class="t" style="color:var(--muted);font-size:12.5px">vs UK</div></div>` +
+      `<div class="step hd"><div class="l" style="color:var(--muted);font-size:12.5px">Country</div><div class="x">before Omicron · vaccinated</div><div class="t" style="color:var(--muted);font-size:12.5px">vs UK</div></div>` +
       Object.keys(L).map(nm => `<div class="step"><div class="l">${nm}</div><div class="x">${pct(L[nm].q[1])} · ${pct(L[nm].v[1])}</div><div class="t">${x2(L[nm].rel[1])}</div></div>`).join("");
   }
   {
@@ -1209,7 +1212,7 @@ function renderExplain(c) {
     const rowC = (l, n, wt, d, a) => ln(l, `${mM(n)} × ${wt.toFixed(2)} × ${k1.toFixed(2)}`, "≈ " + mM(d), a);
     const LCy = D.lc["2026"];
     byId("dalyCalc").innerHTML =
-      `<div class="step"><div class="l" style="color:var(--muted);font-size:12.5px">Group</div><div class="x">people × weight × early death</div><div class="t" style="color:var(--muted);font-size:12.5px">DALYs</div></div>` +
+      `<div class="step hd"><div class="l" style="color:var(--muted);font-size:12.5px">Group</div><div class="x">people × weight × early death</div><div class="t" style="color:var(--muted);font-size:12.5px">DALYs</div></div>` +
       rowC("Classic ME", RT["2026"].A[1], w, RT["2026"].A_daly[1], "classic") +
       rowC(`Post-COVID ME (${RN})`, RT["2026"].B[1], w, RT["2026"].B_daly[1], st.route === "lc" ? "lcroute" : st.route === "rec" ? "postcovid" : "routes") +
       ln(`ME/CFS, ${c}`, "", mM(RT["2026"].daly[1]), null, "final") +

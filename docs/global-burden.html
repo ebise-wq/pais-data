@@ -185,7 +185,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="canonical" href="https://data.howtosolveadisease.org/global-burden.html">
 <meta property="og:url" content="https://data.howtosolveadisease.org/global-burden.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2027-01-01", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "description": "Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step's inputs.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "description": "Model inputs: age bands (UN WPP 2024) for the world and each country, confirmed cases to mid-December 2021 and vaccination in mid-January 2022 (Our World in Data), and IHME's share infected.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Global ME/CFS burden", "description": "This model estimates how many people worldwide have ME/CFS, and how much health they lose. About 45 million people have ME/CFS now, about half of them after COVID-19. Together they lose 17.5 million years of healthy life a year. These numbers are uncertain. The 90% range for the number of people runs from 27 to 77 million.", "url": "https://data.howtosolveadisease.org/global-burden.html", "author": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "isPartOf": {"@type": "WebSite", "name": "Data & Graphs · How To Solve A Disease?", "url": "https://data.howtosolveadisease.org/"}, "creator": {"@type": "Person", "name": "Siebe Rozendal", "url": "https://www.howtosolveadisease.org/", "sameAs": ["https://www.howtosolveadisease.org/", "https://x.com/PatientPersists", "https://www.linkedin.com/in/sieberozendal/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "dateModified": "2027-01-02", "distribution": [{"@type": "DataDownload", "name": "model_output_2026-11-28.json", "description": "Model output behind the interactive page: Monte Carlo ranges for people and DALYs by criteria, route, age group, year (now and 2040) and country (24 rich countries), with every step's inputs.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_output_2026-11-28.json", "encodingFormat": "application/json"}, {"@type": "DataDownload", "name": "model_inputs_2026-11-28.json", "description": "Model inputs: age bands (UN WPP 2024) for the world and each country, confirmed cases to mid-December 2021 and vaccination in mid-January 2022 (Our World in Data), and IHME's share infected.", "contentUrl": "https://raw.githubusercontent.com/ebise-wq/pais-data/main/global_burden/model_inputs_2026-11-28.json", "encodingFormat": "application/json"}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -879,6 +879,9 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .gme .step .x { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; }
 
 .gme .step .t { font-family: var(--mono); font-size: 13px; text-align: right; min-width: 64px; }
+/* header row: words in the text font, and they wrap instead of running over the first column */
+.gme .step.hd { grid-template-columns: max-content minmax(0, 1fr) auto; }
+.gme .step.hd .x, .gme .step.hd .t { font-family: inherit; }
 
 .gme .step.final .l, .gme .step.final .t { color: var(--cyan); font-weight: 600; }
 
@@ -2007,7 +2010,7 @@ function renderExplain(c) {
   {
     const L = D.lc.nat;
     byId("natRows").innerHTML =
-      `<div class="step"><div class="l" style="color:var(--muted);font-size:12.5px">Country</div><div class="x">before Omicron · vaccinated</div><div class="t" style="color:var(--muted);font-size:12.5px">vs UK</div></div>` +
+      `<div class="step hd"><div class="l" style="color:var(--muted);font-size:12.5px">Country</div><div class="x">before Omicron · vaccinated</div><div class="t" style="color:var(--muted);font-size:12.5px">vs UK</div></div>` +
       Object.keys(L).map(nm => `<div class="step"><div class="l">${nm}</div><div class="x">${pct(L[nm].q[1])} · ${pct(L[nm].v[1])}</div><div class="t">${x2(L[nm].rel[1])}</div></div>`).join("");
   }
   {
@@ -2023,7 +2026,7 @@ function renderExplain(c) {
     const rowC = (l, n, wt, d, a) => ln(l, `${mM(n)} × ${wt.toFixed(2)} × ${k1.toFixed(2)}`, "≈ " + mM(d), a);
     const LCy = D.lc["2026"];
     byId("dalyCalc").innerHTML =
-      `<div class="step"><div class="l" style="color:var(--muted);font-size:12.5px">Group</div><div class="x">people × weight × early death</div><div class="t" style="color:var(--muted);font-size:12.5px">DALYs</div></div>` +
+      `<div class="step hd"><div class="l" style="color:var(--muted);font-size:12.5px">Group</div><div class="x">people × weight × early death</div><div class="t" style="color:var(--muted);font-size:12.5px">DALYs</div></div>` +
       rowC("Classic ME", RT["2026"].A[1], w, RT["2026"].A_daly[1], "classic") +
       rowC(`Post-COVID ME (${RN})`, RT["2026"].B[1], w, RT["2026"].B_daly[1], st.route === "lc" ? "lcroute" : st.route === "rec" ? "postcovid" : "routes") +
       ln(`ME/CFS, ${c}`, "", mM(RT["2026"].daly[1]), null, "final") +
@@ -2294,7 +2297,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
   </details>
   <span><a href="https://github.com/ebise-wq/pais-data" target="_blank" rel="noopener">Code and data on GitHub</a></span>
   <span>Blog: <a href="https://www.howtosolveadisease.org/">How To Solve A Disease?</a></span>
-  <span class="ver">v173 · built 2027-01-01</span>
+  <span class="ver">v174 · built 2027-01-02</span>
 </footer>
 <dialog class="lb" id="lb" aria-label="Chart full size">
   <div class="lb-bar"><span class="lb-title"></span><a class="lb-solid" target="_blank" rel="noopener" hidden>Solid background</a><button type="button" data-close>Close</button></div>
@@ -2304,7 +2307,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
 <script>
 (function () {
   if (!/^pais-data-git-(?!main-).*\.vercel\.app$/.test(location.hostname)) return;
-  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/intelligent-ritchie-g8kjt3/";
+  var M = "https://raw.githubusercontent.com/ebise-wq/pais-data/main/", B = "https://raw.githubusercontent.com/ebise-wq/pais-data/claude/sweet-bohr-oejone/";
   function swap(el, a, b) {
     [].forEach.call(el.attributes, function (x) { if (x.value.indexOf(a) >= 0) x.value = x.value.split(a).join(b); });
   }
