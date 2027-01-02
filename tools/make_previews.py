@@ -91,9 +91,10 @@ const { chromium } = require('playwright');
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    only = sys.argv[1:]   # page names, e.g. country-nl: redraw only these
     jobs, made = [], 0
     for s in CAT["sections"]:
-        if s.get("hidden"):
+        if s.get("hidden") or (only and s["id"] not in only):
             continue
         th = s.get("preview", s.get("thumb", {}))
         charts = [c for c in s.get("charts", []) if not c.get("old")]
@@ -106,6 +107,8 @@ def main():
     for path in sorted(glob.glob("docs/country-*.html")):
         stem = os.path.basename(path)[:-5]
         jobs.append({"page": f"{stem}.html", "out": stem, "whole": True, "vw": 1100, "sq": 900})
+    if only:
+        jobs = [j for j in jobs if j["out"] in only]
     if jobs:
         class Quiet(http.server.SimpleHTTPRequestHandler):
             def log_message(self, *a):

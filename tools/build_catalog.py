@@ -2299,7 +2299,7 @@ def country_panel(r):
     </div>""")
         src.append(("Papers", "PubMed"))
     if r.get("money_mecfs_m") not in (None, ""):
-        # countries with a money figure: money for ME/CFS and long COVID side by side, and the R&D budget
+        # countries with a money figure: money for ME/CFS and long COVID side by side
         cur = r["money_currency"]
         sym = {"EUR": "€", "USD": "$"}.get(cur, "")
         m_me = float(r["money_mecfs_m"])
@@ -2310,18 +2310,13 @@ def country_panel(r):
         if m_lc is not None:
             bars += (f'<span class="lab">Long COVID · about {sym}{round(m_lc * 1e6 / lc):,} per patient</span>'
                      f'<div class="bar" style="width:{100 * m_lc / top:.1f}%;background:{LIM_COL[2]}"></div><span class="num">{money_txt(m_lc, cur)}</span>')
-        gdp = (f'<div class="cp-r cp-gdp cp-sq">All public biomedical R&amp;D: {float(r["rnd_pct_gdp"]):.2f}% of GDP</div>'
-               if r.get("rnd_pct_gdp") not in (None, "") else "")
         blocks.append(f"""<div class="cp-b">
       <div class="cp-l">Research money, {r["money_year"]}</div>
       <div class="cp-big">{money_txt(m_me, cur)}</div>
-      <div class="cp-t">for ME/CFS: {float(r["money_mecfs_pct_of_grants"]):.2f}% of health research grants</div>
+      <div class="cp-t">for ME/CFS</div>
       <div class="cp-hb">{bars}</div>
-      {gdp}
     </div>""")
         src.append(("Money", MONEY_SOURCE.get(r['iso2'], 'national funder')))
-        if gdp:
-            src.append(("R&D", "Eurostat, national budgets"))
     else:
         # no money figure (most countries): disease burden, with the overlap of the two, in the same lines as papers
         blocks.append(f"""<div class="cp-b">
@@ -2335,7 +2330,7 @@ def country_panel(r):
     src.append(("People", MODEL_CITE))  # last: the citation ends in a full stop
     source = " · ".join(f"{k}: {v}" for k, v in src)
     short = ", ".join(v for k, v in src)
-    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v3">
+    return f"""<div class="cp-panel" data-dl="mecfs-{r['iso2'].lower()}" data-dl-square-width="800" data-dl-source="{e(source)}" data-foot-source="{e(short)}" data-dl-ver="v4">
     <h2 class="cp-h"><span class="cp-dl"><span class="flag">{FLAG(r["iso2"])}</span> ME/CFS in {e(r["name_in"])} <small>and long COVID · 2026</small></span></h2>
     <div class="cp-grid">
     {"".join(blocks)}
@@ -2607,7 +2602,6 @@ main.overview > .tg:first-child { border-top: 0; padding-top: 0; }
 .cp-panel > .dl { position: absolute; right: 1rem; top: 1rem; margin: 0; }
 .cp-r { font-size: 0.86rem; color: var(--muted); }
 .cp-none { color: var(--muted); }
-.cp-gdp { margin-top: 0.35rem; }
 .cp-hc { position: relative; margin-top: 0.9rem; }
 .cp-bar { display: flex; gap: 1.5px; height: 28px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(233, 239, 233, 0.2); }
 .cp-hc > svg { display: block; width: 100%; height: 22px; overflow: visible; }
