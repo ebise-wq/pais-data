@@ -175,6 +175,14 @@
 .gme .step.hd { grid-template-columns: max-content minmax(0, 1fr) auto; }
 .gme .step.hd .x, .gme .step.hd .t { font-family: inherit; }
 
+/* (i) beside a total, with its pop-up over the rows below */
+.gme .step.final { position: relative; }
+.gme .ibtn { position: relative; width: 20px; height: 20px; padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--muted); font: italic 600 12px/1 Georgia, serif; cursor: pointer; }
+.gme .ibtn::after { content: ""; position: absolute; inset: -10px; }
+.gme .ibtn[aria-expanded="true"] { color: var(--fg); border-color: var(--fg); }
+.gme .itip { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; width: min(100%, 340px); padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #18332b; box-shadow: 0 8px 24px #0008; color: var(--fg); font: 400 14px/1.45 Inter, system-ui, sans-serif; text-align: left; }
+.gme .itip[hidden] { display: none; }
+
 .gme .step.final .l, .gme .step.final .t { color: var(--cyan); font-weight: 600; }
 
 .gme .torn { display: flex; flex-direction: column; gap: 9px; }
@@ -440,7 +448,7 @@
   </div>
 
   <div class="dists">
-    <div class="panel" data-dl="global-mecfs-people" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.10" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+    <div class="panel" data-dl="global-mecfs-people" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.11" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-casesLabel">People living with it</div>
       <div class="big"><span class="n" id="gme-casesN"></span><span class="u" id="gme-casesU"></span></div>
       <div class="range" id="gme-casesR"></div>
@@ -448,7 +456,7 @@
       <div class="ages" id="gme-aCases" hidden></div>
       <div class="note" id="gme-casesNote"></div>
     </div>
-    <div class="panel" data-dl="global-mecfs-dalys" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.10" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+    <div class="panel" data-dl="global-mecfs-dalys" data-dl-title-from="#gme-title" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.11" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
       <div class="plabel" id="gme-dalyLabel">Disease burden per year</div>
       <div class="big"><span class="n" id="gme-dalyN"></span><span class="u" id="gme-dalyU"></span></div>
       <div class="range" id="gme-dalyR"></div>
@@ -459,7 +467,7 @@
   </div>
 
   <div id="gme-results" class="stack">
-  <section id="gme-splitSec" data-dl="global-mecfs-where-cases-come-from" data-dl-title="" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.10" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
+  <section id="gme-splitSec" data-dl="global-mecfs-where-cases-come-from" data-dl-title="" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.11" data-foot-source="Rozendal, 2026. ME/CFS burden model.">
     <h2 id="gme-splitTitle">Where the cases come from</h2>
     <div class="split" id="gme-split"></div>
     <div class="legend" id="gme-legend"></div>
@@ -470,14 +478,14 @@
     <h2 id="gme-eulerTitle">How the conditions overlap</h2>
     <p class="lede" id="gme-eulerLede"></p>
     <div class="eulers">
-      <figure class="panel eufig" data-dl="global-mecfs-overlap-people" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.10" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">People</div><svg class="euler" id="gme-euP" role="img" aria-label="Overlap of ME/CFS and long COVID, people"></svg><div class="euleg" id="gme-euPl"></div></figure>
-      <figure class="panel eufig" data-dl="global-mecfs-overlap-dalys" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.10" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">Disease burden per year</div><svg class="euler" id="gme-euB" role="img" aria-label="Overlap of ME/CFS and long COVID, disease burden"></svg><div class="euleg" id="gme-euBl"></div></figure>
+      <figure class="panel eufig" data-dl="global-mecfs-overlap-people" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.11" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">People</div><svg class="euler" id="gme-euP" role="img" aria-label="Overlap of ME/CFS and long COVID, people"></svg><div class="euleg" id="gme-euPl"></div></figure>
+      <figure class="panel eufig" data-dl="global-mecfs-overlap-dalys" data-dl-title-from="#gme-eulerTitle" data-dl-sub-from="#gme-subtitle" data-dl-source="Rozendal, 2026. ME/CFS burden model. Every step on data.howtosolveadisease.org/global-burden.html" data-dl-ver="v11.11" data-foot-source="Rozendal, 2026. ME/CFS burden model."><div class="plabel">Disease burden per year</div><svg class="euler" id="gme-euB" role="img" aria-label="Overlap of ME/CFS and long COVID, disease burden"></svg><div class="euleg" id="gme-euBl"></div></figure>
     </div>
     <div class="note" id="gme-eulerNote"></div>
   </section>
   </div>
 
-  <section id="gme-countries" hidden data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.10">
+  <section id="gme-countries" hidden data-foot data-foot-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.11">
     <p class="lede" id="gme-ctryLede"></p>
     <div class="ctab" id="gme-ctryTable"></div>
     <div class="note" id="gme-ctryNote"></div>
@@ -488,7 +496,7 @@
       <h2>How the estimate is built</h2>
       <p class="lede">Nobody has counted people with ME/CFS worldwide. So the model starts from the best studies in a few countries and corrects them step by step. Each correction is a range, not a single number. The computer draws from all the ranges 300,000 times, which gives the spread you see in the charts.</p>
       <p class="lede">Each step is marked <span class="tag d">data</span>, <span class="tag j">judgement</span> or <span class="tag dj">data + judgement</span>.</p>
-      <div class="panel gfl-panel" data-dl="mecfs-model-flowchart" data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.10"><h3 class="gfl-h">The model at a glance</h3><p class="gfl-sub" id="gme-flowSub"></p><div class="gfl" id="gme-flow" role="figure" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></div></div>
+      <div class="panel gfl-panel" data-dl="mecfs-model-flowchart" data-dl-source="Rozendal, 2026. ME/CFS burden model." data-dl-ver="v11.11"><h3 class="gfl-h">The model at a glance</h3><p class="gfl-sub" id="gme-flowSub"></p><div class="gfl" id="gme-flow" role="figure" aria-label="Flowchart of the model: classic ME and two routes for post-COVID ME, averaged, added up and turned into disease burden"></div></div>
       <p class="flow-cap" id="gme-flowCap"></p>
     </section>
 
@@ -609,7 +617,8 @@
       <summary><h2>Changes</h2><span class="fold-hint"></span></summary>
       <p class="lede">The model is a living work: it changes when new evidence or criticism comes in.</p>
       <div class="chg">
-        <div class="row"><div class="q">v11.10 · 2 Jan 2027</div><div class="why">A note under the disease burden table on why post-COVID ME shows two results; its header no longer overlaps on phones. No numbers changed.</div></div>
+        <div class="row"><div class="q">v11.11 · 2 Jan 2027</div><div class="why">The disease burden table shows one result for post-COVID ME in both places (before, the Long Covid row was the total minus the rest), and explains beside each total why the rows don't add up exactly. The model is unchanged.</div></div>
+        <div class="row"><div class="q">v11.10 · 2 Jan 2027</div><div class="why">The header of the disease burden table no longer overlaps on phones. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.9 · 25 Dec 2026</div><div class="why">The flowchart follows the Number / Percent setting. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.8 · 8 Dec 2026</div><div class="why">Sensitivity analyses redone with one method, for each part and for the whole model; before, they covered only the US study route. Years lived with disability and years of life lost shown apart. Each step marked as data, judgement, or both. Steps can be linked to. The flowchart shows 90% ranges, can be downloaded and replaces the distribution chart on the homepage. No numbers changed.</div></div>
         <div class="row"><div class="q">v11.7 · 8 Dec 2026</div><div class="why">Sections menu, flowchart of the model, and sections regrouped. The 2040 projection, national figures and sources are folded. No numbers changed.</div></div>
@@ -623,7 +632,7 @@
 
   <div class="gme-foot">
     <span>Population by age: UN World Population Prospects 2024. Reference diseases: people from GBD 2021 studies and WHO; disease burden from GBD 2023. No population study has ever applied ICC, so the ICC figures rest on ratios from patient samples. Seed 20260821.</span>
-    <span class="ver">v11.10</span>
+    <span class="ver">v11.11</span>
   </div>
   __CREDIT__
 </div>
@@ -1211,18 +1220,23 @@ function renderExplain(c) {
       `${c}, now, middle values. The two routes get equal weight, but the average multiplies instead of adds: it is the square root of the two multiplied together, worked out in each of the 300,000 draws. That lands the same factor from each route: ${mM(bB)} is ${(bR / bB).toFixed(1)}× below the US route and ${(bB / bL).toFixed(1)}× above the UK route. An ordinary average would give ${mM((bR + bL) / 2)} and lean towards the larger route. We multiply because the routes disagree by a factor, not by a fixed amount. You can use one route on its own under the settings button.`;
     const k1 = 1 + S0.yllr[1], w = C0.dw[1], wl = D.lc.dw[1];
     const rowC = (l, n, wt, d, a) => ln(l, `${mM(n)} × ${wt.toFixed(2)} × ${k1.toFixed(2)}`, "≈ " + mM(d), a);
-    const LCy = D.lc["2026"];
+    // (i) beside a total: why the rows above it don't add up to it exactly
+    const sumTip = (id, a, b, tot, extra) => {
+      const r1 = v => Math.round(v / 1e5) / 10, sum = (r1(a) + r1(b)).toFixed(1) + "M", T = mM(tot);
+      return `<button type="button" class="ibtn" aria-label="Why the rows don't add up exactly" aria-expanded="false" aria-controls="gme-tip-${id}">i</button>` +
+        `<span class="itip" id="gme-tip-${id}" role="note" hidden>${mM(a)} + ${mM(b)} = ${sum}${sum === T ? ", the same as the total here, but that is not always so" : `, not ${T}`}. Each number is the middle result of 300,000 simulation runs, and middle results don't add up exactly. The total is worked out in every run, so use ${T}.${extra || ""}</span>`;
+    };
     byId("dalyCalc").innerHTML =
       `<div class="step hd"><div class="l" style="color:var(--muted);font-size:12.5px">Group</div><div class="x">people × weight × early death</div><div class="t" style="color:var(--muted);font-size:12.5px">DALYs</div></div>` +
       rowC("Classic ME", RT["2026"].A[1], w, RT["2026"].A_daly[1], "classic") +
       rowC(`Post-COVID ME (${RN})`, RT["2026"].B[1], w, RT["2026"].B_daly[1], st.route === "lc" ? "lcroute" : st.route === "rec" ? "postcovid" : "routes") +
-      ln(`ME/CFS, ${c}`, "", mM(RT["2026"].daly[1]), null, "final") +
+      ln(`ME/CFS, ${c}`, sumTip("me", RT["2026"].A_daly[1], RT["2026"].B_daly[1], RT["2026"].daly[1]), mM(RT["2026"].daly[1]), null, "final") +
       (() => {
         const RS = C0.lcrest[st.route]["2026"], LX = C0.lcx[st.route]["2026"];
-        const bIn = Math.min(RT["2026"].B[1], LCy.cases[1]), rC = RS.cases[1], rD = RS.daly[1];
-        return rowC("Long COVID: post-COVID ME", bIn, w, LX.daly[1] - rD, st.route === "lc" ? "lcroute" : st.route === "rec" ? "postcovid" : "routes") +
+        const rC = RS.cases[1], rD = RS.daly[1];
+        return rowC("Long COVID: post-COVID ME", RT["2026"].B[1], w, RT["2026"].B_daly[1], st.route === "lc" ? "lcroute" : st.route === "rec" ? "postcovid" : "routes") +
           rowC("Long COVID: the rest", rC, rC > 0 ? rD / rC / k1 : 0, rD, "longcovid") +
-          ln("All long COVID", "", mM(LX.daly[1]), null, "final");
+          ln("All long COVID", sumTip("lc", RT["2026"].B_daly[1], rD, LX.daly[1], RS.over > 0.1 ? ` With these settings, ${pct(RS.over)} of the runs have more people with post-COVID ME than with long COVID. This total leaves out the extra people.` : ""), mM(LX.daly[1]), null, "final");
       })();
     {
       const T = RT["2026"], rngM = v => `${mM(v[0])}–${mM(v[2])}`;
@@ -1231,10 +1245,8 @@ function renderExplain(c) {
         row("Years of life lost to early death (YLL)", mM(T.yll[1]), rngM(T.yll), `Added as a share of YLD (${pct(S0.yllr[1])}, ${pct(S0.yllr[0])}–${pct(S0.yllr[2])}), from the one large study of deaths in ME/CFS (Roberts 2016), not from counting deaths and years of life left. Treat it as rough.`) +
         row("Disease burden (DALYs = YLD + YLL)", mM(T.daly[1]), rngM(T.daly), "Ranges don't add up: each is the simulation's own 90% range.", "", "");
     }
-    const lcB = mM(C0.lcx[st.route]["2026"].daly[1] - C0.lcrest[st.route]["2026"].daly[1]), meB = mM(RT["2026"].B_daly[1]);
-    const twice = lcB === meB ? "" : `That is also why post-COVID ME appears twice with different results, ${meB} and ${lcB}: the second is all long COVID minus the rest, and middle values don't subtract exactly. `;
     byId("dalyExpl").innerHTML =
-      `Now, middle values. The DALY figures are the simulation's own middle values, so they differ a little from multiplying the middle values shown. ${twice}The ME/CFS weight, ${w.toFixed(2)}, is the average over the ${c} severity mix: <a class="jump" href="#sev" data-go="sev">how severe ME/CFS is</a> and <a class="jump" href="#weights" data-go="weights">how much health is lost</a> explain it. Classic and post-COVID ME get the same weight. Within long COVID, people with post-COVID ME count at the ME/CFS weight; the rest of long COVID gets lighter weights, set by how much it limits people (<a class="jump" href="#longcovid" data-go="longcovid">long COVID weights</a>). Early death adds ${pct(S0.yllr[1])} (${pct(S0.yllr[0])}–${pct(S0.yllr[2])}) on top, for every group, based on the one large study of deaths in ME/CFS (Roberts 2016); for long COVID this is a simplification. Each DALY figure is the burden of a single year. For 2040 the same weights are applied to the people projected for 2040.`;
+      `Now, middle values. The DALY figures are the simulation's own middle values, so they differ a little from multiplying the middle values shown. For the same reason the rows don't add up exactly to the totals. The ME/CFS weight, ${w.toFixed(2)}, is the average over the ${c} severity mix: <a class="jump" href="#sev" data-go="sev">how severe ME/CFS is</a> and <a class="jump" href="#weights" data-go="weights">how much health is lost</a> explain it. Classic and post-COVID ME get the same weight. Within long COVID, people with post-COVID ME count at the ME/CFS weight; the rest of long COVID gets lighter weights, set by how much it limits people (<a class="jump" href="#longcovid" data-go="longcovid">long COVID weights</a>). Early death adds ${pct(S0.yllr[1])} (${pct(S0.yllr[0])}–${pct(S0.yllr[2])}) on top, for every group, based on the one large study of deaths in ME/CFS (Roberts 2016); for long COVID this is a simplification. Each DALY figure is the burden of a single year. For 2040 the same weights are applied to the people projected for 2040.`;
   }
   const mix = SEV.mix[c];
   byId("sevBar").innerHTML = mix.map((m, i) => `<span style="width:${m}%;background:${SEVCOL[i]}"></span>`).join("");
@@ -1394,6 +1406,16 @@ const SECTIONS = [
 ];
 const secBtn = byId("secBtn"), secMenu = byId("secMenu"), secCur = byId("secCur");
 secMenu.innerHTML = SECTIONS.map(([g, items]) => `<div class="sg">${g}</div>` + items.map(([id, l]) => `<button data-sec="${id}">${l}</button>`).join("")).join("");
+document.addEventListener("click", e => {
+  const b = e.target.closest(".gme .ibtn");
+  const open = b && b.getAttribute("aria-expanded") !== "true";
+  closeTips();
+  if (open) { b.setAttribute("aria-expanded", "true"); b.nextElementSibling.hidden = false; }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeTips(); });
+function closeTips() {
+  document.querySelectorAll(".gme .ibtn").forEach(b => { b.setAttribute("aria-expanded", "false"); b.nextElementSibling.hidden = true; });
+}
 function setSecMenu(open) { secMenu.hidden = !open; secBtn.setAttribute("aria-expanded", open); }
 secBtn.addEventListener("click", e => { e.stopPropagation(); setPanel(false); setSecMenu(secMenu.hidden); });
 secMenu.addEventListener("click", e => {
